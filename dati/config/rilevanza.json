@@ -247,6 +247,15 @@
         ],
         "coma$": [
           "coma etilico gratis"
+        ],
+        "strage": [
+          "strage di prezzi",
+          "strage di sconti",
+          "strage di cuori",
+          "strage di gol"
+        ],
+        "stragi": [
+          "stragi di prezzi"
         ]
       }
     },
