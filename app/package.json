@@ -1,6 +1,6 @@
 {
   "name": "aprilia-live-app",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "private": true,
   "type": "module",
   "description": "App (PWA) di Aprilia Live: nessuna libreria, nessuna compilazione.",

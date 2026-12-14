@@ -30,7 +30,7 @@ const meta = (s, ctx) => {
   const apri = (e) => { e.stopPropagation(); e.preventDefault(); apriFoglio(s, ctx); };
   return h('div', { class: 'meta' }, `${s.fonte} · ${tempoFa(s.data)}`, piu > 0 && [' · ',
     h('span', { class: 'piu-fonti', role: 'button', tabindex: '0', 'aria-label': `Ne parlano anche ${piu} ${piu === 1 ? 'sito' : 'siti'}: mostra l'elenco`, onclick: apri, onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') apri(e); } },
-      `Ne parlano anche ${piu} ${piu === 1 ? 'sito' : 'siti'} ›`)]);
+      `+${piu} ${piu === 1 ? 'fonte' : 'fonti'}`)]);
 };
 
 function immagine(url, classe, alErrore) {
