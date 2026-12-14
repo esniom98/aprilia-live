@@ -282,7 +282,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 15. Gestione siti, categorie, parole chiave, ultim'ora, messaggio di aggiornamento, statistiche.
 
 **Fase 5: pubblicazione**
-16. Creazione APK firmato con Capacitor e copia di sicurezza della chiave.
+16. Creazione APK firmato con Capacitor e copia di sicurezza della chiave. Nell'APK: **schermata di avvio di Android senza simbolo** (icona trasparente, solo lo sfondo), poi il simbolo fermo al centro dell'app che lascia il posto alla Top. Motivo: con l'app web installata da Chrome, aprendo l'app Android fa "volare" l'icona dalla Home al centro (animazione di sistema, uguale per tutte le app); Simone la vede salire dal basso e non la vuole (14 dicembre, Motorola, versione 0.1.23). Dalla pagina web non si può togliere: deciso di sistemarla con l'APK.
 17. Pagina di download, istruzioni, informativa privacy.
 18. Prova con pochi utenti (amici, famiglia), correzioni.
 19. Uscita pubblica.
