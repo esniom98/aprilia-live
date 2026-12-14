@@ -1,0 +1,135 @@
+{
+  "aggiornato": "2026-12-14T10:44:16.713Z",
+  "_aiuto": "Siti trovati che parlano di Aprilia e che non sono ancora in siti.json. Per aggiungerne uno: copia una voce in dati/config/siti.json (con \"feed\" e \"soloAprilia\": tipoSuggerito). Per scartarlo: aggiungi il dominio a dati/config/siti-ignorati.json.",
+  "errori": [],
+  "suggerimenti": [
+    {
+      "dominio": "latinanews.eu",
+      "nome": "LatinaNews",
+      "sito": "https://www.latinanews.eu",
+      "notizie": 17,
+      "esempi": [
+        "Sanità, Fazio: “Ad Aprilia attenzione concreta della Regione Lazio”",
+        "Aprilia-Colleferro, Progetto Civico Italia allarga la rete",
+        "Aprilia, Campoverde cuore del ciclocross nel Lazio"
+      ],
+      "feed": "https://www.latinanews.eu/feed/",
+      "tipoSuggerito": "provincia"
+    },
+    {
+      "dominio": "mondoreale.it",
+      "nome": "Mondoreale",
+      "sito": "https://www.mondoreale.it",
+      "notizie": 9,
+      "esempi": [
+        "RUNNING | Runforever Aprilia protagonista tra Roma, Latina, Milano e Assisi: podi e personal best",
+        "APRILIA | Deposito clandestino di esplosivi in un’abitazione, sequestrati due quintali di materiale",
+        "APRILIA | “Oltre il campo”, al Rosselli il progetto che unisce sport, legalità e futuro"
+      ],
+      "feed": "https://www.mondoreale.it/feed/",
+      "tipoSuggerito": "nazionale"
+    },
+    {
+      "dominio": "latinaquotidiano.it",
+      "nome": "Latina Quotidiano",
+      "sito": "https://www.latinaquotidiano.it",
+      "notizie": 9,
+      "esempi": [
+        "Sigarette illegali, smantellato un polo produttivo tra Aprilia e Cisterna: in carcere 17 persone",
+        "Ospedale \"Città di Aprilia\": il 26 novembre ecografie gratuite e screening per l'endometriosi per la (H) open week contro la violenza sulle donne",
+        "Aprilia, droga e armi alle case popolari: arrestato un 21enne, sequestrata anche una pistola rubata"
+      ],
+      "feed": null,
+      "tipoSuggerito": "provincia"
+    },
+    {
+      "dominio": "telegolfo.com",
+      "nome": "Telegolfo",
+      "sito": "https://www.telegolfo.com",
+      "notizie": 5,
+      "esempi": [
+        "Aprilia, 30enne arrestato dai Carabinieri durante un controllo",
+        "Aprilia, due arresti per detenzione ai fini di spaccio in una struttura comunale",
+        "Aprilia, 46enne in carcere: contestati prelievi con una carta rubata"
+      ],
+      "feed": "https://www.telegolfo.com/feed/",
+      "tipoSuggerito": "nazionale"
+    },
+    {
+      "dominio": "etrurianews.it",
+      "nome": "Etruria News",
+      "sito": "https://etrurianews.it",
+      "notizie": 4,
+      "esempi": [
+        "Brutale pestaggio ad Aprilia: 52enne in coma in Rianimazione a Latina, indagini della Polizia",
+        "Latina - Un 85enne di Aprilia finisce in manette per spaccio: aveva 80 grammi di cocaina in auto",
+        "Latina - Crolla il solaio dell'ultimo piano di una palazzina ad Aprilia, paura per gli operai al lavoro"
+      ],
+      "feed": null,
+      "tipoSuggerito": "nazionale"
+    },
+    {
+      "dominio": "rainews.it",
+      "nome": "RaiNews",
+      "sito": "https://www.rainews.it",
+      "notizie": 3,
+      "esempi": [
+        "Fabbrica clandestina di sigarette ad Aprilia, deposito a Cisterna: 17 arresti",
+        "Aprilia, deposito di esplosivi in casa: sequestrati 2 quintali di materiale",
+        "Accoltellamento a Nettuno, arrestato ad Aprilia il quarto aggressore"
+      ],
+      "feed": null,
+      "tipoSuggerito": "nazionale"
+    },
+    {
+      "dominio": "laprovincialatina.it",
+      "nome": "La Provincia Latina",
+      "sito": "https://laprovincialatina.it",
+      "notizie": 3,
+      "esempi": [
+        "Fabbrica clandestina di sigarette ad Aprilia, scoperto anche un deposito a Cisterna: 17 arresti",
+        "Arrestato per spaccio a 85 anni ad Aprilia, sequestrati cocaina e hashish",
+        "Accoltellamento nella notte di Halloween a Nettuno, arrestato ad Aprilia il quarto indagato: ha 18 anni"
+      ],
+      "feed": "https://laprovincialatina.it/feed/",
+      "tipoSuggerito": "provincia"
+    },
+    {
+      "dominio": "latinacorriere.it",
+      "nome": "LatinaCorriere.it",
+      "sito": "https://www.latinacorriere.it",
+      "notizie": 3,
+      "esempi": [
+        "Aprilia, si oppone a un controllo e aggredisce i carabinieri: arrestato",
+        "Aprilia, sorpresi dopo una rapina: due arresti e un uomo in fuga",
+        "Odori nauseabondi nel fosso: sanzionata un’azienda ad Aprilia"
+      ],
+      "feed": "https://www.latinacorriere.it/feed/",
+      "tipoSuggerito": "provincia"
+    },
+    {
+      "dominio": "fattoalatina.it",
+      "nome": "Fatto a Latina",
+      "sito": "https://fattoalatina.it",
+      "notizie": 2,
+      "esempi": [
+        "Luci e note per il Coro Liberi Cantores, appuntamenti tra Aprilia e Lanuvio",
+        "Rocca e gli ospedali da remoto che \"noi non ci saremo\": i casi di Cisterna, Sezze, Cori e Aprilia"
+      ],
+      "feed": "https://fattoalatina.it/feed/",
+      "tipoSuggerito": "provincia"
+    },
+    {
+      "dominio": "teleuniverso.it",
+      "nome": "Teleuniverso",
+      "sito": "https://www.teleuniverso.it",
+      "notizie": 2,
+      "esempi": [
+        "Aprilia – Fabbrica di sigarette di contrabbando, 23 tonnellate sequestrate e 17 arresti",
+        "Aprilia – Tenta di disfarsi della droga alla vista dei carabinieri: arrestato 29enne"
+      ],
+      "feed": "https://www.teleuniverso.it/feed/",
+      "tipoSuggerito": "nazionale"
+    }
+  ]
+}
