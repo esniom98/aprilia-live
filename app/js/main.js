@@ -94,6 +94,7 @@ function disegna() {
 }
 
 function vai(vista) {
+  if (vista !== 'cerca') ctx.ricerca = ''; // lasciando "Cerca" il testo e i risultati si svuotano
   ctx.vista = vista;
   disegna();
   contenuto.scrollTop = 0;
