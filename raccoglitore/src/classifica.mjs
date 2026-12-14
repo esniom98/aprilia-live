@@ -82,12 +82,18 @@ export function trovaUltimaOra(storie, correzioni, ranking, adesso) {
   // poi le notizie più importanti e recenti su Aprilia, per riempire la striscia
   const usate = new Set(urgenti.map((u) => u.s.id));
   const importanti = storie
-    .filter((s) => !usate.has(s.id) && s.localita === 'aprilia' && s.punteggio >= cfg.sogliaPunteggio && (adesso - new Date(s.data).getTime()) / ORA <= cfg.importantiOre)
+    .filter((s) => !usate.has(s.id) && s.localita !== 'altro' && s.punteggio >= cfg.sogliaPunteggio && (adesso - new Date(s.data).getTime()) / ORA <= cfg.importantiOre)
     .sort((a, b) => b.punteggio - a.punteggio)
     .map((s) => ({ s, motivo: 'importante' }));
-  const elenco = [...urgenti, ...importanti].slice(0, cfg.massimo).map(({ s, motivo }) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo }));
+  // se non bastano, si riempie con le ultime notizie su Aprilia di qualsiasi categoria, dalla più recente
+  const gia = new Set([...usate, ...importanti.map((x) => x.s.id)]);
+  const recenti = storie
+    .filter((s) => !gia.has(s.id) && s.localita !== 'altro')
+    .sort((a, b) => new Date(b.data) - new Date(a.data))
+    .map((s) => ({ s, motivo: 'recente' }));
+  const elenco = [...urgenti, ...importanti, ...recenti].slice(0, cfg.massimo).map(({ s, motivo }) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo }));
   if (!elenco.length) return null;
-  const prima = urgenti[0]?.s ?? importanti[0].s;
-  const ore = urgenti.length ? cfg.durataOre : cfg.importantiOre;
+  const prima = urgenti[0]?.s ?? importanti[0]?.s ?? recenti[0].s;
+  const ore = urgenti.length ? cfg.durataOre : importanti.length ? cfg.importantiOre : 2;
   return { titolo: elenco[0].titolo, link: elenco[0].link, storiaId: elenco[0].storiaId, motivo: elenco[0].motivo, fino: new Date(new Date(prima.data).getTime() + ore * ORA).toISOString(), elenco };
 }

@@ -168,6 +168,17 @@ test('ultim\'ora: urgenze prima, poi le notizie importanti su Aprilia; niente ur
   const storie = [s('a', 'Incendio a Nettuno', 1, 9, 'altro'), s('b', 'Incendio in via Roma ad Aprilia', 1, 4), s('c', 'Consiglio comunale', 2, 5), s('d', 'Sagra minore', 2, 1), s('e', 'Vecchia notizia', 8, 9), s('f', 'Altra importante', 4, 3)];
   const u = trovaUltimaOra(storie, {}, ranking, adesso);
   assert.deepEqual(u.elenco.map((x) => x.storiaId), ['b', 'c', 'f']);
+  const piena = trovaUltimaOra(storie, {}, { ultimora: { ...ranking.ultimora, massimo: 6 } }, adesso);
+  assert.deepEqual(piena.elenco.map((x) => x.storiaId), ['b', 'c', 'f', 'd', 'e']); // riempita con le più recenti, mai altri comuni
+  assert.equal(piena.elenco[3].motivo, 'recente');
   assert.equal(u.elenco[0].motivo, 'parole-urgenti');
   assert.equal(u.elenco[1].motivo, 'importante');
+});
+
+test('caso reale: la notizia su Nettuno è "altro comune" e non entra mai nell\'Ultim\'ora', async () => {
+  const { calcolaRilevanza } = await import('../src/rilevanza.mjs');
+  const { readFile } = await import('node:fs/promises');
+  const cfg = JSON.parse(await readFile(new URL('../../dati/config/rilevanza.json', import.meta.url), 'utf8'));
+  const n = { titolo: 'Nettuno, il mutuo per i lavori antincendio a scuola finanzia il restyling di via della Liberazione', sottotitolo: 'Ridare ordine, decoro e sicurezza a uno snodo strategico di Nettuno, tra viale Giacomo Matteotti e via della Liberazione, a due passi dal Santuario e dal mare. La Giunta comunale…' };
+  assert.equal(calcolaRilevanza(n, 'cronaca', cfg).localita, 'altro');
 });

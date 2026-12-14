@@ -147,7 +147,7 @@ export function vistaImpostazioni(ctx) {
     ),
     h('section', { class: 'gruppo' },
       h('h3', {}, "Come funziona l'Ultim'ora"),
-      h('p', { class: 'nota' }, "La striscia sopra le schede mostra fino a 6 notizie su Aprilia. Prima vengono le urgenze: una notizia ripresa da almeno 3 siti nell'ultima ora, oppure con parole come incendio, allerta, crollo, strada chiusa (ultime 3 ore). Poi le notizie più importanti e recenti (ultime 6 ore), scelte con lo stesso punteggio della Home. Quelle urgenti sono in grassetto. Tocca un titolo per leggerla."),
+      h('p', { class: 'nota' }, "La striscia sopra le schede mostra sempre 6 notizie, solo su Aprilia (le notizie di altri comuni non entrano mai). Prima vengono le urgenze, in grassetto: una notizia ripresa da almeno 3 siti nell'ultima ora, oppure con parole come incendio, allerta, crollo, strada chiusa (ultime 3 ore). Poi le notizie più importanti delle ultime 6 ore, scelte con lo stesso punteggio della Home. Se ne mancano, si riempie con le ultime notizie su Aprilia di qualsiasi categoria, dalla più recente. Tocca un titolo per leggerla."),
     ),
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Informazioni'),
