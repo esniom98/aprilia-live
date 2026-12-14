@@ -78,5 +78,29 @@
     "feed": "https://www.laspunta.it/feed/",
     "soloAprilia": true,
     "attivo": true
+  },
+  {
+    "id": "ansalazio",
+    "nome": "ANSA Lazio",
+    "sito": "https://www.ansa.it/lazio/",
+    "feed": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
+    "soloAprilia": "nazionale",
+    "attivo": true
+  },
+  {
+    "id": "ilmessaggero",
+    "nome": "Il Messaggero",
+    "sito": "https://www.ilmessaggero.it/latina/",
+    "feed": "https://www.ilmessaggero.it/rss/latina.xml",
+    "soloAprilia": "nazionale",
+    "attivo": true
+  },
+  {
+    "id": "repubblicaroma",
+    "nome": "Repubblica Roma",
+    "sito": "https://roma.repubblica.it/",
+    "feed": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
+    "soloAprilia": "nazionale",
+    "attivo": true
   }
 ]

@@ -113,3 +113,49 @@ test('correzioni dell\'admin: categoria, nascondi, evidenza, ultim\'ora manuale'
   assert.equal(notizie.ultimora.titolo, 'Test admin');
   await rm(radice, { recursive: true });
 });
+
+import { eAprilia } from '../src/omonimie.mjs';
+const filtro = JSON.parse(await readFile(path.join(radiceVera, 'dati', 'config', 'filtro-aprilia.json'), 'utf8'));
+const n = (titolo, sottotitolo = '') => ({ titolo, sottotitolo, link: 'https://x.test/a', sezioniSito: [] });
+
+test('scarta l\'Aprilia motocicletta e le omonimie', () => {
+  assert.equal(eAprilia(n('Aprilia RS 660, la nuova versione al salone di Milano'), filtro), false);
+  assert.equal(eAprilia(n('MotoGP, Aprilia conquista il podio in Spagna'), filtro), false);
+  assert.equal(eAprilia(n('Aprilia Racing presenta la squadra 2027'), filtro), false);
+  assert.equal(eAprilia(n('Incendio ad Aprilia Marittima, evacuato un camping'), filtro), false);
+  assert.equal(eAprilia(n('Furto in un negozio', 'Il fatto è avvenuto in un concessionario Aprilia di Roma'), filtro, 'nazionale'), false);
+});
+
+test('tiene le notizie sulla città', () => {
+  assert.equal(eAprilia(n('Aprilia, il consiglio comunale approva il bilancio'), filtro), true);
+  assert.equal(eAprilia(n('Incidente ad Aprilia sulla Pontina, un ferito'), filtro), true);
+  assert.equal(eAprilia(n('Ad Aprilia un raduno di motociclette d\'epoca'), filtro), false); // nel titolo c'è una parola da moto: meglio perdere una notizia che mostrarne una sbagliata
+});
+
+test('testate nazionali: serve la conferma del luogo', () => {
+  assert.equal(eAprilia(n('Aprilia, auto contro un camion: grave un uomo', 'Lo scontro sulla Pontina, in provincia di Latina'), filtro, 'nazionale'), true);
+  assert.equal(eAprilia(n('Aprilia, ripresa la produzione dopo la pausa'), filtro, 'nazionale'), false);
+});
+
+test('scopre il feed dalla home quando l\'indirizzo scritto è sbagliato e spiega gli errori', async () => {
+  const { writeFile } = await import('node:fs/promises');
+  const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
+  await mkdir(path.join(radice, 'dati'), { recursive: true });
+  await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
+  await writeFile(path.join(radice, 'dati', 'config', 'siti.json'), JSON.stringify([
+    { id: 'a', nome: 'A', sito: 'https://a.test', feed: 'https://a.test/sbagliato/', soloAprilia: false, attivo: true },
+    { id: 'z', nome: 'Z', sito: 'https://z.test', feed: 'https://z.test/feed/', soloAprilia: false, attivo: true }
+  ]));
+  const fetchFn = async (url) => {
+    if (url === 'https://a.test') return { ok: true, status: 200, text: async () => '<html><head><link rel="alternate" type="application/rss+xml" href="/vero-feed.xml"></head></html>' };
+    if (url === 'https://a.test/vero-feed.xml') return { ok: true, status: 200, text: async () => fix('a.xml') };
+    if (url.startsWith('https://z.test')) return { ok: false, status: 403, text: async () => '' };
+    return { ok: false, status: 404, text: async () => '' };
+  };
+  const r = await esegui({ radice, fetchFn, adesso: ADESSO });
+  assert.equal(r.stato.siti.a.ok, true);
+  assert.equal(r.stato.siti.a.feedUsato, 'https://a.test/vero-feed.xml');
+  assert.equal(r.stato.siti.z.ok, false);
+  assert.match(r.stato.siti.z.errore, /risposta 403/);
+  await rm(radice, { recursive: true });
+});

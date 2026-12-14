@@ -124,6 +124,13 @@ Due titoli sono considerati la stessa storia se hanno abbastanza parole in comun
 
 Punteggio homepage = (1 + 1,5 per ogni sito in più che ne parla) × (dimezza ogni 12 ore) + 5 se messa in evidenza dall'admin. Tutti i numeri stanno in `dati/config/ranking.json`.
 
+### 5.9 Solo la città di Aprilia (niente moto, niente omonimie)
+"Aprilia" è anche una casa di moto (MotoGP, Superbike, RS 660...) e c'è un'Aprilia Marittima in Friuli. Le regole stanno in `dati/config/filtro-aprilia.json` e le applica `raccoglitore/src/omonimie.mjs`:
+- si scarta la notizia se il titolo o il testo hanno parole da moto (MotoGP, Aprilia Racing, Tuono, Tuareg, Piaggio...) o da altro luogo (Aprilia Marittima, Lignano, Udine, Friuli);
+- **giornali locali/di provincia** (`"soloAprilia": true`): basta che nominino Aprilia;
+- **testate nazionali** (`"soloAprilia": "nazionale"`): serve anche una conferma del luogo (Latina, Lazio, Pontina, Campoverde, "sindaco di Aprilia"...);
+- nel dubbio si scarta: meglio perdere una notizia che mostrarne una sbagliata. L'admin può cambiare le liste dal pannello.
+
 ### 5.5 Ranking della homepage (stile Google News)
 - Le notizie con titoli molto simili da siti diversi si **raggruppano** in un'unica storia.
 - Punteggio = **quanti siti ne parlano** × **quanto è recente** (una notizia perde punti con le ore) + bonus se l'admin la mette "in evidenza".
@@ -213,7 +220,9 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 7. ✅ Lettura di feed RSS e Atom (`raccoglitore/src/rss.mjs`); rispetto di `robots.txt`; un sito che non risponde non blocca gli altri.
 8. ✅ Raggruppamento dei doppioni, categorie, punteggio homepage, ultim'ora (`categorie.mjs`, `raggruppa.mjs`, `classifica.mjs`).
 9. ✅ Operazione ogni 15 minuti scritta (`.github/workflows/raccogli.yml`), da attivare dopo il caricamento su GitHub.
-10. ⏳ Verifica dei feed reali dei 10 siti (da fare dal primo giro su GitHub: da qui la rete è bloccata). Per i siti senza feed funzionante: regole di lettura della pagina, sito per sito.
+10. ✅ Primo giro vero su GitHub (14 dicembre): 5 siti su 10 letti subito. Per gli altri 5 il raccoglitore ora prova da solo più indirizzi (quello scritto, quelli dichiarati nella home, quelli comuni) e scrive in `dati/stato.json` la causa esatta di ogni errore.
+10b. ⏳ Sistemare i siti che ancora non rispondono, in base alle cause scritte in `stato.json`. Un sito che ci blocca (errore 403) o vieta i programmi in `robots.txt` NON si aggira: si chiede il permesso al sito o si toglie.
+10c. ✅ Testate nazionali aggiunte (ANSA Lazio, Il Messaggero, Repubblica Roma): si tengono solo le notizie sulla città di Aprilia (vedi 5.9).
 
 **Fase 3: app**
 11. Schermate nello stile scelto: homepage, categorie, ricerca, notizie salvate, impostazioni (modalità scura, categorie preferite).

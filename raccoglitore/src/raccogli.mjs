@@ -8,6 +8,7 @@ import { leggiFeed } from './rss.mjs';
 import { assegnaCategoria } from './categorie.mjs';
 import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
 import { vietato } from './robots.mjs';
+import { eAprilia } from './omonimie.mjs';
 
 const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
 const GIORNO = 24 * 3600e3;
@@ -17,33 +18,72 @@ async function leggiJson(file, predefinito) {
   return JSON.parse(await readFile(file, 'utf8'));
 }
 
+function descriviErrore(e) {
+  const causa = e?.cause?.code || e?.cause?.message || '';
+  const base = e?.name === 'TimeoutError' ? 'tempo scaduto (20 s)' : String(e?.message ?? e);
+  return causa ? `${base} (${causa})` : base;
+}
+
 async function scarica(fetchFn, url) {
-  const risposta = await fetchFn(url, {
-    headers: { 'user-agent': USER_AGENT, accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
-    signal: AbortSignal.timeout(20000),
-    redirect: 'follow'
-  });
+  let risposta;
+  try {
+    risposta = await fetchFn(url, {
+      headers: { 'user-agent': USER_AGENT, accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
+      signal: AbortSignal.timeout(20000),
+      redirect: 'follow'
+    });
+  } catch (e) {
+    throw new Error(descriviErrore(e));
+  }
   if (!risposta.ok) throw new Error(`risposta ${risposta.status}`);
   return risposta.text();
 }
 
-async function leggiSito(fetchFn, sito) {
-  const url = new URL(sito.feed);
+// Indirizzi da provare, in ordine: quello scritto in siti.json, quelli dichiarati nella home
+// (<link rel="alternate" ...>) e i più comuni.
+async function candidati(fetchFn, sito) {
+  const lista = [sito.feed];
   try {
-    const robots = await scarica(fetchFn, `${url.origin}/robots.txt`);
-    if (vietato(robots, url.pathname)) throw new Error('vietato da robots.txt');
-  } catch (e) {
-    if (e.message === 'vietato da robots.txt') throw e; // robots mancante o illeggibile: si procede
+    const home = await scarica(fetchFn, sito.sito);
+    for (const m of home.matchAll(/<link\b[^>]*>/gi)) {
+      const t = m[0];
+      if (!/rel=["']alternate["']/i.test(t) || !/(rss|atom)\+xml/i.test(t)) continue;
+      const href = t.match(/href=["']([^"']+)["']/i)?.[1];
+      if (href) lista.push(new URL(href.replace(/&amp;/g, '&'), sito.sito).href);
+    }
+  } catch { /* home non leggibile: si provano comunque gli altri */ }
+  const base = new URL(sito.sito).origin;
+  lista.push(`${base}/feed/`, `${base}/rss/`, `${base}/rss.xml`, `${base}/index.xml`);
+  return [...new Set(lista)];
+}
+
+async function leggiSito(fetchFn, sito) {
+  const errori = [];
+  let proveRobots = false;
+  for (const feed of await candidati(fetchFn, sito)) {
+    const url = new URL(feed);
+    try {
+      const robots = await scarica(fetchFn, `${url.origin}/robots.txt`);
+      if (vietato(robots, url.pathname)) { errori.push(`${feed}: vietato da robots.txt`); proveRobots = true; continue; }
+    } catch { /* robots mancante o illeggibile: si procede */ }
+    try {
+      const notizie = leggiFeed(await scarica(fetchFn, feed));
+      if (!notizie.length) { errori.push(`${feed}: nessuna notizia leggibile`); continue; }
+      return { notizie, feedUsato: feed };
+    } catch (e) {
+      errori.push(`${feed}: ${e.message}`);
+    }
   }
-  const notizie = leggiFeed(await scarica(fetchFn, sito.feed));
-  if (!notizie.length) throw new Error('feed senza notizie leggibili');
-  return notizie;
+  const err = new Error(errori.join(' | '));
+  err.vietato = proveRobots && errori.every((x) => x.includes('robots.txt') || x.includes('risposta 404'));
+  throw err;
 }
 
 export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = {}) {
   const cartellaDati = path.join(radice, 'dati');
   const cfg = path.join(cartellaDati, 'config');
   const siti = (await leggiJson(path.join(cfg, 'siti.json'), [])).filter((s) => s.attivo);
+  const filtro = await leggiJson(path.join(cfg, 'filtro-aprilia.json'), {});
   const categorie = await leggiJson(path.join(cfg, 'categorie.json'), {});
   const correzioni = await leggiJson(path.join(cfg, 'correzioni.json'), { notizie: {}, ultimora: {} });
   const ranking = await leggiJson(path.join(cfg, 'ranking.json'), {});
@@ -58,10 +98,10 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   for (const sito of siti) {
     const prec = statoPrec.siti[sito.id] ?? {};
     try {
-      let notizie = await leggiSito(fetchFn, sito);
-      if (sito.soloAprilia) {
-        notizie = notizie.filter((n) => /aprilia/i.test(`${n.titolo} ${n.sottotitolo} ${n.link} ${n.sezioniSito.join(' ')}`));
-      }
+      const letto = await leggiSito(fetchFn, sito);
+      let notizie = letto.notizie;
+      // soloAprilia: true o "provincia" = giornale locale; "nazionale" = serve anche la conferma del luogo
+      if (sito.soloAprilia) notizie = notizie.filter((n) => eAprilia(n, filtro, sito.soloAprilia === 'nazionale' ? 'nazionale' : 'provincia'));
       let nuove = 0;
       for (const n of notizie) {
         if (archivio.has(n.id)) continue;
@@ -71,9 +111,9 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
         archivio.set(articolo.id, articolo);
         nuove++;
       }
-      stato.siti[sito.id] = { nome: sito.nome, ok: true, ultimoSuccesso: stato.aggiornato, errore: null, lette: notizie.length, nuove };
+      stato.siti[sito.id] = { nome: sito.nome, ok: true, ultimoSuccesso: stato.aggiornato, errore: null, feedUsato: letto.feedUsato, lette: notizie.length, nuove };
     } catch (e) {
-      stato.siti[sito.id] = { nome: sito.nome, ok: false, ultimoSuccesso: prec.ultimoSuccesso ?? null, errore: String(e.message ?? e), lette: 0, nuove: 0 };
+      stato.siti[sito.id] = { nome: sito.nome, ok: false, ultimoSuccesso: prec.ultimoSuccesso ?? null, errore: String(e.message ?? e), feedUsato: null, lette: 0, nuove: 0 };
     }
   }
 
