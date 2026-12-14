@@ -115,5 +115,23 @@
     "soloAprilia": "nazionale",
     "attivo": true,
     "ambito": "provincia"
+  },
+  {
+    "id": "googlenews",
+    "nome": "Google Notizie",
+    "sito": "https://news.google.com",
+    "feed": "https://news.google.com/rss",
+    "tipo": "googlenews",
+    "ricerche": [
+      "Aprilia Latina",
+      "Aprilia carabinieri polizia",
+      "Aprilia sindaco comune",
+      "Aprilia Campoverde",
+      "Aprilia scuola ospedale"
+    ],
+    "giorni": 2,
+    "soloAprilia": "provincia",
+    "ambito": "provincia",
+    "attivo": true
   }
 ]

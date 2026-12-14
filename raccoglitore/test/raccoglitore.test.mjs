@@ -192,3 +192,37 @@ test('i link perdono i parametri di tracciamento', async () => {
   assert.equal(senzaTracciamento('https://latinatu.it/x/?utm_source=rss&utm_medium=rss&utm_campaign=x'), 'https://latinatu.it/x/');
   assert.equal(senzaTracciamento('https://a.test/p?id=3&utm_source=z'), 'https://a.test/p?id=3');
 });
+
+test('Google Notizie: porta testate nuove solo se parlano di Aprilia, con il nome della testata; scarta quelle già lette e le notizie di altri comuni', async () => {
+  const { writeFile } = await import('node:fs/promises');
+  const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
+  await mkdir(path.join(radice, 'dati'), { recursive: true });
+  await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
+  const siti = [
+    { id: 'a', nome: 'Sito A', sito: 'https://a.test', feed: 'https://a.test/feed/', ambito: 'aprilia', attivo: true },
+    { id: 'googlenews', nome: 'Google Notizie', sito: 'https://news.google.com', feed: 'https://news.google.com/rss', tipo: 'googlenews', ricerche: ['Aprilia Latina'], giorni: 2, soloAprilia: 'provincia', ambito: 'provincia', attivo: true }
+  ];
+  await writeFile(path.join(radice, 'dati', 'config', 'siti.json'), JSON.stringify(siti));
+  const item = (titolo, fonte, url, ore) => `<item><title>${titolo} - ${fonte}</title><link>https://news.google.com/rss/articles/${encodeURIComponent(titolo).slice(0, 12)}</link><pubDate>${new Date(ADESSO - ore * 3600e3).toUTCString()}</pubDate><description>x</description><source url="${url}">${fonte}</source></item>`;
+  const google = `<?xml version="1.0"?><rss><channel>${[
+    item('Aprilia, arrestato un uomo dai carabinieri', 'Latina24ore', 'https://www.latina24ore.it', 1),
+    item('Latina, rubano chiavi e libretto dall\'auto', 'Latina24ore', 'https://www.latina24ore.it', 1),
+    item('Aprilia, nuovo asilo nido in città', 'Sito A', 'https://a.test', 1),
+    item('Aprilia RS 660, la nuova versione della moto', 'MotoNews', 'https://www.motonews.it', 1)
+  ].join('')}</channel></rss>`;
+  const fetchFn = async (url) => {
+    if (url.endsWith('/robots.txt')) return { ok: false, status: 404, text: async () => '' };
+    if (url.includes('news.google.com/rss/search')) return { ok: true, status: 200, text: async () => google };
+    if (url === 'https://a.test/feed/') return { ok: true, status: 200, text: async () => fix('a.xml') };
+    return { ok: false, status: 500, text: async () => '' };
+  };
+  await esegui({ radice, fetchFn, adesso: ADESSO });
+  const notizie = JSON.parse(await readFile(path.join(radice, 'dati', 'notizie.json'), 'utf8'));
+  const stato = JSON.parse(await readFile(path.join(radice, 'dati', 'stato.json'), 'utf8'));
+  const dagg = notizie.storie.filter((s) => s.fonte === 'Latina24ore');
+  assert.equal(dagg.length, 1);
+  assert.match(dagg[0].titolo, /arrestato un uomo/);
+  assert.ok(!notizie.storie.some((s) => /Latina, rubano|RS 660|asilo nido/.test(s.titolo)));
+  assert.equal(stato.siti.googlenews.ok, true);
+  await rm(radice, { recursive: true });
+});

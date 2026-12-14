@@ -10,6 +10,7 @@ import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
 import { vietato } from './robots.mjs';
 import { eAprilia, ammessa } from './omonimie.mjs';
 import { luogoPrincipale } from './rilevanza.mjs';
+import { leggiRisultatiGoogle } from './scopri-siti.mjs';
 
 const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
 const GIORNO = 24 * 3600e3;
@@ -58,6 +59,31 @@ async function candidati(fetchFn, sito) {
   return [...new Set(lista)];
 }
 
+const dominioDi = (url) => { try { return new URL(url).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
+
+// Fonte "aggregatore": ricerche su Google Notizie (feed pubblico) che portano notizie di molte testate insieme.
+// Si scartano le testate che leggiamo già direttamente (hanno immagini e sottotitoli migliori).
+async function leggiGoogleNotizie(fetchFn, sito, sitiNoti) {
+  const noti = new Set(sitiNoti.map((s) => dominioDi(s.sito)));
+  const notizie = [];
+  const errori = [];
+  let riuscite = 0;
+  for (const q of sito.ricerche ?? []) {
+    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}+when:${sito.giorni ?? 2}d&hl=it&gl=IT&ceid=IT:it`;
+    try {
+      const risultati = leggiRisultatiGoogle(await scarica(fetchFn, url));
+      riuscite++;
+      for (const n of risultati) {
+        const d = dominioDi(n.fonteUrl);
+        if (!d || noti.has(d) || /(^|\.)google\./.test(d) || /(^|\.)msn\.com$/.test(d)) continue;
+        notizie.push({ id: n.id, titolo: n.titolo, sottotitolo: '', link: n.link, immagine: null, data: n.data, sezioniSito: [], fonteNome: n.fonteNome || d });
+      }
+    } catch (e) { errori.push(`${q}: ${e.message}`); }
+  }
+  if (!riuscite) throw new Error(errori.join(' | ') || 'nessuna ricerca riuscita');
+  return { notizie, feedUsato: 'Google Notizie' };
+}
+
 async function leggiSito(fetchFn, sito) {
   const errori = [];
   let proveRobots = false;
@@ -102,14 +128,14 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   for (const sito of siti) {
     const prec = statoPrec.siti[sito.id] ?? {};
     try {
-      const letto = await leggiSito(fetchFn, sito);
+      const letto = sito.tipo === 'googlenews' ? await leggiGoogleNotizie(fetchFn, sito, siti.filter((s) => s.tipo !== 'googlenews')) : await leggiSito(fetchFn, sito);
       let notizie = letto.notizie;
       // soloAprilia: true o "provincia" = giornale locale; "nazionale" = serve anche la conferma del luogo
       if (sito.soloAprilia) notizie = notizie.filter((n) => eAprilia(n, filtro, sito.soloAprilia === 'nazionale' ? 'nazionale' : 'provincia'));
       let nuove = 0;
       for (const n of notizie) {
         if (archivio.has(n.id)) continue;
-        const articolo = { ...n, fonte: sito.nome, fonteId: sito.id, data: n.data ?? new Date(adesso).toISOString() };
+        const articolo = { ...n, fonte: n.fonteNome ?? sito.nome, fonteId: sito.id, data: n.data ?? new Date(adesso).toISOString() };
         articolo.categoria = assegnaCategoria(articolo, categorie);
         archivio.set(articolo.id, articolo);
         nuove++;
