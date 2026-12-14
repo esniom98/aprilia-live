@@ -92,7 +92,7 @@ export function oraAggiornamento(dataIso, adesso = Date.now()) {
 /** true se i dati del raccoglitore sono più vecchi di `minuti` (il giro automatico si è fermato). */
 export function datiFermi(dataIso, adesso = Date.now(), minuti = 45) {
   const t = new Date(dataIso).getTime();
-  return Number.isFinite(t) && adesso - t > minuti * 60e3;
+  return !!dataIso && Number.isFinite(t) && adesso - t > minuti * 60e3;
 }
 
 /** Categoria vicina nell'elenco delle schede: direzione +1 = successiva, -1 = precedente. Ai bordi resta ferma. */
