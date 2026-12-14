@@ -156,34 +156,37 @@ export function vistaImpostazioni(ctx) {
   });
   return [
     h('h1', { class: 'titolo-vista' }, 'Impostazioni'),
-    gruppoInstalla(ctx),
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Aspetto'),
       h('div', { class: 'riga' }, h('span', {}, 'Tema'), h('div', { class: 'segmenti', role: 'group', 'aria-label': 'Tema' }, segmento('scuro', 'Scuro'), segmento('chiaro', 'Chiaro'), segmento('auto', 'Auto')))
     ),
     h('section', { class: 'gruppo' },
-      h('h3', {}, 'Le tue categorie'),
-      h('p', { class: 'nota' }, 'Quelle che scegli compaiono per prime.'),
+      h('h3', {}, 'Le tue notizie'),
+      h('p', { class: 'nota' }, 'Le categorie che scegli compaiono per prime nel menu in alto.'),
       h('div', { class: 'pillole' }, pillole),
       h('div', { class: 'riga' }, h('span', { id: 'et-altri' }, 'Nascondi notizie di altri comuni', h('small', {}, 'Mostra solo le notizie su Aprilia')), interruttore)
+    ),
+    gruppoInstalla(ctx),
+    h('section', { class: 'gruppo' },
+      h('h3', {}, 'Come funziona'),
+      h('p', { class: 'nota' }, h('strong', {}, 'Top: '), 'le 10 notizie più importanti del momento. ', h('strong', {}, 'Altre schede: '), 'le 20 più recenti di quella categoria.'),
+      h('p', { class: 'nota' }, h('strong', {}, "Ultim'ora: "), "la striscia in Home mostra le 6 notizie più recenti su Aprilia, dalla più nuova. Quando ne arrivano di nuove, le più vecchie escono."),
+      h('p', { class: 'nota' }, h('strong', {}, 'Quanto restano: '), 'le notizie più vecchie di 7 giorni escono dalle schede e dalla ricerca. In archivio restano 30 giorni (serve a riconoscere le notizie già viste), poi vengono cancellate.')
     ),
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Account'),
       h('p', { class: 'nota' }, 'L\'accesso con Google (facoltativo) arriverà in un prossimo aggiornamento: servirà solo a ritrovare preferenze e notizie salvate su un altro telefono.')
     ),
     h('section', { class: 'gruppo' },
-      h('h3', {}, 'Quante notizie vedi'),
-      h('p', { class: 'nota' }, 'La scheda Top mostra le 10 notizie più importanti del momento. Ogni altra scheda (Cronaca, Politica, Sport...) mostra le 20 più recenti. Le notizie più vecchie di 7 giorni escono dalle schede e dalla ricerca. Restano in archivio per 30 giorni (serve a riconoscere le notizie già viste) e poi vengono cancellate.')
-    ),
-    h('section', { class: 'gruppo' },
-      h('h3', {}, "Come funziona l'Ultim'ora"),
-      h('p', { class: 'nota' }, "La striscia sopra le schede mostra le 6 notizie più recenti su Aprilia, di qualsiasi categoria, dalla più nuova alla più vecchia. A ogni aggiornamento si prendono le 6 più recenti: se non ne arrivano di nuove la lista resta com'è, e man mano che ne arrivano le più vecchie escono. Le notizie che parlano solo di altri comuni non entrano. Tocca un titolo per leggerla."),
+      h('h3', {}, 'Versione e aggiornamento'),
+      h('div', { class: 'riga' }, h('span', {}, 'Versione installata'), h('strong', {}, VERSIONE_APP)),
+      ctx.dati.aggiornato && h('div', { class: 'riga' }, h('span', {}, 'Notizie aggiornate'), h('strong', {}, tempoFa(ctx.dati.aggiornato))),
+      h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: (e) => riscaricaApp(e.currentTarget) }, "Riscarica l'app da capo"),
+      h('p', { class: 'nota' }, 'Se qualcosa non va o l\'app sembra vecchia, tocca il pulsante: cancella le copie salvate e riscarica tutto. Preferenze e notizie salvate restano.')
     ),
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Informazioni'),
-      h('p', { class: 'nota' }, 'Aprilia Live raccoglie i titoli, i sottotitoli e le immagini di anteprima dei siti di notizie locali e ti porta sempre all\'articolo originale. Gli articoli appartengono ai rispettivi giornali.'),
-      h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: (e) => riscaricaApp(e.currentTarget) }, "Riscarica l'app da capo"),
-      h('p', { class: 'nota' }, `Versione ${VERSIONE_APP}`, ctx.dati.aggiornato && ` · notizie aggiornate ${tempoFa(ctx.dati.aggiornato)}`)
+      h('p', { class: 'nota' }, 'Aprilia Live raccoglie i titoli, i sottotitoli e le immagini di anteprima dei siti di notizie locali e ti porta sempre all\'articolo originale. Gli articoli appartengono ai rispettivi giornali.')
     )
   ];
 }

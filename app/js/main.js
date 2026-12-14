@@ -60,7 +60,9 @@ function disegnaUltimaOra() {
   };
   const etichetta = (x) => parti(x).filter(Boolean).join(' · ');
   const firma = JSON.stringify(elenco.map((x) => [x.titolo, x.link, etichetta(x)]));
-  if (firma === firmaUltimaOra && box.isConnected) return;
+  // la striscia si vede solo nella Home
+  if (ctx.vista !== 'home') { box.hidden = true; return; }
+  if (firma === firmaUltimaOra && box.isConnected && box.childElementCount) { box.hidden = false; return; }
   firmaUltimaOra = firma;
   if (!elenco.length) { box.hidden = true; box.replaceChildren(); return; }
   const serie = (nascosta) => h('span', { class: 'serie', 'aria-hidden': nascosta ? 'true' : null },
@@ -162,15 +164,17 @@ async function caricaNotizie({ conAvviso = false } = {}) {
   }
 }
 
-document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => vai(b.dataset.vista)));
-$('btn-cerca').addEventListener('click', () => vai('cerca'));
-// Toccando "Aprilia Live" si torna alla Home, scheda Top, in cima alla lista
-$('logo').addEventListener('click', () => {
+// Il tasto Home in basso e il titolo portano alla scheda Top, in cima, da qualsiasi schermata.
+function vaiAllaHomeTop() {
   ctx.categoria = 'top';
   ctx.ricerca = '';
   vai('home');
   $('schede').scrollLeft = 0;
-});
+}
+document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => (b.dataset.vista === 'home' ? vaiAllaHomeTop() : vai(b.dataset.vista))));
+$('btn-cerca').addEventListener('click', () => vai('cerca'));
+// Toccando "Aprilia Live" si torna alla Home, scheda Top, in cima alla lista
+$('logo').addEventListener('click', vaiAllaHomeTop);
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applicaTema);
 document.addEventListener('al-installabile', () => { if (ctx.vista === 'impostazioni') disegna(); });
 
