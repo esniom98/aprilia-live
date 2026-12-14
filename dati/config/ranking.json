@@ -1,0 +1,16 @@
+{
+  "mezzaVitaOre": 12,
+  "bonusPerFonteInPiu": 1.5,
+  "bonusEvidenza": 5,
+  "sogliaSimilarita": 0.5,
+  "finestraRaggruppamentoOre": 48,
+  "giorniArchivio": 30,
+  "giorniInFeed": 7,
+  "ultimora": {
+    "fontiMinime": 3,
+    "finestraFontiOre": 1,
+    "durataOre": 3,
+    "maxEtaParoleOre": 2,
+    "parole": ["ultim'ora", "ultimora", "allerta", "evacuazione", "evacuat", "esplosione", "crollo", "strada chiusa", "chiusa la", "incendio", "terremoto", "alluvione", "allagament", "blackout", "sparatoria", "grave incidente"]
+  }
+}

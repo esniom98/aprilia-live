@@ -1,0 +1,270 @@
+# App notizie di Aprilia: documento di progetto
+
+> Documento principale del progetto: linee guida, architettura e passi di implementazione.
+> Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
+> Ultimo aggiornamento: 14 dicembre 2026 (raccoglitore di notizie scritto e provato con dati di esempio).
+> Repository: https://github.com/esniom98/aprilia-live
+
+---
+
+## 1. Cosa facciamo, in breve
+
+Un'app gratuita che raccoglie in un solo posto le notizie su Aprilia (LT) prese dai siti locali scelti dall'admin (Simone).
+
+- **Android**: file APK scaricabile da un sito gratuito (niente Play Store).
+- **iPhone/iPad**: versione web installabile ("Aggiungi a schermata Home"), detta PWA. Si usa come un'app, con la sua icona.
+- **Tutto gratuito**, senza dominio proprio, senza pubblicità.
+- **Lingua**: italiano.
+
+## 2. Decisioni già prese
+
+| Tema | Decisione |
+|---|---|
+| Distribuzione Android | APK scaricabile da una pagina su GitHub Pages (gratis, indirizzo tipo `nomeutente.github.io/nome-app`) |
+| Distribuzione iOS | PWA aggiungibile alla Home dal sito |
+| Contenuto mostrato | Solo immagine (se c'è), titolo, sottotitolo e link all'articolo originale |
+| Apertura articolo | Dentro l'app, con barra in alto: "chiudi" e "apri nel browser" |
+| Aggiornamento notizie | Ogni 15 minuti (:00, :15, :30, :45) da un raccoglitore gratuito (GitHub Actions) |
+| Categorie e ranking | Automatici, stile Google News (una notizia ripresa da più siti sale); correzione manuale dall'admin |
+| Ultim'ora | Striscia scorrevole che compare solo quando c'è una notizia urgente |
+| Accesso | Facoltativo con Google, solo per salvare preferenze e notizie |
+| Statistiche | Conteggio anonimo degli utenti attivi |
+| Funzioni extra | Ricerca, modalità scura, categorie preferite, notizie salvate |
+| Pubblicità | Nessuna |
+| Aggiornamenti app | Finestra obbligatoria con messaggio personalizzabile dall'admin |
+| Pannello admin | Pagina web semplice: siti, correzione categorie, messaggio di aggiornamento, ultim'ora manuale |
+
+Scelte di Simone (14 dicembre): nome **"Aprilia Live"** (sottotitolo "News" nel logo, nome completo "Aprilia Live News" dentro l'app) e stile **ibrido C + D** (blu notte e schede di D, verde lime e numeri di C, modalità scura principale e chiara). Bozza nella pagina delle proposte (sezione 12). Da confermare: logo definitivo, categorie in più, siti.
+
+## 3. Categorie
+
+Categorie base: **Homepage** (le più importanti), **Cronaca**, **Politica**, **Sport**, **Ambiente**, **Eventi**.
+
+Categorie in più, **approvate da Simone** (le potrà modificare dal pannello admin: aggiungere, togliere, rinominare):
+
+- **Viabilità e trasporti** (strade chiuse, lavori, treni, bus)
+- **Scuola**
+- **Cultura** (libri, teatro, mostre)
+- **Economia e lavoro** (negozi, aziende, offerte di lavoro)
+- **Salute**
+- **Annunci utili** (avvisi del Comune, scadenze, servizi)
+
+## 4. Come funziona, dall'esterno
+
+```
+ Siti locali (RSS o pagine web)
+          │   ogni 15 minuti
+          ▼
+ Raccoglitore (GitHub Actions, gratis)
+   - legge le notizie nuove
+   - toglie i doppioni
+   - assegna la categoria
+   - calcola il punteggio per la homepage
+   - riconosce l'ultim'ora
+          │   scrive file JSON
+          ▼
+ Sito gratuito (GitHub Pages)
+   - notizie.json, categorie, versione app
+   - pagina di download APK
+   - versione PWA per iPhone
+   - pannello admin
+          │
+          ▼
+ App Android (APK) e PWA iPhone
+   - leggono i file JSON
+   - mostrano lista, categorie, ricerca
+   - aprono l'articolo originale
+
+ Firebase (piano gratuito "Spark")
+   - accesso con Google (facoltativo)
+   - preferenze e notizie salvate
+   - conteggio anonimo utenti attivi
+```
+
+## 5. Architettura tecnica
+
+### 5.1 Un solo codice per Android e iPhone
+L'app si scrive **una volta sola** come app web (HTML, CSS, JavaScript, con un framework leggero come Svelte o Vue).
+
+- Per **iPhone** si pubblica così com'è come PWA su GitHub Pages.
+- Per **Android** la stessa app viene "impacchettata" in un APK con **Capacitor** (strumento gratuito).
+
+Vantaggio: ogni modifica vale per entrambe le versioni.
+
+### 5.2 Apertura dell'articolo dentro l'app
+- **Android**: si usa il plugin Capacitor "Browser", che apre la pagina in una finestra di Chrome dentro l'app, con una barra in alto già pronta: **X** per chiudere e menu per aprire nel browser.
+- **iPhone (PWA)**: l'articolo si apre nella finestra Safari interna, con il tasto **Fine** per tornare all'app.
+
+Non si usa un `iframe` perché molti siti lo bloccano.
+
+### 5.3 Raccoglitore delle notizie (GitHub Actions)
+- Un programma (Node.js) gira ogni 15 minuti con un'operazione pianificata (`cron: "0,15,30,45 * * * *"`).
+- Per ogni sito: prova prima il feed RSS (quasi tutti i siti WordPress lo hanno, di solito su `/feed/`); se manca, legge la pagina e prende titolo, sottotitolo e immagine con regole scritte per quel sito.
+- Salva solo: titolo, sottotitolo breve, link, link dell'immagine, fonte, data, categoria, punteggio.
+- Tiene in archivio le notizie degli ultimi 30 giorni (per la ricerca); le più vecchie si cancellano.
+- Il risultato va in file JSON pubblicati su GitHub Pages.
+
+**Nota importante:** GitHub non garantisce l'orario esatto delle operazioni pianificate. Nelle ore di traffico possono partire con qualche minuto di ritardo. Per un'app di notizie locali va bene.
+
+### 5.4 Categorizzazione automatica
+In ordine:
+1. **Categoria del sito**: molti feed indicano già la sezione (es. "Sport"); si traduce nelle nostre categorie.
+2. **Parole chiave**: elenchi modificabili dall'admin (es. Sport: calcio, partita, Aprilia Racing, campionato...; Cronaca: carabinieri, incidente, arresto, furto...).
+3. **Correzione manuale**: dal pannello admin si può spostare una notizia in un'altra categoria. La correzione vince sempre.
+
+In futuro si potrà aggiungere un sistema più "intelligente" se le regole non bastano.
+
+### 5.4 bis File prodotti dal raccoglitore (cartella `dati/`)
+- `notizie.json`: quello che legge l'app. Elenco di storie (ultimi 7 giorni) in ordine di punteggio, con categoria, immagine, titolo, sottotitolo, link, `altreFonti` (gli altri siti che ne parlano) e l'eventuale `ultimora`.
+- `archivio.json`: tutte le notizie degli ultimi 30 giorni (serve per la ricerca e per non perdere nulla tra un giro e l'altro).
+- `stato.json`: per ogni sito, ultimo controllo riuscito ed eventuale errore (lo mostrerà il pannello admin).
+- `config/`: impostazioni modificabili senza toccare il codice: `siti.json`, `categorie.json`, `ranking.json`, `correzioni.json`.
+
+Due titoli sono considerati la stessa storia se hanno abbastanza parole in comune (almeno metà delle parole, o almeno 3 parole in comune su un titolo più corto) e sono usciti a meno di 48 ore di distanza.
+
+Punteggio homepage = (1 + 1,5 per ogni sito in più che ne parla) × (dimezza ogni 12 ore) + 5 se messa in evidenza dall'admin. Tutti i numeri stanno in `dati/config/ranking.json`.
+
+### 5.5 Ranking della homepage (stile Google News)
+- Le notizie con titoli molto simili da siti diversi si **raggruppano** in un'unica storia.
+- Punteggio = **quanti siti ne parlano** × **quanto è recente** (una notizia perde punti con le ore) + bonus se l'admin la mette "in evidenza".
+- In homepage: la storia con il punteggio più alto in grande, poi le altre in lista. Sotto ogni storia raggruppata si vede "Ne parlano anche: ...".
+
+### 5.6 Ultim'ora
+La striscia scorrevole compare **solo** se:
+- una storia è ripresa da almeno 3 siti nell'ultima ora, oppure
+- il titolo contiene parole urgenti (incendio, allerta, strada chiusa, evacuazione...) ed è di meno di 2 ore, oppure
+- l'admin la attiva a mano.
+
+Sparisce da sola dopo 3 ore, o prima se l'admin la toglie.
+
+### 5.7 Accesso, preferenze e statistiche (Firebase gratuito)
+- **Senza accesso** l'app funziona tutta: preferenze e notizie salvate restano sul telefono.
+- **Con accesso Google** (facoltativo): preferenze e notizie salvate si ritrovano anche cambiando telefono.
+- **Utenti attivi**: ogni app genera un codice casuale anonimo e, una volta al giorno, segnala "sono attiva". Nessun nome, nessuna email. L'admin vede quanti utenti attivi ci sono al giorno, alla settimana e al mese.
+
+### 5.8 Pannello admin
+Una pagina web su GitHub Pages, accessibile solo a Simone (accesso con il suo account GitHub). Permette di:
+- aggiungere, togliere o mettere in pausa un sito;
+- correggere la categoria di una notizia, metterla in evidenza o nasconderla;
+- aggiungere, togliere o rinominare le categorie e modificarne le parole chiave;
+- attivare o togliere un'ultim'ora manuale;
+- scrivere il messaggio della finestra di aggiornamento e decidere se è obbligatoria;
+- vedere gli utenti attivi e lo stato di ogni sito (ultimo controllo riuscito o errore).
+
+Ogni modifica viene salvata come file nel repository, così resta lo storico e si può tornare indietro.
+
+## 6. Aggiornamenti dell'app: cosa succede in concreto
+
+### 6.1 Su Android (APK)
+1. Simone pubblica una nuova versione: il nuovo APK va sulla pagina di download e il file `versione.json` viene aggiornato con numero di versione e messaggio (dal pannello admin).
+2. Quando l'utente apre l'app, l'app controlla `versione.json`.
+3. Se la sua versione è vecchia, compare una **finestra che copre l'app**, con il messaggio scritto dall'admin (es. "Nuova versione 1.3: ricerca più veloce") e il tasto **Aggiorna ora**.
+4. Il tocco su **Aggiorna ora** scarica il nuovo APK dentro l'app (si vede una barra di avanzamento).
+5. Android mostra la sua schermata "Vuoi aggiornare questa app?": l'utente tocca **Aggiorna**.
+6. Solo **la prima volta**, Android chiede di consentire all'app di "installare app sconosciute": l'app spiega come fare con un messaggio semplice e porta direttamente all'interruttore giusto.
+7. Fatto: l'app si riapre aggiornata. **Preferenze e notizie salvate restano.**
+
+Se l'aggiornamento è **obbligatorio**, la finestra non si può chiudere: per continuare serve aggiornare. Se è **facoltativo**, c'è anche il tasto "Più tardi".
+
+Regola fondamentale per lo sviluppo: tutte le versioni dell'APK vanno firmate con **la stessa chiave** (un file segreto). Se la chiave si perde, gli utenti dovranno disinstallare e reinstallare l'app. La chiave va conservata in due posti sicuri.
+
+### 6.2 Su iPhone (PWA)
+Non serve fare nulla: la PWA si aggiorna da sola. Quando c'è una nuova versione, compare la finestra con il messaggio dell'admin e il tasto **Aggiorna ora**, che ricarica l'app in un secondo.
+
+### 6.3 Aggiornamenti delle notizie
+Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 minuti. L'aggiornamento dell'app serve solo per nuove funzioni o correzioni di errori.
+
+## 7. Sito di download gratuito
+
+- **GitHub Pages**: gratis, nessun dominio da comprare. Indirizzo tipo `simone.github.io/aprilia-oggi`.
+- Pagina semplice con: logo, due righe di presentazione, tasto **Scarica per Android**, istruzioni con immagini per installare l'APK, istruzioni per iPhone ("Condividi → Aggiungi a schermata Home"), informativa privacy.
+- Per avere GitHub Pages gratis e le operazioni ogni 15 minuti senza limiti, il repository deve essere **pubblico**. Il codice sarà visibile a tutti; le chiavi segrete (firma APK, accessi) restano nascoste nei "Secrets" di GitHub.
+
+## 8. Rischi e come li gestiamo
+
+| Rischio | Cosa vuol dire | Come lo gestiamo |
+|---|---|---|
+| **Diritto d'autore** | Gli articoli appartengono ai siti. La legge italiana (diritto degli editori, art. 43-bis legge 633/1941) tutela anche gli estratti oltre i "brevissimi". | Mostriamo solo titolo, sottotitolo breve e immagine di anteprima con il nome del sito, e mandiamo sempre l'utente al sito originale (che così riceve le visite). Consigliato: **scrivere ai siti** per avvisarli e chiedere il permesso. Se un sito chiede di essere tolto, si toglie subito dal pannello admin. |
+| **Immagini** | Anche le foto hanno diritti. | Non le copiamo: le mostriamo caricandole dal sito originale. Se un sito non vuole, si mostra solo il testo. |
+| **Siti senza feed RSS** | Bisogna leggere la pagina, e se il sito cambia grafica la lettura si rompe. | Regole separate per ogni sito; il pannello admin segnala in rosso il sito che non dà notizie da più di un giorno. |
+| **Siti che bloccano la lettura** | Alcuni siti bloccano i programmi automatici o lo vietano nel file `robots.txt`. | Rispettiamo `robots.txt` e leggiamo con calma (una volta ogni 15 minuti). Se un sito blocca, lo si contatta o lo si toglie. |
+| **Orari non precisi** | GitHub può ritardare il raccoglitore di qualche minuto. | Accettabile. In caso serva più precisione, si può usare Cloudflare Workers (anch'esso gratis). |
+| **Storico GitHub che cresce** | Il raccoglitore salva i dati con un salvataggio (commit) ogni volta che c'è una novità: circa 50-90 al giorno. Il repository pesa poco ma la cronologia diventa lunga. | Si può passare più avanti a un ramo `dati` ripulito periodicamente. Non è urgente. |
+| **Raccoglitore fermo** | GitHub ferma le operazioni pianificate di un repository pubblico dopo 60 giorni senza attività. | Il raccoglitore salva i dati nel repository a ogni giro, quindi c'è sempre attività. Il pannello admin mostra l'ora dell'ultimo aggiornamento. |
+| **Installazione APK** | Android avvisa che l'app "non viene dal Play Store" e alcuni utenti si spaventano. | Istruzioni chiare con immagini sul sito di download. |
+| **Perdita della chiave di firma** | Senza chiave non si possono pubblicare aggiornamenti installabili sopra. | Copia di sicurezza in due posti. |
+| **Nome "Aprilia"** | "Aprilia" è anche un marchio registrato di moto. Usarlo per il nome della città è normale, ma il logo non deve ricordare quello delle moto. | Logo con elementi della città (es. stemma stilizzato, colori propri), mai simile al marchio delle moto. Prima della scelta finale: controllo veloce che il nome non sia già usato da un'altra app o sito. |
+| **Privacy (GDPR)** | Accesso Google e statistiche toccano dati personali. | Statistiche anonime, nessun dato venduto, informativa privacy semplice sul sito e nell'app, tasto per cancellare il proprio account. |
+| **Limiti gratuiti di Firebase** | Il piano gratuito ha dei limiti giornalieri. | Per una città di circa 75.000 abitanti i limiti bastano largamente; le notizie non passano da Firebase ma dai file su GitHub Pages. |
+
+## 9. Passi di implementazione
+
+**Fase 0: scelte (in corso)**
+1. Simone sceglie lo stile grafico tra le 3 proposte.
+2. Simone sceglie il nome e il logo tra le 5 proposte.
+3. Simone conferma l'elenco dei siti e le categorie in più.
+
+**Fase 1: preparazione**
+4. Creare il repository pubblico su GitHub (Simone dà l'accesso).
+5. Attivare GitHub Pages.
+6. Creare il progetto Firebase gratuito.
+
+**Fase 2: raccoglitore notizie** (fatta in prova, da verificare con i siti veri)
+7. ✅ Lettura di feed RSS e Atom (`raccoglitore/src/rss.mjs`); rispetto di `robots.txt`; un sito che non risponde non blocca gli altri.
+8. ✅ Raggruppamento dei doppioni, categorie, punteggio homepage, ultim'ora (`categorie.mjs`, `raggruppa.mjs`, `classifica.mjs`).
+9. ✅ Operazione ogni 15 minuti scritta (`.github/workflows/raccogli.yml`), da attivare dopo il caricamento su GitHub.
+10. ⏳ Verifica dei feed reali dei 7 siti (da fare dal primo giro su GitHub: da qui la rete è bloccata). Per i siti senza feed funzionante: regole di lettura della pagina, sito per sito.
+
+**Fase 3: app**
+11. Schermate nello stile scelto: homepage, categorie, ricerca, notizie salvate, impostazioni (modalità scura, categorie preferite).
+12. Apertura articolo con barra in alto.
+13. Accesso Google facoltativo e conteggio anonimo utenti attivi.
+14. Finestra di aggiornamento obbligatoria.
+
+**Fase 4: pannello admin**
+15. Gestione siti, categorie, parole chiave, ultim'ora, messaggio di aggiornamento, statistiche.
+
+**Fase 5: pubblicazione**
+16. Creazione APK firmato con Capacitor e copia di sicurezza della chiave.
+17. Pagina di download, istruzioni, informativa privacy.
+18. Prova con pochi utenti (amici, famiglia), correzioni.
+19. Uscita pubblica.
+
+## 10. Linee guida per lo sviluppo
+
+- Codice semplice e commentato in italiano.
+- Cartelle chiare: `app/` (app), `raccoglitore/` (lettura notizie), `admin/` (pannello), `sito/` (pagina di download), `dati/` (JSON generati e `dati/config/` con le impostazioni), `docs/` (documenti), `.github/workflows/` (operazioni automatiche).
+- Niente file inutili o doppioni.
+- Ogni modifica ai file si accompagna all'aggiornamento di questo documento.
+- Testi dell'app tutti in italiano, frasi brevi.
+- Accessibilità: testo leggibile (anche grande), contrasti buoni, tasti grandi almeno 44 pixel.
+- L'app deve funzionare anche con internet lento: mostra subito le ultime notizie già scaricate.
+
+## 11. Siti di partenza
+
+Sicuri (scelti da Simone):
+- aprilianews.it
+- ilcaffe.tv
+- lavocediaprilia.it
+- studio93.it
+
+Candidati trovati con la ricerca, da confermare (sezione Aprilia o notizie di provincia che nominano Aprilia):
+- latinatu.it (cronaca locale di Aprilia)
+- latinatoday.it (sezione Aprilia)
+- latinaoggi.eu (sezione Aprilia)
+- ilcorrieredilatina.it (sezione Aprilia)
+- h24notizie.com (provincia di Latina)
+- laspunta.it (sezione Aprilia)
+
+Per i siti di provincia si leggono solo le notizie con "Aprilia" nel titolo o nella sezione dedicata.
+La presenza e l'indirizzo dei feed RSS di ogni sito si verifica nel primo giro del raccoglitore (da qui non è stato possibile provarli). Altri siti si aggiungono dal pannello admin.
+
+## 12. Documenti collegati
+
+- **Proposte grafiche e nomi** (pagina visiva): https://claude.ai/artifact/F8Aeh4wiHe7T2RTdXR6qU2
+  - Stile A · Giornale: carta chiara, titoli con grazie, rosso.
+  - Stile B · Schede moderne: schede bianche arrotondate, foto grandi, blu (vicino a Google News).
+  - Stile C · Notte: fondo scuro, verde lime, elenco numerato.
+  - Ogni stile mostra 4 schermate: homepage, lista di una categoria, articolo aperto, finestra di aggiornamento.
+  - Secondo giro (Simone preferisce gli stili moderni B e C e il nome "Aprilia Live News"): nuovi stili D · Blu notte, E · Riquadri, F · Colori per categoria (ognuno con modalità chiara e scura) e 6 varianti del nome intorno ad "Aprilia Live News".
+  - Nomi proposti nel primo giro: Aprilia Oggi, Tutta Aprilia, Aprilia Live, Aprilia in Tasca, Aprilia Flash (ognuno con logo d'esempio). Scartato "Aprilia News" perché esiste già aprilianews.it.

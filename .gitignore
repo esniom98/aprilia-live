@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+# Chiave per firmare l'APK: MAI nel repository (va nei Secrets di GitHub)
+*.jks
+*.keystore

@@ -1,0 +1,22 @@
+{
+  "ordine": ["cronaca", "politica", "sport", "ambiente", "eventi", "viabilita", "scuola", "cultura", "economia", "salute", "annunci"],
+  "categorie": {
+    "cronaca":   { "nome": "Cronaca", "parole": ["carabinieri", "polizia", "arrest", "furto", "rapina", "incidente", "denunc", "sequestr", "indagin", "tribunale", "processo", "truffa", "spaccio", "droga", "incendio", "aggressione", "omicidio", "ferito", "morto"] },
+    "politica":  { "nome": "Politica", "parole": ["consiglio comunale", "sindaco", "giunta", "assessore", "opposizione", "maggioranza", "elezioni", "consigliere", "comune di aprilia", "regione lazio", "partito", "mozione", "bilancio comunale"] },
+    "sport":     { "nome": "Sport", "parole": ["calcio", "partita", "campionato", "serie", "squadra", "gol", "basket", "pallavolo", "volley", "torneo", "gara", "atleta", "rugby", "padel", "tennis", "ciclismo", "corsa", "vittoria", "sconfitta"] },
+    "ambiente":  { "nome": "Ambiente", "parole": ["rifiuti", "differenziata", "ambiente", "inquinamento", "discarica", "verde pubblico", "parco", "alberi", "acqua", "depuratore", "riciclo", "clima", "ecologia", "bonifica"] },
+    "eventi":    { "nome": "Eventi", "parole": ["evento", "festa", "sagra", "mercatino", "concerto", "spettacolo", "festival", "mostra", "inaugurazione", "weekend", "programma", "iniziativa", "fiera"] },
+    "viabilita": { "nome": "Viabilità", "parole": ["strada chiusa", "traffico", "viabilità", "lavori stradali", "pontina", "nettunense", "ferrovia", "treno", "autobus", "cotral", "rotatoria", "semaforo", "deviazione", "asfalto", "buche", "parcheggio"] },
+    "scuola":    { "nome": "Scuola", "parole": ["scuola", "scolastic", "studenti", "istituto", "liceo", "asilo", "nido", "mensa scolastica", "docenti", "preside", "università"] },
+    "cultura":   { "nome": "Cultura", "parole": ["libro", "biblioteca", "teatro", "museo", "cinema", "arte", "storia", "presentazione", "autore", "cultura", "poesia"] },
+    "economia":  { "nome": "Economia e lavoro", "parole": ["lavoro", "assunzioni", "azienda", "imprese", "negozio", "commercio", "sindacato", "licenziament", "occupazione", "bando", "fondi", "tasse", "tari", "imu"] },
+    "salute":    { "nome": "Salute", "parole": ["ospedale", "asl", "salute", "medico", "sanità", "vaccin", "pronto soccorso", "farmacia", "ambulatorio", "malattia", "visite"] },
+    "annunci":   { "nome": "Annunci utili", "parole": ["avviso", "scadenza", "comunicazione ai cittadini", "orari", "sospensione", "interruzione", "sportello", "anagrafe", "certificat"] }
+  },
+  "traduzioneSezioniSito": {
+    "cronaca": "cronaca", "cronaca nera": "cronaca", "politica": "politica", "sport": "sport", "calcio": "sport",
+    "ambiente": "ambiente", "eventi": "eventi", "cultura": "cultura", "scuola": "scuola", "economia": "economia",
+    "lavoro": "economia", "salute": "salute", "sanità": "salute", "viabilità": "viabilita", "attualità": "cronaca"
+  },
+  "predefinita": "cronaca"
+}

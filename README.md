@@ -1,0 +1,32 @@
+# Aprilia Live
+
+App gratuita con le notizie della città di Aprilia (LT), raccolte dai siti locali.
+Android (APK) e iPhone (app web installabile). Italiano, senza pubblicità.
+
+Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
+
+## Cartelle
+
+| Cartella | Contenuto |
+|---|---|
+| `raccoglitore/` | Programma che legge i siti ogni 15 minuti, toglie i doppioni, assegna categorie e punteggio |
+| `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`) e impostazioni modificabili (`config/`) |
+| `docs/` | Documenti del progetto |
+| `.github/workflows/` | Operazioni automatiche di GitHub |
+| `app/`, `admin/`, `sito/` | (in arrivo) app, pannello admin, pagina di download |
+
+## Provare il raccoglitore
+
+```
+cd raccoglitore
+npm test                 # prove automatiche, senza internet
+node src/raccogli.mjs    # legge i siti veri e scrive dati/
+```
+Serve Node 20 o più recente. Nessuna libreria da installare.
+
+## Impostazioni (senza toccare il codice)
+
+- `dati/config/siti.json`: siti letti, con `feed` e `soloAprilia` (per i giornali di provincia)
+- `dati/config/categorie.json`: categorie e parole chiave
+- `dati/config/ranking.json`: pesi del punteggio e regole dell'ultim'ora
+- `dati/config/correzioni.json`: correzioni manuali (il pannello admin scriverà qui)

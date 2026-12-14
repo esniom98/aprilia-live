@@ -1,0 +1,40 @@
+name: Raccogli notizie
+
+# Ogni 15 minuti (:00 :15 :30 :45). GitHub può ritardare di qualche minuto nelle ore di punta.
+on:
+  schedule:
+    - cron: "0,15,30,45 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: raccogli-notizie
+  cancel-in-progress: false
+
+jobs:
+  raccogli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prova rapida del raccoglitore
+        run: npm test --prefix raccoglitore
+      - name: Leggi i siti
+        run: node raccoglitore/src/raccogli.mjs
+      - name: Salva i dati nuovi
+        run: |
+          git config user.name "aprilia-live-bot"
+          git config user.email "aprilia-live-bot@users.noreply.github.com"
+          git add dati/archivio.json dati/notizie.json dati/stato.json
+          if git diff --cached --quiet; then
+            echo "Nessuna novità."
+          else
+            git commit -m "dati: aggiornamento notizie"
+            git pull --rebase --autostash
+            git push
+          fi

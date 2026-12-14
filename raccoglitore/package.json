@@ -1,0 +1,12 @@
+{
+  "name": "aprilia-live-raccoglitore",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Legge i siti di notizie di Aprilia, toglie i doppioni, assegna categorie e punteggio.",
+  "scripts": {
+    "raccogli": "node src/raccogli.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "engines": { "node": ">=20" }
+}
