@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.21",
+  "versione": "0.1.22",
   "obbligatoria": false,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "Le notizie senza foto ora mostrano un riquadro colorato con l'icona della categoria.",
+  "messaggio": "Nuova icona dell'app: il foglio di giornale con la piazza di Aprilia. Se hai l'app nella Home e vedi ancora la vecchia icona, toglila e rimettila.",
   "apk": null
 }
