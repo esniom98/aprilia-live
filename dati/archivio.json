@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "74fcdf00e7a8",
+   "titolo": "Nettuno, il mutuo per i lavori antincendio a scuola finanzia il restyling di via della Liberazione",
+   "sottotitolo": "Ridare ordine, decoro e sicurezza a uno snodo strategico di Nettuno, tra viale Giacomo Matteotti e via della Liberazione, a due passi dal Santuario e dal mare. La Giunta comunale…",
+   "link": "https://ilcaffe.tv/articolo/269001/nettuno-il-mutuo-per-i-lavori-antincendio-a-scuola-finanzia-il-restyling-di-via-della-liberazione",
+   "immagine": null,
+   "data": "2026-12-14T12:44:39.000Z",
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica"
+  },
+  {
+   "id": "351024146590",
+   "titolo": "Gaeta, cocaina e crack sul tavolo della cucina. La Polizia di Stato arresta un uomo",
+   "sottotitolo": "Nei giorni scorsi, la Polizia di Stato di Gaeta ha tratto in arresto un uomo, classe 1987, ritenuto responsabile di detenzione di sostanze stupefacenti ai fini di spaccio.",
+   "link": "https://www.studio93.it/gaeta-cocaina-e-crack-sul-tavolo-della-cucina-la-polizia-di-stato-arresta-un-uomo",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/vkmiTiuXr0liFPY05uZEXgt9dk380dZA6SFyZfRv.jpg",
+   "data": "2026-12-14T12:35:00.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca"
+  },
+  {
    "id": "b6372ee38e59",
    "titolo": "Ardea, due tribunali sullo stesso processo per una violenza su minore: il giudice scioglie il rebus",
    "sottotitolo": "Il processo per una presunta violenza sessuale ai danni di una minorenne, che sarebbe avvenuta ad Ardea, resterà al Tribunale di Roma e non sarà trasferito a Velletri, nonostante…",
