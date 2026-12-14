@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.7",
-  "obbligatoria": false,
+  "versione": "0.1.8",
+  "obbligatoria": true,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "Quando esci da Cerca, la ricerca si svuota da sola. Tocca Aggiorna ora per averla.",
+  "messaggio": "Sotto il nome ora c'è la scritta "Aggregatore di fonti di Aprilia". Tocca Aggiorna ora per continuare. Tocca Aggiorna ora per averla.",
   "apk": null
 }
