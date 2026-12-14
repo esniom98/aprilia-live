@@ -1,6 +1,39 @@
 {
  "articoli": [
   {
+   "id": "03733596182c",
+   "titolo": "Morte di Erica Carroccia, sit-in a Roma per chiedere giustizia",
+   "sottotitolo": "Domani, martedì 15 dicembre, parenti e amici si riuniranno in un sit-in davanti alla Procura di piazzale Clodio per sollecitare l'inchiesta",
+   "link": "https://www.studio93.it/morte-di-erica-carroccia-sit-in-a-roma-per-chiedere-giustizia",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01KRJJBTNHCM8781H899YG3N8A.jpg",
+   "data": "2026-12-14T14:15:09.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "54f837efe7b6",
+   "titolo": "Fondi celebra l’Infiorata, Patrimonio Unesco",
+   "sottotitolo": "La città ha partecipato all’Infiorata nazionale diffusa promossa da Ministero della Cultura, Ministero del Turismo e UNPLI in 13 regioni italiane, per celebrare l’iscrizione della…",
+   "link": "https://www.studio93.it/fondi-celebra-linfiorata-patrimonio-unesco",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/Bxq4vRaEfgjPMEAVb0v7YxWTCdc6ZPeBihLncrXa.jpg",
+   "data": "2026-12-14T14:13:00.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cultura"
+  },
+  {
+   "id": "1ecd62d93b4b",
+   "titolo": "Presepi della Regione Lazio, vince l'Istituto Matteotti di Aprilia",
+   "sottotitolo": "Gran parte del lavoro presepiale è stato realizzato con materiale riciclato nella scuola nell’ambito della mostra dei presepi scolastici che la primaria Grazia Deledda realizza da…",
+   "link": "https://www.studio93.it/presepi-della-regione-lazio-vince-listituto-matteotti-di-aprilia",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/REIXjCWnLk749Fkjh8Xiv8NdJi8v5puCJQUCZRIx.jpg",
+   "data": "2026-12-14T14:10:05.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "scuola"
+  },
+  {
    "id": "244f14cf7776",
    "titolo": "Terracina - Minacce di morte e botte alla moglie, 45enne allontanato da casa",
    "sottotitolo": "Disposta l'applicazione del braccialetto elettronico nei confronti di un 45enne del posto, già noto alle forze dell’ordine.",
