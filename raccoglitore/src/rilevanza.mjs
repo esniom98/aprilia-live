@@ -5,11 +5,15 @@ import { normalizza } from './testo.mjs';
 
 const limita = (x, min, max) => Math.min(max, Math.max(min, x));
 
+// Una frase vale se inizia una parola del testo ("arrest" trova "arrestato"). Con $ in fondo vale solo come parola intera
+// ("dia$" non trova "diabete"). Con ^ davanti vale solo all'inizio del titolo.
 function trova(testo, frase) {
   const inizio = frase.startsWith('^');
-  const f = normalizza(inizio ? frase.slice(1) : frase);
+  const intera = frase.endsWith('$');
+  const f = normalizza(frase.slice(inizio ? 1 : 0, intera ? -1 : undefined));
   if (!f) return false;
-  return inizio ? testo.startsWith(` ${f} `) || testo.startsWith(` ${f}`) : testo.includes(` ${f}`);
+  if (inizio) return intera ? testo.startsWith(` ${f} `) : testo.startsWith(` ${f}`);
+  return intera ? testo.includes(` ${f} `) : testo.includes(` ${f}`);
 }
 
 /**
@@ -48,7 +52,10 @@ export function calcolaRilevanza(notizia, categoria, cfg) {
   const motivi = [];
   for (const [nome, gruppo] of Object.entries(cfg.gruppi)) {
     const trovate = [];
+    const intero = `${titolo} ${sotto}`;
     for (const frase of gruppo.frasi) {
+      // contesti che annullano la frase (es. "operazione sconti" non è un'operazione di polizia)
+      if (gruppo.escludi?.[frase]?.some((x) => trova(intero, x))) continue;
       const nelTitolo = trova(titolo, frase);
       const nelSotto = !nelTitolo && trova(sotto, frase);
       if (nelTitolo) trovate.push({ frase, valore: gruppo.peso * cfg.pesoTitolo });
@@ -56,7 +63,14 @@ export function calcolaRilevanza(notizia, categoria, cfg) {
     }
     // di ogni gruppo contano solo le parole più forti
     trovate.sort((a, b) => Math.abs(b.valore) - Math.abs(a.valore));
-    for (const t of trovate.slice(0, cfg.maxParoleGruppo)) {
+    // niente doppioni: "arrest" e "arrestato" sono la stessa cosa, contano una volta sola
+    const distinte = [];
+    for (const t of trovate) {
+      const n = normalizza(t.frase.replace(/^\^|\$$/g, ''));
+      if (distinte.some((d) => d.n.startsWith(n) || n.startsWith(d.n))) continue;
+      distinte.push({ ...t, n });
+    }
+    for (const t of distinte.slice(0, cfg.maxParoleGruppo)) {
       punti += t.valore;
       motivi.push(`${nome}: ${t.frase} (${t.valore > 0 ? '+' : ''}${t.valore})`);
     }

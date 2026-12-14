@@ -269,3 +269,59 @@ test('rilevanza: politica importante, forze dell\'ordine ed eventi grandi stanno
     for (const piccolo of ['mercatino', 'laboratorio', 'passeggiata']) assert.ok(p(grande) < p(piccolo), `${grande} sopra ${piccolo}`);
   }
 });
+
+// ---- Vocabolario ampio: forze dell'ordine, fatti gravi, politica importante; e falsi positivi ----
+const punteggio = (titolo, sottotitolo = '', cat = 'cronaca') => calcolaRilevanza({ titolo, sottotitolo }, cat, rilevanzaCfg).moltiplicatore;
+const neutro = punteggio('Aprilia, una giornata in città');
+
+test('vocabolario: forze dell\'ordine e operazioni pesano molto', () => {
+  for (const t of [
+    'Aprilia, blitz della polizia di Stato in un appartamento', 'Aprilia, i carabinieri arrestano un 30enne', 'Operazione della guardia di finanza ad Aprilia: sequestrati 2 milioni',
+    'Aprilia, perquisizioni della squadra mobile', 'Aprilia, la Dda dispone sequestri e confische', 'Aprilia, controlli dei Nas in un ristorante: sanzioni',
+    'Aprilia, la polizia locale ferma due uomini', 'Aprilia, misure cautelari per quattro persone', 'Aprilia, interdittiva antimafia a una ditta', 'Aprilia, Daspo urbano a tre giovani',
+    'Aprilia, posti di blocco dei carabinieri sulla Pontina', 'Aprilia, il gip convalida il fermo', 'Aprilia, la Procura indaga sull\'incendio'
+  ]) assert.ok(punteggio(t) >= 2.5, t);
+});
+
+test('vocabolario: fatti molto gravi pesano molto', () => {
+  for (const t of [
+    'Aprilia, incidente mortale sulla Nettunense: un morto', 'Aprilia, grave incidente stradale: tre feriti', 'Aprilia, operaio morto sul lavoro', 'Aprilia, strage sfiorata: sparatoria in strada',
+    'Aprilia, uomo accoltellato in piazza', 'Aprilia, violenza sessuale su una minorenne', 'Aprilia, femminicidio: uccisa dall\'ex', 'Aprilia, ragazzo annegato in mare',
+    'Aprilia, esplosione in un capannone', 'Aprilia, crollo di un palazzo: dispersi', 'Aprilia, overdose: giovane in coma', 'Aprilia, suicidio di un detenuto', 'Aprilia, rapina in banca: ostaggi'
+  ]) assert.ok(punteggio(t) >= 2.5, t);
+});
+
+test('vocabolario: politica importante pesa molto', () => {
+  for (const t of [
+    'Aprilia, il sindaco si dimette', 'Aprilia, mozione di sfiducia al sindaco', 'Aprilia, il Comune verso il commissariamento', 'Aprilia, scioglimento del consiglio comunale',
+    'Aprilia, elezioni comunali: ballottaggio il 22', 'Aprilia, dissesto finanziario: piano di rientro', 'Aprilia, la Corte dei conti boccia il bilancio', 'Aprilia, ricorso al Tar contro la giunta',
+    'Aprilia, il prefetto nomina il commissario', 'Aprilia, crisi di maggioranza in consiglio comunale', 'Aprilia, indagato un assessore: inchiesta sul Comune'
+  ]) assert.ok(punteggio(t) >= 2.5, t);
+});
+
+test('falsi positivi: senso metaforico, commerciale o parola dentro un\'altra parola NON alzano il punteggio', () => {
+  for (const t of [
+    'Aprilia, operazione sconti di Natale nei negozi', 'Aprilia, incidente diplomatico tra due associazioni', 'Aprilia, crollo dei prezzi dei regali', 'Aprilia, salto mortale per la ginnasta',
+    'Aprilia, esplosione di colori alla sfilata', 'Aprilia, controlli gratuiti dell\'udito in farmacia', 'Aprilia, giornata contro il diabete', 'Aprilia, nuove tariffe per le bollette',
+    'Aprilia, operazione al ginocchio per il capitano', 'Aprilia, la maggioranza dei commercianti è soddisfatta', 'Aprilia, commissario tecnico in visita alla scuola calcio',
+    'Aprilia, elezioni del consiglio d\'istituto', 'Aprilia, strage di prezzi al mercato', 'Aprilia, il governo del gioco: torneo di scacchi'
+  ]) assert.ok(punteggio(t) < 2.5, `${t} -> ${punteggio(t)}`);
+});
+
+test('falsi positivi: "arrest" e "arrestato" contano una sola volta', () => {
+  const uno = calcolaRilevanza({ titolo: 'Aprilia, arrestato un uomo', sottotitolo: '' }, 'cronaca', rilevanzaCfg);
+  assert.equal(uno.motivi.filter((m) => m.startsWith('operazioniForzeOrdine')).length, 1);
+});
+
+test('Top reale: il lavoro delle forze dell\'ordine e i fatti gravi stanno sopra a eventi e curiosità, la politica importante anche', () => {
+  const storie = classifica([
+    art('Aprilia, il sindaco si dimette: crisi di maggioranza', 'a', 6, 'politica'),
+    art('Aprilia, incidente mortale sulla Pontina: un morto', 'b', 5),
+    art('Aprilia, blitz dei carabinieri: 5 arresti', 'c', 4),
+    art('Aprilia, concerto di Natale in piazza', 'd', 1, 'eventi'),
+    art('Aprilia, nuovo negozio: sconti e regali', 'e', 0.5, 'eventi'),
+    art('Aprilia, ecco come sarà il meteo del weekend', 'f', 0.5, 'ambiente')
+  ]);
+  assert.deepEqual(storie.slice(0, 3).map((s) => s.titolo.split(',')[1].trim().split(' ')[0]).sort(), ['blitz', 'il', 'incidente'].sort());
+  assert.ok(posizione(storie, 'negozio') >= 4 && posizione(storie, 'meteo') >= 3);
+});

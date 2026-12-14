@@ -30,91 +30,401 @@
       "peso": 4,
       "frasi": [
         "allerta",
+        "allarme",
         "evacuazion",
         "evacuat",
         "esplosion",
+        "esplode",
         "crollo",
+        "crollat",
         "alluvione",
         "allagament",
+        "esondazione",
         "terremoto",
+        "sisma",
+        "scossa di terremoto",
         "incendio",
+        "incendi$",
+        "rogo",
+        "fiamme",
         "blackout",
         "emergenza",
         "sparatoria",
+        "spari$",
         "stato di calamità",
+        "calamità",
         "non potabile",
         "acqua contaminata",
-        "ordinanza urgente"
-      ]
+        "contaminazione",
+        "ordinanza urgente",
+        "frana",
+        "smottamento",
+        "maltempo",
+        "bomba d'acqua",
+        "tromba d'aria",
+        "tornado",
+        "nubifragio",
+        "fuga di gas",
+        "amianto",
+        "bomba",
+        "ordigno",
+        "allerta meteo",
+        "protezione civile",
+        "stato di emergenza"
+      ],
+      "escludi": {
+        "crollo": [
+          "crollo dei prezzi",
+          "crollo delle vendite",
+          "crollo dei consumi",
+          "crollo in borsa",
+          "crollo delle iscrizioni",
+          "crollo delle nascite",
+          "crollo demografico",
+          "crollo dei contagi",
+          "crollo dei ricavi",
+          "crollo dei fatturati"
+        ],
+        "esplosion": [
+          "esplosione di colori",
+          "esplosione di gioia",
+          "esplosione di sapori",
+          "esplosione di energia",
+          "esplosione di vita",
+          "esplosione di talento"
+        ],
+        "allarme": [
+          "allarme rientrato",
+          "allarme sveglia"
+        ],
+        "fiamme": [
+          "fiamme gialle"
+        ],
+        "bomba": [
+          "bomba di gol",
+          "bomba di calore",
+          "bomba calorica"
+        ],
+        "rogo": [
+          "rogo della vecchia",
+          "falò"
+        ]
+      }
     },
     "gravitaPersone": {
-      "peso": 4,
+      "peso": 5,
       "frasi": [
-        "morto",
-        "morti",
-        "muore",
-        "mortale",
-        "deceduto",
-        "vittima",
-        "grave incidente",
-        "incidente mortale",
-        "in coma",
-        "gravissim",
-        "investito",
-        "ferito grave",
-        "feriti",
-        "disperso",
-        "scomparsa",
+        "strage",
+        "stragi",
+        "carneficina",
+        "tragedia",
+        "tragico",
+        "tragica",
+        "dramma",
+        "drammatic",
         "omicidio",
+        "omicida",
+        "femminicidio",
+        "uccide",
+        "uccisa",
+        "ucciso",
+        "ammazzat",
+        "morto$",
+        "morta$",
+        "morti$",
+        "morte$",
+        "muore",
+        "muoiono",
+        "mortale",
+        "mortali",
+        "deceduto",
+        "deceduta",
+        "decesso$",
+        "decessi$",
+        "vittima$",
+        "vittime$",
+        "cadavere",
+        "salma",
+        "trovato morto",
+        "trovata morta",
+        "annegat",
+        "affogat",
+        "suicidio",
+        "suicida",
+        "si toglie la vita",
+        "overdose",
+        "in coma",
+        "coma$",
+        "fin di vita",
+        "gravissim",
+        "grave$",
+        "gravi$",
+        "ferito grave",
+        "feriti gravi",
+        "ferita grave",
         "accoltellat",
-        "ucciso"
-      ]
+        "coltellata",
+        "investit",
+        "travolt",
+        "sbalzat",
+        "dispersi",
+        "disperso",
+        "scomparso",
+        "scomparsa",
+        "scomparsi",
+        "rapimento",
+        "rapito",
+        "sequestro di persona",
+        "violenza sessuale",
+        "stupro",
+        "violentata",
+        "molestie",
+        "pedofil",
+        "abusi sui minori",
+        "abusi sessuali",
+        "codice rosso",
+        "elisoccorso",
+        "rianimazione",
+        "trasportato in ospedale",
+        "in ospedale",
+        "ricoverat",
+        "infortunio sul lavoro",
+        "morto sul lavoro"
+      ],
+      "escludi": {
+        "morte$": [
+          "morte apparente"
+        ],
+        "mortale": [
+          "salto mortale",
+          "salti mortali"
+        ],
+        "grave$": [
+          "niente di grave",
+          "nulla di grave",
+          "non è grave",
+          "non grave"
+        ],
+        "gravi$": [
+          "niente di grave"
+        ],
+        "dramma": [
+          "dramma teatrale",
+          "dramma musicale",
+          "dramma in due atti",
+          "dramma in tre atti",
+          "dramma shakespeariano"
+        ],
+        "drammatic": [
+          "drammatica sfida"
+        ],
+        "tragedia": [
+          "tragedia greca",
+          "tragedia teatrale",
+          "tragedia di shakespeare",
+          "la tragedia di "
+        ],
+        "scomparsa": [
+          "scomparsa dei",
+          "scomparsa del"
+        ],
+        "in ospedale": [
+          "ospedale in festa",
+          "giornata in ospedale",
+          "open day in ospedale",
+          "visite in ospedale"
+        ],
+        "travolt": [
+          "travolto dal successo",
+          "travolta dal successo",
+          "travolgente",
+          "travolge aprilia",
+          "un'ondata",
+          "ondata di magia"
+        ],
+        "tragico": [
+          "tragico errore di battitura"
+        ],
+        "coma$": [
+          "coma etilico gratis"
+        ]
+      }
     },
     "sicurezzaLegalita": {
       "peso": 3,
       "frasi": [
         "rapina",
-        "commissariamento",
-        "scioglimento",
-        "interdittiv",
-        "truffa",
-        "spaccio",
-        "violenza",
-        "maltrattament",
-        "furti",
+        "rapinat",
+        "aggression",
+        "aggredit",
+        "aggredisce",
+        "picchiat",
+        "rissa",
         "furto",
+        "furti",
+        "ladri",
+        "svaligiat",
+        "truffa",
+        "truffe",
+        "raggiro",
+        "spaccio",
+        "spacciator",
+        "droga",
+        "stupefacenti",
+        "cocaina",
+        "hashish",
+        "marijuana",
+        "crack",
+        "minacce",
+        "minacciat",
+        "stalking",
+        "maltrattament",
+        "violenza domestica",
+        "violenza",
+        "bullismo",
+        "baby gang",
+        "vandali",
+        "vandalismo",
+        "incendio doloso",
+        "evasione",
+        "evaso",
+        "evade",
         "sicurezza",
         "criminalit",
-        "stalking",
-        "evasione",
-        "rissa",
-        "aggressione",
-        "droga",
-        "stupefacenti"
-      ]
+        "degrado",
+        "spari$",
+        "pistola",
+        "coltello",
+        "detenzione illegale",
+        "ricettazione",
+        "contraffazione",
+        "abusivo",
+        "abusivismo",
+        "discarica abusiva",
+        "abbandono di rifiuti",
+        "sversamento",
+        "reati$",
+        "reato$",
+        "denuncia",
+        "denunce$",
+        "armi da fuoco",
+        "arma da fuoco",
+        "detenzione di armi",
+        "porto d'armi",
+        "armi clandestine",
+        "armi illegali"
+      ],
+      "escludi": {
+        "sicurezza": [
+          "sicurezza alimentare",
+          "sicurezza informatica",
+          "sicurezza stradale: ",
+          "corso di sicurezza",
+          "consigli di sicurezza"
+        ],
+        "denuncia": [
+          "denuncia dei redditi"
+        ],
+        "violenza": [
+          "violenza dei prezzi"
+        ],
+        "coltello": [
+          "coltello da cucina in vendita"
+        ]
+      }
     },
     "comuneAmministrazione": {
       "peso": 3,
       "frasi": [
         "sindaco",
+        "vicesindaco",
         "giunta",
         "consiglio comunale",
-        "bilancio",
-        "tari",
-        "imu",
-        "tasse",
-        "bando",
-        "appalto",
-        "piano regolatore",
-        "ordinanza",
-        "delibera",
+        "consigliere",
+        "consiglieri",
+        "consigliera",
+        "assessore",
+        "assessora",
+        "assessori",
         "comune di aprilia",
-        "prefettura",
-        "fondi pubblici",
-        "pnrr",
+        "amministrazione comunale",
+        "amministrazione di aprilia",
+        "palazzo comunale",
+        "municipio",
+        "maggioranza consiliare",
+        "commissione consiliare",
+        "bando",
         "finanziamento",
-        "commissario prefettizio"
-      ]
+        "fondi pubblici",
+        "ordinanza",
+        "imu$",
+        "tari$",
+        "tasse",
+        "bilancio",
+        "variazione di bilancio",
+        "rendiconto",
+        "appalto",
+        "appalti",
+        "gara d'appalto",
+        "delibera",
+        "approvato il bilancio",
+        "piano regolatore",
+        "urbanistica",
+        "variante urbanistica",
+        "tributi",
+        "affidamento",
+        "concessione",
+        "interrogazione",
+        "interpellanza",
+        "pianta organica",
+        "revoca",
+        "decadenza",
+        "incompatibilità",
+        "regione lazio",
+        "fondi europei"
+      ],
+      "escludi": {
+        "fondi": [
+          "fondi di magazzino",
+          "fondi di caffè"
+        ],
+        "regione": [
+          "regione del mondo"
+        ],
+        "bando": [
+          "bando del concorso fotografico",
+          "bando per il concorso fotografico"
+        ],
+        "consigliere": [
+          "consigliere delegato di un'azienda"
+        ],
+        "bilancio": [
+          "bilancio della stagione",
+          "bilancio sportivo",
+          "bilancio del weekend",
+          "bilancio dell'evento",
+          "bilancio positivo per",
+          "bilancio dell'iniziativa",
+          "bilancio della manifestazione"
+        ],
+        "affidamento": [
+          "affidamento dei cani",
+          "affidamento di animali",
+          "affidamento familiare"
+        ],
+        "concessione": [
+          "concessione dell'auto"
+        ],
+        "regione lazio": [
+          "presepi",
+          "concorso",
+          "premio",
+          "campionato",
+          "vincitore",
+          "vince ",
+          "bando per"
+        ]
+      }
     },
     "sanita": {
       "peso": 3,
@@ -315,7 +625,7 @@
         "superenalotto",
         "10elotto",
         "gratta e vinci",
-        "vinto",
+        "vinto al",
         "schedina",
         "tv stasera",
         "palinsesto",
@@ -328,64 +638,256 @@
       "peso": 5,
       "frasi": [
         "ndrangheta",
+        "ndrina",
+        "cosca",
+        "cosche",
         "mafia",
         "mafios",
         "camorra",
+        "camorrist",
+        "clan$",
         "antimafia",
-        "clan",
         "narcotraffic",
         "narcos",
-        "dda",
-        "estorsion",
-        "riciclaggio",
-        "usura",
+        "traffico di droga",
+        "traffico di stupefacenti",
+        "dda$",
         "41 bis",
         "casamonica",
         "associazione a delinquere",
         "associazione mafiosa",
+        "associazione di stampo mafioso",
+        "metodo mafioso",
         "infiltrazion",
+        "interdittiva antimafia",
+        "scioglimento per mafia",
+        "estorsion",
+        "riciclaggio",
+        "usura",
+        "usuraio",
+        "pizzo",
+        "racket",
+        "boss",
+        "capoclan",
+        "affiliat",
         "sequestro di beni",
-        "confisca",
-        "pizzo"
-      ]
+        "confisca di beni",
+        "beni confiscati",
+        "colletti bianchi",
+        "corruzione",
+        "concussione",
+        "peculato",
+        "turbativa d'asta",
+        "bancarotta",
+        "tangent"
+      ],
+      "escludi": {
+        "boss": [
+          "boss della moda",
+          "boss del calcio",
+          "boss dei fornelli",
+          "boss di mediaset",
+          "boss della musica"
+        ],
+        "usura": [
+          "usura dei",
+          "usura delle"
+        ]
+      }
     },
     "operazioniForzeOrdine": {
       "peso": 3,
       "frasi": [
-        "blitz",
-        "operazione",
-        "controlli ad alto impatto",
         "carabinieri",
+        "carabiniere",
+        "arma dei carabinieri",
+        "nucleo operativo",
+        "nucleo investigativo",
+        "tenenza",
+        "stazione dei carabinieri",
         "polizia",
+        "poliziotti",
+        "agenti$",
+        "agente$",
+        "commissariato",
+        "questura",
+        "questore",
+        "squadra mobile",
+        "digos",
+        "volanti",
+        "polizia di stato",
+        "polizia locale",
+        "polizia stradale",
+        "polizia provinciale",
+        "polizia municipale",
+        "vigili urbani",
+        "vigili del fuoco",
+        "pompieri",
         "guardia di finanza",
-        "finanza",
-        "perquisizion",
+        "gdf$",
+        "fiamme gialle",
+        "finanzieri",
+        "dia$",
+        "dda$",
+        "nas$",
+        "noe$",
+        "nucleo antisofisticazioni",
+        "forestali",
+        "carabinieri forestali",
+        "guardia costiera",
+        "capitaneria",
         "militari",
         "elicottero",
         "interforze",
+        "blitz",
+        "operazione",
+        "operazioni",
+        "maxi operazione",
+        "controlli",
+        "controllo del territorio",
+        "posti di blocco",
+        "posto di blocco",
+        "pattuglia",
+        "perquisizion",
         "arrest",
+        "fermato",
+        "fermati",
+        "fermo di",
+        "convalida",
+        "misure cautelari",
+        "misura cautelare",
+        "custodia cautelare",
+        "ordinanza di custodia",
+        "domiciliari",
+        "carcere",
         "sequestr",
+        "dissequestr",
+        "confisca",
+        "confiscat",
+        "sigilli",
+        "interdittiva",
+        "interdittive",
+        "daspo",
+        "espulsion",
+        "rimpatri",
         "indagin",
+        "indagat",
         "inchiest",
         "denunciat",
-        "fermato",
-        "arrestato",
-        "misure cautelari",
-        "ordinanza di custodia",
-        "dissequestr",
+        "segnalat",
+        "identificat",
+        "procura",
+        "procuratore",
+        "pm$",
+        "gip$",
+        "gup$",
+        "tribunale",
         "riesame",
-        "questura",
-        "vigili del fuoco",
-        "guardia costiera",
-        "nas",
-        "noe",
-        "polizia locale",
-        "polizia stradale",
-        "squadra mobile",
-        "scomparso",
+        "sentenza",
+        "condannat",
+        "condanna",
+        "patteggia",
+        "rinvio a giudizio",
+        "rito abbreviato",
+        "processo per",
+        "imputat",
+        "latitante",
+        "evasi$",
+        "fuggit",
+        "catturat",
+        "ricercat",
+        "notificat",
+        "avviso di garanzia",
+        "pentito",
+        "collaboratore di giustizia",
         "ricerche",
-        "ritrovato"
-      ]
+        "ritrovato",
+        "ritrovata"
+      ],
+      "escludi": {
+        "operazione": [
+          "operazione sconti",
+          "operazione sconto",
+          "operazione simpatia",
+          "operazione nostalgia",
+          "operazione trasparenza",
+          "operazione chirurgica",
+          "operazione al cuore",
+          "operazione al ginocchio",
+          "operazione commerciale",
+          "operazione di marketing",
+          "operazione immobiliare",
+          "operazione promozionale",
+          "operazione natale",
+          "operazione regali",
+          "operazione shopping",
+          "operazione pulizia"
+        ],
+        "operazioni": [
+          "operazioni commerciali",
+          "operazioni di vendita",
+          "operazioni bancarie",
+          "operazioni chirurgiche"
+        ],
+        "controlli": [
+          "controlli gratuiti",
+          "controllo gratuito",
+          "controlli medici",
+          "controlli sanitari gratuiti",
+          "screening",
+          "autovelox"
+        ],
+        "polizia": [
+          "autovelox",
+          "postazioni",
+          "polizia locale tra i banchi",
+          "polizia in classe"
+        ],
+        "processo per": [
+          "processo per la candidatura"
+        ],
+        "condanna": [
+          "condanna morale",
+          "condanna unanime",
+          "condanna dell'iniziativa"
+        ],
+        "carcere": [
+          "carcere di cioccolato"
+        ],
+        "identificat": [
+          "identificata la causa",
+          "identificato il problema"
+        ],
+        "segnalat": [
+          "segnalato come",
+          "segnalata come",
+          "segnalata dalla guida"
+        ],
+        "ricerche": [
+          "ricerche di mercato",
+          "ricerche scientifiche",
+          "ricerche archeologiche"
+        ],
+        "ritrovato": [
+          "ritrovato il tesoro",
+          "ritrovato un tesoro"
+        ],
+        "ritrovata": [
+          "ritrovata la",
+          "ritrovata una statua"
+        ],
+        "agente$": [
+          "agente immobiliare",
+          "agente di commercio"
+        ],
+        "agenti$": [
+          "agenti immobiliari",
+          "agenti di commercio"
+        ],
+        "fermo di": [
+          "fermo di pesca"
+        ]
+      }
     },
     "commerciale": {
       "peso": -4,
@@ -425,31 +927,141 @@
       "peso": 4,
       "frasi": [
         "dimissioni",
+        "dimette",
         "dimissionario",
+        "si dimette",
         "sfiducia",
         "crisi politica",
         "crisi di maggioranza",
-        "maggioranza",
-        "opposizione",
+        "crisi di governo",
+        "crisi amministrativa",
         "mozione",
+        "commissariamento",
+        "commissariato il comune",
+        "commissario prefettizio",
+        "commissario straordinario",
+        "scioglimento del consiglio",
+        "scioglimento del comune",
+        "sciolto il consiglio",
         "elezioni",
         "ballottaggio",
         "candidato sindaco",
         "candidata sindaco",
-        "assessore",
-        "ministro",
-        "governo",
-        "parlamentar",
-        "onorevole",
-        "senatore",
-        "manovra",
+        "referendum",
         "dissesto",
         "predissesto",
         "piano di rientro",
+        "corte dei conti",
+        "tar$",
+        "consiglio di stato",
+        "tribunale amministrativo",
+        "prefetto",
+        "prefettura",
+        "giunta regionale",
         "consiglio regionale",
         "presidente della regione",
-        "commissario"
-      ]
+        "governo",
+        "ministro",
+        "ministero",
+        "parlamento",
+        "parlamentar",
+        "onorevole",
+        "senatore",
+        "deputato",
+        "camera dei deputati",
+        "senato",
+        "legge di bilancio",
+        "manovra",
+        "dpcm",
+        "pnrr",
+        "fondi europei",
+        "commissione antimafia",
+        "presidente della repubblica",
+        "indagato il sindaco",
+        "indagati assessori",
+        "inchiesta sul comune",
+        "inchiesta in comune",
+        "sindaco arrestato",
+        "arresto del sindaco",
+        "amministratori indagati",
+        "consigliere indagato",
+        "assessore indagato",
+        "vicesindaco",
+        "consiglio comunale straordinario",
+        "rimpasto",
+        "azzeramento della giunta",
+        "azzerata la giunta",
+        "maggioranza",
+        "opposizione",
+        "amministrative",
+        "elezioni comunali",
+        "elezioni regionali",
+        "elezioni politiche",
+        "revoca del sindaco",
+        "decreto legge",
+        "decreto-legge"
+      ],
+      "escludi": {
+        "maggioranza": [
+          "maggioranza dei",
+          "maggioranza degli",
+          "maggioranza delle",
+          "maggioranza assoluta dei",
+          "maggioranza delle persone"
+        ],
+        "opposizione": [
+          "opposizione di colori"
+        ],
+        "elezioni": [
+          "elezioni del consiglio d'istituto",
+          "elezioni dei rappresentanti di classe",
+          "elezioni scolastiche",
+          "elezioni del miss",
+          "elezioni di miss"
+        ],
+        "approvato": [
+          "approvato il menu",
+          "approvato il programma natalizio",
+          "approvato il calendario degli eventi",
+          "approvato il regolamento del concorso"
+        ],
+        "approvata": [
+          "approvata la ricetta"
+        ],
+        "concessione": [
+          "concessione dell'auto"
+        ],
+        "candidatura": [
+          "candidatura a miss",
+          "candidatura al premio",
+          "candidatura al concorso",
+          "candidatura al contest",
+          "candidatura per il premio"
+        ],
+        "governo": [
+          "governo del tempo",
+          "governo della casa",
+          "governo del gioco"
+        ],
+        "affidamento": [
+          "affidamento dei cani",
+          "affidamento di animali",
+          "affidamento familiare"
+        ],
+        "bilancio": [
+          "bilancio della stagione",
+          "bilancio sportivo",
+          "bilancio del weekend",
+          "bilancio dell'evento",
+          "bilancio positivo per",
+          "bilancio dell'iniziativa",
+          "bilancio della manifestazione"
+        ],
+        "manovra": [
+          "manovra di parcheggio",
+          "manovra di sorpasso"
+        ]
+      }
     },
     "eventiGrandi": {
       "peso": 1.5,
@@ -474,6 +1086,53 @@
         "evento nazionale",
         "kermesse"
       ]
+    },
+    "incidenti": {
+      "peso": 3,
+      "frasi": [
+        "incidente stradale",
+        "incidente sul lavoro",
+        "incidente$",
+        "incidenti$",
+        "scontro frontale",
+        "scontro tra auto",
+        "scontro auto",
+        "si schianta",
+        "schianto",
+        "si ribalta",
+        "ribaltat",
+        "tamponamento",
+        "carambola",
+        "fuori strada",
+        "finisce fuori strada",
+        "sbanda",
+        "auto contro",
+        "moto contro",
+        "camion contro",
+        "pirata della strada",
+        "omissione di soccorso",
+        "guida in stato di ebbrezza",
+        "ubriaco al volante",
+        "positivo all'alcol",
+        "incidente mortale"
+      ],
+      "escludi": {
+        "incidente$": [
+          "incidente diplomatico",
+          "incidente probatorio",
+          "incidente di percorso",
+          "incidente digitale"
+        ],
+        "incidenti$": [
+          "incidenti diplomatici"
+        ],
+        "schianto": [
+          "schianto di colori"
+        ],
+        "carambola": [
+          "carambola di colori"
+        ]
+      }
     }
   },
   "luogo": {
@@ -621,5 +1280,6 @@
       "lazio",
       "lavinio"
     ]
-  }
+  },
+  "_aiuto_vocabolario": "Ogni gruppo ha 'peso' e 'frasi'. Una frase vale se inizia una parola del testo (es. 'arrest' trova arrestato, arresti). Con il segno $ in fondo vale solo la parola intera (es. 'dia$', 'tar$', 'morto$'). Con ^ davanti vale solo all'inizio del titolo. 'escludi' elenca, per frase, i contesti che la annullano (es. 'operazione' non vale in 'operazione sconti')."
 }
