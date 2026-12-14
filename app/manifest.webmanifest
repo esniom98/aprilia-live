@@ -1,0 +1,17 @@
+{
+  "name": "Aprilia Live News",
+  "short_name": "Aprilia Live",
+  "description": "Le notizie di Aprilia (LT) da tutti i siti locali, in un solo posto.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E1A33",
+  "theme_color": "#0E1A33",
+  "icons": [
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

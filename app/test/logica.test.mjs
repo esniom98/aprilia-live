@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { urlSicuro, tempoFa, scegliStorie, ordineSchede, confrontaVersioni, serveAggiornamento } from '../js/logica.js';
+
+const storie = [
+  { id: '1', titolo: 'Incidente sulla Pontina', sottotitolo: 'Un ferito', categoria: 'cronaca', localita: 'aprilia' },
+  { id: '2', titolo: 'Blitz a Roma', sottotitolo: '', categoria: 'cronaca', localita: 'altro' },
+  { id: '3', titolo: 'Sagra della salsiccia', sottotitolo: 'Weekend di festa', categoria: 'eventi', localita: 'non-indicata' }
+];
+
+test('solo indirizzi https', () => {
+  assert.equal(urlSicuro('https://a.it/x'), 'https://a.it/x');
+  assert.equal(urlSicuro('http://a.it'), null);
+  assert.equal(urlSicuro('javascript:alert(1)'), null);
+  assert.equal(urlSicuro('non un url'), null);
+});
+
+test('tempo fa in italiano', () => {
+  const ora = Date.parse('2026-12-14T12:00:00Z');
+  assert.equal(tempoFa('2026-12-14T11:59:40Z', ora), 'adesso');
+  assert.equal(tempoFa('2026-12-14T11:48:00Z', ora), '12 min fa');
+  assert.equal(tempoFa('2026-12-14T11:00:00Z', ora), '1 ora fa');
+  assert.equal(tempoFa('2026-12-14T09:00:00Z', ora), '3 ore fa');
+  assert.equal(tempoFa('2026-12-13T10:00:00Z', ora), 'ieri');
+  assert.equal(tempoFa('2026-12-10T12:00:00Z', ora), '4 giorni fa');
+});
+
+test('scelta storie: categoria, altri comuni, ricerca senza accenti', () => {
+  assert.deepEqual(scegliStorie(storie).map((s) => s.id), ['1', '3']);
+  assert.deepEqual(scegliStorie(storie, { nascondiAltriComuni: false }).map((s) => s.id), ['1', '2', '3']);
+  assert.deepEqual(scegliStorie(storie, { categoria: 'eventi' }).map((s) => s.id), ['3']);
+  assert.deepEqual(scegliStorie(storie, { ricerca: 'weekend FESTA' }).map((s) => s.id), ['3']);
+  assert.deepEqual(scegliStorie(storie, { ricerca: 'pontina ferito' }).map((s) => s.id), ['1']);
+  assert.deepEqual(scegliStorie(storie, { ricerca: 'inesistente' }), []);
+});
+
+test('ordine delle schede: preferite prima, niente categorie vuote', () => {
+  const cat = { ordine: ['cronaca', 'politica', 'sport', 'eventi'] };
+  assert.deepEqual(ordineSchede(cat, ['eventi'], storie), ['top', 'eventi', 'cronaca']);
+  assert.deepEqual(ordineSchede(cat, [], storie), ['top', 'cronaca', 'eventi']);
+});
+
+test('versioni e finestra di aggiornamento', () => {
+  assert.ok(confrontaVersioni('1.2.10', '1.3.0') < 0);
+  assert.ok(confrontaVersioni('1.10.0', '1.9.9') > 0);
+  assert.equal(confrontaVersioni('1.0', '1.0.0'), 0);
+  assert.equal(serveAggiornamento('0.1.0', { versione: '0.2.0' }), true);
+  assert.equal(serveAggiornamento('0.2.0', { versione: '0.2.0' }), false);
+  assert.equal(serveAggiornamento('0.3.0', { versione: '0.2.0' }), false);
+  assert.equal(serveAggiornamento('0.1.0', null), false);
+});

@@ -1,0 +1,40 @@
+name: Pubblica sito (app web)
+
+# Pubblica l'app web su GitHub Pages (indirizzo gratuito tipo esniom98.github.io/aprilia-live).
+# Per ora si lancia SOLO a mano, dopo che Simone ha dato il via e ha attivato Pages
+# (Impostazioni del repository > Pages > Source: "GitHub Actions").
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prove dell'app
+        run: npm test --prefix app
+      - name: Prepara il sito
+        run: |
+          mkdir _sito
+          cp -r app/. _sito/
+          rm -rf _sito/test _sito/package.json
+          mkdir _sito/dati
+          cp dati/notizie.json dati/versione.json _sito/dati/   # copia di riserva: l'app legge i dati aggiornati da GitHub
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _sito
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -13,7 +13,8 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`) e impostazioni modificabili (`config/`) |
 | `docs/` | Documenti del progetto |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
-| `app/`, `admin/`, `sito/` | (in arrivo) app, pannello admin, pagina di download |
+| `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
+| `admin/`, `sito/` | (in arrivo) pannello admin, pagina di download |
 
 ## Provare il raccoglitore
 
@@ -23,6 +24,13 @@ npm test                 # prove automatiche, senza internet
 node src/raccogli.mjs    # legge i siti veri e scrive dati/
 ```
 Serve Node 20 o più recente. Nessuna libreria da installare.
+
+## Provare l'app sul computer
+
+```
+cd app && npm test       # prove della logica
+# per vederla: servire la cartella app/ con dati/ accanto, es. `python3 -m http.server`
+```
 
 ## Impostazioni (senza toccare il codice)
 

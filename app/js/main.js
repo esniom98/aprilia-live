@@ -1,0 +1,112 @@
+// Avvio dell'app: carica le notizie, disegna le schermate, gestisce tema, salvate e aggiornamenti.
+import { h } from './dom.js';
+import { URL_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
+import { scaricaJson } from './dati.js';
+import { impostazioni as memImp, salvate as memSalvate, cache } from './memoria.js';
+import { ordineSchede, urlSicuro } from './logica.js';
+import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni } from './viste.js';
+import { controllaAggiornamento } from './aggiornamento.js';
+
+const $ = (id) => document.getElementById(id);
+const contenuto = $('contenuto');
+
+const ctx = {
+  dati: { storie: [], categorie: { ordine: [], nomi: {} }, ultimora: null, aggiornato: null },
+  vista: 'home',
+  categoria: 'top',
+  ricerca: '',
+  impostazioni: memImp.leggi(),
+  salvate: memSalvate.leggi(),
+  apri(storia) { apriArticolo(storia.link); },
+  alternaSalvata(storia) { const ora = memSalvate.alterna(storia); ctx.salvate = memSalvate.leggi(); return ora; },
+  cambiaImpostazioni(parziale) { ctx.impostazioni = { ...ctx.impostazioni, ...parziale }; memImp.scrivi(ctx.impostazioni); applicaTema(); disegna(); },
+  ridisegna: () => disegna()
+};
+
+// Articolo originale: nell'app Android si apre nel browser integrato, su iPhone nella finestra di Safari dentro l'app.
+function apriArticolo(link) {
+  const url = urlSicuro(link);
+  if (!url) return;
+  const browser = window.Capacitor?.Plugins?.Browser;
+  if (browser) browser.open({ url, presentationStyle: 'fullscreen' });
+  else window.open(url, '_blank', 'noopener');
+}
+
+function applicaTema() {
+  const t = ctx.impostazioni.tema;
+  const chiaro = t === 'chiaro' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.dataset.tema = chiaro ? 'chiaro' : 'scuro';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', chiaro ? '#F3F6FB' : '#0E1A33');
+}
+
+function disegnaUltimaOra() {
+  const box = $('ultimora');
+  const u = ctx.dati.ultimora;
+  if (!u?.titolo) { box.hidden = true; box.replaceChildren(); return; }
+  const nuovo = h(u.link ? 'button' : 'div', { type: u.link ? 'button' : null, class: 'ultimora', onclick: u.link ? () => apriArticolo(u.link) : null },
+    h('span', { class: 'etichetta' }, h('span', { class: 'puntino' }), "ULTIM'ORA"),
+    h('span', { class: 'corsa' }, h('span', { class: 'testo' }, u.titolo))
+  );
+  box.replaceWith(nuovo);
+  nuovo.id = 'ultimora';
+}
+
+function disegnaSchede() {
+  const nav = $('schede');
+  nav.hidden = ctx.vista !== 'home';
+  if (nav.hidden) return;
+  const ordine = ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);
+  if (!ordine.includes(ctx.categoria)) ctx.categoria = 'top';
+  nav.replaceChildren(...ordine.map((c) => h('button', { type: 'button', class: 'scheda-btn', 'aria-current': String(c === ctx.categoria),
+    onclick: () => { ctx.categoria = c; disegna(); contenuto.scrollTop = 0; } }, c === 'top' ? 'Top' : ctx.dati.categorie.nomi[c] ?? c)));
+}
+
+function disegna() {
+  const vista = { home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni }[ctx.vista];
+  const posizione = contenuto.scrollTop;
+  contenuto.replaceChildren(...vista(ctx));
+  contenuto.scrollTop = ctx.vista === 'home' ? posizione : 0;
+  disegnaSchede();
+  disegnaUltimaOra();
+  document.querySelectorAll('.barra button').forEach((b) => b.classList.toggle('attiva', b.dataset.vista === ctx.vista));
+}
+
+function vai(vista) {
+  ctx.vista = vista;
+  disegna();
+  contenuto.scrollTop = 0;
+  if (vista === 'cerca') $('ricerca')?.focus();
+}
+
+function usaDati(dati) {
+  if (!dati?.storie) return;
+  ctx.dati = dati;
+  disegna();
+}
+
+async function caricaNotizie() {
+  try {
+    const dati = await scaricaJson(URL_NOTIZIE);
+    cache.scrivi(dati);
+    usaDati(dati);
+    $('contenuto').removeAttribute('aria-busy');
+  } catch {
+    if (!ctx.dati.storie.length) contenuto.replaceChildren(h('p', { class: 'vuoto' }, 'Non riesco a caricare le notizie. Controlla la connessione e riprova.', h('br'), h('br'), h('button', { type: 'button', class: 'pulsante', onclick: caricaNotizie }, 'Riprova')));
+  }
+}
+
+document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => vai(b.dataset.vista)));
+$('btn-cerca').addEventListener('click', () => vai('cerca'));
+matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applicaTema);
+
+const daIndirizzo = location.hash.slice(1);
+if (['cerca', 'salvate', 'impostazioni'].includes(daIndirizzo)) ctx.vista = daIndirizzo; // collegamenti diretti, es. #cerca
+
+applicaTema();
+usaDati(cache.leggi()); // subito le ultime notizie viste, anche senza rete
+caricaNotizie();
+controllaAggiornamento($('aggiornamento'));
+setInterval(() => { if (!document.hidden) caricaNotizie(); }, MINUTI_RICONTROLLO * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); controllaAggiornamento($('aggiornamento')); } });
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

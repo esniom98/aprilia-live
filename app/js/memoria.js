@@ -1,0 +1,38 @@
+// Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache' };
+const PREDEFINITE = { tema: 'scuro', preferite: [], nascondiAltriComuni: true };
+
+function leggi(chiave, predefinito) {
+  try {
+    const t = localStorage.getItem(chiave);
+    return t ? JSON.parse(t) : predefinito;
+  } catch {
+    return predefinito;
+  }
+}
+function scrivi(chiave, valore) {
+  try { localStorage.setItem(chiave, JSON.stringify(valore)); } catch { /* memoria piena o bloccata: si va avanti */ }
+}
+
+export const impostazioni = {
+  leggi: () => ({ ...PREDEFINITE, ...leggi(CHIAVI.impostazioni, {}) }),
+  scrivi: (v) => scrivi(CHIAVI.impostazioni, v)
+};
+
+export const salvate = {
+  leggi: () => leggi(CHIAVI.salvate, []),
+  scrivi: (v) => scrivi(CHIAVI.salvate, v),
+  alterna(storia) {
+    const lista = this.leggi();
+    const i = lista.findIndex((s) => s.id === storia.id);
+    if (i >= 0) lista.splice(i, 1);
+    else lista.unshift({ id: storia.id, titolo: storia.titolo, sottotitolo: storia.sottotitolo, immagine: storia.immagine, link: storia.link, fonte: storia.fonte, data: storia.data, categoria: storia.categoria, localita: storia.localita });
+    this.scrivi(lista);
+    return i < 0;
+  }
+};
+
+export const cache = {
+  leggi: () => leggi(CHIAVI.cache, null),
+  scrivi: (v) => scrivi(CHIAVI.cache, v)
+};
