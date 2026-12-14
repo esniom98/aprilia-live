@@ -24,3 +24,24 @@ export function eAprilia(notizia, filtro, modo = 'provincia') {
   if (modo === 'nazionale') return contiene(testo, filtro.conferme ?? []);
   return true;
 }
+
+/**
+ * Una notizia entra solo se il luogo principale è la città di Aprilia.
+ *  - ambito "aprilia" (giornali dedicati alla città): basta che non sia moto/omonimia né chiaramente di un altro comune
+ *  - ambito "provincia" (giornali della provincia o generalisti): deve citare Aprilia nel titolo, nel sottotitolo o nell'indirizzo
+ */
+export function ammessa(articolo, ambito, filtro, luogoCfg, luogoPrincipale) {
+  const titolo = ` ${normalizza(articolo.titolo)} `;
+  const testo = titolo + ` ${normalizza(`${articolo.sottotitolo ?? ''} ${articolo.link ?? ''}`)} `;
+  if (contiene(testo, filtro.altroLuogo ?? [])) return false;
+  const citaAprilia = /\baprilia\b/.test(testo);
+  if (citaAprilia && contiene(testo, filtro.moto ?? [])) {
+    const motoNelTitolo = contiene(titolo, filtro.moto ?? []);
+    const cittaNelTitolo = /\b(ad|a|di|in|comune di|sindaco di|citta di)\s+aprilia\b/.test(titolo) || /^ aprilia /.test(titolo);
+    if (motoNelTitolo || !cittaNelTitolo) return false;
+  }
+  const { luogo } = luogoPrincipale(articolo, luogoCfg);
+  if (luogo === 'altro') return false;
+  if (ambito === 'aprilia') return true;
+  return luogo === 'aprilia';
+}

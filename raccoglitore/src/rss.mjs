@@ -60,6 +60,15 @@ export function idDaLink(link) {
 }
 
 /** Trasforma il testo di un feed in una lista di notizie. */
+// toglie dai link i parametri di tracciamento (utm_source ecc.): servono solo ai siti, non a noi
+export function senzaTracciamento(link) {
+  try {
+    const u = new URL(link);
+    for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$)/i.test(k)) u.searchParams.delete(k);
+    return u.toString();
+  } catch { return link; }
+}
+
 export function leggiFeed(xml) {
   const blocchi = [...tutti(xml, 'item'), ...tutti(xml, 'entry')];
   const notizie = [];
@@ -67,6 +76,7 @@ export function leggiFeed(xml) {
     const titolo = senzaHtml(senzaCdata(tag(b, 'title')));
     let link = senzaCdata(tag(b, 'link')).trim() || attributo(b, 'link', 'href');
     if (!link) link = senzaCdata(tag(b, 'guid')).trim();
+    link = senzaTracciamento(link);
     if (!titolo || !/^https?:\/\//i.test(link)) continue;
     const contenuto = senzaCdata(tag(b, 'content:encoded') || tag(b, 'content') || '');
     const descrizione = senzaCdata(tag(b, 'description') || tag(b, 'summary') || '');

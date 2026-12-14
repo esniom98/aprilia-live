@@ -147,8 +147,6 @@ export function vistaSalvate(ctx) {
 export function vistaImpostazioni(ctx) {
   const imp = ctx.impostazioni;
   const segmento = (valore, testo) => h('button', { type: 'button', 'aria-pressed': String(imp.tema === valore), onclick: () => ctx.cambiaImpostazioni({ tema: valore }) }, testo);
-  const interruttore = h('button', { type: 'button', role: 'switch', class: 'interruttore', 'aria-checked': String(imp.nascondiAltriComuni), 'aria-labelledby': 'et-altri',
-    onclick: () => ctx.cambiaImpostazioni({ nascondiAltriComuni: !imp.nascondiAltriComuni }) });
   const pillole = ctx.dati.categorie.ordine.map((c) => {
     const attiva = imp.preferite.includes(c);
     return h('button', { type: 'button', class: 'pillola', 'aria-pressed': String(attiva),
@@ -162,9 +160,8 @@ export function vistaImpostazioni(ctx) {
     ),
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Le tue notizie'),
-      h('p', { class: 'nota' }, 'Le categorie che scegli compaiono per prime nel menu in alto.'),
-      h('div', { class: 'pillole' }, pillole),
-      h('div', { class: 'riga' }, h('span', { id: 'et-altri' }, 'Nascondi notizie di altri comuni', h('small', {}, 'Mostra solo le notizie su Aprilia')), interruttore)
+      h('p', { class: 'nota' }, 'Le categorie che scegli compaiono per prime nel menu in alto. L\'app mostra solo notizie su Aprilia: quelle di altri comuni non entrano.'),
+      h('div', { class: 'pillole' }, pillole)
     ),
     gruppoInstalla(ctx),
     h('section', { class: 'gruppo' },

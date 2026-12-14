@@ -137,3 +137,45 @@ test('ultim\'ora: usa la data di pubblicazione più recente, anche per storie ra
   assert.ok(u.elenco[0].titolo.includes('incendio')); // la storia raggruppata prende la data dell'articolo più recente
   assert.equal(u.elenco[0].data, new Date(ADESSO - 0.1 * 3600e3).toISOString());
 });
+
+// ---- Filtro del luogo: casi reali trovati nei dati il 14/12/2026 ----
+import { ammessa } from '../src/omonimie.mjs';
+import { luogoPrincipale } from '../src/rilevanza.mjs';
+const filtroCfg = await leggi('filtro-aprilia.json');
+const luogoCfg = rilevanzaCfg.luogo;
+const caso = (titolo, sottotitolo = '', link = 'https://sito.test/x') => ({ titolo, sottotitolo, link });
+const entra = (a, ambito = 'provincia') => ammessa(a, ambito, filtroCfg, luogoCfg, luogoPrincipale);
+
+test('filtro luogo: notizie di Latina e di altri comuni NON entrano', () => {
+  assert.equal(entra(caso('Basket - Quarto successo consecutivo per Latina', 'Piombino sconfitta in trasferta')), false);
+  assert.equal(entra(caso('Calcio - Il Latina scalda i motori per la partita di stasera, trasferta vietata ai tifosi del Livorno')), false);
+  assert.equal(entra(caso('Parità di genere nella PA: la Asl Latina è la prima in Italia ad ottenere la certificazione.')), false);
+  assert.equal(entra(caso('Autovelox mobili, le postazioni attive sulle strade del Lazio dal 14 al 20 dicembre')), false);
+  assert.equal(entra(caso('Latina, bollette Acqualatina più care per il Comune: 99mila € in più')), false);
+  assert.equal(entra(caso('Nettuno, il mutuo per i lavori antincendio a scuola finanzia il restyling di via della Liberazione')), false);
+  assert.equal(entra(caso('Superlega - Cisterna torna a vincere in casa')), false);
+});
+
+test('filtro luogo: un altro comune all\'inizio del titolo prevale su Aprilia nel sottotitolo', () => {
+  const a = caso('Cisterna - Cacciava tra i campi di kiwi, sul tesserino nessuna annotazione', 'I Carabinieri di Aprilia sono intervenuti nel Comune di Cisterna di Latina');
+  assert.equal(entra(a), false);
+  assert.equal(entra(a, 'aprilia'), false);
+  assert.equal(entra(caso('Caccia in un campo di kiwi, maxi multa per un cacciatore', 'I Carabinieri di Aprilia hanno sorpreso un uomo a Cisterna di Latina'), 'aprilia'), true); // titolo senza luogo: prevale Aprilia nel sottotitolo
+});
+
+test('filtro luogo: le notizie su Aprilia entrano, anche da giornali della provincia', () => {
+  assert.equal(entra(caso('Aprilia - Controlli ad Alto Impatto in corso a Toscanini')), true);
+  assert.equal(entra(caso('Acqua - Primo ciclo di lettura dei contatori del 2027 ad Anzio, Aprilia, Sezze e Terracina')), true);
+  assert.equal(entra(caso('Ai domiciliari per stalking, la donna evade', 'arrestata a Campoverde', 'https://www.latinatoday.it/cronaca/evasione-arresto-campoverde-aprilia.html')), true);
+  assert.equal(entra(caso('Aprilia presente a Fiano Romano: cresce la rete di Progetto Civico Italia')), true);
+});
+
+test('filtro luogo: i giornali dedicati ad Aprilia tengono le notizie senza luogo, ma non quelle di altri comuni', () => {
+  assert.equal(entra(caso('Experience Barber Shop! A Natale regala un’emozione'), 'aprilia'), true);
+  assert.equal(entra(caso('Experience Barber Shop! A Natale regala un’emozione'), 'provincia'), false);
+  assert.equal(entra(caso('Provincia – Il Consiglio approva il bilancio di previsione', 'Latina – Il Consiglio provinciale'), 'aprilia'), false);
+});
+
+test('filtro luogo: la moto Aprilia non entra', () => {
+  assert.equal(entra(caso('MotoGP, Aprilia conquista il podio in Spagna')), false);
+});

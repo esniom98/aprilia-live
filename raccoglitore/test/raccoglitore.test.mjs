@@ -40,8 +40,8 @@ async function prova(extra = {}) {
   await mkdir(path.join(radice, 'dati'), { recursive: true });
   await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
   const siti = [
-    { id: 'a', nome: 'Sito A', sito: 'https://a.test', feed: 'https://a.test/feed/', soloAprilia: false, attivo: true },
-    { id: 'b', nome: 'Sito B', sito: 'https://b.test', feed: 'https://b.test/feed/', soloAprilia: false, attivo: true },
+    { id: 'a', nome: 'Sito A', sito: 'https://a.test', feed: 'https://a.test/feed/', soloAprilia: false, ambito: 'aprilia', attivo: true },
+    { id: 'b', nome: 'Sito B', sito: 'https://b.test', feed: 'https://b.test/feed/', soloAprilia: false, ambito: 'aprilia', attivo: true },
     { id: 'c', nome: 'Sito C', sito: 'https://c.test', feed: 'https://c.test/feed/', soloAprilia: true, attivo: true },
     { id: 'rotto', nome: 'Sito rotto', sito: 'https://x.test', feed: 'https://x.test/feed/', soloAprilia: false, attivo: true }
   ];
@@ -145,7 +145,7 @@ test('scopre il feed dalla home quando l\'indirizzo scritto è sbagliato e spieg
   await mkdir(path.join(radice, 'dati'), { recursive: true });
   await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
   await writeFile(path.join(radice, 'dati', 'config', 'siti.json'), JSON.stringify([
-    { id: 'a', nome: 'A', sito: 'https://a.test', feed: 'https://a.test/sbagliato/', soloAprilia: false, attivo: true },
+    { id: 'a', nome: 'A', sito: 'https://a.test', feed: 'https://a.test/sbagliato/', soloAprilia: false, ambito: 'aprilia', attivo: true },
     { id: 'z', nome: 'Z', sito: 'https://z.test', feed: 'https://z.test/feed/', soloAprilia: false, attivo: true }
   ]));
   const fetchFn = async (url) => {
@@ -185,4 +185,10 @@ test('i limiti per scheda sono nel file di configurazione e finiscono in notizie
   const { notizie, radice } = await prova();
   assert.deepEqual(notizie.limiti, { top: 10, altre: 20 });
   await rm(radice, { recursive: true });
+});
+
+test('i link perdono i parametri di tracciamento', async () => {
+  const { senzaTracciamento } = await import('../src/rss.mjs');
+  assert.equal(senzaTracciamento('https://latinatu.it/x/?utm_source=rss&utm_medium=rss&utm_campaign=x'), 'https://latinatu.it/x/');
+  assert.equal(senzaTracciamento('https://a.test/p?id=3&utm_source=z'), 'https://a.test/p?id=3');
 });

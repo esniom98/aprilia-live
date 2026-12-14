@@ -8,7 +8,8 @@ import { leggiFeed } from './rss.mjs';
 import { assegnaCategoria } from './categorie.mjs';
 import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
 import { vietato } from './robots.mjs';
-import { eAprilia } from './omonimie.mjs';
+import { eAprilia, ammessa } from './omonimie.mjs';
+import { luogoPrincipale } from './rilevanza.mjs';
 
 const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
 const GIORNO = 24 * 3600e3;
@@ -94,6 +95,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const archivioPrec = await leggiJson(archivioFile, { articoli: [] });
   const statoPrec = await leggiJson(statoFile, { siti: {} });
 
+  const ambiti = new Map((await leggiJson(path.join(cfg, 'siti.json'), [])).map((s) => [s.id, s.ambito ?? 'provincia']));
   const archivio = new Map(archivioPrec.articoli.map((a) => [a.id, a]));
   const stato = { aggiornato: new Date(adesso).toISOString(), siti: {} };
 
@@ -123,6 +125,8 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const limite = adesso - ranking.giorniArchivio * GIORNO;
   const articoli = [...archivio.values()]
     .filter((a) => new Date(a.data).getTime() >= limite && new Date(a.data).getTime() <= adesso + 6 * 3600e3)
+    // solo notizie con luogo principale Aprilia (vale anche per l'archivio già presente: si ripulisce da solo)
+    .filter((a) => ammessa(a, ambiti.get(a.fonteId) ?? 'provincia', filtro, rilevanzaCfg?.luogo, luogoPrincipale))
     .sort((a, b) => new Date(b.data) - new Date(a.data));
 
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - ranking.giorniInFeed * GIORNO);

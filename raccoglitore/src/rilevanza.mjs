@@ -12,6 +12,35 @@ function trova(testo, frase) {
   return inizio ? testo.startsWith(` ${f} `) || testo.startsWith(` ${f}`) : testo.includes(` ${f}`);
 }
 
+/**
+ * Dove si svolge la notizia? Restituisce 'aprilia', 'altro' (un altro comune) o 'non-indicata', e dove è stato trovato.
+ * Regole (in ordine):
+ *  1. Il titolo INIZIA con un altro comune ("Nettuno, ...", "Latina - ...", "Roma: ..."): è quel comune, anche se più avanti cita Aprilia.
+ *  2. Aprilia (o un suo quartiere) nel titolo: Aprilia.
+ *  3. Nel titolo c'è un altro comune e Aprilia compare solo nel sottotitolo: l'altro comune.
+ *  4. Aprilia nel sottotitolo o nell'indirizzo (URL) dell'articolo: Aprilia.
+ *  5. Solo altri comuni nel testo: altro. Altrimenti: non indicata.
+ */
+export function luogoPrincipale(notizia, luogo) {
+  const titolo = ` ${normalizza(notizia.titolo)} `;
+  const sotto = ` ${normalizza(notizia.sottotitolo ?? '')} `;
+  const indirizzo = ` ${normalizza(String(notizia.link ?? '').replace(/^https?:\/\/[^/]+/, ''))} `;
+  if (!luogo) return { luogo: 'non-indicata', dove: null };
+  const altro = (testo) => luogo.altriComuni.some((x) => trova(testo, x));
+  const aprilia = (testo) => luogo.citta.some((x) => trova(testo, x));
+  const inizioAltro = (luogo.comuniInizioTitolo ?? []).some((c) => {
+    const re = new RegExp(`^\\s*${normalizza(c)}\\s*(,|-|:|–|—)`);
+    return re.test(String(notizia.titolo).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+  });
+  if (inizioAltro) return { luogo: 'altro', dove: 'inizio-titolo' };
+  if (aprilia(titolo)) return { luogo: 'aprilia', dove: 'titolo' };
+  if (altro(titolo)) return { luogo: 'altro', dove: 'titolo' };
+  if (aprilia(sotto)) return { luogo: 'aprilia', dove: 'sottotitolo' };
+  if (/ aprilia /.test(indirizzo)) return { luogo: 'aprilia', dove: 'indirizzo' };
+  if (altro(sotto)) return { luogo: 'altro', dove: 'sottotitolo' };
+  return { luogo: 'non-indicata', dove: null };
+}
+
 export function calcolaRilevanza(notizia, categoria, cfg) {
   const titolo = ` ${normalizza(notizia.titolo)} `;
   const sotto = ` ${normalizza(notizia.sottotitolo ?? '')} `;
@@ -36,9 +65,13 @@ export function calcolaRilevanza(notizia, categoria, cfg) {
   let localita = 'non-indicata';
   const l = cfg.luogo;
   if (l) {
-    if (l.citta.some((x) => trova(titolo, x))) { punti += l.bonusCitta; motivi.push(`luogo: Aprilia nel titolo (+${l.bonusCitta})`); localita = 'aprilia'; }
-    else if (l.citta.some((x) => trova(sotto, x))) { punti += l.bonusCitta / 2; motivi.push(`luogo: Aprilia nel sottotitolo (+${l.bonusCitta / 2})`); localita = 'aprilia'; }
-    else if (l.altriComuni.some((x) => trova(titolo, x) || trova(sotto, x))) { motivi.push(`luogo: solo altri comuni (x${l.moltiplicatoreAltriComuni})`); localita = 'altro'; }
+    const r = luogoPrincipale(notizia, l);
+    localita = r.luogo;
+    if (r.luogo === 'aprilia') {
+      const v = r.dove === 'titolo' ? l.bonusCitta : l.bonusCitta / 2;
+      punti += v;
+      motivi.push(`luogo: Aprilia ${r.dove === 'titolo' ? 'nel titolo' : r.dove === 'sottotitolo' ? 'nel sottotitolo' : "nell'indirizzo"} (+${v})`);
+    } else if (r.luogo === 'altro') motivi.push(`luogo: solo altri comuni (x${l.moltiplicatoreAltriComuni})`);
   }
   const base = cfg.categorie[categoria] ?? 1;
   const fuoriCitta = localita === 'altro' ? l.moltiplicatoreAltriComuni : 1;

@@ -5,7 +5,8 @@
     "sito": "https://www.aprilianews.it",
     "feed": "https://www.aprilianews.it/feed/",
     "soloAprilia": false,
-    "attivo": true
+    "attivo": true,
+    "ambito": "aprilia"
   },
   {
     "id": "ilcaffe",
@@ -13,7 +14,8 @@
     "sito": "https://ilcaffe.tv",
     "feed": "https://ilcaffe.tv/feed/",
     "soloAprilia": false,
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   },
   {
     "id": "lavocediaprilia",
@@ -21,7 +23,8 @@
     "sito": "https://www.lavocediaprilia.it",
     "feed": "https://www.lavocediaprilia.it/feed/",
     "soloAprilia": false,
-    "attivo": true
+    "attivo": true,
+    "ambito": "aprilia"
   },
   {
     "id": "studio93",
@@ -29,7 +32,8 @@
     "sito": "https://www.studio93.it",
     "feed": "https://www.studio93.it/feed/",
     "soloAprilia": false,
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   },
   {
     "id": "latinatoday",
@@ -37,7 +41,8 @@
     "sito": "https://www.latinatoday.it",
     "feed": "https://www.latinatoday.it/rss/",
     "soloAprilia": true,
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   },
   {
     "id": "latinaoggi",
@@ -45,7 +50,8 @@
     "sito": "https://www.latinaoggi.eu",
     "feed": "https://www.latinaoggi.eu/rss/",
     "soloAprilia": true,
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   },
   {
     "id": "latinatu",
@@ -53,7 +59,8 @@
     "sito": "https://latinatu.it",
     "feed": "https://latinatu.it/feed/",
     "soloAprilia": true,
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   },
   {
     "id": "ilcorrieredilatina",
@@ -61,7 +68,8 @@
     "sito": "https://www.ilcorrieredilatina.it",
     "feed": "https://www.ilcorrieredilatina.it/feed/",
     "soloAprilia": true,
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   },
   {
     "id": "h24notizie",
@@ -69,7 +77,8 @@
     "sito": "https://www.h24notizie.com",
     "feed": "https://www.h24notizie.com/feed/",
     "soloAprilia": true,
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   },
   {
     "id": "laspunta",
@@ -77,7 +86,8 @@
     "sito": "https://www.laspunta.it",
     "feed": "https://www.laspunta.it/feed/",
     "soloAprilia": true,
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   },
   {
     "id": "ansalazio",
@@ -85,7 +95,8 @@
     "sito": "https://www.ansa.it/lazio/",
     "feed": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
     "soloAprilia": "nazionale",
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   },
   {
     "id": "ilmessaggero",
@@ -93,7 +104,8 @@
     "sito": "https://www.ilmessaggero.it/latina/",
     "feed": "https://www.ilmessaggero.it/rss/latina.xml",
     "soloAprilia": "nazionale",
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   },
   {
     "id": "repubblicaroma",
@@ -101,6 +113,7 @@
     "sito": "https://roma.repubblica.it/",
     "feed": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
     "soloAprilia": "nazionale",
-    "attivo": true
+    "attivo": true,
+    "ambito": "provincia"
   }
 ]
