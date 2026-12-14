@@ -77,7 +77,7 @@ export async function scopriSiti({ radice, fetchFn = fetch, adesso = Date.now(),
   const risultati = [];
   const errori = [];
   for (const q of RICERCHE) {
-    try { risultati.push(...leggiRisultatiGoogle(await scarica(fetchFn, urlRicerca(q)))); } catch (e) { errori.push(`${q}: ${e.message}`); }
+    try { risultati.push(...leggiRisultatiGoogle(await scarica(fetchFn, urlRicerca(q)))); } catch (e) { errori.push(`${q}: ${e.message}${e.cause?.code ? ` (${e.cause.code})` : ''}`); }
   }
   const candidati = nuoviCandidati(risultati, { sitiNoti, ignorati, filtro }).filter((c) => c.notizie >= minimoNotizie).slice(0, 15);
   for (const c of candidati) {
@@ -99,6 +99,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
   const r = await scopriSiti({ radice });
   console.log(`Suggerimenti: ${r.suggerimenti.length}; ricerche fallite: ${r.errori.length}`);
+  for (const e of r.errori) console.log(`  errore: ${e}`);
   for (const s of r.suggerimenti) console.log(`- ${s.nome} (${s.dominio}): ${s.notizie} notizie, feed: ${s.feed ?? 'non trovato'}`);
   if (r.errori.length === RICERCHE.length) process.exitCode = 1;
 }
