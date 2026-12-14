@@ -5,6 +5,7 @@ import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache } from './memoria.js';
 import { ordineSchede, urlSicuro, oraAggiornamento } from './logica.js';
 import { attivaTira } from './tira.js';
+import { attivaIndietro } from './indietro.js';
 import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni } from './viste.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
@@ -89,12 +90,12 @@ function usaDati(dati) {
   disegna();
 }
 
-function mostraAvviso(testo) {
+function mostraAvviso(testo, durataMs = 2200) {
   const el = $('avviso');
   el.textContent = testo;
   el.classList.add('visibile');
   clearTimeout(mostraAvviso.t);
-  mostraAvviso.t = setTimeout(() => el.classList.remove('visibile'), 2200);
+  mostraAvviso.t = setTimeout(() => el.classList.remove('visibile'), durataMs);
 }
 
 // "● Ultimo aggiornamento 12:45": l'orario in cui il raccoglitore ha letto i siti l'ultima volta
@@ -129,7 +130,6 @@ $('logo').addEventListener('click', () => {
   $('schede').scrollLeft = 0;
 });
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applicaTema);
-document.addEventListener('fullscreenchange', () => { if (ctx.vista === 'impostazioni') disegna(); });
 document.addEventListener('al-installabile', () => { if (ctx.vista === 'impostazioni') disegna(); });
 
 const daIndirizzo = location.hash.slice(1);
@@ -142,6 +142,12 @@ controllaAggiornamento($('aggiornamento'));
 setInterval(() => { if (!document.hidden) caricaNotizie(); }, MINUTI_RICONTROLLO * 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); controllaAggiornamento($('aggiornamento')); } });
 
+attivaIndietro({
+  siTrovaInTop: () => ctx.vista === 'home' && ctx.categoria === 'top' && contenuto.scrollTop < 40,
+  vaiInTop: () => { ctx.categoria = 'top'; ctx.ricerca = ''; vai('home'); $('schede').scrollLeft = 0; },
+  bloccato: () => !$('aggiornamento').hidden,
+  avvisa: mostraAvviso
+});
 attivaTira(contenuto, $('tira'), () => caricaNotizie({ conAvviso: true }));
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});

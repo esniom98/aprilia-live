@@ -76,14 +76,6 @@ export function vistaHome(ctx) {
   return [bannerInstalla(ctx), ...elenco(storie, ctx)].filter(Boolean);
 }
 
-function gruppoSchermoIntero(ctx) {
-  if (installata() || !document.fullscreenEnabled) return null; // l'app installata è già a tutto schermo
-  const attivo = !!document.fullscreenElement;
-  return h('section', { class: 'gruppo' }, h('h3', {}, 'Schermo intero'),
-    h('p', { class: 'nota' }, 'Nasconde le barre del telefono. Se installi l\'app nella Home si apre sempre a tutto schermo.'),
-    h('button', { type: 'button', class: 'pulsante', onclick: async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); } catch { /* non permesso */ } ctx.ridisegna(); } }, attivo ? 'Esci dallo schermo intero' : 'Vai a tutto schermo'));
-}
-
 function gruppoInstalla(ctx) {
   if (installata()) return h('section', { class: 'gruppo', id: 'installa' }, h('h3', {}, 'Installa l\'app'), h('p', { class: 'nota' }, '✓ L\'app è già installata su questo telefono.'));
   const grassetto = (testo) => testo.split('**').map((pezzo, i) => (i % 2 ? h('strong', {}, pezzo) : pezzo));
@@ -96,7 +88,7 @@ function gruppoInstalla(ctx) {
       passi('Apri questa pagina con **Safari** (se sei in un altro browser, copia il link e aprilo in Safari).', 'Tocca il tasto **Condividi**: il quadrato con la freccia verso l\'alto, in fondo allo schermo.', 'Scorri e tocca **Aggiungi alla schermata Home**.', 'Tocca **Aggiungi** in alto a destra. Trovi l\'icona tra le tue app.'),
     ];
   } else if (eAndroid()) {
-    corpo = [passi('Apri questa pagina con **Chrome**.', 'Tocca i **tre puntini** in alto a destra.', 'Tocca **Installa app** (oppure **Aggiungi a schermata Home**).', 'Conferma con **Installa**.'), h('p', { class: 'nota' }, 'L\'app installata si apre a tutto schermo, senza i tasti del telefono in mezzo. Presto arriverà anche il file dell\'app per Android, scaricabile da qui.')];
+    corpo = [passi('Apri questa pagina con **Chrome**.', 'Tocca i **tre puntini** in alto a destra.', 'Tocca **Installa app** (oppure **Aggiungi a schermata Home**).', 'Conferma con **Installa**.'), h('p', { class: 'nota' }, 'Presto arriverà anche il file dell\'app per Android, scaricabile da qui.')];
   } else {
     corpo = [h('p', { class: 'nota' }, 'Dal computer: nella barra dell\'indirizzo di Chrome o Edge cerca l\'icona "Installa". Il modo più comodo è aprire questa pagina dal telefono.')];
   }
@@ -139,7 +131,6 @@ export function vistaImpostazioni(ctx) {
   return [
     h('h1', { class: 'titolo-vista' }, 'Impostazioni'),
     gruppoInstalla(ctx),
-    gruppoSchermoIntero(ctx),
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Aspetto'),
       h('div', { class: 'riga' }, h('span', {}, 'Tema'), h('div', { class: 'segmenti', role: 'group', 'aria-label': 'Tema' }, segmento('scuro', 'Scuro'), segmento('chiaro', 'Chiaro'), segmento('auto', 'Auto')))

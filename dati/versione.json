@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.3",
+  "versione": "0.1.4",
   "obbligatoria": true,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "Abbiamo sistemato il pulsante di aggiornamento e l'app ora si apre a tutto schermo quando la installi. Tocca Aggiorna ora per continuare.",
+  "messaggio": "Ora il tasto Indietro ti riporta alle notizie Top e ti avvisa prima di chiudere l'app. Tocca Aggiorna ora per continuare.",
   "apk": null
 }
