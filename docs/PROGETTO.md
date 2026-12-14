@@ -92,7 +92,7 @@ L'app si scrive **una volta sola** come app web (HTML, CSS, JavaScript, con un f
 Vantaggio: ogni modifica vale per entrambe le versioni.
 
 ### 5.1 bis Com'è fatta la prima versione dell'app (`app/`)
-App web senza librerie né compilazione: `index.html`, `css/stile.css`, `js/` (`main.js` avvio, `viste.js` schermate, `logica.js` regole provate con `npm test`, `memoria.js` preferiti e salvate sul telefono, `aggiornamento.js` finestra di aggiornamento), `sw.js` per l'uso senza rete, `manifest.webmanifest` e icone per "Aggiungi a Home". Legge `notizie.json` da GitHub (con copia di riserva) e mostra subito le ultime notizie viste, anche senza internet. Il testo delle notizie viene inserito solo come testo semplice (mai come HTML) e si aprono solo link https. L'indirizzo pubblico si attiva con `.github/workflows/pubblica-sito.yml` (GitHub Pages) solo dopo il via di Simone.
+App web senza librerie né compilazione: `index.html`, `css/stile.css`, `js/` (`main.js` avvio, `viste.js` schermate, `logica.js` regole provate con `npm test`, `memoria.js` preferiti e salvate sul telefono, `aggiornamento.js` finestra di aggiornamento, `installa.js` guida e tasto per mettere l'app nella Home), `sw.js` per l'uso senza rete, `manifest.webmanifest` e icone per "Aggiungi a Home". Legge `notizie.json` da GitHub (con copia di riserva) e mostra subito le ultime notizie viste, anche senza internet. Il testo delle notizie viene inserito solo come testo semplice (mai come HTML) e si aprono solo link https. L'indirizzo pubblico si attiva con `.github/workflows/pubblica-sito.yml` (GitHub Pages) solo dopo il via di Simone.
 
 ### 5.2 Apertura dell'articolo dentro l'app
 - **Android**: si usa il plugin Capacitor "Browser", che apre la pagina in una finestra di Chrome dentro l'app, con una barra in alto già pronta: **X** per chiudere e menu per aprire nel browser.
@@ -254,7 +254,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 10c. ✅ Testate nazionali aggiunte (ANSA Lazio, Il Messaggero, Repubblica Roma): si tengono solo le notizie sulla città di Aprilia (vedi 5.9).
 
 **Fase 3: app** (prima versione web fatta, 14 dicembre)
-11. ✅ Schermate nello stile ibrido C+D (`app/`): Home con scheda grande e notizie numerate, categorie, ricerca, salvate, impostazioni (tema scuro/chiaro, categorie preferite), striscia ultim'ora. Prima versione, da vedere e correggere con Simone.
+11. ✅ Schermate nello stile ibrido C+D (`app/`): Home con scheda grande e notizie numerate, categorie, ricerca, salvate, impostazioni (tema scuro/chiaro, categorie preferite), striscia ultim'ora. Prima versione, vista online da Simone ("si vede bene"). Versione 0.1.1: stella per salvare in basso a destra di ogni card (richiesta di Simone, al posto del segnalibro laterale) e guida all'installazione (banner in Home e sezione "Installa l'app" nelle Impostazioni, con i passi per iPhone e Android).
 12. ✅ (da verificare su telefono vero) Apertura dell'articolo originale nel browser integrato: su Android (con Capacitor) finestra con tasto per chiudere, su iPhone la finestra di Safari dentro l'app. La barra personalizzata "chiudi / apri sito" del mockup non si può disegnare sopra pagine di altri siti in una PWA, perché molti siti vietano di essere incorniciati: si usa la barra del browser integrato.
 13. Accesso Google facoltativo e conteggio anonimo utenti attivi.
 14. ✅ Finestra di aggiornamento obbligatoria (scritta e vista in prova): legge `dati/versione.json`; l'installazione automatica dell'APK arriva con la fase 5.

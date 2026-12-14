@@ -28,6 +28,6 @@ export function icona(percorso) {
 }
 
 export const ICONE = {
-  segnalibro: 'M6 3h12v18l-6-4-6 4z',
+  stella: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
   scarica: 'M12 4v11M7 10l5 5 5-5M5 20h14'
 };

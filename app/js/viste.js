@@ -2,6 +2,7 @@
 import { h, icona, ICONE } from './dom.js';
 import { tempoFa, urlSicuro, scegliStorie } from './logica.js';
 import { VERSIONE_APP } from './config.js';
+import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso } from './installa.js';
 
 const meta = (s) => {
   const piu = s.altreFonti?.length ?? 0;
@@ -16,6 +17,12 @@ function immagine(url, classe, alErrore) {
 
 const nomeCat = (ctx, id) => ctx.dati.categorie.nomi[id] ?? id;
 
+function stella(s, ctx) {
+  const salvata = ctx.salvate.some((x) => x.id === s.id);
+  return h('button', { type: 'button', class: 'stella', 'aria-pressed': String(salvata), 'aria-label': salvata ? `Togli dai salvati: ${s.titolo}` : `Salva: ${s.titolo}`,
+    onclick: (e) => { const ora = ctx.alternaSalvata(s); e.currentTarget.setAttribute('aria-pressed', String(ora)); e.currentTarget.setAttribute('aria-label', ora ? `Togli dai salvati: ${s.titolo}` : `Salva: ${s.titolo}`); } }, icona(ICONE.stella));
+}
+
 function cartaGrande(s, ctx) {
   let bottone;
   const img = immagine(s.immagine, '', () => bottone.classList.add('senza-img'));
@@ -27,13 +34,12 @@ function cartaGrande(s, ctx) {
       meta(s)
     )
   );
-  return bottone;
+  return h('div', { class: 'carta grande-carta' }, bottone, stella(s, ctx));
 }
 
 function cartaLista(s, numero, ctx) {
   const img = immagine(s.immagine, 'miniatura');
-  const salvata = ctx.salvate.some((x) => x.id === s.id);
-  return h('div', { class: 'ancora' },
+  return h('div', { class: 'carta' },
     h('button', { type: 'button', class: 'scheda-notizia', onclick: () => ctx.apri(s) },
       numero != null && h('div', { class: 'numero', 'aria-hidden': 'true' }, numero),
       h('div', { class: 'corpo' },
@@ -44,8 +50,7 @@ function cartaLista(s, numero, ctx) {
       ),
       img
     ),
-    h('button', { type: 'button', class: 'salva', 'aria-pressed': String(salvata), 'aria-label': salvata ? `Togli dai salvati: ${s.titolo}` : `Salva: ${s.titolo}`,
-      onclick: (e) => { const ora = ctx.alternaSalvata(s); e.currentTarget.setAttribute('aria-pressed', String(ora)); } }, icona(ICONE.segnalibro))
+    stella(s, ctx)
   );
 }
 
@@ -56,9 +61,38 @@ export function elenco(storie, ctx, { conNumeri = true, conGrande = true } = {})
   return [cartaGrande(prima, ctx), ...resto.map((s, i) => cartaLista(s, conNumeri ? i + 2 : null, ctx))];
 }
 
+function bannerInstalla(ctx) {
+  if (installata() || bannerChiuso() || ctx.categoria !== 'top') return null;
+  return h('div', { class: 'banner', role: 'region', 'aria-label': 'Installa l\'app' },
+    h('div', { class: 'banner-testo' }, h('strong', {}, 'Metti Aprilia Live nella Home'), h('span', {}, 'Si apre come una vera app, con la sua icona.')),
+    h('div', { class: 'banner-azioni' },
+      h('button', { type: 'button', class: 'pulsante piccolo', onclick: () => ctx.vaiAInstallazione() }, 'Come si fa'),
+      h('button', { type: 'button', class: 'pulsante piccolo secondario', 'aria-label': 'Chiudi il suggerimento', onclick: () => ctx.chiudiBannerInstalla() }, 'Chiudi'))
+  );
+}
+
 export function vistaHome(ctx) {
   const storie = scegliStorie(ctx.dati.storie, { categoria: ctx.categoria, nascondiAltriComuni: ctx.impostazioni.nascondiAltriComuni });
-  return elenco(storie, ctx);
+  return [bannerInstalla(ctx), ...elenco(storie, ctx)].filter(Boolean);
+}
+
+function gruppoInstalla(ctx) {
+  if (installata()) return h('section', { class: 'gruppo', id: 'installa' }, h('h3', {}, 'Installa l\'app'), h('p', { class: 'nota' }, '✓ L\'app è già installata su questo telefono.'));
+  const grassetto = (testo) => testo.split('**').map((pezzo, i) => (i % 2 ? h('strong', {}, pezzo) : pezzo));
+  const passi = (...righe) => h('ol', { class: 'passi' }, righe.map((r) => h('li', {}, grassetto(r))));
+  let corpo;
+  if (puoInstallareConUnTocco()) {
+    corpo = [h('p', { class: 'nota' }, 'Un tocco e l\'app compare tra le tue app, con la sua icona.'), h('button', { type: 'button', class: 'pulsante', onclick: async () => { await installa(); ctx.ridisegna(); } }, 'Installa l\'app')];
+  } else if (eIos()) {
+    corpo = [
+      passi('Apri questa pagina con **Safari** (se sei in un altro browser, copia il link e aprilo in Safari).', 'Tocca il tasto **Condividi**: il quadrato con la freccia verso l\'alto, in fondo allo schermo.', 'Scorri e tocca **Aggiungi alla schermata Home**.', 'Tocca **Aggiungi** in alto a destra. Trovi l\'icona tra le tue app.'),
+    ];
+  } else if (eAndroid()) {
+    corpo = [passi('Apri questa pagina con **Chrome**.', 'Tocca i **tre puntini** in alto a destra.', 'Tocca **Installa app** (oppure **Aggiungi a schermata Home**).', 'Conferma con **Installa**.'), h('p', { class: 'nota' }, 'Presto arriverà anche il file dell\'app per Android, scaricabile da qui.')];
+  } else {
+    corpo = [h('p', { class: 'nota' }, 'Dal computer: nella barra dell\'indirizzo di Chrome o Edge cerca l\'icona "Installa". Il modo più comodo è aprire questa pagina dal telefono.')];
+  }
+  return h('section', { class: 'gruppo', id: 'installa' }, h('h3', {}, 'Installa l\'app'), ...corpo);
 }
 
 export function vistaCerca(ctx) {
@@ -96,6 +130,7 @@ export function vistaImpostazioni(ctx) {
   });
   return [
     h('h1', { class: 'titolo-vista' }, 'Impostazioni'),
+    gruppoInstalla(ctx),
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Aspetto'),
       h('div', { class: 'riga' }, h('span', {}, 'Tema'), h('div', { class: 'segmenti', role: 'group', 'aria-label': 'Tema' }, segmento('scuro', 'Scuro'), segmento('chiaro', 'Chiaro'), segmento('auto', 'Auto')))

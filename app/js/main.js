@@ -6,6 +6,7 @@ import { impostazioni as memImp, salvate as memSalvate, cache } from './memoria.
 import { ordineSchede, urlSicuro } from './logica.js';
 import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni } from './viste.js';
 import { controllaAggiornamento } from './aggiornamento.js';
+import { chiudiBanner } from './installa.js';
 
 const $ = (id) => document.getElementById(id);
 const contenuto = $('contenuto');
@@ -20,7 +21,9 @@ const ctx = {
   apri(storia) { apriArticolo(storia.link); },
   alternaSalvata(storia) { const ora = memSalvate.alterna(storia); ctx.salvate = memSalvate.leggi(); return ora; },
   cambiaImpostazioni(parziale) { ctx.impostazioni = { ...ctx.impostazioni, ...parziale }; memImp.scrivi(ctx.impostazioni); applicaTema(); disegna(); },
-  ridisegna: () => disegna()
+  ridisegna: () => disegna(),
+  vaiAInstallazione() { vai('impostazioni'); document.getElementById('installa')?.scrollIntoView({ block: 'start' }); },
+  chiudiBannerInstalla() { chiudiBanner(); disegna(); }
 };
 
 // Articolo originale: nell'app Android si apre nel browser integrato, su iPhone nella finestra di Safari dentro l'app.
@@ -98,6 +101,7 @@ async function caricaNotizie() {
 document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => vai(b.dataset.vista)));
 $('btn-cerca').addEventListener('click', () => vai('cerca'));
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applicaTema);
+document.addEventListener('al-installabile', () => { if (ctx.vista === 'impostazioni') disegna(); });
 
 const daIndirizzo = location.hash.slice(1);
 if (['cerca', 'salvate', 'impostazioni'].includes(daIndirizzo)) ctx.vista = daIndirizzo; // collegamenti diretti, es. #cerca

@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.0",
+  "versione": "0.1.1",
   "obbligatoria": true,
-  "titolo": "Aggiorna per continuare",
-  "messaggio": "Abbiamo aggiunto novità e correzioni. Aggiorna per continuare a leggere le notizie di Aprilia.",
+  "titolo": "Nuova versione disponibile",
+  "messaggio": "Ora puoi salvare una notizia con la stella in basso a destra e trovi la guida per mettere l'app nella schermata Home. Tocca Aggiorna ora per continuare.",
   "apk": null
 }

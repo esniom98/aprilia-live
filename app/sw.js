@@ -1,6 +1,6 @@
 // Fa funzionare l'app anche senza rete: tiene una copia dei file dell'app e delle ultime notizie.
-const VERSIONE = 'aprilia-live-0.1.0';
-const FILE = ['./', 'index.html', 'css/stile.css', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/config.js', 'manifest.webmanifest', 'icone/icona.svg', 'icone/icona-192.png'];
+const VERSIONE = 'aprilia-live-0.1.1';
+const FILE = ['./', 'index.html', 'css/stile.css', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/installa.js', 'js/config.js', 'manifest.webmanifest', 'icone/icona.svg', 'icone/icona-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSIONE).then((c) => c.addAll(FILE)).then(() => self.skipWaiting()));
