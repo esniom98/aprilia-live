@@ -7,7 +7,7 @@ import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi }
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
 import { attivaScorrimento } from './scorri.js';
-import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni } from './viste.js';
+import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni, chiudiFoglio } from './viste.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
 
@@ -114,6 +114,7 @@ function disegna() {
 }
 
 function vai(vista) {
+  chiudiFoglio();
   if (vista !== 'cerca') ctx.ricerca = ''; // lasciando "Cerca" il testo e i risultati si svuotano
   ctx.vista = vista;
   disegna();
@@ -184,6 +185,7 @@ setInterval(() => { if (!document.hidden) caricaNotizie(); }, MINUTI_RICONTROLLO
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); controllaAggiornamento($('aggiornamento')); } });
 
 attivaIndietro({
+  chiudiSovrapposto: chiudiFoglio,
   siTrovaInTop: () => ctx.vista === 'home' && ctx.categoria === 'top' && contenuto.scrollTop < 40,
   vaiInTop: () => { ctx.categoria = 'top'; ctx.ricerca = ''; vai('home'); $('schede').scrollLeft = 0; },
   bloccato: () => !$('aggiornamento').hidden,

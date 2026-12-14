@@ -53,7 +53,7 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
       rilevanza: rilevanza.moltiplicatore,
       motiviRilevanza: rilevanza.motivi,
       localita: rilevanza.localita,
-      altreFonti: arts.filter((a) => a.id !== principale.id).map((a) => ({ fonte: a.fonte, titolo: a.titolo, link: a.link })),
+      altreFonti: arts.filter((a) => a.id !== principale.id).sort((a, b) => new Date(b.data) - new Date(a.data)).map((a) => ({ fonte: a.fonte, titolo: a.titolo, link: a.link, data: a.data })),
       _primo: piuVecchia,
       _fonti: fonti.length
     };

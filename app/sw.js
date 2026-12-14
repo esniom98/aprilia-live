@@ -1,6 +1,6 @@
 // Fa funzionare l'app anche senza rete. Regola importante: con la rete si prende SEMPRE la versione
 // aggiornata dei file (mai una copia vecchia mischiata con file nuovi); la copia serve solo offline.
-const VERSIONE = 'aprilia-live-0.1.15';
+const VERSIONE = 'aprilia-live-0.1.16';
 const FILE = ['./', 'index.html', 'css/stile.css', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/config.js', 'manifest.webmanifest', 'icone/icona.svg', 'icone/icona-192.png'];
 
 self.addEventListener('install', (e) => {

@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.15",
+  "versione": "0.1.16",
   "obbligatoria": false,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "La scheda Top mostra le 10 notizie più importanti e le altre schede le 20 più recenti. Tocca Aggiorna ora per averla.",
+  "messaggio": "Toccando «Ne parlano anche…» su una notizia vedi tutti i siti che ne parlano e puoi aprirli. Tocca Aggiorna ora per averla.",
   "apk": null
 }

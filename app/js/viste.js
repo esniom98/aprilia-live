@@ -4,9 +4,33 @@ import { tempoFa, urlSicuro, scegliStorie, limitaScheda } from './logica.js';
 import { VERSIONE_APP } from './config.js';
 import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso } from './installa.js';
 
-const meta = (s) => {
+// Pannello dal basso con tutte le fonti che parlano della stessa notizia.
+let foglio = null;
+export function chiudiFoglio() {
+  if (!foglio) return false;
+  foglio.remove();
+  foglio = null;
+  return true;
+}
+function apriFoglio(s, ctx) {
+  chiudiFoglio();
+  const voci = [{ fonte: s.fonte, titolo: s.titolo, link: s.link, data: s.data }, ...(s.altreFonti ?? [])];
+  const riga = (v) => h('button', { type: 'button', class: 'riga-fonte', onclick: () => ctx.apri({ link: v.link }) },
+    h('span', { class: 'fonte-nome' }, v.fonte, v.data && h('span', { class: 'fonte-ora' }, ` · ${tempoFa(v.data)}`)),
+    h('span', { class: 'fonte-titolo' }, v.titolo));
+  foglio = h('div', { class: 'velo-foglio', onclick: (e) => { if (e.target === e.currentTarget) chiudiFoglio(); } },
+    h('div', { class: 'foglio', role: 'dialog', 'aria-label': 'Fonti che ne parlano' },
+      h('div', { class: 'foglio-testa' }, h('strong', {}, `Ne parlano ${voci.length} siti`), h('button', { type: 'button', class: 'foglio-chiudi', 'aria-label': 'Chiudi', onclick: () => chiudiFoglio() }, '✕')),
+      h('div', { class: 'foglio-elenco' }, ...voci.map(riga))));
+  document.getElementById('app').append(foglio);
+}
+
+const meta = (s, ctx) => {
   const piu = s.altreFonti?.length ?? 0;
-  return h('div', { class: 'meta' }, `${s.fonte} · ${tempoFa(s.data)}`, piu > 0 && [' · ', h('span', { class: 'piu-fonti' }, `+${piu} ${piu === 1 ? 'sito' : 'siti'}`)]);
+  const apri = (e) => { e.stopPropagation(); e.preventDefault(); apriFoglio(s, ctx); };
+  return h('div', { class: 'meta' }, `${s.fonte} · ${tempoFa(s.data)}`, piu > 0 && [' · ',
+    h('span', { class: 'piu-fonti', role: 'button', tabindex: '0', 'aria-label': `Ne parlano anche ${piu} ${piu === 1 ? 'sito' : 'siti'}: mostra l'elenco`, onclick: apri, onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') apri(e); } },
+      `Ne parlano anche ${piu} ${piu === 1 ? 'sito' : 'siti'} ›`)]);
 };
 
 function immagine(url, classe, alErrore) {
@@ -31,7 +55,7 @@ function cartaGrande(s, ctx) {
     h('div', { class: 'testo' },
       h('div', { class: 'etichetta-cat' }, nomeCat(ctx, s.categoria)),
       h('h2', {}, s.titolo),
-      meta(s)
+      meta(s, ctx)
     )
   );
   return h('div', { class: 'carta grande-carta' }, bottone, stella(s, ctx));
@@ -46,7 +70,7 @@ function cartaLista(s, numero, ctx) {
         h('div', { class: 'etichetta-cat' }, nomeCat(ctx, s.categoria)),
         h('h3', {}, s.titolo),
         s.sottotitolo && h('p', { class: 'sotto' }, s.sottotitolo),
-        meta(s)
+        meta(s, ctx)
       ),
       img
     ),
