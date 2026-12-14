@@ -1,0 +1,85 @@
+{
+  "aggiornato": "2026-12-14T10:16:47.047Z",
+  "siti": {
+    "aprilianews": {
+      "nome": "Aprilia News",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "errore": null,
+      "lette": 10,
+      "nuove": 10
+    },
+    "ilcaffe": {
+      "nome": "Il Caffè",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "errore": null,
+      "lette": 10,
+      "nuove": 10
+    },
+    "lavocediaprilia": {
+      "nome": "La Voce di Aprilia",
+      "ok": false,
+      "ultimoSuccesso": null,
+      "errore": "fetch failed",
+      "lette": 0,
+      "nuove": 0
+    },
+    "studio93": {
+      "nome": "Studio 93",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "errore": null,
+      "lette": 20,
+      "nuove": 20
+    },
+    "latinatoday": {
+      "nome": "LatinaToday",
+      "ok": false,
+      "ultimoSuccesso": null,
+      "errore": "risposta 403",
+      "lette": 0,
+      "nuove": 0
+    },
+    "latinaoggi": {
+      "nome": "Latina Oggi",
+      "ok": false,
+      "ultimoSuccesso": null,
+      "errore": "risposta 404",
+      "lette": 0,
+      "nuove": 0
+    },
+    "latinatu": {
+      "nome": "LatinaTu",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "errore": null,
+      "lette": 0,
+      "nuove": 0
+    },
+    "ilcorrieredilatina": {
+      "nome": "Il Corriere di Latina",
+      "ok": false,
+      "ultimoSuccesso": null,
+      "errore": "feed senza notizie leggibili",
+      "lette": 0,
+      "nuove": 0
+    },
+    "h24notizie": {
+      "nome": "h24 notizie",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "errore": null,
+      "lette": 1,
+      "nuove": 1
+    },
+    "laspunta": {
+      "nome": "La Spunta",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "errore": null,
+      "lette": 0,
+      "nuove": 0
+    }
+  }
+}
