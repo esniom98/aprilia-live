@@ -11,6 +11,7 @@ import { vietato } from './robots.mjs';
 import { eAprilia, ammessa } from './omonimie.mjs';
 import { luogoPrincipale } from './rilevanza.mjs';
 import { leggiRisultatiGoogle } from './scopri-siti.mjs';
+import { trovaFotoMancanti } from './immagini.mjs';
 
 const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
 const GIORNO = 24 * 3600e3;
@@ -160,6 +161,8 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
     const nuova = assegnaCategoria(a, categorie);
     if (a.sezioniSito?.length || nuova !== categorie.predefinita || !a.categoria) a.categoria = nuova;
   }
+  // foto mancanti: si leggono dalla pagina dell'articolo (poche per giro)
+  await trovaFotoMancanti(articoli, { fetchFn, adesso }).catch(() => null);
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - ranking.giorniInFeed * GIORNO);
   const storie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg);
   const ultimora = trovaUltimaOra(storie, correzioni, ranking, adesso);
