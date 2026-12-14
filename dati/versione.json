@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.20",
+  "versione": "0.1.21",
   "obbligatoria": false,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "Ora l'app mostra solo notizie su Aprilia: quelle di Latina e degli altri comuni vengono scartate in modo più rigoroso.",
+  "messaggio": "Le notizie senza foto ora mostrano un riquadro colorato con l'icona della categoria.",
   "apk": null
 }
