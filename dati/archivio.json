@@ -1,6 +1,36 @@
 {
  "articoli": [
   {
+   "id": "3d2f50e6bff2",
+   "titolo": "Aprilia - \"L'acqua come bene comune\", un incontro insieme al Pd",
+   "sottotitolo": "Il confronto partirà dagli strumenti che i Comuni possono utilizzare già oggi, anche attraverso l’EGATO4, l’ente che organizza il servizio idrico nel nostro territorio",
+   "link": "https://www.studio93.it/aprilia-lacqua-come-bene-comune-un-incontro-insieme-al-pd",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/8M3OshRmR3YdrMAJOw7hkP3pe8lCjC5FD4EaStuF.png",
+   "data": "2026-12-14T16:17:36.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "politica"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "politica"
+  },
+  {
+   "id": "f2ef2e8c447f",
+   "titolo": "Aprilia: “Acqua bene comune”, l’incontro pubblico del PD il 18 dicembre",
+   "sottotitolo": "APRILIA – Il partito democratico di Aprilia organizza un incontro pubblico sull’acqua. L’evento è in programma...",
+   "link": "https://www.aprilianews.it/politica/aprilia-acqua-bene-comune-lincontro-pubblico-del-pd-il-18-dicembre/",
+   "immagine": null,
+   "data": "2026-12-14T16:15:26.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica"
+  },
+  {
    "id": "888c36d26c10",
    "titolo": "Aprilia - In scena all'ex Claudia \"Pionieri\", tratto dal diario di Anna Ridolfi",
    "sottotitolo": "Un viaggio nella memoria per celebrare il presente e il futuro del nostro teatro. In scena nel fine settimana",
