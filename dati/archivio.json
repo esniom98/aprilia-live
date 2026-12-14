@@ -21,14 +21,15 @@
    "titolo": "Aprilia: “Acqua bene comune”, l’incontro pubblico del PD il 18 dicembre",
    "sottotitolo": "APRILIA – Il partito democratico di Aprilia organizza un incontro pubblico sull’acqua. L’evento è in programma...",
    "link": "https://www.aprilianews.it/politica/aprilia-acqua-bene-comune-lincontro-pubblico-del-pd-il-18-dicembre/",
-   "immagine": null,
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261214_171500.png",
    "data": "2026-12-14T16:15:26.000Z",
    "sezioniSito": [
     "politica"
    ],
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "politica"
+   "categoria": "politica",
+   "immagineProvata": true
   },
   {
    "id": "888c36d26c10",
@@ -79,44 +80,48 @@
    "titolo": "“SPAZIO alla Musica”, 5 concerti di Musica classica e Opera",
    "sottotitolo": "Aprilia – Domenica 10 gennaio 2027, presso la nuova centralissima sede di Spazio47, verrà inaugurata “SPAZIO...",
    "link": "https://www.aprilianews.it/eventi/spazio-alla-musica-5-concerti-di-musica-classica-e-opera/",
-   "immagine": null,
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/LOCANDINA-1.jpg",
    "data": "2026-12-14T13:19:33.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "eventi"
+   "categoria": "eventi",
+   "immagineProvata": true
   },
   {
    "id": "b34ba1370640",
    "titolo": "Aprilia – Scuola Da Vinci al freddo, i genitori degli studenti diffidano il Comune",
    "sottotitolo": "Aprilia – Siamo preoccupati per la situazione della scuola dell’infanzia Leonardo Da Vinci, dove i nostri...",
    "link": "https://www.aprilianews.it/scuola/aprilia-scuola-da-vinci-al-freddo-i-genitori-degli-studenti-diffidano-il-comune/",
-   "immagine": null,
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2018/03/aprilia-news_scuola.jpg",
    "data": "2026-12-14T13:10:51.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "scuola"
+   "categoria": "scuola",
+   "immagineProvata": true
   },
   {
    "id": "2b97cc13cb5d",
    "titolo": "‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRARA E ACERRA",
    "sottotitolo": "Il Riesame dissequestra i kartodromi controllati dal 47enne di Aprilia, Paolo Brando, arrestato lo scorso ottobre Il Tribunale del Riesame di Roma ha accolto il ricorso presentato…",
    "link": "https://latinatu.it/ndrangheta-dissequestrati-i-kartodromi-tra-aprilia-ferrara-e-acerra/?utm_source=rss&utm_medium=rss&utm_campaign=ndrangheta-dissequestrati-i-kartodromi-tra-aprilia-ferrara-e-acerra",
-   "immagine": null,
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/CCC-9-scaled-1-1024x565.jpg",
    "data": "2026-12-14T12:54:05.000Z",
    "fonte": "LatinaTu",
    "fonteId": "latinatu",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "immagineProvata": true
   },
   {
    "id": "1243b1f11c06",
    "titolo": "‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRARA E ACERRA",
    "sottotitolo": "Il Riesame dissequestra i kartodromi controllati dal 47enne di Aprilia, Paolo Brando, arrestato lo scorso ottobre Il Tribunale del Riesame di Roma ha accolto il ricorso presentato…",
    "link": "https://latinatu.it/ndrangheta-dissequestrati-i-kartodromi-tra-aprilia-ferrara-e-acerra/",
-   "immagine": null,
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/CCC-9-scaled-1-1024x565.jpg",
    "data": "2026-12-14T12:54:05.000Z",
    "fonte": "LatinaTu",
    "fonteId": "latinatu",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "immagineProvata": true
   },
   {
    "id": "e22f23649b47",
@@ -149,11 +154,12 @@
    "titolo": "Progetto civico Italia, la delegazione di Aprilia alla presentazione del movimento",
    "sottotitolo": "APRILIA – Si è tenuta sabato 12 dicembre 2026, alle 17:30, presso la Sala Conferenze del...",
    "link": "https://www.aprilianews.it/politica/progetto-civico-italia-la-delegazione-di-aprilia-alla-presentazione-del-movimento/",
-   "immagine": null,
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261214_113246.jpg",
    "data": "2026-12-14T10:35:43.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "cultura"
+   "categoria": "cultura",
+   "immagineProvata": true
   },
   {
    "id": "7704b5f5551d",
@@ -193,22 +199,24 @@
    "titolo": "Aprilia: Domani sera al teatro Europa il concerto di Natale di Antonino",
    "sottotitolo": "APRILIA – Antonino canta il Natale ad Aprilia per le scuole di Still I Rise. Il 15...",
    "link": "https://www.aprilianews.it/eventi/aprilia-domani-sera-al-teatro-europa-il-concerto-di-natale-di-antonino/",
-   "immagine": null,
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261207_181345.jpg",
    "data": "2026-12-14T10:08:23.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "eventi"
+   "categoria": "eventi",
+   "immagineProvata": true
   },
   {
    "id": "f5a430b811b8",
    "titolo": "Acqualatina – INIZIA IL PRIMO CICLO DI LETTURA DEI CONTATORI PER IL 2027 ad APRILIA",
    "sottotitolo": "Nei Comuni di Anzio, Aprilia, Fondi, Formia, Sezze e Terracina è in corso il primo ciclo di...",
    "link": "https://www.aprilianews.it/attualita/acqualatina-inizia-il-primo-ciclo-di-lettura-dei-contatori-per-il-2027-ad-aprilia/",
-   "immagine": null,
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2018/09/aprilia-news_acqua_2_ohwiqj.jpg",
    "data": "2026-12-14T09:31:39.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "ambiente"
+   "categoria": "ambiente",
+   "immagineProvata": true
   },
   {
    "id": "eb2254fd3d7d",
