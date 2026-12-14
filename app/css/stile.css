@@ -16,7 +16,7 @@ html, body { margin: 0; height: 100%; background: var(--sfondo); color: var(--te
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; }
-#app { display: flex; flex-direction: column; height: 100dvh; max-width: 640px; margin: 0 auto; padding-top: env(safe-area-inset-top); }
+#app { position: relative; overflow: hidden; display: flex; flex-direction: column; height: 100dvh; max-width: 640px; margin: 0 auto; padding-top: env(safe-area-inset-top); }
 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 .testata { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 8px; }
@@ -113,3 +113,23 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .banner-azioni { display: flex; gap: 8px; }
 .pulsante.piccolo { min-height: 44px; font-size: 14px; padding: 0 14px; }
 .passi { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; line-height: 1.4; font-size: 15px; }
+
+/* ultimo aggiornamento, a destra del nome */
+.stato-agg { margin-left: auto; margin-right: 10px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.stato-agg[hidden] { display: none; }
+.etichetta-agg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--secondario); font-weight: 600; }
+.stato-agg strong { font-size: 13px; }
+.puntino-rosso { width: 8px; height: 8px; border-radius: 50%; background: var(--rosso); animation: pulsa 1.8s ease-in-out infinite; }
+@keyframes pulsa { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .puntino-rosso { animation: none; } }
+@media (max-width: 360px) { .etichetta-agg { font-size: 10px; } .logo { font-size: 21px; } .live { font-size: 17px; } }
+
+/* tira per aggiornare */
+.tira { position: absolute; left: 50%; top: 120px; margin-left: -20px; width: 40px; height: 40px; border-radius: 50%; background: var(--scheda); color: var(--accento); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.3); opacity: 0; pointer-events: none; z-index: 5; transform: translateY(-44px); }
+:root[data-tema="chiaro"] .tira { color: var(--testo); }
+.tira.rientra, .contenuto.rientra { transition: transform .25s ease, opacity .25s ease; }
+.tira.gira svg { animation: gira .8s linear infinite; }
+.tira.gira svg path { d: path("M12 3a9 9 0 1 0 9 9"); }
+@keyframes gira { to { transform: rotate(360deg); } }
+.avviso { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); margin: 0; background: var(--accento); color: var(--su-accento); font-size: 14px; font-weight: 800; padding: 10px 16px; border-radius: 22px; z-index: 6; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+.avviso.visibile { opacity: 1; }

@@ -3,7 +3,8 @@ import { h } from './dom.js';
 import { URL_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache } from './memoria.js';
-import { ordineSchede, urlSicuro } from './logica.js';
+import { ordineSchede, urlSicuro, oraAggiornamento } from './logica.js';
+import { attivaTira } from './tira.js';
 import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni } from './viste.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
@@ -71,6 +72,7 @@ function disegna() {
   contenuto.scrollTop = ctx.vista === 'home' ? posizione : 0;
   disegnaSchede();
   disegnaUltimaOra();
+  aggiornaStato();
   document.querySelectorAll('.barra button').forEach((b) => b.classList.toggle('attiva', b.dataset.vista === ctx.vista));
 }
 
@@ -87,14 +89,33 @@ function usaDati(dati) {
   disegna();
 }
 
-async function caricaNotizie() {
+function mostraAvviso(testo) {
+  const el = $('avviso');
+  el.textContent = testo;
+  el.classList.add('visibile');
+  clearTimeout(mostraAvviso.t);
+  mostraAvviso.t = setTimeout(() => el.classList.remove('visibile'), 2200);
+}
+
+// "● Ultimo aggiornamento 12:45": l'orario in cui il raccoglitore ha letto i siti l'ultima volta
+function aggiornaStato() {
+  const box = $('stato-agg');
+  const ora = ctx.dati.aggiornato ? oraAggiornamento(ctx.dati.aggiornato) : '';
+  box.hidden = !ora;
+  $('ora-agg').textContent = ora;
+}
+
+async function caricaNotizie({ conAvviso = false } = {}) {
   try {
     const dati = await scaricaJson(URL_NOTIZIE);
     cache.scrivi(dati);
     usaDati(dati);
-    $('contenuto').removeAttribute('aria-busy');
+    if (conAvviso) mostraAvviso('Notizie aggiornate');
+    return true;
   } catch {
-    if (!ctx.dati.storie.length) contenuto.replaceChildren(h('p', { class: 'vuoto' }, 'Non riesco a caricare le notizie. Controlla la connessione e riprova.', h('br'), h('br'), h('button', { type: 'button', class: 'pulsante', onclick: caricaNotizie }, 'Riprova')));
+    if (!ctx.dati.storie.length) contenuto.replaceChildren(h('p', { class: 'vuoto' }, 'Non riesco a caricare le notizie. Controlla la connessione e riprova.', h('br'), h('br'), h('button', { type: 'button', class: 'pulsante', onclick: () => caricaNotizie() }, 'Riprova')));
+    else if (conAvviso) mostraAvviso('Nessuna connessione');
+    return false;
   }
 }
 
@@ -112,5 +133,7 @@ caricaNotizie();
 controllaAggiornamento($('aggiornamento'));
 setInterval(() => { if (!document.hidden) caricaNotizie(); }, MINUTI_RICONTROLLO * 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); controllaAggiornamento($('aggiornamento')); } });
+
+attivaTira(contenuto, $('tira'), () => caricaNotizie({ conAvviso: true }));
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

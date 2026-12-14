@@ -49,3 +49,21 @@ test('versioni e finestra di aggiornamento', () => {
   assert.equal(serveAggiornamento('0.3.0', { versione: '0.2.0' }), false);
   assert.equal(serveAggiornamento('0.1.0', null), false);
 });
+
+import { tiraAggiorna, oraAggiornamento } from '../js/logica.js';
+
+test('tirare verso il basso: resistenza, tetto e soglia', () => {
+  assert.deepEqual(tiraAggiorna(0), { spostamento: 0, pronta: false, avanzamento: 0 });
+  assert.equal(tiraAggiorna(-50).spostamento, 0); // verso l'alto non succede nulla
+  assert.equal(tiraAggiorna(100).pronta, false); // 50 px: ancora poco
+  assert.equal(tiraAggiorna(130).pronta, true); // 65 px: basta
+  assert.equal(tiraAggiorna(1000).spostamento, 90); // non va oltre il massimo
+});
+
+test('ora dell\'ultimo aggiornamento in ora italiana', () => {
+  const adesso = Date.parse('2026-12-14T11:00:00Z'); // 12:00 a Roma
+  assert.equal(oraAggiornamento('2026-12-14T10:45:00Z', adesso), '11:45');
+  assert.equal(oraAggiornamento('2026-12-13T22:50:00Z', adesso), 'ieri 23:50');
+  assert.match(oraAggiornamento('2026-12-10T08:10:00Z', adesso), /^10 dic 09:10$/);
+  assert.equal(oraAggiornamento('non una data', adesso), '');
+});

@@ -68,3 +68,23 @@ export function serveAggiornamento(versioneApp, info) {
   if (!info?.versione) return false;
   return confrontaVersioni(versioneApp, info.versione) < 0;
 }
+
+/** Quanto si sposta la lista mentre si tira verso il basso, e se si è tirato abbastanza per aggiornare. */
+export function tiraAggiorna(distanza, { massimo = 90, soglia = 64, resistenza = 0.5 } = {}) {
+  const spostamento = Math.min(Math.max(distanza, 0) * resistenza, massimo);
+  return { spostamento, pronta: spostamento >= soglia, avanzamento: Math.min(spostamento / soglia, 1) };
+}
+
+const FUSO = 'Europe/Rome';
+const giorno = (d) => d.toLocaleDateString('en-CA', { timeZone: FUSO });
+
+/** "12:45" se è di oggi, "ieri 23:50" se di ieri, altrimenti "12 dic 09:10". Ora italiana. */
+export function oraAggiornamento(dataIso, adesso = Date.now()) {
+  const d = new Date(dataIso);
+  if (Number.isNaN(d.getTime())) return '';
+  const ora = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: FUSO });
+  const oggi = giorno(new Date(adesso));
+  if (giorno(d) === oggi) return ora;
+  if (giorno(d) === giorno(new Date(new Date(adesso).getTime() - 24 * 3600e3))) return `ieri ${ora}`;
+  return `${d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', timeZone: FUSO })} ${ora}`;
+}
