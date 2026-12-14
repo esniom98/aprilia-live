@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "983593582657",
+   "titolo": "Progetto civico Italia, la delegazione di Aprilia alla presentazione del movimento",
+   "sottotitolo": "APRILIA – Si è tenuta sabato 12 dicembre 2026, alle 17:30, presso la Sala Conferenze del...",
+   "link": "https://www.aprilianews.it/politica/progetto-civico-italia-la-delegazione-di-aprilia-alla-presentazione-del-movimento/",
+   "immagine": null,
+   "data": "2026-12-14T10:35:43.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica"
+  },
+  {
+   "id": "7704b5f5551d",
+   "titolo": "Aprilia - Open day presso le scuole \"Orzini\" e \"Toscanini\"",
+   "sottotitolo": "Oggi pomeriggio porte aperte nei 4 plessi dell'istituto di via Carano. Il 16 dicembre incontro all'istituto di via Amburgo.",
+   "link": "https://www.studio93.it/aprilia-open-day-presso-le-scuole-orzini-e-toscanini",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01M1XA576GW7BQ2P5FYSGPY4YS.jpg",
+   "data": "2026-12-14T10:30:00.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "scuola"
+  },
+  {
    "id": "3b79448d0925",
    "titolo": "Aprilia presente a Fiano Romano: cresce la rete di “Progetto Civico Italia” nel Lazio",
    "sottotitolo": "Si è tenuta sabato 12 dicembre 2026 presso la Sala Conferenze del Castello Ducale Orsini a Fiano Romano, l’assemblea di presentazione del movimento “Progetto Civico Italia”.",
