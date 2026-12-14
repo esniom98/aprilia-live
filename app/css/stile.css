@@ -31,11 +31,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .ultimora .etichetta { flex: none; padding: 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .4px; color: var(--secondario); display: flex; align-items: center; gap: 6px; }
 .ultimora .puntino { width: 7px; height: 7px; border-radius: 50%; background: var(--rosso); }
 .ultimora .corsa { overflow: hidden; flex: 1; }
-.ultimora .testo { display: inline-block; white-space: nowrap; font-size: 13px; font-weight: 500; padding-left: 100%; animation: scorri 40s linear infinite; }
-.ultimora .voce { background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; }
-.ultimora .sep { margin: 0 14px; color: var(--secondario); }
-@keyframes scorri { to { transform: translateX(-100%); } }
-@media (prefers-reduced-motion: reduce) { .ultimora .testo { animation: none; padding-left: 0; white-space: normal; } }
+.ultimora .testo { display: inline-flex; white-space: nowrap; font-size: 13px; font-weight: 500; animation: scorri 60s linear infinite; will-change: transform; }
+.ultimora .serie { display: inline-flex; flex: none; }
+.ultimora .voce { background: none; border: 0; padding: 4px 28px 4px 0; color: inherit; font: inherit; white-space: nowrap; }
+.ultimora .meta { font-weight: 700; color: var(--secondario); margin-right: 8px; }
+@keyframes scorri { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ultimora .testo { animation: none; } .ultimora .serie + .serie { display: none; } }
 
 .schede { display: flex; gap: 8px; padding: 12px 18px 10px; overflow-x: auto; scrollbar-width: none; flex: none; }
 .schede::-webkit-scrollbar { display: none; }

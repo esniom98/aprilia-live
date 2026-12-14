@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.12",
+  "versione": "0.1.13",
   "obbligatoria": false,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "L'Ultim'ora ora mostra le 6 notizie più recenti su Aprilia. Tocca Aggiorna ora per averla.",
+  "messaggio": "L'Ultim'ora scorre più veloce, senza vuoti, e per ogni notizia mostra categoria e orario. Tocca Aggiorna ora per averla.",
   "apk": null
 }

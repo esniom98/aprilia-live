@@ -46,20 +46,29 @@ function applicaTema() {
 }
 
 // La striscia si ridisegna solo se le notizie cambiano: cambiando scheda non riparte da capo.
+// Il giro è doppio (la stessa serie due volte) così scorre continuo, senza vuoti, e si ripete.
 let firmaUltimaOra = '';
+const PIXEL_AL_SECONDO = 55;
 function disegnaUltimaOra() {
   const box = $('ultimora');
   const u = ctx.dati.ultimora;
   const elenco = (u?.elenco?.length ? u.elenco : u?.titolo ? [u] : []).filter((x) => x.titolo);
-  const firma = JSON.stringify(elenco.map((x) => [x.titolo, x.link, x.motivo]));
+  const nomi = ctx.dati.categorie.nomi ?? {};
+  const etichetta = (x) => {
+    const cat = x.categoria ?? ctx.dati.storie.find((s) => s.id === x.storiaId)?.categoria;
+    return [nomi[cat], x.data && oraAggiornamento(x.data)].filter(Boolean).join(' · ');
+  };
+  const firma = JSON.stringify(elenco.map((x) => [x.titolo, x.link, etichetta(x)]));
   if (firma === firmaUltimaOra && box.isConnected) return;
   firmaUltimaOra = firma;
   if (!elenco.length) { box.hidden = true; box.replaceChildren(); return; }
-  const voci = elenco.map((x) => h(x.link ? 'button' : 'span', { type: x.link ? 'button' : null, class: 'voce', onclick: x.link ? () => apriArticolo(x.link) : null }, x.titolo));
-  const testo = h('span', { class: 'testo' }, ...voci.flatMap((v, i) => (i ? [h('span', { class: 'sep', 'aria-hidden': 'true' }, '•'), v] : [v])));
-  testo.style.animationDuration = `${Math.max(20, Math.round(elenco.reduce((n, x) => n + x.titolo.length, 0) * 0.28))}s`;
+  const serie = (nascosta) => h('span', { class: 'serie', 'aria-hidden': nascosta ? 'true' : null },
+    ...elenco.map((x) => h(x.link ? 'button' : 'span', { type: x.link ? 'button' : null, class: 'voce', tabindex: nascosta ? '-1' : null, onclick: x.link ? () => apriArticolo(x.link) : null },
+      etichetta(x) && h('span', { class: 'meta' }, etichetta(x)), x.titolo)));
+  const testo = h('span', { class: 'testo' }, serie(false), serie(true));
   box.hidden = false;
   box.replaceChildren(h('span', { class: 'etichetta' }, h('span', { class: 'puntino' }), "ULTIM'ORA"), h('span', { class: 'corsa' }, testo));
+  testo.style.animationDuration = `${Math.max(10, Math.round(testo.scrollWidth / 2 / PIXEL_AL_SECONDO))}s`;
 }
 
 const schedeAttuali = () => ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);

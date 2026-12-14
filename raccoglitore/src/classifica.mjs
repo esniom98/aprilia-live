@@ -72,7 +72,7 @@ export function trovaUltimaOra(storie, correzioni, ranking, adesso) {
     .filter((s) => s.localita !== 'altro')
     .sort((a, b) => new Date(b.data) - new Date(a.data))
     .slice(0, massimo)
-    .map((s) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo: 'recente', data: s.data }));
+    .map((s) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo: 'recente', data: s.data, categoria: s.categoria }));
   if (!elenco.length) return null;
   return { titolo: elenco[0].titolo, link: elenco[0].link, storiaId: elenco[0].storiaId, motivo: 'recente', fino: null, elenco };
 }
