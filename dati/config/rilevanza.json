@@ -99,7 +99,6 @@
         "sindaco",
         "giunta",
         "consiglio comunale",
-        "commissario prefettizio",
         "bilancio",
         "tari",
         "imu",
@@ -113,7 +112,8 @@
         "prefettura",
         "fondi pubblici",
         "pnrr",
-        "finanziamento"
+        "finanziamento",
+        "commissario prefettizio"
       ]
     },
     "sanita": {
@@ -373,7 +373,18 @@
         "misure cautelari",
         "ordinanza di custodia",
         "dissequestr",
-        "riesame"
+        "riesame",
+        "questura",
+        "vigili del fuoco",
+        "guardia costiera",
+        "nas",
+        "noe",
+        "polizia locale",
+        "polizia stradale",
+        "squadra mobile",
+        "scomparso",
+        "ricerche",
+        "ritrovato"
       ]
     },
     "commerciale": {
@@ -408,6 +419,60 @@
         "vieni a trovarci",
         "apre i battenti",
         "nuova apertura"
+      ]
+    },
+    "politicaImportante": {
+      "peso": 4,
+      "frasi": [
+        "dimissioni",
+        "dimissionario",
+        "sfiducia",
+        "crisi politica",
+        "crisi di maggioranza",
+        "maggioranza",
+        "opposizione",
+        "mozione",
+        "elezioni",
+        "ballottaggio",
+        "candidato sindaco",
+        "candidata sindaco",
+        "assessore",
+        "ministro",
+        "governo",
+        "parlamentar",
+        "onorevole",
+        "senatore",
+        "manovra",
+        "dissesto",
+        "predissesto",
+        "piano di rientro",
+        "consiglio regionale",
+        "presidente della regione",
+        "commissario"
+      ]
+    },
+    "eventiGrandi": {
+      "peso": 1.5,
+      "frasi": [
+        "festival",
+        "fiera",
+        "carnevale",
+        "concertone",
+        "grande evento",
+        "maxi evento",
+        "migliaia di persone",
+        "centinaia di persone",
+        "internazionale",
+        "campionato",
+        "derby",
+        "presidente della repubblica",
+        "notte bianca",
+        "fuochi d'artificio",
+        "titolo italiano",
+        "titolo europeo",
+        "titolo mondiale",
+        "evento nazionale",
+        "kermesse"
       ]
     }
   },

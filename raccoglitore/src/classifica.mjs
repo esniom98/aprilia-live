@@ -4,10 +4,12 @@ import { calcolaRilevanza } from './rilevanza.mjs';
 
 const ORA = 3600e3;
 
-function piuFrequente(valori) {
+function piuFrequente(valori, inCasoDiParita) {
   const conta = new Map();
   for (const v of valori) conta.set(v, (conta.get(v) ?? 0) + 1);
-  return [...conta.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const max = Math.max(...conta.values());
+  const primi = [...conta.entries()].filter(([, n]) => n === max).map(([v]) => v);
+  return primi.includes(inCasoDiParita) ? inCasoDiParita : primi[0];
 }
 
 function scegliPrincipale(articoli) {
@@ -25,7 +27,8 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
   const storie = gruppi.map(({ articoli: arts }) => {
     const principale = scegliPrincipale(arts);
     const corretta = arts.map((a) => correzioni.notizie?.[a.id]?.categoria).find(Boolean);
-    const categoria = corretta ?? piuFrequente(arts.map((a) => a.categoria));
+    // categoria unica per tutta la storia: la più frequente tra le fonti; a parità vale quella della notizia principale
+    const categoria = corretta ?? piuFrequente(arts.map((a) => a.categoria), principale.categoria);
     const evidenza = arts.some((a) => correzioni.notizie?.[a.id]?.evidenza);
     const fonti = [...new Set(arts.map((a) => a.fonte))];
     const piuRecente = Math.max(...arts.map((a) => new Date(a.data).getTime()));

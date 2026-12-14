@@ -234,3 +234,38 @@ test('freschezza: dopo un giorno una notizia perde peso in fretta', () => {
   ]);
   assert.ok(storie[0].titolo.includes('bilancio'));
 });
+
+// ---- Notizie simili: la scuola "Da Vinci" su due giornali (14/12/2026) ----
+test('raggruppa: la stessa notizia scritta con parole diverse da due giornali diventa una sola storia, con una sola categoria', () => {
+  const storie = classifica([
+    art('Aprilia – Scuola Da Vinci al freddo, i genitori degli studenti diffidano il Comune', 'aprilianews', 2, 'scuola', 'Siamo preoccupati per la situazione della scuola dell’infanzia Leonardo Da Vinci'),
+    art('Aprilia - Lezioni al freddo anche alla "Da Vinci", i genitori: "Inviata diffida al Comune"', 'studio93', 0.5, 'salute', 'Le lezioni si svolgono al freddo, la Asl è stata informata')
+  ]);
+  assert.equal(storie.length, 1);
+  assert.equal(storie[0].altreFonti.length, 1);
+  assert.equal(storie[0].categoria, 'scuola'); // una sola categoria: vince la principale a parità solo se non c'è di meglio
+});
+
+test('raggruppa: notizie diverse non si fondono per una parola in comune', () => {
+  const storie = classifica([
+    art('Aprilia, open day all\'Istituto Pascoli', 'a', 2, 'scuola'),
+    art('Aprilia, il Comune stanzia fondi per le scuole', 'b', 2, 'politica'),
+    art('Aprilia, blitz dei carabinieri a Toscanini', 'c', 2)
+  ]);
+  assert.equal(storie.length, 3);
+});
+
+test('rilevanza: politica importante, forze dell\'ordine ed eventi grandi stanno sopra le notizie ordinarie', () => {
+  const storie = classifica([
+    art('Aprilia, il sindaco si dimette: crisi nella maggioranza', 'a', 3, 'politica'),
+    art('Aprilia, arrestati tre uomini: sequestrata droga dalla squadra mobile', 'b', 3),
+    art('Aprilia, arriva il festival internazionale con migliaia di persone', 'c', 3, 'eventi'),
+    art('Aprilia, aperto un nuovo mercatino di quartiere', 'd', 1, 'eventi'),
+    art('Aprilia, presentato il laboratorio di pittura per bambini', 'e', 1, 'cultura'),
+    art('Aprilia, passeggiata nel parco con le associazioni', 'f', 1, 'eventi')
+  ]);
+  const p = (t) => posizione(storie, t);
+  for (const grande of ['si dimette', 'arrestati tre', 'festival internazionale']) {
+    for (const piccolo of ['mercatino', 'laboratorio', 'passeggiata']) assert.ok(p(grande) < p(piccolo), `${grande} sopra ${piccolo}`);
+  }
+});

@@ -111,7 +111,6 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
         if (archivio.has(n.id)) continue;
         const articolo = { ...n, fonte: sito.nome, fonteId: sito.id, data: n.data ?? new Date(adesso).toISOString() };
         articolo.categoria = assegnaCategoria(articolo, categorie);
-        delete articolo.sezioniSito;
         archivio.set(articolo.id, articolo);
         nuove++;
       }
@@ -129,6 +128,12 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
     .filter((a) => ammessa(a, ambiti.get(a.fonteId) ?? 'provincia', filtro, rilevanzaCfg?.luogo, luogoPrincipale))
     .sort((a, b) => new Date(b.data) - new Date(a.data));
 
+  // le categorie si ricalcolano a ogni giro con le regole più recenti (sezione del sito, se la conosciamo, poi parole chiave)
+  // (per gli articoli già in archivio, senza più la sezione del sito, si cambia solo se le parole chiave trovano una categoria precisa)
+  for (const a of articoli) {
+    const nuova = assegnaCategoria(a, categorie);
+    if (a.sezioniSito?.length || nuova !== categorie.predefinita || !a.categoria) a.categoria = nuova;
+  }
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - ranking.giorniInFeed * GIORNO);
   const storie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg);
   const ultimora = trovaUltimaOra(storie, correzioni, ranking, adesso);

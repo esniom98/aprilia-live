@@ -16,7 +16,8 @@ export function parole(titolo) {
   for (const p of normalizza(titolo).split(' ')) {
     if (p.length < 3 || PAROLE_VUOTE.has(p)) continue;
     // radice grezza: toglie la vocale finale, così "ciclabile/ciclabili" coincidono
-    out.add(p.length > 4 ? p.replace(/[aeio]$/, '') : p);
+    // radice grezza: parole lunghe tagliate a 6 lettere (diffida/diffidano), le altre senza vocale finale
+    out.add(p.length > 6 ? p.slice(0, 6) : p.length > 4 ? p.replace(/[aeio]$/, '') : p);
   }
   return out;
 }

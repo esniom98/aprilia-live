@@ -18,8 +18,9 @@ export function assegnaCategoria(notizia, config) {
     for (const parola of cat.parole) {
       const w = normalizza(parola);
       if (!w) continue;
-      if (titolo.includes(w)) p += 2;
-      if (sotto.includes(w)) p += 1;
+      // la parola deve iniziare una parola del testo ("asl" non vale dentro "basilica")
+      if (titolo.includes(` ${w}`)) p += 2;
+      if (sotto.includes(` ${w}`)) p += 1;
     }
     if (p > punti) { punti = p; migliore = id; }
   }
