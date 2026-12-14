@@ -1,0 +1,121 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { calcolaRilevanza } from '../src/rilevanza.mjs';
+import { costruisciStorie } from '../src/classifica.mjs';
+
+const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const leggi = async (f) => JSON.parse(await readFile(path.join(radice, 'dati', 'config', f), 'utf8'));
+const rilevanzaCfg = await leggi('rilevanza.json');
+const ranking = await leggi('ranking.json');
+const categorie = await leggi('categorie.json');
+const ADESSO = Date.parse('2026-12-14T12:00:00Z');
+
+let n = 0;
+const art = (titolo, fonte, oreFa, categoria, sottotitolo = '') => ({
+  id: `id${++n}`, titolo, sottotitolo, link: `https://${fonte}.test/${n}`, immagine: null, fonte,
+  data: new Date(ADESSO - oreFa * 3600e3).toISOString(), categoria
+});
+const classifica = (articoli) => costruisciStorie(articoli, { notizie: {}, ultimora: {} }, ranking, ADESSO, rilevanzaCfg);
+const posizione = (storie, testo) => storie.findIndex((s) => s.titolo.includes(testo));
+
+test('configurazione: ogni gruppo ha un peso e almeno una frase, le categorie esistono', () => {
+  for (const [nome, g] of Object.entries(rilevanzaCfg.gruppi)) {
+    assert.equal(typeof g.peso, 'number', nome);
+    assert.ok(g.frasi.length > 0, nome);
+  }
+  for (const c of Object.keys(rilevanzaCfg.categorie)) assert.ok(categorie.categorie[c], `categoria sconosciuta: ${c}`);
+});
+
+test('moltiplicatori: importante alto, futile basso, neutro vicino a 1', () => {
+  const m = (titolo, cat = 'cronaca', sotto = '') => calcolaRilevanza({ titolo, sottotitolo: sotto }, cat, rilevanzaCfg).moltiplicatore;
+  assert.ok(m('Grave incidente sulla Pontina: un morto e due feriti') > 2);
+  assert.ok(m('Il sindaco firma l\'ordinanza: scuole chiuse per l\'allerta meteo', 'politica') > 2);
+  assert.ok(m('Pronto soccorso al collasso: l\'Asl convoca i sindacati', 'salute') > 2);
+  assert.ok(m('Oroscopo di domani: ecco cosa dicono le stelle', 'eventi') < 0.4);
+  assert.ok(m('Gossip: il vip avvistato in centro, ecco chi era con lui', 'cronaca') < 0.4);
+  assert.ok(m('Torna la sagra della salsiccia: il programma del weekend', 'eventi') < 0.6);
+  const neutro = m('Nuova panchina in via Roma', 'cronaca');
+  assert.ok(neutro > 0.8 && neutro < 1.5, `neutro = ${neutro}`);
+});
+
+test('tetto: mettere tante parole insieme non fa salire oltre il massimo', () => {
+  const t = calcolaRilevanza({ titolo: 'Allerta evacuazione esplosione crollo incendio morto morti omicidio arresto', sottotitolo: 'sindaco ospedale blackout' }, 'cronaca', rilevanzaCfg);
+  assert.ok(t.moltiplicatore <= rilevanzaCfg.max);
+  const f = calcolaRilevanza({ titolo: 'Oroscopo ricetta quiz gossip vip scopri incredibile clamoroso', sottotitolo: '' }, 'eventi', rilevanzaCfg);
+  assert.ok(f.moltiplicatore >= rilevanzaCfg.min);
+});
+
+test('CASO DI SIMONE: notizia importante con 1 sola fonte batte una futile ripresa da 4 siti', () => {
+  const storie = classifica([
+    art('Aprilia, grave incidente sulla Pontina: un morto e due feriti', 'a', 1, 'cronaca'),
+    art('Gossip, il vip avvistato in centro ad Aprilia: ecco chi era con lui', 'a', 1, 'cronaca'),
+    art('Vip avvistato in centro ad Aprilia, gossip: ecco chi era con lui', 'b', 1, 'cronaca'),
+    art('Gossip ad Aprilia: il vip in centro, ecco chi era con lui', 'c', 1, 'cronaca'),
+    art('Il vip in centro ad Aprilia: gossip, ecco chi era con lui', 'd', 1, 'cronaca')
+  ]);
+  assert.equal(storie.find((s) => s.titolo.includes('Gossip') || s.titolo.includes('Vip') || s.titolo.includes('vip'))._fonti, 4);
+  assert.equal(posizione(storie, 'incidente'), 0);
+});
+
+test('a parità di importanza vince la notizia ripresa da più siti', () => {
+  const storie = classifica([
+    art('Aprilia, il consiglio comunale approva il bilancio', 'a', 2, 'politica'),
+    art('Approvato il bilancio dal consiglio comunale di Aprilia', 'b', 2, 'politica'),
+    art('Aprilia, arrestato un uomo per rapina in un negozio', 'c', 2, 'cronaca')
+  ]);
+  assert.match(storie[0].titolo, /bilancio/i);
+});
+
+test('una notizia importante di 10 ore fa batte una futile appena uscita', () => {
+  const storie = classifica([
+    art('Aprilia, chiusura del reparto all\'ospedale: protestano i medici', 'a', 10, 'salute'),
+    art('Scopri l\'oroscopo di domani: ecco cosa dicono le stelle', 'b', 0.2, 'eventi')
+  ]);
+  assert.equal(posizione(storie, 'ospedale'), 0);
+});
+
+test('una futile molto vecchia non torna mai in cima, una importante resta più a lungo', () => {
+  const storie = classifica([
+    art('Aprilia, allerta meteo: evacuazione dei quartieri a rischio alluvione', 'a', 20, 'ambiente'),
+    art('Sagra della salsiccia: il programma del weekend', 'b', 1, 'eventi')
+  ]);
+  assert.equal(posizione(storie, 'allerta'), 0);
+});
+
+test('il sottotitolo conta ma meno del titolo', () => {
+  const inTitolo = calcolaRilevanza({ titolo: 'Traffico in tilt in centro', sottotitolo: '' }, 'viabilita', rilevanzaCfg).moltiplicatore;
+  const inSotto = calcolaRilevanza({ titolo: 'Una mattina in centro', sottotitolo: 'Il traffico è in tilt' }, 'viabilita', rilevanzaCfg).moltiplicatore;
+  assert.ok(inTitolo > inSotto);
+  assert.ok(inSotto > 1);
+});
+
+test('"in evidenza" dell\'admin vince sempre', () => {
+  const arts = [art('Aprilia, grave incidente sulla Pontina: un morto', 'a', 1, 'cronaca'), art('Nuova panchina in via Roma', 'b', 5, 'cronaca')];
+  const storie = costruisciStorie(arts, { notizie: { [arts[1].id]: { evidenza: true } }, ultimora: {} }, ranking, ADESSO, rilevanzaCfg);
+  assert.match(storie[0].titolo, /panchina/);
+});
+
+test('notizie di altri comuni scendono, anche se "grosse" (mafia a Roma non è una notizia di Aprilia)', () => {
+  const m = (t, cat = 'cronaca', s = '') => calcolaRilevanza({ titolo: t, sottotitolo: s }, cat, rilevanzaCfg);
+  assert.equal(m('Roma, blitz antimafia: 8 arresti per estorsione').localita, 'altro');
+  assert.ok(m('Roma, blitz antimafia: 8 arresti per estorsione').moltiplicatore < 0.5);
+  assert.equal(m('Pomezia, sequestrata una discarica abusiva', 'ambiente').localita, 'altro');
+  assert.equal(m('Aprilia, arrestati due spacciatori in via Nettunense').localita, 'aprilia');
+  assert.ok(m('Aprilia, arrestati due spacciatori in via Nettunense').moltiplicatore > 2);
+  // nomina anche altri comuni, ma Aprilia c'è: nessuna penalità
+  assert.equal(m('Acqua, lavori ad Anzio, Aprilia e Nettuno: possibili disagi').localita, 'aprilia');
+  // "piazza Roma" non è la città di Roma
+  assert.notEqual(m('Nuova panchina in piazza Roma').localita, 'altro');
+  assert.equal(m('Incidente sulla Pontina, un ferito').localita, 'non-indicata');
+});
+
+test('una notizia di Aprilia batte una grossa di un altro comune', () => {
+  const storie = classifica([
+    art('Roma, blitz antimafia: 8 arresti per estorsione e sequestro di beni', 'a', 1, 'cronaca'),
+    art('Aprilia, arrestati due spacciatori in via Nettunense', 'b', 3, 'cronaca')
+  ]);
+  assert.match(storie[0].titolo, /^Aprilia/);
+});

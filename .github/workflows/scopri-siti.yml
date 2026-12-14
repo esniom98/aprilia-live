@@ -1,0 +1,46 @@
+name: Cerca nuovi siti (mensile)
+
+# Il 1° di ogni mese: cerca siti che parlano di Aprilia e non sono ancora in uso.
+# NON li aggiunge: scrive dati/suggerimenti-siti.json e apre una segnalazione per l'admin.
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  scopri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cerca
+        run: node raccoglitore/src/scopri-siti.mjs
+      - name: Salva i suggerimenti
+        run: |
+          git config user.name "aprilia-live-bot"
+          git config user.email "aprilia-live-bot@users.noreply.github.com"
+          git add dati/suggerimenti-siti.json
+          if git diff --cached --quiet; then echo "Nessuna novità."; else
+            git commit -m "dati: suggerimenti nuovi siti"
+            git pull --rebase --autostash
+            git push
+          fi
+      - name: Avvisa l'admin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(node -e "console.log(JSON.parse(require('fs').readFileSync('dati/suggerimenti-siti.json','utf8')).suggerimenti.length)")
+          if [ "$N" = "0" ]; then echo "Nessun sito nuovo."; exit 0; fi
+          node -e "
+            const s = JSON.parse(require('fs').readFileSync('dati/suggerimenti-siti.json','utf8')).suggerimenti;
+            const righe = s.map(x => '- **' + x.nome + '** (' + x.sito + '): ' + x.notizie + ' notizie su Aprilia. Feed: ' + (x.feed || 'non trovato') + '. Tipo suggerito: ' + x.tipoSuggerito + '. Esempio: ' + x.esempi[0]);
+            console.log('Questo mese ho trovato siti nuovi che parlano di Aprilia. Non ho aggiunto nulla: decidi tu.\n\n' + righe.join('\n') + '\n\nPer aggiungerne uno basta dirlo a Claude. Per scartarlo per sempre: dillo a Claude e lo metto tra i siti ignorati.');
+          " > /tmp/corpo.md
+          gh issue create --title "Nuovi siti da valutare ($(date +%Y-%m))" --body-file /tmp/corpo.md

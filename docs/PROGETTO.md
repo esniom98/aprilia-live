@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> Ultimo aggiornamento: 14 dicembre 2026 (raccoglitore di notizie scritto e provato con dati di esempio).
+> Ultimo aggiornamento: 14 dicembre 2026 (raccoglitore con rilevanza delle notizie e controllo mensile dei siti).
 > Repository: https://github.com/esniom98/aprilia-live
 
 ---
@@ -118,11 +118,12 @@ In futuro si potrà aggiungere un sistema più "intelligente" se le regole non b
 - `notizie.json`: quello che legge l'app. Elenco di storie (ultimi 7 giorni) in ordine di punteggio, con categoria, immagine, titolo, sottotitolo, link, `altreFonti` (gli altri siti che ne parlano) e l'eventuale `ultimora`.
 - `archivio.json`: tutte le notizie degli ultimi 30 giorni (serve per la ricerca e per non perdere nulla tra un giro e l'altro).
 - `stato.json`: per ogni sito, ultimo controllo riuscito ed eventuale errore (lo mostrerà il pannello admin).
-- `config/`: impostazioni modificabili senza toccare il codice: `siti.json`, `categorie.json`, `ranking.json`, `correzioni.json`.
+- `suggerimenti-siti.json`: siti nuovi proposti dal controllo mensile (5.10), da approvare a mano.
+- `config/`: impostazioni modificabili senza toccare il codice: `siti.json`, `siti-ignorati.json`, `categorie.json`, `filtro-aprilia.json`, `rilevanza.json`, `ranking.json`, `correzioni.json`.
 
 Due titoli sono considerati la stessa storia se hanno abbastanza parole in comune (almeno metà delle parole, o almeno 3 parole in comune su un titolo più corto) e sono usciti a meno di 48 ore di distanza.
 
-Punteggio homepage = (1 + 1,5 per ogni sito in più che ne parla) × (dimezza ogni 12 ore) + 5 se messa in evidenza dall'admin. Tutti i numeri stanno in `dati/config/ranking.json`.
+Il punteggio della homepage è spiegato in 5.5.
 
 ### 5.9 Solo la città di Aprilia (niente moto, niente omonimie)
 "Aprilia" è anche una casa di moto (MotoGP, Superbike, RS 660...) e c'è un'Aprilia Marittima in Friuli. Le regole stanno in `dati/config/filtro-aprilia.json` e le applica `raccoglitore/src/omonimie.mjs`:
@@ -131,10 +132,28 @@ Punteggio homepage = (1 + 1,5 per ogni sito in più che ne parla) × (dimezza og
 - **testate nazionali** (`"soloAprilia": "nazionale"`): serve anche una conferma del luogo (Latina, Lazio, Pontina, Campoverde, "sindaco di Aprilia"...);
 - nel dubbio si scarta: meglio perdere una notizia che mostrarne una sbagliata. L'admin può cambiare le liste dal pannello.
 
+### 5.10 Controllo mensile di nuovi siti
+Il 1° di ogni mese (`.github/workflows/scopri-siti.yml`, `raccoglitore/src/scopri-siti.mjs`) il raccoglitore cerca su Google News (5 ricerche tipo "Aprilia Latina", "Aprilia carabinieri") le testate che hanno parlato di Aprilia e non sono ancora in `dati/config/siti.json`. Tiene solo quelle con almeno 2 notizie diverse sulla città (stesso filtro anti-moto di 5.9), prova a trovare il loro feed e scrive `dati/suggerimenti-siti.json`. Poi apre una segnalazione su GitHub ("Nuovi siti da valutare"), così Simone riceve un avviso con l'elenco.
+**Non aggiunge mai nulla da solo**: decide l'admin. Un sito scartato si mette in `dati/config/siti-ignorati.json` e non viene più proposto. Si può lanciare anche a mano da GitHub ("Run workflow").
+
 ### 5.5 Ranking della homepage (stile Google News)
-- Le notizie con titoli molto simili da siti diversi si **raggruppano** in un'unica storia.
-- Punteggio = **quanti siti ne parlano** × **quanto è recente** (una notizia perde punti con le ore) + bonus se l'admin la mette "in evidenza".
-- In homepage: la storia con il punteggio più alto in grande, poi le altre in lista. Sotto ogni storia raggruppata si vede "Ne parlano anche: ...".
+Ogni storia (una o più notizie dello stesso fatto) ha un punteggio fatto da 3 cose che si moltiplicano:
+
+**punteggio = copertura × freschezza × rilevanza** (+ evidenza dell'admin)
+
+1. **Copertura**: 1 + 1,5 per ogni sito in più che ne parla.
+2. **Freschezza**: il valore si dimezza ogni 12 ore. Le notizie importanti restano in alto più a lungo (×1,5), quelle leggere scendono prima (×0,6).
+3. **Rilevanza** (nuova): quanto la notizia conta per chi vive ad Aprilia, da 0,15 a 3. Si calcola da parole e frasi nel titolo (valgono il doppio) e nel sottotitolo.
+   - **Sale**: emergenze (allerta, incendio, evacuazione), gravità per le persone (morto, feriti, grave incidente), sicurezza e legalità (arresti, inchieste, mafia), Comune e amministrazione (sindaco, consiglio comunale, bilancio, bandi), sanità, scuola, lavoro e economia, viabilità e servizi (strada chiusa, rifiuti, acqua).
+   - **Scende**: eventi leggeri (sagre, mercatini, concerti), sport minore (amichevoli, giovanili), gossip e cronaca rosa, curiosità e titoli "acchiappa-click" (scopri, ecco perché, virale), svago (oroscopo, ricette, quiz, lotto).
+   - **Luogo**: se il titolo nomina un luogo di Aprilia c'è un bonus; se nomina **solo altri comuni** (Roma, Pomezia, Latina...) la rilevanza si riduce a un decimo, così un blitz a Roma non supera una notizia di Aprilia. Ogni storia ha il campo `localita`: `aprilia`, `altro` o `non-indicata`; l'app potrà nascondere `altro` dalla homepage.
+   - Ogni categoria ha una base (politica e viabilità 1,2; sport 0,8; eventi 0,75...).
+   - Di ogni gruppo di parole contano al massimo 2, per non gonfiare il punteggio mettendo tante parole insieme.
+4. **Evidenza dell'admin**: +50, vince sempre.
+
+Esempio: una notizia importante ripresa da 1 solo sito (grave incidente, rilevanza 3) vale 3; un pettegolezzo ripreso da 4 siti (rilevanza 0,15) vale 5,5 × 0,15 = 0,8. La prima sta sopra. Questo caso è tra le prove automatiche.
+
+Tutte le liste e i pesi stanno in **`dati/config/rilevanza.json`** (parole, pesi, luoghi, tetti) e in `dati/config/ranking.json` (copertura, freschezza): si modificano senza toccare il codice, e il pannello admin li gestirà. Per ogni storia il file `notizie.json` riporta `rilevanza` e `motiviRilevanza` (le parole che hanno pesato), utili per capire e correggere.
 
 ### 5.6 Ultim'ora
 La striscia scorrevole compare **solo** se:
@@ -156,7 +175,8 @@ Una pagina web su GitHub Pages, accessibile solo a Simone (accesso con il suo ac
 - aggiungere, togliere o rinominare le categorie e modificarne le parole chiave;
 - attivare o togliere un'ultim'ora manuale;
 - scrivere il messaggio della finestra di aggiornamento e decidere se è obbligatoria;
-- vedere gli utenti attivi e lo stato di ogni sito (ultimo controllo riuscito o errore).
+- vedere gli utenti attivi e lo stato di ogni sito (ultimo controllo riuscito o errore);
+- approvare o scartare i siti suggeriti ogni mese (5.10) e modificare parole e pesi della rilevanza (5.5).
 
 Ogni modifica viene salvata come file nel repository, così resta lo storico e si può tornare indietro.
 
@@ -227,6 +247,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
    - ❌ **Il Corriere di Latina**: non ha un feed RSS (l'indirizzo `/feed/` mostra una pagina normale). Per leggerlo serve leggere la pagina HTML.
    - ❌ **Latina Oggi**: nessun feed RSS trovato (404 su tutti gli indirizzi comuni e nessun link nella home). Come sopra.
    - I siti che ci bloccano (403) o vietano in `robots.txt` NON si aggirano: si chiede il permesso o si toglie il sito.
+10d. ✅ Punteggio con rilevanza (parole e frasi, luogo), controllo mensile dei nuovi siti: 26 prove automatiche superate (14 dicembre).
 10c. ✅ Testate nazionali aggiunte (ANSA Lazio, Il Messaggero, Repubblica Roma): si tengono solo le notizie sulla città di Aprilia (vedi 5.9).
 
 **Fase 3: app**

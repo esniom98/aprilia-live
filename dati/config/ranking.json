@@ -1,7 +1,7 @@
 {
   "mezzaVitaOre": 12,
   "bonusPerFonteInPiu": 1.5,
-  "bonusEvidenza": 5,
+  "bonusEvidenza": 50,
   "sogliaSimilarita": 0.5,
   "finestraRaggruppamentoOre": 48,
   "giorniArchivio": 30,

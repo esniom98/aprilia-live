@@ -85,6 +85,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const cfg = path.join(cartellaDati, 'config');
   const siti = (await leggiJson(path.join(cfg, 'siti.json'), [])).filter((s) => s.attivo);
   const filtro = await leggiJson(path.join(cfg, 'filtro-aprilia.json'), {});
+  const rilevanzaCfg = await leggiJson(path.join(cfg, 'rilevanza.json'), null);
   const categorie = await leggiJson(path.join(cfg, 'categorie.json'), {});
   const correzioni = await leggiJson(path.join(cfg, 'correzioni.json'), { notizie: {}, ultimora: {} });
   const ranking = await leggiJson(path.join(cfg, 'ranking.json'), {});
@@ -125,7 +126,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
     .sort((a, b) => new Date(b.data) - new Date(a.data));
 
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - ranking.giorniInFeed * GIORNO);
-  const storie = costruisciStorie(recenti, correzioni, ranking, adesso);
+  const storie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg);
   const ultimora = trovaUltimaOra(storie, correzioni, ranking, adesso);
   const pulite = storie.map(({ _primo, _fonti, ...resto }) => resto);
 

@@ -29,5 +29,7 @@ Serve Node 20 o più recente. Nessuna libreria da installare.
 - `dati/config/siti.json`: siti letti, con `feed` e `soloAprilia` (per i giornali di provincia)
 - `dati/config/categorie.json`: categorie e parole chiave
 - `dati/config/filtro-aprilia.json`: parole per scartare l'Aprilia moto e le omonimie
+- `dati/config/rilevanza.json`: parole, frasi e pesi per capire quali notizie sono importanti (e quali futili)
+- `dati/config/siti-ignorati.json`: siti scartati dai suggerimenti mensili
 - `dati/config/ranking.json`: pesi del punteggio e regole dell'ultim'ora
 - `dati/config/correzioni.json`: correzioni manuali (il pannello admin scriverà qui)

@@ -1,5 +1,6 @@
 // Costruisce le "storie" (notizie raggruppate), il punteggio per la homepage e l'ultim'ora.
 import { raggruppa } from './raggruppa.mjs';
+import { calcolaRilevanza } from './rilevanza.mjs';
 
 const ORA = 3600e3;
 
@@ -18,7 +19,7 @@ function scegliPrincipale(articoli) {
   })[0];
 }
 
-export function costruisciStorie(articoli, correzioni, ranking, adesso) {
+export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg = null) {
   const visibili = articoli.filter((a) => !correzioni.notizie?.[a.id]?.nascondi);
   const gruppi = raggruppa(visibili, ranking);
   const storie = gruppi.map(({ articoli: arts }) => {
@@ -30,8 +31,14 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso) {
     const piuRecente = Math.max(...arts.map((a) => new Date(a.data).getTime()));
     const piuVecchia = Math.min(...arts.map((a) => new Date(a.data).getTime()));
     const etaOre = Math.max(0, (adesso - piuRecente) / ORA);
+    // quanto è importante: pesa il testo della notizia principale (titolo e sottotitolo)
+    const rilevanza = rilevanzaCfg ? calcolaRilevanza(principale, categoria, rilevanzaCfg) : { moltiplicatore: 1, punti: 0, motivi: [], localita: 'non-indicata' };
+    // le notizie importanti restano in alto più a lungo, quelle leggere scendono prima
+    const d = rilevanzaCfg?.durataImportanti;
+    const durata = !d ? 1 : rilevanza.moltiplicatore >= d.sogliaAlta ? d.moltiplicatoreAlta : rilevanza.moltiplicatore <= d.sogliaBassa ? d.moltiplicatoreBassa : 1;
     const bonusFonti = 1 + ranking.bonusPerFonteInPiu * (fonti.length - 1);
-    const punteggio = bonusFonti * Math.pow(2, -etaOre / ranking.mezzaVitaOre) + (evidenza ? ranking.bonusEvidenza : 0);
+    const freschezza = Math.pow(2, -etaOre / (ranking.mezzaVitaOre * durata));
+    const punteggio = bonusFonti * freschezza * rilevanza.moltiplicatore + (evidenza ? ranking.bonusEvidenza : 0);
     return {
       id: principale.id,
       titolo: principale.titolo,
@@ -43,6 +50,9 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso) {
       categoria,
       evidenza,
       punteggio: Math.round(punteggio * 1000) / 1000,
+      rilevanza: rilevanza.moltiplicatore,
+      motiviRilevanza: rilevanza.motivi,
+      localita: rilevanza.localita,
       altreFonti: arts.filter((a) => a.id !== principale.id).map((a) => ({ fonte: a.fonte, titolo: a.titolo, link: a.link })),
       _primo: piuVecchia,
       _fonti: fonti.length
