@@ -55,7 +55,7 @@ function disegnaUltimaOra() {
   if (firma === firmaUltimaOra && box.isConnected) return;
   firmaUltimaOra = firma;
   if (!elenco.length) { box.hidden = true; box.replaceChildren(); return; }
-  const voci = elenco.map((x) => h(x.link ? 'button' : 'span', { type: x.link ? 'button' : null, class: 'voce' + (x.motivo === 'importante' ? '' : ' urgente'), onclick: x.link ? () => apriArticolo(x.link) : null }, x.titolo));
+  const voci = elenco.map((x) => h(x.link ? 'button' : 'span', { type: x.link ? 'button' : null, class: 'voce', onclick: x.link ? () => apriArticolo(x.link) : null }, x.titolo));
   const testo = h('span', { class: 'testo' }, ...voci.flatMap((v, i) => (i ? [h('span', { class: 'sep', 'aria-hidden': 'true' }, '•'), v] : [v])));
   testo.style.animationDuration = `${Math.max(20, Math.round(elenco.reduce((n, x) => n + x.titolo.length, 0) * 0.28))}s`;
   box.hidden = false;

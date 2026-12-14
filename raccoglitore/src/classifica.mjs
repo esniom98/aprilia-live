@@ -66,34 +66,13 @@ export function trovaUltimaOra(storie, correzioni, ranking, adesso) {
   if (manuale?.titolo && (!manuale.scade || new Date(manuale.scade).getTime() > adesso)) {
     return { titolo: manuale.titolo, link: manuale.link ?? null, motivo: 'admin', fino: manuale.scade ?? null };
   }
-  const cfg = ranking.ultimora;
-  const parole = cfg.parole.map((p) => p.toLowerCase());
-  const urgenti = [];
-  for (const s of storie) {
-    if (s.localita === 'altro') continue; // le urgenze di altri comuni non sono "ultim'ora" per Aprilia
-    const etaOre = (adesso - new Date(s.data).getTime()) / ORA;
-    if (etaOre > cfg.durataOre) continue;
-    const moltiSiti = s._fonti >= cfg.fontiMinime && (new Date(s.data).getTime() - s._primo) / ORA <= cfg.finestraFontiOre;
-    const testo = s.titolo.toLowerCase();
-    const urgente = etaOre <= cfg.maxEtaParoleOre && parole.some((p) => testo.includes(p));
-    if (moltiSiti || urgente) urgenti.push({ s, motivo: moltiSiti ? 'molti-siti' : 'parole-urgenti' });
-  }
-  urgenti.sort((a, b) => b.s.punteggio - a.s.punteggio);
-  // poi le notizie più importanti e recenti su Aprilia, per riempire la striscia
-  const usate = new Set(urgenti.map((u) => u.s.id));
-  const importanti = storie
-    .filter((s) => !usate.has(s.id) && s.localita !== 'altro' && s.punteggio >= cfg.sogliaPunteggio && (adesso - new Date(s.data).getTime()) / ORA <= cfg.importantiOre)
-    .sort((a, b) => b.punteggio - a.punteggio)
-    .map((s) => ({ s, motivo: 'importante' }));
-  // se non bastano, si riempie con le ultime notizie su Aprilia di qualsiasi categoria, dalla più recente
-  const gia = new Set([...usate, ...importanti.map((x) => x.s.id)]);
-  const recenti = storie
-    .filter((s) => !gia.has(s.id) && s.localita !== 'altro')
+  // Le 6 notizie più recenti su Aprilia (qualsiasi categoria), dalla più recente. Mai solo altri comuni.
+  const massimo = ranking.ultimora?.massimo ?? 6;
+  const elenco = storie
+    .filter((s) => s.localita !== 'altro')
     .sort((a, b) => new Date(b.data) - new Date(a.data))
-    .map((s) => ({ s, motivo: 'recente' }));
-  const elenco = [...urgenti, ...importanti, ...recenti].slice(0, cfg.massimo).map(({ s, motivo }) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo }));
+    .slice(0, massimo)
+    .map((s) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo: 'recente', data: s.data }));
   if (!elenco.length) return null;
-  const prima = urgenti[0]?.s ?? importanti[0]?.s ?? recenti[0].s;
-  const ore = urgenti.length ? cfg.durataOre : importanti.length ? cfg.importantiOre : 2;
-  return { titolo: elenco[0].titolo, link: elenco[0].link, storiaId: elenco[0].storiaId, motivo: elenco[0].motivo, fino: new Date(new Date(prima.data).getTime() + ore * ORA).toISOString(), elenco };
+  return { titolo: elenco[0].titolo, link: elenco[0].link, storiaId: elenco[0].storiaId, motivo: 'recente', fino: null, elenco };
 }

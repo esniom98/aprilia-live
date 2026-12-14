@@ -92,9 +92,11 @@ test('categorie automatiche', async () => {
   await rm(radice, { recursive: true });
 });
 
-test('ultim\'ora automatica con 3 siti sulla stessa storia', async () => {
+test('ultim\'ora: le 6 notizie più recenti, ordine cronologico', async () => {
   const { notizie, radice } = await prova();
-  assert.equal(notizie.ultimora?.motivo, 'molti-siti');
+  const el = notizie.ultimora?.elenco;
+  assert.ok(el.length >= 1 && el.length <= 6);
+  for (let i = 1; i < el.length; i++) assert.ok(new Date(el[i - 1].data) >= new Date(el[i].data));
   await rm(radice, { recursive: true });
 });
 
@@ -160,19 +162,15 @@ test('scopre il feed dalla home quando l\'indirizzo scritto è sbagliato e spieg
   await rm(radice, { recursive: true });
 });
 
-test('ultim\'ora: urgenze prima, poi le notizie importanti su Aprilia; niente urgenze di altri comuni', async () => {
+test('ultim\'ora: le 6 più recenti, mai altri comuni, le vecchie scalano', async () => {
   const { trovaUltimaOra } = await import('../src/classifica.mjs');
   const adesso = Date.parse('2026-12-14T12:00:00Z');
-  const ranking = { ultimora: { fontiMinime: 3, finestraFontiOre: 1, durataOre: 3, maxEtaParoleOre: 3, importantiOre: 6, sogliaPunteggio: 2.5, massimo: 3, parole: ['incendio'] } };
-  const s = (id, titolo, ore, punteggio, localita = 'aprilia') => ({ id, titolo, link: 'https://x/' + id, data: new Date(adesso - ore * 3600e3).toISOString(), punteggio, localita, _fonti: 1, _primo: adesso - ore * 3600e3 });
-  const storie = [s('a', 'Incendio a Nettuno', 1, 9, 'altro'), s('b', 'Incendio in via Roma ad Aprilia', 1, 4), s('c', 'Consiglio comunale', 2, 5), s('d', 'Sagra minore', 2, 1), s('e', 'Vecchia notizia', 8, 9), s('f', 'Altra importante', 4, 3)];
-  const u = trovaUltimaOra(storie, {}, ranking, adesso);
-  assert.deepEqual(u.elenco.map((x) => x.storiaId), ['b', 'c', 'f']);
-  const piena = trovaUltimaOra(storie, {}, { ultimora: { ...ranking.ultimora, massimo: 6 } }, adesso);
-  assert.deepEqual(piena.elenco.map((x) => x.storiaId), ['b', 'c', 'f', 'd', 'e']); // riempita con le più recenti, mai altri comuni
-  assert.equal(piena.elenco[3].motivo, 'recente');
-  assert.equal(u.elenco[0].motivo, 'parole-urgenti');
-  assert.equal(u.elenco[1].motivo, 'importante');
+  const s = (id, ore, localita = 'aprilia') => ({ id, titolo: 'T' + id, link: 'https://x/' + id, data: new Date(adesso - ore * 3600e3).toISOString(), punteggio: 1, localita });
+  const storie = [s('a', 0.1, 'altro'), s('b', 5), s('c', 1), s('d', 2), s('e', 3), s('f', 4), s('g', 6), s('h', 7), s('i', 30)];
+  const u = trovaUltimaOra(storie, {}, { ultimora: { massimo: 6 } }, adesso);
+  assert.deepEqual(u.elenco.map((x) => x.storiaId), ['c', 'd', 'e', 'f', 'b', 'g']);
+  const dopo = trovaUltimaOra([s('n', 0.05), ...storie], {}, { ultimora: { massimo: 6 } }, adesso);
+  assert.deepEqual(dopo.elenco.map((x) => x.storiaId), ['n', 'c', 'd', 'e', 'f', 'b']);
 });
 
 test('caso reale: la notizia su Nettuno è "altro comune" e non entra mai nell\'Ultim\'ora', async () => {
