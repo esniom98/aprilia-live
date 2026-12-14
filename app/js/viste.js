@@ -34,10 +34,30 @@ const meta = (s, ctx) => {
       `+${piu} ${piu === 1 ? 'fonte' : 'fonti'}`)]);
 };
 
-function immagine(url, classe, alErrore) {
+// Icone semplici per il segnaposto delle notizie senza foto (una per categoria)
+const ICONE_CATEGORIA = {
+  cronaca: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+  politica: 'M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-6 10 6',
+  sport: 'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+  ambiente: 'M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19c3-5 6-8 10-10',
+  eventi: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  viabilita: 'M8 3L5 21M16 3l3 18M12 5v3m0 4v3m0 4v1',
+  scuola: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',
+  cultura: 'M9 18V6l10-2v12M9 18a3 3 0 11-6 0 3 3 0 016 0zm10-2a3 3 0 11-6 0 3 3 0 016 0z',
+  economia: 'M4 20V10m6 10V4m6 16v-7m4 7H2',
+  salute: 'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z',
+  annunci: 'M3 11v2l11 5V6zM14 6l6-2v16l-6-2M6 14v5',
+  altro: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5'
+};
+// Notizia senza foto: un riquadro colorato con l'icona della categoria, al posto del buco
+function segnaposto(categoria, classe = '') {
+  return h('div', { class: `segnaposto ${classe}`.trim(), 'data-cat': categoria, 'aria-hidden': 'true' }, icona(ICONE_CATEGORIA[categoria] ?? ICONE_CATEGORIA.altro));
+}
+
+function immagine(url, classe, sostituisci) {
   const sicuro = url && urlSicuro(url);
   if (!sicuro) return null;
-  return h('img', { src: sicuro, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', class: classe, onerror: (e) => { e.target.remove(); alErrore?.(); } });
+  return h('img', { src: sicuro, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', class: classe, onerror: (e) => e.target.replaceWith(sostituisci()) });
 }
 
 const nomeCat = (ctx, id) => ctx.dati.categorie.nomi[id] ?? id;
@@ -49,10 +69,9 @@ function stella(s, ctx) {
 }
 
 function cartaGrande(s, ctx) {
-  let bottone;
-  const img = immagine(s.immagine, '', () => bottone.classList.add('senza-img'));
-  bottone = h('button', { type: 'button', class: `grande${img ? '' : ' senza-img'}`, onclick: () => ctx.apri(s), 'aria-label': `Apri: ${s.titolo}` },
-    img,
+  const img = immagine(s.immagine, '', () => segnaposto(s.categoria, 'seg-grande'));
+  const bottone = h('button', { type: 'button', class: 'grande', onclick: () => ctx.apri(s), 'aria-label': `Apri: ${s.titolo}` },
+    img ?? segnaposto(s.categoria, 'seg-grande'),
     h('div', { class: 'testo' },
       h('div', { class: 'etichetta-cat' }, nomeCat(ctx, s.categoria)),
       h('h2', {}, s.titolo),
@@ -63,7 +82,7 @@ function cartaGrande(s, ctx) {
 }
 
 function cartaLista(s, numero, ctx) {
-  const img = immagine(s.immagine, 'miniatura');
+  const img = immagine(s.immagine, 'miniatura', () => segnaposto(s.categoria, 'miniatura')) ?? segnaposto(s.categoria, 'miniatura');
   return h('div', { class: 'carta' },
     h('button', { type: 'button', class: 'scheda-notizia', onclick: () => ctx.apri(s) },
       numero != null && h('div', { class: 'numero', 'aria-hidden': 'true' }, numero),

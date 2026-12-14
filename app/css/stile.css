@@ -58,8 +58,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .grande { position: relative; display: block; width: 100%; min-height: 220px; border-radius: 22px; overflow: hidden; background: var(--immagine); border: 0; padding: 0; text-align: left; }
 .grande img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .grande .testo { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 56px 14px 16px; background: linear-gradient(to top, rgba(10,15,30,.95) 55%, rgba(10,15,30,0)); color: #EEF3FF; display: flex; flex-direction: column; gap: 4px; }
-.grande.senza-img { min-height: 0; background: var(--scheda); }
-.grande.senza-img .testo { position: static; background: none; color: var(--testo); padding: 16px 56px 16px 16px; }
 .etichetta-cat { font-size: 11px; font-weight: 800; color: var(--accento); letter-spacing: 1px; text-transform: uppercase; }
 :root[data-tema="chiaro"] .etichetta-cat { color: #2A5BD0; }
 .grande .etichetta-cat { color: #C6F432; }
@@ -73,6 +71,21 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .scheda-notizia .meta { padding-right: 44px; }
 .scheda-notizia h3 { margin: 0; font-size: 15px; line-height: 1.25; font-weight: 700; }
 .sotto { margin: 0; font-size: 13px; line-height: 1.3; color: var(--secondario); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.segnaposto { display: grid; place-items: center; color: rgba(255, 255, 255, .55); background: linear-gradient(135deg, var(--seg1, #34507F), var(--seg2, #1B2B4A)); }
+.segnaposto svg { width: 30px; height: 30px; stroke-width: 1.6; }
+.segnaposto.seg-grande { position: absolute; inset: 0; border-radius: 0; }
+.segnaposto.seg-grande svg { width: 84px; height: 84px; stroke-width: 1.2; margin-bottom: 60px; color: rgba(255, 255, 255, .3); }
+.segnaposto[data-cat="cronaca"] { --seg1: #8A3345; --seg2: #3B1626; }
+.segnaposto[data-cat="politica"] { --seg1: #3A5BAA; --seg2: #1B2C5A; }
+.segnaposto[data-cat="sport"] { --seg1: #2A8A58; --seg2: #0F3F2A; }
+.segnaposto[data-cat="ambiente"] { --seg1: #2A8C8C; --seg2: #124747; }
+.segnaposto[data-cat="eventi"] { --seg1: #8F5CC4; --seg2: #46286E; }
+.segnaposto[data-cat="viabilita"] { --seg1: #BC7B30; --seg2: #5E3A12; }
+.segnaposto[data-cat="scuola"] { --seg1: #4A7BDA; --seg2: #223F7F; }
+.segnaposto[data-cat="cultura"] { --seg1: #B84C86; --seg2: #5A2342; }
+.segnaposto[data-cat="economia"] { --seg1: #3C8F6C; --seg2: #17493A; }
+.segnaposto[data-cat="salute"] { --seg1: #2E94AD; --seg2: #134B5B; }
+.segnaposto[data-cat="annunci"] { --seg1: #8A8F32; --seg2: #44471A; }
 .miniatura { width: 66px; height: 66px; flex: none; border-radius: 12px; background: var(--immagine); object-fit: cover; align-self: flex-start; }
 /* stella per salvare: in basso a destra di ogni card (area da toccare 44x44) */
 .stella { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; color: var(--secondario); border-radius: var(--raggio); }
