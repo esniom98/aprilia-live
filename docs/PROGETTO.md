@@ -221,7 +221,12 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 8. ✅ Raggruppamento dei doppioni, categorie, punteggio homepage, ultim'ora (`categorie.mjs`, `raggruppa.mjs`, `classifica.mjs`).
 9. ✅ Operazione ogni 15 minuti scritta (`.github/workflows/raccogli.yml`), da attivare dopo il caricamento su GitHub.
 10. ✅ Primo giro vero su GitHub (14 dicembre): 5 siti su 10 letti subito. Per gli altri 5 il raccoglitore ora prova da solo più indirizzi (quello scritto, quelli dichiarati nella home, quelli comuni) e scrive in `dati/stato.json` la causa esatta di ogni errore.
-10b. ⏳ Sistemare i siti che ancora non rispondono, in base alle cause scritte in `stato.json`. Un sito che ci blocca (errore 403) o vieta i programmi in `robots.txt` NON si aggira: si chiede il permesso al sito o si toglie.
+10b. Stato dei siti dopo il secondo giro (14 dicembre, 11:26):
+   - ✅ Leggibili: Aprilia News, Il Caffè, Studio 93, LatinaToday (feed `/rss`, trovato dalla home), LatinaTu, h24 notizie, La Spunta, ANSA Lazio, Il Messaggero, Repubblica Roma (gli ultimi sono vuoti perché per ora non hanno notizie sulla città di Aprilia).
+   - ❌ **La Voce di Aprilia**: il sito non risponde ai server di GitHub (tempo scaduto in connessione, da tutti gli indirizzi). Probabile blocco del sito verso i server di GitHub. Soluzioni: chiedere al sito di sbloccarci o di darci un feed, oppure leggerlo da un altro posto (es. dal computer di Simone). Non si aggira.
+   - ❌ **Il Corriere di Latina**: non ha un feed RSS (l'indirizzo `/feed/` mostra una pagina normale). Per leggerlo serve leggere la pagina HTML.
+   - ❌ **Latina Oggi**: nessun feed RSS trovato (404 su tutti gli indirizzi comuni e nessun link nella home). Come sopra.
+   - I siti che ci bloccano (403) o vietano in `robots.txt` NON si aggirano: si chiede il permesso o si toglie il sito.
 10c. ✅ Testate nazionali aggiunte (ANSA Lazio, Il Messaggero, Repubblica Roma): si tengono solo le notizie sulla città di Aprilia (vedi 5.9).
 
 **Fase 3: app**
