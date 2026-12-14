@@ -119,3 +119,21 @@ test('una notizia di Aprilia batte una grossa di un altro comune', () => {
   ]);
   assert.match(storie[0].titolo, /^Aprilia/);
 });
+
+test('ultim\'ora: usa la data di pubblicazione più recente, anche per storie raggruppate, non il punteggio', async () => {
+  const { trovaUltimaOra } = await import('../src/classifica.mjs');
+  const a = (t, fonte, oreFa, cat = 'cronaca') => art(t, fonte, oreFa, cat);
+  const arts = [
+    a('Aprilia, incendio in un capannone di via Carroceto', 'sito1', 6),
+    a('Aprilia, incendio capannone via Carroceto: fiamme alte', 'sito2', 5),
+    a('Aprilia, incendio al capannone di via Carroceto, indaga la polizia', 'sito3', 0.1), // pubblicata 6 minuti fa, in una storia con altre 2 fonti
+    a('Aprilia, nuova rotatoria inaugurata in città', 'sito1', 3),
+    a('Aprilia, sagra del carciofo il prossimo fine settimana', 'sito2', 1)
+  ];
+  const storie = classifica(arts);
+  const u = trovaUltimaOra(storie, {}, { ultimora: { massimo: 6 } }, ADESSO);
+  const date = u.elenco.map((x) => new Date(x.data).getTime());
+  assert.deepEqual(date, [...date].sort((x, y) => y - x)); // sempre dalla più recente
+  assert.ok(u.elenco[0].titolo.includes('incendio')); // la storia raggruppata prende la data dell'articolo più recente
+  assert.equal(u.elenco[0].data, new Date(ADESSO - 0.1 * 3600e3).toISOString());
+});
