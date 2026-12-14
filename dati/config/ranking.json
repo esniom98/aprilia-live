@@ -10,7 +10,27 @@
     "fontiMinime": 3,
     "finestraFontiOre": 1,
     "durataOre": 3,
-    "maxEtaParoleOre": 2,
-    "parole": ["ultim'ora", "ultimora", "allerta", "evacuazione", "evacuat", "esplosione", "crollo", "strada chiusa", "chiusa la", "incendio", "terremoto", "alluvione", "allagament", "blackout", "sparatoria", "grave incidente"]
+    "maxEtaParoleOre": 3,
+    "importantiOre": 6,
+    "sogliaPunteggio": 2.5,
+    "massimo": 6,
+    "parole": [
+      "ultim'ora",
+      "ultimora",
+      "allerta",
+      "evacuazione",
+      "evacuat",
+      "esplosione",
+      "crollo",
+      "strada chiusa",
+      "chiusa la",
+      "incendio",
+      "terremoto",
+      "alluvione",
+      "allagament",
+      "blackout",
+      "sparatoria",
+      "grave incidente"
+    ]
   }
 }

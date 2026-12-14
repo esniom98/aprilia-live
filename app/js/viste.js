@@ -146,6 +146,10 @@ export function vistaImpostazioni(ctx) {
       h('p', { class: 'nota' }, 'L\'accesso con Google (facoltativo) arriverà in un prossimo aggiornamento: servirà solo a ritrovare preferenze e notizie salvate su un altro telefono.')
     ),
     h('section', { class: 'gruppo' },
+      h('h3', {}, "Come funziona l'Ultim'ora"),
+      h('p', { class: 'nota' }, "La striscia sopra le schede mostra fino a 6 notizie su Aprilia. Prima vengono le urgenze: una notizia ripresa da almeno 3 siti nell'ultima ora, oppure con parole come incendio, allerta, crollo, strada chiusa (ultime 3 ore). Poi le notizie più importanti e recenti (ultime 6 ore), scelte con lo stesso punteggio della Home. Quelle urgenti sono in grassetto. Tocca un titolo per leggerla."),
+    ),
+    h('section', { class: 'gruppo' },
       h('h3', {}, 'Informazioni'),
       h('p', { class: 'nota' }, 'Aprilia Live raccoglie i titoli, i sottotitoli e le immagini di anteprima dei siti di notizie locali e ti porta sempre all\'articolo originale. Gli articoli appartengono ai rispettivi giornali.'),
       h('p', { class: 'nota' }, `Versione ${VERSIONE_APP}`, ctx.dati.aggiornato && ` · notizie aggiornate ${tempoFa(ctx.dati.aggiornato)}`)

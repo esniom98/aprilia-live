@@ -159,3 +159,15 @@ test('scopre il feed dalla home quando l\'indirizzo scritto è sbagliato e spieg
   assert.match(r.stato.siti.z.errore, /risposta 403/);
   await rm(radice, { recursive: true });
 });
+
+test('ultim\'ora: urgenze prima, poi le notizie importanti su Aprilia; niente urgenze di altri comuni', async () => {
+  const { trovaUltimaOra } = await import('../src/classifica.mjs');
+  const adesso = Date.parse('2026-12-14T12:00:00Z');
+  const ranking = { ultimora: { fontiMinime: 3, finestraFontiOre: 1, durataOre: 3, maxEtaParoleOre: 3, importantiOre: 6, sogliaPunteggio: 2.5, massimo: 3, parole: ['incendio'] } };
+  const s = (id, titolo, ore, punteggio, localita = 'aprilia') => ({ id, titolo, link: 'https://x/' + id, data: new Date(adesso - ore * 3600e3).toISOString(), punteggio, localita, _fonti: 1, _primo: adesso - ore * 3600e3 });
+  const storie = [s('a', 'Incendio a Nettuno', 1, 9, 'altro'), s('b', 'Incendio in via Roma ad Aprilia', 1, 4), s('c', 'Consiglio comunale', 2, 5), s('d', 'Sagra minore', 2, 1), s('e', 'Vecchia notizia', 8, 9), s('f', 'Altra importante', 4, 3)];
+  const u = trovaUltimaOra(storie, {}, ranking, adesso);
+  assert.deepEqual(u.elenco.map((x) => x.storiaId), ['b', 'c', 'f']);
+  assert.equal(u.elenco[0].motivo, 'parole-urgenti');
+  assert.equal(u.elenco[1].motivo, 'importante');
+});

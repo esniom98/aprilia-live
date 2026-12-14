@@ -26,12 +26,15 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .live { background: var(--accento); color: var(--su-accento); border-radius: 7px; padding: 0 8px; font-size: 20px; }
 .icona-btn { width: 44px; height: 44px; border-radius: 14px; border: 0; background: var(--scheda); display: grid; place-items: center; }
 
-.ultimora { background: var(--accento); color: var(--su-accento); display: flex; align-items: center; min-height: 38px; overflow: hidden; border: 0; width: 100%; text-align: left; }
+.ultimora { background: var(--scheda); color: var(--testo); display: flex; align-items: center; min-height: 28px; overflow: hidden; width: 100%; border-block: 1px solid var(--linea, rgba(127,127,127,.18)); }
 .ultimora[hidden] { display: none; }
-.ultimora .etichetta { flex: none; padding: 0 10px; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-.ultimora .puntino { width: 8px; height: 8px; border-radius: 50%; background: var(--rosso); }
+.ultimora .etichetta { flex: none; padding: 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .4px; color: var(--secondario); display: flex; align-items: center; gap: 6px; }
+.ultimora .puntino { width: 7px; height: 7px; border-radius: 50%; background: var(--rosso); }
 .ultimora .corsa { overflow: hidden; flex: 1; }
-.ultimora .testo { display: inline-block; white-space: nowrap; font-size: 14px; font-weight: 700; padding-left: 100%; animation: scorri 18s linear infinite; }
+.ultimora .testo { display: inline-block; white-space: nowrap; font-size: 13px; font-weight: 500; padding-left: 100%; animation: scorri 40s linear infinite; }
+.ultimora .voce { background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; }
+.ultimora .voce.urgente { font-weight: 700; }
+.ultimora .sep { margin: 0 14px; color: var(--secondario); }
 @keyframes scorri { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .ultimora .testo { animation: none; padding-left: 0; white-space: normal; } }
 

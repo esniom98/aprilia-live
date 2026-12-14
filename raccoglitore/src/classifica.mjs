@@ -68,17 +68,26 @@ export function trovaUltimaOra(storie, correzioni, ranking, adesso) {
   }
   const cfg = ranking.ultimora;
   const parole = cfg.parole.map((p) => p.toLowerCase());
-  const candidate = [];
+  const urgenti = [];
   for (const s of storie) {
+    if (s.localita === 'altro') continue; // le urgenze di altri comuni non sono "ultim'ora" per Aprilia
     const etaOre = (adesso - new Date(s.data).getTime()) / ORA;
     if (etaOre > cfg.durataOre) continue;
     const moltiSiti = s._fonti >= cfg.fontiMinime && (new Date(s.data).getTime() - s._primo) / ORA <= cfg.finestraFontiOre;
     const testo = s.titolo.toLowerCase();
     const urgente = etaOre <= cfg.maxEtaParoleOre && parole.some((p) => testo.includes(p));
-    if (moltiSiti || urgente) candidate.push({ s, motivo: moltiSiti ? 'molti-siti' : 'parole-urgenti' });
+    if (moltiSiti || urgente) urgenti.push({ s, motivo: moltiSiti ? 'molti-siti' : 'parole-urgenti' });
   }
-  if (!candidate.length) return null;
-  candidate.sort((a, b) => b.s.punteggio - a.s.punteggio);
-  const { s, motivo } = candidate[0];
-  return { titolo: s.titolo, link: s.link, storiaId: s.id, motivo, fino: new Date(new Date(s.data).getTime() + cfg.durataOre * ORA).toISOString() };
+  urgenti.sort((a, b) => b.s.punteggio - a.s.punteggio);
+  // poi le notizie più importanti e recenti su Aprilia, per riempire la striscia
+  const usate = new Set(urgenti.map((u) => u.s.id));
+  const importanti = storie
+    .filter((s) => !usate.has(s.id) && s.localita === 'aprilia' && s.punteggio >= cfg.sogliaPunteggio && (adesso - new Date(s.data).getTime()) / ORA <= cfg.importantiOre)
+    .sort((a, b) => b.punteggio - a.punteggio)
+    .map((s) => ({ s, motivo: 'importante' }));
+  const elenco = [...urgenti, ...importanti].slice(0, cfg.massimo).map(({ s, motivo }) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo }));
+  if (!elenco.length) return null;
+  const prima = urgenti[0]?.s ?? importanti[0].s;
+  const ore = urgenti.length ? cfg.durataOre : cfg.importantiOre;
+  return { titolo: elenco[0].titolo, link: elenco[0].link, storiaId: elenco[0].storiaId, motivo: elenco[0].motivo, fino: new Date(new Date(prima.data).getTime() + ore * ORA).toISOString(), elenco };
 }

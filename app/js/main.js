@@ -45,16 +45,21 @@ function applicaTema() {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', chiaro ? '#F3F6FB' : '#0E1A33');
 }
 
+// La striscia si ridisegna solo se le notizie cambiano: cambiando scheda non riparte da capo.
+let firmaUltimaOra = '';
 function disegnaUltimaOra() {
   const box = $('ultimora');
   const u = ctx.dati.ultimora;
-  if (!u?.titolo) { box.hidden = true; box.replaceChildren(); return; }
-  const nuovo = h(u.link ? 'button' : 'div', { type: u.link ? 'button' : null, class: 'ultimora', onclick: u.link ? () => apriArticolo(u.link) : null },
-    h('span', { class: 'etichetta' }, h('span', { class: 'puntino' }), "ULTIM'ORA"),
-    h('span', { class: 'corsa' }, h('span', { class: 'testo' }, u.titolo))
-  );
-  box.replaceWith(nuovo);
-  nuovo.id = 'ultimora';
+  const elenco = (u?.elenco?.length ? u.elenco : u?.titolo ? [u] : []).filter((x) => x.titolo);
+  const firma = JSON.stringify(elenco.map((x) => [x.titolo, x.link, x.motivo]));
+  if (firma === firmaUltimaOra && box.isConnected) return;
+  firmaUltimaOra = firma;
+  if (!elenco.length) { box.hidden = true; box.replaceChildren(); return; }
+  const voci = elenco.map((x) => h(x.link ? 'button' : 'span', { type: x.link ? 'button' : null, class: 'voce' + (x.motivo === 'importante' ? '' : ' urgente'), onclick: x.link ? () => apriArticolo(x.link) : null }, x.titolo));
+  const testo = h('span', { class: 'testo' }, ...voci.flatMap((v, i) => (i ? [h('span', { class: 'sep', 'aria-hidden': 'true' }, '•'), v] : [v])));
+  testo.style.animationDuration = `${Math.max(20, Math.round(elenco.reduce((n, x) => n + x.titolo.length, 0) * 0.28))}s`;
+  box.hidden = false;
+  box.replaceChildren(h('span', { class: 'etichetta' }, h('span', { class: 'puntino' }), "ULTIM'ORA"), h('span', { class: 'corsa' }, testo));
 }
 
 const schedeAttuali = () => ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);
