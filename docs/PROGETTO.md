@@ -213,7 +213,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 7. ✅ Lettura di feed RSS e Atom (`raccoglitore/src/rss.mjs`); rispetto di `robots.txt`; un sito che non risponde non blocca gli altri.
 8. ✅ Raggruppamento dei doppioni, categorie, punteggio homepage, ultim'ora (`categorie.mjs`, `raggruppa.mjs`, `classifica.mjs`).
 9. ✅ Operazione ogni 15 minuti scritta (`.github/workflows/raccogli.yml`), da attivare dopo il caricamento su GitHub.
-10. ⏳ Verifica dei feed reali dei 7 siti (da fare dal primo giro su GitHub: da qui la rete è bloccata). Per i siti senza feed funzionante: regole di lettura della pagina, sito per sito.
+10. ⏳ Verifica dei feed reali dei 10 siti (da fare dal primo giro su GitHub: da qui la rete è bloccata). Per i siti senza feed funzionante: regole di lettura della pagina, sito per sito.
 
 **Fase 3: app**
 11. Schermate nello stile scelto: homepage, categorie, ricerca, notizie salvate, impostazioni (modalità scura, categorie preferite).
@@ -248,8 +248,8 @@ Sicuri (scelti da Simone):
 - lavocediaprilia.it
 - studio93.it
 
-Candidati trovati con la ricerca, da confermare (sezione Aprilia o notizie di provincia che nominano Aprilia):
-- latinatu.it (cronaca locale di Aprilia)
+Aggiunti da Simone (giornali di provincia: si tengono solo le notizie su Aprilia). Gli indirizzi dei feed sono ipotesi, da verificare al primo giro:
+- latinatu.it
 - latinatoday.it (sezione Aprilia)
 - latinaoggi.eu (sezione Aprilia)
 - ilcorrieredilatina.it (sezione Aprilia)

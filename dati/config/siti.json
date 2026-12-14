@@ -1,9 +1,82 @@
 [
-  { "id": "aprilianews", "nome": "Aprilia News", "sito": "https://www.aprilianews.it", "feed": "https://www.aprilianews.it/feed/", "soloAprilia": false, "attivo": true },
-  { "id": "ilcaffe", "nome": "Il Caffè", "sito": "https://ilcaffe.tv", "feed": "https://ilcaffe.tv/feed/", "soloAprilia": false, "attivo": true },
-  { "id": "lavocediaprilia", "nome": "La Voce di Aprilia", "sito": "https://www.lavocediaprilia.it", "feed": "https://www.lavocediaprilia.it/feed/", "soloAprilia": false, "attivo": true },
-  { "id": "studio93", "nome": "Studio 93", "sito": "https://www.studio93.it", "feed": "https://www.studio93.it/feed/", "soloAprilia": false, "attivo": true },
-  { "id": "latinatoday", "nome": "LatinaToday", "sito": "https://www.latinatoday.it", "feed": "https://www.latinatoday.it/rss/", "soloAprilia": true, "attivo": true },
-  { "id": "latinaoggi", "nome": "Latina Oggi", "sito": "https://www.latinaoggi.eu", "feed": "https://www.latinaoggi.eu/rss/", "soloAprilia": true, "attivo": true },
-  { "id": "latinatu", "nome": "LatinaTu", "sito": "https://latinatu.it", "feed": "https://latinatu.it/feed/", "soloAprilia": true, "attivo": true }
+  {
+    "id": "aprilianews",
+    "nome": "Aprilia News",
+    "sito": "https://www.aprilianews.it",
+    "feed": "https://www.aprilianews.it/feed/",
+    "soloAprilia": false,
+    "attivo": true
+  },
+  {
+    "id": "ilcaffe",
+    "nome": "Il Caffè",
+    "sito": "https://ilcaffe.tv",
+    "feed": "https://ilcaffe.tv/feed/",
+    "soloAprilia": false,
+    "attivo": true
+  },
+  {
+    "id": "lavocediaprilia",
+    "nome": "La Voce di Aprilia",
+    "sito": "https://www.lavocediaprilia.it",
+    "feed": "https://www.lavocediaprilia.it/feed/",
+    "soloAprilia": false,
+    "attivo": true
+  },
+  {
+    "id": "studio93",
+    "nome": "Studio 93",
+    "sito": "https://www.studio93.it",
+    "feed": "https://www.studio93.it/feed/",
+    "soloAprilia": false,
+    "attivo": true
+  },
+  {
+    "id": "latinatoday",
+    "nome": "LatinaToday",
+    "sito": "https://www.latinatoday.it",
+    "feed": "https://www.latinatoday.it/rss/",
+    "soloAprilia": true,
+    "attivo": true
+  },
+  {
+    "id": "latinaoggi",
+    "nome": "Latina Oggi",
+    "sito": "https://www.latinaoggi.eu",
+    "feed": "https://www.latinaoggi.eu/rss/",
+    "soloAprilia": true,
+    "attivo": true
+  },
+  {
+    "id": "latinatu",
+    "nome": "LatinaTu",
+    "sito": "https://latinatu.it",
+    "feed": "https://latinatu.it/feed/",
+    "soloAprilia": true,
+    "attivo": true
+  },
+  {
+    "id": "ilcorrieredilatina",
+    "nome": "Il Corriere di Latina",
+    "sito": "https://www.ilcorrieredilatina.it",
+    "feed": "https://www.ilcorrieredilatina.it/feed/",
+    "soloAprilia": true,
+    "attivo": true
+  },
+  {
+    "id": "h24notizie",
+    "nome": "h24 notizie",
+    "sito": "https://www.h24notizie.com",
+    "feed": "https://www.h24notizie.com/feed/",
+    "soloAprilia": true,
+    "attivo": true
+  },
+  {
+    "id": "laspunta",
+    "nome": "La Spunta",
+    "sito": "https://www.laspunta.it",
+    "feed": "https://www.laspunta.it/feed/",
+    "soloAprilia": true,
+    "attivo": true
+  }
 ]
