@@ -1,59 +1,66 @@
 {
-  "aggiornato": "2026-12-14T10:16:47.047Z",
+  "aggiornato": "2026-12-14T10:23:01.204Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "ultimoSuccesso": "2026-12-14T10:23:01.204Z",
       "errore": null,
+      "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
-      "nuove": 10
+      "nuove": 0
     },
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "ultimoSuccesso": "2026-12-14T10:23:01.204Z",
       "errore": null,
+      "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
-      "nuove": 10
+      "nuove": 1
     },
     "lavocediaprilia": {
       "nome": "La Voce di Aprilia",
       "ok": false,
       "ultimoSuccesso": null,
-      "errore": "fetch failed",
+      "errore": "https://www.lavocediaprilia.it/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.lavocediaprilia.it/rss/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.lavocediaprilia.it/rss.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.lavocediaprilia.it/index.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "feedUsato": null,
       "lette": 0,
       "nuove": 0
     },
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "ultimoSuccesso": "2026-12-14T10:23:01.204Z",
       "errore": null,
+      "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
-      "nuove": 20
+      "nuove": 1
     },
     "latinatoday": {
       "nome": "LatinaToday",
-      "ok": false,
-      "ultimoSuccesso": null,
-      "errore": "risposta 403",
-      "lette": 0,
-      "nuove": 0
+      "ok": true,
+      "ultimoSuccesso": "2026-12-14T10:23:01.204Z",
+      "errore": null,
+      "feedUsato": "https://www.latinatoday.it/rss",
+      "lette": 2,
+      "nuove": 2
     },
     "latinaoggi": {
       "nome": "Latina Oggi",
       "ok": false,
       "ultimoSuccesso": null,
-      "errore": "risposta 404",
+      "errore": "https://www.latinaoggi.eu/rss/: risposta 404 | https://www.latinaoggi.eu/feed/: risposta 404 | https://www.latinaoggi.eu/rss.xml: risposta 404 | https://www.latinaoggi.eu/index.xml: risposta 404",
+      "feedUsato": null,
       "lette": 0,
       "nuove": 0
     },
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "ultimoSuccesso": "2026-12-14T10:23:01.204Z",
       "errore": null,
+      "feedUsato": "https://latinatu.it/feed/",
       "lette": 0,
       "nuove": 0
     },
@@ -61,23 +68,53 @@
       "nome": "Il Corriere di Latina",
       "ok": false,
       "ultimoSuccesso": null,
-      "errore": "feed senza notizie leggibili",
+      "errore": "https://www.ilcorrieredilatina.it/feed/: nessuna notizia leggibile | https://www.ilcorrieredilatina.it/rss/: nessuna notizia leggibile | https://www.ilcorrieredilatina.it/rss.xml: risposta 404 | https://www.ilcorrieredilatina.it/index.xml: risposta 404",
+      "feedUsato": null,
       "lette": 0,
       "nuove": 0
     },
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "ultimoSuccesso": "2026-12-14T10:23:01.204Z",
       "errore": null,
+      "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 1,
-      "nuove": 1
+      "nuove": 0
     },
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-14T10:16:47.047Z",
+      "ultimoSuccesso": "2026-12-14T10:23:01.204Z",
       "errore": null,
+      "feedUsato": "https://www.laspunta.it/feed/",
+      "lette": 0,
+      "nuove": 0
+    },
+    "ansalazio": {
+      "nome": "ANSA Lazio",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-14T10:23:01.204Z",
+      "errore": null,
+      "feedUsato": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
+      "lette": 0,
+      "nuove": 0
+    },
+    "ilmessaggero": {
+      "nome": "Il Messaggero",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-14T10:23:01.204Z",
+      "errore": null,
+      "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
+      "lette": 0,
+      "nuove": 0
+    },
+    "repubblicaroma": {
+      "nome": "Repubblica Roma",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-14T10:23:01.204Z",
+      "errore": null,
+      "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
       "nuove": 0
     }
