@@ -120,6 +120,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .etichetta-agg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--secondario); font-weight: 600; }
 .stato-agg strong { font-size: 13px; }
 .puntino-rosso { width: 8px; height: 8px; border-radius: 50%; background: var(--rosso); animation: pulsa 1.8s ease-in-out infinite; }
+.stato-agg.fermo .puntino-rosso { background: var(--secondario); animation: none; }
 @keyframes pulsa { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .puntino-rosso { animation: none; } }
 @media (max-width: 360px) { .etichetta-agg { font-size: 10px; } .logo { font-size: 21px; } .live { font-size: 17px; } }

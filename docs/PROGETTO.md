@@ -101,7 +101,7 @@ App web senza librerie né compilazione: `index.html`, `css/stile.css`, `js/` (`
 Non si usa un `iframe` perché molti siti lo bloccano.
 
 ### 5.3 Raccoglitore delle notizie (GitHub Actions)
-- Un programma (Node.js) gira ogni 15 minuti con un'operazione pianificata (`cron: "0,15,30,45 * * * *"`).
+- Un programma (Node.js) gira ogni 15 minuti con un'operazione pianificata (due serie sfalsate di `cron`: minuti 7,22,37,52 e 14,29,44,59; un controllo salta il giro se l'ultimo ha meno di 10 minuti).
 - Per ogni sito: prova prima il feed RSS (quasi tutti i siti WordPress lo hanno, di solito su `/feed/`); se manca, legge la pagina e prende titolo, sottotitolo e immagine con regole scritte per quel sito.
 - Salva solo: titolo, sottotitolo breve, link, link dell'immagine, fonte, data, categoria, punteggio.
 - Tiene in archivio le notizie degli ultimi 30 giorni (per la ricerca); le più vecchie si cancellano.
@@ -219,6 +219,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 | **Siti senza feed RSS** | Bisogna leggere la pagina, e se il sito cambia grafica la lettura si rompe. | Regole separate per ogni sito; il pannello admin segnala in rosso il sito che non dà notizie da più di un giorno. |
 | **Siti che bloccano la lettura** | Alcuni siti bloccano i programmi automatici o lo vietano nel file `robots.txt`. | Rispettiamo `robots.txt` e leggiamo con calma (una volta ogni 15 minuti). Se un sito blocca, lo si contatta o lo si toglie. |
 | **Orari non precisi** | GitHub può ritardare il raccoglitore di qualche minuto. | Accettabile. In caso serva più precisione, si può usare Cloudflare Workers (anch'esso gratis). |
+| **GitHub salta i giri automatici** | Il 14/12 i giri pianificati ai minuti tondi non sono mai partiti e le notizie sono rimaste ferme. | Orari sfalsati e doppia serie di giri; l'app mostra pallino grigio e "Dati fermi dalle…" se i dati hanno più di 45 minuti (versione 0.1.6). |
 | **Storico GitHub che cresce** | Il raccoglitore salva i dati con un salvataggio (commit) ogni volta che c'è una novità: circa 50-90 al giorno. Il repository pesa poco ma la cronologia diventa lunga. | Si può passare più avanti a un ramo `dati` ripulito periodicamente. Non è urgente. |
 | **Raccoglitore fermo** | GitHub ferma le operazioni pianificate di un repository pubblico dopo 60 giorni senza attività. | Il raccoglitore salva i dati nel repository a ogni giro, quindi c'è sempre attività. Il pannello admin mostra l'ora dell'ultimo aggiornamento. |
 | **Installazione APK** | Android avvisa che l'app "non viene dal Play Store" e alcuni utenti si spaventano. | Istruzioni chiare con immagini sul sito di download. |

@@ -3,7 +3,7 @@ import { h } from './dom.js';
 import { URL_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache } from './memoria.js';
-import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina } from './logica.js';
+import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi } from './logica.js';
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
 import { attivaScorrimento } from './scorri.js';
@@ -120,6 +120,10 @@ function aggiornaStato() {
   const ora = ctx.dati.aggiornato ? oraAggiornamento(ctx.dati.aggiornato) : '';
   box.hidden = !ora;
   $('ora-agg').textContent = ora;
+  // se i dati sono vecchi (oltre 45 minuti) il pallino diventa grigio e lo dice
+  const fermo = datiFermi(ctx.dati.aggiornato);
+  box.classList.toggle('fermo', fermo);
+  $('testo-agg').textContent = fermo ? 'Dati fermi dalle' : 'Ultimo aggiornamento';
 }
 
 async function caricaNotizie({ conAvviso = false } = {}) {

@@ -1,9 +1,12 @@
 name: Raccogli notizie
 
-# Ogni 15 minuti (:00 :15 :30 :45). GitHub può ritardare di qualche minuto nelle ore di punta.
+# Ogni 15 minuti. Si evitano i minuti tondi (:00 :15 :30 :45) perché GitHub li salta spesso
+# quando è molto carico. Due serie sfalsate: se una salta, l'altra recupera.
+# Il controllo "almeno 10 minuti dall'ultimo giro" evita di leggere i siti due volte di fila.
 on:
   schedule:
-    - cron: "0,15,30,45 * * * *"
+    - cron: "7,22,37,52 * * * *"
+    - cron: "14,29,44,59 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -22,11 +25,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Serve un nuovo giro?
+        id: serve
+        run: |
+          eta=$(node -e "const t=new Date(JSON.parse(require('fs').readFileSync('dati/notizie.json','utf8')).aggiornato).getTime();console.log(Math.round((Date.now()-t)/60000))" || echo 999)
+          echo "Ultimo giro: $eta minuti fa"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$eta" -lt 10 ]; then echo "fare=no" >> "$GITHUB_OUTPUT"; else echo "fare=si" >> "$GITHUB_OUTPUT"; fi
       - name: Prova rapida del raccoglitore
+        if: steps.serve.outputs.fare == 'si'
         run: npm test --prefix raccoglitore
       - name: Leggi i siti
+        if: steps.serve.outputs.fare == 'si'
         run: node raccoglitore/src/raccogli.mjs
       - name: Salva i dati nuovi
+        if: steps.serve.outputs.fare == 'si'
         run: |
           git config user.name "aprilia-live-bot"
           git config user.email "aprilia-live-bot@users.noreply.github.com"

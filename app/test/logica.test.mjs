@@ -50,7 +50,7 @@ test('versioni e finestra di aggiornamento', () => {
   assert.equal(serveAggiornamento('0.1.0', null), false);
 });
 
-import { tiraAggiorna, oraAggiornamento } from '../js/logica.js';
+import { tiraAggiorna, oraAggiornamento, datiFermi } from '../js/logica.js';
 
 test('tirare verso il basso: resistenza, tetto e soglia', () => {
   assert.deepEqual(tiraAggiorna(0), { spostamento: 0, pronta: false, avanzamento: 0 });
@@ -86,4 +86,11 @@ test('scorrimento laterale: lungo, orizzontale e veloce', () => {
   assert.equal(riconosciScorrimento({ dx: -120, dy: 120, ms: 250 }), 0); // diagonale: è uno scroll verticale
   assert.equal(riconosciScorrimento({ dx: -90, dy: 60, ms: 250 }), 0); // ancora troppo inclinato
   assert.equal(riconosciScorrimento({ dx: -120, dy: 5, ms: 1500 }), 0); // troppo lento
+});
+
+test('datiFermi: avvisa solo se i dati hanno più di 45 minuti', () => {
+  const adesso = Date.parse('2026-12-14T11:00:00Z');
+  assert.equal(datiFermi('2026-12-14T10:30:00Z', adesso), false);
+  assert.equal(datiFermi('2026-12-14T10:10:00Z', adesso), true);
+  assert.equal(datiFermi(null, adesso), false);
 });
