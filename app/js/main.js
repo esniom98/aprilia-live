@@ -181,9 +181,22 @@ document.addEventListener('al-installabile', () => { if (ctx.vista === 'impostaz
 const daIndirizzo = location.hash.slice(1);
 if (['cerca', 'salvate', 'impostazioni'].includes(daIndirizzo)) ctx.vista = daIndirizzo; // collegamenti diretti, es. #cerca
 
+// Schermata di avvio (in index.html): sparisce in dissolvenza, senza spostarsi, appena la Home è disegnata.
+function chiudiAvvio() {
+  const avvio = $('avvio');
+  if (!avvio || avvio.classList.contains('via')) return;
+  // due fotogrammi: la lista è già sullo schermo sotto il velo quando inizia la dissolvenza
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    avvio.classList.add('via');
+    setTimeout(() => avvio.remove(), 400);
+  }));
+}
+
 applicaTema();
 usaDati(cache.leggi()); // subito le ultime notizie viste, anche senza rete
-caricaNotizie();
+if (ctx.dati.storie.length) chiudiAvvio(); // notizie già in memoria: si parte subito
+caricaNotizie().finally(chiudiAvvio); // prima apertura: si aspetta la rete (o l'errore)
+setTimeout(chiudiAvvio, 4000); // mai più di 4 secondi
 controllaAggiornamento($('aggiornamento'));
 setInterval(() => { if (!document.hidden) caricaNotizie(); }, MINUTI_RICONTROLLO * 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); controllaAggiornamento($('aggiornamento')); } });
