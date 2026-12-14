@@ -1,9 +1,11 @@
 name: Pubblica sito (app web)
 
 # Pubblica l'app web su GitHub Pages (indirizzo gratuito tipo esniom98.github.io/aprilia-live).
-# Per ora si lancia SOLO a mano, dopo che Simone ha dato il via e ha attivato Pages
-# (Impostazioni del repository > Pages > Source: "GitHub Actions").
+# Parte da sola quando cambia l'app o il messaggio di aggiornamento, e si può lanciare anche a mano.
 on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'dati/versione.json', '.github/workflows/pubblica-sito.yml']
   workflow_dispatch: {}
 
 permissions:

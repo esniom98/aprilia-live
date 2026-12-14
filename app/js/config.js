@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.1.17';
+export const VERSIONE_APP = '0.1.18';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -8,9 +8,11 @@ export const URL_NOTIZIE = [
 ];
 
 // Messaggio di aggiornamento deciso dall'admin (stesso sistema delle notizie).
+// Prima la copia pubblicata insieme all'app (così la finestra compare solo quando i file nuovi sono già online),
+// poi GitHub come riserva.
 export const URL_VERSIONE = [
-  'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/versione.json',
-  './dati/versione.json'
+  './dati/versione.json',
+  'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/versione.json'
 ];
 
 // Ogni quanti minuti l'app ricontrolla le notizie mentre è aperta.

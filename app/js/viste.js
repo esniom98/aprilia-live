@@ -2,6 +2,7 @@
 import { h, icona, ICONE } from './dom.js';
 import { tempoFa, urlSicuro, scegliStorie, limitaScheda } from './logica.js';
 import { VERSIONE_APP } from './config.js';
+import { riscaricaApp } from './aggiornamento.js';
 import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso } from './installa.js';
 
 // Pannello dal basso con tutte le fonti che parlano della stessa notizia.
@@ -181,6 +182,7 @@ export function vistaImpostazioni(ctx) {
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Informazioni'),
       h('p', { class: 'nota' }, 'Aprilia Live raccoglie i titoli, i sottotitoli e le immagini di anteprima dei siti di notizie locali e ti porta sempre all\'articolo originale. Gli articoli appartengono ai rispettivi giornali.'),
+      h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: (e) => riscaricaApp(e.currentTarget) }, "Riscarica l'app da capo"),
       h('p', { class: 'nota' }, `Versione ${VERSIONE_APP}`, ctx.dati.aggiornato && ` · notizie aggiornate ${tempoFa(ctx.dati.aggiornato)}`)
     )
   ];

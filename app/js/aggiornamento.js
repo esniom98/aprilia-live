@@ -6,21 +6,44 @@ import { serveAggiornamento, urlSicuro } from './logica.js';
 
 const eAndroidApp = () => window.Capacitor?.getPlatform?.() === 'android';
 
-// Aggiornamento dell'app web: spegne la copia vecchia, riscarica TUTTI i file saltando la memoria del
-// telefono (cache: 'reload'), poi riapre l'app. Senza questo passaggio il telefono può rimostrare i file vecchi.
-async function aggiornaPwa(pulsante, nota) {
+// Aggiornamento dell'app web, in modo robusto:
+// 1. controlla che il file nuovo sia davvero online (con un indirizzo "nuovo" ogni volta, così non pesca copie vecchie);
+//    se non lo è ancora, NON ricarica (altrimenti la finestra tornerebbe uguale) e chiede di riprovare tra poco;
+// 2. spegne il service worker e cancella tutte le copie (cache) dell'app;
+// 3. riscarica tutti i file saltando la memoria del telefono;
+// 4. riapre l'app con un parametro unico anti-cache.
+async function aggiornaPwa(pulsante, nota, info) {
   pulsante.disabled = true;
   pulsante.textContent = 'Aggiorno…';
   const tentativi = Number(sessionStorage.getItem('al_tentativi') || 0) + 1;
   sessionStorage.setItem('al_tentativi', String(tentativi));
+  const ts = Date.now();
+  try {
+    const r = await fetch(`js/config.js?r=${ts}`, { cache: 'no-store' });
+    const testo = await r.text();
+    if (r.ok && info?.versione && !testo.includes(`'${info.versione}'`)) {
+      nota.textContent = `La versione ${info.versione} non è ancora pronta online. Aspetta un minuto e tocca di nuovo "Aggiorna ora".`;
+      pulsante.disabled = false;
+      pulsante.textContent = 'Riprova';
+      return;
+    }
+  } catch { /* senza rete si prova lo stesso */ }
   try {
     const registrazioni = (await navigator.serviceWorker?.getRegistrations?.()) ?? [];
     await Promise.all(registrazioni.map((r) => r.unregister()));
     for (const nome of (await caches?.keys?.()) ?? []) await caches.delete(nome);
   } catch { /* si va avanti */ }
-  await Promise.all(FILE_APP.map((f) => fetch(f, { cache: 'reload' }).catch(() => null)));
-  if (tentativi >= 2) nota.textContent = 'Se la finestra torna ancora, chiudi del tutto l\'app e riaprila.';
-  location.replace(`./?aggiornato=${Date.now()}`);
+  await Promise.all(FILE_APP.flatMap((f) => [
+    fetch(f, { cache: 'reload' }).catch(() => null),
+    fetch(`${f}${f.includes('?') ? '&' : '?'}r=${ts}`, { cache: 'no-store' }).catch(() => null)
+  ]));
+  if (tentativi >= 2) nota.textContent = 'Se la finestra torna ancora: chiudi del tutto l\'app (toglila dalle app recenti) e riaprila. Se non basta, cancella i dati del sito dalle impostazioni del browser e riapri il link.';
+  location.replace(`./?aggiornato=${ts}`);
+}
+
+/** Dalle Impostazioni: spegne le copie vecchie e riscarica l'app da capo (senza controllare la versione). */
+export function riscaricaApp(pulsante) {
+  return aggiornaPwa(pulsante, h('p'), null);
 }
 
 function apri(url) {
@@ -37,7 +60,7 @@ export function mostraFinestra(velo, info) {
   const nota = h('p', { class: 'nota' }, 'Le tue preferenze e le notizie salvate restano.');
   const pulsante = h('button', {
     type: 'button', class: 'pulsante',
-    onclick: () => (android ? apri(info.apk) : aggiornaPwa(pulsante, nota))
+    onclick: () => (android ? apri(info.apk) : aggiornaPwa(pulsante, nota, info))
   }, android ? 'Scarica e installa' : 'Aggiorna ora');
   velo.replaceChildren(
     h('div', { class: 'finestra', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'agg-titolo' },
@@ -47,7 +70,8 @@ export function mostraFinestra(velo, info) {
       h('p', {}, info.messaggio || 'È disponibile una nuova versione di Aprilia Live. Aggiorna per continuare a leggere le notizie.'),
       pulsante,
       !obbligatoria && h('button', { type: 'button', class: 'pulsante secondario', onclick: () => { sessionStorage.setItem('al_rimanda', info.versione); velo.hidden = true; } }, 'Più tardi'),
-      nota
+      nota,
+      h('p', { class: 'nota versione-attuale' }, `La tua versione: ${VERSIONE_APP} · nuova: ${info.versione}`)
     )
   );
   velo.hidden = false;
