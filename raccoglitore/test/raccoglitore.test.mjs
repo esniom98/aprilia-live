@@ -180,3 +180,9 @@ test('caso reale: la notizia su Nettuno è "altro comune" e non entra mai nell\'
   const n = { titolo: 'Nettuno, il mutuo per i lavori antincendio a scuola finanzia il restyling di via della Liberazione', sottotitolo: 'Ridare ordine, decoro e sicurezza a uno snodo strategico di Nettuno, tra viale Giacomo Matteotti e via della Liberazione, a due passi dal Santuario e dal mare. La Giunta comunale…' };
   assert.equal(calcolaRilevanza(n, 'cronaca', cfg).localita, 'altro');
 });
+
+test('i limiti per scheda sono nel file di configurazione e finiscono in notizie.json', async () => {
+  const { notizie, radice } = await prova();
+  assert.deepEqual(notizie.limiti, { top: 10, altre: 20 });
+  await rm(radice, { recursive: true });
+});

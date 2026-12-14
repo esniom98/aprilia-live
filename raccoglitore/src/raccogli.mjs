@@ -136,7 +136,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   await writeFile(statoFile, JSON.stringify(stato, null, 2));
   await writeFile(
     path.join(cartellaDati, 'notizie.json'),
-    JSON.stringify({ aggiornato: stato.aggiornato, categorie: { ordine: categorie.ordine, nomi: nomiCategorie }, ultimora, storie: pulite })
+    JSON.stringify({ aggiornato: stato.aggiornato, limiti: ranking.limiti ?? { top: 10, altre: 20 }, categorie: { ordine: categorie.ordine, nomi: nomiCategorie }, ultimora, storie: pulite })
   );
   return { storie: pulite.length, articoli: articoli.length, ultimora, stato };
 }

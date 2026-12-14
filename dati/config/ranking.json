@@ -8,5 +8,10 @@
   "giorniInFeed": 7,
   "ultimora": {
     "massimo": 6
-  }
+  },
+  "limiti": {
+    "top": 10,
+    "altre": 20
+  },
+  "_aiuto_limiti": "Quante notizie mostra ogni scheda: 'top' = le più importanti per punteggio, 'altre' = le più recenti. Le notizie più vecchie di 'giorniInFeed' giorni escono dalle schede; l'archivio per la ricerca tiene 'giorniArchivio' giorni."
 }

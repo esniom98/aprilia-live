@@ -43,6 +43,15 @@ export function scegliStorie(storie, { categoria = 'top', nascondiAltriComuni = 
   });
 }
 
+/**
+ * Applica il limite di notizie per scheda (dato dal raccoglitore, di norma 10 per Top e 20 per le altre).
+ * Top: le più importanti, nell'ordine del punteggio. Altre schede: le più recenti, dalla più nuova.
+ */
+export function limitaScheda(storie, categoria, limiti = {}) {
+  if (categoria === 'top') return storie.slice(0, limiti.top ?? 10);
+  return [...storie].sort((a, b) => new Date(b.data) - new Date(a.data)).slice(0, limiti.altre ?? 20);
+}
+
 /** Ordine delle schede: Top, poi le categorie preferite, poi le altre. Solo categorie con notizie. */
 export function ordineSchede(categorie, preferite, storie) {
   const conNotizie = new Set(storie.map((s) => s.categoria));

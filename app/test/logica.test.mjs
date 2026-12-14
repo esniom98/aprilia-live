@@ -50,7 +50,7 @@ test('versioni e finestra di aggiornamento', () => {
   assert.equal(serveAggiornamento('0.1.0', null), false);
 });
 
-import { tiraAggiorna, oraAggiornamento, datiFermi } from '../js/logica.js';
+import { tiraAggiorna, oraAggiornamento, datiFermi, limitaScheda } from '../js/logica.js';
 
 test('tirare verso il basso: resistenza, tetto e soglia', () => {
   assert.deepEqual(tiraAggiorna(0), { spostamento: 0, pronta: false, avanzamento: 0 });
@@ -100,4 +100,15 @@ test('dati/versione.json è un JSON valido con versione e messaggio', async () =
   const v = JSON.parse(readFileSync(new URL('../../dati/versione.json', import.meta.url), 'utf8'));
   assert.match(v.versione, /^\d+\.\d+\.\d+$/);
   assert.ok(v.messaggio);
+});
+
+test('limitaScheda: Top = 10 più importanti (ordine punteggio), altre schede = 20 più recenti', () => {
+  const storie = Array.from({ length: 30 }, (_, i) => ({ id: i, data: new Date(Date.UTC(2026, 11, 1, 0, i)).toISOString() }));
+  const top = limitaScheda(storie, 'top', { top: 10, altre: 20 });
+  assert.deepEqual(top.map((s) => s.id), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  const cron = limitaScheda(storie, 'cronaca', { top: 10, altre: 20 });
+  assert.equal(cron.length, 20);
+  assert.equal(cron[0].id, 29); // la più recente per prima
+  assert.equal(limitaScheda(storie, 'top').length, 10); // senza configurazione valgono 10 e 20
+  assert.equal(limitaScheda(storie, 'sport').length, 20);
 });

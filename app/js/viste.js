@@ -1,6 +1,6 @@
 // Le schermate dell'app. Ogni funzione costruisce e restituisce i pezzi da mettere in pagina.
 import { h, icona, ICONE } from './dom.js';
-import { tempoFa, urlSicuro, scegliStorie } from './logica.js';
+import { tempoFa, urlSicuro, scegliStorie, limitaScheda } from './logica.js';
 import { VERSIONE_APP } from './config.js';
 import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso } from './installa.js';
 
@@ -72,7 +72,8 @@ function bannerInstalla(ctx) {
 }
 
 export function vistaHome(ctx) {
-  const storie = scegliStorie(ctx.dati.storie, { categoria: ctx.categoria, nascondiAltriComuni: ctx.impostazioni.nascondiAltriComuni });
+  const scelte = scegliStorie(ctx.dati.storie, { categoria: ctx.categoria, nascondiAltriComuni: ctx.impostazioni.nascondiAltriComuni });
+  const storie = limitaScheda(scelte, ctx.categoria, ctx.dati.limiti);
   return [bannerInstalla(ctx), ...elenco(storie, ctx)].filter(Boolean);
 }
 
@@ -144,6 +145,10 @@ export function vistaImpostazioni(ctx) {
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Account'),
       h('p', { class: 'nota' }, 'L\'accesso con Google (facoltativo) arriverà in un prossimo aggiornamento: servirà solo a ritrovare preferenze e notizie salvate su un altro telefono.')
+    ),
+    h('section', { class: 'gruppo' },
+      h('h3', {}, 'Quante notizie vedi'),
+      h('p', { class: 'nota' }, 'La scheda Top mostra le 10 notizie più importanti del momento. Ogni altra scheda (Cronaca, Politica, Sport...) mostra le 20 più recenti. Le notizie più vecchie di 7 giorni escono dalle schede e dalla ricerca. Restano in archivio per 30 giorni (serve a riconoscere le notizie già viste) e poi vengono cancellate.')
     ),
     h('section', { class: 'gruppo' },
       h('h3', {}, "Come funziona l'Ultim'ora"),
