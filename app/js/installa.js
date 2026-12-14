@@ -6,7 +6,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
   document.dispatchEvent(new Event('al-installabile'));
 });
 
-export const installata = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || window.Capacitor?.isNativePlatform?.() === true;
+export const installata = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true || window.Capacitor?.isNativePlatform?.() === true;
 export const eIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 export const eAndroid = () => /android/i.test(navigator.userAgent);
 export const puoInstallareConUnTocco = () => evento !== null;

@@ -121,7 +121,15 @@ async function caricaNotizie({ conAvviso = false } = {}) {
 
 document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => vai(b.dataset.vista)));
 $('btn-cerca').addEventListener('click', () => vai('cerca'));
+// Toccando "Aprilia Live" si torna alla Home, scheda Top, in cima alla lista
+$('logo').addEventListener('click', () => {
+  ctx.categoria = 'top';
+  ctx.ricerca = '';
+  vai('home');
+  $('schede').scrollLeft = 0;
+});
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applicaTema);
+document.addEventListener('fullscreenchange', () => { if (ctx.vista === 'impostazioni') disegna(); });
 document.addEventListener('al-installabile', () => { if (ctx.vista === 'impostazioni') disegna(); });
 
 const daIndirizzo = location.hash.slice(1);
@@ -136,4 +144,4 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { ca
 
 attivaTira(contenuto, $('tira'), () => caricaNotizie({ conAvviso: true }));
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});

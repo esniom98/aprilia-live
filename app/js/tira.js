@@ -8,6 +8,7 @@ export function attivaTira(lista, indicatore, azione) {
 
   const mostra = (spostamento, avanzamento, pronta) => {
     lista.style.transform = spostamento ? `translateY(${spostamento}px)` : '';
+    indicatore.classList.toggle('attiva', spostamento > 0);
     indicatore.style.opacity = String(avanzamento);
     indicatore.style.transform = `translateY(${spostamento - 44}px) rotate(${pronta ? 180 : 0}deg)`;
   };
@@ -15,7 +16,7 @@ export function attivaTira(lista, indicatore, azione) {
     lista.classList.add('rientra');
     indicatore.classList.add('rientra');
     mostra(0, 0, false);
-    setTimeout(() => { lista.classList.remove('rientra'); indicatore.classList.remove('rientra', 'gira'); }, 260);
+    setTimeout(() => { lista.classList.remove('rientra'); indicatore.classList.remove('rientra', 'gira', 'attiva'); }, 260);
   };
 
   lista.addEventListener('touchstart', (e) => {
@@ -40,7 +41,7 @@ export function attivaTira(lista, indicatore, azione) {
     occupato = true;
     lista.classList.add('rientra');
     lista.style.transform = 'translateY(56px)';
-    indicatore.classList.add('rientra', 'gira');
+    indicatore.classList.add('rientra', 'gira', 'attiva');
     indicatore.style.transform = 'translateY(12px)';
     indicatore.style.opacity = '1';
     const minimo = new Promise((r) => setTimeout(r, 700)); // si vede che sta lavorando

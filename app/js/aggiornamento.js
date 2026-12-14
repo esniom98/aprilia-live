@@ -1,19 +1,26 @@
 // Finestra "Aggiorna per continuare": il messaggio lo scrive l'admin in dati/versione.json.
 import { h, icona, ICONE } from './dom.js';
-import { VERSIONE_APP, URL_VERSIONE } from './config.js';
+import { VERSIONE_APP, URL_VERSIONE, FILE_APP } from './config.js';
 import { scaricaJson } from './dati.js';
 import { serveAggiornamento, urlSicuro } from './logica.js';
 
 const eAndroidApp = () => window.Capacitor?.getPlatform?.() === 'android';
 
-async function aggiornaPwa() {
-  // cancella la copia vecchia e ricarica: torna con l'ultima versione
+// Aggiornamento dell'app web: spegne la copia vecchia, riscarica TUTTI i file saltando la memoria del
+// telefono (cache: 'reload'), poi riapre l'app. Senza questo passaggio il telefono può rimostrare i file vecchi.
+async function aggiornaPwa(pulsante, nota) {
+  pulsante.disabled = true;
+  pulsante.textContent = 'Aggiorno…';
+  const tentativi = Number(sessionStorage.getItem('al_tentativi') || 0) + 1;
+  sessionStorage.setItem('al_tentativi', String(tentativi));
   try {
-    const registrazioni = await navigator.serviceWorker?.getRegistrations?.();
-    await Promise.all((registrazioni ?? []).map((r) => r.unregister()));
+    const registrazioni = (await navigator.serviceWorker?.getRegistrations?.()) ?? [];
+    await Promise.all(registrazioni.map((r) => r.unregister()));
     for (const nome of (await caches?.keys?.()) ?? []) await caches.delete(nome);
-  } catch { /* si ricarica comunque */ }
-  location.reload();
+  } catch { /* si va avanti */ }
+  await Promise.all(FILE_APP.map((f) => fetch(f, { cache: 'reload' }).catch(() => null)));
+  if (tentativi >= 2) nota.textContent = 'Se la finestra torna ancora, chiudi del tutto l\'app e riaprila.';
+  location.replace(`./?aggiornato=${Date.now()}`);
 }
 
 function apri(url) {
@@ -27,9 +34,10 @@ function apri(url) {
 export function mostraFinestra(velo, info) {
   const obbligatoria = info.obbligatoria !== false;
   const android = eAndroidApp();
+  const nota = h('p', { class: 'nota' }, 'Le tue preferenze e le notizie salvate restano.');
   const pulsante = h('button', {
     type: 'button', class: 'pulsante',
-    onclick: () => (android ? apri(info.apk) : aggiornaPwa())
+    onclick: () => (android ? apri(info.apk) : aggiornaPwa(pulsante, nota))
   }, android ? 'Scarica e installa' : 'Aggiorna ora');
   velo.replaceChildren(
     h('div', { class: 'finestra', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'agg-titolo' },
@@ -39,7 +47,7 @@ export function mostraFinestra(velo, info) {
       h('p', {}, info.messaggio || 'È disponibile una nuova versione di Aprilia Live. Aggiorna per continuare a leggere le notizie.'),
       pulsante,
       !obbligatoria && h('button', { type: 'button', class: 'pulsante secondario', onclick: () => { sessionStorage.setItem('al_rimanda', info.versione); velo.hidden = true; } }, 'Più tardi'),
-      h('p', { class: 'nota' }, 'Le tue preferenze e le notizie salvate restano.')
+      nota
     )
   );
   velo.hidden = false;
