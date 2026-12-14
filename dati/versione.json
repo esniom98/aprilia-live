@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.19",
+  "versione": "0.1.20",
   "obbligatoria": false,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "Il tasto Home in basso ora porta sempre alle notizie Top. Le Impostazioni sono più ordinate e il menu delle categorie compare solo nella Home.",
+  "messaggio": "Ora l'app mostra solo notizie su Aprilia: quelle di Latina e degli altri comuni vengono scartate in modo più rigoroso.",
   "apk": null
 }
