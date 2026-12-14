@@ -1,28 +1,6 @@
 {
  "articoli": [
   {
-   "id": "03733596182c",
-   "titolo": "Morte di Erica Carroccia, sit-in a Roma per chiedere giustizia",
-   "sottotitolo": "Domani, martedì 15 dicembre, parenti e amici si riuniranno in un sit-in davanti alla Procura di piazzale Clodio per sollecitare l'inchiesta",
-   "link": "https://www.studio93.it/morte-di-erica-carroccia-sit-in-a-roma-per-chiedere-giustizia",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01KRJJBTNHCM8781H899YG3N8A.jpg",
-   "data": "2026-12-14T14:15:09.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "54f837efe7b6",
-   "titolo": "Fondi celebra l’Infiorata, Patrimonio Unesco",
-   "sottotitolo": "La città ha partecipato all’Infiorata nazionale diffusa promossa da Ministero della Cultura, Ministero del Turismo e UNPLI in 13 regioni italiane, per celebrare l’iscrizione della…",
-   "link": "https://www.studio93.it/fondi-celebra-linfiorata-patrimonio-unesco",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/Bxq4vRaEfgjPMEAVb0v7YxWTCdc6ZPeBihLncrXa.jpg",
-   "data": "2026-12-14T14:13:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cultura"
-  },
-  {
    "id": "1ecd62d93b4b",
    "titolo": "Presepi della Regione Lazio, vince l'Istituto Matteotti di Aprilia",
    "sottotitolo": "Gran parte del lavoro presepiale è stato realizzato con materiale riciclato nella scuola nell’ambito della mostra dei presepi scolastici che la primaria Grazia Deledda realizza da…",
@@ -32,17 +10,6 @@
    "fonte": "Studio 93",
    "fonteId": "studio93",
    "categoria": "scuola"
-  },
-  {
-   "id": "244f14cf7776",
-   "titolo": "Terracina - Minacce di morte e botte alla moglie, 45enne allontanato da casa",
-   "sottotitolo": "Disposta l'applicazione del braccialetto elettronico nei confronti di un 45enne del posto, già noto alle forze dell’ordine.",
-   "link": "https://www.studio93.it/terracina-minacce-di-morte-e-botte-alla-moglie-45enne-allontanato-da-casa",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/rEHLEtf4wrldduduh1eqEmPIW7Vvr6XpDFCsGoVC.jpg",
-   "data": "2026-12-14T14:05:58.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
   },
   {
    "id": "958a90382068",
@@ -56,39 +23,6 @@
    "categoria": "cronaca"
   },
   {
-   "id": "1020bcd50992",
-   "titolo": "Latina - In Prefettura la talea dell'Albero di Giovanni Falcone, consegnate 12 onorificenze",
-   "sottotitolo": "A seguire, nella Sala Cambellotti, sono stati consegnati i diplomi delle Onorificenze dell’Ordine “Al Merito della Repubblica Italiana”",
-   "link": "https://www.studio93.it/latina-in-prefettura-la-talea-dellalbero-di-giovanni-falcone-consegnate-12-onorificenze",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/EbuZ66itpF9OzWURu5N5gS7qN3ogmx05fUKjNSHV.jpg",
-   "data": "2026-12-14T13:58:43.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "eb278befa61b",
-   "titolo": "Primo Maggio a Roma: al via le iscrizioni per il contest dedicato ai nuovi artisti",
-   "sottotitolo": "Anche quest’anno saranno 3 gli artisti di 1MNEXT che, scelti attraverso le varie fasi di selezione, verranno invitati ad esibirsi in Piazza San Giovanni in Laterano durante il…",
-   "link": "https://www.studio93.it/primo-maggio-a-roma-al-via-le-iscrizioni-per-il-contest-dedicato-ai-nuovi-artisti",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/UMeuCMelJwSmBiMhOo1o2ajtgsKnaQt6N9IXLG5Y.jpg",
-   "data": "2026-12-14T13:40:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "c3218e9adfd0",
-   "titolo": "Caccia in un campo di kiwi, maxi multa per un cacciatore",
-   "sottotitolo": "CISTERNA – Nei giorni scorsi, i militari del Nucleo Carabinieri Forestale di Terracina, in servizio di...",
-   "link": "https://www.aprilianews.it/cronaca/caccia-in-un-campo-di-kiwi-maxi-multa-per-un-cacciatore/",
-   "immagine": null,
-   "data": "2026-12-14T13:36:26.000Z",
-   "fonte": "Aprilia News",
-   "fonteId": "aprilianews",
-   "categoria": "cronaca"
-  },
-  {
    "id": "022462a59402",
    "titolo": "“SPAZIO alla Musica”, 5 concerti di Musica classica e Opera",
    "sottotitolo": "Aprilia – Domenica 10 gennaio 2027, presso la nuova centralissima sede di Spazio47, verrà inaugurata “SPAZIO...",
@@ -98,28 +32,6 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "eventi"
-  },
-  {
-   "id": "aec60195d5c6",
-   "titolo": "Rugby - L'Anzio saluta il 2026 con una netta vittoria a Pescara",
-   "sottotitolo": "Il Rugby Anzio Club chiude il suo 2026 con una sonora vittoria, 41 a 5 sul campo del Pescara, e si conferma imbattuto al secondo posto del girone Sud del campionato di serie C.",
-   "link": "https://www.studio93.it/rugby-lanzio-saluta-il-2026-con-una-netta-vittoria-a-pescara",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/wIUOGz9NhitcYHN6XdaGSWTQjRWo6QeNJ2nD8rNk.jpg",
-   "data": "2026-12-14T13:15:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "sport"
-  },
-  {
-   "id": "fdaacd6b8fc4",
-   "titolo": "Provincia – Il Consiglio approva il bilancio di previsione",
-   "sottotitolo": "Latina – Il Consiglio provinciale, riunitosi giovedì 10 dicembre, ha approvato il Bilancio di previsione 2027-2029...",
-   "link": "https://www.aprilianews.it/politica/provincia-il-consiglio-approva-il-bilancio-di-previsione/",
-   "immagine": null,
-   "data": "2026-12-14T13:14:45.000Z",
-   "fonte": "Aprilia News",
-   "fonteId": "aprilianews",
-   "categoria": "politica"
   },
   {
    "id": "b34ba1370640",
@@ -144,114 +56,15 @@
    "categoria": "cronaca"
   },
   {
-   "id": "74fcdf00e7a8",
-   "titolo": "Nettuno, il mutuo per i lavori antincendio a scuola finanzia il restyling di via della Liberazione",
-   "sottotitolo": "Ridare ordine, decoro e sicurezza a uno snodo strategico di Nettuno, tra viale Giacomo Matteotti e via della Liberazione, a due passi dal Santuario e dal mare. La Giunta comunale…",
-   "link": "https://ilcaffe.tv/articolo/269001/nettuno-il-mutuo-per-i-lavori-antincendio-a-scuola-finanzia-il-restyling-di-via-della-liberazione",
+   "id": "1243b1f11c06",
+   "titolo": "‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRARA E ACERRA",
+   "sottotitolo": "Il Riesame dissequestra i kartodromi controllati dal 47enne di Aprilia, Paolo Brando, arrestato lo scorso ottobre Il Tribunale del Riesame di Roma ha accolto il ricorso presentato…",
+   "link": "https://latinatu.it/ndrangheta-dissequestrati-i-kartodromi-tra-aprilia-ferrara-e-acerra/",
    "immagine": null,
-   "data": "2026-12-14T12:44:39.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "politica"
-  },
-  {
-   "id": "351024146590",
-   "titolo": "Gaeta, cocaina e crack sul tavolo della cucina. La Polizia di Stato arresta un uomo",
-   "sottotitolo": "Nei giorni scorsi, la Polizia di Stato di Gaeta ha tratto in arresto un uomo, classe 1987, ritenuto responsabile di detenzione di sostanze stupefacenti ai fini di spaccio.",
-   "link": "https://www.studio93.it/gaeta-cocaina-e-crack-sul-tavolo-della-cucina-la-polizia-di-stato-arresta-un-uomo",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/vkmiTiuXr0liFPY05uZEXgt9dk380dZA6SFyZfRv.jpg",
-   "data": "2026-12-14T12:35:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
+   "data": "2026-12-14T12:54:05.000Z",
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
    "categoria": "cronaca"
-  },
-  {
-   "id": "b6372ee38e59",
-   "titolo": "Ardea, due tribunali sullo stesso processo per una violenza su minore: il giudice scioglie il rebus",
-   "sottotitolo": "Il processo per una presunta violenza sessuale ai danni di una minorenne, che sarebbe avvenuta ad Ardea, resterà al Tribunale di Roma e non sarà trasferito a Velletri, nonostante…",
-   "link": "https://ilcaffe.tv/articolo/268988/ardea-due-tribunali-sullo-stesso-processo-per-una-violenza-su-minore-il-giudice-scioglie-il-rebus",
-   "immagine": null,
-   "data": "2026-12-14T12:23:44.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "fcd754e46b95",
-   "titolo": "Calcio - Il Latina scalda i motori per la partita di stasera, trasferta vietata ai tifosi del Livorno",
-   "sottotitolo": "Questa sera, alle 20.45, i nerazzurri sfidano il Livorno nella penultima giornata del girone d'andata, con l'obiettivo di consolidare il piazzamento play off",
-   "link": "https://www.studio93.it/calcio-il-latina-scalda-i-motori-per-la-partita-di-stasera-trasferta-vietata-ai-tifosi-del-livorno",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/1EhARObPrwqGLwXUb0NU3fhoxbh0hLvGd8wuVuts.jpg",
-   "data": "2026-12-14T12:13:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "sport"
-  },
-  {
-   "id": "0c1d7c1a220a",
-   "titolo": "Cisterna - Cacciava tra i campi di kiwi, sul tesserino nessuna annotazione della fauna abbattuta",
-   "sottotitolo": "I Carabinieri di Aprilia sono intervenuti nel Comune di Cisterna di Latina, località Via Abruzzo per presunta attività di caccia in aree coltivate.",
-   "link": "https://www.studio93.it/cisterna-cacciava-tra-i-campi-di-kiwi-sul-tesserino-nessuna-annotazione-della-fauna-abbattuta",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/ityrA2rofVxLgOXLwzsTmlX3CcLwMPBEWGCGmnl3.jpg",
-   "data": "2026-12-14T11:50:20.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "e5ea6f10e4c1",
-   "titolo": "Latina - Servizio di sosta a pagamento: Di Cocco riassume l’affidamento al nuovo gestore",
-   "sottotitolo": "L’assessore ai Trasporti Gianluca Di Cocco, durante la seduta di Question time di questa mattina, ha risposto all’interrogazione presentata dai consiglieri comunali Dario Bellini,…",
-   "link": "https://www.studio93.it/latina-servizio-di-sosta-a-pagamento-di-cocco-riassume-laffidamento-al-nuovo-gestore",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/1E9Zw5AOCVBmJFkvUnxoek1HdMxsJ3444K2k93jg.jpg",
-   "data": "2026-12-14T11:41:22.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "politica"
-  },
-  {
-   "id": "fab8bf3b5066",
-   "titolo": "Serie D - Anzio pareggia, vittoria pirotecnica per l'Unipomezia",
-   "sottotitolo": "Vittoria pirotecnica allo stadio \"Giovanni Morra\" di Vallo della Lucania, decisa da un gol rossoblù in pieno recupero al 94'.",
-   "link": "https://www.studio93.it/serie-d-anzio-pareggia-vittoria-pirotecnica-per-lunipomezia",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01KKK8NTZ9TRY4W9E07QQK3H7J.jpg",
-   "data": "2026-12-14T11:36:32.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "sport"
-  },
-  {
-   "id": "308d270d5f04",
-   "titolo": "Superlega - Cisterna torna a vincere in casa",
-   "sottotitolo": "Piegata d'autorità un'Acqua Sant'Anna Cuneo che ha provato fino in fondo a contenere i pontini.",
-   "link": "https://www.studio93.it/superlega-cisterna-torna-a-vincere-in-casa",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/EMDaKuJpEofgefmcN08lDnhbaeCm5hxBbylfq3qp.jpg",
-   "data": "2026-12-14T11:34:40.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "sport"
-  },
-  {
-   "id": "5791689d5fad",
-   "titolo": "Basket - Quarto successo consecutivo per Latina",
-   "sottotitolo": "Piombino sconfitta in trasferta con il risultato finale di 69 a 77.",
-   "link": "https://www.studio93.it/basket-quarto-successo-consecutivo-per-latina",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01M7YNV7XWP6P6PEF34CXCNZG7.jpg",
-   "data": "2026-12-14T11:33:40.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "sport"
-  },
-  {
-   "id": "8c6bf462930a",
-   "titolo": "Eccellenza, il Città di Formia è la capolista indiscussa del girone",
-   "sottotitolo": "Intanto proprio il Pomezia ha vinto 2-0 contro Roccasecca. La Roma City ha chiuso sullo 0-0 il match contro Sezze.",
-   "link": "https://www.studio93.it/eccellenza-il-citta-di-formia-e-la-capolista-indiscussa-del-girone",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/8ztd5WAIE9I3EC8bGs18tRamCvvDHKyLtrPsBi9Q.jpg",
-   "data": "2026-12-14T10:51:43.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "sport"
   },
   {
    "id": "983593582657",
@@ -309,28 +122,6 @@
    "categoria": "eventi"
   },
   {
-   "id": "3e62fdc18cc5",
-   "titolo": "Roma, blitz antimafia sul Superbonus 110%: 8 arresti per estorsione nel nome di Massimo Carminati",
-   "sottotitolo": "L’attività investigativa trae origine dalla denuncia presentata, in data 12 febbraio u.s., da un imprenditore romano, vittima di plurime estorsioni, consumate e tentate, per un…",
-   "link": "https://www.studio93.it/roma-blitz-antimafia-sul-superbonus-110-8-arresti-per-estorsione-nel-nome-di-massimo-carminati",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/3T6n8PW86BsIMzhWeF8E7QaiphYzkxcCeuqIcBgZ.jpg",
-   "data": "2026-12-14T10:02:01.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "0bde5581eaad",
-   "titolo": "Latina, rubano chiavi e libretto dall'auto e gli svaligiano casa",
-   "sottotitolo": "È quanto accaduto nella giornata di ieri - domenica 12 dicembre - a Latina, dove una famiglia residente nella zona dei \"palazzoni\" del quartiere Q4 ha subito un furto in abitazione",
-   "link": "https://www.studio93.it/latina-rubano-chiavi-e-libretto-dallauto-e-gli-svaligiano-casa",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/Kw85jIkYN95nkmdr0JSFvmsyl7nAaXrycNdIy15B.jpg",
-   "data": "2026-12-14T09:36:57.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
    "id": "f5a430b811b8",
    "titolo": "Acqualatina – INIZIA IL PRIMO CICLO DI LETTURA DEI CONTATORI PER IL 2027 ad APRILIA",
    "sottotitolo": "Nei Comuni di Anzio, Aprilia, Fondi, Formia, Sezze e Terracina è in corso il primo ciclo di...",
@@ -364,17 +155,6 @@
    "categoria": "politica"
   },
   {
-   "id": "932450cda852",
-   "titolo": "Svolta a Bazzano, i terreni tornano ai cittadini di Sperlonga",
-   "sottotitolo": "Con una nota del 9 dicembre 2026, la Regione Lazio – Area Usi Civici ha fatto sapere di aver avviato la procedura per riportare terreni ed edifici nel patrimonio collettivo…",
-   "link": "https://www.studio93.it/svolta-a-bazzano-i-terreni-tornano-ai-cittadini-di-sperlonga",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01KXK1VQ9VEQ0AJMH6NR1KR0BF.jpg",
-   "data": "2026-12-14T08:43:05.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "politica"
-  },
-  {
    "id": "b74fe71d0e76",
    "titolo": "Aprilia, open day all'Istituto Comprensivo \"Pascoli\": tappa a Montarelli",
    "sottotitolo": "Un’occasione preziosa per visitare i diversi plessi, conoscere i docenti e scoprire le attività didattiche dell’istituto.",
@@ -384,17 +164,6 @@
    "fonte": "Studio 93",
    "fonteId": "studio93",
    "categoria": "scuola"
-  },
-  {
-   "id": "8baf9d98f0ad",
-   "titolo": "Protesta nel carcere di Frosinone: detenuti incendiano vestiti, aggredito un poliziotto",
-   "sottotitolo": "Gli stessi detenuti protagonisti dell'incendio hanno divelto le barre del corrimano della discesa riservata alle persone con disabilità, utilizzandole per sfondare il vetro…",
-   "link": "https://www.studio93.it/protesta-nel-carcere-di-frosinone-detenuti-incendiano-vestiti-aggredito-un-poliziotto",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/iazgJ1OEntgGgCKHkGt1RwzVUrBbh71ujaLVlPrz.jpg",
-   "data": "2026-12-14T08:37:10.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
   },
   {
    "id": "9215e98eb9d8",
@@ -408,83 +177,6 @@
    "categoria": "ambiente"
   },
   {
-   "id": "444bdd24fbce",
-   "titolo": "Casamonica, redditi nulli ma polizza da 70mila euro: scatta il sequestro",
-   "sottotitolo": "I Finanzieri del Comando Provinciale della Guardia di Finanza di Roma hanno eseguito un provvedimento emesso, su proposta della Procura della Repubblica di Roma, dalla Sezione…",
-   "link": "https://www.studio93.it/casamonica-redditi-nulli-ma-polizza-da-70mila-euro-scatta-il-sequestro",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/rESikqIrDmYG13ZrKmfVSRURJwp15hbF9VrO4iB8.jpg",
-   "data": "2026-12-14T08:32:22.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "9619b60c9da4",
-   "titolo": "Pomezia, c’è una data (ipotetica) per l’apertura del teatro comunale, grazie a un mutuo da 1 milione di euro",
-   "sottotitolo": "Il 4 dicembre la Giunta di Pomezia ha approvato il progetto da 991.941 euro per completare il primo teatro comunale di via Cincinnato. I fondi PNRR non sono bastati per completare…",
-   "link": "https://ilcaffe.tv/articolo/269009/pomezia-ce-una-data-ipotetica-per-lapertura-del-teatro-comunale-grazie-a-un-mutuo-da-1-milione-di-euro",
-   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/03/teatro-Pomezia-rendering.webp",
-   "data": "2026-12-14T08:01:54.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "politica"
-  },
-  {
-   "id": "9c70e3f3d0bf",
-   "titolo": "Tentato omicidio, sequestro di persona e mafia, 4 arresti ai Castelli",
-   "sottotitolo": "FRASCATI – I Carabinieri del Nucleo Investigativo di Frascati e il personale della Squadra Mobile della...",
-   "link": "https://www.aprilianews.it/cronaca/tentato-omicidio-sequestro-di-persona-e-mafia-4-arresti-ai-castelli/",
-   "immagine": null,
-   "data": "2026-12-14T07:49:35.000Z",
-   "fonte": "Aprilia News",
-   "fonteId": "aprilianews",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "5aabc103e1d8",
-   "titolo": "Scomparso da oltre un anno, nuove ricerche ad Ardea per Giacomo Fabris",
-   "sottotitolo": "Operatori e volontari della Protezione Civile al lavoro tra le campagne e i corsi d'acqua del territorio. Rinnovato l'invito a segnalare qualsiasi avvistamento tra Ardea, Pomezia…",
-   "link": "https://www.studio93.it/scomparso-da-oltre-un-anno-nuove-ricerche-ad-ardea-per-giacomo-fabris",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/7UG8FEzQevovkUU5TRXvqaMVyeMe5qUmVHfC4T3n.jpg",
-   "data": "2026-12-14T07:36:25.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "1ef93373e0ad",
-   "titolo": "Tangenziale di Grottaferrata salta-Squarciarelli: dopo 3 rinvii finalmente arriva un segnale che l’opera si fa",
-   "sottotitolo": "Appena diciassette giorni fa, il 23 novembre, il nostro giornale aveva raccontato lo slittamento della gara per i lavori dal 2027 al 2028 della tangenziale alternativa alla…",
-   "link": "https://ilcaffe.tv/articolo/269006/tangenziale-di-grottaferrata-salta-squarciarelli-dopo-3-rinvii-finalmente-arriva-un-segnale-che-lopera-si-fa",
-   "immagine": null,
-   "data": "2026-12-14T07:36:21.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "2ff5ab37dd64",
-   "titolo": "Colpo ai narcos tra Roma e i Castelli: il boss comandava dalla cella. 4 arresti",
-   "sottotitolo": "Il provvedimento è stato notificato ai quattro indagati, tutti già detenuti presso gli istituti penitenziari di Milano Opera, Torino, Benevento e Voghera (PV).",
-   "link": "https://www.studio93.it/colpo-ai-narcos-tra-roma-e-i-castelli-il-boss-comandava-dalla-cella-4-arresti",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/qhuzvzbImPU1iiMS4sBhLmjLsrNJBEuPRPLju912.jpg",
-   "data": "2026-12-14T07:29:35.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "d1a6261d2a5c",
-   "titolo": "Anzio - Bandiere a mezz'asta e le note di Einaudi al \"Saragat\" in ricordo di Jamila",
-   "sottotitolo": "Alle 8:45, in tutte le classi, un minuto di silenzio e il lancio di palloncini bianchi per l'ultimo saluto.",
-   "link": "https://www.studio93.it/anzio-bandiere-a-mezzasta-e-le-note-di-einaudi-al-saragat-in-ricordo-di-jamila",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/Qybpg0TASxDktloHwz1TmOSHvwQdxceANAwFhm3q.jpg",
-   "data": "2026-12-14T07:22:18.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
    "id": "98f79e771ea2",
    "titolo": "All’Aprilia Sporting Village la Maratona di Capodanno per beneficenza",
    "sottotitolo": "Si raccoglieranno fondi favore dell’Associazione Italiana Persone Down di Anzio e Nettuno. L'iniziativa il 30 dicembre 20",
@@ -493,61 +185,6 @@
    "data": "2026-12-14T07:13:00.000Z",
    "fonte": "LatinaToday",
    "fonteId": "latinatoday",
-   "categoria": "eventi"
-  },
-  {
-   "id": "e7776e1809d2",
-   "titolo": "Ardea, una nuova versione di “truffa del carabiniere” toglie quasi 90mila euro a un 43enne",
-   "sottotitolo": "È coinvolto anche un 60enne di Ardea nella truffa del falso carabiniere, che continua a ingannare diverse persone. Stavolta però non si tratta di un anziano. Le modalità di questo…",
-   "link": "https://ilcaffe.tv/articolo/268991/ardea-una-nuova-versione-di-truffa-del-carabiniere-toglie-quasi-90mila-euro-a-un-43enne",
-   "immagine": null,
-   "data": "2026-12-14T07:12:22.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "56189d596582",
-   "titolo": "Autovelox mobili, le postazioni attive sulle strade del Lazio dal 14 al 20 dicembre",
-   "sottotitolo": "La Polizia Stradale ha diffuso il comunicato in cui rende noto il calendario delle postazioni autovelox (mobili) durante questa settimana sulle strade del Lazio. Ecco il…",
-   "link": "https://ilcaffe.tv/articolo/5514/ecco-dove-sono-le-postazioni-autovelox-nel-lazio",
-   "immagine": "https://ilcaffe.tv/wp-content/uploads/2022/08/polizia-stradale-telelaser-autovelox.jpg",
-   "data": "2026-12-14T06:35:05.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "76621d8026ac",
-   "titolo": "Latina, bollette Acqualatina più care per il Comune: 99mila € in più. E nel 2027 aumenteranno ancora",
-   "sottotitolo": "Il conto dell’acqua per le utenze del Comune di Latina sale ancora. Dopo aver già messo in bilancio 893mila euro per coprire il fabbisogno del 2026, l’amministrazione comunale ha…",
-   "link": "https://ilcaffe.tv/articolo/268995/latina-bollette-acqualatina-piu-care-per-il-comune-99mila-e-in-piu-e-nel-2027-aumenteranno-ancora",
-   "immagine": null,
-   "data": "2026-12-14T06:26:27.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "politica"
-  },
-  {
-   "id": "2accda828df4",
-   "titolo": "Analisi della competitività del sistema produttivo dei Castelli Romani, la conferenza",
-   "sottotitolo": "Qual è lo stato di salute dell'economia dei Castelli Romani? Quali sono le prospettive di sviluppo del tessuto produttivo locale e quali strumenti possono essere messi in campo?",
-   "link": "https://www.studio93.it/analisi-della-competitivita-del-sistema-produttivo-dei-castelli-romani-la-conferenza",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/SfFjjej3UrON7JI7Y0N91w9CTcKqEGVw9CGj4z8p.jpg",
-   "data": "2026-12-13T17:00:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "salute"
-  },
-  {
-   "id": "d3c777856346",
-   "titolo": "Fondazione Di Liegro, Il 15 dicembre 2026 ‘Accendiamo il Natale’ con utenti, familiari e operatori",
-   "sottotitolo": "Nella sede di Via Ostiense a Roma una festa speciale con musica, arte e creatività",
-   "link": "https://www.studio93.it/fondazione-di-liegro-il-15-dicembre-2026-accendiamo-il-natale-con-utenti-familiari-e-operatori",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/bzwPy1wF4FWKKUzRW8NnI2HInxc3H2eTClrjlV6u.jpg",
-   "data": "2026-12-13T15:11:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
    "categoria": "eventi"
   },
   {
@@ -562,39 +199,6 @@
    "categoria": "cultura"
   },
   {
-   "id": "fb4bb5fb3ccd",
-   "titolo": "Parità di genere nella PA: la Asl Latina è la prima in Italia ad ottenere la certificazione.",
-   "sottotitolo": "Primato nazionale per l’Azienda Sanitaria pontina.",
-   "link": "https://www.studio93.it/parita-di-genere-nella-pa-la-asl-latina-e-la-prima-in-italia-ad-ottenere-la-certificazione",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01M6TZW6754STN4SGTXTBEARSA.jpg",
-   "data": "2026-12-13T14:00:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "salute"
-  },
-  {
-   "id": "bf00824d305d",
-   "titolo": "OBIETTIVO TERRA 2027: al via le iscrizioni al concorso fotografico dedicato alle Aree Protette d’Italia",
-   "sottotitolo": "Cerimonia di premiazione a Roma il 24 maggio 2027, in occasione della Giornata Europea dei Parchi.",
-   "link": "https://www.studio93.it/obiettivo-terra-2027-al-via-le-iscrizioni-al-concorso-fotografico-dedicato-alle-aree-protette-ditalia",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/oWVkVHMGgTVQpyL16jnQBUtXrAHZa4rFmMfTQPvH.jpg",
-   "data": "2026-12-13T13:30:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "7dff05a8a9a0",
-   "titolo": "Gli allievi dei Licei Pablo Picasso di Anzio e Pomezia portano in scena l’abuso di potere",
-   "sottotitolo": "L’abuso di potere è il filo conduttore delle due opere teatrali realizzate nell’ambito di PLURI LAB – Dal processo alla scena, progetto vincitore del bando “Arti e Creatività”…",
-   "link": "https://www.studio93.it/gli-allievi-dei-licei-pablo-picasso-di-anzio-e-pomezia-portano-in-scena-labuso-di-potere",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/j75nsf4w9USzgph9hrshHgsm9AsY6yXYCqiW6SOB.jpg",
-   "data": "2026-12-13T12:13:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cronaca"
-  },
-  {
    "id": "3c7617a32bae",
    "titolo": "Giacomo Fabris, da 17 mesi non si trova: nuove ricerche nelle campagne tra Ardea e Aprilia",
    "sottotitolo": "Proseguono le ricerche di Giacomo Fabris, il ragazzo scomparso da Ardea il 21 luglio 2025, quando aveva appena 21 anni. Nella giornata di sabato 12 dicembre le squadre sono…",
@@ -604,17 +208,6 @@
    "fonte": "Il Caffè",
    "fonteId": "ilcaffe",
    "categoria": "cronaca"
-  },
-  {
-   "id": "24b46db98e5a",
-   "titolo": "A Genzano la mostra collettiva di Pittura “en Plein Air”",
-   "sottotitolo": "La mostra sarà visitabile gratuitamente nei giorni 13, 19, 20, 24, 25, 26 e 27 dicembre (10.00–13.00 e 15.00–18.30)",
-   "link": "https://www.studio93.it/a-genzano-la-mostra-collettiva-di-pittura-en-plein-air",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01M4XFBQZWDW52FT6P21ZTBB46.jpg",
-   "data": "2026-12-13T11:00:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "eventi"
   },
   {
    "id": "087966071784",
@@ -650,17 +243,6 @@
    "categoria": "eventi"
   },
   {
-   "id": "b7e7bd5dade5",
-   "titolo": "Gli agricoltori italiani guidano la protesta a Bruxelles: no al “Solein” e no ai soldi alle armi tolti all’agricoltura",
-   "sottotitolo": "Oltre duemila agricoltori italiani hanno riempito giovedì 10 dicembre Rond-point Schuman, sotto la sede della Commissione europea, nella grande protesta degli agricoltori a…",
-   "link": "https://ilcaffe.tv/articolo/268910/protesta-agricoltori-bruxelles-solein-pac-2028-2034",
-   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Solein.webp",
-   "data": "2026-12-13T10:03:54.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "politica"
-  },
-  {
    "id": "f93841ec1df2",
    "titolo": "Sport, musica e adrenalina: il RIDA Energy Fight Night infiamma Aprilia tra match giovanili e sfide internazionali",
    "sottotitolo": "Sport – Lorenzo Panaro si conferma Campione Internazionale ITMAO K1 Pro al RIDA Energy Fight Night...",
@@ -670,50 +252,6 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "sport"
-  },
-  {
-   "id": "abf287f42657",
-   "titolo": "Satricum, museo allagato: Latina in dubbio se insistere in quel luogo o trasferire i reperti",
-   "sottotitolo": "Dopo le polemiche e le segnalazioni sui danni provocati dal maltempo, il Comune di Latina annuncia gli interventi urgenti per salvaguardare la mostra archeologica di Borgo Le…",
-   "link": "https://ilcaffe.tv/articolo/268939/satricum-museo-allagato-latina-in-dubbio-se-insistere-in-quel-luogo-o-trasferire-i-reperti",
-   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/05/Lapis_Satricanus.webp",
-   "data": "2026-12-13T09:12:26.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "cultura"
-  },
-  {
-   "id": "634a8cbad974",
-   "titolo": "Fondi - \"Emozioni di Natale\": tra memoria dell'arancio, poesia, musica e le voci dei bambin",
-   "sottotitolo": "L'appuntamento, intitolato \"Emozioni di Natale\", rientra nel cartellone del \"Natale Fondano\" ed è proposto a ingresso libero e gratuito per tutta la cittadinanza.",
-   "link": "https://www.studio93.it/fondi-emozioni-di-natale-tra-memoria-dellarancio-poesia-musica-e-le-voci-dei-bambin",
-   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/Bu7UXNC1w5I7Cm8fbbT0RxOO8ldPT115eUNTZ61E.jpg",
-   "data": "2026-12-13T09:06:00.000Z",
-   "fonte": "Studio 93",
-   "fonteId": "studio93",
-   "categoria": "cultura"
-  },
-  {
-   "id": "f37e0a36db1a",
-   "titolo": "Nettuno, meno soldi dalle multe: cittadini più disciplinati o meno controlli? Ecco dove finiranno i proventi nel 2027",
-   "sottotitolo": "Il Comune di Nettuno mette in conto di incassare 600mila euro dalle multe stradali nel 2027 e programma come utilizzare una parte di queste risorse. La previsione è contenuta…",
-   "link": "https://ilcaffe.tv/articolo/268942/nettuno-meno-soldi-dalle-multe-cittadini-piu-disciplinati-o-meno-controlli-ecco-dove-finiranno-i-proventi-nel-2027",
-   "immagine": "https://ilcaffe.tv/wp-content/uploads/2024/09/Nettuno-parcheggi-auto-elettriche.webp",
-   "data": "2026-12-13T08:22:18.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "cronaca"
-  },
-  {
-   "id": "698ad9b9aaa5",
-   "titolo": "Il Comune di Castel Gandolfo apre alle domande per gestire 2.088 mq di spiaggia sul Lago Albano",
-   "sottotitolo": "Il Comune di Castel Gandolfo ha ricevuto una richiesta per gestire per sei anni 2.088 metri quadrati di spiaggia sul Lago Albano e, con l’avviso pubblicato il 4 dicembre, ha…",
-   "link": "https://ilcaffe.tv/articolo/268895/lago-albano-chi-gestira-oltre-2mila-metri-quadrati-di-spiaggia-il-comune-apre-le-domande",
-   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Lago-Albano-spiaggia-in-concessione.webp",
-   "data": "2026-12-13T07:58:59.000Z",
-   "fonte": "Il Caffè",
-   "fonteId": "ilcaffe",
-   "categoria": "politica"
   },
   {
    "id": "973ea3a144dd",
@@ -747,17 +285,6 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "cronaca"
-  },
-  {
-   "id": "f71ac9359adc",
-   "titolo": "L’IC MATTEOTTI AL TEATRO DELL’OPERA DI ROMA PER IL SECONDO NATALE CONSECUTIVO",
-   "sottotitolo": "L’IC MATTEOTTI AL TEATRO DELL’OPERA DI ROMA PER IL SECONDO NATALE CONSECUTIVO Anche quest’anno l’IC...",
-   "link": "https://www.aprilianews.it/scuola/lic-matteotti-al-teatro-dellopera-di-roma-per-il-secondo-natale-consecutivo/",
-   "immagine": null,
-   "data": "2026-12-12T12:53:52.000Z",
-   "fonte": "Aprilia News",
-   "fonteId": "aprilianews",
-   "categoria": "scuola"
   },
   {
    "id": "df27a1ceaddb",
