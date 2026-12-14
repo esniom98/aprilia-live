@@ -67,8 +67,9 @@ async function leggiSito(fetchFn, sito) {
       if (vietato(robots, url.pathname)) { errori.push(`${feed}: vietato da robots.txt`); proveRobots = true; continue; }
     } catch { /* robots mancante o illeggibile: si procede */ }
     try {
-      const notizie = leggiFeed(await scarica(fetchFn, feed));
-      if (!notizie.length) { errori.push(`${feed}: nessuna notizia leggibile`); continue; }
+      const testo = await scarica(fetchFn, feed);
+      const notizie = leggiFeed(testo);
+      if (!notizie.length) { errori.push(`${feed}: nessuna notizia leggibile (inizio risposta: ${testo.replace(/\s+/g, ' ').slice(0, 160)})`); continue; }
       return { notizie, feedUsato: feed };
     } catch (e) {
       errori.push(`${feed}: ${e.message}`);
