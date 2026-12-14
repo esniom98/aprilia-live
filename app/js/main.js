@@ -54,21 +54,27 @@ function disegnaUltimaOra() {
   const u = ctx.dati.ultimora;
   const elenco = (u?.elenco?.length ? u.elenco : u?.titolo ? [u] : []).filter((x) => x.titolo);
   const nomi = ctx.dati.categorie.nomi ?? {};
-  const etichetta = (x) => {
+  const parti = (x) => {
     const cat = x.categoria ?? ctx.dati.storie.find((s) => s.id === x.storiaId)?.categoria;
-    return [nomi[cat], x.data && oraAggiornamento(x.data)].filter(Boolean).join(' · ');
+    return [nomi[cat], x.data && oraAggiornamento(x.data)];
   };
+  const etichetta = (x) => parti(x).filter(Boolean).join(' · ');
   const firma = JSON.stringify(elenco.map((x) => [x.titolo, x.link, etichetta(x)]));
   if (firma === firmaUltimaOra && box.isConnected) return;
   firmaUltimaOra = firma;
   if (!elenco.length) { box.hidden = true; box.replaceChildren(); return; }
   const serie = (nascosta) => h('span', { class: 'serie', 'aria-hidden': nascosta ? 'true' : null },
     ...elenco.map((x) => h(x.link ? 'button' : 'span', { type: x.link ? 'button' : null, class: 'voce', tabindex: nascosta ? '-1' : null, onclick: x.link ? () => apriArticolo(x.link) : null },
-      etichetta(x) && h('span', { class: 'meta' }, etichetta(x)), x.titolo)));
+      etichetta(x) && h('span', { class: 'meta' }, ...(([c, o]) => [c && h('span', { class: 'cat' }, c), c && o && h('span', { class: 'punto' }, '·'), o && h('span', { class: 'ora' }, o)].filter(Boolean))(parti(x))), x.titolo)));
   const testo = h('span', { class: 'testo' }, serie(false), serie(true));
   box.hidden = false;
   box.replaceChildren(h('span', { class: 'etichetta' }, h('span', { class: 'puntino' }), "ULTIM'ORA"), h('span', { class: 'corsa' }, testo));
-  testo.style.animationDuration = `${Math.max(10, Math.round(testo.scrollWidth / 2 / PIXEL_AL_SECONDO))}s`;
+  // all'inizio la striscia parte da metà larghezza, poi il giro è continuo senza buchi
+  const meta = Math.round(box.querySelector('.corsa').clientWidth / 2);
+  testo.style.setProperty('--meta', `${meta}px`);
+  const giro = Math.max(10, Math.round(testo.scrollWidth / 2 / PIXEL_AL_SECONDO));
+  const entrata = Math.max(1, +(meta / PIXEL_AL_SECONDO).toFixed(1));
+  testo.style.animation = `entra ${entrata}s linear 1 both, scorri ${giro}s linear ${entrata}s infinite`;
 }
 
 const schedeAttuali = () => ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);
