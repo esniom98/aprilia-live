@@ -3,6 +3,7 @@ import { tiraAggiorna } from './logica.js';
 
 export function attivaTira(lista, indicatore, azione) {
   let inizio = null;
+  let inizioX = 0;
   let distanza = 0;
   let occupato = false;
 
@@ -21,12 +22,15 @@ export function attivaTira(lista, indicatore, azione) {
 
   lista.addEventListener('touchstart', (e) => {
     inizio = !occupato && lista.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null;
+    inizioX = e.touches[0].clientX;
     distanza = 0;
   }, { passive: true });
 
   lista.addEventListener('touchmove', (e) => {
     if (inizio === null) return;
     distanza = e.touches[0].clientY - inizio;
+    // gesto più orizzontale che verticale: è lo scorrimento tra le categorie, non il tira-per-aggiornare
+    if (Math.abs(e.touches[0].clientX - inizioX) > Math.abs(distanza)) { inizio = null; mostra(0, 0, false); return; }
     if (distanza <= 0 || lista.scrollTop > 0) { if (distanza <= 0) mostra(0, 0, false); return; }
     e.preventDefault(); // la lista resta ferma, si muove solo l'effetto
     const t = tiraAggiorna(distanza);

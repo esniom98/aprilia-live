@@ -67,3 +67,23 @@ test('ora dell\'ultimo aggiornamento in ora italiana', () => {
   assert.match(oraAggiornamento('2026-12-10T08:10:00Z', adesso), /^10 dic 09:10$/);
   assert.equal(oraAggiornamento('non una data', adesso), '');
 });
+
+import { categoriaVicina, riconosciScorrimento } from '../js/logica.js';
+
+test('categoria vicina: avanti, indietro, ai bordi resta ferma', () => {
+  const o = ['top', 'cronaca', 'sport'];
+  assert.equal(categoriaVicina(o, 'top', 1), 'cronaca');
+  assert.equal(categoriaVicina(o, 'sport', -1), 'cronaca');
+  assert.equal(categoriaVicina(o, 'top', -1), 'top');
+  assert.equal(categoriaVicina(o, 'sport', 1), 'sport');
+  assert.equal(categoriaVicina(o, 'scomparsa', 1), 'top');
+});
+
+test('scorrimento laterale: lungo, orizzontale e veloce', () => {
+  assert.equal(riconosciScorrimento({ dx: -120, dy: 10, ms: 250 }), 1); // dito a sinistra: successiva
+  assert.equal(riconosciScorrimento({ dx: 120, dy: -10, ms: 250 }), -1); // dito a destra: precedente
+  assert.equal(riconosciScorrimento({ dx: -40, dy: 0, ms: 200 }), 0); // troppo corto
+  assert.equal(riconosciScorrimento({ dx: -120, dy: 120, ms: 250 }), 0); // diagonale: è uno scroll verticale
+  assert.equal(riconosciScorrimento({ dx: -90, dy: 60, ms: 250 }), 0); // ancora troppo inclinato
+  assert.equal(riconosciScorrimento({ dx: -120, dy: 5, ms: 1500 }), 0); // troppo lento
+});

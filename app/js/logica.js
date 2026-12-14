@@ -88,3 +88,21 @@ export function oraAggiornamento(dataIso, adesso = Date.now()) {
   if (giorno(d) === giorno(new Date(new Date(adesso).getTime() - 24 * 3600e3))) return `ieri ${ora}`;
   return `${d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', timeZone: FUSO })} ${ora}`;
 }
+
+/** Categoria vicina nell'elenco delle schede: direzione +1 = successiva, -1 = precedente. Ai bordi resta ferma. */
+export function categoriaVicina(ordine, corrente, direzione) {
+  const i = ordine.indexOf(corrente);
+  if (i < 0) return ordine[0] ?? corrente;
+  return ordine[Math.min(Math.max(i + direzione, 0), ordine.length - 1)];
+}
+
+/**
+ * Il gesto è uno scorrimento laterale? Restituisce +1 (dito verso sinistra = categoria successiva),
+ * -1 (dito verso destra = precedente) oppure 0 (non è uno scorrimento laterale: scroll normale, tocco, ecc.).
+ * Deve essere abbastanza lungo, abbastanza orizzontale e abbastanza veloce.
+ */
+export function riconosciScorrimento({ dx, dy, ms }, { minimo = 60, rapporto = 1.8, durataMax = 700 } = {}) {
+  if (Math.abs(dx) < minimo || ms > durataMax) return 0;
+  if (Math.abs(dx) < Math.abs(dy) * rapporto) return 0;
+  return dx < 0 ? 1 : -1;
+}

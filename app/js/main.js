@@ -3,9 +3,10 @@ import { h } from './dom.js';
 import { URL_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache } from './memoria.js';
-import { ordineSchede, urlSicuro, oraAggiornamento } from './logica.js';
+import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina } from './logica.js';
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
+import { attivaScorrimento } from './scorri.js';
 import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni } from './viste.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
@@ -56,14 +57,29 @@ function disegnaUltimaOra() {
   nuovo.id = 'ultimora';
 }
 
+const schedeAttuali = () => ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);
+
 function disegnaSchede() {
   const nav = $('schede');
   nav.hidden = ctx.vista !== 'home';
   if (nav.hidden) return;
-  const ordine = ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);
+  const ordine = schedeAttuali();
   if (!ordine.includes(ctx.categoria)) ctx.categoria = 'top';
   nav.replaceChildren(...ordine.map((c) => h('button', { type: 'button', class: 'scheda-btn', 'aria-current': String(c === ctx.categoria),
-    onclick: () => { ctx.categoria = c; disegna(); contenuto.scrollTop = 0; } }, c === 'top' ? 'Top' : ctx.dati.categorie.nomi[c] ?? c)));
+    onclick: () => { cambiaCategoria(c); } }, c === 'top' ? 'Top' : ctx.dati.categorie.nomi[c] ?? c)));
+  // la scheda attiva resta sempre visibile al centro del menu
+  const attiva = nav.querySelector('[aria-current="true"]');
+  if (attiva) nav.scrollLeft = attiva.offsetLeft - (nav.clientWidth - attiva.offsetWidth) / 2;
+}
+
+function cambiaCategoria(nuova, direzione = 0) {
+  if (nuova === ctx.categoria) return;
+  ctx.categoria = nuova;
+  disegna();
+  contenuto.scrollTop = 0;
+  if (direzione && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    contenuto.animate([{ transform: `translateX(${direzione * 36}px)`, opacity: 0.35 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'ease-out' });
+  }
 }
 
 function disegna() {
@@ -147,6 +163,10 @@ attivaIndietro({
   vaiInTop: () => { ctx.categoria = 'top'; ctx.ricerca = ''; vai('home'); $('schede').scrollLeft = 0; },
   bloccato: () => !$('aggiornamento').hidden,
   avvisa: mostraAvviso
+});
+attivaScorrimento(contenuto, {
+  abilitato: () => ctx.vista === 'home' && $('aggiornamento').hidden,
+  alCambio: (direzione) => cambiaCategoria(categoriaVicina(schedeAttuali(), ctx.categoria, direzione), direzione)
 });
 attivaTira(contenuto, $('tira'), () => caricaNotizie({ conAvviso: true }));
 
