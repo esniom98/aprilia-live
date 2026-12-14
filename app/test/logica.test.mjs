@@ -94,3 +94,10 @@ test('datiFermi: avvisa solo se i dati hanno più di 45 minuti', () => {
   assert.equal(datiFermi('2026-12-14T10:10:00Z', adesso), true);
   assert.equal(datiFermi(null, adesso), false);
 });
+
+test('dati/versione.json è un JSON valido con versione e messaggio', async () => {
+  const { readFileSync } = await import('node:fs');
+  const v = JSON.parse(readFileSync(new URL('../../dati/versione.json', import.meta.url), 'utf8'));
+  assert.match(v.versione, /^\d+\.\d+\.\d+$/);
+  assert.ok(v.messaggio);
+});

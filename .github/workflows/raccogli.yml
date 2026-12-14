@@ -1,8 +1,9 @@
 name: Raccogli notizie
 
-# Ogni 15 minuti. Si evitano i minuti tondi (:00 :15 :30 :45) perché GitHub li salta spesso
-# quando è molto carico. Due serie sfalsate: se una salta, l'altra recupera.
-# Il controllo "almeno 10 minuti dall'ultimo giro" evita di leggere i siti due volte di fila.
+# I giri pianificati (cron) di GitHub non partono in modo affidabile: il 14/12 non ne è partito nemmeno uno.
+# Per questo il giro si rilancia da solo: a fine lavoro si mette in coda il giro successivo e poi
+# aspetta fino all'orario giusto (ogni ~15 minuti di giorno, ogni ~ora di notte, ore 0-6 italiane).
+# Il cron resta come riserva: se la catena si interrompe, riparte da lì. Un controllo salta i giri doppi.
 on:
   schedule:
     - cron: "7,22,37,52 * * * *"
@@ -11,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: raccogli-notizie
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   raccogli:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,8 +31,10 @@ jobs:
         id: serve
         run: |
           eta=$(node -e "const t=new Date(JSON.parse(require('fs').readFileSync('dati/notizie.json','utf8')).aggiornato).getTime();console.log(Math.round((Date.now()-t)/60000))" || echo 999)
-          echo "Ultimo giro: $eta minuti fa"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$eta" -lt 10 ]; then echo "fare=no" >> "$GITHUB_OUTPUT"; else echo "fare=si" >> "$GITHUB_OUTPUT"; fi
+          ora=$(TZ=Europe/Rome date +%-H)
+          if [ "$ora" -lt 6 ]; then minimo=50; else minimo=10; fi
+          echo "Ultimo giro: $eta minuti fa (ora italiana $ora, minimo $minimo)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$eta" -lt "$minimo" ]; then echo "fare=no" >> "$GITHUB_OUTPUT"; else echo "fare=si" >> "$GITHUB_OUTPUT"; fi
       - name: Prova rapida del raccoglitore
         if: steps.serve.outputs.fare == 'si'
         run: npm test --prefix raccoglitore
@@ -50,3 +54,13 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
+      - name: Metti in coda il giro successivo e aspetta
+        if: always() && steps.serve.outputs.fare == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/raccogli.yml/dispatches" -f ref=main || echo "Non sono riuscito a mettere in coda il giro successivo (resta il cron di riserva)."
+          ora=$(TZ=Europe/Rome date +%-H)
+          if [ "$ora" -lt 6 ]; then attesa=3300; else attesa=780; fi
+          echo "Aspetto $attesa secondi prima di lasciare il posto al giro successivo."
+          sleep "$attesa"
