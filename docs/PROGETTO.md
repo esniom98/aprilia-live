@@ -142,23 +142,24 @@ Il 1° di ogni mese (`.github/workflows/scopri-siti.yml`, `raccoglitore/src/scop
 **Non aggiunge mai nulla da solo**: decide l'admin. Un sito scartato si mette in `dati/config/siti-ignorati.json` e non viene più proposto. Si può lanciare anche a mano da GitHub ("Run workflow").
 
 ### 5.5 Ranking della homepage (stile Google News)
-Ogni storia (una o più notizie dello stesso fatto) ha un punteggio fatto da 3 cose che si moltiplicano:
+Ogni storia (una o più notizie dello stesso fatto) ha un punteggio:
 
 **punteggio = copertura × freschezza × rilevanza** (+ evidenza dell'admin)
 
-1. **Copertura**: 1 + 1,5 per ogni sito in più che ne parla.
-2. **Freschezza**: il valore si dimezza ogni 12 ore. Le notizie importanti restano in alto più a lungo (×1,5), quelle leggere scendono prima (×0,6).
-3. **Rilevanza** (nuova): quanto la notizia conta per chi vive ad Aprilia, da 0,15 a 3. Si calcola da parole e frasi nel titolo (valgono il doppio) e nel sottotitolo.
-   - **Sale**: emergenze (allerta, incendio, evacuazione), gravità per le persone (morto, feriti, grave incidente), sicurezza e legalità (arresti, inchieste, mafia), Comune e amministrazione (sindaco, consiglio comunale, bilancio, bandi), sanità, scuola, lavoro e economia, viabilità e servizi (strada chiusa, rifiuti, acqua).
-   - **Scende**: eventi leggeri (sagre, mercatini, concerti), sport minore (amichevoli, giovanili), gossip e cronaca rosa, curiosità e titoli "acchiappa-click" (scopri, ecco perché, virale), svago (oroscopo, ricette, quiz, lotto).
-   - **Luogo**: se il titolo nomina un luogo di Aprilia c'è un bonus; se nomina **solo altri comuni** (Roma, Pomezia, Latina...) la rilevanza si riduce a un decimo, così un blitz a Roma non supera una notizia di Aprilia. Ogni storia ha il campo `localita`: `aprilia`, `altro` o `non-indicata`; l'app potrà nascondere `altro` dalla homepage.
-   - Ogni categoria ha una base (politica e viabilità 1,2; sport 0,8; eventi 0,75...).
-   - Di ogni gruppo di parole contano al massimo 2, per non gonfiare il punteggio mettendo tante parole insieme.
-4. **Evidenza dell'admin**: +50, vince sempre.
+La **rilevanza** (quanto la notizia conta per chi vive ad Aprilia) è il fattore più forte, da 0,1 a 6. Si calcola da parole e radici di parola nel titolo (valgono il doppio) e nel sottotitolo, con questi gruppi (versione 14/12, rifatta dopo la segnalazione di Simone: nella Top c'era un barbiere e non una notizia di 'ndrangheta):
+- **Sale molto**: criminalità organizzata (ndrangheta, mafia, camorra, antimafia, clan, narcotraffico, estorsione, riciclaggio... peso 5); operazioni delle forze dell'ordine (blitz, operazione, controlli ad alto impatto, carabinieri, polizia, guardia di finanza, perquisizioni, arrest*, sequestr*, indagin*, inchiest*, denunciat*... peso 3); emergenze (allerta, incendio, crollo...) e gravità per le persone (morto, feriti, grave incidente...) peso 4.
+- **Sale**: sicurezza e reati (rapina, truffa, spaccio, violenza, furti, stalking...), Comune e amministrazione (sindaco, giunta, consiglio comunale, bilancio...), sanità, scuola (chiusure, mensa...), lavoro ed economia, viabilità e servizi.
+- **Scende**: attività commerciali e pubblicità (barber, negozio, sconti, regali, offerte, ristorante, academy, trionfa, podi... peso −4), gossip e curiosità, svago (oroscopo, ricette, lotto), eventi leggeri, sport minore.
+- **Luogo**: Aprilia nel titolo +2 punti, nel sottotitolo o nell'indirizzo +1. Ogni categoria ha una base (politica e viabilità 1,2; sport 0,8; eventi 0,75...). Di ogni gruppo contano al massimo 2 parole (senza doppioni).
+- I punti diventano un moltiplicatore con `2^(punti/3)`: 3 punti raddoppiano, 6 punti fanno ×4, ecc.
 
-Esempio: una notizia importante ripresa da 1 solo sito (grave incidente, rilevanza 3) vale 3; un pettegolezzo ripreso da 4 siti (rilevanza 0,15) vale 5,5 × 0,15 = 0,8. La prima sta sopra. Questo caso è tra le prove automatiche.
+La **copertura** (1 + 1,5 per ogni sito in più che ne parla) **non può superare la rilevanza** della notizia: una notizia futile ripresa da 3 siti resta bassa.
 
-Tutte le liste e i pesi stanno in **`dati/config/rilevanza.json`** (parole, pesi, luoghi, tetti) e in `dati/config/ranking.json` (copertura, freschezza): si modificano senza toccare il codice, e il pannello admin li gestirà. Per ogni storia il file `notizie.json` riporta `rilevanza` e `motiviRilevanza` (le parole che hanno pesato), utili per capire e correggere.
+La **freschezza** non domina più l'importanza: nelle prime 24 ore scende piano da 1 a 0,65, quindi nello stesso giorno decide l'importanza; dopo 24 ore si dimezza ogni 8 ore (×1,25 per le notizie importanti, ×0,6 per le leggere). **Evidenza dell'admin**: +50, vince sempre.
+
+**Esempio reale (14/12/2026).** Prima: Top 10 guidata da "Aprilia presente a Fiano Romano" e "Contatori dell'acqua"; la notizia di 'ndrangheta (kartodromi) era al 7° posto e i "Controlli ad alto impatto" all'11°, perché la rilevanza si fermava a 3 e la freschezza (dimezzata ogni 12 ore) pesava troppo; il barbiere era in lista senza penalità. Dopo: 1° 'ndrangheta/kartodromi, 2° controlli ad alto impatto, e i due articoli commerciali (barbiere, academy) sono in fondo. Prove automatiche in `rilevanza.test.mjs` con questi casi.
+
+Tutte le liste e i pesi stanno in **`dati/config/rilevanza.json`** (parole, pesi, luoghi, tetti) e in `dati/config/ranking.json` (copertura, freschezza): si modificano senza toccare il codice, e il pannello admin li gestirà.
 
 ### 5.5b Quante notizie si vedono e quando si cancellano
 - **Scheda Top**: le 10 notizie più importanti (per punteggio). **Altre schede** (Cronaca, Politica, Sport...): le 20 più recenti, dalla più nuova.

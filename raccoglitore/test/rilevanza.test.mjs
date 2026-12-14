@@ -179,3 +179,58 @@ test('filtro luogo: i giornali dedicati ad Aprilia tengono le notizie senza luog
 test('filtro luogo: la moto Aprilia non entra', () => {
   assert.equal(entra(caso('MotoGP, Aprilia conquista il podio in Spagna')), false);
 });
+
+// ---- Importanza delle notizie: casi reali del 14/12/2026 (Top 10 sbagliata) ----
+const reale = (titolo, sottotitolo, fonte, oreFa, categoria = 'cronaca') => art(titolo, fonte, oreFa, categoria, sottotitolo);
+
+test('Top: ’ndrangheta e blitz delle forze dell\'ordine stanno sopra negozi, attività commerciali e curiosità', () => {
+  const arts = [
+    reale('Experience Barber Shop! A Natale regala un’emozione', 'Il barbiere ti aspetta con sconti e regali', 'a', 1, 'eventi'),
+    reale('La P Arts Academy di Barbara Lavalle trionfa ancora: podi e prestigiose borse di studio', '', 'a', 1, 'cultura'),
+    reale('Meteo Aprilia, 15 dicembre: nuvole e schiarite, ecco come sarà', '', 'a', 0.5, 'ambiente'),
+    reale('‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRARA E ACERRA', 'Il Riesame dissequestra i kartodromi controllati dal 47enne di Aprilia arrestato lo scorso ottobre', 'b', 6),
+    reale('Aprilia - Controlli ad Alto Impatto in corso a Toscanini', 'Importante spiegamento di militari in viale Europa, in ausilio anche un elicottero', 'c', 5),
+    reale('Aprilia - Open day all\'Istituto Comprensivo: scopri le scuole', 'Date e orari', 'a', 2, 'scuola')
+  ];
+  const storie = classifica(arts);
+  const pos = (t) => posizione(storie, t);
+  assert.ok(pos('NDRANGHETA') < pos('Barber'));
+  assert.ok(pos('Controlli ad Alto Impatto') < pos('Barber'));
+  assert.ok(pos('Controlli ad Alto Impatto') < pos('Academy'));
+  assert.ok(pos('NDRANGHETA') < pos('Meteo'));
+  assert.ok(pos('NDRANGHETA') <= 1 && pos('Controlli ad Alto Impatto') <= 1); // le prime due
+  assert.equal(pos('Barber'), storie.length - 1 - (pos('Academy') > pos('Barber') ? 1 : 0)); // il barbiere è tra gli ultimi
+});
+
+test('rilevanza: parole di criminalità organizzata e operazioni pesano molto, il commerciale poco', () => {
+  const m = (t, s = '') => calcolaRilevanza({ titolo: t, sottotitolo: s }, 'cronaca', rilevanzaCfg);
+  assert.ok(m('‘NDRANGHETA, nuovo arresto ad Aprilia').moltiplicatore >= 5);
+  assert.ok(m('Blitz dei carabinieri ad Aprilia: 4 arresti').moltiplicatore >= 5);
+  assert.ok(m('Aprilia, operazione antimafia: sequestro di beni').moltiplicatore >= 5);
+  assert.ok(m('Nuovo negozio ad Aprilia: sconti e regali per l\'apertura').moltiplicatore < 1);
+  assert.ok(m('Experience Barber Shop! A Natale regala un’emozione').moltiplicatore < 0.3);
+  // parole radice: arrestato/arrestati/arresti
+  for (const t of ['arrestato', 'arrestati', 'arresti']) assert.ok(m(`Aprilia, ${t} due uomini`).moltiplicatore > 2.5, t);
+});
+
+test('copertura: più siti aiutano ma non superano l\'importanza della notizia', () => {
+  const lieve = classifica([art('Nuovo negozio: sconti e regali ad Aprilia', 'a', 1, 'eventi'), art('Aprilia, nuovo negozio con sconti e regali per tutti', 'b', 1, 'eventi'), art('Aprilia: nuovo negozio, sconti e regali', 'c', 1, 'eventi')]);
+  const seria = classifica([art('Aprilia, arrestato spacciatore in via Nettunense', 'a', 1)]);
+  assert.ok(seria[0].punteggio > lieve[0].punteggio, 'una notizia seria su una sola fonte batte una futile su tre');
+});
+
+test('freschezza: nelle stesse 24 ore decide l\'importanza, non l\'orario', () => {
+  const storie = classifica([
+    art('Aprilia, blitz dei carabinieri: 4 arresti per spaccio', 'a', 14),
+    art('Aprilia, presentato il programma delle iniziative di Natale', 'b', 0.5, 'eventi')
+  ]);
+  assert.ok(storie[0].titolo.includes('blitz'), 'il blitz di 14 ore fa batte il programma di mezz\'ora fa');
+});
+
+test('freschezza: dopo un giorno una notizia perde peso in fretta', () => {
+  const storie = classifica([
+    art('Aprilia, blitz dei carabinieri: 4 arresti per spaccio', 'a', 60),
+    art('Aprilia, consiglio comunale: approvato il bilancio', 'b', 3, 'politica')
+  ]);
+  assert.ok(storie[0].titolo.includes('bilancio'));
+});

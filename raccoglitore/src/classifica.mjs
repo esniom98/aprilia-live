@@ -36,8 +36,12 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
     // le notizie importanti restano in alto più a lungo, quelle leggere scendono prima
     const d = rilevanzaCfg?.durataImportanti;
     const durata = !d ? 1 : rilevanza.moltiplicatore >= d.sogliaAlta ? d.moltiplicatoreAlta : rilevanza.moltiplicatore <= d.sogliaBassa ? d.moltiplicatoreBassa : 1;
-    const bonusFonti = 1 + ranking.bonusPerFonteInPiu * (fonti.length - 1);
-    const freschezza = Math.pow(2, -etaOre / (ranking.mezzaVitaOre * durata));
+    // la copertura (più siti ne parlano) aiuta, ma non può valere più dell'importanza della notizia stessa
+    const bonusFonti = Math.min(1 + ranking.bonusPerFonteInPiu * (fonti.length - 1), Math.max(1, rilevanza.moltiplicatore));
+    // freschezza: nelle prime 24 ore scende piano (decide l'importanza), poi dimezza ogni mezzaVita ore
+    const giorno = ranking.oreGiornoPieno ?? 24;
+    const fine = ranking.freschezzaFineGiorno ?? 0.65;
+    const freschezza = etaOre <= giorno ? 1 - (1 - fine) * (etaOre / giorno) : fine * Math.pow(2, -(etaOre - giorno) / (ranking.mezzaVitaOre * durata));
     const punteggio = bonusFonti * freschezza * rilevanza.moltiplicatore + (evidenza ? ranking.bonusEvidenza : 0);
     return {
       id: principale.id,

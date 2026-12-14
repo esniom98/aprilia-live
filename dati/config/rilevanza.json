@@ -1,8 +1,8 @@
 {
   "_aiuto": "Quanto è importante una notizia per i cittadini di Aprilia. Ogni gruppo ha un peso: positivo = più importante, negativo = futile. Le parole/frasi valgono se iniziano con quel testo (es. 'arrest' trova arresto, arrestato, arresti). Una parola nel titolo vale il doppio che nel sottotitolo. Di ogni gruppo contano al massimo 2 parole, per non gonfiare il punteggio. Moltiplicatore finale = base della categoria × 2^(punti / scala), tenuto tra min e max.",
-  "scala": 4,
-  "min": 0.15,
-  "max": 3,
+  "scala": 3,
+  "min": 0.1,
+  "max": 6,
   "pesoTitolo": 2,
   "pesoSottotitolo": 1,
   "maxParoleGruppo": 2,
@@ -22,7 +22,7 @@
   "durataImportanti": {
     "sogliaAlta": 1.5,
     "sogliaBassa": 0.5,
-    "moltiplicatoreAlta": 1.5,
+    "moltiplicatoreAlta": 1.25,
     "moltiplicatoreBassa": 0.6
   },
   "gruppi": {
@@ -73,14 +73,7 @@
     "sicurezzaLegalita": {
       "peso": 3,
       "frasi": [
-        "arrest",
         "rapina",
-        "inchiesta",
-        "indagat",
-        "sequestr",
-        "mafia",
-        "camorra",
-        "antimafia",
         "commissariamento",
         "scioglimento",
         "interdittiv",
@@ -89,10 +82,15 @@
         "violenza",
         "maltrattament",
         "furti",
+        "furto",
         "sicurezza",
         "criminalit",
-        "operazione dei carabinieri",
-        "blitz"
+        "stalking",
+        "evasione",
+        "rissa",
+        "aggressione",
+        "droga",
+        "stupefacenti"
       ]
     },
     "comuneAmministrazione": {
@@ -112,7 +110,6 @@
         "ordinanza",
         "delibera",
         "comune di aprilia",
-        "regione lazio",
         "prefettura",
         "fondi pubblici",
         "pnrr",
@@ -124,7 +121,6 @@
       "frasi": [
         "ospedale",
         "pronto soccorso",
-        "asl",
         "sanità",
         "liste d'attesa",
         "ambulanz",
@@ -134,7 +130,9 @@
         "medici",
         "reparto",
         "chiusura del reparto",
-        "intossicazione"
+        "intossicazione",
+        "asl di latina",
+        "asl latina"
       ]
     },
     "scuola": {
@@ -325,11 +323,97 @@
         "streaming",
         "film in tv"
       ]
+    },
+    "criminalitaOrganizzata": {
+      "peso": 5,
+      "frasi": [
+        "ndrangheta",
+        "mafia",
+        "mafios",
+        "camorra",
+        "antimafia",
+        "clan",
+        "narcotraffic",
+        "narcos",
+        "dda",
+        "estorsion",
+        "riciclaggio",
+        "usura",
+        "41 bis",
+        "casamonica",
+        "associazione a delinquere",
+        "associazione mafiosa",
+        "infiltrazion",
+        "sequestro di beni",
+        "confisca",
+        "pizzo"
+      ]
+    },
+    "operazioniForzeOrdine": {
+      "peso": 3,
+      "frasi": [
+        "blitz",
+        "operazione",
+        "controlli ad alto impatto",
+        "carabinieri",
+        "polizia",
+        "guardia di finanza",
+        "finanza",
+        "perquisizion",
+        "militari",
+        "elicottero",
+        "interforze",
+        "arrest",
+        "sequestr",
+        "indagin",
+        "inchiest",
+        "denunciat",
+        "fermato",
+        "arrestato",
+        "misure cautelari",
+        "ordinanza di custodia",
+        "dissequestr",
+        "riesame"
+      ]
+    },
+    "commerciale": {
+      "peso": -4,
+      "frasi": [
+        "barber",
+        "parrucchier",
+        "estetist",
+        "centro estetico",
+        "negozio",
+        "regala",
+        "regalo",
+        "regali",
+        "sconto",
+        "sconti",
+        "promozione",
+        "offerta",
+        "offerte",
+        "saldi",
+        "ti aspetta",
+        "shop",
+        "boutique",
+        "pizzeria",
+        "ristorante",
+        "trionfa",
+        "podi",
+        "academy",
+        "accademia",
+        "sponsor",
+        "pubbliredazionale",
+        "advertorial",
+        "vieni a trovarci",
+        "apre i battenti",
+        "nuova apertura"
+      ]
     }
   },
   "luogo": {
     "_aiuto": "Collegamento con la città. Se il testo nomina un luogo di Aprilia: bonus in punti (nel titolo vale intero, nel solo sottotitolo metà). Se nomina solo altri comuni e nessun luogo di Aprilia: il punteggio di rilevanza viene moltiplicato per 'moltiplicatoreAltriComuni' (0.1 = un decimo, applicato dopo il tetto). Il segno ^ davanti a una frase la fa valere solo all'inizio del titolo.",
-    "bonusCitta": 4,
+    "bonusCitta": 2,
     "citta": [
       "aprilia",
       "campoverde",
@@ -420,7 +504,7 @@
       "torvaianica",
       "ostia"
     ],
-    "moltiplicatoreAltriComuni": 0.1,
+    "moltiplicatoreAltriComuni": 0.05,
     "comuniInizioTitolo": [
       "roma",
       "latina",

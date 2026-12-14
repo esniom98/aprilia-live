@@ -1,5 +1,5 @@
 {
-  "mezzaVitaOre": 12,
+  "mezzaVitaOre": 8,
   "bonusPerFonteInPiu": 1.5,
   "bonusEvidenza": 50,
   "sogliaSimilarita": 0.5,
@@ -13,5 +13,8 @@
     "top": 10,
     "altre": 20
   },
-  "_aiuto_limiti": "Quante notizie mostra ogni scheda: 'top' = le più importanti per punteggio, 'altre' = le più recenti. Le notizie più vecchie di 'giorniInFeed' giorni escono dalle schede; l'archivio per la ricerca tiene 'giorniArchivio' giorni."
+  "_aiuto_limiti": "Quante notizie mostra ogni scheda: 'top' = le più importanti per punteggio, 'altre' = le più recenti. Le notizie più vecchie di 'giorniInFeed' giorni escono dalle schede; l'archivio per la ricerca tiene 'giorniArchivio' giorni.",
+  "oreGiornoPieno": 24,
+  "freschezzaFineGiorno": 0.65,
+  "_aiuto_freschezza": "Nelle prime 'oreGiornoPieno' ore la freschezza scende piano, da 1 a 'freschezzaFineGiorno' (così nello stesso giorno decide l'importanza); poi dimezza ogni 'mezzaVitaOre' ore."
 }
