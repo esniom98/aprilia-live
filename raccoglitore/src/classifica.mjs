@@ -12,24 +12,39 @@ function piuFrequente(valori, inCasoDiParita) {
   return primi.includes(inCasoDiParita) ? inCasoDiParita : primi[0];
 }
 
+// preferisce chi ha immagine e sottotitolo, a parità il più vecchio (la fonte originale)
+const migliorePrima = (a, b) => {
+  const pa = (a.immagine ? 2 : 0) + (a.sottotitolo ? 1 : 0);
+  const pb = (b.immagine ? 2 : 0) + (b.sottotitolo ? 1 : 0);
+  return pb - pa || new Date(a.data) - new Date(b.data);
+};
+
 function scegliPrincipale(articoli) {
-  // preferisce chi ha immagine e sottotitolo, a parità il più vecchio (la fonte originale)
-  return [...articoli].sort((a, b) => {
-    const pa = (a.immagine ? 2 : 0) + (a.sottotitolo ? 1 : 0);
-    const pb = (b.immagine ? 2 : 0) + (b.sottotitolo ? 1 : 0);
-    return pb - pa || new Date(a.data) - new Date(b.data);
-  })[0];
+  return [...articoli].sort(migliorePrima)[0];
+}
+
+// Se la stessa testata ha scritto più articoli sullo stesso fatto (es. lo ripubblica ore dopo
+// con un titolo un po' diverso), nella storia ne resta uno solo: il migliore, a parità il primo.
+// Così l'elenco delle fonti non ripete lo stesso sito e la ripubblicazione non fa sembrare nuova la notizia.
+export function unoPerFonte(articoli) {
+  const scelti = new Map();
+  for (const a of [...articoli].sort(migliorePrima)) {
+    const chiave = (a.fonte ?? '').trim().toLowerCase();
+    if (!scelti.has(chiave)) scelti.set(chiave, a);
+  }
+  return articoli.filter((a) => [...scelti.values()].includes(a));
 }
 
 export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg = null) {
   const visibili = articoli.filter((a) => !correzioni.notizie?.[a.id]?.nascondi);
   const gruppi = raggruppa(visibili, ranking);
-  const storie = gruppi.map(({ articoli: arts }) => {
+  const storie = gruppi.map(({ articoli: tutti }) => {
+    const arts = unoPerFonte(tutti);
     const principale = scegliPrincipale(arts);
-    const corretta = arts.map((a) => correzioni.notizie?.[a.id]?.categoria).find(Boolean);
+    const corretta = tutti.map((a) => correzioni.notizie?.[a.id]?.categoria).find(Boolean);
     // categoria unica per tutta la storia: la più frequente tra le fonti; a parità vale quella della notizia principale
     const categoria = corretta ?? piuFrequente(arts.map((a) => a.categoria), principale.categoria);
-    const evidenza = arts.some((a) => correzioni.notizie?.[a.id]?.evidenza);
+    const evidenza = tutti.some((a) => correzioni.notizie?.[a.id]?.evidenza);
     const fonti = [...new Set(arts.map((a) => a.fonte))];
     const piuRecente = Math.max(...arts.map((a) => new Date(a.data).getTime()));
     const piuVecchia = Math.min(...arts.map((a) => new Date(a.data).getTime()));
