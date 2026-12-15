@@ -9,7 +9,7 @@ const PREDEFINITE = {
   sogliaMinima: 0.3,
   penalitaCategoria: 0.7,
   penalitaFonte: 0.85,
-  massimoPerFonte: 3,
+  massimoPerFonte: 4,
   penalitaStessoArgomento: 0.5,
   sogliaStessoFatto: 0.45,
   sogliaStessoArgomento: 0.25,
@@ -93,7 +93,7 @@ export function scegliTop(storie, regoleCfg = {}) {
     const rel = relazione(c, scelte, regole);
     if (rel?.tipo === 'stesso-fatto') return { valore: -1, motivo: `stesso fatto di: ${rel.con.s.titolo}` };
     const nFonte = perFonte.get(chiaveFonte(c)) ?? 0;
-    if (!c.grave && nFonte >= regole.massimoPerFonte) return { valore: -1, motivo: `già ${nFonte} notizie di ${c.s.fonte}` };
+    const pieno = !c.grave && nFonte >= regole.massimoPerFonte;
     const nCat = perCategoria.get(c.s.categoria) ?? 0;
     let valore = c.s.punteggio;
     if (!c.grave) valore *= Math.pow(regole.penalitaCategoria, nCat);
@@ -103,6 +103,8 @@ export function scegliTop(storie, regoleCfg = {}) {
     if (!c.grave && nCat) note.push(`${nCat} già in ${c.s.categoria}`);
     if (nFonte) note.push(`${nFonte} già di ${c.s.fonte}`);
     if (rel) note.push(`argomento vicino a: ${rel.con.s.titolo}`);
+    // limite per testata raggiunto: fuori, ma il motivo dice anche le altre penalità (spesso sarebbe rimasta fuori comunque)
+    if (pieno) return { valore: -1, motivo: [`già ${nFonte} notizie di ${c.s.fonte}`, ...note.filter((x) => !x.includes(' già di '))].join('; ') };
     return { valore, motivo: note.join('; ') || null };
   };
   const aggiungi = (c, { valore, motivo }) => {

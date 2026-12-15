@@ -22,7 +22,7 @@
     "sogliaMinima": 0.3,
     "penalitaCategoria": 0.7,
     "penalitaFonte": 0.85,
-    "massimoPerFonte": 3,
+    "massimoPerFonte": 4,
     "penalitaStessoArgomento": 0.5,
     "sogliaStessoFatto": 0.45,
     "sogliaStessoArgomento": 0.25,
