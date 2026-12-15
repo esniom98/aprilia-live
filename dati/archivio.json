@@ -13,11 +13,12 @@
    "fonte": "Il Clandestino Giornale",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Tentato omicidio di Halloween a Nettuno: arrestato ad Aprili\"",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (6 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQYTZRdkkzcFhBMFJadC12eUVVbFhTcUJfcXVBZVI1UGtJanhaZEozcHptZ0wwRHJBTGVGcEtINnlHaHNjdnlTcTFtNWE0RENIUUwwMHp5MUg3bHJkWDdZX1JvWktxRGpXSnBtSW44OXgwd2ZVTWtMZDFURDVmdWw1eFRRaEoxVUEzWWRoRlVzOXNVbkhXZzFBbGNBYXE4bHdtX2lBSFhLckNPSkw2TGlyS1ZmN29zZ2hiVVdmeUpWZGFmV2tuYnpjRldWWjdfaHVCSHBIai1ZMUE5OTgzbVZ3Q1JJNEc3X2M?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "9406252c12e9",
