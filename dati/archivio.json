@@ -1,6 +1,62 @@
 {
  "articoli": [
   {
+   "id": "4f7208274ec5",
+   "titolo": "CONTROLLI STRAORDINARI AD APRILIA: FERMATI 107 SOGGETTI E 91 VEICOLI",
+   "sottotitolo": "Servizio ad “alto impatto” dei Carabinieri sul territorio pontino. Controlli e sanzioni al Codice della Strada. Prosegue l’attività di prevenzione attraverso controlli eseguiti…",
+   "link": "https://latinatu.it/controlli-straordinari-ad-aprilia-fermati-107-soggetti-e-91-veicoli/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/cc-aprilia-2-1024x715.jpg",
+   "data": "2026-12-15T14:51:04.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#carabinieri"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo, \"sanzion\" nel sottotitolo (16 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "7bcbfef8f241",
+   "titolo": "Controlli dei Carabinieri ad Aprilia con il nuovo elicottero “Blue Arma”: raffica di multe, sequestri e segnalazioni.",
+   "sottotitolo": "Imponente servizio ad alto impatto del Reparto Territoriale con 15 pattuglie e il supporto aereo da Pratica di Mare.",
+   "link": "https://www.studio93.it/controlli-dei-carabinieri-ad-aprilia-con-il-nuovo-elicottero-blue-arma-raffica-di-multe-sequestri-e-segnalazioni",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/5kNG8ZawlxgvsEzq8FpJ8Gonga0BoRXCM4qWKYPx.jpg",
+   "data": "2026-12-15T14:41:44.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano",
+    "carabinieri"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"sequestr\" nel titolo, \"controlli\" nel titolo, \"alto impatto\" nel sottotitolo (19 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "dc72a73c9a78",
+   "titolo": "Aprilia: Controlli a tappeto dei carabinieri, 24 multe e 2 patenti ritirate",
+   "sottotitolo": "APRILIA – Servizio ad “alto impatto” dei Carabinieri sul territorio pontino. Controlli e sanzioni al Codice...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-controlli-a-tappeto-dei-carabinieri-24-multe-e-2-patenti-ritirate/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261215_153445.jpg",
+   "data": "2026-12-15T14:37:21.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"carabinieri\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo, \"sanzion\" nel sottotitolo (28 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "37e7cb3e9afc",
    "titolo": "Narcotraffico tra Roma e Aprilia: nuove accuse di tentato omicidio e sequestro per lo spietato Demce e tre complici",
    "sottotitolo": "",
@@ -15,7 +71,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"narcotraffico\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"sequestr\" nel titolo (20 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "c88d359dae66",
@@ -32,6 +88,28 @@
    "categoria": "annunci",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "dc27f9ea576c",
+   "titolo": "Aprilia Teatro Festival, nel 2027 torna la terza edizione",
+   "sottotitolo": "Aprilia Teatro Festival, nel 2027 torna la terza edizione News di Aprilia in tempo reale Aprilia Teatro Festival, dal 10 gennaio all’8 maggio la terza edizione: un cartellone…",
+   "link": "https://www.sferamagazine.it/aprilia/aprilia-teatro-festival-nel-2027-torna-la-terza-edizione/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-12.13.12-213x300.jpeg",
+   "data": "2026-12-15T14:00:01.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "50 anni",
+    "aprilia teatro festival",
+    "compagnia",
+    "evento",
+    "teatro finestra"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"festival\" nel titolo, \"teatro\" nel titolo, \"festival\" nel sottotitolo, \"teatro\" nel sottotitolo (12 punti)",
    "immagineVerificata": true
   },
   {
@@ -148,6 +226,28 @@
    "immagineVerificata": true
   },
   {
+   "id": "2281edf471d4",
+   "titolo": "L’I.C. “Antonio Gramsci” apre le porte della nuova sede di Piazza dei Bersaglieri",
+   "sottotitolo": "L’I.C. “Antonio Gramsci” apre le porte della nuova sede di Piazza dei Bersaglieri News di Aprilia in tempo reale Gli Open Day dal 16 al 18 dicembre per scoprire l’offerta…",
+   "link": "https://www.sferamagazine.it/aprilia/la-scuola-gramsci-apre-le-porte-della-nuova-sede-di-piazza-dei-bersaglieri/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-06.20.19-212x300.jpeg",
+   "data": "2026-12-15T09:17:55.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "gramsci",
+    "open day",
+    "piazza dei bersaglieri",
+    "scuola",
+    "sede"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "scuola",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"open day\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "c9a88d94d591",
    "titolo": "Antonino, il tour «Christmas» da Aprilia a La Maddalena e in Puglia",
    "sottotitolo": "",
@@ -163,6 +263,23 @@
    "categoriaMotivo": "\"tour\" nel titolo, \"christmas\" nel titolo (8 punti)",
    "fonteUrl": "https://www.latestata.it",
    "originaleTentativi": 3
+  },
+  {
+   "id": "52549c9675a4",
+   "titolo": "Antonino, il tour «Christmas» da Aprilia a La Maddalena e in Puglia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZlMwb3NvQTBCelRjcEExQmpfSlloQkdDUERBaHh2TE5VaXdOLVRyYVVlN05ic3U0TFpJd1ptd05obU45NklsVzVrSnRPMGlSNElxdkRCRTdwa1pSQ29JSm1hSzFHcGVWS3pnNnFWVVhPaFpUQ1ozSjQ2YWlfQ3phZVJFMVNOSnlmOXlSS3dqLTBXUFNxOVVzM0pKdDZZYzIwWlE?oc=5",
+   "immagine": null,
+   "data": "2026-12-15T08:14:52.000Z",
+   "sezioniSito": [],
+   "fonteNome": "latestata.it",
+   "fonteUrl": "https://www.latestata.it",
+   "fonte": "latestata.it",
+   "fonteId": "googlenews",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"tour\" nel titolo, \"christmas\" nel titolo (8 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "8daf318a2041",
@@ -208,6 +325,27 @@
    "immagineProvata": true,
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"acqua pubblica\" nel titolo, \"acqua pubblica\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "1a63a331f810",
+   "titolo": "“Acqua come bene comune Il ruolo del territorio e delle istituzioni”, il 18 dicembre ad Aprilia",
+   "sottotitolo": "“Acqua come bene comune Il ruolo del territorio e delle istituzioni”, il 18 dicembre ad Aprilia News di Aprilia in tempo reale “La gestione dell’acqua pubblica è un obiettivo…",
+   "link": "https://www.sferamagazine.it/ambiente/acqua-come-bene-comune-il-ruolo-del-territorio-e-delle-istituzioni-il-18-dicembre-ad-aprilia/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/IMG_7298-240x300.png",
+   "data": "2026-12-14T18:26:41.000Z",
+   "sezioniSito": [
+    "ambiente",
+    "politica",
+    "acqua",
+    "aprilia",
+    "partito democratico"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "ambiente",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"acqua\" nel titolo, \"acqua\" nel sottotitolo (15 punti)",
    "immagineVerificata": true
   },
   {
@@ -265,6 +403,26 @@
    "immagineProvata": true,
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"pd\" nel titolo, \"incontro pubblico\" nel titolo, \"partito\" nel sottotitolo, \"incontro pubblico\" nel sottotitolo (24 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "61593976af0a",
+   "titolo": "Aprilia, Spazio 47 mette in scena 5 concerti con “Spazio alla Musica”",
+   "sottotitolo": "Aprilia, Spazio 47 mette in scena 5 concerti con “Spazio alla Musica” News di Aprilia in tempo reale “Spazio alla Musica”, dal 10 gennaio al via la nuova rassegna di Spazio 47…",
+   "link": "https://www.sferamagazine.it/aprilia/cultura-aprilia/aprilia-spazio-47-mette-in-scena-5-concerti-con-spazio-alla-musica/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/LOCANDINA-6-212x300.jpg",
+   "data": "2026-12-14T16:11:36.000Z",
+   "sezioniSito": [
+    "cultura",
+    "eventi",
+    "aprilia",
+    "spazio 47"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"in scena\" nel titolo, \"musica\" nel titolo, \"concert\" nel sottotitolo, \"in scena\" nel sottotitolo, \"rassegna\" nel sottotitolo, \"musica\" nel sottotitolo (30 punti)",
    "immagineVerificata": true
   },
   {
@@ -361,6 +519,27 @@
    "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"meteo\" nel titolo (6 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "31f317ad48e5",
+   "titolo": "Aprilia presente a Fiano Romano: cresce la rete di “Progetto Civico Italia” nel Lazio",
+   "sottotitolo": "Aprilia presente a Fiano Romano: cresce la rete di “Progetto Civico Italia” nel Lazio News di Aprilia in tempo reale All’evento anche il coordinamento di Latina con Giovanna…",
+   "link": "https://www.sferamagazine.it/aprilia/politica/aprilia-presente-a-fiano-romano-cresce-la-rete-di-progetto-civico-italia-nel-lazio/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/unnamed-2026-12-14T142610.528-300x263.jpg",
+   "data": "2026-12-14T13:28:19.000Z",
+   "sezioniSito": [
+    "politica",
+    "aprilia",
+    "fiano",
+    "giovanna porrino",
+    "progetto civico"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"progetto civico\" nel titolo, \"progetto civico\" nel sottotitolo (21 punti)",
    "immagineVerificata": true
   },
   {
@@ -532,6 +711,32 @@
    "immagineVerificata": true
   },
   {
+   "id": "254fd681eb08",
+   "titolo": "Aprilia, evade i domiciliari per prelevare con carta rubata: 46enne in carcere",
+   "sottotitolo": "Aprilia, evade i domiciliari per prelevare con carta rubata: 46enne in carcere News di Aprilia in tempo reale Aprilia, donna di 46 anni ai domiciliari per stalking esce di casa…",
+   "link": "https://www.sferamagazine.it/aprilia/cronaca/aprilia-evade-i-domiciliari-per-prelevare-con-carta-rubata-46enne-in-carcere/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/07/carabinieri-campoverde-300x144.png",
+   "data": "2026-12-14T10:00:02.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "arresto",
+    "atti persecutori",
+    "campoverde",
+    "carabinieri",
+    "danneggiamento",
+    "ex compagno",
+    "patrimonio",
+    "reato"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"carcere\" nel titolo, \"evade\" nel sottotitolo, \"domiciliari\" nel sottotitolo, \"stalking\" nel sottotitolo, \"carcere\" nel sottotitolo (36 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "f5a430b811b8",
    "titolo": "Acqualatina – INIZIA IL PRIMO CICLO DI LETTURA DEI CONTATORI PER IL 2027 ad APRILIA",
    "sottotitolo": "Nei Comuni di Anzio, Aprilia, Fondi, Formia, Sezze e Terracina è in corso il primo ciclo di...",
@@ -573,6 +778,28 @@
    "immagineProvata": true,
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"pignora\" nel titolo (2 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "455d7f57af57",
+   "titolo": "Il presepe dell'”I.C. Matteotti” vince ancora: l’esposizione al Teatro dell’Opera",
+   "sottotitolo": "Il presepe dell'”I.C. Matteotti” vince ancora: l’esposizione al Teatro dell’Opera News di Aprilia in tempo reale Bis natalizio per l’IC “G. Matteotti”: gli alunni della primaria…",
+   "link": "https://www.sferamagazine.it/aprilia/il-presepe-dellic-matteotti-vince-ancora-lesposizione-al-teatro-dellopera/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-12-at-13.17.39-150x150.jpeg",
+   "data": "2026-12-14T08:51:55.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "contest",
+    "ic matteottia",
+    "opera di roma",
+    "presep",
+    "scuola"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "scuola",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"alunni\" nel sottotitolo (9 punti)",
    "immagineVerificata": true
   },
   {
@@ -916,6 +1143,27 @@
    "categoriaMotivo": "sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"stalking\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"carcere\" nel sottotitolo (31 punti)"
   },
   {
+   "id": "406c45818a8b",
+   "titolo": "Asl Latina prima in Italia per la paritÃ di genere",
+   "sottotitolo": "Asl Latina prima in Italia per la paritÃ di genere News di Aprilia in tempo reale Ottenuta certificazione UNI/PdR 180:2026 La Asl di Latina Ã¨ la prima amministrazione pubblica in…",
+   "link": "https://www.sferamagazine.it/nutrimente-cultura/asl-latina-prima-in-italia-per-la-parita-di-genere/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/medici-300x169.jpeg",
+   "data": "2026-12-12T17:40:55.000Z",
+   "sezioniSito": [
+    "cultura",
+    "asl latina",
+    "certificazione",
+    "parità di genere",
+    "sabrina cenciarelli",
+    "sanità"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "salute",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"asl\" nel titolo, \"asl\" nel sottotitolo (9 punti)"
+  },
+  {
    "id": "efdf6f70ffb6",
    "titolo": "Aprilia: Evade dai domiciliari e preleva con una carta di credito rubata, 46enne arrestata",
    "sottotitolo": "APRILIA – Nella giornata di ieri, i Carabinieri della Stazione di Campoverde hanno arrestato una cittadina...",
@@ -928,6 +1176,46 @@
    "immagineProvata": true,
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione nell'indirizzo, \"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (30 punti)"
+  },
+  {
+   "id": "c46c14b441e2",
+   "titolo": "Domani i festeggiamenti di Santa Lucia a Fossignano: il programma",
+   "sottotitolo": "Domani i festeggiamenti di Santa Lucia a Fossignano: il programma News di Aprilia in tempo reale Natale a Fossignano, il Comitato di Quartiere e la Parrocchia insieme per Santa…",
+   "link": "https://www.sferamagazine.it/aprilia/domani-i-festeggiamenti-di-santa-lucia-a-fossignano-il-programma/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/7.-Natale-a-Fossignano-13-dicembre-200x300.jpeg",
+   "data": "2026-12-12T12:00:03.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "festa",
+    "fossignano",
+    "natale",
+    "quartiere",
+    "santa lucia"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"programma\" nel titolo, \"programma\" nel sottotitolo, \"natale\" nel sottotitolo (4 punti)"
+  },
+  {
+   "id": "92b7ddb8a5dd",
+   "titolo": "Aprilia, Europa Verde: “I fondi del Viminale vadano a scuole e palestre”",
+   "sottotitolo": "Aprilia, Europa Verde: “I fondi del Viminale vadano a scuole e palestre” News di Aprilia in tempo reale Europa Verde Aprilia su i finanziamenti straordinari del Ministero…",
+   "link": "https://www.sferamagazine.it/aprilia/aprilia-europa-verde-i-fondi-del-viminale-vadano-a-scuole-e-palestre/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/06/IMG_0977-1-300x300.jpg",
+   "data": "2026-12-12T10:30:15.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "europa verde",
+    "fiorentini",
+    "samperi"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "economia",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"fondi\" nel titolo, \"fondi\" nel sottotitolo (3 punti)"
   },
   {
    "id": "df27a1ceaddb",
