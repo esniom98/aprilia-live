@@ -1,10 +1,10 @@
 {
-  "aggiornato": "2026-12-15T20:29:12.270Z",
+  "aggiornato": "2026-12-15T20:45:06.581Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
@@ -13,7 +13,7 @@
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,7 +31,7 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
       "lette": 9,
@@ -40,7 +40,7 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
@@ -48,11 +48,11 @@
     },
     "latinatoday": {
       "nome": "LatinaToday",
-      "ok": true,
+      "ok": false,
       "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
-      "errore": null,
-      "feedUsato": "https://www.latinatoday.it/rss",
-      "lette": 1,
+      "errore": "https://www.latinatoday.it/rss/: risposta 403 | https://www.latinatoday.it/rss: risposta 403 | https://www.latinatoday.it/feed/: risposta 404 | https://www.latinatoday.it/rss.xml: risposta 403 | https://www.latinatoday.it/index.xml: risposta 404",
+      "feedUsato": null,
+      "lette": 0,
       "nuove": 0
     },
     "latinaoggi": {
@@ -67,7 +67,7 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 1,
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 0,
@@ -94,7 +94,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 1,
@@ -103,7 +103,7 @@
     "ansalazio": {
       "nome": "ANSA Lazio",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
       "lette": 0,
@@ -112,7 +112,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -130,7 +130,7 @@
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -139,7 +139,7 @@
     "latinanews": {
       "nome": "LatinaNews",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://www.latinanews.eu/feed/",
       "lette": 1,
@@ -148,7 +148,7 @@
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 1,
@@ -157,7 +157,7 @@
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://laprovincialatina.it/feed/",
       "lette": 1,
@@ -166,7 +166,7 @@
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 1,
@@ -174,26 +174,75 @@
     },
     "telegolfo": {
       "nome": "Telegolfo",
-      "ok": true,
+      "ok": false,
       "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
-      "errore": null,
-      "feedUsato": "https://www.telegolfo.com/feed/",
+      "errore": "https://www.telegolfo.com/feed/: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Ffeed%2F&y=ipc:40.124.36.181:1797367659.468\"></meta) | https://www.telegolfo.com/rss/: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Frss%2F&y=ipc:40.124.36.181:1797367659.704\"></meta>) | https://www.telegolfo.com/rss.xml: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Frss.xml&y=ipc:40.124.36.181:1797367659.941\"></meta) | https://www.telegolfo.com/index.xml: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Findex.xml&y=ipc:40.124.36.181:1797367660.177\"></me)",
+      "feedUsato": null,
       "lette": 0,
       "nuove": 0
+    },
+    "comuneaprilia": {
+      "nome": "Comune di Aprilia",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
+      "errore": null,
+      "feedUsato": "https://www.comune.aprilia.lt.it/rss.xml",
+      "lette": 10,
+      "nuove": 10
+    },
+    "acqualatina": {
+      "nome": "Acqualatina",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
+      "errore": null,
+      "feedUsato": "https://www.acqualatina.it/feed/",
+      "lette": 1,
+      "nuove": 1
+    },
+    "inliberauscita": {
+      "nome": "In Libera Uscita",
+      "ok": true,
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
+      "errore": null,
+      "feedUsato": "https://inliberauscita.it/feed/",
+      "lette": 2,
+      "nuove": 2
     },
     "googlenews": {
       "nome": "Google Notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T20:29:12.270Z",
+      "ultimoSuccesso": "2026-12-15T20:45:06.581Z",
       "errore": null,
       "feedUsato": "Google Notizie",
-      "lette": 2,
-      "nuove": 0
+      "lette": 26,
+      "nuove": 7
     }
   },
-  "categorieDubbie": [],
+  "categorieDubbie": [
+    {
+      "id": "48b1e15f269d",
+      "titolo": "Interruzione Idrica nel Comune di Aprilia",
+      "fonte": "Acqualatina",
+      "link": "https://www.acqualatina.it/interruzione-idrica-nel-comune-di-aprilia-15/",
+      "messaIn": "annunci",
+      "scartata": "politica",
+      "motivo": "indizi troppo deboli (politica 3, annunci 3; politica senza parole forti)"
+    }
+  ],
   "controlloCategorie": {
-    "margineStretto": [],
-    "sezioniSconosciute": []
+    "margineStretto": [
+      {
+        "titolo": "Interruzione Idrica nel Comune di Aprilia",
+        "fonte": "Acqualatina",
+        "categoria": "politica",
+        "punti": "politica 3, annunci 3"
+      }
+    ],
+    "sezioniSconosciute": [
+      {
+        "sezione": "informazioni sulla rete",
+        "volte": 1
+      }
+    ]
   }
 }
