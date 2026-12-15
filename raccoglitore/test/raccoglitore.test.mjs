@@ -252,8 +252,10 @@ test('Sfera Magazine: entrano solo le notizie su Aprilia, con foto, categoria gi
   const stato = JSON.parse(await readFile(path.join(radice, 'dati', 'stato.json'), 'utf8'));
   assert.equal(stato.siti.sferamagazine.ok, true);
   const per = (inizio) => notizie.storie.find((s) => s.titolo.startsWith(inizio));
-  // 8 notizie su Aprilia su 10: fuori l'IRPEF e l'Asl Latina (non parlano di Aprilia)
-  assert.equal(notizie.storie.length, 8);
+  // 9 notizie su Aprilia su 11: fuori l'IRPEF e l'Asl Latina (non parlano di Aprilia: il motto del sito
+  // "News di Aprilia in tempo reale" in testa al riassunto non deve bastare)
+  assert.equal(notizie.storie.length, 9);
+  assert.equal(per('Aprilia, Europa Verde').categoria, 'politica');
   assert.equal(per('Risparmio energetico'), undefined);
   assert.equal(per('Asl Latina'), undefined);
   assert.equal(per('Aprilia, evade i domiciliari').categoria, 'cronaca');
@@ -267,6 +269,39 @@ test('Sfera Magazine: entrano solo le notizie su Aprilia, con foto, categoria gi
   assert.ok(notizie.storie.filter((s) => s.immagine).length >= 7);
   // il "[…]" che WordPress mette in fondo al riassunto non si vede nell'app
   for (const s of notizie.storie) assert.doesNotMatch(s.sottotitolo, /\[(…|\.\.\.)\]$/);
+  // il riassunto non ripete il titolo e il motto del sito
+  for (const s of notizie.storie) assert.ok(!s.sottotitolo.startsWith(s.titolo.slice(0, 20)) && !s.sottotitolo.includes('News di Aprilia in tempo reale'), s.sottotitolo);
+  assert.equal(per('Aprilia, Europa Verde').sottotitolo, 'Europa Verde Aprilia sui finanziamenti straordinari del Ministero dell’Interno.');
   await rm(radice, { recursive: true, force: true });
   assert.ok(r);
+});
+
+test('testo con la codifica rotta (paritÃ , Ã¨, â€™) si rimette a posto; titolo e motto del sito si tolgono dal riassunto', async () => {
+  const { riparaCodifica, pulisciSottotitolo } = await import('../src/rss.mjs');
+  const n = leggiFeed(await fix('sferamagazine.xml'), { togli: ['News di Aprilia in tempo reale'] }).find((x) => x.link.includes('parita-di-genere'));
+  assert.equal(n.titolo, 'Asl Latina prima in Italia per la parità di genere');
+  assert.equal(n.sottotitolo, 'La Asl di Latina è la prima amministrazione pubblica in Italia.');
+  assert.equal(riparaCodifica('lâ€™esposizione'), 'l’esposizione');
+  assert.equal(riparaCodifica('Perché è già così'), 'Perché è già così'); // testo sano: non si tocca
+  assert.equal(pulisciSottotitolo('Titolo Uno. Il testo vero della notizia, lungo', 'Titolo Uno'), 'Il testo vero della notizia, lungo');
+  assert.equal(pulisciSottotitolo('Titolo Uno Una...', 'Titolo Uno'), 'Titolo Uno Una...'); // resterebbe troppo poco: non si tocca
+});
+
+test('archivio già salvato: titoli e riassunti vecchi si ripuliscono al giro successivo', async () => {
+  const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
+  await mkdir(path.join(radice, 'dati'), { recursive: true });
+  await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
+  const { writeFile } = await import('node:fs/promises');
+  const siti = JSON.parse(await readFile(path.join(radiceVera, 'dati', 'config', 'siti.json'), 'utf8')).filter((s) => s.id === 'sferamagazine');
+  await writeFile(path.join(radice, 'dati', 'config', 'siti.json'), JSON.stringify(siti));
+  const vecchio = (id, titolo, sottotitolo, link) => ({ id, titolo, sottotitolo, link, immagine: null, data: '2026-12-15T10:00:00.000Z', sezioniSito: [], fonte: 'Sfera Magazine', fonteId: 'sferamagazine' });
+  await writeFile(path.join(radice, 'dati', 'archivio.json'), JSON.stringify({ articoli: [
+    vecchio('x1', 'Asl Latina prima in Italia per la paritÃ di genere', 'Asl Latina prima in Italia per la paritÃ di genere News di Aprilia in tempo reale Ottenuta la certificazione', 'https://www.sferamagazine.it/nutrimente-cultura/asl/'),
+    vecchio('x2', 'Aprilia, nuovo parcheggio in centro', 'Aprilia, nuovo parcheggio in centro News di Aprilia in tempo reale Apre lunedì con 120 posti auto gratuiti', 'https://www.sferamagazine.it/aprilia/parcheggio/')
+  ] }));
+  const fetchFn = async () => ({ ok: false, status: 404, headers: { get: () => null }, text: async () => '' });
+  await esegui({ radice, fetchFn, adesso: Date.parse('2026-12-15T15:00:00Z') });
+  const notizie = JSON.parse(await readFile(path.join(radice, 'dati', 'notizie.json'), 'utf8'));
+  assert.deepEqual(notizie.storie.map((s) => [s.titolo, s.sottotitolo]), [['Aprilia, nuovo parcheggio in centro', 'Apre lunedì con 120 posti auto gratuiti']]);
+  await rm(radice, { recursive: true, force: true });
 });

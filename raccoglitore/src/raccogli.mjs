@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { leggiFeed } from './rss.mjs';
+import { leggiFeed, riparaCodifica, pulisciSottotitolo } from './rss.mjs';
 import { categorizzaTutti } from './categorie.mjs';
 import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
 import { scegliTop, ordinaConTop } from './top.mjs';
@@ -99,7 +99,7 @@ async function leggiSito(fetchFn, sito) {
     } catch { /* robots mancante o illeggibile: si procede */ }
     try {
       const testo = await scarica(fetchFn, feed);
-      const notizie = leggiFeed(testo);
+      const notizie = leggiFeed(testo, { togli: sito.togliDalSottotitolo ?? [] });
       if (!notizie.length) { errori.push(`${feed}: nessuna notizia leggibile (inizio risposta: ${testo.replace(/\s+/g, ' ').slice(0, 160)})`); continue; }
       return { notizie, feedUsato: feed };
     } catch (e) {
@@ -125,6 +125,12 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const archivioPrec = await leggiJson(archivioFile, { articoli: [] });
   const statoPrec = await leggiJson(statoFile, { siti: {} });
 
+  const togliPerSito = new Map((await leggiJson(path.join(cfg, 'siti.json'), [])).map((s) => [s.id, s.togliDalSottotitolo ?? []]));
+  // titoli e sottotitoli già in archivio si ripuliscono con le regole di oggi (codifica rotta, titolo o motto del sito in testa)
+  for (const a of archivioPrec.articoli) {
+    a.titolo = riparaCodifica(a.titolo ?? '');
+    if (a.sottotitolo) a.sottotitolo = pulisciSottotitolo(riparaCodifica(a.sottotitolo), a.titolo, togliPerSito.get(a.fonteId) ?? []);
+  }
   const ambiti = new Map((await leggiJson(path.join(cfg, 'siti.json'), [])).map((s) => [s.id, s.ambito ?? 'provincia']));
   const archivio = new Map(archivioPrec.articoli.map((a) => [a.id, a]));
   const stato = { aggiornato: new Date(adesso).toISOString(), siti: {} };
