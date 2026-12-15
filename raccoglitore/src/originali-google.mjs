@@ -11,16 +11,22 @@ import { USER_AGENT } from './immagini.mjs';
 
 const TENTATIVI_MASSIMI = 3;
 
-/** La notizia del feed con il titolo più simile (almeno `soglia`), oppure null. */
-export function trovaNelFeed(titolo, notizieFeed, soglia = 0.7) {
+/** La notizia del feed con il titolo più simile e quanto è simile (da 0 a 1). */
+export function piuSimile(titolo, notizieFeed) {
   const p = parole(titolo);
-  let migliore = null;
+  let notizia = null;
   let punti = 0;
   for (const n of notizieFeed) {
     const s = similarita(p, parole(n.titolo));
-    if (s > punti) { punti = s; migliore = n; }
+    if (s > punti) { punti = s; notizia = n; }
   }
-  return punti >= soglia ? migliore : null;
+  return { notizia, punti };
+}
+
+/** La notizia del feed con il titolo più simile (almeno `soglia`), oppure null. */
+export function trovaNelFeed(titolo, notizieFeed, soglia = 0.7) {
+  const { notizia, punti } = piuSimile(titolo, notizieFeed);
+  return punti >= soglia ? notizia : null;
 }
 
 async function scarica(fetchFn, url) {
@@ -34,7 +40,7 @@ async function scarica(fetchFn, url) {
 }
 
 // Il feed del giornale: quello dichiarato nella home (<link rel="alternate">), altrimenti /feed/ (WordPress).
-async function leggiFeedDelSito(fetchFn, origine) {
+export async function leggiFeedDelSito(fetchFn, origine) {
   let robots = '';
   try { robots = await scarica(fetchFn, `${origine}/robots.txt`); } catch { /* niente robots: si procede */ }
   const indirizzi = [];

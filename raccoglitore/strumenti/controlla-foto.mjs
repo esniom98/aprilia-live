@@ -7,7 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { USER_AGENT, immagineDaPagina } from '../src/immagini.mjs';
-import { trovaOriginaliGoogle } from '../src/originali-google.mjs';
+import { trovaOriginaliGoogle, leggiFeedDelSito, piuSimile } from '../src/originali-google.mjs';
 import { leggiRisultatiGoogle } from '../src/scopri-siti.mjs';
 
 const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -99,7 +99,8 @@ for (const { id, nome, lista, prove } of dettagli) {
       righe.push(`- SENZA FOTO: ${a.titolo} — pagina ${p.stato}, og:image: ${immagineDaPagina(p.html, a.link) ?? 'nessuna'} (provata prima: ${a.immagineProvata ? 'sì' : 'no'})`);
     }
     // foto più leggera dalla pagina? (si prova su una notizia con foto)
-    const campione = lista.find((a) => a.immagine);
+    const pesante = prove.filter((p) => p.r.stato === 200).sort((x, y) => y.r.kb - x.r.kb)[0];
+    const campione = pesante?.a ?? lista.find((a) => a.immagine);
     if (campione) {
       const p = await pagina(campione.link);
       const leggera = immagineDaPagina(p.html, campione.link);
@@ -128,6 +129,15 @@ if (google) {
   const gruppi = new Map();
   for (const n of unici) { const k = n.fonte; if (!gruppi.has(k)) gruppi.set(k, []); gruppi.get(k).push(n); }
   for (const [g, l] of gruppi) righe.push(`| ${g} (${new URL(l[0].fonteUrl).hostname}) | ${l.length} | ${l.filter((n) => n.linkGoogle).length} | ${l.filter((n) => n.immagine).length} |`);
+  righe.push('', 'Perché non si trova (feed letto e titolo più simile):', '');
+  for (const [g, l] of gruppi) {
+    const feed = await leggiFeedDelSito(fetch, new URL(l[0].fonteUrl).origin.replace(/^http:/, 'https:')).catch(() => null);
+    righe.push(`- ${g}: ${feed ? `feed con ${feed.length} notizie` : 'feed non trovato'}`);
+    for (const n of l) {
+      const { notizia, punti } = feed ? piuSimile(n.titolo, feed) : { notizia: null, punti: 0 };
+      righe.push(`  - ${n.linkGoogle ? 'TROVATO' : 'no'} ${punti.toFixed(2)} «${n.titolo}»${notizia ? ` ↔ «${notizia.titolo}» (${notizia.data?.slice(0, 10) ?? '?'})` : ''}`);
+    }
+  }
   righe.push('');
 }
 
