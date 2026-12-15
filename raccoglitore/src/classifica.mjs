@@ -4,12 +4,16 @@ import { calcolaRilevanza } from './rilevanza.mjs';
 
 const ORA = 3600e3;
 
-function piuFrequente(valori, inCasoDiParita) {
-  const conta = new Map();
-  for (const v of valori) conta.set(v, (conta.get(v) ?? 0) + 1);
-  const max = Math.max(...conta.values());
-  const primi = [...conta.entries()].filter(([, n]) => n === max).map(([v]) => v);
-  return primi.includes(inCasoDiParita) ? inCasoDiParita : primi[0];
+// Quanto vale il "voto" di ogni articolo sulla categoria della storia, secondo quanto è sicura la sua categoria
+// (il sito che dichiara la sezione conta più di una parola chiave; la categoria predefinita quasi nulla).
+const PESO_CERTEZZA = { sezione: 3, parole: 2, contesto: 1.5, debole: 1, predefinita: 0.25 };
+
+export function categoriaDellaStoria(articoli, principale) {
+  const voti = new Map();
+  for (const a of articoli) voti.set(a.categoria, (voti.get(a.categoria) ?? 0) + (PESO_CERTEZZA[a.categoriaCertezza] ?? 1));
+  const max = Math.max(...voti.values());
+  const primi = [...voti.entries()].filter(([, n]) => n === max).map(([v]) => v);
+  return primi.includes(principale.categoria) ? principale.categoria : primi[0];
 }
 
 // preferisce chi ha immagine e sottotitolo, a parità il più vecchio (la fonte originale)
@@ -42,8 +46,8 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
     const arts = unoPerFonte(tutti);
     const principale = scegliPrincipale(arts);
     const corretta = tutti.map((a) => correzioni.notizie?.[a.id]?.categoria).find(Boolean);
-    // categoria unica per tutta la storia: la più frequente tra le fonti; a parità vale quella della notizia principale
-    const categoria = corretta ?? piuFrequente(arts.map((a) => a.categoria), principale.categoria);
+    // categoria unica per tutta la storia: voto delle fonti, pesato su quanto è sicura ognuna; a parità vale la principale
+    const categoria = corretta ?? categoriaDellaStoria(arts, principale);
     const evidenza = tutti.some((a) => correzioni.notizie?.[a.id]?.evidenza);
     const fonti = [...new Set(arts.map((a) => a.fonte))];
     const piuRecente = Math.max(...arts.map((a) => new Date(a.data).getTime()));
@@ -69,6 +73,8 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
       link: principale.link,
       fonte: principale.fonte,
       data: new Date(piuRecente).toISOString(),
+      // quando la storia è uscita la prima volta (il primo articolo): serve all'ultim'ora
+      primaUscita: new Date(piuVecchia).toISOString(),
       categoria,
       evidenza,
       punteggio: Math.round(punteggio * 1000) / 1000,
@@ -88,13 +94,18 @@ export function trovaUltimaOra(storie, correzioni, ranking, adesso) {
   if (manuale?.titolo && (!manuale.scade || new Date(manuale.scade).getTime() > adesso)) {
     return { titolo: manuale.titolo, link: manuale.link ?? null, motivo: 'admin', fino: manuale.scade ?? null };
   }
-  // Le 6 notizie più recenti su Aprilia (qualsiasi categoria), dalla più recente. Mai solo altri comuni.
+  // Le 6 notizie più NUOVE su Aprilia (qualsiasi categoria), dalla più nuova. Mai solo altri comuni.
+  // Conta quando la storia è uscita la prima volta, non l'ultimo articolo arrivato: se un altro giornale
+  // riprende il giorno dopo una notizia già uscita, l'articolo va ad aggiungersi alla storia (le "fonti")
+  // e non la fa ricomparire in ultim'ora come se fosse nuova. Le storie uscite da più di 'oreMassime' ore non entrano.
   const massimo = ranking.ultimora?.massimo ?? 6;
+  const oreMassime = ranking.ultimora?.oreMassime ?? 24;
+  const uscita = (s) => new Date(s.primaUscita ?? s.data).getTime();
   const elenco = storie
-    .filter((s) => s.localita !== 'altro')
-    .sort((a, b) => new Date(b.data) - new Date(a.data))
+    .filter((s) => s.localita !== 'altro' && adesso - uscita(s) <= oreMassime * ORA)
+    .sort((a, b) => uscita(b) - uscita(a))
     .slice(0, massimo)
-    .map((s) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo: 'recente', data: s.data, categoria: s.categoria }));
+    .map((s) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo: 'recente', data: new Date(uscita(s)).toISOString(), categoria: s.categoria }));
   if (!elenco.length) return null;
   return { titolo: elenco[0].titolo, link: elenco[0].link, storiaId: elenco[0].storiaId, motivo: 'recente', fino: null, elenco };
 }

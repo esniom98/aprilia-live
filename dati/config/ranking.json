@@ -4,10 +4,21 @@
   "bonusEvidenza": 50,
   "sogliaSimilarita": 0.5,
   "finestraRaggruppamentoOre": 48,
+  "sogliaNomiDiversi": 0.75,
+  "raggruppaPerNome": {
+    "categorie": [
+      "eventi",
+      "cultura"
+    ],
+    "massimoTitoli": 3
+  },
+  "_aiuto_raggruppa": "Due articoli sono la stessa storia se i titoli si somigliano almeno 'sogliaSimilarita' e sono entro 'finestraRaggruppamentoOre' ore. Ma se i due titoli nominano persone, scuole o posti diversi (es. open day alla 'Orzini' e alla 'Pascoli') restano separati, salvo titoli quasi uguali (almeno 'sogliaNomiDiversi'). Per le categorie di 'raggruppaPerNome.categorie' basta anche lo stesso nome proprio raro (che compare in al massimo 'massimoTitoli' titoli), es. 'Antonino' per lo stesso concerto.",
   "giorniArchivio": 30,
   "giorniInFeed": 7,
   "ultimora": {
-    "massimo": 6
+    "massimo": 6,
+    "oreMassime": 24,
+    "_aiuto": "Ultim'ora: le 'massimo' storie su Aprilia uscite più di recente. Conta l'ora del PRIMO articolo della storia: se un altro giornale riprende una notizia già uscita, l'articolo si aggiunge alle fonti della storia ma non la riporta in ultim'ora. Le storie uscite da più di 'oreMassime' ore non entrano."
   },
   "limiti": {
     "top": 10,

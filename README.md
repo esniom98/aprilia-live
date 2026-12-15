@@ -23,6 +23,7 @@ cd raccoglitore
 npm test                 # prove automatiche, senza internet
 node src/raccogli.mjs    # legge i siti veri e scrive dati/
 node strumenti/confronta-top.mjs   # Top di ieri e oggi: prima e dopo le regole di varietà
+node strumenti/controlla-categorie.mjs   # categorie e raggruppamenti di tutto l'archivio, con il perché
 ```
 Serve Node 20 o più recente. Nessuna libreria da installare.
 
@@ -36,9 +37,9 @@ cd app && npm test       # prove della logica
 ## Impostazioni (senza toccare il codice)
 
 - `dati/config/siti.json`: siti letti, con `feed` e `soloAprilia` (per i giornali di provincia)
-- `dati/config/categorie.json`: categorie e parole chiave
+- `dati/config/categorie.json`: categorie, parole chiave (forti e deboli), sezioni dei siti e pesi degli indizi
 - `dati/config/filtro-aprilia.json`: parole per scartare l'Aprilia moto e le omonimie
 - `dati/config/rilevanza.json`: parole, frasi e pesi per capire quali notizie sono importanti (e quali futili)
 - `dati/config/siti-ignorati.json`: siti scartati dai suggerimenti mensili
-- `dati/config/ranking.json`: pesi del punteggio, regole dell'ultim'ora e varietà della Top (sezione `top`)
+- `dati/config/ranking.json`: pesi del punteggio, raggruppamento delle notizie, regole dell'ultim'ora e varietà della Top (sezione `top`)
 - `dati/config/correzioni.json`: correzioni manuali (il pannello admin scriverà qui)

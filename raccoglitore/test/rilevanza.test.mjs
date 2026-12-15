@@ -120,22 +120,35 @@ test('una notizia di Aprilia batte una grossa di un altro comune', () => {
   assert.match(storie[0].titolo, /^Aprilia/);
 });
 
-test('ultim\'ora: usa la data di pubblicazione più recente, anche per storie raggruppate, non il punteggio', async () => {
+test('ultim\'ora: conta quando la storia è uscita la prima volta; un articolo arrivato dopo non la fa ricomparire (richiesta di Simone 15/12)', async () => {
   const { trovaUltimaOra } = await import('../src/classifica.mjs');
   const a = (t, fonte, oreFa, cat = 'cronaca') => art(t, fonte, oreFa, cat);
   const arts = [
     a('Aprilia, incendio in un capannone di via Carroceto', 'sito1', 6),
     a('Aprilia, incendio capannone via Carroceto: fiamme alte', 'sito2', 5),
-    a('Aprilia, incendio al capannone di via Carroceto, indaga la polizia', 'sito3', 0.1), // pubblicata 6 minuti fa, in una storia con altre 2 fonti
+    a('Aprilia, incendio al capannone di via Carroceto, indaga la polizia', 'sito3', 0.1), // ripresa 6 minuti fa di una notizia uscita 6 ore fa
     a('Aprilia, nuova rotatoria inaugurata in città', 'sito1', 3),
     a('Aprilia, sagra del carciofo il prossimo fine settimana', 'sito2', 1)
   ];
   const storie = classifica(arts);
   const u = trovaUltimaOra(storie, {}, { ultimora: { massimo: 6 } }, ADESSO);
   const date = u.elenco.map((x) => new Date(x.data).getTime());
-  assert.deepEqual(date, [...date].sort((x, y) => y - x)); // sempre dalla più recente
-  assert.ok(u.elenco[0].titolo.includes('incendio')); // la storia raggruppata prende la data dell'articolo più recente
-  assert.equal(u.elenco[0].data, new Date(ADESSO - 0.1 * 3600e3).toISOString());
+  assert.deepEqual(date, [...date].sort((x, y) => y - x)); // sempre dalla più nuova
+  assert.match(u.elenco[0].titolo, /sagra/); // la notizia davvero nuova è la prima
+  const incendio = u.elenco.find((x) => /incendio/.test(x.titolo));
+  assert.equal(incendio.data, new Date(ADESSO - 6 * 3600e3).toISOString()); // ora della prima uscita
+  assert.equal(u.elenco.at(-1), incendio);
+  // la ripresa resta nella storia, tra le fonti
+  assert.equal(storie.find((s) => /incendio/.test(s.titolo)).altreFonti.length, 2);
+});
+
+test('ultim\'ora: una notizia uscita ieri e ripresa oggi da un altro giornale non entra (caso Antonino, 15/12)', async () => {
+  const { trovaUltimaOra } = await import('../src/classifica.mjs');
+  const adesso = Date.parse('2026-12-15T09:30:00Z');
+  const s = (id, prima, ultima) => ({ id, titolo: 'T' + id, link: 'https://x/' + id, data: ultima, primaUscita: prima, punteggio: 1, localita: 'aprilia' });
+  const storie = [s('antonino', '2026-12-13T15:00:00Z', '2026-12-15T08:14:52Z'), s('meteo', '2026-12-15T07:00:00Z', '2026-12-15T07:00:00Z')];
+  const u = trovaUltimaOra(storie, {}, { ultimora: { massimo: 6 } }, adesso);
+  assert.deepEqual(u.elenco.map((x) => x.storiaId), ['meteo']);
 });
 
 // ---- Filtro del luogo: casi reali trovati nei dati il 14/12/2026 ----

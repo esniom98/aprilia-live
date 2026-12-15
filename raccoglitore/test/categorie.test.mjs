@@ -1,0 +1,158 @@
+// Prove delle categorie e dei raggruppamenti con i casi VERI trovati nel controllo del 15/12/2026
+// (titoli, sottotitoli e indirizzi presi dall'archivio). Regole vere di dati/config/categorie.json e ranking.json.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { spiegaCategoria, categorizzaTutti, sezioniDaIndirizzo } from '../src/categorie.mjs';
+import { raggruppa } from '../src/raggruppa.mjs';
+import { costruisciStorie, categoriaDellaStoria } from '../src/classifica.mjs';
+import { scegliTop } from '../src/top.mjs';
+import { creaDizionario, nomiPropri } from '../src/testo.mjs';
+
+const leggi = async (f) => JSON.parse(await readFile(new URL(`../../dati/config/${f}`, import.meta.url), 'utf8'));
+const categorie = await leggi('categorie.json');
+const ranking = await leggi('ranking.json');
+const rilevanzaCfg = await leggi('rilevanza.json');
+
+let n = 0;
+const art = (titolo, sottotitolo = '', link = `https://esempio.test/${++n}`, extra = {}) => ({
+  id: `a${++n}`, titolo, sottotitolo, link, immagine: null, data: '2026-12-14T10:00:00.000Z', sezioniSito: [], fonte: `Testata${n}`, ...extra
+});
+const GN = 'https://news.google.com/rss/articles/xyz?oc=5';
+
+// [titolo, sottotitolo, indirizzo, categoria giusta]
+const CASI_REALI = [
+  // il caso segnalato da Simone: arrivato da Google Notizie, senza sottotitolo, prima finiva in Cronaca "per difetto"
+  ['Antonino, il tour «Christmas» da Aprilia a La Maddalena e in Puglia', '', GN, 'eventi'],
+  ['Antonino canta il Natale al Teatro Europa di Aprilia. Il ricavato alle scuole di Still I Rise.', 'Martedì 15 dicembre il cantante salirà sul palco con la sua band per un evento a scopo benefico.', 'https://www.studio93.it/antonino-canta-il-natale', 'eventi'],
+  ['Aprilia: Domani sera al teatro Europa il concerto di Natale di Antonino', 'APRILIA – Antonino canta il Natale ad Aprilia per le scuole di Still I Rise. Il 15...', 'https://www.aprilianews.it/eventi/aprilia-domani-sera-al-teatro-europa/', 'eventi'],
+  ['Aprilia - In scena all\'ex Claudia "Pionieri", tratto dal diario di Anna Ridolfi', 'Un viaggio nella memoria per celebrare il presente e il futuro del nostro teatro. In scena nel fine settimana', 'https://www.studio93.it/aprilia-in-scena', 'eventi'],
+  ['Meteo Aprilia, 15 dicembre 2026: nuvole in transito e schiarite, ecco quando', 'Ad Aprilia il 15 dicembre 2026 il cielo cambierà volto nel corso della giornata: scopri temperature, vento e visibilità.', 'https://www.studio93.it/meteo-aprilia', 'annunci'],
+  ['Progetto civico Italia, la delegazione di Aprilia alla presentazione del movimento', 'APRILIA – Si è tenuta sabato 12 dicembre 2026, alle 17:30, presso la Sala Conferenze del...', 'https://www.aprilianews.it/politica/progetto-civico-italia/', 'politica'],
+  ['Aprilia presente a Fiano Romano: cresce la rete di “Progetto Civico Italia” nel Lazio', 'Si è tenuta sabato 12 dicembre 2026 presso la Sala Conferenze del Castello Ducale Orsini a Fiano Romano, l’assemblea di presentazione del movimento “Progetto Civico Italia”.', 'https://www.studio93.it/aprilia-presente-a-fiano-romano', 'politica'],
+  ['APRILIA | Progetto Civico Italia, si rafforza la rete regionale con il nuovo comitato di Fiano Romano', '', GN, 'politica'],
+  ['Acqua - Primo ciclo di lettura dei contatori del 2027 ad Anzio, Aprilia, Sezze e Terracina', '', 'https://www.studio93.it/acqua-contatori', 'annunci'],
+  ['Acqualatina – INIZIA IL PRIMO CICLO DI LETTURA DEI CONTATORI PER IL 2027 ad APRILIA', 'Nei Comuni di Anzio, Aprilia, Fondi, Formia, Sezze e Terracina è in corso il primo ciclo di...', 'https://www.aprilianews.it/attualita/acqualatina-contatori/', 'annunci'],
+  ['Acqua pubblica, il ruolo dei Comuni nell’assemblea di Aprilia', '', GN, 'politica'],
+  ['Experience Barber Shop! A Natale regala un’emozione', 'Il Natale è il momento perfetto per dedicare un pensiero speciale alle persone a cui vogliamo...', 'https://www.aprilianews.it/attualita/experience-barber-shop/', 'economia'],
+  ['Aprilia, scarichi nel Fosso Carrocetello: controlli dei Forestali e sanzioni per uno stabilimento', 'I cattivi odori provenienti dal Fosso Carrocetello, nella zona di via F. Baracca ad Aprilia, hanno fatto scattare i controlli dei Carabinieri Forestali.', 'https://www.h24notizie.com/2026/12/11/aprilia-scarichi/', 'ambiente'],
+  ['Aprilia - Lezioni al freddo anche alla "Da Vinci", i genitori: "Inviata diffida e chiesto sopralluogo alla Asl"', '"Non è possibile che, ancora oggi, siano i genitori a doversi attivare per cercare risposte"', 'https://www.studio93.it/aprilia-lezioni-al-freddo', 'scuola'],
+  // casi che erano già giusti e devono restarlo
+  ['Fabbrica clandestina di sigarette scoperta ad Aprilia dalla Guardia di finanza, 17 arresti', '', GN, 'cronaca'],
+  ['Aprilia - Controlli ad Alto Impatto in corso a Toscanini', 'Importante spiegamento di militari in viale Europa, in ausilio anche un elicottero che sta sorvolando la città', 'https://www.studio93.it/controlli', 'cronaca'],
+  ['Giacomo Fabris, da 17 mesi non si trova: nuove ricerche nelle campagne tra Ardea e Aprilia', 'Proseguono le ricerche di Giacomo Fabris, il ragazzo scomparso da Ardea il 21 luglio 2025.', 'https://ilcaffe.tv/articolo/268944/giacomo-fabris', 'cronaca'],
+  ['Aprilia, tentati omicidi e narcotraffico: il sistema di Demce & Co.', '', GN, 'cronaca'],
+  ['Aprilia, open day all\'Istituto Comprensivo "Pascoli": tappa a Montarelli', 'Un’occasione preziosa per visitare i diversi plessi, conoscere i docenti e scoprire le attività didattiche dell’istituto.', 'https://www.studio93.it/open-day-pascoli', 'scuola'],
+  ['Aprilia: “Acqua bene comune”, l’incontro pubblico del PD il 18 dicembre', '', 'https://www.aprilianews.it/politica/acqua-bene-comune/', 'politica'],
+  ['Tabellino partita Virtus Gavignano C5 vs Campus Aprilia', '', GN, 'sport'],
+  ['“SPAZIO alla Musica”, 5 concerti di Musica classica e Opera', '', 'https://www.aprilianews.it/eventi/spazio-alla-musica/', 'eventi']
+];
+
+test('casi reali: ogni notizia controllata il 15/12 va nella categoria giusta', () => {
+  const sbagliati = [];
+  for (const [titolo, sotto, link, attesa] of CASI_REALI) {
+    const r = spiegaCategoria(art(titolo, sotto, link), categorie);
+    if (r.categoria !== attesa) sbagliati.push(`${titolo} → ${r.categoria} (attesa ${attesa}; ${r.motivo})`);
+  }
+  assert.deepEqual(sbagliati, []);
+});
+
+test('un evento non finisce più in Cronaca: "tour", "concerto", "in scena", "sul palco" sono indizi forti', () => {
+  for (const t of ['Il tour di Natale fa tappa ad Aprilia', 'Concerto gospel in piazza Roma', 'Sul palco del Teatro Europa la compagnia di Aprilia']) {
+    assert.equal(spiegaCategoria(art(t), categorie).categoria, 'eventi', t);
+  }
+  // ma un fatto di cronaca durante un concerto resta cronaca
+  assert.equal(spiegaCategoria(art('Rissa dopo il concerto: arrestati due giovani'), categorie).categoria, 'cronaca');
+});
+
+test('la sezione nell\'indirizzo conta (aprilianews.it/eventi/...), quella di Google Notizie no', () => {
+  assert.deepEqual(sezioniDaIndirizzo('https://www.aprilianews.it/eventi/un-titolo/'), ['eventi']);
+  assert.deepEqual(sezioniDaIndirizzo(GN), []);
+  const r = spiegaCategoria(art('Un’ondata di magia travolge Aprilia', '', 'https://www.aprilianews.it/eventi/unondata-di-magia/'), categorie);
+  assert.equal(r.categoria, 'eventi');
+  assert.equal(r.certezza, 'sezione');
+});
+
+test('nessun indizio: la categoria predefinita, ma segnata come "predefinita" (non sicura)', () => {
+  const r = spiegaCategoria(art('Aprilia, ecco cosa è successo oggi'), categorie);
+  assert.equal(r.certezza, 'predefinita');
+});
+
+test('contesto: una notizia senza indizi prende la categoria delle notizie sullo stesso argomento (stesso nome proprio raro)', () => {
+  const articoli = [
+    art('Aprilia: Domani sera al teatro Europa il concerto di Natale di Antonino', '', 'https://www.aprilianews.it/eventi/antonino/'),
+    art('Antonino canta il Natale al Teatro Europa di Aprilia', 'Il cantante salirà sul palco con la sua band.'),
+    art('Antonino da Aprilia a La Maddalena e in Puglia', '', GN, { data: '2026-12-15T08:14:52.000Z' }),
+    art('Il sindaco incontra i commercianti di piazza Roma')
+  ];
+  categorizzaTutti(articoli, categorie);
+  assert.equal(articoli[2].categoria, 'eventi');
+  assert.equal(articoli[2].categoriaCertezza, 'contesto');
+  assert.match(articoli[2].categoriaMotivo, /antonino/);
+});
+
+test('un articolo già in archivio che oggi non ha indizi tiene la categoria sicura che aveva', () => {
+  const a = { ...art('Aprilia, ecco cosa è successo oggi'), categoria: 'cultura', categoriaCertezza: 'sezione', categoriaMotivo: 'sezione del sito' };
+  categorizzaTutti([a], categorie);
+  assert.equal(a.categoria, 'cultura');
+});
+
+test('nomi propri: Antonino sì, Teatro Europa no (è un luogo), parole comuni no', () => {
+  const testi = [{ titolo: 'il concerto di natale in teatro', sottotitolo: '' }];
+  const diz = creaDizionario(testi);
+  assert.deepEqual([...nomiPropri('Domani sera al teatro Europa il concerto di Natale di Antonino', diz)], ['antonino']);
+  assert.deepEqual([...nomiPropri('Open day dell\'Istituto Comprensivo "Pascoli"', diz)], ['pascoli']);
+});
+
+const conCategorie = (lista) => categorizzaTutti(lista.map(([titolo, sotto, link, fonte, data]) => art(titolo, sotto, link, { fonte, data })), categorie);
+
+test('raggruppa: open day di scuole diverse restano notizie diverse (prima una spariva)', () => {
+  const lista = conCategorie([
+    ['OPEN DAY dell’Istituto Comprensivo Gianni Orzini di Aprilia', '', 'https://www.aprilianews.it/scuola/open-day-orzini/', 'Aprilia News', '2026-12-13T10:42:11Z'],
+    ['Aprilia, open day all\'Istituto Comprensivo "Pascoli": tappa a Montarelli', '', 'https://www.studio93.it/pascoli', 'Studio 93', '2026-12-14T08:42:00Z'],
+    ['Aprilia - Open day presso le scuole "Orzini" e "Toscanini"', '', 'https://www.studio93.it/orzini', 'Studio 93', '2026-12-14T10:30:00Z'],
+    ['Aprilia, Open Day dell\'Istituto “Giacomo Matteotti”: oggi porte aperte alla Deledda', '', 'https://www.studio93.it/matteotti', 'Studio 93', '2026-12-15T08:00:00Z']
+  ]);
+  const gruppi = raggruppa(lista, ranking).map((g) => g.articoli.map((a) => a.link).sort());
+  assert.equal(gruppi.length, 3);
+  assert.ok(gruppi.some((g) => g.length === 2 && g.includes('https://www.studio93.it/orzini')));
+  // e nessun articolo sparisce dalle storie
+  const storie = costruisciStorie(lista, { notizie: {} }, ranking, Date.parse('2026-12-15T09:00:00Z'), rilevanzaCfg);
+  const link = new Set(storie.flatMap((s) => [s.link, ...s.altreFonti.map((x) => x.link)]));
+  for (const a of lista) assert.ok(link.has(a.link), a.titolo);
+});
+
+test('raggruppa: i tre articoli su Antonino diventano una storia sola in Eventi, lo spettacolo "Aladin" allo stesso teatro no', () => {
+  const lista = conCategorie([
+    ['Un’ondata di magia travolge Aprilia: il Teatro Europa applaude il successo di “Aladin”', '', 'https://www.aprilianews.it/eventi/aladin/', 'Aprilia News', '2026-12-13T10:40:11Z'],
+    ['Antonino canta il Natale al Teatro Europa di Aprilia. Il ricavato alle scuole di Still I Rise.', 'Martedì 15 dicembre il cantante salirà sul palco con la sua band per un evento a scopo benefico.', 'https://www.studio93.it/antonino', 'Studio 93', '2026-12-13T15:00:00Z'],
+    ['Aprilia: Domani sera al teatro Europa il concerto di Natale di Antonino', '', 'https://www.aprilianews.it/eventi/antonino/', 'Aprilia News', '2026-12-14T10:08:23Z'],
+    ['Antonino, il tour «Christmas» da Aprilia a La Maddalena e in Puglia', '', GN, 'latestata.it', '2026-12-15T08:14:52Z']
+  ]);
+  const storie = costruisciStorie(lista, { notizie: {} }, ranking, Date.parse('2026-12-15T09:30:00Z'), rilevanzaCfg);
+  assert.equal(storie.length, 2);
+  const antonino = storie.find((s) => /Antonino/.test(s.titolo));
+  assert.equal(antonino.categoria, 'eventi');
+  assert.equal(antonino.altreFonti.length, 2);
+  assert.ok(storie.find((s) => /Aladin/.test(s.titolo)).altreFonti.length === 0);
+});
+
+test('categoria della storia: chi dichiara la sezione pesa più di chi ha solo parole chiave', () => {
+  const a = { categoria: 'cultura', categoriaCertezza: 'parole' };
+  const b = { categoria: 'eventi', categoriaCertezza: 'sezione' };
+  assert.equal(categoriaDellaStoria([a, b], a), 'eventi');
+  // la categoria "per difetto" non vince contro una sicura
+  assert.equal(categoriaDellaStoria([{ categoria: 'cronaca', categoriaCertezza: 'predefinita' }, b], b), 'eventi');
+});
+
+test('Top: due notizie con lo stesso protagonista (nome raro) non occupano due posti pieni', () => {
+  const st = (id, titolo, categoria, punteggio) => ({ id, titolo, sottotitolo: '', categoria, punteggio, fonte: id, motiviRilevanza: [], rilevanza: 1, localita: 'aprilia' });
+  const storie = [
+    st('x1', 'Antonino canta il Natale al Teatro Europa', 'eventi', 3),
+    st('x2', 'Il nuovo disco di Antonino presentato in libreria', 'cultura', 2.9),
+    st('x3', 'Buche pericolose sulla Nettunense', 'viabilita', 2.5)
+  ];
+  const r = scegliTop(storie, { ...ranking.top, posti: 2, riservati: [] });
+  assert.deepEqual(r.scelte.map((s) => s.id), ['x1', 'x3']);
+  assert.match(r.motivi.x2, /argomento vicino/);
+});
