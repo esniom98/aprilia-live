@@ -1,6 +1,7 @@
 // Controllo delle categorie e dei raggruppamenti sulle notizie vere dell'archivio.
 // Rifà la categoria di ogni articolo con le regole attuali e mostra: categoria di prima e di adesso, quanto è sicura
-// e perché; poi le storie (articoli raggruppati) e gli articoli che non compaiono in nessuna storia.
+// e perché; poi le storie (articoli raggruppati), gli articoli che non compaiono in nessuna storia
+// e i possibili doppioni (articoli simili rimasti in storie diverse: da guardare a mano).
 // Uso: node strumenti/controlla-categorie.mjs [archivio.json] [file-di-uscita.md]
 // Senza archivio usa dati/archivio.json. Senza file di uscita stampa sullo schermo. Non scrive niente in dati/.
 import { readFile, writeFile } from 'node:fs/promises';
@@ -8,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { categorizzaTutti } from '../src/categorie.mjs';
 import { costruisciStorie } from '../src/classifica.mjs';
+import { possibiliDoppioni } from '../src/raggruppa.mjs';
 
 const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const leggi = async (f) => JSON.parse(await readFile(path.isAbsolute(f) ? f : path.join(radice, 'dati', f), 'utf8'));
@@ -45,6 +47,10 @@ const persi = articoli.filter((a) => !visti.has(a.link));
 righe.push('', '## Articoli assorbiti (stessa testata, stessa storia)', '');
 for (const a of persi) righe.push(`- ${a.fonte} — ${a.titolo}`);
 if (!persi.length) righe.push('Nessuno.');
+righe.push('', '## Possibili doppioni (simili ma in storie diverse: da guardare)', '');
+const doppioni = possibiliDoppioni(articoli, ranking);
+for (const d of doppioni) righe.push(`- titoli ${d.titoli} · contenuto ${d.contenuto}${d.bloccata ? ' · separati apposta (nomi diversi)' : ''}  \n  ${d.a.fonte}: ${d.a.titolo}  \n  ${d.b.fonte}: ${d.b.titolo}`);
+if (!doppioni.length) righe.push('Nessuno.');
 
 const testo = righe.join('\n') + '\n';
 if (uscita) await writeFile(uscita, testo);
