@@ -34,7 +34,8 @@ const ranking = await leggi('config/ranking.json');
 const { articoli: archivio } = await leggi('archivio.json');
 const google = siti.find((s) => s.tipo === 'googlenews');
 const giorni = google?.giorni ?? 2;
-const ricercheOggi = google?.ricerche ?? [];
+// RICERCHE_PRIMA (separate da |): le ricerche da considerare "già in uso" per il confronto prima/dopo
+const ricercheOggi = process.env.RICERCHE_PRIMA ? process.env.RICERCHE_PRIMA.split('|') : (google?.ricerche ?? []);
 const luoghi = [...(rilevanzaCfg.luogo?.citta ?? []), ...(rilevanzaCfg.luogo?.altriComuni ?? []), ...(rilevanzaCfg.luogo?.comuniInizioTitolo ?? [])];
 
 const dominioDi = (url) => { try { return new URL(url).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };

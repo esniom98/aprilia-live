@@ -27,6 +27,7 @@ jobs:
           node-version: 22
       - name: Prova le ricerche
         env:
+          RICERCHE_PRIMA: "Aprilia Latina|Aprilia carabinieri polizia|Aprilia sindaco comune|Aprilia Campoverde|Aprilia scuola ospedale"
           RICERCHE: ${{ github.event.inputs.ricerche || 'Aprilia|notizie Aprilia|news Aprilia' }}
         run: |
           IFS='|' read -ra R <<< "$RICERCHE"
