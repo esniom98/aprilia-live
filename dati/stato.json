@@ -1,10 +1,10 @@
 {
-  "aggiornato": "2026-12-15T08:22:14.644Z",
+  "aggiornato": "2026-12-15T08:37:23.898Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
@@ -13,7 +13,7 @@
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,7 +31,7 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
@@ -40,7 +40,7 @@
     "latinatoday": {
       "nome": "LatinaToday",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "https://www.latinatoday.it/rss",
       "lette": 1,
@@ -58,7 +58,7 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 0,
@@ -76,7 +76,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 0,
@@ -85,7 +85,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 1,
@@ -94,7 +94,7 @@
     "ansalazio": {
       "nome": "ANSA Lazio",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
       "lette": 0,
@@ -103,7 +103,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -112,7 +112,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "googlenews": {
       "nome": "Google Notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T08:22:14.644Z",
+      "ultimoSuccesso": "2026-12-15T08:37:23.898Z",
       "errore": null,
       "feedUsato": "Google Notizie",
       "lette": 15,
