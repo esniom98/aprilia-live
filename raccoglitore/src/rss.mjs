@@ -21,6 +21,38 @@ export function senzaHtml(html = '') {
     .trim();
 }
 
+// Testo "rotto" da una doppia codifica (UTF-8 letto come Latin-1/Windows-1252): "parità" diventa "paritÃ ",
+// "è" diventa "Ã¨", "’" diventa "â€™". Succede in alcune notizie di Sfera Magazine. Se il testo ha questi segni
+// si prova a rimetterlo a posto; se la prova non riesce (caratteri che non tornano) resta com'era.
+const CP1252 = { 0x20ac: 0x80, 0x201a: 0x82, 0x192: 0x83, 0x201e: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x2c6: 0x88, 0x2030: 0x89, 0x160: 0x8a, 0x2039: 0x8b, 0x152: 0x8c, 0x17d: 0x8e, 0x2018: 0x91, 0x2019: 0x92, 0x201c: 0x93, 0x201d: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x2dc: 0x98, 0x2122: 0x99, 0x161: 0x9a, 0x203a: 0x9b, 0x153: 0x9c, 0x17e: 0x9e, 0x178: 0x9f };
+const CONT = `[\\u0080-\\u00bf${Object.keys(CP1252).map((n) => String.fromCodePoint(Number(n))).join('')}]`;
+const ROTTO = new RegExp(`[\\u00c2-\\u00df]${CONT}|[\\u00e0-\\u00ef]${CONT}{2}`, 'g');
+const byteDi = (c) => { const n = c.codePointAt(0); return n <= 0xff ? n : CP1252[n]; };
+export function riparaCodifica(testo = '') {
+  if (!/[ÃÂ]|â€/.test(testo)) return testo;
+  // "à" rotta è "Ã" + spazio speciale, che la pulizia degli spazi ha già trasformato in spazio normale
+  return testo.replace(/Ã (?=\S)/g, 'Ã\u00a0 ').replace(ROTTO, (pezzo) => {
+    const buono = Buffer.from([...pezzo].map(byteDi)).toString('utf8');
+    return buono.length === 1 && buono !== '\ufffd' ? buono : pezzo;
+  });
+}
+
+// Alcuni siti mettono all'inizio del riassunto il titolo (e il motto del sito, es. Sfera Magazine:
+// "Titolo News di Aprilia in tempo reale Testo..."). Si tolgono il titolo iniziale e le frasi indicate in
+// siti.json ("togliDalSottotitolo"), così nell'app si vede solo il testo vero.
+export function pulisciSottotitolo(sottotitolo = '', titolo = '', togli = []) {
+  let s = sottotitolo.trim();
+  const t = titolo.trim();
+  if (t && s.toLowerCase().startsWith(t.toLowerCase())) {
+    const resto = s.slice(t.length).replace(/^[\s.:–—-]+/, '');
+    if (resto.length >= 25) s = resto; // se dopo il titolo resta poco ("Una...") si lascia com'era
+  }
+  for (const frase of togli) {
+    if (frase && s.toLowerCase().startsWith(frase.toLowerCase())) s = s.slice(frase.length).replace(/^[\s.:–—-]+/, '');
+  }
+  return s.trim();
+}
+
 function tag(blocco, nome) {
   const re = new RegExp(`<${nome}(?:\\s[^>]*)?>([\\s\\S]*?)</${nome}>`, 'i');
   const m = blocco.match(re);
@@ -98,18 +130,18 @@ export function senzaTracciamento(link) {
   } catch { return link; }
 }
 
-export function leggiFeed(xml) {
+export function leggiFeed(xml, { togli = [] } = {}) {
   const blocchi = [...tutti(xml, 'item'), ...tutti(xml, 'entry')];
   const notizie = [];
   for (const b of blocchi) {
-    const titolo = senzaHtml(senzaCdata(tag(b, 'title')));
+    const titolo = riparaCodifica(senzaHtml(senzaCdata(tag(b, 'title'))));
     let link = senzaCdata(tag(b, 'link')).trim() || attributo(b, 'link', 'href');
     if (!link) link = senzaCdata(tag(b, 'guid')).trim();
     link = senzaTracciamento(link);
     if (!titolo || !/^https?:\/\//i.test(link)) continue;
     const contenuto = senzaCdata(tag(b, 'content:encoded') || tag(b, 'content') || '');
     const descrizione = senzaCdata(tag(b, 'description') || tag(b, 'summary') || '');
-    const sottotitolo = troncaTesto(senzaHtml(descrizione || contenuto).replace(/\s*(Leggi (tutto|di più)|Continua a leggere|The post .*|\[(…|\.\.\.)\])$/i, ''), 180);
+    const sottotitolo = troncaTesto(pulisciSottotitolo(riparaCodifica(senzaHtml(descrizione || contenuto)), titolo, togli).replace(/\s*(Leggi (tutto|di più)|Continua a leggere|The post .*|\[(…|\.\.\.)\])$/i, ''), 180);
     const dataTesto = senzaCdata(tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date'));
     const data = new Date(dataTesto);
     const categorie = [...tutti(b, 'category')].map((c) => senzaHtml(senzaCdata(c)).toLowerCase()).filter(Boolean);

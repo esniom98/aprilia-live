@@ -33,7 +33,10 @@
     "feed": "https://www.sferamagazine.it/feed/",
     "soloAprilia": true,
     "attivo": true,
-    "ambito": "provincia"
+    "ambito": "provincia",
+    "togliDalSottotitolo": [
+      "News di Aprilia in tempo reale"
+    ]
   },
   {
     "id": "studio93",
