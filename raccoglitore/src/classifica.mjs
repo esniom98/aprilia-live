@@ -4,12 +4,16 @@ import { calcolaRilevanza } from './rilevanza.mjs';
 
 const ORA = 3600e3;
 
-function piuFrequente(valori, inCasoDiParita) {
-  const conta = new Map();
-  for (const v of valori) conta.set(v, (conta.get(v) ?? 0) + 1);
-  const max = Math.max(...conta.values());
-  const primi = [...conta.entries()].filter(([, n]) => n === max).map(([v]) => v);
-  return primi.includes(inCasoDiParita) ? inCasoDiParita : primi[0];
+// Quanto vale il "voto" di ogni articolo sulla categoria della storia, secondo quanto è sicura la sua categoria
+// (il sito che dichiara la sezione conta più di una parola chiave; la categoria predefinita quasi nulla).
+const PESO_CERTEZZA = { sezione: 3, parole: 2, contesto: 1.5, debole: 1, predefinita: 0.25 };
+
+export function categoriaDellaStoria(articoli, principale) {
+  const voti = new Map();
+  for (const a of articoli) voti.set(a.categoria, (voti.get(a.categoria) ?? 0) + (PESO_CERTEZZA[a.categoriaCertezza] ?? 1));
+  const max = Math.max(...voti.values());
+  const primi = [...voti.entries()].filter(([, n]) => n === max).map(([v]) => v);
+  return primi.includes(principale.categoria) ? principale.categoria : primi[0];
 }
 
 // preferisce chi ha immagine e sottotitolo, a parità il più vecchio (la fonte originale)
@@ -42,8 +46,8 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
     const arts = unoPerFonte(tutti);
     const principale = scegliPrincipale(arts);
     const corretta = tutti.map((a) => correzioni.notizie?.[a.id]?.categoria).find(Boolean);
-    // categoria unica per tutta la storia: la più frequente tra le fonti; a parità vale quella della notizia principale
-    const categoria = corretta ?? piuFrequente(arts.map((a) => a.categoria), principale.categoria);
+    // categoria unica per tutta la storia: voto delle fonti, pesato su quanto è sicura ognuna; a parità vale la principale
+    const categoria = corretta ?? categoriaDellaStoria(arts, principale);
     const evidenza = tutti.some((a) => correzioni.notizie?.[a.id]?.evidenza);
     const fonti = [...new Set(arts.map((a) => a.fonte))];
     const piuRecente = Math.max(...arts.map((a) => new Date(a.data).getTime()));

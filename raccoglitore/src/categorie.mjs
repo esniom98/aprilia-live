@@ -1,28 +1,151 @@
-// Assegna una categoria a ogni notizia: sezione del sito, poi parole chiave.
-import { normalizza } from './testo.mjs';
+// Assegna una categoria a ogni notizia mettendo insieme più indizi, ognuno con un peso:
+//  1. la sezione dichiarata dal sito nel feed (es. <category>Eventi</category>)
+//  2. la sezione nell'indirizzo dell'articolo (es. aprilianews.it/eventi/...)
+//  3. le parole chiave: "forti" (quasi sicure, es. "concerto", "arrestato") e normali (indizi deboli, es. "teatro", "natale")
+//     Il titolo pesa il doppio del sottotitolo. Ogni parola conta una volta sola per campo.
+//  4. se gli indizi sono deboli o assenti: il "contesto", cioè le altre notizie degli stessi giorni sullo stesso
+//     argomento (titolo simile o stesso nome proprio, es. "Antonino") che hanno una categoria sicura.
+//  5. solo se non c'è proprio nulla: la categoria predefinita.
+// Tutte le parole e i pesi stanno in dati/config/categorie.json.
+import { normalizza, trova, parole, similarita, creaDizionario, nomiPropri } from './testo.mjs';
 
-export function assegnaCategoria(notizia, config) {
-  const { categorie, traduzioneSezioniSito, predefinita } = config;
-  // 1. sezione dichiarata dal sito
-  for (const s of notizia.sezioniSito ?? []) {
-    const trovata = traduzioneSezioniSito[s];
-    if (trovata && categorie[trovata]) return trovata;
-  }
-  // 2. parole chiave (il titolo pesa il doppio del sottotitolo)
-  const titolo = ' ' + normalizza(notizia.titolo) + ' ';
-  const sotto = ' ' + normalizza(notizia.sottotitolo) + ' ';
-  let migliore = null;
-  let punti = 0;
+const PESI_PREDEFINITI = { sezioneSito: 6, indirizzo: 6, forte: 3, parola: 1, titolo: 2, sottotitolo: 1, sogliaSicura: 3, contesto: 4 };
+const GIORNO = 24 * 3600e3;
+
+/** Le parti dell'indirizzo che possono essere una sezione (tutte tranne l'ultima, che è il titolo dell'articolo). */
+export function sezioniDaIndirizzo(link) {
+  try {
+    const u = new URL(link);
+    if (/(^|\.)google\./.test(u.hostname)) return [];
+    return u.pathname.split('/').filter(Boolean).slice(0, -1).map((s) => decodeURIComponent(s).toLowerCase().replace(/[-_]+/g, ' ').trim());
+  } catch { return []; }
+}
+
+/** Il calcolo vero e proprio: punti per ogni categoria e il perché. */
+export function puntiCategorie(notizia, config) {
+  const { categorie, traduzioneSezioniSito = {} } = config;
+  const pesi = { ...PESI_PREDEFINITI, ...(config.pesi ?? {}) };
+  const punti = {};
+  const motivi = {};
+  const aggiungi = (id, p, motivo) => {
+    if (!categorie[id]) return;
+    punti[id] = (punti[id] ?? 0) + p;
+    (motivi[id] ??= []).push(motivo);
+  };
+  // 1 e 2: sezioni del sito (una categoria conta una volta sola per tipo di indizio)
+  const daSezioni = new Set((notizia.sezioniSito ?? []).map((s) => traduzioneSezioniSito[s.toLowerCase().trim()]).filter(Boolean));
+  for (const id of daSezioni) aggiungi(id, pesi.sezioneSito, 'sezione del sito');
+  const daIndirizzo = new Set(sezioniDaIndirizzo(notizia.link).map((s) => traduzioneSezioniSito[s]).filter(Boolean));
+  for (const id of daIndirizzo) aggiungi(id, pesi.indirizzo, 'sezione nell\'indirizzo');
+  // 3: parole chiave
+  const campi = [
+    [` ${normalizza(notizia.titolo)} `, pesi.titolo, 'titolo'],
+    [` ${normalizza(notizia.sottotitolo)} `, pesi.sottotitolo, 'sottotitolo']
+  ];
   for (const [id, cat] of Object.entries(categorie)) {
-    let p = 0;
-    for (const parola of cat.parole) {
-      const w = normalizza(parola);
-      if (!w) continue;
-      // la parola deve iniziare una parola del testo ("asl" non vale dentro "basilica")
-      if (titolo.includes(` ${w}`)) p += 2;
-      if (sotto.includes(` ${w}`)) p += 1;
+    for (const [testo, pesoCampo, nomeCampo] of campi) {
+      for (const [lista, pesoParola] of [[cat.forti ?? [], pesi.forte], [cat.parole ?? [], pesi.parola]]) {
+        for (const parola of lista) {
+          if (trova(testo, parola)) aggiungi(id, pesoParola * pesoCampo, `"${parola.replace(/\$$/, '')}" nel ${nomeCampo}`);
+        }
+      }
     }
-    if (p > punti) { punti = p; migliore = id; }
   }
-  return migliore ?? predefinita;
+  return { punti, motivi, pesi };
+}
+
+function migliore(punti, ordine = []) {
+  // a parità di punti vale l'ordine delle categorie in categorie.json
+  const voci = Object.entries(punti).sort((a, b) => b[1] - a[1] || ordine.indexOf(a[0]) - ordine.indexOf(b[0]));
+  return voci[0] ? { id: voci[0][0], punti: voci[0][1], secondo: voci[1]?.[1] ?? 0 } : null;
+}
+
+/**
+ * Categoria di una notizia, senza contesto.
+ * Restituisce { categoria, certezza, motivo }:
+ *  certezza = 'sezione' (il sito lo dice), 'parole' (indizi sufficienti), 'debole' (pochi indizi), 'predefinita' (nessun indizio)
+ */
+export function spiegaCategoria(notizia, config) {
+  const { punti, motivi, pesi } = puntiCategorie(notizia, config);
+  const m = migliore(punti, config.ordine);
+  if (!m) return { categoria: config.predefinita, certezza: 'predefinita', motivo: 'nessun indizio', punti };
+  const daSito = motivi[m.id].some((x) => x.startsWith('sezione'));
+  const certezza = daSito ? 'sezione' : m.punti >= pesi.sogliaSicura && m.punti > m.secondo ? 'parole' : 'debole';
+  return { categoria: m.id, certezza, motivo: `${motivi[m.id].join(', ')} (${m.punti} punti)`, punti };
+}
+
+/** Compatibilità: solo l'id della categoria. */
+export function assegnaCategoria(notizia, config) {
+  return spiegaCategoria(notizia, config).categoria;
+}
+
+/**
+ * Le notizie "vicine" per argomento: stesso fatto (titoli simili) o stesso nome proprio raro (es. "Antonino"),
+ * entro `giorni` giorni. Serve sia alle categorie (contesto) sia al raggruppamento.
+ */
+export function stessoArgomento(a, b, { dizionario, rari, sogliaTitoli = 0.34 }) {
+  const sim = similarita(a._parole ?? parole(a.titolo), b._parole ?? parole(b.titolo));
+  if (sim >= sogliaTitoli) return { perche: 'titolo simile', sim };
+  const nomiA = nomiPropri(a.titolo, dizionario);
+  const nomiB = nomiPropri(b.titolo, dizionario);
+  const tuttiA = new Set(normalizza(a.titolo).split(' '));
+  const tuttiB = new Set(normalizza(b.titolo).split(' '));
+  for (const n of new Set([...nomiA, ...nomiB])) {
+    if (tuttiA.has(n) && tuttiB.has(n) && (!rari || rari.has(n))) return { perche: `stesso nome: ${n}`, sim };
+  }
+  return null;
+}
+
+/** Nomi propri che compaiono in pochi titoli (al massimo `massimo`): i nomi ricorrenti (es. il sindaco) non bastano a dire "stesso argomento". */
+export function nomiRari(articoli, dizionario, massimo = 3) {
+  const conta = new Map();
+  for (const a of articoli) {
+    const parole = new Set(normalizza(a.titolo).split(' '));
+    for (const p of parole) conta.set(p, (conta.get(p) ?? 0) + 1);
+  }
+  const rari = new Set();
+  for (const a of articoli) for (const n of nomiPropri(a.titolo, dizionario)) if ((conta.get(n) ?? 0) <= massimo) rari.add(n);
+  return rari;
+}
+
+/**
+ * Categorie per tutte le notizie insieme (così ognuna può usare le altre come contesto).
+ * Scrive su ogni articolo: categoria, categoriaCertezza, categoriaMotivo.
+ * Un articolo già in archivio che oggi non ha indizi mantiene la categoria che aveva (se non era quella predefinita).
+ */
+export function categorizzaTutti(articoli, config) {
+  const pesi = { ...PESI_PREDEFINITI, ...(config.pesi ?? {}) };
+  const risultati = articoli.map((a) => ({ a, r: spiegaCategoria(a, config) }));
+  const dizionario = creaDizionario(articoli);
+  const rari = nomiRari(articoli, dizionario);
+  const sicuri = risultati.filter(({ r }) => r.certezza === 'sezione' || r.certezza === 'parole');
+  for (const x of risultati) {
+    const { a, r } = x;
+    if (r.certezza === 'sezione' || r.certezza === 'parole') continue;
+    // contesto: le notizie sicure sullo stesso argomento, entro 3 giorni
+    const t = new Date(a.data).getTime();
+    const voti = {};
+    const esempi = {};
+    for (const { a: b, r: rb } of sicuri) {
+      if (b === a || Math.abs(new Date(b.data).getTime() - t) > 3 * GIORNO) continue;
+      const rel = stessoArgomento(a, b, { dizionario, rari });
+      if (!rel) continue;
+      voti[rb.categoria] = (voti[rb.categoria] ?? 0) + pesi.contesto;
+      esempi[rb.categoria] ??= `${rel.perche} con "${b.titolo.slice(0, 60)}"`;
+    }
+    const tot = { ...r.punti };
+    for (const [id, v] of Object.entries(voti)) tot[id] = (tot[id] ?? 0) + v;
+    const m = migliore(voti) ? migliore(tot, config.ordine) : null;
+    if (m && voti[m.id]) {
+      x.r = { categoria: m.id, certezza: 'contesto', motivo: `contesto: ${esempi[m.id]}${r.certezza === 'debole' ? `; indizi deboli: ${r.motivo}` : ''}`, punti: tot };
+    } else if (r.certezza === 'predefinita' && a.categoria && a.categoriaCertezza && a.categoriaCertezza !== 'predefinita') {
+      x.r = { categoria: a.categoria, certezza: a.categoriaCertezza, motivo: a.categoriaMotivo ?? 'categoria precedente' };
+    }
+  }
+  for (const { a, r } of risultati) {
+    a.categoria = r.categoria;
+    a.categoriaCertezza = r.certezza;
+    a.categoriaMotivo = r.motivo;
+  }
+  return articoli;
 }

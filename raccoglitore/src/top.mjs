@@ -1,7 +1,8 @@
 // Sceglie le notizie della Top in homepage, con un po' di varietà (stile Google News).
 // Il punteggio di ogni storia resta quello di classifica.mjs: qui si decide solo QUALI storie entrano e in che ordine.
 // Tutte le regole e i numeri stanno in dati/config/ranking.json, sezione "top".
-import { normalizza, parole, similarita } from './testo.mjs';
+import { normalizza, parole, similarita, trova, creaDizionario, nomiPropri } from './testo.mjs';
+import { nomiRari } from './categorie.mjs';
 
 const PREDEFINITE = {
   posti: 10,
@@ -17,16 +18,6 @@ const PREDEFINITE = {
   quartieri: [],
   riservati: []
 };
-
-// "arresti$" = parola intera, "^maxi" = inizio del titolo (come in rilevanza.json)
-function trova(testo, frase) {
-  const inizio = frase.startsWith('^');
-  const intera = frase.endsWith('$');
-  const f = normalizza(frase.slice(inizio ? 1 : 0, intera ? -1 : undefined));
-  if (!f) return false;
-  if (inizio) return intera ? testo.startsWith(` ${f} `) : testo.startsWith(` ${f}`);
-  return intera ? testo.includes(` ${f} `) : testo.includes(` ${f}`);
-}
 
 const testoDi = (s) => ` ${normalizza(`${s.titolo} ${s.sottotitolo ?? ''}`)} `;
 
@@ -53,7 +44,9 @@ function relazione(cand, scelte, regole) {
     const sim = similarita(cand._p, s._p);
     if (sim >= regole.sogliaStessoFatto) return { tipo: 'stesso-fatto', con: s };
     const stessoQuartiere = cand._q.some((q) => s._q.includes(q));
-    if (!peggiore && (sim >= regole.sogliaStessoArgomento || stessoQuartiere)) peggiore = { tipo: 'stesso-argomento', con: s };
+    // stesso protagonista (nome proprio raro in tutti e due i titoli, es. lo stesso artista o la stessa scuola)
+    const stessoNome = [...cand._n].some((n) => s._t.has(n)) || [...s._n].some((n) => cand._t.has(n));
+    if (!peggiore && (sim >= regole.sogliaStessoArgomento || stessoQuartiere || stessoNome)) peggiore = { tipo: 'stesso-argomento', con: s };
   }
   return peggiore;
 }
@@ -66,7 +59,7 @@ function relazione(cand, scelte, regole) {
  *  1. ogni notizia in più della stessa categoria vale un po' meno (penalità progressiva, non un limite fisso)
  *  2. le notizie gravi non hanno la penalità di categoria, non la fanno pesare sulle altre e possono superare il limite per testata
  *  3. lo stesso fatto (titoli molto simili) occupa un solo posto
- *  4. stesso argomento o stesso quartiere di una notizia già scelta: penalità
+ *  4. stesso argomento, stesso quartiere o stesso protagonista (nome proprio raro) di una notizia già scelta: penalità
  *  5. nessuna testata oltre `massimoPerFonte` posti (ogni posto in più della stessa testata vale già un po' meno)
  *  6. posti riservati (es. politica, eventi/sport) solo se la notizia supera la soglia di qualità
  *  7. sotto `sogliaMinima` una notizia non entra: meglio meno notizie che notizie deboli (ma almeno `minimoNotizie` se ci sono)
@@ -74,9 +67,18 @@ function relazione(cand, scelte, regole) {
 export function scegliTop(storie, regoleCfg = {}) {
   const regole = { ...PREDEFINITE, ...regoleCfg, gravi: { ...PREDEFINITE.gravi, ...(regoleCfg.gravi ?? {}) } };
   const motivi = {};
+  const dizionario = creaDizionario(storie);
+  const rari = nomiRari(storie, dizionario);
   const candidate = storie
     .filter((s) => s.localita !== 'altro')
-    .map((s) => ({ s, _p: parole(s.titolo), _q: quartieriDi(s, regole), grave: eGrave(s, regole) }));
+    .map((s) => ({
+      s,
+      _p: parole(s.titolo),
+      _q: quartieriDi(s, regole),
+      _n: new Set([...nomiPropri(s.titolo, dizionario)].filter((n) => rari.has(n))),
+      _t: new Set(normalizza(s.titolo).split(' ')),
+      grave: eGrave(s, regole)
+    }));
   const ordinate = [...candidate].sort((a, b) => b.s.punteggio - a.s.punteggio);
   const buone = ordinate.filter((c) => c.s.punteggio >= regole.sogliaMinima);
   // se le notizie buone sono poche, si riempie fino al minimo con le migliori rimaste (la homepage non resta mai vuota)

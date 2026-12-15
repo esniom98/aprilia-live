@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leggiFeed } from './rss.mjs';
-import { assegnaCategoria } from './categorie.mjs';
+import { categorizzaTutti } from './categorie.mjs';
 import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
 import { scegliTop, ordinaConTop } from './top.mjs';
 import { vietato } from './robots.mjs';
@@ -138,7 +138,6 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
       for (const n of notizie) {
         if (archivio.has(n.id)) continue;
         const articolo = { ...n, fonte: n.fonteNome ?? sito.nome, fonteId: sito.id, data: n.data ?? new Date(adesso).toISOString() };
-        articolo.categoria = assegnaCategoria(articolo, categorie);
         archivio.set(articolo.id, articolo);
         nuove++;
       }
@@ -156,12 +155,9 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
     .filter((a) => ammessa(a, ambiti.get(a.fonteId) ?? 'provincia', filtro, rilevanzaCfg?.luogo, luogoPrincipale))
     .sort((a, b) => new Date(b.data) - new Date(a.data));
 
-  // le categorie si ricalcolano a ogni giro con le regole più recenti (sezione del sito, se la conosciamo, poi parole chiave)
-  // (per gli articoli già in archivio, senza più la sezione del sito, si cambia solo se le parole chiave trovano una categoria precisa)
-  for (const a of articoli) {
-    const nuova = assegnaCategoria(a, categorie);
-    if (a.sezioniSito?.length || nuova !== categorie.predefinita || !a.categoria) a.categoria = nuova;
-  }
+  // le categorie si ricalcolano a ogni giro con le regole più recenti, tutte insieme: così una notizia con pochi indizi
+  // prende la categoria delle altre notizie sullo stesso argomento (vedi src/categorie.mjs)
+  categorizzaTutti(articoli, categorie);
   // foto mancanti: si leggono dalla pagina dell'articolo (poche per giro)
   await trovaFotoMancanti(articoli, { fetchFn, adesso }).catch(() => null);
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - ranking.giorniInFeed * GIORNO);

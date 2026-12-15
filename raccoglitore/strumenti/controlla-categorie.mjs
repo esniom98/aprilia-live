@@ -1,0 +1,50 @@
+// Controllo delle categorie e dei raggruppamenti sulle notizie vere dell'archivio.
+// Rifà la categoria di ogni articolo con le regole attuali e mostra: categoria di prima e di adesso, quanto è sicura
+// e perché; poi le storie (articoli raggruppati) e gli articoli che non compaiono in nessuna storia.
+// Uso: node strumenti/controlla-categorie.mjs [archivio.json] [file-di-uscita.md]
+// Senza archivio usa dati/archivio.json. Senza file di uscita stampa sullo schermo. Non scrive niente in dati/.
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { categorizzaTutti } from '../src/categorie.mjs';
+import { costruisciStorie } from '../src/classifica.mjs';
+
+const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const leggi = async (f) => JSON.parse(await readFile(path.isAbsolute(f) ? f : path.join(radice, 'dati', f), 'utf8'));
+const [fileArchivio = 'archivio.json', uscita] = process.argv.slice(2);
+const categorie = await leggi('config/categorie.json');
+const ranking = await leggi('config/ranking.json');
+const rilevanzaCfg = await leggi('config/rilevanza.json');
+const correzioni = await leggi('config/correzioni.json');
+const { articoli: originali } = await leggi(fileArchivio);
+
+const prima = new Map(originali.map((a) => [a.id, a.categoria]));
+// si parte "da zero": senza la categoria già salvata
+const articoli = categorizzaTutti(originali.map(({ categoria, categoriaCertezza, categoriaMotivo, ...a }) => a), categorie);
+const ora = (t) => new Date(t).toLocaleString('it-IT', { timeZone: 'Europe/Rome', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+const righe = ['# Controllo categorie', '', `Articoli: ${articoli.length}. Regole: dati/config/categorie.json.`, '', '## Categorie cambiate', ''];
+const cambiate = articoli.filter((a) => prima.get(a.id) && prima.get(a.id) !== a.categoria);
+for (const a of cambiate) righe.push(`- ${ora(a.data)} · ${a.fonte} — **${prima.get(a.id)} → ${a.categoria}** (${a.categoriaCertezza}) — ${a.titolo}  \n  _${a.categoriaMotivo}_`);
+if (!cambiate.length) righe.push('Nessuna.');
+righe.push('', '## Categorie poco sicure (da guardare)', '');
+const incerte = articoli.filter((a) => ['debole', 'predefinita'].includes(a.categoriaCertezza));
+for (const a of incerte) righe.push(`- ${a.fonte} — **${a.categoria}** (${a.categoriaCertezza}) — ${a.titolo}  \n  _${a.categoriaMotivo}_`);
+if (!incerte.length) righe.push('Nessuna.');
+
+const adesso = Math.max(...articoli.map((a) => new Date(a.data).getTime())) + 3600e3;
+const storie = costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg);
+righe.push('', '## Storie con più articoli', '');
+for (const s of storie.filter((x) => x.altreFonti.length)) {
+  righe.push(`- **${s.categoria}** — ${s.titolo} (${s.fonte})`);
+  for (const x of s.altreFonti) righe.push(`  - ${x.fonte}: ${x.titolo}`);
+}
+const visti = new Set(storie.flatMap((s) => [s.link, ...s.altreFonti.map((x) => x.link)]));
+const persi = articoli.filter((a) => !visti.has(a.link));
+righe.push('', '## Articoli assorbiti (stessa testata, stessa storia)', '');
+for (const a of persi) righe.push(`- ${a.fonte} — ${a.titolo}`);
+if (!persi.length) righe.push('Nessuno.');
+
+const testo = righe.join('\n') + '\n';
+if (uscita) await writeFile(uscita, testo);
+else process.stdout.write(testo);
