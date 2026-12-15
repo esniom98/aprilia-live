@@ -11,7 +11,9 @@
    "fonteNome": "latestata.it",
    "fonte": "latestata.it",
    "fonteId": "googlenews",
-   "categoria": "cronaca"
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"tour\" nel titolo, \"christmas\" nel titolo (8 punti)"
   },
   {
    "id": "8daf318a2041",
@@ -29,7 +31,9 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola"
+   "categoria": "scuola",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"open day\" nel titolo, \"istituto\" nel titolo, \"istituto\" nel sottotitolo (15 punti)"
   },
   {
    "id": "63f64c41a756",
@@ -51,7 +55,9 @@
    "fonte": "La Spunta",
    "fonteId": "laspunta",
    "categoria": "politica",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"acqua pubblica\" nel titolo, \"acqua pubblica\" nel sottotitolo (9 punti)"
   },
   {
    "id": "375254bb5371",
@@ -64,7 +70,9 @@
    "fonteNome": "Il Clandestino Giornale",
    "fonte": "Il Clandestino Giornale",
    "fonteId": "googlenews",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo (18 punti)"
   },
   {
    "id": "3d2f50e6bff2",
@@ -80,7 +88,9 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "politica"
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"pd\" nel titolo (12 punti)"
   },
   {
    "id": "f2ef2e8c447f",
@@ -95,7 +105,9 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "politica",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"pd\" nel titolo, \"incontro pubblico\" nel titolo, \"partito\" nel sottotitolo, \"incontro pubblico\" nel sottotitolo (24 punti)"
   },
   {
    "id": "6187922c40c1",
@@ -108,7 +120,9 @@
    "fonteNome": "LatinaNews",
    "fonte": "LatinaNews",
    "fonteId": "googlenews",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"narcotraffico\" nel titolo, \"omicidi\" nel titolo, \"tentati omicidi\" nel titolo (18 punti)"
   },
   {
    "id": "888c36d26c10",
@@ -119,7 +133,9 @@
    "data": "2026-12-14T15:18:18.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "cultura"
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"in scena\" nel titolo, \"in scena\" nel sottotitolo, \"teatro\" nel sottotitolo (10 punti)"
   },
   {
    "id": "e243325aab4f",
@@ -132,7 +148,9 @@
    "fonteNome": "LatinaNews",
    "fonte": "LatinaNews",
    "fonteId": "googlenews",
-   "categoria": "politica"
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"partito\" nel titolo, \"progetto civico\" nel titolo (12 punti)"
   },
   {
    "id": "aa6eb709e559",
@@ -143,7 +161,9 @@
    "data": "2026-12-14T15:05:46.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola"
+   "categoria": "scuola",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"lezioni\" nel titolo, \"genitori\" nel titolo, \"al freddo\" nel titolo, \"genitori\" nel sottotitolo (7 punti)"
   },
   {
    "id": "1ecd62d93b4b",
@@ -154,7 +174,9 @@
    "data": "2026-12-14T14:10:05.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola"
+   "categoria": "scuola",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"istituto\" nel titolo, \"scuola\" nel sottotitolo, \"scolastic\" nel sottotitolo (8 punti)"
   },
   {
    "id": "958a90382068",
@@ -165,7 +187,9 @@
    "data": "2026-12-14T14:00:09.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "cronaca"
+   "categoria": "annunci",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"meteo\" nel titolo (6 punti)"
   },
   {
    "id": "022462a59402",
@@ -177,7 +201,9 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "eventi",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"concert\" nel titolo, \"musica\" nel titolo (14 punti)"
   },
   {
    "id": "b34ba1370640",
@@ -189,7 +215,9 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "scuola",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"scuola\" nel titolo, \"studenti\" nel titolo, \"genitori degli studenti\" nel titolo, \"genitori\" nel titolo, \"al freddo\" nel titolo, \"scuola\" nel sottotitolo (27 punti)"
   },
   {
    "id": "2b97cc13cb5d",
@@ -201,7 +229,9 @@
    "fonte": "LatinaTu",
    "fonteId": "latinatu",
    "categoria": "cronaca",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"ndrangheta\" nel titolo, \"dissequestr\" nel titolo, \"arrest\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"tribunale\" nel sottotitolo (13 punti)"
   },
   {
    "id": "1243b1f11c06",
@@ -213,7 +243,9 @@
    "fonte": "LatinaTu",
    "fonteId": "latinatu",
    "categoria": "cronaca",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"ndrangheta\" nel titolo, \"dissequestr\" nel titolo, \"arrest\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"tribunale\" nel sottotitolo (13 punti)"
   },
   {
    "id": "e22f23649b47",
@@ -226,7 +258,9 @@
    "fonteNome": "Il Quotidiano del Lazio",
    "fonte": "Il Quotidiano del Lazio",
    "fonteId": "googlenews",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"guardia di finanza\" nel titolo, \"sequestr\" nel titolo (14 punti)"
   },
   {
    "id": "e990e60f9c15",
@@ -239,7 +273,9 @@
    "fonteNome": "Etruria News",
    "fonte": "Etruria News",
    "fonteId": "googlenews",
-   "categoria": "ambiente"
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"parco\" nel titolo, \"degrado\" nel titolo (4 punti)"
   },
   {
    "id": "983593582657",
@@ -250,8 +286,10 @@
    "data": "2026-12-14T10:35:43.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "cultura",
-   "immagineProvata": true
+   "categoria": "politica",
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"progetto civico\" nel titolo, \"delegazione\" nel titolo, \"movimento\" nel titolo (16 punti)"
   },
   {
    "id": "7704b5f5551d",
@@ -262,7 +300,9 @@
    "data": "2026-12-14T10:30:00.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola"
+   "categoria": "scuola",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"open day\" nel titolo, \"istituto\" nel sottotitolo (7 punti)"
   },
   {
    "id": "3b79448d0925",
@@ -273,7 +313,9 @@
    "data": "2026-12-14T10:17:24.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "cultura"
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"progetto civico\" nel titolo, \"progetto civico\" nel sottotitolo, \"movimento\" nel sottotitolo, \"assemblea\" nel sottotitolo (11 punti)"
   },
   {
    "id": "0be8ff0c5ab8",
@@ -284,7 +326,9 @@
    "data": "2026-12-14T10:15:24.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "sport"
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"sport\" nel titolo, \"fight\" nel titolo, \"campion\" nel sottotitolo (5 punti)"
   },
   {
    "id": "d9b16af8d64b",
@@ -296,7 +340,9 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "eventi",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"concert\" nel titolo, \"natale\" nel titolo, \"teatro\" nel titolo, \"canta\" nel sottotitolo, \"natale\" nel sottotitolo (18 punti)"
   },
   {
    "id": "f5a430b811b8",
@@ -307,8 +353,10 @@
    "data": "2026-12-14T09:31:39.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "ambiente",
-   "immagineProvata": true
+   "categoria": "annunci",
+   "immagineProvata": true,
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"lettura dei contatori\" nel titolo, \"contatori\" nel titolo (8 punti)"
   },
   {
    "id": "eb2254fd3d7d",
@@ -319,7 +367,9 @@
    "data": "2026-12-14T09:26:26.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"alto impatto\" nel titolo, \"controlli\" nel titolo (8 punti)"
   },
   {
    "id": "9ab1fded63a5",
@@ -331,7 +381,9 @@
    "fonte": "Il Caffè",
    "fonteId": "ilcaffe",
    "categoria": "politica",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"pignora\" nel titolo (2 punti)"
   },
   {
    "id": "4a2da95e02df",
@@ -344,7 +396,9 @@
    "fonteNome": "AlphabetCity",
    "fonte": "AlphabetCity",
    "fonteId": "googlenews",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"sequestr\" nel titolo (8 punti)"
   },
   {
    "id": "b74fe71d0e76",
@@ -355,7 +409,9 @@
    "data": "2026-12-14T08:42:00.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola"
+   "categoria": "scuola",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"open day\" nel titolo, \"istituto comprensivo\" nel titolo, \"istituto\" nel titolo, \"docenti\" nel sottotitolo, \"istituto\" nel sottotitolo (18 punti)"
   },
   {
    "id": "9215e98eb9d8",
@@ -366,7 +422,9 @@
    "data": "2026-12-14T08:35:09.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "ambiente"
+   "categoria": "annunci",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"lettura dei contatori\" nel titolo, \"contatori\" nel titolo, \"lettura dei contatori\" nel sottotitolo, \"contatori\" nel sottotitolo (12 punti)"
   },
   {
    "id": "a506d2226bdd",
@@ -379,7 +437,9 @@
    "fonteNome": "LatinaNews",
    "fonte": "LatinaNews",
    "fonteId": "googlenews",
-   "categoria": "ambiente"
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"parco\" nel titolo, \"degrado\" nel titolo (4 punti)"
   },
   {
    "id": "98f79e771ea2",
@@ -390,7 +450,9 @@
    "data": "2026-12-14T07:13:00.000Z",
    "fonte": "LatinaToday",
    "fonteId": "latinatoday",
-   "categoria": "eventi"
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"maratona\" nel titolo (8 punti)"
   },
   {
    "id": "0d8523409d9d",
@@ -403,7 +465,9 @@
    "fonteNome": "Tuttocampo",
    "fonte": "Tuttocampo",
    "fonteId": "googlenews",
-   "categoria": "sport"
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"calcio\" nel titolo, \"partita\" nel titolo, \"tabellino\" nel titolo (18 punti)"
   },
   {
    "id": "6e1232083dcb",
@@ -416,7 +480,9 @@
    "fonteNome": "LatinaNews",
    "fonte": "LatinaNews",
    "fonteId": "googlenews",
-   "categoria": "ambiente"
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"acqua pubblica\" nel titolo, \"assemblea\" nel titolo (4 punti)"
   },
   {
    "id": "93cd18d9cf52",
@@ -429,7 +495,9 @@
    "fonteNome": "Mondoreale",
    "fonte": "Mondoreale",
    "fonteId": "googlenews",
-   "categoria": "cronaca"
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"progetto civico\" nel titolo, \"comitato\" nel titolo (8 punti)"
   },
   {
    "id": "fee82fed961a",
@@ -442,7 +510,9 @@
    "fonteNome": "LatinaNews",
    "fonte": "LatinaNews",
    "fonteId": "googlenews",
-   "categoria": "ambiente"
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"rifiuti\" nel titolo, \"degrado\" nel titolo, \"abbandonat\" nel titolo (10 punti)"
   },
   {
    "id": "0c03156ba41a",
@@ -453,7 +523,9 @@
    "data": "2026-12-13T15:00:00.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "cultura"
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"canta\" nel titolo, \"natale\" nel titolo, \"teatro\" nel titolo, \"cantante\" nel sottotitolo, \"sul palco\" nel sottotitolo, \"evento\" nel sottotitolo, \"band\" nel sottotitolo, \"palco\" nel sottotitolo (15 punti)"
   },
   {
    "id": "3c7617a32bae",
@@ -464,7 +536,9 @@
    "data": "2026-12-13T11:38:19.000Z",
    "fonte": "Il Caffè",
    "fonteId": "ilcaffe",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"ricerche\" nel titolo, \"scomparso\" nel sottotitolo, \"ricerche\" nel sottotitolo (6 punti)"
   },
   {
    "id": "00a071116a0e",
@@ -477,7 +551,9 @@
    "fonteNome": "www.grnet.it",
    "fonte": "www.grnet.it",
    "fonteId": "googlenews",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"contrabbando\" nel titolo (12 punti)"
   },
   {
    "id": "087966071784",
@@ -489,7 +565,9 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "sport",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"podi\" nel titolo, \"podi\" nel sottotitolo (9 punti)"
   },
   {
    "id": "fcde7aca20d2",
@@ -501,7 +579,9 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "scuola",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"open day\" nel titolo, \"istituto comprensivo\" nel titolo, \"istituto\" nel titolo, \"open day\" nel sottotitolo, \"istituto comprensivo\" nel sottotitolo, \"istituto\" nel sottotitolo (27 punti)"
   },
   {
    "id": "2bcf13f68dd7",
@@ -512,8 +592,10 @@
    "data": "2026-12-13T10:40:11.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "cultura",
-   "immagineProvata": true
+   "categoria": "eventi",
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"teatro\" nel titolo (8 punti)"
   },
   {
    "id": "f93841ec1df2",
@@ -525,7 +607,9 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "sport",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"sport\" nel titolo, \"match\" nel titolo, \"fight\" nel titolo, \"sport\" nel sottotitolo, \"fight\" nel sottotitolo, \"campion\" nel sottotitolo (15 punti)"
   },
   {
    "id": "61d87057ae8f",
@@ -538,7 +622,9 @@
    "fonteNome": "Il Clandestino Giornale",
    "fonte": "Il Clandestino Giornale",
    "fonteId": "googlenews",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo (18 punti)"
   },
   {
    "id": "a07af3faf5ba",
@@ -551,7 +637,9 @@
    "fonteNome": "Zazoom Social News",
    "fonte": "Zazoom Social News",
    "fonteId": "googlenews",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"guardia di finanza\" nel titolo (12 punti)"
   },
   {
    "id": "3a8d4cfbb6fd",
@@ -564,7 +652,9 @@
    "fonteNome": "Virgilio",
    "fonte": "Virgilio",
    "fonteId": "googlenews",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"guardia di finanza\" nel titolo (12 punti)"
   },
   {
    "id": "052992620389",
@@ -577,7 +667,9 @@
    "fonteNome": "Tuttocampo",
    "fonte": "Tuttocampo",
    "fonteId": "googlenews",
-   "categoria": "sport"
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo, \"c5\" nel titolo (18 punti)"
   },
   {
    "id": "973ea3a144dd",
@@ -588,8 +680,10 @@
    "data": "2026-12-12T19:58:39.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "cronaca",
-   "immagineProvata": true
+   "categoria": "economia",
+   "immagineProvata": true,
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"barber\" nel titolo, \"shop\" nel titolo, \"regala\" nel titolo (6 punti)"
   },
   {
    "id": "3d2197b06c25",
@@ -600,7 +694,9 @@
    "data": "2026-12-12T17:43:00.000Z",
    "fonte": "LatinaToday",
    "fonteId": "latinatoday",
-   "categoria": "cronaca"
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"stalking\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (30 punti)"
   },
   {
    "id": "efdf6f70ffb6",
@@ -612,7 +708,9 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "cronaca",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo, \"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (30 punti)"
   },
   {
    "id": "df27a1ceaddb",
@@ -623,7 +721,9 @@
    "data": "2026-12-11T14:13:44.000Z",
    "fonte": "h24 notizie",
    "fonteId": "h24notizie",
-   "categoria": "cronaca"
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"scarichi\" nel titolo, \"forestali\" nel titolo, \"fosso\" nel titolo, \"forestali\" nel sottotitolo, \"fosso\" nel sottotitolo (18 punti)"
   }
  ]
 }
