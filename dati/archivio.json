@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "c88d359dae66",
+   "titolo": "Meteo Aprilia, 16 dicembre 2026: schiarite e visibilità ridotta nelle prime ore",
+   "sottotitolo": "Ad Aprilia il 16 dicembre 2026 si prospetta asciutto, con poche nubi al mattino. Attenzione alla visibilità nelle prime ore.",
+   "link": "https://www.studio93.it/meteo-aprilia-16-dicembre-2026-schiarite-e-visibilita-ridotta-nelle-prime-ore",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/e3keDC3ogg8dzR6FiKjzJJD2OeDZEuzpi3IRgdkG.jpg",
+   "data": "2026-12-15T14:00:07.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "5e9c6fe2f264",
    "titolo": "Aprilia, le meravigliose letterine dei bambini consegnate ai Babbi Natale in Vespa.",
    "sottotitolo": "Sono state consegnate al Vespa Club Aprilia, la scorsa domenica, nel corso dell’iniziativa “Babbo Natale in Vespa”.",
