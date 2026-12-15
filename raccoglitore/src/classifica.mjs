@@ -73,6 +73,8 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
       link: principale.link,
       fonte: principale.fonte,
       data: new Date(piuRecente).toISOString(),
+      // quando la storia è uscita la prima volta (il primo articolo): serve all'ultim'ora
+      primaUscita: new Date(piuVecchia).toISOString(),
       categoria,
       evidenza,
       punteggio: Math.round(punteggio * 1000) / 1000,
@@ -92,13 +94,18 @@ export function trovaUltimaOra(storie, correzioni, ranking, adesso) {
   if (manuale?.titolo && (!manuale.scade || new Date(manuale.scade).getTime() > adesso)) {
     return { titolo: manuale.titolo, link: manuale.link ?? null, motivo: 'admin', fino: manuale.scade ?? null };
   }
-  // Le 6 notizie più recenti su Aprilia (qualsiasi categoria), dalla più recente. Mai solo altri comuni.
+  // Le 6 notizie più NUOVE su Aprilia (qualsiasi categoria), dalla più nuova. Mai solo altri comuni.
+  // Conta quando la storia è uscita la prima volta, non l'ultimo articolo arrivato: se un altro giornale
+  // riprende il giorno dopo una notizia già uscita, l'articolo va ad aggiungersi alla storia (le "fonti")
+  // e non la fa ricomparire in ultim'ora come se fosse nuova. Le storie uscite da più di 'oreMassime' ore non entrano.
   const massimo = ranking.ultimora?.massimo ?? 6;
+  const oreMassime = ranking.ultimora?.oreMassime ?? 24;
+  const uscita = (s) => new Date(s.primaUscita ?? s.data).getTime();
   const elenco = storie
-    .filter((s) => s.localita !== 'altro')
-    .sort((a, b) => new Date(b.data) - new Date(a.data))
+    .filter((s) => s.localita !== 'altro' && adesso - uscita(s) <= oreMassime * ORA)
+    .sort((a, b) => uscita(b) - uscita(a))
     .slice(0, massimo)
-    .map((s) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo: 'recente', data: s.data, categoria: s.categoria }));
+    .map((s) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo: 'recente', data: new Date(uscita(s)).toISOString(), categoria: s.categoria }));
   if (!elenco.length) return null;
   return { titolo: elenco[0].titolo, link: elenco[0].link, storiaId: elenco[0].storiaId, motivo: 'recente', fino: null, elenco };
 }

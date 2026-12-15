@@ -16,7 +16,9 @@
   "giorniArchivio": 30,
   "giorniInFeed": 7,
   "ultimora": {
-    "massimo": 6
+    "massimo": 6,
+    "oreMassime": 24,
+    "_aiuto": "Ultim'ora: le 'massimo' storie su Aprilia uscite più di recente. Conta l'ora del PRIMO articolo della storia: se un altro giornale riprende una notizia già uscita, l'articolo si aggiunge alle fonti della storia ma non la riporta in ultim'ora. Le storie uscite da più di 'oreMassime' ore non entrano."
   },
   "limiti": {
     "top": 10,
