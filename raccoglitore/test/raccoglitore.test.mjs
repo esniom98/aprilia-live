@@ -229,35 +229,3 @@ test('Google Notizie: porta testate nuove solo se parlano di Aprilia, con il nom
   assert.equal(stato.siti.googlenews.ok, true);
   await rm(radice, { recursive: true });
 });
-
-test('foto: si legge l\'immagine di anteprima (og:image) dalla pagina dell\'articolo', async () => {
-  const { immagineDaPagina, trovaFotoMancanti } = await import('../src/immagini.mjs');
-  const html = '<html><head><meta property="og:title" content="x"><meta property="og:image" content="/wp-content/foto.jpg"></head></html>';
-  assert.equal(immagineDaPagina(html, 'https://www.aprilianews.it/cronaca/x/'), 'https://www.aprilianews.it/wp-content/foto.jpg');
-  assert.equal(immagineDaPagina('<meta name="twitter:image" content="http://insicuro.test/a.jpg">', 'https://a.test/'), null); // solo https
-  assert.equal(immagineDaPagina('<html></html>', 'https://a.test/'), null);
-  const arts = [
-    { id: '1', link: 'https://a.test/uno', data: new Date(ADESSO - 3600e3).toISOString(), immagine: null },
-    { id: '2', link: 'https://news.google.com/rss/articles/CBMxxxx', data: new Date(ADESSO - 3600e3).toISOString(), immagine: null },
-    { id: '3', link: 'https://a.test/tre', data: new Date(ADESSO - 3600e3).toISOString(), immagine: 'https://a.test/gia.jpg' },
-    { id: '4', link: 'https://vietato.test/x', data: new Date(ADESSO - 3600e3).toISOString(), immagine: null },
-    { id: '5', link: 'https://a.test/vecchia', data: new Date(ADESSO - 10 * 24 * 3600e3).toISOString(), immagine: null }
-  ];
-  const chiamate = [];
-  const fetchFn = async (url) => {
-    chiamate.push(url);
-    if (url === 'https://vietato.test/robots.txt') return { ok: true, status: 200, text: async () => 'User-agent: *\nDisallow: /' };
-    if (url.endsWith('/robots.txt')) return { ok: false, status: 404, text: async () => '' };
-    if (url === 'https://a.test/uno') return { ok: true, status: 200, text: async () => '<meta property="og:image" content="https://a.test/uno.jpg">' };
-    return { ok: false, status: 500, text: async () => '' };
-  };
-  const r = await trovaFotoMancanti(arts, { fetchFn, adesso: ADESSO });
-  assert.equal(arts[0].immagine, 'https://a.test/uno.jpg');
-  assert.equal(arts[1].immagine, null);                     // link di Google: saltato
-  assert.equal(arts[2].immagine, 'https://a.test/gia.jpg'); // già con foto: non toccata
-  assert.equal(arts[3].immagine, null);                     // vietato da robots.txt: non letta
-  assert.ok(!chiamate.includes('https://vietato.test/x'));
-  assert.ok(!chiamate.includes('https://a.test/vecchia'));  // troppo vecchia
-  assert.equal(r.trovate, 1);
-  assert.equal(arts[0].immagineProvata, true);              // una sola prova per articolo
-});

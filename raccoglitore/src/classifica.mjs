@@ -23,6 +23,11 @@ const migliorePrima = (a, b) => {
   return pb - pa || new Date(a.data) - new Date(b.data);
 };
 
+// Tutte le foto diverse degli articoli del gruppo, prima quella della principale (al massimo 4)
+export function fotoDellaStoria(principale, articoli) {
+  return [...new Set([principale, ...articoli].map((a) => a.immagine).filter(Boolean))].slice(0, 4);
+}
+
 function scegliPrincipale(articoli) {
   return [...articoli].sort(migliorePrima)[0];
 }
@@ -45,6 +50,7 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
   const storie = gruppi.map(({ articoli: tutti }) => {
     const arts = unoPerFonte(tutti);
     const principale = scegliPrincipale(arts);
+    const foto = fotoDellaStoria(principale, tutti);
     const corretta = tutti.map((a) => correzioni.notizie?.[a.id]?.categoria).find(Boolean);
     // categoria unica per tutta la storia: voto delle fonti, pesato su quanto è sicura ognuna; a parità vale la principale
     const categoria = corretta ?? categoriaDellaStoria(arts, principale);
@@ -69,7 +75,10 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
       id: principale.id,
       titolo: principale.titolo,
       sottotitolo: principale.sottotitolo,
-      immagine: principale.immagine ?? arts.find((a) => a.immagine)?.immagine ?? null,
+      // la foto della notizia principale; se manca, quella di un altro articolo dello stesso gruppo
+      immagine: foto[0] ?? null,
+      // riserve per l'app: se la foto non si carica sul telefono, prova quelle degli altri articoli del gruppo
+      ...(foto.length > 1 ? { altreFoto: foto.slice(1) } : {}),
       link: principale.link,
       fonte: principale.fonte,
       data: new Date(piuRecente).toISOString(),

@@ -1,13 +1,49 @@
-// Foto delle notizie: molti feed non le mandano (Aprilia News, h24 notizie...).
-// Per le notizie recenti senza foto si apre la pagina dell'articolo e si legge l'immagine di anteprima
-// (og:image), la stessa che usano WhatsApp e Facebook per l'anteprima di un link.
-// Rispetta robots.txt, fa poche richieste per giro e ci prova una sola volta per articolo.
+// Foto delle notizie. Tre lavori, tutti con poche richieste per giro e rispettando robots.txt:
+// (Le foto scritte nei feed si leggono in rss.mjs; normalizzaImmagine porta http → https e completa gli indirizzi.)
+// 1. trovaFotoMancanti: per le notizie recenti senza foto si apre la pagina dell'articolo e si legge l'immagine
+//    di anteprima (og:image), la stessa che usano WhatsApp e Facebook per l'anteprima di un link.
+//    Se la pagina offre la stessa foto in misure più piccole (srcset di WordPress), si prende quella adatta
+//    al telefono (circa 800 punti di larghezza) invece dell'originale da diversi MB.
+// 2. controllaFoto: per le notizie nuove si controlla che l'indirizzo della foto funzioni (senza "referrer",
+//    come fa l'app). Se il sito risponde "non esiste" (404/410) o manda una pagina invece di una foto,
+//    la foto si toglie e si cerca quella della pagina dell'articolo. Un "vietato" (403) non toglie la foto:
+//    può essere un blocco per i programmi automatici che sul telefono non c'è (l'app ha comunque le riserve).
 import { vietato } from './robots.mjs';
-import { decodifica } from './rss.mjs';
+import { decodifica, normalizzaImmagine } from './rss.mjs';
 
-const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
+export const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
+const LARGHEZZA_IDEALE = 800;
+const TENTATIVI_MASSIMI = 3;
 
-/** Legge l'immagine di anteprima da una pagina HTML (og:image, twitter:image, image_src). */
+// nome del file senza estensione e senza le aggiunte di WordPress per le misure (-1024x683, -scaled, -rotated, -e1712345678)
+function nomeBase(url) {
+  try {
+    const ultimo = decodeURIComponent(new URL(url).pathname.split('/').pop() || '');
+    return ultimo.toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/(-\d+x\d+|-scaled|-rotated|-e\d{9,})+$/g, '');
+  } catch { return ''; }
+}
+
+/**
+ * Cerca nella pagina la stessa foto in una misura più adatta al telefono (attributo srcset delle immagini).
+ * Prende la più piccola larga almeno `larghezza` punti; se sono tutte più piccole, la più grande. null se non c'è.
+ */
+export function versioneLeggera(html, urlImmagine, urlPagina, larghezza = LARGHEZZA_IDEALE) {
+  const base = nomeBase(urlImmagine);
+  if (!base) return null;
+  for (const m of html.matchAll(/\b(?:data-)?srcset=["']([^"']+)["']/gi)) {
+    const voci = decodifica(m[1]).split(/,\s+/).map((v) => {
+      const [u, misura] = v.trim().split(/\s+/);
+      const w = Number((misura || '').match(/^(\d+)w$/)?.[1]);
+      return { url: normalizzaImmagine(u, urlPagina), w };
+    }).filter((v) => v.url && v.w && nomeBase(v.url) === base);
+    if (!voci.length) continue;
+    voci.sort((a, b) => a.w - b.w);
+    return (voci.find((v) => v.w >= larghezza) ?? voci[voci.length - 1]).url;
+  }
+  return null;
+}
+
+/** Legge l'immagine di anteprima da una pagina HTML (og:image, twitter:image, image_src), nella misura adatta al telefono. */
 export function immagineDaPagina(html, urlPagina) {
   const trovaMeta = (chiave) => {
     for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
@@ -21,11 +57,10 @@ export function immagineDaPagina(html, urlPagina) {
     (html.match(/<link\b[^>]*rel=["']image_src["'][^>]*>/i) || [''])[0].match(/href=["']([^"']+)["']/i)?.[1] ?? null];
   for (const c of candidati) {
     if (!c) continue;
-    try {
-      const u = new URL(decodifica(c.trim()), urlPagina);
-      if (u.protocol !== 'https:') continue;
-      return u.href;
-    } catch { /* indirizzo non valido */ }
+    let u;
+    try { u = new URL(decodifica(c.trim()), urlPagina); } catch { continue; }
+    if (u.protocol !== 'https:') continue; // da una pagina si accetta solo https (l'http qui di solito è un'immagine rotta)
+    return versioneLeggera(html, u.href, urlPagina) ?? u.href;
   }
   return null;
 }
@@ -36,34 +71,107 @@ async function scarica(fetchFn, url) {
   return r.text();
 }
 
-/**
- * Cerca le foto mancanti dalle pagine degli articoli. Modifica gli articoli (campo immagine).
- * - solo articoli recenti (ultimi `giorni`), dal più nuovo, al massimo `massimo` per giro
- * - ogni articolo si prova una volta sola (`immagineProvata`)
- * - i link di Google Notizie si saltano (la pagina è di Google, non dell'articolo)
- */
-export async function trovaFotoMancanti(articoli, { fetchFn, adesso, massimo = 8, giorni = 3 } = {}) {
-  const limite = adesso - giorni * 24 * 3600e3;
-  const candidati = articoli
-    .filter((a) => !a.immagine && !a.immagineProvata && new Date(a.data).getTime() >= limite && !/^https:\/\/news\.google\.com\//.test(a.link))
-    .sort((a, b) => new Date(b.data) - new Date(a.data))
-    .slice(0, massimo);
+// robots.txt letto una volta per sito e per giro
+function controlloRobots(fetchFn) {
   const robots = new Map();
-  const permesso = async (url) => {
+  return async (url) => {
     const u = new URL(url);
     if (!robots.has(u.origin)) {
       try { robots.set(u.origin, await scarica(fetchFn, `${u.origin}/robots.txt`)); } catch { robots.set(u.origin, ''); }
     }
     return !vietato(robots.get(u.origin), u.pathname);
   };
+}
+
+const eGoogle = (link) => /^https:\/\/news\.google\.com\//.test(link);
+
+/**
+ * Cerca le foto mancanti dalle pagine degli articoli. Modifica gli articoli (campo immagine).
+ * - solo articoli recenti (ultimi `giorni`), dal più nuovo, al massimo `massimo` per giro
+ * - se la pagina si legge, la prova è fatta (`immagineProvata`); se il sito non risponde si riprova
+ *   nei giri successivi, al massimo 3 volte (`immagineTentativi`)
+ * - i link di Google Notizie si saltano (la pagina è di Google, non dell'articolo)
+ */
+export async function trovaFotoMancanti(articoli, { fetchFn, adesso, massimo = 8, giorni = 3 } = {}) {
+  const limite = adesso - giorni * 24 * 3600e3;
+  const candidati = articoli
+    .filter((a) => !a.immagine && !a.immagineProvata && new Date(a.data).getTime() >= limite && !eGoogle(a.link))
+    .sort((a, b) => new Date(b.data) - new Date(a.data))
+    .slice(0, massimo);
+  const permesso = controlloRobots(fetchFn);
   let trovate = 0;
   for (const a of candidati) {
-    a.immagineProvata = true;
     try {
-      if (!(await permesso(a.link))) continue;
+      if (!(await permesso(a.link))) { a.immagineProvata = true; continue; }
       const immagine = immagineDaPagina(await scarica(fetchFn, a.link), a.link);
-      if (immagine) { a.immagine = immagine; trovate++; }
-    } catch { /* pagina non raggiungibile: si va avanti */ }
+      a.immagineProvata = true;
+      if (immagine && immagine !== a.immagineRotta) { a.immagine = immagine; trovate++; }
+    } catch {
+      // pagina non raggiungibile: si riprova al giro dopo, ma non all'infinito
+      a.immagineTentativi = (a.immagineTentativi ?? 0) + 1;
+      if (a.immagineTentativi >= TENTATIVI_MASSIMI) a.immagineProvata = true;
+    }
   }
   return { provati: candidati.length, trovate };
+}
+
+/**
+ * Esito del controllo di una foto: 'ok', 'rotta' (non esiste o non è una foto) o 'dubbio' (vietato, errore del server, rete).
+ * Prima una richiesta HEAD (solo le intestazioni, niente foto scaricata); se il sito non la accetta, una GET dei primi byte.
+ */
+export async function provaFoto(fetchFn, url) {
+  const chiedi = (metodo) => fetchFn(url, {
+    method: metodo,
+    headers: { 'user-agent': USER_AGENT, accept: 'image/avif,image/webp,image/*,*/*;q=0.8', ...(metodo === 'GET' ? { range: 'bytes=0-2047' } : {}) },
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(10000),
+    redirect: 'follow'
+  });
+  let r;
+  try {
+    r = await chiedi('HEAD');
+    if ([405, 501].includes(r.status) || (r.status === 403 && !r.headers?.get?.('content-type'))) r = await chiedi('GET');
+  } catch {
+    return { esito: 'dubbio', motivo: 'rete' };
+  }
+  try { await r.body?.cancel?.(); } catch { /* niente da chiudere */ }
+  if ([404, 410].includes(r.status)) return { esito: 'rotta', motivo: `risposta ${r.status}` };
+  if (!r.ok) return { esito: 'dubbio', motivo: `risposta ${r.status}` };
+  const tipo = r.headers?.get?.('content-type') ?? '';
+  if (tipo && !/^image\//i.test(tipo) && !/octet-stream/i.test(tipo)) return { esito: 'rotta', motivo: `non è una foto (${tipo.split(';')[0]})` };
+  return { esito: 'ok', peso: Number(r.headers?.get?.('content-length')) || null };
+}
+
+/**
+ * Controlla, una volta sola, le foto delle notizie nuove (ultimi `giorni`, al massimo `massimo` per giro).
+ * Le foto rotte si tolgono (resta l'indirizzo in `immagineRotta`) e si potrà cercare quella della pagina.
+ */
+export async function controllaFoto(articoli, { fetchFn, adesso, massimo = 15, giorni = 2 } = {}) {
+  const limite = adesso - giorni * 24 * 3600e3;
+  const candidati = articoli
+    .filter((a) => a.immagine && a.immagineVerificata == null && new Date(a.data).getTime() >= limite)
+    .sort((a, b) => new Date(b.data) - new Date(a.data))
+    .slice(0, massimo);
+  // la stessa foto usata da più articoli si controlla una volta
+  const esiti = new Map();
+  let rotte = 0;
+  for (const a of candidati) {
+    if (!esiti.has(a.immagine)) esiti.set(a.immagine, await provaFoto(fetchFn, a.immagine));
+    const { esito, motivo } = esiti.get(a.immagine);
+    if (esito === 'dubbio') {
+      // si riprova al giro dopo, al massimo 3 volte; poi la foto resta com'è (sul telefono l'app ha le riserve)
+      a.immagineControlli = (a.immagineControlli ?? 0) + 1;
+      if (a.immagineControlli >= TENTATIVI_MASSIMI) { a.immagineVerificata = 'incerta'; a.immagineMotivo = motivo; }
+      continue;
+    }
+    a.immagineVerificata = esito === 'ok';
+    if (esito === 'rotta') {
+      a.immagineRotta = a.immagine;
+      a.immagineMotivo = motivo;
+      a.immagine = null;
+      a.immagineProvata = false; // così trovaFotoMancanti prova la pagina dell'articolo
+      rotte++;
+    }
+  }
+  return { controllate: candidati.length, rotte };
 }

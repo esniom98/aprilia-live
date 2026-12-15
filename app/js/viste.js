@@ -1,6 +1,6 @@
 // Le schermate dell'app. Ogni funzione costruisce e restituisce i pezzi da mettere in pagina.
 import { h, icona, ICONE } from './dom.js';
-import { tempoFa, urlSicuro, scegliStorie, limitaScheda } from './logica.js';
+import { tempoFa, urlSicuro, fotoDaProvare, scegliStorie, limitaScheda } from './logica.js';
 import { VERSIONE_APP } from './config.js';
 import { riscaricaApp } from './aggiornamento.js';
 import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso } from './installa.js';
@@ -54,10 +54,14 @@ function segnaposto(categoria, classe = '') {
   return h('div', { class: `segnaposto ${classe}`.trim(), 'data-cat': categoria, 'aria-hidden': 'true' }, icona(ICONE_CATEGORIA[categoria] ?? ICONE_CATEGORIA.altro));
 }
 
-function immagine(url, classe, sostituisci) {
-  const sicuro = url && urlSicuro(url);
-  if (!sicuro) return null;
-  return h('img', { src: sicuro, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', class: classe, onerror: (e) => e.target.replaceWith(sostituisci()) });
+// Foto della notizia: se non si carica (sito che la blocca, indirizzo rotto, rete) prova le foto degli altri
+// articoli dello stesso gruppo (altreFoto, una dopo l'altra) e solo alla fine mette il segnaposto.
+function immagine(s, classe, sostituisci) {
+  const lista = fotoDaProvare(s).map(urlSicuro).filter(Boolean);
+  if (!lista.length) return null;
+  let i = 0;
+  return h('img', { src: lista[0], alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', class: classe,
+    onerror: (e) => { if (++i < lista.length) e.target.src = lista[i]; else e.target.replaceWith(sostituisci()); } });
 }
 
 const nomeCat = (ctx, id) => ctx.dati.categorie.nomi[id] ?? id;
@@ -69,7 +73,7 @@ function stella(s, ctx) {
 }
 
 function cartaGrande(s, ctx) {
-  const img = immagine(s.immagine, '', () => segnaposto(s.categoria, 'seg-grande'));
+  const img = immagine(s, '', () => segnaposto(s.categoria, 'seg-grande'));
   const bottone = h('button', { type: 'button', class: 'grande', onclick: () => ctx.apri(s), 'aria-label': `Apri: ${s.titolo}` },
     img ?? segnaposto(s.categoria, 'seg-grande'),
     h('div', { class: 'testo' },
@@ -82,7 +86,7 @@ function cartaGrande(s, ctx) {
 }
 
 function cartaLista(s, numero, ctx) {
-  const img = immagine(s.immagine, 'miniatura', () => segnaposto(s.categoria, 'miniatura')) ?? segnaposto(s.categoria, 'miniatura');
+  const img = immagine(s, 'miniatura', () => segnaposto(s.categoria, 'miniatura')) ?? segnaposto(s.categoria, 'miniatura');
   return h('div', { class: 'carta' },
     h('button', { type: 'button', class: 'scheda-notizia', onclick: () => ctx.apri(s) },
       numero != null && h('div', { class: 'numero', 'aria-hidden': 'true' }, numero),

@@ -38,15 +38,44 @@ function attributo(blocco, nome, attr) {
   return m ? decodifica(m[1]) : '';
 }
 
-function trovaImmagine(blocco, contenuto) {
-  const candidati = [
+// Foto della notizia dal feed: media:content, media:thumbnail, enclosure, poi le <img> del testo.
+// Nelle <img> si guardano anche data-src / data-lazy-src (siti che caricano le foto "pigre": in src c'è un segnaposto)
+// e si saltano faccine, contatori e immagini da 1 pixel. Gli indirizzi http diventano https (l'app mostra solo https),
+// quelli relativi diventano completi.
+const NON_FOTO = /(s\.w\.org\/images\/core\/emoji|gravatar\.com|feeds\.feedburner|pixel|spacer|blank\.gif|\/emoji\/)/i;
+
+/** Indirizzo della foto pronto per l'app: sempre https e completo. null se non valido o se non è una foto vera. */
+export function normalizzaImmagine(url, base) {
+  if (!url) return null;
+  try {
+    const testo = decodifica(String(url).trim());
+    if (/^data:/i.test(testo)) return null;
+    const u = new URL(testo, base);
+    if (u.protocol === 'http:') u.protocol = 'https:';
+    return u.protocol === 'https:' && !NON_FOTO.test(u.href) ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function trovaImmagine(blocco, contenuto, link) {
+  const media = [
     attributo(blocco, 'media:content', 'url'),
     attributo(blocco, 'media:thumbnail', 'url'),
-    (blocco.match(/<enclosure\s[^>]*type=["']image[^>]*>/i) || [''])[0].match(/url=["']([^"']+)["']/i)?.[1] ?? '',
-    (contenuto.match(/<img\s[^>]*?src=["']([^"']+)["']/i) || [])[1] ?? ''
+    (blocco.match(/<enclosure\s[^>]*type=["']image[^>]*>/i) || [''])[0].match(/url=["']([^"']+)["']/i)?.[1] ?? ''
   ];
-  const url = candidati.find((u) => /^https?:\/\//i.test(u || ''));
-  return url ? decodifica(url) : null;
+  for (const u of media) {
+    const buono = normalizzaImmagine(u, link);
+    if (buono) return buono;
+  }
+  for (const m of contenuto.matchAll(/<img\b[^>]*>/gi)) {
+    const t = m[0];
+    if (/\b(?:width|height)=["']?1["'\s>/]/i.test(t)) continue;
+    const valore = (nome) => t.match(new RegExp(`\\s${nome}=["']([^"']+)["']`, 'i'))?.[1];
+    const buono = normalizzaImmagine(valore('data-lazy-src') ?? valore('data-src') ?? valore('src'), link);
+    if (buono) return buono;
+  }
+  return null;
 }
 
 function troncaTesto(testo, max) {
@@ -89,7 +118,7 @@ export function leggiFeed(xml) {
       titolo,
       sottotitolo,
       link,
-      immagine: trovaImmagine(b, contenuto + descrizione),
+      immagine: trovaImmagine(b, contenuto + descrizione, link),
       data: Number.isNaN(data.getTime()) ? null : data.toISOString(),
       sezioniSito: categorie
     });
