@@ -1,7 +1,7 @@
 // Controllo delle categorie e dei raggruppamenti sulle notizie vere dell'archivio.
 // Rifà la categoria di ogni articolo con le regole attuali e mostra: categoria di prima e di adesso, quanto è sicura
 // e perché; poi le storie (articoli raggruppati), gli articoli che non compaiono in nessuna storia
-// e i possibili doppioni (articoli simili rimasti in storie diverse: da guardare a mano).
+// le storie che il controllo prima della pubblicazione giudica dubbie, e i possibili doppioni (articoli simili rimasti in storie diverse: da guardare a mano).
 // Uso: node strumenti/controlla-categorie.mjs [archivio.json] [file-di-uscita.md]
 // Senza archivio usa dati/archivio.json. Senza file di uscita stampa sullo schermo. Non scrive niente in dati/.
 import { readFile, writeFile } from 'node:fs/promises';
@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { categorizzaTutti } from '../src/categorie.mjs';
 import { costruisciStorie } from '../src/classifica.mjs';
 import { possibiliDoppioni } from '../src/raggruppa.mjs';
+import { elencoDubbie } from '../src/coerenza.mjs';
 
 const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const leggi = async (f) => JSON.parse(await readFile(path.isAbsolute(f) ? f : path.join(radice, 'dati', f), 'utf8'));
@@ -36,7 +37,10 @@ for (const a of incerte) righe.push(`- ${a.fonte} — **${a.categoria}** (${a.ca
 if (!incerte.length) righe.push('Nessuna.');
 
 const adesso = Math.max(...articoli.map((a) => new Date(a.data).getTime())) + 3600e3;
-const storie = costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg);
+const storie = costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg, categorie);
+righe.push('', '## Controllo prima della pubblicazione (categorie dubbie, messe in Annunci utili)', '');
+for (const d of elencoDubbie(storie)) righe.push(`- ${d.fonte} — **${d.scartata} → ${d.messaIn}** — ${d.titolo}  \n  _${d.motivo}_`);
+if (!elencoDubbie(storie).length) righe.push('Nessuna.');
 righe.push('', '## Storie con più articoli', '');
 for (const s of storie.filter((x) => x.altreFonti.length)) {
   righe.push(`- **${s.categoria}** — ${s.titolo} (${s.fonte})`);

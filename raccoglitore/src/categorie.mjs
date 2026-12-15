@@ -1,5 +1,6 @@
 // Assegna una categoria a ogni notizia mettendo insieme più indizi, ognuno con un peso:
-//  1. la sezione dichiarata dal sito nel feed (es. <category>Eventi</category>)
+//  1. la sezione dichiarata dal sito nel feed (es. <category>Eventi</category>). Se la sezione intera non è
+//     nell'elenco, valgono le sue singole parole con un peso più basso (es. "spettacolo e cultura" → spettacolo → Eventi)
 //  2. la sezione nell'indirizzo dell'articolo (es. aprilianews.it/eventi/...)
 //  3. le parole chiave: "forti" (quasi sicure, es. "concerto", "arrestato") e normali (indizi deboli, es. "teatro", "natale")
 //     Il titolo pesa il doppio del sottotitolo. Ogni parola conta una volta sola per campo.
@@ -11,7 +12,7 @@
 // Tutte le parole e i pesi stanno in dati/config/categorie.json.
 import { normalizza, trova, parole, similarita, creaDizionario, nomiPropri } from './testo.mjs';
 
-const PESI_PREDEFINITI = { sezioneSito: 6, indirizzo: 6, forte: 3, parola: 1, titolo: 2, sottotitolo: 1, sogliaSicura: 3, contesto: 4 };
+const PESI_PREDEFINITI = { sezioneSito: 6, parteDiSezione: 4, indirizzo: 6, forte: 3, parola: 1, titolo: 2, sottotitolo: 1, sogliaSicura: 3, contesto: 4 };
 const GIORNO = 24 * 3600e3;
 
 /** Le parti dell'indirizzo che possono essere una sezione (tutte tranne l'ultima, che è il titolo dell'articolo). */
@@ -37,6 +38,17 @@ export function puntiCategorie(notizia, config) {
   // 1 e 2: sezioni del sito (una categoria conta una volta sola per tipo di indizio)
   const daSezioni = new Set((notizia.sezioniSito ?? []).map((s) => traduzioneSezioniSito[s.toLowerCase().trim()]).filter(Boolean));
   for (const id of daSezioni) aggiungi(id, pesi.sezioneSito, 'sezione del sito');
+  // sezioni non tradotte per intero: contano le singole parole (es. "babbo natale in vespa" → natale → Eventi)
+  const daParti = new Map();
+  for (const s of notizia.sezioniSito ?? []) {
+    const chiave = s.toLowerCase().trim();
+    if (traduzioneSezioniSito[chiave]) continue;
+    for (const p of chiave.split(/[\s,/#-]+/)) {
+      const id = traduzioneSezioniSito[p];
+      if (id && !daSezioni.has(id) && !daParti.has(id)) daParti.set(id, s);
+    }
+  }
+  for (const [id, s] of daParti) aggiungi(id, pesi.parteDiSezione, `parte della sezione "${s}"`);
   const daIndirizzo = new Set(sezioniDaIndirizzo(notizia.link).map((s) => traduzioneSezioniSito[s]).filter(Boolean));
   for (const id of daIndirizzo) aggiungi(id, pesi.indirizzo, 'sezione nell\'indirizzo');
   // 3: parole chiave

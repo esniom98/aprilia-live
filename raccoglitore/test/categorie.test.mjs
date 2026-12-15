@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { spiegaCategoria, categorizzaTutti, sezioniDaIndirizzo } from '../src/categorie.mjs';
 import { raggruppa } from '../src/raggruppa.mjs';
 import { costruisciStorie, categoriaDellaStoria } from '../src/classifica.mjs';
+import { controllaCategoria, elencoDubbie } from '../src/coerenza.mjs';
 import { scegliTop } from '../src/top.mjs';
 import { creaDizionario, nomiPropri } from '../src/testo.mjs';
 
@@ -50,7 +51,12 @@ const CASI_REALI = [
   ['Terracina - Minacce di morte e botte alla moglie, 45enne allontanato da casa', 'Disposta l\'applicazione del braccialetto elettronico nei confronti di un 45enne', GN, 'cronaca'],
   ['Tangenziale di Grottaferrata salta-Squarciarelli: dopo 3 rinvii finalmente arriva un segnale', 'Appena diciassette giorni fa il nostro giornale aveva parlato della gara per la tangenziale', GN, 'viabilita'],
   ['Fondi celebra l’Infiorata, Patrimonio Unesco', 'La città ha partecipato all’Infiorata nazionale diffusa', GN, 'eventi'],
-  ['OBIETTIVO TERRA 2027: al via le iscrizioni al concorso fotografico dedicato alle Aree Protette', 'Cerimonia di premiazione a Roma il 24 maggio 2027', GN, 'eventi']
+  ['OBIETTIVO TERRA 2027: al via le iscrizioni al concorso fotografico dedicato alle Aree Protette', 'Cerimonia di premiazione a Roma il 24 maggio 2027', GN, 'eventi'],
+  // segnalato da Simone il 15/12 sera: il presepe del Comitato di Quartiere era in Politica per la parola "comitato"
+  ['Aprilia, si rinnova la magia del Presepe al quartiere Carroceto.', 'Un progetto comunitario del Comitato di Quartiere, dove ognuno ha contribuito come ha potuto, per realizzare un presepe rappresentativo di idee e sentimenti.', 'https://www.studio93.it/aprilia-si-rinnova-la-magia-del-presepe-al-quartiere-carroceto', 'eventi'],
+  // un concorso di presepi vinto da una scuola resta in Scuola
+  ['Presepi della Regione Lazio, vince l\'Istituto Matteotti di Aprilia', 'Gran parte del lavoro presepiale è stato realizzato con materiale riciclato dagli alunni della scuola: un lavoro scolastico.', 'https://www.studio93.it/presepi-regione-lazio', 'scuola'],
+  ['Aprilia, una cittadina pignora il Comune: se l’assicurazione non paga devono farlo le casse pubbliche', 'Una vicenda iniziata oltre quattro anni fa', 'https://ilcaffe.tv/articolo/268985/pignora', 'politica']
 ];
 
 test('casi reali: ogni notizia controllata il 15/12 va nella categoria giusta', () => {
@@ -304,4 +310,49 @@ test('possibili doppioni: elenca le coppie simili rimaste separate, senza cambia
   const lista = possibiliDoppioni(sfondo, ranking);
   assert.ok(lista.length > 0);
   assert.ok(lista.every((d) => d.a.link !== d.b.link));
+});
+
+// ---- Sezioni del sito scritte per esteso e controllo prima della pubblicazione (caso del presepe, 15/12/2026) ----
+test('sezioni del sito: se la sezione intera non è in elenco valgono le sue parole', () => {
+  const a = art('Una serata speciale a Carroceto', '', 'https://esempio.test/x', { sezioniSito: ['in primo piano', 'babbo natale in vespa'] });
+  const r = spiegaCategoria(a, categorie);
+  assert.equal(r.categoria, 'eventi');
+  assert.match(r.motivo, /parte della sezione "babbo natale in vespa"/);
+  // le sezioni generiche continuano a non contare
+  assert.equal(spiegaCategoria(art('Un pomeriggio a Carroceto', '', 'https://esempio.test/y', { sezioniSito: ['in primo piano', 'aprilia'] }), categorie).certezza, 'predefinita');
+});
+
+test('controllo prima della pubblicazione: una sola parola debole non basta per mettere una notizia in Politica', () => {
+  // con le regole di prima: "comitato" nel sottotitolo (1 punto) → Politica; l'altra fonte senza indizi
+  const vecchie = structuredClone(categorie);
+  vecchie.categorie.politica.parole.push('comitato');
+  vecchie.categorie.eventi.parole = vecchie.categorie.eventi.parole.filter((p) => !p.startsWith('presep'));
+  vecchie.traduzioneSezioniSito = {};
+  const lista = categorizzaTutti([
+    art('Si rinnova la magia del Presepe del CdQ Carroceto', 'Presso l’area verde Battaglia di Takrouna in...', 'https://www.aprilianews.it/prima-pagina/presepe-cdq/', { fonte: 'Aprilia News' }),
+    art('Aprilia, si rinnova la magia del Presepe al quartiere Carroceto.', 'Un progetto comunitario del Comitato di Quartiere, per realizzare un presepe.', 'https://www.studio93.it/presepe-carroceto', { fonte: 'Studio 93', sezioniSito: ['aprilia', 'in primo piano'] })
+  ], vecchie);
+  assert.equal(categoriaDellaStoria(lista, lista[0]), 'politica');
+  const c = controllaCategoria(lista, 'politica', vecchie);
+  assert.equal(c.categoria, 'annunci');
+  assert.equal(c.dubbia, true);
+  const storie = costruisciStorie(lista, { notizie: {} }, ranking, Date.parse('2026-12-15T18:00:00Z'), rilevanzaCfg, vecchie);
+  assert.equal(storie.length, 1);
+  assert.equal(storie[0].categoria, 'annunci');
+  assert.equal(elencoDubbie(storie)[0].scartata, 'politica');
+  // con le regole attuali la stessa storia va in Eventi e non è dubbia
+  const nuove = categorizzaTutti(lista.map(({ categoria, categoriaCertezza, categoriaMotivo, ...a }) => a), categorie);
+  const giuste = costruisciStorie(nuove, { notizie: {} }, ranking, Date.parse('2026-12-15T18:00:00Z'), rilevanzaCfg, categorie);
+  assert.equal(giuste[0].categoria, 'eventi');
+  assert.equal(elencoDubbie(giuste).length, 0);
+});
+
+test('controllo prima della pubblicazione: indizi deboli di più fonti insieme bastano; la correzione dell\'admin non si tocca', () => {
+  const debole = (titolo) => ({ ...art(titolo), categoria: 'sport', categoriaCertezza: 'debole' });
+  const lista = [debole('Grande vittoria ieri sera'), debole('La vittoria della squadra di casa')];
+  assert.equal(controllaCategoria(lista, 'sport', categorie).categoria, 'sport');
+  const storie = costruisciStorie([{ ...art('Una notizia qualsiasi'), id: 'corretta', categoria: 'politica', categoriaCertezza: 'debole' }],
+    { notizie: { corretta: { categoria: 'politica' } } }, ranking, Date.parse('2026-12-15T18:00:00Z'), rilevanzaCfg, categorie);
+  assert.equal(storie[0].categoria, 'politica');
+  assert.equal(storie[0].categoriaDubbia, undefined);
 });

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { leggiFeed, riparaCodifica, pulisciSottotitolo } from './rss.mjs';
 import { categorizzaTutti } from './categorie.mjs';
 import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
+import { elencoDubbie } from './coerenza.mjs';
 import { scegliTop, ordinaConTop } from './top.mjs';
 import { vietato } from './robots.mjs';
 import { eAprilia, ammessa } from './omonimie.mjs';
@@ -182,14 +183,17 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   await controllaFoto(articoli, { fetchFn, adesso }).catch(() => null);
   await trovaFotoMancanti(articoli, { fetchFn, adesso }).catch(() => null);
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - ranking.giorniInFeed * GIORNO);
-  const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg);
+  // prima della pubblicazione ogni storia passa dal controllo delle categorie (src/coerenza.mjs):
+  // quelle con indizi troppo deboli vanno in Annunci utili e finiscono in stato.json → categorieDubbie
+  const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg, categorie);
+  stato.categorieDubbie = elencoDubbie(tutteLeStorie);
   const ultimora = trovaUltimaOra(tutteLeStorie, correzioni, ranking, adesso);
   // Top con varietà: le storie scelte vanno in testa all'elenco e 'limiti.top' dice all'app quante sono (anche meno di 10)
   const limiti = { top: 10, altre: 20, ...ranking.limiti };
   const { scelte: top } = scegliTop(tutteLeStorie, { posti: limiti.top, ...ranking.top });
   const storie = ordinaConTop(tutteLeStorie, top);
   limiti.top = top.length;
-  const pulite = storie.map(({ _primo, _fonti, ...resto }) => resto);
+  const pulite = storie.map(({ _primo, _fonti, categoriaDubbia, ...resto }) => resto);
 
   const nomiCategorie = Object.fromEntries(Object.entries(categorie.categorie).map(([id, c]) => [id, c.nome]));
   await mkdir(cartellaDati, { recursive: true });
