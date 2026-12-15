@@ -188,7 +188,7 @@
     "sito": "https://www.comune.aprilia.lt.it",
     "feed": "https://www.comune.aprilia.lt.it/rss.xml",
     "soloAprilia": true,
-    "attivo": true,
+    "attivo": false,
     "ambito": "aprilia"
   },
   {

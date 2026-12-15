@@ -316,3 +316,27 @@ test('archivio già salvato: titoli e riassunti vecchi si ripuliscono al giro su
   assert.deepEqual(notizie.storie.map((s) => [s.titolo, s.sottotitolo]), [['Aprilia, nuovo parcheggio in centro', 'Apre lunedì con 120 posti auto gratuiti']]);
   await rm(radice, { recursive: true, force: true });
 });
+
+test('fonte disattivata ("attivo": false): le sue notizie già in archivio spariscono, le altre restano (caso Comune di Aprilia, 15/12)', async () => {
+  const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
+  await mkdir(path.join(radice, 'dati'), { recursive: true });
+  await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
+  const { writeFile } = await import('node:fs/promises');
+  const siti = [
+    { id: 'sferamagazine', nome: 'Sfera Magazine', sito: 'https://www.sferamagazine.it', feed: 'https://www.sferamagazine.it/feed/', soloAprilia: true, ambito: 'provincia', attivo: true },
+    { id: 'comuneaprilia', nome: 'Comune di Aprilia', sito: 'https://www.comune.aprilia.lt.it', feed: 'https://www.comune.aprilia.lt.it/rss.xml', soloAprilia: true, ambito: 'aprilia', attivo: false }
+  ];
+  await writeFile(path.join(radice, 'dati', 'config', 'siti.json'), JSON.stringify(siti));
+  const art = (id, titolo, fonteId, fonte) => ({ id, titolo, sottotitolo: '', link: `https://x.test/${id}`, immagine: null, data: '2026-12-15T10:00:00.000Z', sezioniSito: [], fonte, fonteId });
+  await writeFile(path.join(radice, 'dati', 'archivio.json'), JSON.stringify({ articoli: [
+    art('c1', 'Aprilia, avviso sul nuovo portale dello Sportello Unico Edilizia', 'comuneaprilia', 'Comune di Aprilia'),
+    art('s1', 'Aprilia, nuovo parcheggio in centro', 'sferamagazine', 'Sfera Magazine')
+  ] }));
+  const fetchFn = async () => ({ ok: false, status: 404, headers: { get: () => null }, text: async () => '' });
+  await esegui({ radice, fetchFn, adesso: Date.parse('2026-12-15T15:00:00Z') });
+  const archivio = JSON.parse(await readFile(path.join(radice, 'dati', 'archivio.json'), 'utf8'));
+  assert.deepEqual(archivio.articoli.map((a) => a.id), ['s1']);
+  const notizie = JSON.parse(await readFile(path.join(radice, 'dati', 'notizie.json'), 'utf8'));
+  assert.deepEqual(notizie.storie.map((s) => s.titolo), ['Aprilia, nuovo parcheggio in centro']);
+  await rm(radice, { recursive: true, force: true });
+});
