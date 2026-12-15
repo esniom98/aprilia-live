@@ -1,9 +1,30 @@
 {
  "articoli": [
   {
+   "id": "21964e9293bf",
+   "titolo": "Aprilia, si rinnova la magia del Presepe al quartiere Carroceto.",
+   "sottotitolo": "Un progetto comunitario del Comitato di Quartiere, dove ognuno ha contribuito come ha potuto, per realizzare un presepe rappresentativo di idee e sentimenti.",
+   "link": "https://www.studio93.it/aprilia-si-rinnova-la-magia-del-presepe-al-quartiere-carroceto",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/S5cyt0sg4hUzcIKUT7jH0ql4LYP90OtvHKoAuqLD.jpg",
+   "data": "2026-12-15T16:48:10.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura",
+    "natale",
+    "presepi"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "politica",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"comitato\" nel sottotitolo (1 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "88d327464dc1",
    "titolo": "La Gramsci di Aprilia conquista il TgR Lazio con il suo progetto sull’IA",
-   "sottotitolo": "La Gramsci di Aprilia conquista il TgR Lazio con il suo progetto sull’IA News di Aprilia in tempo reale L’Istituto Comprensivo Antonio Gramsci di Aprilia premiato per l’utilizzo…",
+   "sottotitolo": "L’Istituto Comprensivo Antonio Gramsci di Aprilia premiato per l’utilizzo…",
    "link": "https://www.sferamagazine.it/aprilia/la-gramsci-di-aprilia-conquista-il-tgr-lazio-con-il-suo-progetto-sullia/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/Screenshot-2026-12-15-alle-17.06.41-300x215.png",
    "data": "2026-12-15T16:11:32.000Z",
@@ -278,7 +299,7 @@
   {
    "id": "dc27f9ea576c",
    "titolo": "Aprilia Teatro Festival, nel 2027 torna la terza edizione",
-   "sottotitolo": "Aprilia Teatro Festival, nel 2027 torna la terza edizione News di Aprilia in tempo reale Aprilia Teatro Festival, dal 10 gennaio all’8 maggio la terza edizione: un cartellone…",
+   "sottotitolo": "Aprilia Teatro Festival, dal 10 gennaio all’8 maggio la terza edizione: un cartellone…",
    "link": "https://www.sferamagazine.it/aprilia/aprilia-teatro-festival-nel-2027-torna-la-terza-edizione/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-12.13.12-213x300.jpeg",
    "data": "2026-12-15T14:00:01.000Z",
@@ -339,7 +360,7 @@
   {
    "id": "afd452b3260a",
    "titolo": "Si rinnova la magia del Presepe del CdQ Carroceto",
-   "sottotitolo": "Si rinnova la magia del Presepe del CdQ Carroceto. Presso l’area verde Battaglia di Takrouna in...",
+   "sottotitolo": "Presso l’area verde Battaglia di Takrouna in...",
    "link": "https://www.aprilianews.it/prima-pagina/si-rinnova-la-magia-del-presepe-del-cdq-carroceto/",
    "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261215-WA0023.jpg",
    "data": "2026-12-15T13:16:32.000Z",
@@ -413,7 +434,7 @@
   {
    "id": "2281edf471d4",
    "titolo": "L’I.C. “Antonio Gramsci” apre le porte della nuova sede di Piazza dei Bersaglieri",
-   "sottotitolo": "L’I.C. “Antonio Gramsci” apre le porte della nuova sede di Piazza dei Bersaglieri News di Aprilia in tempo reale Gli Open Day dal 16 al 18 dicembre per scoprire l’offerta…",
+   "sottotitolo": "Gli Open Day dal 16 al 18 dicembre per scoprire l’offerta…",
    "link": "https://www.sferamagazine.it/aprilia/la-scuola-gramsci-apre-le-porte-della-nuova-sede-di-piazza-dei-bersaglieri/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-06.20.19-212x300.jpeg",
    "data": "2026-12-15T09:17:55.000Z",
@@ -515,7 +536,7 @@
   {
    "id": "1a63a331f810",
    "titolo": "“Acqua come bene comune Il ruolo del territorio e delle istituzioni”, il 18 dicembre ad Aprilia",
-   "sottotitolo": "“Acqua come bene comune Il ruolo del territorio e delle istituzioni”, il 18 dicembre ad Aprilia News di Aprilia in tempo reale “La gestione dell’acqua pubblica è un obiettivo…",
+   "sottotitolo": "“La gestione dell’acqua pubblica è un obiettivo…",
    "link": "https://www.sferamagazine.it/ambiente/acqua-come-bene-comune-il-ruolo-del-territorio-e-delle-istituzioni-il-18-dicembre-ad-aprilia/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/IMG_7298-240x300.png",
    "data": "2026-12-14T18:26:41.000Z",
@@ -593,7 +614,7 @@
   {
    "id": "61593976af0a",
    "titolo": "Aprilia, Spazio 47 mette in scena 5 concerti con “Spazio alla Musica”",
-   "sottotitolo": "Aprilia, Spazio 47 mette in scena 5 concerti con “Spazio alla Musica” News di Aprilia in tempo reale “Spazio alla Musica”, dal 10 gennaio al via la nuova rassegna di Spazio 47…",
+   "sottotitolo": "“Spazio alla Musica”, dal 10 gennaio al via la nuova rassegna di Spazio 47…",
    "link": "https://www.sferamagazine.it/aprilia/cultura-aprilia/aprilia-spazio-47-mette-in-scena-5-concerti-con-spazio-alla-musica/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/LOCANDINA-6-212x300.jpg",
    "data": "2026-12-14T16:11:36.000Z",
@@ -607,7 +628,7 @@
    "fonteId": "sferamagazine",
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"in scena\" nel titolo, \"musica\" nel titolo, \"concert\" nel sottotitolo, \"in scena\" nel sottotitolo, \"rassegna\" nel sottotitolo, \"musica\" nel sottotitolo (30 punti)",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"in scena\" nel titolo, \"musica\" nel titolo, \"rassegna\" nel sottotitolo, \"musica\" nel sottotitolo (24 punti)",
    "immagineVerificata": true
   },
   {
@@ -709,7 +730,7 @@
   {
    "id": "31f317ad48e5",
    "titolo": "Aprilia presente a Fiano Romano: cresce la rete di “Progetto Civico Italia” nel Lazio",
-   "sottotitolo": "Aprilia presente a Fiano Romano: cresce la rete di “Progetto Civico Italia” nel Lazio News di Aprilia in tempo reale All’evento anche il coordinamento di Latina con Giovanna…",
+   "sottotitolo": "All’evento anche il coordinamento di Latina con Giovanna…",
    "link": "https://www.sferamagazine.it/aprilia/politica/aprilia-presente-a-fiano-romano-cresce-la-rete-di-progetto-civico-italia-nel-lazio/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/unnamed-2026-12-14T142610.528-300x263.jpg",
    "data": "2026-12-14T13:28:19.000Z",
@@ -724,7 +745,7 @@
    "fonteId": "sferamagazine",
    "categoria": "politica",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"progetto civico\" nel titolo, \"progetto civico\" nel sottotitolo (21 punti)",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"progetto civico\" nel titolo (18 punti)",
    "immagineVerificata": true
   },
   {
@@ -898,7 +919,7 @@
   {
    "id": "254fd681eb08",
    "titolo": "Aprilia, evade i domiciliari per prelevare con carta rubata: 46enne in carcere",
-   "sottotitolo": "Aprilia, evade i domiciliari per prelevare con carta rubata: 46enne in carcere News di Aprilia in tempo reale Aprilia, donna di 46 anni ai domiciliari per stalking esce di casa…",
+   "sottotitolo": "Aprilia, donna di 46 anni ai domiciliari per stalking esce di casa…",
    "link": "https://www.sferamagazine.it/aprilia/cronaca/aprilia-evade-i-domiciliari-per-prelevare-con-carta-rubata-46enne-in-carcere/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/07/carabinieri-campoverde-300x144.png",
    "data": "2026-12-14T10:00:02.000Z",
@@ -918,7 +939,7 @@
    "fonteId": "sferamagazine",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"carcere\" nel titolo, \"evade\" nel sottotitolo, \"domiciliari\" nel sottotitolo, \"stalking\" nel sottotitolo, \"carcere\" nel sottotitolo (36 punti)",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"carcere\" nel titolo, \"domiciliari\" nel sottotitolo, \"stalking\" nel sottotitolo (32 punti)",
    "immagineVerificata": true
   },
   {
@@ -968,7 +989,7 @@
   {
    "id": "455d7f57af57",
    "titolo": "Il presepe dell'”I.C. Matteotti” vince ancora: l’esposizione al Teatro dell’Opera",
-   "sottotitolo": "Il presepe dell'”I.C. Matteotti” vince ancora: l’esposizione al Teatro dell’Opera News di Aprilia in tempo reale Bis natalizio per l’IC “G. Matteotti”: gli alunni della primaria…",
+   "sottotitolo": "Bis natalizio per l’IC “G. Matteotti”: gli alunni della primaria…",
    "link": "https://www.sferamagazine.it/aprilia/il-presepe-dellic-matteotti-vince-ancora-lesposizione-al-teatro-dellopera/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-12-at-13.17.39-150x150.jpeg",
    "data": "2026-12-14T08:51:55.000Z",
@@ -1328,27 +1349,6 @@
    "categoriaMotivo": "sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"stalking\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"carcere\" nel sottotitolo (31 punti)"
   },
   {
-   "id": "406c45818a8b",
-   "titolo": "Asl Latina prima in Italia per la paritÃ di genere",
-   "sottotitolo": "Asl Latina prima in Italia per la paritÃ di genere News di Aprilia in tempo reale Ottenuta certificazione UNI/PdR 180:2026 La Asl di Latina Ã¨ la prima amministrazione pubblica in…",
-   "link": "https://www.sferamagazine.it/nutrimente-cultura/asl-latina-prima-in-italia-per-la-parita-di-genere/",
-   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/medici-300x169.jpeg",
-   "data": "2026-12-12T17:40:55.000Z",
-   "sezioniSito": [
-    "cultura",
-    "asl latina",
-    "certificazione",
-    "parità di genere",
-    "sabrina cenciarelli",
-    "sanità"
-   ],
-   "fonte": "Sfera Magazine",
-   "fonteId": "sferamagazine",
-   "categoria": "salute",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"asl\" nel titolo, \"asl\" nel sottotitolo (9 punti)"
-  },
-  {
    "id": "efdf6f70ffb6",
    "titolo": "Aprilia: Evade dai domiciliari e preleva con una carta di credito rubata, 46enne arrestata",
    "sottotitolo": "APRILIA – Nella giornata di ieri, i Carabinieri della Stazione di Campoverde hanno arrestato una cittadina...",
@@ -1365,7 +1365,7 @@
   {
    "id": "c46c14b441e2",
    "titolo": "Domani i festeggiamenti di Santa Lucia a Fossignano: il programma",
-   "sottotitolo": "Domani i festeggiamenti di Santa Lucia a Fossignano: il programma News di Aprilia in tempo reale Natale a Fossignano, il Comitato di Quartiere e la Parrocchia insieme per Santa…",
+   "sottotitolo": "Natale a Fossignano, il Comitato di Quartiere e la Parrocchia insieme per Santa…",
    "link": "https://www.sferamagazine.it/aprilia/domani-i-festeggiamenti-di-santa-lucia-a-fossignano-il-programma/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/7.-Natale-a-Fossignano-13-dicembre-200x300.jpeg",
    "data": "2026-12-12T12:00:03.000Z",
@@ -1381,12 +1381,12 @@
    "fonteId": "sferamagazine",
    "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"programma\" nel titolo, \"programma\" nel sottotitolo, \"natale\" nel sottotitolo (4 punti)"
+   "categoriaMotivo": "\"programma\" nel titolo, \"natale\" nel sottotitolo (3 punti)"
   },
   {
    "id": "92b7ddb8a5dd",
    "titolo": "Aprilia, Europa Verde: “I fondi del Viminale vadano a scuole e palestre”",
-   "sottotitolo": "Aprilia, Europa Verde: “I fondi del Viminale vadano a scuole e palestre” News di Aprilia in tempo reale Europa Verde Aprilia su i finanziamenti straordinari del Ministero…",
+   "sottotitolo": "Europa Verde Aprilia su i finanziamenti straordinari del Ministero…",
    "link": "https://www.sferamagazine.it/aprilia/aprilia-europa-verde-i-fondi-del-viminale-vadano-a-scuole-e-palestre/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/06/IMG_0977-1-300x300.jpg",
    "data": "2026-12-12T10:30:15.000Z",
@@ -1398,9 +1398,9 @@
    ],
    "fonte": "Sfera Magazine",
    "fonteId": "sferamagazine",
-   "categoria": "economia",
+   "categoria": "politica",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"fondi\" nel titolo, \"fondi\" nel sottotitolo (3 punti)"
+   "categoriaMotivo": "\"europa verde\" nel titolo, \"europa verde\" nel sottotitolo (9 punti)"
   },
   {
    "id": "d5f2d57b35e7",
