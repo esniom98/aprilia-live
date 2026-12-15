@@ -246,6 +246,24 @@ test('raggruppa: la stessa notizia scritta con parole diverse da due giornali di
   assert.equal(storie[0].categoria, 'scuola'); // una sola categoria: vince la principale a parità solo se non c'è di meglio
 });
 
+// ---- Stessa testata due volte: la donna evasa dai domiciliari (12-14/12/2026) ----
+test('raggruppa: se una testata ripubblica lo stesso fatto, nella storia compare una volta sola', () => {
+  const ADESSO_CASO = Date.parse('2026-12-15T06:00:00Z');
+  const caso = (titolo, fonte, data, sottotitolo = '') => ({ id: `ev${++n}`, titolo, sottotitolo, link: `https://${fonte.replace(/\W/g, '')}.test/${n}`, immagine: null, fonte, data, categoria: 'cronaca' });
+  const articoli = [
+    caso('Aprilia: Evade dai domiciliari e preleva con una carta di credito rubata, 46enne arrestata', 'Aprilia News', '2026-12-12T14:17:24.000Z', 'APRILIA – Nella giornata di ieri, i Carabinieri della Stazione di Campoverde hanno arrestato una cittadina...'),
+    caso('Ai domiciliari per stalking, la donna evade e fa prelievi con la carta di credito rubata', 'LatinaToday', '2026-12-12T17:43:00.000Z', 'Per la 46enne, di nuovo arrestata dai carabinieri a Campoverde, ora si aprono le porte del carcere'),
+    caso('Aprilia, evade dai domiciliari ed effettua prelievi con carta rubata: arrestata una 46enne', 'Il Clandestino Giornale', '2026-12-13T08:52:24.000Z'),
+    caso('Aprilia, evade dai domiciliari per effettuare prelievi con una carta di credito rubata: arrestata', 'Il Clandestino Giornale', '2026-12-14T18:23:56.000Z')
+  ];
+  const storie = costruisciStorie(articoli, { notizie: {}, ultimora: {} }, ranking, ADESSO_CASO, rilevanzaCfg);
+  assert.equal(storie.length, 1, 'una sola storia');
+  const fonti = [storie[0].fonte, ...storie[0].altreFonti.map((f) => f.fonte)];
+  assert.deepEqual([...fonti].sort(), ['Aprilia News', 'Il Clandestino Giornale', 'LatinaToday'], 'ogni testata una volta');
+  assert.equal(storie[0].altreFonti.find((f) => f.fonte === 'Il Clandestino Giornale').data, '2026-12-13T08:52:24.000Z', 'resta il primo articolo della testata');
+  assert.equal(storie[0].data, '2026-12-13T08:52:24.000Z', 'la ripubblicazione non fa sembrare nuova la notizia');
+});
+
 test('raggruppa: notizie diverse non si fondono per una parola in comune', () => {
   const storie = classifica([
     art('Aprilia, open day all\'Istituto Pascoli', 'a', 2, 'scuola'),
