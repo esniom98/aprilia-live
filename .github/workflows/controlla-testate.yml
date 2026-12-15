@@ -1,0 +1,27 @@
+name: Controlla testate nuove
+
+# A mano (Actions → Controlla testate nuove → Run workflow): cerca su Google Notizie le testate che parlano di Aprilia
+# e non leggiamo ancora, e controlla feed, robots.txt, notizie su Aprilia e foto. Risultato nel riepilogo del giro.
+# Non cambia nessun file.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: ['claude/project-thread-8qhbr7']
+    paths: ['.github/workflows/controlla-testate.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Controlla le testate
+        run: |
+          node raccoglitore/strumenti/controlla-testate.mjs controllo-testate.md
+          cat controllo-testate.md >> "$GITHUB_STEP_SUMMARY"
