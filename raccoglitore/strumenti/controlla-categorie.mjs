@@ -20,7 +20,8 @@ const { articoli: originali } = await leggi(fileArchivio);
 
 const prima = new Map(originali.map((a) => [a.id, a.categoria]));
 // si parte "da zero": senza la categoria già salvata
-const articoli = categorizzaTutti(originali.map(({ categoria, categoriaCertezza, categoriaMotivo, ...a }) => a), categorie);
+const articoli = categorizzaTutti(originali.map(({ categoria, categoriaCertezza, categoriaMotivo, ...a }) => a), categorie,
+  { luoghi: [...(rilevanzaCfg.luogo?.citta ?? []), ...(rilevanzaCfg.luogo?.altriComuni ?? [])] });
 const ora = (t) => new Date(t).toLocaleString('it-IT', { timeZone: 'Europe/Rome', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
 const righe = ['# Controllo categorie', '', `Articoli: ${articoli.length}. Regole: dati/config/categorie.json.`, '', '## Categorie cambiate', ''];

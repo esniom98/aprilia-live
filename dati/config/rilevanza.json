@@ -17,7 +17,8 @@
     "annunci": 1.0,
     "sport": 0.8,
     "cultura": 0.8,
-    "eventi": 0.75
+    "eventi": 0.75,
+    "varie": 0.6
   },
   "durataImportanti": {
     "sogliaAlta": 1.5,
@@ -640,7 +641,15 @@
         "palinsesto",
         "serie tv",
         "streaming",
-        "film in tv"
+        "film in tv",
+        "chili in eccesso",
+        "chili di troppo",
+        "chili in più",
+        "perdere peso",
+        "dimagr",
+        "rubrica",
+        "consigli per",
+        "i consigli"
       ]
     },
     "criminalitaOrganizzata": {

@@ -1,5 +1,5 @@
 {
-  "_aiuto": "Come si sceglie la categoria di una notizia (raccoglitore/src/categorie.mjs). Si sommano i punti di più indizi: sezione dichiarata dal sito nel feed ('pesi.sezioneSito') e sezione nell'indirizzo dell'articolo, es. /eventi/ ('pesi.indirizzo'), tradotte con 'traduzioneSezioniSito'; parole 'forti' (quasi sicure, valgono 'pesi.forte') e 'parole' normali (indizi deboli, valgono 'pesi.parola'), moltiplicate per 'pesi.titolo' se nel titolo e 'pesi.sottotitolo' se nel sottotitolo. Una parola vale se una parola del testo inizia così ('arrest' trova arrestato); con '$' in fondo deve essere la parola intera ('tour$'). Se la categoria migliore ha meno di 'pesi.sogliaSicura' punti, contano anche le notizie degli stessi giorni sullo stesso argomento (titolo simile o stesso nome proprio raro), ognuna vale 'pesi.contesto'. Solo se non c'è nessun indizio vale 'predefinita'. A parità di punti vince la categoria che viene prima in 'ordine'. Le sezioni generiche come 'attualità' o 'primo piano' non vanno tradotte: non dicono di cosa parla la notizia.",
+  "_aiuto": "Come si sceglie la categoria di una notizia (raccoglitore/src/categorie.mjs). Si sommano i punti di più indizi: sezione dichiarata dal sito nel feed ('pesi.sezioneSito') e sezione nell'indirizzo dell'articolo, es. /eventi/ ('pesi.indirizzo'), tradotte con 'traduzioneSezioniSito'; parole 'forti' (quasi sicure, valgono 'pesi.forte') e 'parole' normali (indizi deboli, valgono 'pesi.parola'), moltiplicate per 'pesi.titolo' se nel titolo e 'pesi.sottotitolo' se nel sottotitolo. Una parola vale se una parola del testo inizia così ('arrest' trova arrestato); con '$' in fondo deve essere la parola intera ('tour$'). Se la categoria migliore ha meno di 'pesi.sogliaSicura' punti, contano anche le notizie degli stessi giorni sullo stesso argomento (titolo simile o stesso nome proprio raro), ognuna vale 'pesi.contesto'. Solo se non c'è nessun indizio vale 'predefinita' ('varie': categoria neutra, mai Cronaca per difetto). Nel contesto i nomi di città e paesi (rilevanza.json, 'luogo') non valgono come stesso nome. A parità di punti vince la categoria che viene prima in 'ordine'. Le sezioni generiche come 'attualità' o 'primo piano' non vanno tradotte: non dicono di cosa parla la notizia.",
   "ordine": [
     "cronaca",
     "politica",
@@ -11,7 +11,8 @@
     "cultura",
     "economia",
     "salute",
-    "annunci"
+    "annunci",
+    "varie"
   ],
   "pesi": {
     "sezioneSito": 6,
@@ -60,7 +61,9 @@
         "accoltellat",
         "sparatoria",
         "investit",
-        "schianto"
+        "schianto",
+        "braccialetto elettronico",
+        "detenuti"
       ],
       "parole": [
         "incidente",
@@ -87,7 +90,10 @@
         "procura",
         "questura",
         "finanzieri",
-        "sanzion"
+        "sanzion",
+        "minacce",
+        "botte",
+        "carcere"
       ]
     },
     "politica": {
@@ -163,7 +169,8 @@
         "boxe",
         "kickboxing",
         "atletica",
-        "nuoto"
+        "nuoto",
+        "superlega"
       ],
       "parole": [
         "squadra",
@@ -227,7 +234,9 @@
         "smaltimento",
         "animali",
         "randagi",
-        "isola ecologica"
+        "isola ecologica",
+        "aree protette",
+        "area protetta"
       ]
     },
     "eventi": {
@@ -284,7 +293,10 @@
         "palco",
         "ospiti",
         "teatro",
-        "coro$"
+        "coro$",
+        "infiorata",
+        "concorso fotografico",
+        "premiazione"
       ]
     },
     "viabilita": {
@@ -315,7 +327,9 @@
         "strisce",
         "marciapied",
         "illuminazione pubblica",
-        "trasporto pubblico"
+        "trasporto pubblico",
+        "tangenziale",
+        "autovelox"
       ]
     },
     "scuola": {
@@ -428,11 +442,16 @@
         "industria",
         "attività commerciali",
         "investiment",
-        "risarcimento"
+        "risarcimento",
+        "agricoltori",
+        "agricoltura",
+        "competitività",
+        "sistema produttivo",
+        "economia"
       ]
     },
     "salute": {
-      "nome": "Salute",
+      "nome": "Salute e benessere",
       "forti": [
         "ospedale",
         "pronto soccorso",
@@ -443,7 +462,20 @@
         "donazione di sangue",
         "avis$",
         "medico di base",
-        "medici di base"
+        "medici di base",
+        "cardiolog",
+        "nutrizionist",
+        "dietolog",
+        "dietist",
+        "dieta",
+        "diete$",
+        "dimagr",
+        "chili in eccesso",
+        "chili di troppo",
+        "chili in più",
+        "perdere peso",
+        "peso forma",
+        "benessere"
       ],
       "parole": [
         "salute",
@@ -456,7 +488,15 @@
         "visite",
         "118$",
         "prevenzione",
-        "asl$"
+        "asl$",
+        "dottor",
+        "dottoressa",
+        "pediatr",
+        "dermatolog",
+        "psicolog",
+        "alimentazion",
+        "stile di vita",
+        "influenza"
       ]
     },
     "annunci": {
@@ -483,6 +523,25 @@
         "calendario",
         "modulo",
         "come fare"
+      ]
+    },
+    "varie": {
+      "nome": "Varie",
+      "forti": [
+        "oroscopo",
+        "ricetta",
+        "ricette",
+        "cruciverba",
+        "rubrica",
+        "onorificenz"
+      ],
+      "parole": [
+        "consigli",
+        "curiosità",
+        "lifestyle",
+        "trucchi",
+        "segreti",
+        "quiz"
       ]
     }
   },
@@ -532,5 +591,5 @@
     "basket": "sport",
     "volley": "sport"
   },
-  "predefinita": "cronaca"
+  "predefinita": "varie"
 }

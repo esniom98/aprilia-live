@@ -45,7 +45,12 @@ const CASI_REALI = [
   ['Aprilia, open day all\'Istituto Comprensivo "Pascoli": tappa a Montarelli', 'Un’occasione preziosa per visitare i diversi plessi, conoscere i docenti e scoprire le attività didattiche dell’istituto.', 'https://www.studio93.it/open-day-pascoli', 'scuola'],
   ['Aprilia: “Acqua bene comune”, l’incontro pubblico del PD il 18 dicembre', '', 'https://www.aprilianews.it/politica/acqua-bene-comune/', 'politica'],
   ['Tabellino partita Virtus Gavignano C5 vs Campus Aprilia', '', GN, 'sport'],
-  ['“SPAZIO alla Musica”, 5 concerti di Musica classica e Opera', '', 'https://www.aprilianews.it/eventi/spazio-alla-musica/', 'eventi']
+  ['“SPAZIO alla Musica”, 5 concerti di Musica classica e Opera', '', 'https://www.aprilianews.it/eventi/spazio-alla-musica/', 'eventi'],
+  // dal controllo del 15/12 pomeriggio (dopo la rubrica sui chili)
+  ['Terracina - Minacce di morte e botte alla moglie, 45enne allontanato da casa', 'Disposta l\'applicazione del braccialetto elettronico nei confronti di un 45enne', GN, 'cronaca'],
+  ['Tangenziale di Grottaferrata salta-Squarciarelli: dopo 3 rinvii finalmente arriva un segnale', 'Appena diciassette giorni fa il nostro giornale aveva parlato della gara per la tangenziale', GN, 'viabilita'],
+  ['Fondi celebra l’Infiorata, Patrimonio Unesco', 'La città ha partecipato all’Infiorata nazionale diffusa', GN, 'eventi'],
+  ['OBIETTIVO TERRA 2027: al via le iscrizioni al concorso fotografico dedicato alle Aree Protette', 'Cerimonia di premiazione a Roma il 24 maggio 2027', GN, 'eventi']
 ];
 
 test('casi reali: ogni notizia controllata il 15/12 va nella categoria giusta', () => {
@@ -76,6 +81,61 @@ test('la sezione nell\'indirizzo conta (aprilianews.it/eventi/...), quella di Go
 test('nessun indizio: la categoria predefinita, ma segnata come "predefinita" (non sicura)', () => {
   const r = spiegaCategoria(art('Aprilia, ecco cosa è successo oggi'), categorie);
   assert.equal(r.certezza, 'predefinita');
+});
+
+// Segnalazione di Simone del 15/12: la rubrica del cardiologo sui chili delle feste era finita in Cronaca "per difetto"
+const CHILI = ['Come ripresentarsi l’8 gennaio senza troppi chili in eccesso?',
+  'Aprilia – Una nuova interessate puntata della rubrica curata dal Dottor Greci cardiologo presso Centro Sana...',
+  'https://www.aprilianews.it/attualita/come-ripresentarsi-l8-gennaio-senza-troppi-chili-in-eccesso/'];
+
+test('caso reale: la rubrica sui chili in eccesso va in Salute e benessere, non in Cronaca', () => {
+  const r = spiegaCategoria(art(...CHILI, { sezioniSito: ['attualità'] }), categorie);
+  assert.equal(r.categoria, 'salute');
+  assert.equal(r.certezza, 'parole');
+  assert.equal(categorie.categorie.salute.nome, 'Salute e benessere');
+});
+
+test('consigli, benessere, ricette, oroscopo: mai in Cronaca', () => {
+  for (const [t, attesa] of [
+    ['Dieta dopo le feste: i consigli del nutrizionista', 'salute'],
+    ['Perdere peso senza rinunce, cosa dice il dietologo', 'salute'],
+    ['Oroscopo della settimana', 'varie'],
+    ['La ricetta del giorno: tortellini in brodo', 'varie']
+  ]) assert.equal(spiegaCategoria(art(t), categorie).categoria, attesa, t);
+});
+
+test('senza indizi la categoria di riserva è neutra (Varie), mai Cronaca', () => {
+  assert.equal(categorie.predefinita, 'varie');
+  assert.ok(categorie.categorie.varie);
+  for (const t of ['Aprilia, ecco cosa è successo oggi', 'Gli auguri di fine anno ai lettori']) {
+    assert.notEqual(spiegaCategoria(art(t), categorie).categoria, 'cronaca', t);
+  }
+});
+
+test('casi reali del controllo del 15/12 che finivano in Cronaca per difetto o per un nome di città', () => {
+  const luoghi = [...rilevanzaCfg.luogo.citta, ...rilevanzaCfg.luogo.altriComuni];
+  const articoli = [
+    art('Aprilia e Cisterna, fabbrica clandestina di sigarette: la Guardia di Finanza arresta 17 persone', 'Sequestrate oltre 23 tonnellate di tabacchi.'),
+    art('Superlega - Cisterna torna a vincere in casa', 'Piegata d\'autorità un\'Acqua Sant\'Anna Cuneo che ha provato fino in fondo'),
+    art('Analisi della competitività del sistema produttivo dei Castelli Romani, la conferenza', 'Qual è lo stato di salute dell\'economia dei Castelli Romani?'),
+    art('Tentato omicidio, sequestro di persona e mafia, 4 arresti ai Castelli', ''),
+    art('Gli agricoltori italiani guidano la protesta a Bruxelles: no al “Solein” e no ai soldi all\'agricoltura', 'Oltre duemila agricoltori italiani hanno riempito giovedì 10 dicembre le strade.'),
+    art('Latina - In Prefettura la talea dell\'Albero di Giovanni Falcone, consegnate 12 onorificenze', 'A seguire, nella Sala Cambellotti, sono stati consegnati i diplomi.')
+  ];
+  categorizzaTutti(articoli, categorie, { luoghi });
+  assert.deepEqual(articoli.slice(1).map((a) => a.categoria), ['sport', 'economia', 'cronaca', 'economia', 'varie']);
+  for (const a of [articoli[1], articoli[2]]) assert.doesNotMatch(a.categoriaMotivo, /stesso nome: (cisterna|castelli)/);
+});
+
+test('contesto: due notizie dallo stesso comune non sono "lo stesso argomento"', () => {
+  const luoghi = [...rilevanzaCfg.luogo.citta, ...rilevanzaCfg.luogo.altriComuni];
+  const articoli = [
+    art('Terracina, arrestato spacciatore dai Carabinieri'),
+    art('Terracina, la nuova piazza è pronta')
+  ];
+  categorizzaTutti(articoli, categorie, { luoghi });
+  assert.notEqual(articoli[1].categoria, 'cronaca');
+  assert.notEqual(articoli[1].categoriaCertezza, 'contesto');
 });
 
 test('contesto: una notizia senza indizi prende la categoria delle notizie sullo stesso argomento (stesso nome proprio raro)', () => {

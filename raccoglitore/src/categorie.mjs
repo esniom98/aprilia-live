@@ -5,7 +5,9 @@
 //     Il titolo pesa il doppio del sottotitolo. Ogni parola conta una volta sola per campo.
 //  4. se gli indizi sono deboli o assenti: il "contesto", cioè le altre notizie degli stessi giorni sullo stesso
 //     argomento (titolo simile o stesso nome proprio, es. "Antonino") che hanno una categoria sicura.
-//  5. solo se non c'è proprio nulla: la categoria predefinita.
+//     I nomi di città e paesi (Cisterna, Nettuno, Terracina...) non contano: due notizie dallo stesso comune
+//     non parlano per forza della stessa cosa.
+//  5. solo se non c'è proprio nulla: la categoria predefinita ("Varie", neutra: mai più Cronaca per difetto).
 // Tutte le parole e i pesi stanno in dati/config/categorie.json.
 import { normalizza, trova, parole, similarita, creaDizionario, nomiPropri } from './testo.mjs';
 
@@ -83,7 +85,7 @@ export function assegnaCategoria(notizia, config) {
  * Le notizie "vicine" per argomento: stesso fatto (titoli simili) o stesso nome proprio raro (es. "Antonino"),
  * entro `giorni` giorni. Serve sia alle categorie (contesto) sia al raggruppamento.
  */
-export function stessoArgomento(a, b, { dizionario, rari, sogliaTitoli = 0.34 }) {
+export function stessoArgomento(a, b, { dizionario, rari, luoghi, sogliaTitoli = 0.34 }) {
   const sim = similarita(a._parole ?? parole(a.titolo), b._parole ?? parole(b.titolo));
   if (sim >= sogliaTitoli) return { perche: 'titolo simile', sim };
   const nomiA = nomiPropri(a.titolo, dizionario);
@@ -91,6 +93,7 @@ export function stessoArgomento(a, b, { dizionario, rari, sogliaTitoli = 0.34 })
   const tuttiA = new Set(normalizza(a.titolo).split(' '));
   const tuttiB = new Set(normalizza(b.titolo).split(' '));
   for (const n of new Set([...nomiA, ...nomiB])) {
+    if (luoghi?.has(n)) continue;
     if (tuttiA.has(n) && tuttiB.has(n) && (!rari || rari.has(n))) return { perche: `stesso nome: ${n}`, sim };
   }
   return null;
@@ -109,15 +112,29 @@ export function nomiRari(articoli, dizionario, massimo = 3) {
 }
 
 /**
+ * Le parole dei nomi di luogo (città e paesi) da un elenco di frasi come quelle di rilevanza.json → luogo
+ * ("^roma", "a latina", "castelli romani"): servono a non scambiare "stesso comune" per "stesso argomento".
+ */
+export function paroleDiLuogo(frasi = []) {
+  const out = new Set();
+  for (const f of frasi) {
+    for (const p of normalizza(String(f).replace(/^\^/, '')).split(' ')) if (p.length >= 4) out.add(p);
+  }
+  return out;
+}
+
+/**
  * Categorie per tutte le notizie insieme (così ognuna può usare le altre come contesto).
+ * luoghi: nomi di città e paesi (es. da rilevanza.json → luogo.citta e luogo.altriComuni) che non valgono come "stesso nome".
  * Scrive su ogni articolo: categoria, categoriaCertezza, categoriaMotivo.
  * Un articolo già in archivio che oggi non ha indizi mantiene la categoria che aveva (se non era quella predefinita).
  */
-export function categorizzaTutti(articoli, config) {
+export function categorizzaTutti(articoli, config, { luoghi = [] } = {}) {
   const pesi = { ...PESI_PREDEFINITI, ...(config.pesi ?? {}) };
   const risultati = articoli.map((a) => ({ a, r: spiegaCategoria(a, config) }));
   const dizionario = creaDizionario(articoli);
   const rari = nomiRari(articoli, dizionario);
+  const nomiLuogo = paroleDiLuogo(luoghi);
   const sicuri = risultati.filter(({ r }) => r.certezza === 'sezione' || r.certezza === 'parole');
   for (const x of risultati) {
     const { a, r } = x;
@@ -128,7 +145,7 @@ export function categorizzaTutti(articoli, config) {
     const esempi = {};
     for (const { a: b, r: rb } of sicuri) {
       if (b === a || Math.abs(new Date(b.data).getTime() - t) > 3 * GIORNO) continue;
-      const rel = stessoArgomento(a, b, { dizionario, rari });
+      const rel = stessoArgomento(a, b, { dizionario, rari, luoghi: nomiLuogo });
       if (!rel) continue;
       voti[rb.categoria] = (voti[rb.categoria] ?? 0) + pesi.contesto;
       esempi[rb.categoria] ??= `${rel.perche} con "${b.titolo.slice(0, 60)}"`;
