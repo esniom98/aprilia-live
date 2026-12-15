@@ -1,5 +1,5 @@
 {
-  "_aiuto": "Come si sceglie la categoria di una notizia (raccoglitore/src/categorie.mjs). Si sommano i punti di più indizi: sezione dichiarata dal sito nel feed ('pesi.sezioneSito') e sezione nell'indirizzo dell'articolo, es. /eventi/ ('pesi.indirizzo'), tradotte con 'traduzioneSezioniSito'; parole 'forti' (quasi sicure, valgono 'pesi.forte') e 'parole' normali (indizi deboli, valgono 'pesi.parola'), moltiplicate per 'pesi.titolo' se nel titolo e 'pesi.sottotitolo' se nel sottotitolo. Una parola vale se una parola del testo inizia così ('arrest' trova arrestato); con '$' in fondo deve essere la parola intera ('tour$'). Se la categoria migliore ha meno di 'pesi.sogliaSicura' punti, contano anche le notizie degli stessi giorni sullo stesso argomento (titolo simile o stesso nome proprio raro), ognuna vale 'pesi.contesto'. Solo se non c'è nessun indizio vale 'predefinita' ('varie': categoria neutra, mai Cronaca per difetto). Nel contesto i nomi di città e paesi (rilevanza.json, 'luogo') non valgono come stesso nome. A parità di punti vince la categoria che viene prima in 'ordine'. Le sezioni generiche come 'attualità' o 'primo piano' non vanno tradotte: non dicono di cosa parla la notizia.",
+  "_aiuto": "Come si sceglie la categoria di una notizia (raccoglitore/src/categorie.mjs). Si sommano i punti di più indizi: sezione dichiarata dal sito nel feed ('pesi.sezioneSito') e sezione nell'indirizzo dell'articolo, es. /eventi/ ('pesi.indirizzo'), tradotte con 'traduzioneSezioniSito'; parole 'forti' (quasi sicure, valgono 'pesi.forte') e 'parole' normali (indizi deboli, valgono 'pesi.parola'), moltiplicate per 'pesi.titolo' se nel titolo e 'pesi.sottotitolo' se nel sottotitolo. Una parola vale se una parola del testo inizia così ('arrest' trova arrestato); con '$' in fondo deve essere la parola intera ('tour$'). Se la categoria migliore ha meno di 'pesi.sogliaSicura' punti, contano anche le notizie degli stessi giorni sullo stesso argomento (titolo simile o stesso nome proprio raro), ognuna vale 'pesi.contesto'. Solo se non c'è nessun indizio vale 'predefinita' ('annunci', Annunci utili: raccoglie anche consigli, rubriche, ricette, oroscopo; mai Cronaca per difetto). Nel contesto i nomi di città e paesi (rilevanza.json, 'luogo') non valgono come stesso nome. A parità di punti vince la categoria che viene prima in 'ordine'. Le sezioni generiche come 'attualità' o 'primo piano' non vanno tradotte: non dicono di cosa parla la notizia.",
   "ordine": [
     "cronaca",
     "politica",
@@ -11,8 +11,7 @@
     "cultura",
     "economia",
     "salute",
-    "annunci",
-    "varie"
+    "annunci"
   ],
   "pesi": {
     "sezioneSito": 6,
@@ -451,7 +450,7 @@
       ]
     },
     "salute": {
-      "nome": "Salute e benessere",
+      "nome": "Salute",
       "forti": [
         "ospedale",
         "pronto soccorso",
@@ -463,19 +462,7 @@
         "avis$",
         "medico di base",
         "medici di base",
-        "cardiolog",
-        "nutrizionist",
-        "dietolog",
-        "dietist",
-        "dieta",
-        "diete$",
-        "dimagr",
-        "chili in eccesso",
-        "chili di troppo",
-        "chili in più",
-        "perdere peso",
-        "peso forma",
-        "benessere"
+        "cardiolog"
       ],
       "parole": [
         "salute",
@@ -494,8 +481,6 @@
         "pediatr",
         "dermatolog",
         "psicolog",
-        "alimentazion",
-        "stile di vita",
         "influenza"
       ]
     },
@@ -508,7 +493,25 @@
         "comunicazione ai cittadini",
         "anagrafe",
         "uffici comunali chiusi",
-        "chiusura degli uffici"
+        "chiusura degli uffici",
+        "oroscopo",
+        "ricetta",
+        "ricette",
+        "cruciverba",
+        "rubrica",
+        "onorificenz",
+        "dieta",
+        "diete$",
+        "dimagr",
+        "chili in eccesso",
+        "chili di troppo",
+        "chili in più",
+        "perdere peso",
+        "peso forma",
+        "benessere",
+        "nutrizionist",
+        "dietolog",
+        "dietist"
       ],
       "parole": [
         "avviso",
@@ -522,26 +525,15 @@
         "domande entro",
         "calendario",
         "modulo",
-        "come fare"
-      ]
-    },
-    "varie": {
-      "nome": "Varie",
-      "forti": [
-        "oroscopo",
-        "ricetta",
-        "ricette",
-        "cruciverba",
-        "rubrica",
-        "onorificenz"
-      ],
-      "parole": [
+        "come fare",
         "consigli",
         "curiosità",
         "lifestyle",
         "trucchi",
         "segreti",
-        "quiz"
+        "quiz",
+        "alimentazion",
+        "stile di vita"
       ]
     }
   },
@@ -591,5 +583,5 @@
     "basket": "sport",
     "volley": "sport"
   },
-  "predefinita": "varie"
+  "predefinita": "annunci"
 }
