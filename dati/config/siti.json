@@ -183,6 +183,33 @@
     "ambito": "provincia"
   },
   {
+    "id": "comuneaprilia",
+    "nome": "Comune di Aprilia",
+    "sito": "https://www.comune.aprilia.lt.it",
+    "feed": "https://www.comune.aprilia.lt.it/rss.xml",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "aprilia"
+  },
+  {
+    "id": "acqualatina",
+    "nome": "Acqualatina",
+    "sito": "https://www.acqualatina.it",
+    "feed": "https://www.acqualatina.it/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
+    "id": "inliberauscita",
+    "nome": "In Libera Uscita",
+    "sito": "https://inliberauscita.it",
+    "feed": "https://inliberauscita.it/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
     "id": "googlenews",
     "nome": "Google Notizie",
     "sito": "https://news.google.com",
