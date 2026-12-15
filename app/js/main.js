@@ -88,7 +88,7 @@ function disegnaSchede() {
   const ordine = schedeAttuali();
   if (!ordine.includes(ctx.categoria)) ctx.categoria = 'top';
   nav.replaceChildren(...ordine.map((c) => h('button', { type: 'button', class: 'scheda-btn', 'aria-current': String(c === ctx.categoria),
-    onclick: () => { cambiaCategoria(c); } }, c === 'top' ? 'Top' : ctx.dati.categorie.nomi[c] ?? c)));
+    onclick: () => { cambiaCategoria(c); } }, c === 'top' ? [h('span', { class: 'coppa-top', 'aria-hidden': 'true' }, '🏆'), 'Top'] : ctx.dati.categorie.nomi[c] ?? c)));
   // la scheda attiva resta sempre visibile al centro del menu
   const attiva = nav.querySelector('[aria-current="true"]');
   if (attiva) nav.scrollLeft = attiva.offsetLeft - (nav.clientWidth - attiva.offsetWidth) / 2;
