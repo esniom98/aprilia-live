@@ -1,0 +1,34 @@
+name: Prova ricerche Google Notizie
+
+# A mano (Actions → Prova ricerche Google Notizie → Run workflow): prova nuove ricerche su Google Notizie
+# con dati veri e dice quante notizie nuove portano, quanto rumore (moto, omonimie, altri comuni) e quanti doppioni.
+# Le ricerche si scrivono separate da "|". Il risultato è nel riepilogo del giro. Non cambia nessun file.
+on:
+  workflow_dispatch:
+    inputs:
+      ricerche:
+        description: "Ricerche da provare, separate da |"
+        default: "Aprilia|notizie Aprilia|news Aprilia"
+  push:
+    branches: ['claude/project-thread-8qhbr7']
+    paths: ['.github/workflows/prova-ricerche-google.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prova le ricerche
+        env:
+          RICERCHE: ${{ github.event.inputs.ricerche || 'Aprilia|notizie Aprilia|news Aprilia' }}
+        run: |
+          IFS='|' read -ra R <<< "$RICERCHE"
+          node raccoglitore/strumenti/prova-ricerche-google.mjs prova-ricerche.md -- "${R[@]}"
+          cat prova-ricerche.md >> "$GITHUB_STEP_SUMMARY"
