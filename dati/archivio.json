@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "afd452b3260a",
+   "titolo": "Si rinnova la magia del Presepe del CdQ Carroceto",
+   "sottotitolo": "Si rinnova la magia del Presepe del CdQ Carroceto. Presso l’area verde Battaglia di Takrouna in...",
+   "link": "https://www.aprilianews.it/prima-pagina/si-rinnova-la-magia-del-presepe-del-cdq-carroceto/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261215-WA0023.jpg",
+   "data": "2026-12-15T13:16:32.000Z",
+   "sezioniSito": [
+    "prima pagina"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "varie",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineProvata": true
+  },
+  {
+   "id": "2edf4ee28b10",
+   "titolo": "Torna l’Aprilia Teatro Festival: una terza edizione speciale per i 50 anni della Compagnia Finestra",
+   "sottotitolo": "Il sipario sta per alzarsi nuovamente sulla grande prosa contemporanea. Dal 10 gennaio all’8 maggio 2027, il Teatro Ex-Claudia ospiterà la 3ª edizione dell’Aprilia Teatro Festival",
+   "link": "https://www.studio93.it/torna-laprilia-teatro-festival-una-terza-edizione-speciale-per-i-50-anni-della-compagnia-finestra",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/6odKD3bCwq2svZNjR98U3U7UXUCEHBJA7Y3HepTb.jpg",
+   "data": "2026-12-15T13:10:00.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"festival\" nel titolo, \"teatro\" nel titolo, \"festival\" nel sottotitolo, \"teatro\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "bd7f7d5a7a97",
    "titolo": "Come ripresentarsi l’8 gennaio senza troppi chili in eccesso?",
    "sottotitolo": "Aprilia – Una nuova interessate puntata della rubrica curata dal Dottor Greci cardiologo presso Centro Sana...",
