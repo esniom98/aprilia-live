@@ -16,5 +16,92 @@
   "_aiuto_limiti": "Quante notizie mostra ogni scheda: 'top' = le più importanti per punteggio, 'altre' = le più recenti. Le notizie più vecchie di 'giorniInFeed' giorni escono dalle schede; l'archivio per la ricerca tiene 'giorniArchivio' giorni.",
   "oreGiornoPieno": 24,
   "freschezzaFineGiorno": 0.65,
-  "_aiuto_freschezza": "Nelle prime 'oreGiornoPieno' ore la freschezza scende piano, da 1 a 'freschezzaFineGiorno' (così nello stesso giorno decide l'importanza); poi dimezza ogni 'mezzaVitaOre' ore."
+  "_aiuto_freschezza": "Nelle prime 'oreGiornoPieno' ore la freschezza scende piano, da 1 a 'freschezzaFineGiorno' (così nello stesso giorno decide l'importanza); poi dimezza ogni 'mezzaVitaOre' ore.",
+  "top": {
+    "minimoNotizie": 3,
+    "sogliaMinima": 0.3,
+    "penalitaCategoria": 0.7,
+    "penalitaFonte": 0.85,
+    "massimoPerFonte": 4,
+    "penalitaStessoArgomento": 0.5,
+    "sogliaStessoFatto": 0.45,
+    "sogliaStessoArgomento": 0.25,
+    "gravi": {
+      "sogliaRilevanza": 3,
+      "gruppi": [
+        "gravitaPersone",
+        "criminalitaOrganizzata",
+        "emergenza"
+      ],
+      "frasi": [
+        "blitz",
+        "maxi operazione",
+        "maxi sequestro",
+        "arresti$",
+        "arrestati$",
+        "misure cautelari",
+        "sgominat",
+        "omicidio",
+        "strage",
+        "femminicidio",
+        "dimissioni",
+        "si dimette",
+        "sfiducia",
+        "crisi politica",
+        "crisi di maggioranza",
+        "commissariamento",
+        "commissario prefettizio",
+        "scioglimento del consiglio",
+        "sciolto il consiglio",
+        "rimpasto",
+        "azzerata la giunta",
+        "azzeramento della giunta"
+      ]
+    },
+    "quartieri": [
+      "campoverde",
+      "carroceto",
+      "la cogna",
+      "casalazzara",
+      "fossignano",
+      "pantanelle",
+      "cinque archi",
+      "toscanini",
+      "vallelata",
+      "campo di carne",
+      "torre del padiglione",
+      "spaccasassi",
+      "selciatella",
+      "agroverde",
+      "caffarella",
+      "montarelli",
+      "riserva nuova",
+      "sacida",
+      "gattone",
+      "casello 45",
+      "buonarroti",
+      "tor bruna",
+      "il tufello",
+      "parco dei mille",
+      "piazza roma"
+    ],
+    "riservati": [
+      {
+        "nome": "politica",
+        "categorie": [
+          "politica"
+        ],
+        "sogliaQualita": 0.8
+      },
+      {
+        "nome": "eventi e sport",
+        "categorie": [
+          "eventi",
+          "sport"
+        ],
+        "sogliaQualita": 0.6
+      }
+    ]
+  },
+  "_aiuto_top": "Come si sceglie la Top in homepage. Ogni notizia in più della stessa categoria vale 'penalitaCategoria' volte meno (0.7 = -30% la seconda, -51% la terza...). Ogni notizia in più della stessa testata vale 'penalitaFonte' volte meno, e una testata non supera 'massimoPerFonte' posti. Le notizie gravi (gruppi di rilevanza.json in 'gravi.gruppi' con rilevanza almeno 'sogliaRilevanza', oppure una frase di 'gravi.frasi' nel titolo) non hanno né la penalità di categoria né il limite per testata. Due notizie con titoli simili almeno 'sogliaStessoFatto' sono lo stesso fatto: entra solo la prima. Titoli simili almeno 'sogliaStessoArgomento', o lo stesso quartiere di 'quartieri': la seconda vale 'penalitaStessoArgomento' volte. 'riservati': un posto per quelle categorie, solo se c'è una notizia con punteggio almeno 'sogliaQualita'. Sotto 'sogliaMinima' una notizia non entra (meglio meno di 'limiti.top' notizie), ma la Top ne ha sempre almeno 'minimoNotizie' se esistono."
 }

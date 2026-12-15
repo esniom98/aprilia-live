@@ -9,7 +9,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 
 | Cartella | Contenuto |
 |---|---|
-| `raccoglitore/` | Programma che legge i siti ogni 15 minuti, toglie i doppioni, assegna categorie e punteggio |
+| `raccoglitore/` | Programma che legge i siti ogni 15 minuti, toglie i doppioni, assegna categorie e punteggio, sceglie la Top (`strumenti/`: controlli a mano) |
 | `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`) e impostazioni modificabili (`config/`) |
 | `docs/` | Documenti del progetto |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
@@ -22,6 +22,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 cd raccoglitore
 npm test                 # prove automatiche, senza internet
 node src/raccogli.mjs    # legge i siti veri e scrive dati/
+node strumenti/confronta-top.mjs   # Top di ieri e oggi: prima e dopo le regole di varietà
 ```
 Serve Node 20 o più recente. Nessuna libreria da installare.
 
@@ -39,5 +40,5 @@ cd app && npm test       # prove della logica
 - `dati/config/filtro-aprilia.json`: parole per scartare l'Aprilia moto e le omonimie
 - `dati/config/rilevanza.json`: parole, frasi e pesi per capire quali notizie sono importanti (e quali futili)
 - `dati/config/siti-ignorati.json`: siti scartati dai suggerimenti mensili
-- `dati/config/ranking.json`: pesi del punteggio e regole dell'ultim'ora
+- `dati/config/ranking.json`: pesi del punteggio, regole dell'ultim'ora e varietà della Top (sezione `top`)
 - `dati/config/correzioni.json`: correzioni manuali (il pannello admin scriverà qui)

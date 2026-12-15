@@ -181,9 +181,12 @@ test('caso reale: la notizia su Nettuno è "altro comune" e non entra mai nell\'
   assert.equal(calcolaRilevanza(n, 'cronaca', cfg).localita, 'altro');
 });
 
-test('i limiti per scheda sono nel file di configurazione e finiscono in notizie.json', async () => {
+test('i limiti per scheda finiscono in notizie.json: "top" = quante notizie ha scelto la Top (al massimo 10), in testa all\'elenco', async () => {
   const { notizie, radice } = await prova();
-  assert.deepEqual(notizie.limiti, { top: 10, altre: 20 });
+  assert.equal(notizie.limiti.altre, 20);
+  assert.ok(notizie.limiti.top >= 1 && notizie.limiti.top <= 10);
+  const top = notizie.storie.slice(0, notizie.limiti.top);
+  assert.ok(top.every((s) => s.localita !== 'altro'));
   await rm(radice, { recursive: true });
 });
 
