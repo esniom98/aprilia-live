@@ -11,7 +11,7 @@ import { elencoDubbie, controlliDaGuardare } from './coerenza.mjs';
 import { suggerisciSezioni, casiDaImparare, AIUTO_SUGGERIMENTI } from './impara.mjs';
 import { scegliTop, ordinaConTop } from './top.mjs';
 import { vietato } from './robots.mjs';
-import { eAprilia, ammessa } from './omonimie.mjs';
+import { eAprilia, ammessa, soloComeFonte } from './omonimie.mjs';
 import { luogoPrincipale } from './rilevanza.mjs';
 import { leggiRisultatiGoogle } from './scopri-siti.mjs';
 import { trovaFotoMancanti, controllaFoto } from './immagini.mjs';
@@ -169,8 +169,14 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const limite = adesso - ranking.giorniArchivio * GIORNO;
   const articoli = [...archivio.values()]
     .filter((a) => new Date(a.data).getTime() >= limite && new Date(a.data).getTime() <= adesso + 6 * 3600e3)
-    // solo notizie con luogo principale Aprilia (vale anche per l'archivio già presente: si ripulisce da solo)
-    .filter((a) => ammessa(a, ambiti.get(a.fonteId) ?? 'provincia', filtro, rilevanzaCfg?.luogo, luogoPrincipale))
+    // solo notizie con luogo principale Aprilia (vale anche per l'archivio già presente: si ripulisce da solo).
+    // Eccezione: "Nettuno, ... arrestato ad Aprilia" resta come soloFonte: può comparire solo tra le fonti
+    // di una storia già ammessa sullo stesso fatto, mai come notizia a sé (vedi omonimie.mjs e classifica.mjs)
+    .filter((a) => {
+      if (ammessa(a, ambiti.get(a.fonteId) ?? 'provincia', filtro, rilevanzaCfg?.luogo, luogoPrincipale)) { delete a.soloFonte; return true; }
+      if (soloComeFonte(a, filtro, rilevanzaCfg?.luogo, luogoPrincipale)) { a.soloFonte = true; return true; }
+      return false;
+    })
     .sort((a, b) => new Date(b.data) - new Date(a.data));
 
   // le categorie si ricalcolano a ogni giro con le regole più recenti, tutte insieme: così una notizia con pochi indizi
@@ -207,8 +213,8 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const luoghiCfg = [...(rilevanzaCfg?.luogo?.citta ?? []), ...(rilevanzaCfg?.luogo?.altriComuni ?? [])];
   await writeFile(path.join(cartellaDati, 'suggerimenti-categorie.json'), JSON.stringify({
     _aiuto: AIUTO_SUGGERIMENTI,
-    sezioni: suggerisciSezioni(articoli, categorie, { luoghi: luoghiCfg }),
-    casiDaImparare: casiDaImparare(articoli, correzioni, categorie, { luoghi: luoghiCfg })
+    sezioni: suggerisciSezioni(articoli.filter((a) => !a.soloFonte), categorie, { luoghi: luoghiCfg }),
+    casiDaImparare: casiDaImparare(articoli.filter((a) => !a.soloFonte), correzioni, categorie, { luoghi: luoghiCfg })
   }, null, 2) + '\n');
   await writeFile(
     path.join(cartellaDati, 'notizie.json'),

@@ -152,7 +152,7 @@ test('ultim\'ora: una notizia uscita ieri e ripresa oggi da un altro giornale no
 });
 
 // ---- Filtro del luogo: casi reali trovati nei dati il 14/12/2026 ----
-import { ammessa } from '../src/omonimie.mjs';
+import { ammessa, soloComeFonte } from '../src/omonimie.mjs';
 import { luogoPrincipale } from '../src/rilevanza.mjs';
 const filtroCfg = await leggi('filtro-aprilia.json');
 const luogoCfg = rilevanzaCfg.luogo;
@@ -174,6 +174,23 @@ test('filtro luogo: un altro comune all\'inizio del titolo prevale su Aprilia ne
   assert.equal(entra(a), false);
   assert.equal(entra(a, 'aprilia'), false);
   assert.equal(entra(caso('Caccia in un campo di kiwi, maxi multa per un cacciatore', 'I Carabinieri di Aprilia hanno sorpreso un uomo a Cisterna di Latina'), 'aprilia'), true); // titolo senza luogo: prevale Aprilia nel sottotitolo
+});
+
+test('filtro luogo: "Nettuno, ... arrestato ad Aprilia" non è una notizia a sé ma può essere fonte di una storia su Aprilia (caso Il Caffè 15/12)', () => {
+  const caffe = caso('Nettuno, tentato omicidio la notte di Halloween: arrestato ad Aprilia il quinto componente del gruppo', '', 'https://ilcaffe.tv/articolo/269094/x');
+  assert.equal(entra(caffe), false);
+  assert.equal(soloComeFonte(caffe, filtroCfg, luogoCfg, luogoPrincipale), true);
+  // senza Aprilia nel titolo resta fuori del tutto, anche se il sottotitolo cita Aprilia
+  assert.equal(soloComeFonte(caso('Cisterna - Cacciava tra i campi di kiwi', 'I Carabinieri di Aprilia sono intervenuti'), filtroCfg, luogoCfg, luogoPrincipale), false);
+  // storia: Studio 93 (Aprilia) + Il Caffè (soloFonte) = una storia sola con due fonti, principale Studio 93
+  const s93 = { ...art('Tentato omicidio di Halloween a Nettuno: arrestato ad Aprilia il quinto presunto aggressore', 'studio93', 3, 'cronaca') };
+  const ic = { ...art('Nettuno, tentato omicidio la notte di Halloween: arrestato ad Aprilia il quinto componente del gruppo', 'ilcaffe', 2, 'cronaca'), soloFonte: true };
+  const storie = classifica([s93, ic]);
+  assert.equal(storie.length, 1);
+  assert.equal(storie[0].fonte, 'studio93');
+  assert.deepEqual(storie[0].altreFonti.map((f) => f.fonte), ['ilcaffe']);
+  // da solo, un articolo soloFonte non diventa una storia
+  assert.equal(classifica([{ ...ic, id: 'solo' }]).length, 0);
 });
 
 test('filtro luogo: le notizie su Aprilia entrano, anche da giornali della provincia', () => {

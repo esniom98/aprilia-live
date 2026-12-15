@@ -38,7 +38,8 @@ function scegliPrincipale(articoli) {
 // Così l'elenco delle fonti non ripete lo stesso sito e la ripubblicazione non fa sembrare nuova la notizia.
 export function unoPerFonte(articoli) {
   const scelti = new Map();
-  for (const a of [...articoli].sort(migliorePrima)) {
+  // a parità di testata vince l'articolo ammesso davvero su quello "soloFonte"
+  for (const a of [...articoli].sort((x, y) => (x.soloFonte ? 1 : 0) - (y.soloFonte ? 1 : 0) || migliorePrima(x, y))) {
     const chiave = (a.fonte ?? '').trim().toLowerCase();
     if (!scelti.has(chiave)) scelti.set(chiave, a);
   }
@@ -49,10 +50,12 @@ export function unoPerFonte(articoli) {
 // (src/coerenza.mjs) prima della pubblicazione. Le correzioni a mano dell'admin non vengono toccate.
 export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg = null, categorieCfg = null) {
   const visibili = articoli.filter((a) => !correzioni.notizie?.[a.id]?.nascondi);
-  const gruppi = raggruppa(visibili, ranking);
+  // gli articoli "soloFonte" (titolo che inizia con un altro comune ma cita Aprilia, vedi omonimie.mjs) entrano nel
+  // raggruppamento, ma una storia fatta solo di loro non si pubblica e non possono essere la notizia principale
+  const gruppi = raggruppa(visibili, ranking).filter((g) => g.articoli.some((a) => !a.soloFonte));
   const storie = gruppi.map(({ articoli: tutti }) => {
     const arts = unoPerFonte(tutti);
-    const principale = scegliPrincipale(arts);
+    const principale = scegliPrincipale(arts.filter((a) => !a.soloFonte));
     const foto = fotoDellaStoria(principale, tutti);
     const corretta = tutti.map((a) => correzioni.notizie?.[a.id]?.categoria).find(Boolean);
     // categoria unica per tutta la storia: voto delle fonti, pesato su quanto è sicura ognuna; a parità vale la principale
