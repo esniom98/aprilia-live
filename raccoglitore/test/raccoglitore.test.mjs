@@ -229,3 +229,44 @@ test('Google Notizie: porta testate nuove solo se parlano di Aprilia, con il nom
   assert.equal(stato.siti.googlenews.ok, true);
   await rm(radice, { recursive: true });
 });
+
+// Sfera Magazine (sferamagazine.it), aggiunto il 15/12 su richiesta di Simone. Il feed vero (WordPress) non ha
+// media:content: la foto è solo nel testo; le categorie mescolano sezioni e tag; scrive anche di benessere, economia, ecc.
+test('Sfera Magazine: entrano solo le notizie su Aprilia, con foto, categoria giusta e sottotitolo pulito', async () => {
+  const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
+  await mkdir(path.join(radice, 'dati'), { recursive: true });
+  await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
+  const { writeFile } = await import('node:fs/promises');
+  const siti = JSON.parse(await readFile(path.join(radiceVera, 'dati', 'config', 'siti.json'), 'utf8')).filter((s) => s.id === 'sferamagazine');
+  assert.equal(siti.length, 1, 'Sfera Magazine deve essere in dati/config/siti.json');
+  assert.equal(siti[0].feed, 'https://www.sferamagazine.it/feed/');
+  await writeFile(path.join(radice, 'dati', 'config', 'siti.json'), JSON.stringify(siti));
+  const intestazioni = (tipo) => ({ get: (k) => (k.toLowerCase() === 'content-type' ? tipo : null) });
+  const fetchFn = async (url) => {
+    if (url === siti[0].feed) return { ok: true, status: 200, headers: intestazioni('application/rss+xml'), text: async () => fix('sferamagazine.xml') };
+    if (/\.(jpe?g|png)$/i.test(url)) return { ok: true, status: 206, headers: intestazioni('image/jpeg'), text: async () => '' };
+    return { ok: false, status: 404, headers: intestazioni(null), text: async () => '' };
+  };
+  const r = await esegui({ radice, fetchFn, adesso: Date.parse('2026-12-15T15:00:00Z') });
+  const notizie = JSON.parse(await readFile(path.join(radice, 'dati', 'notizie.json'), 'utf8'));
+  const stato = JSON.parse(await readFile(path.join(radice, 'dati', 'stato.json'), 'utf8'));
+  assert.equal(stato.siti.sferamagazine.ok, true);
+  const per = (inizio) => notizie.storie.find((s) => s.titolo.startsWith(inizio));
+  // 8 notizie su Aprilia su 10: fuori l'IRPEF e l'Asl Latina (non parlano di Aprilia)
+  assert.equal(notizie.storie.length, 8);
+  assert.equal(per('Risparmio energetico'), undefined);
+  assert.equal(per('Asl Latina'), undefined);
+  assert.equal(per('Aprilia, evade i domiciliari').categoria, 'cronaca');
+  assert.equal(per('Aprilia, serra indoor').categoria, 'cronaca');
+  assert.equal(per('Aprilia presente a Fiano Romano').categoria, 'politica');
+  assert.equal(per('L’I.C. “Antonio Gramsci”').categoria, 'scuola');
+  assert.equal(per('Aprilia Teatro Festival').categoria, 'eventi');
+  assert.equal(per('“Acqua come bene comune').categoria, 'ambiente');
+  for (const s of notizie.storie) assert.equal(s.fonte, 'Sfera Magazine');
+  assert.equal(per('Aprilia Teatro Festival').immagine, 'https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-12.13.12-e1797334352193.jpeg');
+  assert.ok(notizie.storie.filter((s) => s.immagine).length >= 7);
+  // il "[…]" che WordPress mette in fondo al riassunto non si vede nell'app
+  for (const s of notizie.storie) assert.doesNotMatch(s.sottotitolo, /\[(…|\.\.\.)\]$/);
+  await rm(radice, { recursive: true, force: true });
+  assert.ok(r);
+});

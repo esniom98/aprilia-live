@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> Ultimo aggiornamento: 15 dicembre 2026 (versione 0.1.28: 10 stili dell'app che l'utente sceglie nelle Impostazioni, cioè le proposte grafiche iniziali più tre nuovi; Impostazioni semplificate).
+> Ultimo aggiornamento: 15 dicembre 2026 (nuova fonte Sfera Magazine, sferamagazine.it; versione 0.1.28: 10 stili dell'app che l'utente sceglie nelle Impostazioni, cioè le proposte grafiche iniziali più tre nuovi; Impostazioni semplificate).
 > Repository: https://github.com/esniom98/aprilia-live
 
 ---
@@ -351,6 +351,9 @@ Aggiunti da Simone (giornali di provincia: si tengono solo le notizie su Aprilia
 - ilcorrieredilatina.it (sezione Aprilia)
 - h24notizie.com (provincia di Latina)
 - laspunta.it (sezione Aprilia)
+
+Aggiunto da Simone il 15/12 (giornale di Aprilia che scrive anche di benessere, moda, economia, viaggi: si tengono solo le notizie su Aprilia, come per i siti di provincia):
+- sferamagazine.it (Sfera Magazine, feed `https://www.sferamagazine.it/feed/`). Simone l'aveva scritto "sfermagazine.it": quel dominio non esiste, il giornale giusto è Sfera Magazine. Prima non arrivava nemmeno da Google Notizie. Il feed (WordPress, 10 notizie per volta) non ha la foto a parte: si prende la prima foto del testo, e se manca quella della pagina dell'articolo (og:image). Entrano le notizie con "Aprilia" nel titolo, nel sottotitolo o nell'indirizzo (le sezioni del sito per la città sono sotto `/aprilia/`, es. `/aprilia/cronaca/`, `/aprilia/politica/`); restano fuori quelle generali (IRPEF, Asl Latina, benessere...). Le categorie si assegnano con le regole di sempre (sezione del sito, indirizzo, parole). Il "[…]" che WordPress mette in fondo al riassunto ora si toglie dal sottotitolo (vale per tutti i siti, `rss.mjs`). Prova automatica con un feed che imita quello vero: `raccoglitore/test/fixture/sferamagazine.xml`, in `raccoglitore/test/raccoglitore.test.mjs`.
 
 Per i siti di provincia si leggono solo le notizie con "Aprilia" nel titolo o nella sezione dedicata.
 La presenza e l'indirizzo dei feed RSS di ogni sito si verifica nel primo giro del raccoglitore (da qui non è stato possibile provarli). Altri siti si aggiungono dal pannello admin.
