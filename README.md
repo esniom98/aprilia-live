@@ -44,3 +44,4 @@ cd app && npm test       # prove della logica
 - `dati/config/siti-ignorati.json`: siti scartati dai suggerimenti mensili
 - `dati/config/ranking.json`: pesi del punteggio, raggruppamento delle notizie, regole dell'ultim'ora e varietà della Top (sezione `top`)
 - `dati/config/correzioni.json`: correzioni manuali (il pannello admin scriverà qui)
+- `dati/suggerimenti-categorie.json`: proposte per migliorare le categorie (sezioni dei siti, correzioni dell'admin), da approvare

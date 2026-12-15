@@ -11,6 +11,7 @@ import { categorizzaTutti } from '../src/categorie.mjs';
 import { costruisciStorie } from '../src/classifica.mjs';
 import { possibiliDoppioni } from '../src/raggruppa.mjs';
 import { elencoDubbie, controlliDaGuardare } from '../src/coerenza.mjs';
+import { suggerisciSezioni, casiDaImparare } from '../src/impara.mjs';
 
 const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const leggi = async (f) => JSON.parse(await readFile(path.isAbsolute(f) ? f : path.join(radice, 'dati', f), 'utf8'));
@@ -48,6 +49,15 @@ if (!daGuardare.margineStretto.length) righe.push('Nessuna.');
 righe.push('', '## Sezioni dei siti sconosciute (nelle notizie con categoria debole)', '');
 for (const x of daGuardare.sezioniSconosciute) righe.push(`- "${x.sezione}" (${x.volte} volte)`);
 if (!daGuardare.sezioniSconosciute.length) righe.push('Nessuna.');
+const luoghiCfg = [...(rilevanzaCfg.luogo?.citta ?? []), ...(rilevanzaCfg.luogo?.altriComuni ?? [])];
+righe.push('', '## Suggerimenti: sezioni dei siti da collegare (da approvare)', '');
+const sugg = suggerisciSezioni(articoli, categorie, { luoghi: luoghiCfg });
+for (const x of sugg) righe.push(`- "${x.sezione}" → **${x.categoria}** (${x.concordi} notizie su ${x.notizie}), es. ${x.esempi[0]}`);
+if (!sugg.length) righe.push('Nessuno.');
+righe.push('', '## Suggerimenti: correzioni dell\'admin da imparare', '');
+const casi = casiDaImparare(articoli, correzioni, categorie, { luoghi: luoghiCfg });
+for (const x of casi) righe.push(`- ${x.caso.fonte} — **${x.calcolata} → ${x.caso.attesa}** — ${x.caso.titolo}  \n  _parole proposte: ${x.paroleProposte.join(', ') || 'nessuna'}_`);
+if (!casi.length) righe.push('Nessuna.');
 righe.push('', '## Storie con più articoli', '');
 for (const s of storie.filter((x) => x.altreFonti.length)) {
   righe.push(`- **${s.categoria}** — ${s.titolo} (${s.fonte})`);

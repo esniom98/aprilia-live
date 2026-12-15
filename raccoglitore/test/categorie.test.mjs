@@ -7,6 +7,7 @@ import { spiegaCategoria, categorizzaTutti, sezioniDaIndirizzo } from '../src/ca
 import { raggruppa } from '../src/raggruppa.mjs';
 import { costruisciStorie, categoriaDellaStoria } from '../src/classifica.mjs';
 import { controllaCategoria, elencoDubbie, controlliDaGuardare } from '../src/coerenza.mjs';
+import { suggerisciSezioni, casiDaImparare } from '../src/impara.mjs';
 import { scegliTop } from '../src/top.mjs';
 import { creaDizionario, nomiPropri } from '../src/testo.mjs';
 
@@ -401,4 +402,25 @@ test('controlli da guardare: categorie quasi alla pari e sezioni dei siti sconos
   assert.equal(r.margineStretto.length, 1);
   const ignote = categorizzaTutti([art('Una giornata speciale', '', 'https://esempio.test/z', { sezioniSito: ['in primo piano', 'solidarietà'] })], categorie);
   assert.deepEqual(controlliDaGuardare(ignote, categorie).sezioniSconosciute, [{ sezione: 'solidarietà', volte: 1 }]);
+});
+
+// ---- Il programma impara proponendo (src/impara.mjs): niente cambia senza un sì ----
+test('impara: propone di collegare una sezione sconosciuta usata sempre per la stessa categoria', () => {
+  const lista = ['Arrestato un ladro', 'Rapina in centro, arrestati due giovani', 'Spaccio, arrestato un 30enne']
+    .map((t) => art(t, '', `https://esempio.test/s${++n}`, { sezioniSito: ['nera locale', 'in primo piano', 'Nettuno'] }));
+  const s = suggerisciSezioni(lista, categorie, { luoghi: LUOGHI });
+  assert.deepEqual(s.map((x) => [x.sezione, x.categoria, x.notizie]), [['nera locale', 'cronaca', 3]]);
+  // con meno di 3 notizie, o con categorie diverse, nessuna proposta
+  assert.equal(suggerisciSezioni(lista.slice(0, 2), categorie, { luoghi: LUOGHI }).length, 0);
+});
+
+test('impara: una correzione dell\'admin che le regole non rifanno diventa un caso da imparare', () => {
+  const a = { ...art('Grande successo per la tombola solidale del quartiere', ''), id: 'corretto1' };
+  const b = { ...art('Tombola solidale a Campoverde', ''), id: 'altro1', categoria: 'eventi' };
+  const casi = casiDaImparare([a, b], { notizie: { corretto1: { categoria: 'eventi' } } }, categorie, { luoghi: LUOGHI });
+  assert.equal(casi.length, 1);
+  assert.equal(casi[0].caso.attesa, 'eventi');
+  assert.ok(casi[0].paroleProposte.includes('tombola'));
+  // una correzione che le regole già rifanno non serve
+  assert.equal(casiDaImparare([b], { notizie: { altro1: { categoria: spiegaCategoria(b, categorie).categoria } } }, categorie).length, 0);
 });

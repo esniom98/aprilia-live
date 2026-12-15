@@ -8,6 +8,7 @@ import { leggiFeed, riparaCodifica, pulisciSottotitolo } from './rss.mjs';
 import { categorizzaTutti } from './categorie.mjs';
 import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
 import { elencoDubbie, controlliDaGuardare } from './coerenza.mjs';
+import { suggerisciSezioni, casiDaImparare, AIUTO_SUGGERIMENTI } from './impara.mjs';
 import { scegliTop, ordinaConTop } from './top.mjs';
 import { vietato } from './robots.mjs';
 import { eAprilia, ammessa } from './omonimie.mjs';
@@ -201,6 +202,14 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   await mkdir(cartellaDati, { recursive: true });
   await writeFile(archivioFile, JSON.stringify({ articoli }, null, 1));
   await writeFile(statoFile, JSON.stringify(stato, null, 2));
+  // suggerimenti per migliorare le categorie (src/impara.mjs): non cambiano niente, vanno approvati.
+  // Senza data dentro: il file cambia (e si salva) solo quando cambiano i suggerimenti.
+  const luoghiCfg = [...(rilevanzaCfg?.luogo?.citta ?? []), ...(rilevanzaCfg?.luogo?.altriComuni ?? [])];
+  await writeFile(path.join(cartellaDati, 'suggerimenti-categorie.json'), JSON.stringify({
+    _aiuto: AIUTO_SUGGERIMENTI,
+    sezioni: suggerisciSezioni(articoli, categorie, { luoghi: luoghiCfg }),
+    casiDaImparare: casiDaImparare(articoli, correzioni, categorie, { luoghi: luoghiCfg })
+  }, null, 2) + '\n');
   await writeFile(
     path.join(cartellaDati, 'notizie.json'),
     JSON.stringify({ aggiornato: stato.aggiornato, limiti, categorie: { ordine: categorie.ordine, nomi: nomiCategorie }, ultimora, storie: pulite })
