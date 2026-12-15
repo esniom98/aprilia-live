@@ -7,7 +7,7 @@
 //     argomento (titolo simile o stesso nome proprio, es. "Antonino") che hanno una categoria sicura.
 //     I nomi di città e paesi (Cisterna, Nettuno, Terracina...) non contano: due notizie dallo stesso comune
 //     non parlano per forza della stessa cosa.
-//  5. solo se non c'è proprio nulla: la categoria predefinita ("Varie", neutra: mai più Cronaca per difetto).
+//  5. solo se non c'è proprio nulla: la categoria predefinita (Annunci utili: mai più Cronaca per difetto).
 // Tutte le parole e i pesi stanno in dati/config/categorie.json.
 import { normalizza, trova, parole, similarita, creaDizionario, nomiPropri } from './testo.mjs';
 
@@ -127,7 +127,7 @@ export function paroleDiLuogo(frasi = []) {
  * Categorie per tutte le notizie insieme (così ognuna può usare le altre come contesto).
  * luoghi: nomi di città e paesi (es. da rilevanza.json → luogo.citta e luogo.altriComuni) che non valgono come "stesso nome".
  * Scrive su ogni articolo: categoria, categoriaCertezza, categoriaMotivo.
- * Un articolo già in archivio che oggi non ha indizi mantiene la categoria che aveva (se non era quella predefinita).
+ * Un articolo già in archivio che oggi non ha indizi mantiene la categoria che aveva (se non era quella predefinita e se la categoria esiste ancora).
  */
 export function categorizzaTutti(articoli, config, { luoghi = [] } = {}) {
   const pesi = { ...PESI_PREDEFINITI, ...(config.pesi ?? {}) };
@@ -155,7 +155,7 @@ export function categorizzaTutti(articoli, config, { luoghi = [] } = {}) {
     const m = migliore(voti) ? migliore(tot, config.ordine) : null;
     if (m && voti[m.id]) {
       x.r = { categoria: m.id, certezza: 'contesto', motivo: `contesto: ${esempi[m.id]}${r.certezza === 'debole' ? `; indizi deboli: ${r.motivo}` : ''}`, punti: tot };
-    } else if (r.certezza === 'predefinita' && a.categoria && a.categoriaCertezza && a.categoriaCertezza !== 'predefinita') {
+    } else if (r.certezza === 'predefinita' && config.categorie[a.categoria] && a.categoriaCertezza && a.categoriaCertezza !== 'predefinita') {
       x.r = { categoria: a.categoria, certezza: a.categoriaCertezza, motivo: a.categoriaMotivo ?? 'categoria precedente' };
     }
   }

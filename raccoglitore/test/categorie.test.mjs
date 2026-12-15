@@ -88,25 +88,27 @@ const CHILI = ['Come ripresentarsi l’8 gennaio senza troppi chili in eccesso?'
   'Aprilia – Una nuova interessate puntata della rubrica curata dal Dottor Greci cardiologo presso Centro Sana...',
   'https://www.aprilianews.it/attualita/come-ripresentarsi-l8-gennaio-senza-troppi-chili-in-eccesso/'];
 
-test('caso reale: la rubrica sui chili in eccesso va in Salute e benessere, non in Cronaca', () => {
+test('caso reale: la rubrica sui chili in eccesso va in Annunci utili (scelta di Simone), non in Cronaca', () => {
   const r = spiegaCategoria(art(...CHILI, { sezioniSito: ['attualità'] }), categorie);
-  assert.equal(r.categoria, 'salute');
+  assert.equal(r.categoria, 'annunci');
   assert.equal(r.certezza, 'parole');
-  assert.equal(categorie.categorie.salute.nome, 'Salute e benessere');
 });
 
-test('consigli, benessere, ricette, oroscopo: mai in Cronaca', () => {
+test('consigli, benessere, ricette, oroscopo: in Annunci utili, mai in Cronaca', () => {
   for (const [t, attesa] of [
-    ['Dieta dopo le feste: i consigli del nutrizionista', 'salute'],
-    ['Perdere peso senza rinunce, cosa dice il dietologo', 'salute'],
-    ['Oroscopo della settimana', 'varie'],
-    ['La ricetta del giorno: tortellini in brodo', 'varie']
+    ['Dieta dopo le feste: i consigli del nutrizionista', 'annunci'],
+    ['Perdere peso senza rinunce, cosa dice il dietologo', 'annunci'],
+    ['Oroscopo della settimana', 'annunci'],
+    ['La ricetta del giorno: tortellini in brodo', 'annunci'],
+    // la salute vera resta in Salute
+    ['Pronto soccorso dell\'ospedale, lunghe attese', 'salute']
   ]) assert.equal(spiegaCategoria(art(t), categorie).categoria, attesa, t);
 });
 
-test('senza indizi la categoria di riserva è neutra (Varie), mai Cronaca', () => {
-  assert.equal(categorie.predefinita, 'varie');
-  assert.ok(categorie.categorie.varie);
+test('senza indizi la categoria di riserva è Annunci utili, mai Cronaca; Varie non c\'è più', () => {
+  assert.equal(categorie.predefinita, 'annunci');
+  assert.equal(categorie.categorie.varie, undefined);
+  assert.ok(!categorie.ordine.includes('varie'));
   for (const t of ['Aprilia, ecco cosa è successo oggi', 'Gli auguri di fine anno ai lettori']) {
     assert.notEqual(spiegaCategoria(art(t), categorie).categoria, 'cronaca', t);
   }
@@ -123,7 +125,7 @@ test('casi reali del controllo del 15/12 che finivano in Cronaca per difetto o p
     art('Latina - In Prefettura la talea dell\'Albero di Giovanni Falcone, consegnate 12 onorificenze', 'A seguire, nella Sala Cambellotti, sono stati consegnati i diplomi.')
   ];
   categorizzaTutti(articoli, categorie, { luoghi });
-  assert.deepEqual(articoli.slice(1).map((a) => a.categoria), ['sport', 'economia', 'cronaca', 'economia', 'varie']);
+  assert.deepEqual(articoli.slice(1).map((a) => a.categoria), ['sport', 'economia', 'cronaca', 'economia', 'annunci']);
   for (const a of [articoli[1], articoli[2]]) assert.doesNotMatch(a.categoriaMotivo, /stesso nome: (cisterna|castelli)/);
 });
 
@@ -149,6 +151,12 @@ test('contesto: una notizia senza indizi prende la categoria delle notizie sullo
   assert.equal(articoli[2].categoria, 'eventi');
   assert.equal(articoli[2].categoriaCertezza, 'contesto');
   assert.match(articoli[2].categoriaMotivo, /antonino/);
+});
+
+test('un articolo in archivio con una categoria che non esiste più (es. "varie") prende quella di oggi', () => {
+  const a = { ...art('Aprilia, ecco cosa è successo oggi'), categoria: 'varie', categoriaCertezza: 'parole', categoriaMotivo: 'vecchia' };
+  categorizzaTutti([a], categorie);
+  assert.equal(a.categoria, 'annunci');
 });
 
 test('un articolo già in archivio che oggi non ha indizi tiene la categoria sicura che aveva', () => {

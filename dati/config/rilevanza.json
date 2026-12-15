@@ -17,8 +17,7 @@
     "annunci": 1.0,
     "sport": 0.8,
     "cultura": 0.8,
-    "eventi": 0.75,
-    "varie": 0.6
+    "eventi": 0.75
   },
   "durataImportanti": {
     "sogliaAlta": 1.5,

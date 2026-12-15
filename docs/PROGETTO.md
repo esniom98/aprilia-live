@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> Ultimo aggiornamento: 15 dicembre 2026 (categorie più intelligenti: più indizi insieme, contesto, raggruppamento per nome; controllo delle notizie degli ultimi giorni; Ultim'ora senza le riprese di notizie già uscite; consigli e benessere fuori dalla Cronaca, nuova categoria neutra "Varie").
+> Ultimo aggiornamento: 15 dicembre 2026 (categorie più intelligenti: più indizi insieme, contesto, raggruppamento per nome; controllo delle notizie degli ultimi giorni; Ultim'ora senza le riprese di notizie già uscite; consigli e benessere fuori dalla Cronaca, rubriche e notizie senza indizi in Annunci utili).
 > Repository: https://github.com/esniom98/aprilia-live
 
 ---
@@ -48,9 +48,8 @@ Categorie in più, **approvate da Simone** (le potrà modificare dal pannello ad
 - **Scuola**
 - **Cultura** (libri, teatro, mostre)
 - **Economia e lavoro** (negozi, aziende, offerte di lavoro)
-- **Salute e benessere** (ospedale, Asl, ma anche rubriche di medici, dieta, chili delle feste)
-- **Annunci utili** (avvisi del Comune, scadenze, servizi)
-- **Varie** (dal 15/12): curiosità, rubriche, ricette, oroscopo, cerimonie, e le notizie senza nessun indizio. È la categoria "di riserva", neutra: prima la riserva era Cronaca.
+- **Salute** (ospedale, Asl, medici)
+- **Annunci utili** (avvisi del Comune, scadenze, servizi; dal 15/12 anche consigli, rubriche, dieta, ricette, oroscopo, cerimonie). È anche la categoria "di riserva" per le notizie senza nessun indizio: prima la riserva era Cronaca.
 
 ## 4. Come funziona, dall'esterno
 
@@ -118,15 +117,15 @@ Non si usa un `iframe` perché molti siti lo bloccano.
 2. **Sezione nell'indirizzo dell'articolo** (es. `aprilianews.it/eventi/...`): 6 punti. Gli indirizzi di Google Notizie non hanno sezione.
 3. **Parole chiave** di due tipi: **forti**, quasi sicure (concerto, tour, in scena, sul palco, arrestato, consiglio comunale, meteo...), valgono 3; **normali**, indizi deboli (teatro, natale, controlli, parco...), valgono 1. Nel titolo valgono il doppio. Una parola vale se una parola del testo inizia così; con `$` deve essere la parola intera (`tour$`, `pd$`).
 4. **Contesto**: se gli indizi sono deboli (meno di 3 punti) o assenti, si guardano le notizie degli stessi giorni (±3) sullo **stesso argomento**, cioè con titolo simile o con lo **stesso nome proprio raro** (es. "Antonino", che compare in pochi titoli), e che hanno una categoria sicura. Ognuna vale 4 punti.
-5. Solo se non c'è **nessun** indizio vale la categoria predefinita, che dal 15/12 pomeriggio è **Varie** (prima era Cronaca, vedi sotto). Prima succedeva per tutte le notizie senza parole note, soprattutto quelle di Google Notizie (senza sottotitolo né sezione): così il concerto di Antonino da latestata.it finiva in Cronaca, e prendeva pure la spinta in classifica della cronaca (base 1,1 invece di 0,75 degli eventi).
+5. Solo se non c'è **nessun** indizio vale la categoria predefinita, che dal 15/12 pomeriggio è **Annunci utili** (prima era Cronaca, vedi sotto). Prima succedeva per tutte le notizie senza parole note, soprattutto quelle di Google Notizie (senza sottotitolo né sezione): così il concerto di Antonino da latestata.it finiva in Cronaca, e prendeva pure la spinta in classifica della cronaca (base 1,1 invece di 0,75 degli eventi).
 6. **Correzione manuale** dal pannello admin (`correzioni.json`): vince sempre.
 
 Ogni articolo in `archivio.json` ha ora anche `categoriaCertezza` (sezione, parole, contesto, debole, predefinita) e `categoriaMotivo` (perché, in parole). Un articolo già in archivio che a un giro non trova indizi tiene la categoria sicura che aveva.
 
 **Consigli e benessere fuori dalla Cronaca (15/12 pomeriggio, segnalazione di Simone).** La rubrica del cardiologo "Come ripresentarsi l'8 gennaio senza troppi chili in eccesso?" (Aprilia News, sezione "attualità") era in Cronaca. Causa: nessuna parola nota (né "chili", né "cardiologo", né "dottor") e la sezione "attualità" non dice niente, quindi valeva la categoria di riserva, che era Cronaca. Correzioni:
-- **Salute** si chiama ora **Salute e benessere** e ha nuove parole: forti cardiolog, nutrizionista, dietologo, dieta, dimagrire, chili in eccesso/di troppo/in più, perdere peso, peso forma, benessere; normali dottor/dottoressa, pediatra, dermatologo, psicologo, alimentazione, stile di vita, influenza. La notizia ora va in Salute e benessere con 10 punti.
-- Nuova categoria **Varie** (`varie`), ultima nel menu: oroscopo, ricette, cruciverba, rubrica, onorificenze (forti); consigli, curiosità, lifestyle, trucchi, segreti, quiz. È la nuova **categoria di riserva**: una notizia senza indizi non finisce più in Cronaca. Nell'app compare da sola come scheda quando ha notizie (nome preso da `notizie.json`, icona e colore generici), **senza nuova versione**.
-- **Top**: Varie ha base 0,6 (la più bassa) in `rilevanza.json`; nel gruppo "svago" (−4) entrano anche chili in eccesso/di troppo/in più, perdere peso, dimagrire, rubrica, consigli per. Così una rubrica di consigli non sale in Top.
+- **Annunci utili** raccoglie ora anche consigli e benessere (scelta di Simone): forti chili in eccesso/di troppo/in più, dieta, dimagrire, perdere peso, peso forma, benessere, nutrizionista, dietologo, rubrica, oroscopo, ricette, cruciverba, onorificenze; normali consigli, curiosità, lifestyle, trucchi, segreti, quiz, alimentazione, stile di vita. La notizia dei chili ora va in Annunci utili con 9 punti. **Salute** resta per la salute vera (ospedale, Asl...) con in più cardiologo, dottore, pediatra, dermatologo, psicologo, influenza.
+- **Annunci utili è la nuova categoria di riserva**: una notizia senza indizi non finisce più in Cronaca. Per qualche minuto c'era una categoria "Varie" (PR 13): Simone ha scelto di unirla ad Annunci utili, così c'è una scheda in meno. Un articolo in archivio con una categoria che non esiste più prende quella calcolata di nuovo.
+- **Top**: nel gruppo "svago" (−4) entrano anche chili in eccesso/di troppo/in più, perdere peso, dimagrire, rubrica, consigli per. Così una rubrica di consigli non sale in Top.
 - **Contesto senza nomi di città**: nel controllo è uscito un secondo errore. Il "contesto" scambiava il nome di un comune per lo stesso argomento: "Superlega - Cisterna torna a vincere in casa" finiva in Cronaca perché c'era anche "Aprilia e Cisterna, fabbrica clandestina di sigarette"; lo stesso per Terracina, Nettuno, Castelli. Ora i nomi di città e paesi (elenchi `luogo.citta` e `luogo.altriComuni` di `rilevanza.json`, nessun doppione) non contano come "stesso nome" (`paroleDiLuogo` in `categorie.mjs`).
 - Parole aggiunte per altri casi veri trovati nel controllo: superlega (sport), tangenziale e autovelox (viabilità), agricoltori, agricoltura, competitività, sistema produttivo, economia (economia), braccialetto elettronico, detenuti, minacce, botte, carcere (cronaca), infiorata, concorso fotografico, premiazione (eventi), aree protette (ambiente).
 
@@ -180,7 +179,7 @@ La **rilevanza** (quanto la notizia conta per chi vive ad Aprilia) è il fattore
 - **Politica importante** (peso 4): dimissioni, sfiducia, crisi di maggioranza, elezioni, ministro, governo, dissesto... **Eventi grandi** (peso 1,5): festival, fiera, carnevale, concertone, internazionale, campionato, derby, migliaia di persone, titolo italiano/europeo/mondiale... Le forze dell'ordine comprendono anche questura, vigili del fuoco, squadra mobile, polizia locale/stradale, ricerche di scomparsi.
 - **Sale**: sicurezza e reati (rapina, truffa, spaccio, violenza, furti, stalking...), Comune e amministrazione (sindaco, giunta, consiglio comunale, bilancio...), sanità, scuola (chiusure, mensa...), lavoro ed economia, viabilità e servizi.
 - **Scende**: attività commerciali e pubblicità (barber, negozio, sconti, regali, offerte, ristorante, academy, trionfa, podi... peso −4), gossip e curiosità, svago (oroscopo, ricette, lotto, dieta, chili in eccesso, rubriche di consigli), eventi leggeri, sport minore.
-- **Luogo**: Aprilia nel titolo +2 punti, nel sottotitolo o nell'indirizzo +1. Ogni categoria ha una base (politica e viabilità 1,2; sport 0,8; eventi 0,75; varie 0,6...). Di ogni gruppo contano al massimo 2 parole (senza doppioni).
+- **Luogo**: Aprilia nel titolo +2 punti, nel sottotitolo o nell'indirizzo +1. Ogni categoria ha una base (politica e viabilità 1,2; sport 0,8; eventi 0,75...). Di ogni gruppo contano al massimo 2 parole (senza doppioni).
 - I punti diventano un moltiplicatore con `2^(punti/3)`: 3 punti raddoppiano, 6 punti fanno ×4, ecc.
 
 La **copertura** (1 + 1,5 per ogni sito in più che ne parla) **non può superare la rilevanza** della notizia: una notizia futile ripresa da 3 siti resta bassa.
@@ -309,7 +308,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 10d. ✅ Punteggio con rilevanza (parole e frasi, luogo), controllo mensile dei nuovi siti: 26 prove automatiche superate (14 dicembre).
 10e. ✅ Varietà nella Top (15 dicembre): penalità progressiva per categoria e testata, gravi sempre prima, un posto per fatto, posti riservati a politica ed eventi/sport, meglio meno di 10 notizie che notizie deboli (vedi 5.5c). Nessuna nuova versione dell'app: cambia solo `notizie.json`.
 10f. ✅ Categorie più intelligenti (15 dicembre): più indizi sommati (sezione del sito, sezione nell'indirizzo, parole forti e deboli, contesto delle notizie sullo stesso argomento), categoria della storia con voto pesato, raggruppamento che non fonde scuole o persone diverse e unisce gli eventi con lo stesso protagonista, Top con penalità per lo stesso protagonista (vedi 5.4 e 5.5c), Ultim'ora che non fa ricomparire le notizie già uscite (vedi 5.6). Nessuna nuova versione dell'app: cambia solo `notizie.json`.
-10g. ✅ Consigli e benessere fuori dalla Cronaca (15 dicembre, segnalazione di Simone): Salute diventa "Salute e benessere", nuova categoria neutra "Varie" come riserva al posto di Cronaca, rubriche di consigli penalizzate in Top, contesto che non usa i nomi di città (vedi 5.4). Nessuna nuova versione dell'app.
+10g. ✅ Consigli e benessere fuori dalla Cronaca (15 dicembre, segnalazione di Simone): rubriche, consigli, dieta e notizie senza indizi in Annunci utili (riserva al posto di Cronaca; la categoria "Varie" provata prima è stata unita ad Annunci utili su scelta di Simone), rubriche di consigli penalizzate in Top, contesto che non usa i nomi di città (vedi 5.4). Nessuna nuova versione dell'app.
 10c. ✅ Testate nazionali aggiunte (ANSA Lazio, Il Messaggero, Repubblica Roma): si tengono solo le notizie sulla città di Aprilia (vedi 5.9).
 
 **Fase 3: app** (prima versione web fatta, 14 dicembre)
