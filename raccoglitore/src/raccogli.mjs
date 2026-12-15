@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { leggiFeed } from './rss.mjs';
 import { assegnaCategoria } from './categorie.mjs';
 import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
+import { scegliTop, ordinaConTop } from './top.mjs';
 import { vietato } from './robots.mjs';
 import { eAprilia, ammessa } from './omonimie.mjs';
 import { luogoPrincipale } from './rilevanza.mjs';
@@ -164,8 +165,13 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   // foto mancanti: si leggono dalla pagina dell'articolo (poche per giro)
   await trovaFotoMancanti(articoli, { fetchFn, adesso }).catch(() => null);
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - ranking.giorniInFeed * GIORNO);
-  const storie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg);
-  const ultimora = trovaUltimaOra(storie, correzioni, ranking, adesso);
+  const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg);
+  const ultimora = trovaUltimaOra(tutteLeStorie, correzioni, ranking, adesso);
+  // Top con varietà: le storie scelte vanno in testa all'elenco e 'limiti.top' dice all'app quante sono (anche meno di 10)
+  const limiti = { top: 10, altre: 20, ...ranking.limiti };
+  const { scelte: top } = scegliTop(tutteLeStorie, { posti: limiti.top, ...ranking.top });
+  const storie = ordinaConTop(tutteLeStorie, top);
+  limiti.top = top.length;
   const pulite = storie.map(({ _primo, _fonti, ...resto }) => resto);
 
   const nomiCategorie = Object.fromEntries(Object.entries(categorie.categorie).map(([id, c]) => [id, c.nome]));
@@ -174,7 +180,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   await writeFile(statoFile, JSON.stringify(stato, null, 2));
   await writeFile(
     path.join(cartellaDati, 'notizie.json'),
-    JSON.stringify({ aggiornato: stato.aggiornato, limiti: ranking.limiti ?? { top: 10, altre: 20 }, categorie: { ordine: categorie.ordine, nomi: nomiCategorie }, ultimora, storie: pulite })
+    JSON.stringify({ aggiornato: stato.aggiornato, limiti, categorie: { ordine: categorie.ordine, nomi: nomiCategorie }, ultimora, storie: pulite })
   );
   return { storie: pulite.length, articoli: articoli.length, ultimora, stato };
 }
