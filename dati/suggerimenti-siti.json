@@ -4,32 +4,6 @@
   "errori": [],
   "suggerimenti": [
     {
-      "dominio": "latinanews.eu",
-      "nome": "LatinaNews",
-      "sito": "https://www.latinanews.eu",
-      "notizie": 17,
-      "esempi": [
-        "Sanità, Fazio: “Ad Aprilia attenzione concreta della Regione Lazio”",
-        "Aprilia-Colleferro, Progetto Civico Italia allarga la rete",
-        "Aprilia, Campoverde cuore del ciclocross nel Lazio"
-      ],
-      "feed": "https://www.latinanews.eu/feed/",
-      "tipoSuggerito": "provincia"
-    },
-    {
-      "dominio": "mondoreale.it",
-      "nome": "Mondoreale",
-      "sito": "https://www.mondoreale.it",
-      "notizie": 9,
-      "esempi": [
-        "RUNNING | Runforever Aprilia protagonista tra Roma, Latina, Milano e Assisi: podi e personal best",
-        "APRILIA | Deposito clandestino di esplosivi in un’abitazione, sequestrati due quintali di materiale",
-        "APRILIA | “Oltre il campo”, al Rosselli il progetto che unisce sport, legalità e futuro"
-      ],
-      "feed": "https://www.mondoreale.it/feed/",
-      "tipoSuggerito": "nazionale"
-    },
-    {
       "dominio": "latinaquotidiano.it",
       "nome": "Latina Quotidiano",
       "sito": "https://www.latinaquotidiano.it",
@@ -41,19 +15,6 @@
       ],
       "feed": null,
       "tipoSuggerito": "provincia"
-    },
-    {
-      "dominio": "telegolfo.com",
-      "nome": "Telegolfo",
-      "sito": "https://www.telegolfo.com",
-      "notizie": 5,
-      "esempi": [
-        "Aprilia, 30enne arrestato dai Carabinieri durante un controllo",
-        "Aprilia, due arresti per detenzione ai fini di spaccio in una struttura comunale",
-        "Aprilia, 46enne in carcere: contestati prelievi con una carta rubata"
-      ],
-      "feed": "https://www.telegolfo.com/feed/",
-      "tipoSuggerito": "nazionale"
     },
     {
       "dominio": "etrurianews.it",
@@ -80,32 +41,6 @@
       ],
       "feed": null,
       "tipoSuggerito": "nazionale"
-    },
-    {
-      "dominio": "laprovincialatina.it",
-      "nome": "La Provincia Latina",
-      "sito": "https://laprovincialatina.it",
-      "notizie": 3,
-      "esempi": [
-        "Fabbrica clandestina di sigarette ad Aprilia, scoperto anche un deposito a Cisterna: 17 arresti",
-        "Arrestato per spaccio a 85 anni ad Aprilia, sequestrati cocaina e hashish",
-        "Accoltellamento nella notte di Halloween a Nettuno, arrestato ad Aprilia il quarto indagato: ha 18 anni"
-      ],
-      "feed": "https://laprovincialatina.it/feed/",
-      "tipoSuggerito": "provincia"
-    },
-    {
-      "dominio": "latinacorriere.it",
-      "nome": "LatinaCorriere.it",
-      "sito": "https://www.latinacorriere.it",
-      "notizie": 3,
-      "esempi": [
-        "Aprilia, si oppone a un controllo e aggredisce i carabinieri: arrestato",
-        "Aprilia, sorpresi dopo una rapina: due arresti e un uomo in fuga",
-        "Odori nauseabondi nel fosso: sanzionata un’azienda ad Aprilia"
-      ],
-      "feed": "https://www.latinacorriere.it/feed/",
-      "tipoSuggerito": "provincia"
     },
     {
       "dominio": "fattoalatina.it",

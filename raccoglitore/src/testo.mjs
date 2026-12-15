@@ -152,3 +152,17 @@ export function dettagli(testo, dizionario) {
   });
   return out;
 }
+
+// Alcuni giornali (es. Mondoreale) mettono davanti al titolo una parola in maiuscolo e una barra:
+// "APRILIA | Deposito di esplosivi..." o "RUNNING | Runforever Aprilia...".
+// Se la parola è un luogo diventa "Aprilia, Deposito di esplosivi..." (così il filtro del luogo la riconosce,
+// es. "Latina, ..." = altro comune); se è un argomento ("RUNNING") si toglie.
+export function pulisciPrefissoTitolo(titolo = '', luoghi = []) {
+  const m = String(titolo).match(/^\s*([A-ZÀ-ÖØ-Þ'’.\s]{3,40}?)\s*\|\s*(\S[\s\S]*)$/);
+  if (!m) return titolo;
+  const prefisso = m[1].trim();
+  const resto = m[2].trim();
+  if (!luoghi.some((l) => normalizza(l) === normalizza(prefisso))) return resto;
+  const nome = prefisso.toLowerCase().replace(/(^|[\s'’])(\p{L})/gu, (x, a, b) => a + b.toUpperCase());
+  return `${nome}, ${resto}`;
+}
