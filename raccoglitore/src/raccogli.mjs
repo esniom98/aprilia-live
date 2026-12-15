@@ -164,7 +164,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
 
   // le categorie si ricalcolano a ogni giro con le regole più recenti, tutte insieme: così una notizia con pochi indizi
   // prende la categoria delle altre notizie sullo stesso argomento (vedi src/categorie.mjs)
-  categorizzaTutti(articoli, categorie);
+  categorizzaTutti(articoli, categorie, { luoghi: [...(rilevanzaCfg?.luogo?.citta ?? []), ...(rilevanzaCfg?.luogo?.altriComuni ?? [])] });
   // foto (vedi src/immagini.mjs e src/originali-google.mjs), poche richieste per giro:
   // 1) notizie di Google Notizie: articolo vero e foto dal feed del giornale che l'ha scritto
   // 2) foto delle notizie nuove: si controlla che l'indirizzo funzioni, quelle rotte si tolgono
