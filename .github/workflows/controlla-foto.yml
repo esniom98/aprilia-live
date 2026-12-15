@@ -5,9 +5,6 @@ name: Controlla foto
 # Non cambia nessun file.
 on:
   workflow_dispatch: {}
-  push:
-    branches: [claude/project-thread-9u6d9z]
-    paths: [raccoglitore/strumenti/controlla-foto.mjs, .github/workflows/controlla-foto.yml]
 
 permissions:
   contents: read
