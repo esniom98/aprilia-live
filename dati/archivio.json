@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "37e7cb3e9afc",
+   "titolo": "Narcotraffico tra Roma e Aprilia: nuove accuse di tentato omicidio e sequestro per lo spietato Demce e tre complici",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPdFJrQ3ZYeEVkZWREY2ZvUUY0U0pTRER0a0tyeWdHQmQ4UlAtUTk4UWFvS2JuQllmSUVZbWctcEJWbGROMGU3V0QzZFBmajZVQUp0c1RvRi1VSDFTTTBtUWFXVm5RaGNMQ2NLX1ZEbUhFWnFrY2Jmc0lWbENJanR2U0hvN1JwNmR0NGVESTlWR1JBNEFZbWNrbXRmN0hqczdhSGxpN3k3MVB5eEV2ME5haGtDalp4VEFkTkNvaWlnMTRQSlBnTzQ5Y0ZuQVN0UEctZk0wWFZRbG51Znc3ZWwxdGVWbw?oc=5",
+   "immagine": null,
+   "data": "2026-12-15T14:31:34.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Etruria News",
+   "fonteUrl": "https://etrurianews.it",
+   "fonte": "Etruria News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"narcotraffico\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"sequestr\" nel titolo (20 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "c88d359dae66",
    "titolo": "Meteo Aprilia, 16 dicembre 2026: schiarite e visibilità ridotta nelle prime ore",
    "sottotitolo": "Ad Aprilia il 16 dicembre 2026 si prospetta asciutto, con poche nubi al mattino. Attenzione alla visibilità nelle prime ore.",
@@ -68,7 +85,7 @@
    ],
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "varie",
+   "categoria": "annunci",
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
    "immagineProvata": true,
@@ -105,9 +122,9 @@
    ],
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "salute",
+   "categoria": "annunci",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"chili in eccesso\" nel titolo, \"cardiolog\" nel sottotitolo, \"dottor\" nel sottotitolo (10 punti)",
+   "categoriaMotivo": "\"chili in eccesso\" nel titolo, \"rubrica\" nel sottotitolo (9 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
