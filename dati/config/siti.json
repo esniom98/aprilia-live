@@ -27,6 +27,15 @@
     "ambito": "aprilia"
   },
   {
+    "id": "sferamagazine",
+    "nome": "Sfera Magazine",
+    "sito": "https://www.sferamagazine.it",
+    "feed": "https://www.sferamagazine.it/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
     "id": "studio93",
     "nome": "Studio 93",
     "sito": "https://www.studio93.it",

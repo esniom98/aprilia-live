@@ -109,7 +109,7 @@ export function leggiFeed(xml) {
     if (!titolo || !/^https?:\/\//i.test(link)) continue;
     const contenuto = senzaCdata(tag(b, 'content:encoded') || tag(b, 'content') || '');
     const descrizione = senzaCdata(tag(b, 'description') || tag(b, 'summary') || '');
-    const sottotitolo = troncaTesto(senzaHtml(descrizione || contenuto).replace(/\s*(Leggi (tutto|di più)|Continua a leggere|The post .*)$/i, ''), 180);
+    const sottotitolo = troncaTesto(senzaHtml(descrizione || contenuto).replace(/\s*(Leggi (tutto|di più)|Continua a leggere|The post .*|\[(…|\.\.\.)\])$/i, ''), 180);
     const dataTesto = senzaCdata(tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date'));
     const data = new Date(dataTesto);
     const categorie = [...tutti(b, 'category')].map((c) => senzaHtml(senzaCdata(c)).toLowerCase()).filter(Boolean);
