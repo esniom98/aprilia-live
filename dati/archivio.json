@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "a3ae4ab26de7",
+   "titolo": "Tentato omicidio di Halloween a Nettuno: arrestato ad Aprilia il quinto presunto aggressore.",
+   "sottotitolo": "I Carabinieri hanno eseguito un’ordinanza di custodia cautelare a carico di un 20enne. Il gruppo aveva accoltellato un cuoco 28enne in piazza Marcantonio Colonna.",
+   "link": "https://www.studio93.it/tentato-omicidio-di-halloween-a-nettuno-arrestato-ad-aprilia-il-quinto-presunto-aggressore",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01M7PRFV7H7SNH9H6YAD38496M.jpg",
+   "data": "2026-12-15T14:53:00.000Z",
+   "sezioniSito": [
+    "anzio",
+    "nettuno",
+    "aprilia",
+    "cronaca",
+    "notizie in copertina",
+    "carabinieri"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"accoltellat\" nel sottotitolo (30 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "4f7208274ec5",
    "titolo": "CONTROLLI STRAORDINARI AD APRILIA: FERMATI 107 SOGGETTI E 91 VEICOLI",
    "sottotitolo": "Servizio ad “alto impatto” dei Carabinieri sul territorio pontino. Controlli e sanzioni al Codice della Strada. Prosegue l’attività di prevenzione attraverso controlli eseguiti…",
@@ -17,7 +39,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo, \"sanzion\" nel sottotitolo (16 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "7bcbfef8f241",
@@ -54,7 +77,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"carabinieri\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo, \"sanzion\" nel sottotitolo (28 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "37e7cb3e9afc",
@@ -71,7 +95,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"narcotraffico\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"sequestr\" nel titolo (20 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "c88d359dae66",
@@ -279,7 +303,7 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"tour\" nel titolo, \"christmas\" nel titolo (8 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "8daf318a2041",
