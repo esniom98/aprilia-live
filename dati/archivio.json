@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "2733c067f1bb",
+   "titolo": "Aprilia, “Missione Natale Solidale”: un regalo sospeso per accendere il sorriso di bambini ed anziani.",
+   "sottotitolo": "C’è ancora tempo sino a questo mercoledì 16 dicembre per donare giochi, libri, kit creativi o buoni spesa.",
+   "link": "https://www.studio93.it/aprilia-missione-natale-solidale-un-regalo-sospeso-per-accendere-il-sorriso-di-bambini-ed-anziani",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/YStWEpW2JjHuj4jvQR3QCJJw0JPn2nxGGj9WNkxV.jpg",
+   "data": "2026-12-15T17:05:00.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano",
+    "solidarietà",
+    "natale"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"natale\" nel titolo (2 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "21964e9293bf",
    "titolo": "Aprilia, si rinnova la magia del Presepe al quartiere Carroceto.",
    "sottotitolo": "Un progetto comunitario del Comitato di Quartiere, dove ognuno ha contribuito come ha potuto, per realizzare un presepe rappresentativo di idee e sentimenti.",
