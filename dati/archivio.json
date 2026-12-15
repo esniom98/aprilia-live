@@ -1,6 +1,60 @@
 {
  "articoli": [
   {
+   "id": "a890b7330d63",
+   "titolo": "Agguato di Halloween a Nettuno, arrestato il 20enne ad Aprilia",
+   "sottotitolo": "Nuovo sviluppo nell’inchiesta sul grave tentato omicidio avvenuto nella notte del 31 ottobre in piazza Marcantonio Colonna a Nettuno. I carabinieri della stazione di Nettuno hanno…",
+   "link": "https://www.latinacorriere.it/agguato-di-halloween-a-nettuno-arrestato-il-20enne-ad-aprilia/",
+   "immagine": "https://www.latinacorriere.it/ltcwp/wp-content/uploads/2026/02/carabinieri-volante-1200x804-1-1024x686.jpg",
+   "data": "2026-12-15T16:09:21.000Z",
+   "sezioniSito": [
+    "news",
+    "2",
+    "aprilia",
+    "nettuno",
+    "tentato omicidioo"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"inchiesta\" nel sottotitolo (16 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "fda2ab8123a1",
+   "titolo": "Tentato omicidio ad Halloween, arrestato ad Aprilia il quinto indagato: ha 20 anni",
+   "sottotitolo": "Il giovane è accusato di aver partecipato all'aggressione di un cuoco di 28 anni, accoltellato a Nettuno dopo una lite per un paio di scarpe rubate. Era già stato arrestato un…",
+   "link": "https://www.latinanews.eu/tentato-omicidio-ad-halloween-arrestato-ad-aprilia-il-quinto-indagato-ha-20-anni/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2024/03/Immagine1-9-e1710339029552.jpg",
+   "data": "2026-12-15T15:26:08.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "accoltellamento",
+    "aggressione",
+    "aprilia",
+    "campoverde",
+    "carabinieri anzio",
+    "carabinieri nettuno",
+    "cronaca aprilia",
+    "cronaca nettuno",
+    "custodia cautelare",
+    "halloween",
+    "nettuno",
+    "piazza marcantonio colonna",
+    "procura di velletri",
+    "tentato omicidio",
+    "topnews",
+    "tribunale di velletri"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo, \"accoltellat\" nel sottotitolo (33 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "dc21b2543015",
    "titolo": "Quinto fermo per l’accoltellamento di Halloween a Nettuno: è un 20enne di Aprilia",
    "sottotitolo": "I carabinieri della Stazione di Nettuno hanno arrestato anche una quinta persona per l’accoltellamento avvenuto nella notte di Halloween all’interno del Borgo Medievale di…",
@@ -19,6 +73,31 @@
    "linkGoogle": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQYTZRdkkzcFhBMFJadC12eUVVbFhTcUJfcXVBZVI1UGtJanhaZEozcHptZ0wwRHJBTGVGcEtINnlHaHNjdnlTcTFtNWE0RENIUUwwMHp5MUg3bHJkWDdZX1JvWktxRGpXSnBtSW44OXgwd2ZVTWtMZDFURDVmdWw1eFRRaEoxVUEzWWRoRlVzOXNVbkhXZzFBbGNBYXE4bHdtX2lBSFhLckNPSkw2TGlyS1ZmN29zZ2hiVVdmeUpWZGFmV2tuYnpjRldWWjdfaHVCSHBIai1ZMUE5OTgzbVZ3Q1JJNEc3X2M?oc=5",
    "immagineProvata": true,
    "immagineVerificata": true
+  },
+  {
+   "id": "cec80960a909",
+   "titolo": "Quinto arresto per l’accoltellamento di Halloween a Nettuno: è un 20enne di Aprilia",
+   "sottotitolo": "I carabinieri della Stazione di Nettuno hanno arrestato anche una quinta persona per l’accoltellamento avvenuto nella notte di Halloween all’interno del Borgo Medievale di…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/250856/arresto-20enne-accoltellamento-nettuno-carabinieri/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/ANZIO-I-Carabinieri-della-compagnia-di-Anzio-scaled-e1797347926358-1024x577.jpg",
+   "data": "2026-12-15T15:19:18.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "nettuno",
+    "primo piano",
+    "ultime notizie",
+    "20enne aprilia",
+    "accoltellamento al borgo medievale di nettuno",
+    "carabinieri",
+    "nettuno"
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (18 punti)",
+   "immagineProvata": true
   },
   {
    "id": "9406252c12e9",
@@ -1299,6 +1378,29 @@
    "categoria": "economia",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"fondi\" nel titolo, \"fondi\" nel sottotitolo (3 punti)"
+  },
+  {
+   "id": "d5f2d57b35e7",
+   "titolo": "Fabbrica clandestina di sigarette ad Aprilia, scoperto anche un deposito a Cisterna: 17 arresti",
+   "sottotitolo": "Una fabbrica clandestina di sigarette, con una linea industriale di produzione perfettamente funzionante, e un magazzino utilizzato per stoccare materie L'articolo Fabbrica…",
+   "link": "https://laprovincialatina.it/2026/12/12/fabbrica-clandestina-di-sigarette-ad-aprilia-scoperto-anche-un-deposito-a-cisterna-17-arresti/",
+   "immagine": null,
+   "data": "2026-12-12T09:09:21.000Z",
+   "sezioniSito": [
+    "* primo piano",
+    "cronaca",
+    "vari",
+    "clandestine",
+    "fabbrica",
+    "guardia",
+    "latina",
+    "sigarette"
+   ],
+   "fonte": "La Provincia di Latina",
+   "fonteId": "laprovincialatina",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo (12 punti)"
   },
   {
    "id": "df27a1ceaddb",
