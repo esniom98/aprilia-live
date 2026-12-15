@@ -64,6 +64,23 @@
    "immagineVerificata": true
   },
   {
+   "id": "90b46c3e6501",
+   "titolo": "Riconosce le scarpe rubate in casa e viene accoltellato dal branco: arrestato un 20enne",
+   "sottotitolo": "Salgono a cinque gli arresti; il giovane fermato ad Aprilia. L'aggressione la notte dello scorso Halloween nel borgo medioevale di Nettuno",
+   "link": "https://www.latinatoday.it/cronaca/tentato-omicidio-accoltellato-nettuno-halloween-quinto-arresto-aprilia.html",
+   "immagine": "https://www.romatoday.it/~media/original-hi/52828208010026/borgo-nettuno-foto-google-maps-2.jpg",
+   "data": "2026-12-15T16:22:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"accoltellat\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo (30 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "88d327464dc1",
    "titolo": "La Gramsci di Aprilia conquista il TgR Lazio con il suo progetto sull’IA",
    "sottotitolo": "L’Istituto Comprensivo Antonio Gramsci di Aprilia premiato per l’utilizzo…",
