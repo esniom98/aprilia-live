@@ -140,7 +140,8 @@
    "fonteId": "comuneaprilia",
    "categoria": "annunci",
    "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"avviso\" nel titolo (2 punti)"
+   "categoriaMotivo": "\"avviso\" nel titolo (2 punti)",
+   "immagineTentativi": 1
   },
   {
    "id": "975732e4d462",
@@ -154,7 +155,8 @@
    "fonteId": "comuneaprilia",
    "categoria": "scuola",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"asilo\" nel sottotitolo, \"nido\" nel sottotitolo (6 punti)"
+   "categoriaMotivo": "\"asilo\" nel sottotitolo, \"nido\" nel sottotitolo (6 punti)",
+   "immagineTentativi": 1
   },
   {
    "id": "eabb11cd30fb",
@@ -221,7 +223,7 @@
    "titolo": "Aprilia, una panchina rossa, simbolo della violenza di genere con un cartello che indica le modalità per chiedere aiuto",
    "sottotitolo": "Un segno concreto per mantenere alta l'attenzione sulla violenza contro le donne e ricordare l'importanza di chiedere aiuto. È stata inaugurata oggi, nel Parco Carroceto di…",
    "link": "https://www.agronline.it/cronaca/aprilia-una-panchina-rossa-simbolo-della-violenza-di-genere-con-un-cartello-che-indica-le-modalit-per-chiedere-aiuto_50792",
-   "immagine": null,
+   "immagine": "https://pub.agronline.it/uploads/media/59304/aprilia-inaugurazione-panchina-rossa.jpg",
    "data": "2026-12-15T17:39:00.000Z",
    "sezioniSito": [],
    "fonteNome": "AGR Agenzia di Stampa",
@@ -232,7 +234,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione nell'indirizzo (6 punti)",
    "originaleTentativi": 1,
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOR3dDTVRTcHlncjJxR0c0bFloYVFsTWtkTTdlZHBxdWhvdW1vMXVxZHY0WTYzWHpfdVJDYmtuY0tQRmNWbkJubW01aGx3cHBxT0tHdTd0cVNpbXNFcGVxVXJ6ZExpaEFMX0h4T1pleW9kTHJTMkpFdDRKV3pjN2RSc0xjdlhDd29iZ0FUZlhtSVJVa19fbDNSTlBIV19NeC02QlNFTWwzdVp1VUJFMGxsbGFucXdfa3lPRnVIRFc0UXhRUUV0TDJVR2dCMGlwbkxyR0Q3MVBPaUhfTExhM0VCa3diYTRrallSNjBR?oc=5"
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOR3dDTVRTcHlncjJxR0c0bFloYVFsTWtkTTdlZHBxdWhvdW1vMXVxZHY0WTYzWHpfdVJDYmtuY0tQRmNWbkJubW01aGx3cHBxT0tHdTd0cVNpbXNFcGVxVXJ6ZExpaEFMX0h4T1pleW9kTHJTMkpFdDRKV3pjN2RSc0xjdlhDd29iZ0FUZlhtSVJVa19fbDNSTlBIV19NeC02QlNFTWwzdVp1VUJFMGxsbGFucXdfa3lPRnVIRFc0UXhRUUV0TDJVR2dCMGlwbkxyR0Q3MVBPaUhfTExhM0VCa3diYTRrallSNjBR?oc=5",
+   "immagineProvata": true
   },
   {
    "id": "a6440c2073ac",
@@ -402,7 +405,7 @@
    "titolo": "Svolta definitiva nell’accoltellamento del giovane chef a Nettuno: in manette il quinto componente del branco è un ventenne di Aprilia",
    "sottotitolo": "Si chiude il cerchio dell’accoltellamento del giovane chef di Nettuno avvenuto la sera di Halloween nel cuore del Borgo medievale. Su ordine del GIP del tribunale di Velletri, i…",
    "link": "https://ilgranchio.it/2026/12/15/svolta-definitiva-nellaccoltellamento-del-giovane-chef-a-nettuno-in-manette-il-quinto-componente-del-branco-e-un-ventenne-di-aprilia/",
-   "immagine": null,
+   "immagine": "https://ilgranchio.it/wp-content/uploads/2026/12/eb843731-410a-44d4-b9a8-1843884b9b0c-1024x768.jpeg",
    "data": "2026-12-15T15:28:31.000Z",
    "sezioniSito": [],
    "fonteNome": "Il Granchio",
@@ -413,7 +416,8 @@
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Quinto fermo per l’accoltellamento di Halloween a Nettuno: è\"; indizi deboli: \"tribunale\" nel sottotitolo (1 punti, nessuna parola forte)",
    "originaleTentativi": 1,
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxONDc0eG95Z3B0Rnlrd09WUlBBUUh1bXBLN3JtOEVzU1VhanFSRFI2TXZWYmY2bjhWUjNhQzJpTFFQeTdIV1hXVUd6eWpuWFBYc01GUVplb29tejZuQ0NwY2llUGVXTGpjeWh1eTlwYmVqd0kyTGNnUDBtWDdpRlltTlltcVNfcERtNHY4cnZ2OFB3QklMUjV0Mk5kRUV5MTR3Z0ZBLVVObmhiZTU4SlRXcFBqdkUxc3IxamoweWpxb2N1MnB2a3N6OW93MXdYZC1XLWd5XzRBUEV6blc0dzNsYl9NTXdZdGNDblhqV2tmaFJfZ2ZONGZGc2ln?oc=5"
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxONDc0eG95Z3B0Rnlrd09WUlBBUUh1bXBLN3JtOEVzU1VhanFSRFI2TXZWYmY2bjhWUjNhQzJpTFFQeTdIV1hXVUd6eWpuWFBYc01GUVplb29tejZuQ0NwY2llUGVXTGpjeWh1eTlwYmVqd0kyTGNnUDBtWDdpRlltTlltcVNfcERtNHY4cnZ2OFB3QklMUjV0Mk5kRUV5MTR3Z0ZBLVVObmhiZTU4SlRXcFBqdkUxc3IxamoweWpxb2N1MnB2a3N6OW93MXdYZC1XLWd5XzRBUEV6blc0dzNsYl9NTXdZdGNDblhqV2tmaFJfZ2ZONGZGc2ln?oc=5",
+   "immagineProvata": true
   },
   {
    "id": "fda2ab8123a1",
@@ -580,7 +584,7 @@
    "titolo": "Nettuno, tentato omicidio della notte di Halloween arrestato dai Carabinieri il quinto presunto responsabile, un 20enne di Aprilia",
    "sottotitolo": "IN CARCERE UN 20ENNE DI APRILIA. COMPLETATO IL QUADRO INDIZIARIO SULL’AGGRESSIONE DI PIAZZA MARCANTONIO COLONNA NETTUNO (RM) – Prosegue senza sosta l’attività investigativa dei…",
    "link": "https://inliberauscita.it/cronoca/209937/nettuno-tentato-omicidio-della-notte-di-halloween-arrestato-dai-carabinieri-il-quinto-presunto-responsabile-un-20enne-di-aprilia/",
-   "immagine": null,
+   "immagine": "https://inliberauscita.it/wp-content/uploads/2026/12/ANZIO-I-Carabinieri-della-compagnia-di-Anzio-1024x683.jpg",
    "data": "2026-12-15T15:16:49.000Z",
    "sezioniSito": [
     "cronaca"
@@ -590,7 +594,8 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"carcere\" nel sottotitolo (34 punti)"
+   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"carcere\" nel sottotitolo (34 punti)",
+   "immagineProvata": true
   },
   {
    "id": "d23c3b69a0bd",
@@ -715,7 +720,7 @@
    "titolo": "Violenza sulle donne, ad Aprilia una panchina rossa nel parco Carroceto",
    "sottotitolo": "L’INIZIATIVA DELL’OSPEDALE CITTÀ DI APRILIA E DELLA FONDAZIONE LIFENET Inaugurato un simbolo contro la violenza di genere davanti all’ospedale, con un cartello che indica come…",
    "link": "https://www.agenpress.it/2026/12/15/violenza-sulle-donne-ad-aprilia-una-panchina-rossa-nel-parco-carroceto/",
-   "immagine": null,
+   "immagine": "https://www.agenpress.it/wp-content/uploads/2026/12/carroceto.png",
    "data": "2026-12-15T14:09:50.000Z",
    "sezioniSito": [],
    "fonteNome": "Agenpress",
@@ -726,7 +731,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"ospedale\" nel sottotitolo (3 punti)",
    "originaleTentativi": 1,
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdDNJM0RGV1lMWWJmN2FHNFpzYjNuNzBJT1MxaWY3VDRLZzNlS3V3ajZoZGRZVkZ0anhSckpNRnFsLXBvankwX3pDYUJ2bGtEX0pHXzZlT01sT3NRMDdXQ1NNampLVlR5c3lUQkxSRTVmTldrMkU2LUZ4VGdpd0NFdExnZjFjT2N4cHdlWnlzMHpicGpKQ3VNQVc0OVhYeVZjVGR1RXdVY1NSckU?oc=5"
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdDNJM0RGV1lMWWJmN2FHNFpzYjNuNzBJT1MxaWY3VDRLZzNlS3V3ajZoZGRZVkZ0anhSckpNRnFsLXBvankwX3pDYUJ2bGtEX0pHXzZlT01sT3NRMDdXQ1NNampLVlR5c3lUQkxSRTVmTldrMkU2LUZ4VGdpd0NFdExnZjFjT2N4cHdlWnlzMHpicGpKQ3VNQVc0OVhYeVZjVGR1RXdVY1NSckU?oc=5",
+   "immagineProvata": true
   },
   {
    "id": "c88d359dae66",
@@ -907,7 +913,7 @@
    "titolo": "Cinema lux Aprilia, i film in programma dal 16 dicembre al 22 dicembre",
    "sottotitolo": "La programmazione per la settimana fornita dal cinema SOLO 16 DICEMBRE AVENGERS DOOMSDAY DOLBY ATMOS 00:01 03:10 3:20 06:20 6:30 9:00 9:15 09:30 12:15 12:30 12:45 15:30 15:45…",
    "link": "https://inliberauscita.it/rubriche/cinema/209910/cinema-lux-aprilia-i-film-in-programma-dal-16-dicembre-al-22-dicembre/",
-   "immagine": null,
+   "immagine": "https://inliberauscita.it/wp-content/uploads/2024/01/cinema-Lux-Aprilia-1024x1022.jpg",
    "data": "2026-12-15T08:25:55.000Z",
    "sezioniSito": [
     "cinema",
@@ -917,7 +923,8 @@
    "fonteId": "inliberauscita",
    "categoria": "cultura",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"cinema\" nel titolo, \"film\" nel titolo, \"cinema\" nel sottotitolo (5 punti)"
+   "categoriaMotivo": "\"cinema\" nel titolo, \"film\" nel titolo, \"cinema\" nel sottotitolo (5 punti)",
+   "immagineProvata": true
   },
   {
    "id": "c9a88d94d591",
@@ -1014,7 +1021,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "1a63a331f810",
