@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "502b865c07d1",
+   "titolo": "ACCOLTELLAMENTO DI HALLOWEEN: IL QUINTO ARRESTATO È DI APRILIA",
+   "sottotitolo": "I carabinieri della Stazione di Nettuno hanno arrestato anche una quinta persona per l’accoltellamento avvenuto nella notte di Halloween all’interno del Borgo Medievale di…",
+   "link": "https://latinatu.it/accoltellamento-di-halloween-il-quinto-arrestato-e-di-aprilia/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/11/FORMIA-LT_TENTA-DI-TRUFFARE-UNA-PENSIONATA-FINGENDOSI-CARABINIERE.-ARRESTATO-IN-FLAGRANZA-DAI-VERI-MILITARI-DELLARMA.-copia-1024x586.jpg",
+   "data": "2026-12-15T18:40:22.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#omicidio"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (18 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "25b016460292",
    "titolo": "5 cose da regalare a chi è in difficoltà: ad Aprilia tornano “Le Scatole di Natale”!",
    "sottotitolo": "La consegna delle scatole sino a venerdì 18 Dicembre. Sabato 19 Dicembre, poi, ci sarà una festa di Natale.",
