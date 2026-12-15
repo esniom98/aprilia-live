@@ -1,6 +1,44 @@
 {
  "articoli": [
   {
+   "id": "5e9c6fe2f264",
+   "titolo": "Aprilia, le meravigliose letterine dei bambini consegnate ai Babbi Natale in Vespa.",
+   "sottotitolo": "Sono state consegnate al Vespa Club Aprilia, la scorsa domenica, nel corso dell’iniziativa “Babbo Natale in Vespa”.",
+   "link": "https://www.studio93.it/aprilia-le-meravigliose-letterine-dei-bambini-consegnate-ai-babbi-natale-in-vespa",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/sBhsuLKp3FMDH06JSuSflKKsDgRkzB7PJKqVBj4Q.jpg",
+   "data": "2026-12-15T13:25:21.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano",
+    "natale",
+    "babbo natale in vespa"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"natale\" nel titolo, \"iniziativa\" nel sottotitolo, \"natale\" nel sottotitolo, \"babbo natale\" nel sottotitolo (5 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "724ef0a40549",
+   "titolo": "APRILIA TEATRO FESTIVAL 🎭 – 3ª Edizione",
+   "sottotitolo": "🎭 *APRILIA TEATRO FESTIVAL* 🎭 – 3ª Edizione (Speciale Cinquantenario) Torna l’Aprilia Teatro Festival! Dal 10...",
+   "link": "https://www.aprilianews.it/eventi/aprilia-teatro-festival-%f0%9f%8e%ad-3a-edizione/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261215_131041_WhatsApp-scaled.jpg",
+   "data": "2026-12-15T13:19:16.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"festival\" nel titolo, \"teatro\" nel titolo, \"festival\" nel sottotitolo, \"teatro\" nel sottotitolo (24 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "afd452b3260a",
    "titolo": "Si rinnova la magia del Presepe del CdQ Carroceto",
    "sottotitolo": "Si rinnova la magia del Presepe del CdQ Carroceto. Presso l’area verde Battaglia di Takrouna in...",
@@ -15,7 +53,8 @@
    "categoria": "varie",
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "2edf4ee28b10",
