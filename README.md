@@ -23,7 +23,7 @@ cd raccoglitore
 npm test                 # prove automatiche, senza internet
 node src/raccogli.mjs    # legge i siti veri e scrive dati/
 node strumenti/confronta-top.mjs   # Top di ieri e oggi: prima e dopo le regole di varietà
-node strumenti/controlla-categorie.mjs   # categorie e raggruppamenti di tutto l'archivio, con il perché
+node strumenti/controlla-categorie.mjs   # categorie, raggruppamenti e possibili doppioni di tutto l'archivio, con il perché
 node strumenti/controlla-foto.mjs        # foto per fonte: quante mancano, se si caricano, quanto pesano e perché (legge i siti veri)
 ```
 Serve Node 20 o più recente. Nessuna libreria da installare.

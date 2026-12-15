@@ -255,3 +255,53 @@ test('raggruppa: la frase fissa di un sito (es. Sfera Magazine) non unisce notiz
   ]);
   assert.equal(raggruppa(lista, ranking).length, 4);
 });
+
+// ---- Stesso fatto riscritto con parole diverse (regola del contenuto) ----
+// Sfondo: le 80 notizie vere dell'archivio del 14-15/12/2026, così il peso delle parole (rare o comuni) è realistico.
+const sfondo = JSON.parse(await readFile(new URL('./fixture/archivio-15-dicembre.json', import.meta.url), 'utf8'));
+let k = 0;
+const fatto = (titolo, sottotitolo, categoria = 'cronaca') => ({ titolo, sottotitolo, categoria, fonte: `Testata${++k}`, link: `https://prova.test/${k}`, data: '2026-12-15T10:00:00Z' });
+const insieme = (x, y) => raggruppa([...sfondo, x, y], ranking).some((g) => g.articoli.some((a) => a.link === x.link) && g.articoli.some((a) => a.link === y.link));
+
+test('contenuto: lo stesso incendio scritto con parole diverse da due giornali diventa una storia sola', () => {
+  assert.ok(insieme(
+    fatto('Aprilia, incendio in un capannone a Campoverde: intervengono i vigili del fuoco', 'Fiamme nella notte in un deposito di pneumatici in via del Genio Civile, nessun ferito'),
+    fatto('Rogo a Campoverde, a fuoco deposito di gomme', 'Nella notte un incendio ha distrutto il magazzino di pneumatici sulla via del Genio Civile. Sul posto i pompieri')));
+});
+
+test('contenuto: lo stesso arresto (stessa età, stesso posto) con titoli diversi diventa una storia sola', () => {
+  assert.ok(insieme(
+    fatto('Aprilia, arrestato spacciatore a Toscanini', 'I carabinieri della stazione di Aprilia hanno arrestato un 35enne trovato con dosi di cocaina in viale Europa'),
+    fatto('Toscanini, in manette pusher di 35 anni', 'Bloccato dai militari in viale Europa con dosi di cocaina pronte per lo spaccio, il 35enne è ai domiciliari')));
+});
+
+test('contenuto: fatti simili ma diversi restano separati', () => {
+  // due arresti nello stesso quartiere: età diverse = persone diverse
+  assert.ok(!insieme(
+    fatto('Aprilia, arrestato spacciatore a Toscanini', 'I carabinieri della stazione di Aprilia hanno arrestato un 35enne trovato con dosi di cocaina in viale Europa'),
+    fatto('Aprilia, arresto a Toscanini: in manette un giovane', 'I carabinieri della stazione di Aprilia hanno fermato un 42enne trovato con dosi di hashish in viale Europa')));
+  // due partite: avversari diversi
+  assert.ok(!insieme(
+    fatto('Aprilia Calcio, vittoria contro il Trastevere', 'I biancocelesti vincono 2 a 1 in casa con i gol nel secondo tempo, classifica migliorata', 'sport'),
+    fatto('Aprilia Calcio, sconfitta contro la Cynthialbalonga', 'I biancocelesti perdono 2 a 1 in trasferta con i gol nel secondo tempo, classifica peggiorata', 'sport')));
+  // due incidenti: strade diverse
+  assert.ok(!insieme(
+    fatto('Incidente sulla Pontina ad Aprilia, un ferito', 'Scontro tra due auto all\'altezza del chilometro 46 in direzione Latina, traffico rallentato'),
+    fatto('Incidente in via Nettunense ad Aprilia, due feriti', 'Scontro tra un\'auto e uno scooter all\'incrocio con via dei Rutuli, traffico rallentato')));
+  // controlli in due quartieri diversi
+  assert.ok(!insieme(
+    fatto('Controlli dei carabinieri a Campoverde: tre denunce', 'Servizio di controllo del territorio dei militari della stazione, denunciati tre giovani per furto'),
+    fatto('Controlli dei carabinieri a Carroceto: sequestrata droga', 'Servizio di controllo del territorio dei carabinieri, trovata cocaina in un\'auto e un arresto')));
+});
+
+test('contenuto: sulle notizie vere del 14-15/12 non cambia nessun raggruppamento giusto', () => {
+  const chiavi = (cfg) => raggruppa(sfondo, cfg).map((g) => g.articoli.map((a) => a.link).sort().join('|')).sort();
+  assert.deepEqual(chiavi(ranking), chiavi({ ...ranking, contenuto: { soglia: 0 } }));
+});
+
+test('possibili doppioni: elenca le coppie simili rimaste separate, senza cambiare le storie', async () => {
+  const { possibiliDoppioni } = await import('../src/raggruppa.mjs');
+  const lista = possibiliDoppioni(sfondo, ranking);
+  assert.ok(lista.length > 0);
+  assert.ok(lista.every((d) => d.a.link !== d.b.link));
+});

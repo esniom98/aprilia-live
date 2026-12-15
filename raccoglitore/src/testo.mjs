@@ -39,12 +39,35 @@ export function similarita(a, b) {
 // Due giornali che copiano lo stesso comunicato (es. dei Carabinieri) hanno titoli diversi
 // ma l'inizio del testo identico: una sequenza lunga di parole uguali è la loro "impronta".
 // Si toglie la coda "L'articolo ... proviene da ..." che alcuni siti aggiungono in automatico.
+export const pulisciSottotitolo = (testo = '') => String(testo ?? '').replace(/\s+L['’]articolo\s[\s\S]*$/i, '');
+
 export function frasiTesto(testo = '', paroleDiFila = 8) {
-  const pulito = normalizza(String(testo ?? '').replace(/\s+L['’]articolo\s[\s\S]*$/i, ''));
+  const pulito = normalizza(pulisciSottotitolo(testo));
   const p = pulito ? pulito.split(' ') : [];
   const out = new Set();
   for (let i = 0; i + paroleDiFila <= p.length; i++) out.add(p.slice(i, i + paroleDiFila).join(' '));
   return out;
+}
+
+// Somiglianza del contenuto (titolo + sottotitolo) pesata sulle parole rare:
+// una parola che compare in pochi articoli (es. "elicottero", "kartodromi") conta molto,
+// una parola comune (es. "comune", "carabinieri") conta poco. Va da 0 (niente in comune) a 1 (stesse parole).
+// pesi: Map parola → peso (vedi pesiParole).
+export function pesiParole(insiemi) {
+  const df = new Map();
+  for (const ins of insiemi) for (const w of ins) df.set(w, (df.get(w) ?? 0) + 1);
+  const n = insiemi.length;
+  const pesi = new Map();
+  for (const [w, c] of df) pesi.set(w, Math.log((n + 1) / (c + 0.5)) ** 2);
+  return pesi;
+}
+
+export function similaritaPesata(a, b, pesi) {
+  if (!a.size || !b.size) return 0;
+  let comune = 0, na = 0, nb = 0;
+  for (const w of a) { const p = pesi.get(w) ?? 0; na += p; if (b.has(w)) comune += p; }
+  for (const w of b) nb += pesi.get(w) ?? 0;
+  return na && nb ? comune / Math.sqrt(na * nb) : 0;
 }
 
 export function testoInComune(a, b) {
@@ -90,18 +113,42 @@ export function creaDizionario(articoli) {
  * non compaiono mai in minuscolo. Le parole TUTTE MAIUSCOLE non contano (titoli urlati, sigle).
  * soloInMezzo: ignora la prima parola del titolo (che ha sempre la maiuscola).
  */
-export function nomiPropri(titolo, dizionario, { soloInMezzo = false } = {}) {
+export function nomiPropri(titolo, dizionario, { soloInMezzo = false, conLuoghi = false } = {}) {
   const out = new Set();
   const pezzi = (titolo ?? '').split(/[^\p{L}\p{N}']+/u).flatMap((t) => t.split("'")).filter(Boolean);
   const norm = pezzi.map((p) => normalizza(p));
   pezzi.forEach((p, i) => {
     if (soloInMezzo && i === 0) return;
     // nome di un luogo (Teatro Europa, Parco dei Mille): non conta come protagonista
-    if (LUOGHI.has(norm[i - 1]) || (LUOGHI.has(norm[i - 2]) && ['dei', 'del', 'della', 'di', 'delle', 'degli'].includes(norm[i - 1]))) return;
+    if (!conLuoghi && (LUOGHI.has(norm[i - 1]) || (LUOGHI.has(norm[i - 2]) && ['dei', 'del', 'della', 'di', 'delle', 'degli'].includes(norm[i - 1])))) return;
     if (p.length < 4 || p === p.toUpperCase() || p[0] !== p[0].toUpperCase()) return;
     const n = normalizza(p);
     if (!n || NON_NOMI.has(n) || dizionario.has(n) || /^\d/.test(n)) return;
     out.add(n);
+  });
+  return out;
+}
+
+const MESI = /^(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)/;
+/**
+ * I "dettagli" di un testo: nomi propri (anche di vie e posti) e numeri di almeno 2 cifre
+ * (es. "107" soggetti, "46enne", "23" tonnellate). Non contano anni (2026), date ("18 dicembre") e orari (17:30).
+ */
+export function dettagli(testo, dizionario) {
+  // la prima parola di ogni frase ha sempre la maiuscola ("Rogo a Campoverde", "Fiamme nella notte"): non conta
+  const out = new Set();
+  for (const frase of String(testo ?? '').split(/[.!?:;|–—«»"“”]+|\s-\s/)) {
+    for (const n of nomiPropri(frase.trim(), dizionario, { soloInMezzo: true, conLuoghi: true })) out.add(n);
+  }
+  const t = normalizza(String(testo ?? '').replace(/\d{1,2}[:.]\d{2}/g, ' '));
+  const p = t.split(' ');
+  p.forEach((w, i) => {
+    const m = w.match(/^(\d{2,})([a-z]*)$/);
+    if (!m) return;
+    const n = Number(m[1]);
+    if (n >= 1900 && n <= 2100) return;
+    if (!m[2] && MESI.test(p[i + 1] ?? '')) return;
+    out.add(m[1]);
   });
   return out;
 }
