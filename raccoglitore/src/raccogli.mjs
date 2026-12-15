@@ -71,6 +71,7 @@ const dominioDi = (url) => { try { return new URL(url).hostname.replace(/^www\./
 // Si scartano le testate che leggiamo già direttamente (hanno immagini e sottotitoli migliori).
 async function leggiGoogleNotizie(fetchFn, sito, sitiNoti) {
   const noti = new Set(sitiNoti.map((s) => dominioDi(s.sito)));
+  const esclusi = new Set((sito.escludiDomini ?? []).map((d) => d.toLowerCase()));
   const notizie = [];
   const errori = [];
   let riuscite = 0;
@@ -81,7 +82,7 @@ async function leggiGoogleNotizie(fetchFn, sito, sitiNoti) {
       riuscite++;
       for (const n of risultati) {
         const d = dominioDi(n.fonteUrl);
-        if (!d || noti.has(d) || /(^|\.)google\./.test(d) || /(^|\.)msn\.com$/.test(d)) continue;
+        if (!d || noti.has(d) || esclusi.has(d) || /(^|\.)google\./.test(d) || /(^|\.)msn\.com$/.test(d)) continue;
         // fonteUrl (il sito del giornale) serve a cercare l'articolo vero e la sua foto (src/originali-google.mjs)
         notizie.push({ id: n.id, titolo: n.titolo, sottotitolo: '', link: n.link, immagine: null, data: n.data, sezioniSito: [], fonteNome: n.fonteNome || d, fonteUrl: n.fonteUrl });
       }
@@ -137,7 +138,9 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const ambiti = new Map((await leggiJson(path.join(cfg, 'siti.json'), [])).map((s) => [s.id, s.ambito ?? 'provincia']));
   // fonte disattivata ("attivo": false in siti.json): le sue notizie già in archivio spariscono al giro successivo
   const spenti = new Set((await leggiJson(path.join(cfg, 'siti.json'), [])).filter((s) => !s.attivo).map((s) => s.id));
-  const archivio = new Map(archivioPrec.articoli.filter((a) => !spenti.has(a.fonteId)).map((a) => [a.id, a]));
+  // testate escluse da Google Notizie (campo "escludiDomini" della voce googlenews): via anche quelle già in archivio
+  const esclusiGoogle = new Set(((await leggiJson(path.join(cfg, 'siti.json'), [])).find((s) => s.tipo === 'googlenews')?.escludiDomini ?? []).map((d) => d.toLowerCase()));
+  const archivio = new Map(archivioPrec.articoli.filter((a) => !spenti.has(a.fonteId) && !(a.fonteUrl && esclusiGoogle.has(dominioDi(a.fonteUrl)))).map((a) => [a.id, a]));
   const stato = { aggiornato: new Date(adesso).toISOString(), siti: {} };
   const luoghi = [...(rilevanzaCfg?.luogo?.citta ?? []), ...(rilevanzaCfg?.luogo?.altriComuni ?? []), ...(rilevanzaCfg?.luogo?.comuniInizioTitolo ?? [])];
 

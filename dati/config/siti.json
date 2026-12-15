@@ -227,6 +227,9 @@
     "giorni": 2,
     "soloAprilia": "provincia",
     "ambito": "provincia",
-    "attivo": true
+    "attivo": true,
+    "escludiDomini": [
+      "comune.aprilia.lt.it"
+    ]
   }
 ]

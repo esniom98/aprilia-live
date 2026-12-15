@@ -340,3 +340,25 @@ test('fonte disattivata ("attivo": false): le sue notizie già in archivio spari
   assert.deepEqual(notizie.storie.map((s) => s.titolo), ['Aprilia, nuovo parcheggio in centro']);
   await rm(radice, { recursive: true, force: true });
 });
+
+test('Google Notizie: le testate in "escludiDomini" non entrano e quelle già in archivio spariscono (Comune di Aprilia, 15/12)', async () => {
+  const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
+  await mkdir(path.join(radice, 'dati'), { recursive: true });
+  await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
+  const { writeFile } = await import('node:fs/promises');
+  const siti = [{ id: 'googlenews', nome: 'Google Notizie', sito: 'https://news.google.com', feed: 'https://news.google.com/rss', tipo: 'googlenews', ricerche: ['Aprilia'], giorni: 2, soloAprilia: 'provincia', ambito: 'provincia', attivo: true, escludiDomini: ['comune.aprilia.lt.it'] }];
+  await writeFile(path.join(radice, 'dati', 'config', 'siti.json'), JSON.stringify(siti));
+  const art = (id, titolo, fonte, fonteUrl) => ({ id, titolo, sottotitolo: '', link: `https://news.google.com/rss/articles/${id}`, immagine: null, data: '2026-12-15T10:00:00.000Z', sezioniSito: [], fonte, fonteId: 'googlenews', fonteUrl });
+  await writeFile(path.join(radice, 'dati', 'archivio.json'), JSON.stringify({ articoli: [
+    art('c1', 'Aprilia, avviso sul nuovo portale dello Sportello Unico Edilizia', 'Comune di Aprilia', 'https://www.comune.aprilia.lt.it'),
+    art('g1', 'Aprilia, nuovo parcheggio in centro', 'LatinaNews', 'https://www.latinanews.test')
+  ] }));
+  const item = (t, l, nome, url) => `<item><title>${t} - ${nome}</title><link>${l}</link><pubDate>Tue, 15 Dec 2026 10:00:00 GMT</pubDate><source url="${url}">${nome}</source></item>`;
+  const rss = `<rss><channel>${item('Aprilia, un altro avviso del Comune', 'https://news.google.com/rss/articles/c2', 'Comune di Aprilia', 'https://www.comune.aprilia.lt.it')}${item('Aprilia, nuovo parcheggio in centro', 'https://news.google.com/rss/articles/g1', 'LatinaNews', 'https://www.latinanews.test')}</channel></rss>`;
+  const fetchFn = async (url) => (String(url).includes('news.google.com/rss/search') ? { ok: true, status: 200, headers: { get: () => null }, text: async () => rss } : { ok: false, status: 404, headers: { get: () => null }, text: async () => '' });
+  await esegui({ radice, fetchFn, adesso: Date.parse('2026-12-15T15:00:00Z') });
+  const archivio = JSON.parse(await readFile(path.join(radice, 'dati', 'archivio.json'), 'utf8'));
+  assert.ok(archivio.articoli.every((a) => !/comune\.aprilia/.test(a.fonteUrl)), 'nessuna notizia del Comune');
+  assert.ok(archivio.articoli.some((a) => a.fonte === 'LatinaNews'));
+  await rm(radice, { recursive: true, force: true });
+});
