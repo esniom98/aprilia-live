@@ -45,3 +45,22 @@ export function ammessa(articolo, ambito, filtro, luogoCfg, luogoPrincipale) {
   if (ambito === 'aprilia') return true;
   return luogo === 'aprilia';
 }
+
+/**
+ * "Solo come fonte": articolo scartato da ammessa() SOLO perché il titolo inizia con un altro comune,
+ * ma che nel titolo cita anche Aprilia (o un suo quartiere). Es. Il Caffè: "Nettuno, tentato omicidio la notte
+ * di Halloween: arrestato ad Aprilia il quinto componente del gruppo".
+ * Non crea una notizia sua: compare solo tra le fonti di una storia già ammessa sullo stesso fatto
+ * (vedi costruisciStorie in classifica.mjs). Così la regola del comune in testa al titolo resta com'è.
+ */
+export function soloComeFonte(articolo, filtro, luogoCfg, luogoPrincipale) {
+  if (!luogoCfg) return false;
+  const titolo = ` ${normalizza(articolo.titolo)} `;
+  const testo = titolo + ` ${normalizza(`${articolo.sottotitolo ?? ''} ${articolo.link ?? ''}`)} `;
+  if (contiene(testo, filtro.altroLuogo ?? [])) return false;
+  if (contiene(testo, filtro.moto ?? [])) return false;
+  if (luogoPrincipale(articolo, luogoCfg).dove !== 'inizio-titolo') return false;
+  // Aprilia nel resto del titolo: si toglie il comune in testa e si guarda se resta un luogo di Aprilia
+  const resto = { titolo: String(articolo.titolo ?? '').replace(/^[^,:\-–—]*[,:\-–—]/, ''), sottotitolo: '', link: '' };
+  return luogoPrincipale(resto, luogoCfg).luogo === 'aprilia';
+}
