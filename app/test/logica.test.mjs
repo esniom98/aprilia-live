@@ -130,3 +130,30 @@ test('datiPiuVecchi: la copia di riserva vecchia non sostituisce le notizie più
   assert.equal(datiPiuVecchi({ aggiornato: null }, riserva), false); // primo avvio, niente in memoria
   assert.equal(datiPiuVecchi(null, riserva), false);
 });
+
+// Stili scelti dall'utente: tutti i colori presenti e testi leggibili (contrasto WCAG) in scuro e in chiaro.
+import { STILI, trovaStile, STILE_PREDEFINITO, COLORI_CATEGORIE } from '../js/stili.js';
+const luce = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrasto = (a, b) => { const [x, y] = [luce(a), luce(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+test('stili: colori completi e testi leggibili', () => {
+  const chiavi = Object.keys(trovaStile(STILE_PREDEFINITO).scuro).sort();
+  assert.equal(new Set(STILI.map((s) => s.id)).size, STILI.length, 'nomi doppi');
+  assert.equal(trovaStile('non-esiste').id, STILE_PREDEFINITO);
+  for (const st of STILI) for (const modo of ['scuro', 'chiaro']) {
+    const c = st[modo];
+    const dove = `${st.nome} ${modo}`;
+    assert.deepEqual(Object.keys(c).sort(), chiavi, `${dove}: colori mancanti`);
+    for (const v of Object.values(c)) assert.match(v, /^#[0-9A-F]{6}$/i, `${dove}: colore ${v}`);
+    assert.ok(contrasto(c.testo, c.sfondo) >= 7, `${dove}: testo su sfondo`);
+    assert.ok(contrasto(c.testo, c.scheda) >= 7, `${dove}: testo su scheda`);
+    assert.ok(contrasto(c.secondario, c.scheda) >= 4.5, `${dove}: testo secondario`);
+    assert.ok(contrasto(c['su-accento'], c.accento) >= 4.5, `${dove}: scritte sui tasti`);
+    assert.ok(contrasto(c.etichetta, c.scheda) >= 4.5, `${dove}: etichetta categoria`);
+    assert.ok(contrasto(c.attivo, c.scheda) >= 3, `${dove}: tasto attivo in basso`);
+    assert.ok(contrasto(c['cat-colore'], c.scheda) >= 4.5 && contrasto(c['ora-colore'], c.scheda) >= 4.5, `${dove}: colori Ultim'ora`);
+    if (st.coloriCategorie) for (const [cat, [scuro, chiaro]] of Object.entries(COLORI_CATEGORIE)) assert.ok(contrasto(modo === 'scuro' ? scuro : chiaro, c.scheda) >= 4.5, `${dove}: colore di ${cat}`);
+  }
+});

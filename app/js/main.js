@@ -1,4 +1,4 @@
-// Avvio dell'app: carica le notizie, disegna le schermate, gestisce tema, salvate e aggiornamenti.
+// Avvio dell'app: carica le notizie, disegna le schermate, gestisce stile e tema, salvate e aggiornamenti.
 import { h } from './dom.js';
 import { URL_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
@@ -10,6 +10,7 @@ import { attivaScorrimento } from './scorri.js';
 import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni, chiudiFoglio } from './viste.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
+import { applicaStile } from './stili.js';
 
 const $ = (id) => document.getElementById(id);
 const contenuto = $('contenuto');
@@ -42,7 +43,8 @@ function applicaTema() {
   const t = ctx.impostazioni.tema;
   const chiaro = t === 'chiaro' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
   document.documentElement.dataset.tema = chiaro ? 'chiaro' : 'scuro';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', chiaro ? '#F3F6FB' : '#0E1A33');
+  const sfondo = applicaStile(document.documentElement, ctx.impostazioni.stile, chiaro);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', sfondo);
 }
 
 // La striscia si ridisegna solo se le notizie cambiano: cambiando scheda non riparte da capo.
