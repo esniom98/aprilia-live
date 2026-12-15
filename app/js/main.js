@@ -3,7 +3,7 @@ import { h } from './dom.js';
 import { URL_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache } from './memoria.js';
-import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi } from './logica.js';
+import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
 import { attivaScorrimento } from './scorri.js';
@@ -153,6 +153,11 @@ function aggiornaStato() {
 async function caricaNotizie({ conAvviso = false } = {}) {
   try {
     const dati = await scaricaJson(URL_NOTIZIE);
+    // arrivata la copia di riserva, più vecchia di quella che si ha già: si tiene quella più nuova
+    if (datiPiuVecchi(ctx.dati, dati)) {
+      if (conAvviso) mostraAvviso('Connessione lenta: riprova tra poco');
+      return false;
+    }
     cache.scrivi(dati);
     usaDati(dati);
     if (conAvviso) mostraAvviso('Notizie aggiornate');

@@ -112,3 +112,15 @@ test('limitaScheda: Top = 10 più importanti (ordine punteggio), altre schede = 
   assert.equal(limitaScheda(storie, 'top').length, 10); // senza configurazione valgono 10 e 20
   assert.equal(limitaScheda(storie, 'sport').length, 20);
 });
+
+import { datiPiuVecchi } from '../js/logica.js';
+
+test('datiPiuVecchi: la copia di riserva vecchia non sostituisce le notizie più nuove', () => {
+  const nuove = { aggiornato: '2026-12-15T06:32:25Z' };
+  const riserva = { aggiornato: '2026-12-14T18:26:00Z' };
+  assert.equal(datiPiuVecchi(nuove, riserva), true); // si tengono quelle delle 07:32
+  assert.equal(datiPiuVecchi(riserva, nuove), false); // arrivano dati più nuovi: si usano
+  assert.equal(datiPiuVecchi(nuove, { ...nuove }), false); // stesso giro: va bene
+  assert.equal(datiPiuVecchi({ aggiornato: null }, riserva), false); // primo avvio, niente in memoria
+  assert.equal(datiPiuVecchi(null, riserva), false);
+});

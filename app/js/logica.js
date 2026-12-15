@@ -104,6 +104,18 @@ export function datiFermi(dataIso, adesso = Date.now(), minuti = 45) {
   return !!dataIso && Number.isFinite(t) && adesso - t > minuti * 60e3;
 }
 
+/**
+ * true se le notizie appena scaricate sono più vecchie di quelle già sullo schermo.
+ * Succede quando GitHub non risponde in tempo e arriva la copia di riserva pubblicata col sito
+ * (aggiornata solo quando esce una nuova versione dell'app, quindi anche di giorni prima):
+ * in quel caso si tengono le notizie che si hanno già, mai tornare indietro nel tempo.
+ */
+export function datiPiuVecchi(attuali, nuovi) {
+  const a = new Date(attuali?.aggiornato).getTime();
+  const n = new Date(nuovi?.aggiornato).getTime();
+  return Number.isFinite(a) && Number.isFinite(n) && n < a;
+}
+
 /** Categoria vicina nell'elenco delle schede: direzione +1 = successiva, -1 = precedente. Ai bordi resta ferma. */
 export function categoriaVicina(ordine, corrente, direzione) {
   const i = ordine.indexOf(corrente);
