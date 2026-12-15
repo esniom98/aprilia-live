@@ -139,6 +139,17 @@ test('testate nazionali: serve la conferma del luogo', () => {
   assert.equal(eAprilia(n('Aprilia, ripresa la produzione dopo la pausa'), filtro, 'nazionale'), false);
 });
 
+test('ricerche generiche di Google ("Aprilia"): la moto e il mercato dei team non entrano (casi veri del 15/12)', () => {
+  for (const t of [
+    'Aprilia sull\'attenti: e se il dopo-Vasseur in Ferrari fosse Rivola?',
+    'Massimo Rivola, l\'uomo del rilancio Aprilia che potrebbe sostituire Vasseur in Ferrari',
+    'Bagnaia e Aprilia: entusiasmo iniziale, ma a Valencia Pecco chiude dodicesimo',
+    'L\'Aprilia di Massimo Rivola vince due titoli ma perde il campionato piloti'
+  ]) assert.equal(eAprilia(n(t), filtro), false, t);
+  assert.equal(eAprilia(n('Aprilia, dissequestrato il kartodromo di Campo di Carne: la decisione del Riesame'), filtro), true);
+  assert.equal(eAprilia(n('Violenza sulle donne, ad Aprilia una panchina rossa nel parco Carroceto'), filtro), true);
+});
+
 test('scopre il feed dalla home quando l\'indirizzo scritto è sbagliato e spiega gli errori', async () => {
   const { writeFile } = await import('node:fs/promises');
   const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
