@@ -6,7 +6,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { USER_AGENT, immagineDaPagina } from '../src/immagini.mjs';
+import { USER_AGENT, immagineDaPagina, trovaFotoMancanti } from '../src/immagini.mjs';
 import { trovaOriginaliGoogle, apriSito, piuSimile } from '../src/originali-google.mjs';
 import { leggiRisultatiGoogle } from '../src/scopri-siti.mjs';
 
@@ -125,7 +125,9 @@ if (google) {
   const unici = [...new Map(risultati.filter((n) => !noti.has(new URL(n.fonteUrl).hostname.replace(/^www\./, ''))).map((n) => [n.id, n])).values()]
     .map((n) => ({ ...n, fonteId: 'googlenews', fonte: n.fonteNome }));
   await trovaOriginaliGoogle(unici, { fetchFn: fetch, adesso, massimoSiti: 20, massimoRicerche: 30 });
-  righe.push('## Google Notizie: articolo vero trovato nel feed del giornale?', '', '| Giornale | Notizie | Articolo vero trovato | Con foto |', '|---|---|---|---|');
+  // come nel raccoglitore: trovato l'articolo vero, se il feed non ha la foto si legge quella della sua pagina
+  await trovaFotoMancanti(unici.filter((n) => n.linkGoogle), { fetchFn: fetch, adesso, massimo: 30 });
+  righe.push('## Google Notizie: articolo vero trovato nel feed del giornale?', '', '| Giornale | Notizie | Articolo vero trovato | Con foto (feed o pagina) |', '|---|---|---|---|');
   const gruppi = new Map();
   for (const n of unici) { const k = n.fonte; if (!gruppi.has(k)) gruppi.set(k, []); gruppi.get(k).push(n); }
   for (const [g, l] of gruppi) righe.push(`| ${g} (${new URL(l[0].fonteUrl).hostname}) | ${l.length} | ${l.filter((n) => n.linkGoogle).length} | ${l.filter((n) => n.immagine).length} |`);
