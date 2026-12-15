@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "dc21b2543015",
+   "titolo": "Quinto fermo per l’accoltellamento di Halloween a Nettuno: è un 20enne di Aprilia",
+   "sottotitolo": "I carabinieri della Stazione di Nettuno hanno arrestato anche una quinta persona per l’accoltellamento avvenuto nella notte di Halloween all’interno del Borgo Medievale di…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/250856/quinto-fermo-per-laccoltellamento-di-halloween-al-borgo-di-nettuno-e-un-20enne-di-aprilia/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/ANZIO-I-Carabinieri-della-compagnia-di-Anzio-scaled-e1797347926358-1024x577.jpg",
+   "data": "2026-12-15T15:19:18.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Il Clandestino Giornale",
+   "fonteUrl": "https://ilclandestinogiornale.radioroma.it",
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Tentato omicidio di Halloween a Nettuno: arrestato ad Aprili\"",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQYTZRdkkzcFhBMFJadC12eUVVbFhTcUJfcXVBZVI1UGtJanhaZEozcHptZ0wwRHJBTGVGcEtINnlHaHNjdnlTcTFtNWE0RENIUUwwMHp5MUg3bHJkWDdZX1JvWktxRGpXSnBtSW44OXgwd2ZVTWtMZDFURDVmdWw1eFRRaEoxVUEzWWRoRlVzOXNVbkhXZzFBbGNBYXE4bHdtX2lBSFhLckNPSkw2TGlyS1ZmN29zZ2hiVVdmeUpWZGFmV2tuYnpjRldWWjdfaHVCSHBIai1ZMUE5OTgzbVZ3Q1JJNEc3X2M?oc=5",
+   "immagineProvata": true
+  },
+  {
    "id": "9406252c12e9",
    "titolo": "TENTATO OMICIDIO A COLTELLATE, ARRESTATO UN 20enne di APRILIA",
    "sottotitolo": "NETTUNO – Prosegue senza sosta l’attività investigativa dei Carabinieri della Compagnia di Anzio per fare piena...",
@@ -15,7 +34,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo (33 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d23c3b69a0bd",
