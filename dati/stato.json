@@ -1,10 +1,10 @@
 {
-  "aggiornato": "2026-12-15T06:32:25.324Z",
+  "aggiornato": "2026-12-15T06:48:00.764Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
+      "ultimoSuccesso": "2026-12-15T06:48:00.764Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
@@ -13,7 +13,7 @@
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
+      "ultimoSuccesso": "2026-12-15T06:48:00.764Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,7 +31,7 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
+      "ultimoSuccesso": "2026-12-15T06:48:00.764Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
@@ -40,7 +40,7 @@
     "latinatoday": {
       "nome": "LatinaToday",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
+      "ultimoSuccesso": "2026-12-15T06:48:00.764Z",
       "errore": null,
       "feedUsato": "https://www.latinatoday.it/rss",
       "lette": 1,
@@ -58,7 +58,7 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
+      "ultimoSuccesso": "2026-12-15T06:48:00.764Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 0,
@@ -76,7 +76,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
+      "ultimoSuccesso": "2026-12-15T06:48:00.764Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 0,
@@ -85,16 +85,16 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
+      "ultimoSuccesso": "2026-12-15T06:48:00.764Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 1,
-      "nuove": 1
+      "nuove": 0
     },
     "ansalazio": {
       "nome": "ANSA Lazio",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
+      "ultimoSuccesso": "2026-12-15T06:48:00.764Z",
       "errore": null,
       "feedUsato": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
       "lette": 0,
@@ -103,7 +103,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
+      "ultimoSuccesso": "2026-12-15T06:48:00.764Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -112,7 +112,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
+      "ultimoSuccesso": "2026-12-15T06:48:00.764Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -120,11 +120,11 @@
     },
     "googlenews": {
       "nome": "Google Notizie",
-      "ok": true,
+      "ok": false,
       "ultimoSuccesso": "2026-12-15T06:32:25.324Z",
-      "errore": null,
-      "feedUsato": "Google Notizie",
-      "lette": 15,
+      "errore": "Aprilia Latina: risposta 503 | Aprilia carabinieri polizia: risposta 429 | Aprilia sindaco comune: risposta 429 | Aprilia Campoverde: risposta 503 | Aprilia scuola ospedale: risposta 503",
+      "feedUsato": null,
+      "lette": 0,
       "nuove": 0
     }
   }
