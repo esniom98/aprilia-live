@@ -7,7 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { USER_AGENT, immagineDaPagina } from '../src/immagini.mjs';
-import { trovaOriginaliGoogle, leggiFeedDelSito, piuSimile } from '../src/originali-google.mjs';
+import { trovaOriginaliGoogle, apriSito, piuSimile } from '../src/originali-google.mjs';
 import { leggiRisultatiGoogle } from '../src/scopri-siti.mjs';
 
 const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -124,14 +124,14 @@ if (google) {
   }
   const unici = [...new Map(risultati.filter((n) => !noti.has(new URL(n.fonteUrl).hostname.replace(/^www\./, ''))).map((n) => [n.id, n])).values()]
     .map((n) => ({ ...n, fonteId: 'googlenews', fonte: n.fonteNome }));
-  await trovaOriginaliGoogle(unici, { fetchFn: fetch, adesso, massimoSiti: 20 });
+  await trovaOriginaliGoogle(unici, { fetchFn: fetch, adesso, massimoSiti: 20, massimoRicerche: 30 });
   righe.push('## Google Notizie: articolo vero trovato nel feed del giornale?', '', '| Giornale | Notizie | Articolo vero trovato | Con foto |', '|---|---|---|---|');
   const gruppi = new Map();
   for (const n of unici) { const k = n.fonte; if (!gruppi.has(k)) gruppi.set(k, []); gruppi.get(k).push(n); }
   for (const [g, l] of gruppi) righe.push(`| ${g} (${new URL(l[0].fonteUrl).hostname}) | ${l.length} | ${l.filter((n) => n.linkGoogle).length} | ${l.filter((n) => n.immagine).length} |`);
-  righe.push('', 'Perché non si trova (feed letto e titolo più simile):', '');
+  righe.push('', 'Dettaglio (feed letto e titolo più simile nel feed; se non c\'è, si usa la ricerca del sito):', '');
   for (const [g, l] of gruppi) {
-    const feed = await leggiFeedDelSito(fetch, new URL(l[0].fonteUrl).origin.replace(/^http:/, 'https:')).catch(() => null);
+    const { notizie: feed } = await apriSito(fetch, new URL(l[0].fonteUrl).origin.replace(/^http:/, 'https:')).catch(() => ({ notizie: null }));
     righe.push(`- ${g}: ${feed ? `feed con ${feed.length} notizie` : 'feed non trovato'}`);
     for (const n of l) {
       const { notizia, punti } = feed ? piuSimile(n.titolo, feed) : { notizia: null, punti: 0 };

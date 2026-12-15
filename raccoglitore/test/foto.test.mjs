@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { leggiFeed } from '../src/rss.mjs';
 import { immagineDaPagina, versioneLeggera, trovaFotoMancanti, controllaFoto } from '../src/immagini.mjs';
-import { trovaNelFeed, trovaOriginaliGoogle } from '../src/originali-google.mjs';
+import { trovaNelFeed, trovaOriginaliGoogle, indirizzoRicerca } from '../src/originali-google.mjs';
 import { costruisciStorie } from '../src/classifica.mjs';
 
 const ADESSO = Date.parse('2026-12-15T09:00:00Z');
@@ -170,4 +170,32 @@ test('Google Notizie: si trova l\'articolo vero nel feed del giornale (link e fo
   assert.equal(chiamate.length, prima);
   // trovato l'articolo vero, la foto si può cercare anche nella sua pagina (non è più un link di Google)
   assert.equal(arts[0].fonteId, 'googlenews');
+});
+
+test('Google Notizie: se l\'articolo non è più nel feed (solo le ultime notizie) si usa la ricerca del sito, se robots.txt lo permette', async () => {
+  assert.equal(indirizzoRicerca('https://g.test', 'Aprilia, via Caligola: rifiuti abbandonati e degrado'),
+    'https://g.test/?s=aprilia%20caligola%20rifiuti%20abbandonati%20degrado&feed=rss2');
+  assert.equal(indirizzoRicerca('https://g.test', 'Città più bella'), 'https://g.test/?s=citt%C3%A0%20bella&feed=rss2'); // accenti tenuti
+  const arts = [
+    { id: 'g1', fonteId: 'googlenews', fonteUrl: 'https://g.test', titolo: 'Aprilia, via Caligola: rifiuti abbandonati e degrado', sottotitolo: '', link: 'https://news.google.com/rss/articles/A', data: oreFa(20), immagine: null },
+    { id: 'g2', fonteId: 'googlenews', fonteUrl: 'https://nocerca.test', titolo: 'Aprilia, via Caligola: rifiuti abbandonati e degrado', sottotitolo: '', link: 'https://news.google.com/rss/articles/B', data: oreFa(20), immagine: null }
+  ];
+  const ultime = '<rss><channel><item><title>Latina, altra notizia di oggi</title><link>https://g.test/oggi/</link></item></channel></rss>';
+  const ricerca = `<rss><channel><item><title>Aprilia, via Caligola: rifiuti abbandonati e degrado</title><link>https://g.test/caligola/</link>
+    <media:content url="https://g.test/up/caligola.jpg"/></item></channel></rss>`;
+  const chiamate = [];
+  const fetchFn = async (url) => {
+    chiamate.push(url);
+    if (url === 'https://nocerca.test/robots.txt') return risposta('User-agent: *\nDisallow: /?s=');
+    if (url.endsWith('/robots.txt')) return nonTrovato();
+    if (url.endsWith('/feed/')) return risposta(ultime);
+    if (url.startsWith('https://g.test/?s=')) return risposta(ricerca);
+    return nonTrovato();
+  };
+  const r = await trovaOriginaliGoogle(arts, { fetchFn, adesso: ADESSO });
+  assert.equal(r.trovati, 1);
+  assert.equal(arts[0].link, 'https://g.test/caligola/');
+  assert.equal(arts[0].immagine, 'https://g.test/up/caligola.jpg');
+  assert.equal(arts[1].link, 'https://news.google.com/rss/articles/B');
+  assert.ok(!chiamate.some((u) => u.startsWith('https://nocerca.test/?s=')));
 });

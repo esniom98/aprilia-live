@@ -1,6 +1,7 @@
 // Notizie arrivate da Google Notizie: il feed di Google non ha foto e il link porta a una pagina di Google,
 // non all'articolo. Qui si cerca l'articolo vero nel feed pubblico del giornale che l'ha scritto
-// (lo stesso tipo di lettura che si fa per i siti scelti dall'admin), confrontando i titoli.
+// (lo stesso tipo di lettura che si fa per i siti scelti dall'admin), confrontando i titoli; se nel feed non c'è
+// più (i feed hanno solo le ultime notizie), con la ricerca del sito in forma di feed.
 // Se si trova: il link diventa quello dell'articolo vero (si apre direttamente il giornale) e si prende la sua foto.
 // Niente interfacce interne di Google. Rispetta robots.txt, al massimo pochi giornali per giro,
 // e ogni notizia si prova al massimo 3 volte.
@@ -40,7 +41,8 @@ async function scarica(fetchFn, url) {
 }
 
 // Il feed del giornale: quello dichiarato nella home (<link rel="alternate">), altrimenti /feed/ (WordPress).
-export async function leggiFeedDelSito(fetchFn, origine) {
+// Restituisce anche robots.txt, che serve per la ricerca.
+export async function apriSito(fetchFn, origine) {
   let robots = '';
   try { robots = await scarica(fetchFn, `${origine}/robots.txt`); } catch { /* niente robots: si procede */ }
   const indirizzi = [];
@@ -58,17 +60,26 @@ export async function leggiFeedDelSito(fetchFn, origine) {
     if (new URL(feed).origin !== origine || vietato(robots, new URL(feed).pathname)) continue;
     try {
       const notizie = leggiFeed(await scarica(fetchFn, feed));
-      if (notizie.length) return notizie;
+      if (notizie.length) return { robots, notizie };
     } catch { /* si prova il prossimo */ }
   }
-  return null;
+  return { robots, notizie: null };
+}
+
+// Il feed dei giornali ha solo le ultime 10-20 notizie: quando Google Notizie porta un articolo di ieri spesso
+// non c'è più. Allora si usa la ricerca del sito, in forma di feed (funzione standard di WordPress:
+// /?s=parole&feed=rss2), con le prime parole lunghe del titolo. Una richiesta per notizia.
+export function indirizzoRicerca(origine, titolo) {
+  const chiave = (titolo.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((p) => p.length >= 4).slice(0, 5).join(' ');
+  return chiave ? `${origine}/?s=${encodeURIComponent(chiave)}&feed=rss2` : null;
 }
 
 /**
- * Per le notizie recenti di Google Notizie (con `fonteUrl`, il sito del giornale) cerca l'articolo vero.
+ * Per le notizie recenti di Google Notizie (con `fonteUrl`, il sito del giornale) cerca l'articolo vero:
+ * prima nel feed del giornale, poi con la ricerca del sito (al massimo `massimoRicerche` per giro).
  * Modifica gli articoli: `link` (quello vero), `linkGoogle` (quello di prima), `immagine` e `sottotitolo` se mancavano.
  */
-export async function trovaOriginaliGoogle(articoli, { fetchFn, adesso, massimoSiti = 5, giorni = 2 } = {}) {
+export async function trovaOriginaliGoogle(articoli, { fetchFn, adesso, massimoSiti = 5, massimoRicerche = 8, giorni = 2 } = {}) {
   const limite = adesso - giorni * 24 * 3600e3;
   const candidati = articoli
     .filter((a) => a.fonteId === 'googlenews' && a.fonteUrl && !a.linkGoogle && (a.originaleTentativi ?? 0) < TENTATIVI_MASSIMI && new Date(a.data).getTime() >= limite)
@@ -76,19 +87,25 @@ export async function trovaOriginaliGoogle(articoli, { fetchFn, adesso, massimoS
   const perSito = new Map();
   for (const a of candidati) {
     let origine;
-    try { origine = new URL(a.fonteUrl).origin; } catch { continue; }
-    if (!origine.startsWith('https://') && !origine.startsWith('http://')) continue;
+    try { origine = new URL(a.fonteUrl).origin.replace(/^http:/, 'https:'); } catch { continue; }
+    if (!origine.startsWith('https://')) continue;
     if (!perSito.has(origine)) perSito.set(origine, []);
     perSito.get(origine).push(a);
   }
   let trovati = 0;
+  let ricerche = 0;
   for (const [origine, lista] of [...perSito].slice(0, massimoSiti)) {
-    const sicura = origine.replace(/^http:/, 'https:');
-    const notizie = await leggiFeedDelSito(fetchFn, sicura).catch(() => null);
+    const { robots, notizie } = await apriSito(fetchFn, origine).catch(() => ({ robots: '', notizie: null }));
     for (const a of lista) {
       a.originaleTentativi = (a.originaleTentativi ?? 0) + 1;
-      const vero = notizie && trovaNelFeed(a.titolo, notizie);
-      if (!vero) continue;
+      let vero = notizie && trovaNelFeed(a.titolo, notizie);
+      // la ricerca solo per i siti che hanno un feed (gli altri non sono WordPress o non vogliono essere letti)
+      const cerca = notizie && !vero && ricerche < massimoRicerche && indirizzoRicerca(origine, a.titolo);
+      if (cerca && !vietato(robots, new URL(cerca).pathname + new URL(cerca).search)) {
+        ricerche++;
+        try { vero = trovaNelFeed(a.titolo, leggiFeed(await scarica(fetchFn, cerca))); } catch { /* ricerca non disponibile */ }
+      }
+      if (!vero || new URL(vero.link).origin.replace(/^http:/, 'https:') !== origine) continue;
       a.linkGoogle = a.link;
       a.link = vero.link;
       if (!a.immagine && vero.immagine) a.immagine = vero.immagine;
@@ -96,5 +113,5 @@ export async function trovaOriginaliGoogle(articoli, { fetchFn, adesso, massimoS
       trovati++;
     }
   }
-  return { siti: Math.min(perSito.size, massimoSiti), trovati };
+  return { siti: Math.min(perSito.size, massimoSiti), trovati, ricerche };
 }
