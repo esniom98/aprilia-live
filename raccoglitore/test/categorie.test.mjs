@@ -224,3 +224,34 @@ test('Top: due notizie con lo stesso protagonista (nome raro) non occupano due p
   assert.deepEqual(r.scelte.map((s) => s.id), ['x1', 'x3']);
   assert.match(r.motivi.x2, /argomento vicino/);
 });
+
+// ---- Stesso comunicato, titoli diversi: i controlli dei Carabinieri del 15/12/2026 ----
+const SFERA = 'News di Aprilia in tempo reale';
+test('raggruppa: due giornali con titoli diversi ma lo stesso testo del comunicato diventano una storia sola', () => {
+  const lista = conCategorie([
+    ['Aprilia: Controlli a tappeto dei carabinieri, 24 multe e 2 patenti ritirate', 'APRILIA – Servizio ad “alto impatto” dei Carabinieri sul territorio pontino. Controlli e sanzioni al Codice...', 'https://www.aprilianews.it/cronaca/aprilia-controlli-a-tappeto/', 'Aprilia News', '2026-12-15T14:37:21Z'],
+    ['Controlli dei Carabinieri ad Aprilia con il nuovo elicottero “Blue Arma”: raffica di multe, sequestri e segnalazioni.', 'Imponente servizio ad alto impatto del Reparto Territoriale con 15 pattuglie e il supporto aereo da Pratica di Mare.', 'https://www.studio93.it/controlli-blue-arma', 'Studio 93', '2026-12-15T14:41:44Z'],
+    ['CONTROLLI STRAORDINARI AD APRILIA: FERMATI 107 SOGGETTI E 91 VEICOLI', 'Servizio ad “alto impatto” dei Carabinieri sul territorio pontino. Controlli e sanzioni al Codice della Strada. Prosegue l’attività di prevenzione attraverso controlli eseguiti…', 'https://latinatu.it/controlli-straordinari/', 'LatinaTu', '2026-12-15T14:51:04Z']
+  ]);
+  const gruppi = raggruppa(lista, ranking);
+  assert.equal(gruppi.length, 1, gruppi.map((g) => g.articoli.map((a) => a.fonte).join('+')).join(' / '));
+});
+
+test('raggruppa: lo stesso testo non basta se i titoli non hanno nessuna parola in comune', () => {
+  const testo = 'Servizio ad alto impatto dei Carabinieri sul territorio pontino con controlli e sanzioni al Codice della Strada';
+  const lista = conCategorie([
+    ['Aprilia, controlli a tappeto: 24 multe', testo, 'https://a.test/1', 'Aprilia News', '2026-12-15T10:00:00Z'],
+    ['Nettuno, ritirate due patenti sul lungomare', testo, 'https://b.test/2', 'LatinaTu', '2026-12-15T11:00:00Z']
+  ]);
+  assert.equal(raggruppa(lista, ranking).length, 2);
+});
+
+test('raggruppa: la frase fissa di un sito (es. Sfera Magazine) non unisce notizie diverse', () => {
+  const lista = conCategorie([
+    ['Aprilia Teatro Festival, nel 2027 torna la terza edizione', `Aprilia Teatro Festival, nel 2027 torna la terza edizione ad Aprilia ${SFERA} Aprilia Teatro Festival, dal 10 gennaio`, 'https://www.sferamagazine.it/1', 'Sfera Magazine', '2026-12-15T10:00:00Z'],
+    ['Aprilia, il teatro dei ragazzi in piazza', `Il teatro dei ragazzi in piazza ad Aprilia ${SFERA} Aprilia teatro dei ragazzi in piazza Roma`, 'https://www.sferamagazine.it/2', 'Sfera Magazine', '2026-12-15T11:00:00Z'],
+    ['Aprilia, evade i domiciliari: 46enne in carcere', `Evade i domiciliari ad Aprilia ${SFERA} Aprilia donna di 46 anni`, 'https://www.sferamagazine.it/3', 'Sfera Magazine', '2026-12-15T12:00:00Z'],
+    ['Teatro, a Latina la stagione dei ragazzi', `Teatro a Latina ad Aprilia ${SFERA} Aprilia teatro ragazzi stagione nuova`, 'https://www.sferamagazine.it/4', 'Sfera Magazine', '2026-12-15T13:00:00Z']
+  ]);
+  assert.equal(raggruppa(lista, ranking).length, 4);
+});

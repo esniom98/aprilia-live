@@ -35,6 +35,23 @@ export function similarita(a, b) {
   return Math.max(jaccard, sulPiuCorto);
 }
 
+// Pezzi di testo del sottotitolo: tutte le sequenze di 'paroleDiFila' parole consecutive.
+// Due giornali che copiano lo stesso comunicato (es. dei Carabinieri) hanno titoli diversi
+// ma l'inizio del testo identico: una sequenza lunga di parole uguali è la loro "impronta".
+// Si toglie la coda "L'articolo ... proviene da ..." che alcuni siti aggiungono in automatico.
+export function frasiTesto(testo = '', paroleDiFila = 8) {
+  const pulito = normalizza(String(testo ?? '').replace(/\s+L['’]articolo\s[\s\S]*$/i, ''));
+  const p = pulito ? pulito.split(' ') : [];
+  const out = new Set();
+  for (let i = 0; i + paroleDiFila <= p.length; i++) out.add(p.slice(i, i + paroleDiFila).join(' '));
+  return out;
+}
+
+export function testoInComune(a, b) {
+  for (const f of a) if (b.has(f)) return true;
+  return false;
+}
+
 // Cerca una parola o frase in un testo già normalizzato e con spazi ai lati (" ... ").
 // "arresti$" = parola intera, "^maxi" = inizio del testo; altrimenti basta che una parola del testo inizi così
 // ("asl" non vale dentro "basilica", ma "arrest" trova arresto, arrestati...).

@@ -12,7 +12,10 @@
     ],
     "massimoTitoli": 3
   },
-  "_aiuto_raggruppa": "Due articoli sono la stessa storia se i titoli si somigliano almeno 'sogliaSimilarita' e sono entro 'finestraRaggruppamentoOre' ore. Ma se i due titoli nominano persone, scuole o posti diversi (es. open day alla 'Orzini' e alla 'Pascoli') restano separati, salvo titoli quasi uguali (almeno 'sogliaNomiDiversi'). Per le categorie di 'raggruppaPerNome.categorie' basta anche lo stesso nome proprio raro (che compare in al massimo 'massimoTitoli' titoli), es. 'Antonino' per lo stesso concerto.",
+  "testoUguale": {
+    "paroleDiFila": 8
+  },
+  "_aiuto_raggruppa": "Due articoli sono la stessa storia se i titoli si somigliano almeno 'sogliaSimilarita' e sono entro 'finestraRaggruppamentoOre' ore. Ma se i due titoli nominano persone, scuole o posti diversi (es. open day alla 'Orzini' e alla 'Pascoli') restano separati, salvo titoli quasi uguali (almeno 'sogliaNomiDiversi'). Per le categorie di 'raggruppaPerNome.categorie' basta anche lo stesso nome proprio raro (che compare in al massimo 'massimoTitoli' titoli), es. 'Antonino' per lo stesso concerto. Stesso comunicato con titoli diversi: se i sottotitoli hanno almeno 'testoUguale.paroleDiFila' parole di fila identiche e i titoli almeno una parola in comune, è la stessa storia (0 = regola spenta).",
   "giorniArchivio": 30,
   "giorniInFeed": 7,
   "ultimora": {
