@@ -13,7 +13,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Avviso relativo alla attivazione del nuovo portale di gestio\"",
-   "immagineTentativi": 1
+   "immagineTentativi": 2
   },
   {
    "id": "f27ec58f3f75",
@@ -28,7 +28,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"avviso\" nel titolo, \"sportello\" nel titolo (4 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 2
   },
   {
    "id": "e3e7b24c7c02",
@@ -43,7 +43,7 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"spettacolo\" nel titolo, \"spettacolo\" nel sottotitolo (9 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 2
   },
   {
    "id": "b4767504a797",
@@ -58,7 +58,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"interruzione\" nel titolo (2 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 2
   },
   {
    "id": "15138f4708eb",
@@ -73,7 +73,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Avviso relativo alla attivazione del nuovo portale di gestio\"; indizi deboli: \"avviso\" nel titolo (2 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 2
   },
   {
    "id": "87b16641a5c4",
@@ -88,7 +88,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"avviso\" nel titolo (2 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 2
   },
   {
    "id": "5e4563af0b04",
@@ -103,7 +103,7 @@
    "categoria": "scuola",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"scolastic\" nel titolo, \"alunni\" nel titolo (12 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 2
   },
   {
    "id": "a611bbf7e6f7",
@@ -118,7 +118,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"avviso\" nel titolo (2 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 2
   },
   {
    "id": "3552e20a5f16",
@@ -220,9 +220,9 @@
    "fonteUrl": "https://www.agronline.it",
    "fonte": "AGR Agenzia di Stampa",
    "fonteId": "googlenews",
-   "categoria": "annunci",
-   "categoriaCertezza": "predefinita",
-   "categoriaMotivo": "nessun indizio",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo (6 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOR3dDTVRTcHlncjJxR0c0bFloYVFsTWtkTTdlZHBxdWhvdW1vMXVxZHY0WTYzWHpfdVJDYmtuY0tQRmNWbkJubW01aGx3cHBxT0tHdTd0cVNpbXNFcGVxVXJ6ZExpaEFMX0h4T1pleW9kTHJTMkpFdDRKV3pjN2RSc0xjdlhDd29iZ0FUZlhtSVJVa19fbDNSTlBIV19NeC02QlNFTWwzdVp1VUJFMGxsbGFucXdfa3lPRnVIRFc0UXhRUUV0TDJVR2dCMGlwbkxyR0Q3MVBPaUhfTExhM0VCa3diYTRrallSNjBR?oc=5"
   },
@@ -384,7 +384,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo (12 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNVlHUXQwNlNnSGo0NWwyLXp0NGhvTTJSVVYweEtLcFltZXMwS04wTl9PUkVPNU42VDRYRUFGRG8yeHlmRm1haDNmVHhoM0tFVjFyQjZpNUthWkVQdjVEX3g3dmlZS3pUZkhpTThpY21Nd1hHSkFxX3JRR2VBSmJVRkhHbWZGd19hMHFIVng4QTJ6aEJwQ2VYbnJnSGtLZFhWWk9qVWZGazU5aEFtbU1meVZXR09BR0VIX3ZIY2F5c29qdlhhcnFqZTlaXzFSVFZwOHc?oc=5",
    "immagineVerificata": true
@@ -403,7 +403,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Quinto fermo per l’accoltellamento di Halloween a Nettuno: è\"",
+   "categoriaMotivo": "contesto: titolo simile con \"Quinto fermo per l’accoltellamento di Halloween a Nettuno: è\"; indizi deboli: \"tribunale\" nel sottotitolo (1 punti, nessuna parola forte)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxONDc0eG95Z3B0Rnlrd09WUlBBUUh1bXBLN3JtOEVzU1VhanFSRFI2TXZWYmY2bjhWUjNhQzJpTFFQeTdIV1hXVUd6eWpuWFBYc01GUVplb29tejZuQ0NwY2llUGVXTGpjeWh1eTlwYmVqd0kyTGNnUDBtWDdpRlltTlltcVNfcERtNHY4cnZ2OFB3QklMUjV0Mk5kRUV5MTR3Z0ZBLVVObmhiZTU4SlRXcFBqdkUxc3IxamoweWpxb2N1MnB2a3N6OW93MXdYZC1XLWd5XzRBUEV6blc0dzNsYl9NTXdZdGNDblhqV2tmaFJfZ2ZONGZGc2ln?oc=5"
   },
@@ -456,7 +456,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carcere\" nel titolo (20 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carcere\" nel titolo, \"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"carcere\" nel sottotitolo (30 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNnBmM1BjYmd6dVQ2R25NWTJ0LUU1emh3YkhLd0czcllxS25ES2RPTjhsaVVram9JOVNPSWxWdFNvdGpvRHZNdnJpMnRvQWF0YVRlTGpZRGFhOTQ4bEFDelhRTGpoLUs2MVhmaUtLdERSVmQ5VXY2M1VoUGVaTXpHUDUtUzU5bzlKZ1BUbTRBc1NLeGo0SHJZYjRmWmxSOTlJMktYcjhfc0JKSVVKYUFteVk5eFl5RGx5OWlFX1QzUVZ4WkxRbDUwMndmNFduQlhTMUtCcDR30gHbAUFVX3lxTFBmTDNVY3hrZGFPYnlBeFZjcUNhUGVGVWFzamxtcXNRTmVyN0ZGZzJtVXctczlucUJiVlJkcnFVMjFBTDNnRjU3bVUxZkN2LUd0NjZXenpsYWZUbE1PdzJWYk1oRy04ek5SN0dKeXlrWnhkeHFDd04wWExsNlNGai1naGN1WUwtYWU3eS1xdmxiTEc2MFhPMHlYSnVCYnp4NnUyU0xLOGJINmVxREI3OTQ3NlpyLTBNNS1za1NDdC13VkROaC0wS2dTY01oVk5Sck9ZVlF0RVYwaE11aw?oc=5",
    "immagineVerificata": true
@@ -705,8 +705,8 @@
   {
    "id": "d4d9ddc6b5c8",
    "titolo": "Violenza sulle donne, ad Aprilia una panchina rossa nel parco Carroceto",
-   "sottotitolo": "",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdDNJM0RGV1lMWWJmN2FHNFpzYjNuNzBJT1MxaWY3VDRLZzNlS3V3ajZoZGRZVkZ0anhSckpNRnFsLXBvankwX3pDYUJ2bGtEX0pHXzZlT01sT3NRMDdXQ1NNampLVlR5c3lUQkxSRTVmTldrMkU2LUZ4VGdpd0NFdExnZjFjT2N4cHdlWnlzMHpicGpKQ3VNQVc0OVhYeVZjVGR1RXdVY1NSckU?oc=5",
+   "sottotitolo": "L’INIZIATIVA DELL’OSPEDALE CITTÀ DI APRILIA E DELLA FONDAZIONE LIFENET Inaugurato un simbolo contro la violenza di genere davanti all’ospedale, con un cartello che indica come…",
+   "link": "https://www.agenpress.it/2026/12/15/violenza-sulle-donne-ad-aprilia-una-panchina-rossa-nel-parco-carroceto/",
    "immagine": null,
    "data": "2026-12-15T14:09:50.000Z",
    "sezioniSito": [],
@@ -714,9 +714,11 @@
    "fonteUrl": "https://www.agenpress.it",
    "fonte": "Agenpress",
    "fonteId": "googlenews",
-   "categoria": "ambiente",
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"parco\" nel titolo (2 punti)"
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, una panchina rossa, simbolo della violenza di gener\"; indizi deboli: \"parco\" nel titolo (2 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdDNJM0RGV1lMWWJmN2FHNFpzYjNuNzBJT1MxaWY3VDRLZzNlS3V3ajZoZGRZVkZ0anhSckpNRnFsLXBvankwX3pDYUJ2bGtEX0pHXzZlT01sT3NRMDdXQ1NNampLVlR5c3lUQkxSRTVmTldrMkU2LUZ4VGdpd0NFdExnZjFjT2N4cHdlWnlzMHpicGpKQ3VNQVc0OVhYeVZjVGR1RXdVY1NSckU?oc=5"
   },
   {
    "id": "c88d359dae66",
@@ -1484,9 +1486,9 @@
   {
    "id": "5cba4e99ea7a",
    "titolo": "Aprilia, Maratona di Capodanno in piscina il 30 dicembre per AIPD",
-   "sottotitolo": "",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZ1o3ZGtLX0hSX2pwUlFVQ2ZaSktjMjRLbkZELU5pREoxRS1CS3E1NDdjZ2VFVlRaT1RTZWlPY3dBcGFhdHJvU0FaNTRsa2dGdVpOdl9oWGh3cXZ4MTFlYUxKamFvMlI5ZzZuS0EtUm1JbWxhcTJuSDRqb2EzaUdwelhmWlUyRjA1UnB1S0Z3?oc=5",
-   "immagine": null,
+   "sottotitolo": "La Maratona di Capodanno del 30 dicembre 2026 si nuota ad Aprilia, con formule da 1.000 e 3.000 metri per AIPD Anzio e Nettuno. Articolo di Redazione Gaeta.it pubblicato su…",
+   "link": "https://www.gaeta.it/aprilia-maratona-di-capodanno-in-piscina-il-30-dicembre-per-aipd",
+   "immagine": "https://www.gaeta.it/wp-content/uploads/2026/12/aprilia-maratona-di-capodanno-in-piscina-img-1.jpg",
    "data": "2026-12-14T08:44:15.000Z",
    "sezioniSito": [],
    "fonteNome": "Gaeta.it",
@@ -1495,7 +1497,10 @@
    "fonteId": "googlenews",
    "categoria": "sport",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: stesso nome: maratona con \"All’Aprilia Sporting Village la Maratona di Capodanno per be\"; indizi deboli: \"maratona\" nel titolo (2 punti)"
+   "categoriaMotivo": "contesto: stesso nome: maratona con \"All’Aprilia Sporting Village la Maratona di Capodanno per be\"; indizi deboli: \"maratona\" nel titolo (2 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZ1o3ZGtLX0hSX2pwUlFVQ2ZaSktjMjRLbkZELU5pREoxRS1CS3E1NDdjZ2VFVlRaT1RTZWlPY3dBcGFhdHJvU0FaNTRsa2dGdVpOdl9oWGh3cXZ4MTFlYUxKamFvMlI5ZzZuS0EtUm1JbWxhcTJuSDRqb2EzaUdwelhmWlUyRjA1UnB1S0Z3?oc=5",
+   "immagineVerificata": true
   },
   {
    "id": "b74fe71d0e76",
