@@ -15,7 +15,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "25c367440b91",
@@ -479,7 +480,7 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo, \"sequestr\" nel titolo (8 punti)",
    "fonteUrl": "https://alphabetcity.it",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "b74fe71d0e76",
@@ -558,7 +559,7 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"calcio\" nel titolo, \"partita\" nel titolo, \"tabellino\" nel titolo (18 punti)",
    "fonteUrl": "https://www.tuttocampo.it",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "6e1232083dcb",
@@ -595,7 +596,7 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"progetto civico\" nel titolo, \"comitato\" nel titolo (8 punti)",
    "fonteUrl": "https://www.mondoreale.it",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "fee82fed961a",
