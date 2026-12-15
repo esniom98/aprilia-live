@@ -122,7 +122,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo (36 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "90b46c3e6501",
@@ -296,10 +297,11 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo (24 punti)",
+   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"carcere\" nel sottotitolo (28 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNM0Voc1pqSnlveXRMY3I1aVl5RDdCaE1EYlVqWms4WTJDdDFKcF9KYkhmRWxEcFVZRWM0bjdycFBqZlBEcUFIUjhpM0NFbEVUQ0lfaWsxclNlQ2w0WlZEUGJnN0NKWW4tbjVvc1hFejU0TDRpZk5mYjhmdDVmOHFYeWVzX2RIa0ZjVklhNnQydkVZaFYxbzUwaVVHZU9XZzFjdGstTW5hUVhET3RmSnRmM1NOUVIySWdlNFA3NExVdGN4VEpRNXNmb0gwa0NYT09Na2hYMmIwUm1UdGYyQTNyYVlZMW9aeHgzWXhrOUtKTERac1l3ZDdZaUZmMTI1VmPSAdMDQVVfeXFMTlNablBydC1COWE0d3dLTDRhbVUyM2lBVDdqNEdYTHlkOVpqSkR5ZkNpU1Atc3BnRWZMdVVhbk41YUJKbDFWVzJYNHBLWjhIZnFKN3VPSDByVGlmSVVXRXlBNjhDak90LXdmRFRqYXZyRFcwM0NGN0RndHQyeEtUT3ZHa1FmNXZLblU1Mjg2TEVaVXBoam5oVnVKeHJqS0lpQTRUZDExMmEtdVd5UmswcXRGbV9SZWFhNlh0MnkycmQ4SEItWGJ3SnlrdnZGUWhlTGZJSkVWNGNfaGlNVWhaSWRtT1V1bzItYjBPNmZBTWd3MC1zS0hueTktMUtFZ3ppR2JTZTY5V1FJcDc1dVVUWUFpTVA2S1BUVW1LSGxVRFV6d1N5cXdHdDd2VjBtcGNNcW5tZDZWUHZKS2FJUzdoWTdMbDAzSWJMbXo0dzkzLXota01jY3BuNFBxc05qdmRiS3lRZFJnTEs0czROckYweC1vMWpLXzJzeXpKek9YaWlNWkNmUFhnMjQwV3pvSFMyazVLRF9jUVhwQWxqakJ1ZFdqUXVjWDNuUEt5REFMNTJuRTdSQ3lIdjN4dHFYcGFOSzJpYjRpLWluRVZQY1dIOTV6MHc?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d23c3b69a0bd",
