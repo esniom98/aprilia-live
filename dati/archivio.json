@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "a6440c2073ac",
+   "titolo": "Aprilia, l’Istituto Comprensivo “Gramsci\" apre le porte della nuova sede di Piazza dei Bersaglieri.",
+   "sottotitolo": "Tre giorni di Open Day, da questo mercoledì 16 a venerdì 18 dicembre, per scoprire l’offerta formativa dell’Istituto.",
+   "link": "https://www.studio93.it/aprilia-listituto-comprensivo-gramsci-apre-le-porte-della-nuova-sede-di-piazza-dei-bersaglieri",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/NP7XYKiFz2a8J2pXetHZwqMYa2cmJFnc2Q3b0U8M.jpg",
+   "data": "2026-12-15T17:20:00.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano",
+    "open day",
+    "istituto comprensivo antonio gramsci"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "scuola",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"istituto comprensivo\" nel titolo, \"istituto\" nel titolo, \"open day\" nel sottotitolo, \"istituto\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "2733c067f1bb",
    "titolo": "Aprilia, “Missione Natale Solidale”: un regalo sospeso per accendere il sorriso di bambini ed anziani.",
    "sottotitolo": "C’è ancora tempo sino a questo mercoledì 16 dicembre per donare giochi, libri, kit creativi o buoni spesa.",
