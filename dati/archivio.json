@@ -104,6 +104,27 @@
    "immagineVerificata": true
   },
   {
+   "id": "af78e56f7cf0",
+   "titolo": "Nettuno, tentato omicidio la notte di Halloween: arrestato ad Aprilia il quinto componente del gruppo",
+   "sottotitolo": "Si chiude il cerchio investigativo sul tentato omicidio avvenuto nella notte di Halloween in piazza Marcantonio Colonna, a Nettuno. I Carabinieri hanno arrestato anche il quinto…",
+   "link": "https://ilcaffe.tv/articolo/269094/nettuno-tentato-omicidio-la-notte-di-halloween-arrestato-ad-aprilia-il-quinto-componente-del-gruppo",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Carabinieri-Nettuno-1140x815.webp",
+   "data": "2026-12-15T16:30:27.000Z",
+   "sezioniSito": [
+    "home",
+    "anzio / nettuno",
+    "aprilia",
+    "cronaca"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "soloFonte": true,
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo (36 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "90b46c3e6501",
    "titolo": "Riconosce le scarpe rubate in casa e viene accoltellato dal branco: arrestato un 20enne",
    "sottotitolo": "Salgono a cinque gli arresti; il giovane fermato ad Aprilia. L'aggressione la notte dello scorso Halloween nel borgo medioevale di Nettuno",
@@ -259,6 +280,26 @@
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo (33 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
+  },
+  {
+   "id": "ea652792a0d0",
+   "titolo": "Nettuno, tentato omicidio della notte di Halloween arrestato dai Carabinieri il quinto presunto responsabile, un 20enne di Aprilia",
+   "sottotitolo": "IN CARCERE UN 20ENNE DI APRILIA. COMPLETATO IL QUADRO INDIZIARIO SULL’AGGRESSIONE DI PIAZZA MARCANTONIO COLONNA NETTUNO (RM) – Prosegue senza sosta l’attività investigativa dei…",
+   "link": "https://inliberauscita.it/cronoca/209937/nettuno-tentato-omicidio-della-notte-di-halloween-arrestato-dai-carabinieri-il-quinto-presunto-responsabile-un-20enne-di-aprilia/",
+   "immagine": "https://inliberauscita.it/wp-content/uploads/2026/12/ANZIO-I-Carabinieri-della-compagnia-di-Anzio-1024x683.jpg",
+   "data": "2026-12-15T15:16:49.000Z",
+   "sezioniSito": [],
+   "fonteNome": "In Libera Uscita - InLiberaUscita",
+   "fonteUrl": "https://inliberauscita.it",
+   "fonte": "In Libera Uscita - InLiberaUscita",
+   "fonteId": "googlenews",
+   "soloFonte": true,
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo (24 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNM0Voc1pqSnlveXRMY3I1aVl5RDdCaE1EYlVqWms4WTJDdDFKcF9KYkhmRWxEcFVZRWM0bjdycFBqZlBEcUFIUjhpM0NFbEVUQ0lfaWsxclNlQ2w0WlZEUGJnN0NKWW4tbjVvc1hFejU0TDRpZk5mYjhmdDVmOHFYeWVzX2RIa0ZjVklhNnQydkVZaFYxbzUwaVVHZU9XZzFjdGstTW5hUVhET3RmSnRmM1NOUVIySWdlNFA3NExVdGN4VEpRNXNmb0gwa0NYT09Na2hYMmIwUm1UdGYyQTNyYVlZMW9aeHgzWXhrOUtKTERac1l3ZDdZaUZmMTI1VmPSAdMDQVVfeXFMTlNablBydC1COWE0d3dLTDRhbVUyM2lBVDdqNEdYTHlkOVpqSkR5ZkNpU1Atc3BnRWZMdVVhbk41YUJKbDFWVzJYNHBLWjhIZnFKN3VPSDByVGlmSVVXRXlBNjhDak90LXdmRFRqYXZyRFcwM0NGN0RndHQyeEtUT3ZHa1FmNXZLblU1Mjg2TEVaVXBoam5oVnVKeHJqS0lpQTRUZDExMmEtdVd5UmswcXRGbV9SZWFhNlh0MnkycmQ4SEItWGJ3SnlrdnZGUWhlTGZJSkVWNGNfaGlNVWhaSWRtT1V1bzItYjBPNmZBTWd3MC1zS0hueTktMUtFZ3ppR2JTZTY5V1FJcDc1dVVUWUFpTVA2S1BUVW1LSGxVRFV6d1N5cXdHdDd2VjBtcGNNcW5tZDZWUHZKS2FJUzdoWTdMbDAzSWJMbXo0dzkzLXota01jY3BuNFBxc05qdmRiS3lRZFJnTEs0czROckYweC1vMWpLXzJzeXpKek9YaWlNWkNmUFhnMjQwV3pvSFMyazVLRF9jUVhwQWxqakJ1ZFdqUXVjWDNuUEt5REFMNTJuRTdSQ3lIdjN4dHFYcGFOSzJpYjRpLWluRVZQY1dIOTV6MHc?oc=5",
+   "immagineProvata": true
   },
   {
    "id": "d23c3b69a0bd",
