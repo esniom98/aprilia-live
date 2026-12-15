@@ -1,6 +1,6 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
 const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache' };
-const PREDEFINITE = { tema: 'scuro', preferite: [], nascondiAltriComuni: true };
+const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true };
 
 function leggi(chiave, predefinito) {
   try {

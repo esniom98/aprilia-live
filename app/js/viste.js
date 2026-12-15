@@ -3,6 +3,7 @@ import { h, icona, ICONE } from './dom.js';
 import { tempoFa, urlSicuro, fotoDaProvare, scegliStorie, limitaScheda } from './logica.js';
 import { VERSIONE_APP } from './config.js';
 import { riscaricaApp } from './aggiornamento.js';
+import { STILI, trovaStile } from './stili.js';
 import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso } from './installa.js';
 
 // Pannello dal basso con tutte le fonti che parlano della stessa notizia.
@@ -65,6 +66,8 @@ function immagine(s, classe, sostituisci) {
 }
 
 const nomeCat = (ctx, id) => ctx.dati.categorie.nomi[id] ?? id;
+// Etichetta della categoria. Nello stile "Colori" prende il colore della sua categoria (--cat-<categoria>, da stili.js).
+const etichettaCat = (s, ctx) => h('div', { class: 'etichetta-cat', style: `--cat: var(--cat-${String(s.categoria).replace(/[^a-z]/g, '')})` }, nomeCat(ctx, s.categoria));
 
 function stella(s, ctx) {
   const salvata = ctx.salvate.some((x) => x.id === s.id);
@@ -77,7 +80,7 @@ function cartaGrande(s, ctx) {
   const bottone = h('button', { type: 'button', class: 'grande', onclick: () => ctx.apri(s), 'aria-label': `Apri: ${s.titolo}` },
     img ?? segnaposto(s.categoria, 'seg-grande'),
     h('div', { class: 'testo' },
-      h('div', { class: 'etichetta-cat' }, nomeCat(ctx, s.categoria)),
+      etichettaCat(s, ctx),
       h('h2', {}, s.titolo),
       meta(s, ctx)
     )
@@ -91,7 +94,7 @@ function cartaLista(s, numero, ctx) {
     h('button', { type: 'button', class: 'scheda-notizia', onclick: () => ctx.apri(s) },
       numero != null && h('div', { class: 'numero', 'aria-hidden': 'true' }, numero),
       h('div', { class: 'corpo' },
-        h('div', { class: 'etichetta-cat' }, nomeCat(ctx, s.categoria)),
+        etichettaCat(s, ctx),
         h('h3', {}, s.titolo),
         s.sottotitolo && h('p', { class: 'sotto' }, s.sottotitolo),
         meta(s, ctx)
@@ -126,7 +129,7 @@ export function vistaHome(ctx) {
 }
 
 function gruppoInstalla(ctx) {
-  if (installata()) return h('section', { class: 'gruppo', id: 'installa' }, h('h3', {}, 'Installa l\'app'), h('p', { class: 'nota' }, '✓ L\'app è già installata su questo telefono.'));
+  if (installata()) return null; // già installata: la sezione non serve e non si mostra
   const grassetto = (testo) => testo.split('**').map((pezzo, i) => (i % 2 ? h('strong', {}, pezzo) : pezzo));
   const passi = (...righe) => h('ol', { class: 'passi' }, righe.map((r) => h('li', {}, grassetto(r))));
   let corpo;
@@ -167,46 +170,54 @@ export function vistaSalvate(ctx) {
   ];
 }
 
+// Impostazioni semplici: in alto le scelte che si usano davvero (stile, tema, categorie preferite),
+// sotto le voci secondarie chiuse, che si aprono con un tocco.
 export function vistaImpostazioni(ctx) {
   const imp = ctx.impostazioni;
+  const stileAttuale = trovaStile(imp.stile).id;
   const segmento = (valore, testo) => h('button', { type: 'button', 'aria-pressed': String(imp.tema === valore), onclick: () => ctx.cambiaImpostazioni({ tema: valore }) }, testo);
+  // anteprima con i colori dello stile nel tema che si vede adesso (scuro o chiaro)
+  const chiaro = document.documentElement.dataset.tema === 'chiaro';
+  const sceltaStile = (st) => {
+    const c = chiaro ? st.chiaro : st.scuro;
+    return h('button', { type: 'button', class: 'stile-btn', 'aria-pressed': String(st.id === stileAttuale), 'aria-label': `Stile ${st.nome}: ${st.descrizione}`, onclick: () => ctx.cambiaImpostazioni({ stile: st.id }) },
+      h('span', { class: 'anteprima-stile', 'aria-hidden': 'true', style: `--a-sfondo:${c.sfondo};--a-scheda:${c.scheda};--a-accento:${c.accento}` }, h('span'), h('span'), h('span')),
+      st.nome);
+  };
   const pillole = ctx.dati.categorie.ordine.map((c) => {
     const attiva = imp.preferite.includes(c);
     return h('button', { type: 'button', class: 'pillola', 'aria-pressed': String(attiva),
       onclick: () => ctx.cambiaImpostazioni({ preferite: attiva ? imp.preferite.filter((x) => x !== c) : [...imp.preferite, c] }) }, ctx.dati.categorie.nomi[c] ?? c);
   });
+  const voce = (titolo, valore, ...dentro) => h('details', { class: 'voce-altro' }, h('summary', {}, h('span', {}, titolo), valore && h('span', { class: 'valore' }, valore)), h('div', { class: 'dentro' }, ...dentro));
   return [
     h('h1', { class: 'titolo-vista' }, 'Impostazioni'),
     h('section', { class: 'gruppo' },
-      h('h3', {}, 'Aspetto'),
+      h('h3', {}, 'Stile'),
+      h('div', { class: 'stili', role: 'group', 'aria-label': 'Stile dell\'app' }, STILI.map(sceltaStile)),
       h('div', { class: 'riga' }, h('span', {}, 'Tema'), h('div', { class: 'segmenti', role: 'group', 'aria-label': 'Tema' }, segmento('scuro', 'Scuro'), segmento('chiaro', 'Chiaro'), segmento('auto', 'Auto')))
     ),
     h('section', { class: 'gruppo' },
-      h('h3', {}, 'Le tue notizie'),
-      h('p', { class: 'nota' }, 'Le categorie che scegli compaiono per prime nel menu in alto. L\'app mostra solo notizie su Aprilia: quelle di altri comuni non entrano.'),
+      h('h3', {}, 'Categorie preferite'),
+      h('p', { class: 'nota' }, 'Quelle che tocchi compaiono per prime nel menu in alto.'),
       h('div', { class: 'pillole' }, pillole)
     ),
     gruppoInstalla(ctx),
-    h('section', { class: 'gruppo' },
-      h('h3', {}, 'Come funziona'),
-      h('p', { class: 'nota' }, h('strong', {}, 'Top: '), 'le 10 notizie più importanti del momento. ', h('strong', {}, 'Altre schede: '), 'le 20 più recenti di quella categoria.'),
-      h('p', { class: 'nota' }, h('strong', {}, "Ultim'ora: "), "la striscia in Home mostra le 6 notizie più recenti su Aprilia, dalla più nuova. Quando ne arrivano di nuove, le più vecchie escono."),
-      h('p', { class: 'nota' }, h('strong', {}, 'Quanto restano: '), 'le notizie più vecchie di 7 giorni escono dalle schede e dalla ricerca. In archivio restano 30 giorni (serve a riconoscere le notizie già viste), poi vengono cancellate.')
-    ),
-    h('section', { class: 'gruppo' },
-      h('h3', {}, 'Account'),
-      h('p', { class: 'nota' }, 'L\'accesso con Google (facoltativo) arriverà in un prossimo aggiornamento: servirà solo a ritrovare preferenze e notizie salvate su un altro telefono.')
-    ),
-    h('section', { class: 'gruppo' },
-      h('h3', {}, 'Versione e aggiornamento'),
-      h('div', { class: 'riga' }, h('span', {}, 'Versione installata'), h('strong', {}, VERSIONE_APP)),
-      ctx.dati.aggiornato && h('div', { class: 'riga' }, h('span', {}, 'Notizie aggiornate'), h('strong', {}, tempoFa(ctx.dati.aggiornato))),
-      h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: (e) => riscaricaApp(e.currentTarget) }, "Riscarica l'app da capo"),
-      h('p', { class: 'nota' }, 'Se qualcosa non va o l\'app sembra vecchia, tocca il pulsante: cancella le copie salvate e riscarica tutto. Preferenze e notizie salvate restano.')
-    ),
-    h('section', { class: 'gruppo' },
-      h('h3', {}, 'Informazioni'),
-      h('p', { class: 'nota' }, 'Aprilia Live raccoglie i titoli, i sottotitoli e le immagini di anteprima dei siti di notizie locali e ti porta sempre all\'articolo originale. Gli articoli appartengono ai rispettivi giornali.')
+    h('div', { class: 'voci' },
+      voce('Come funziona', null,
+        h('p', { class: 'nota' }, h('strong', {}, 'Top: '), 'le 10 notizie più importanti del momento. ', h('strong', {}, 'Altre schede: '), 'le 20 più recenti di quella categoria.'),
+        h('p', { class: 'nota' }, h('strong', {}, "Ultim'ora: "), "la striscia in Home mostra le 6 notizie più recenti su Aprilia, dalla più nuova. Quando ne arrivano di nuove, le più vecchie escono."),
+        h('p', { class: 'nota' }, h('strong', {}, 'Quanto restano: '), 'le notizie più vecchie di 7 giorni escono dalle schede e dalla ricerca. In archivio restano 30 giorni (serve a riconoscere le notizie già viste), poi vengono cancellate.'),
+        h('p', { class: 'nota' }, 'L\'app mostra solo notizie sulla città di Aprilia: quelle di altri comuni non entrano.')
+      ),
+      voce('Versione e aggiornamento', `${VERSIONE_APP}`,
+        ctx.dati.aggiornato && h('div', { class: 'riga' }, h('span', {}, 'Notizie aggiornate'), h('strong', {}, tempoFa(ctx.dati.aggiornato))),
+        h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: (e) => riscaricaApp(e.currentTarget) }, "Riscarica l'app da capo"),
+        h('p', { class: 'nota' }, 'Se qualcosa non va o l\'app sembra vecchia, tocca il pulsante: cancella le copie salvate e riscarica tutto. Preferenze e notizie salvate restano.')
+      ),
+      voce('Informazioni', null,
+        h('p', { class: 'nota' }, 'Aprilia Live raccoglie i titoli, i sottotitoli e le immagini di anteprima dei siti di notizie locali e ti porta sempre all\'articolo originale. Gli articoli appartengono ai rispettivi giornali.')
+      )
     )
-  ];
+  ].filter(Boolean);
 }

@@ -1,15 +1,18 @@
-/* Stile ibrido C + D: blu notte, schede arrotondate, verde lime, numeri. Modalità scura (principale) e chiara. */
+/* Stile ibrido C + D: blu notte, schede arrotondate, verde lime, numeri. Modalità scura (principale) e chiara.
+   Questi sono i colori dello stile "Aprilia Live" (predefinito): gli altri stili scelti nelle Impostazioni li sostituiscono da js/stili.js. */
 :root {
   --sfondo: #0E1A33; --scheda: #16264A; --testo: #EEF3FF; --secondario: #A9B8D6; --linea: #22345E;
   --immagine: #2A4072; --accento: #C6F432; --su-accento: #0A0F1E; --rosso: #FF5A4E; --numero: #4A5F8F;
   --raggio: 18px; --cat-colore: #B4E05C; --ora-colore: #8DB8FF;
-  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --etichetta: #C6F432; --etichetta-foto: #C6F432; --attivo: #C6F432;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-titoli: var(--font);
   color-scheme: dark;
 }
 :root[data-tema="chiaro"] {
   --sfondo: #F3F6FB; --scheda: #FFFFFF; --testo: #0E1A33; --secondario: #4A5878; --linea: #DDE3EE;
   --immagine: #CDD8EC; --accento: #0E1A33; --su-accento: #FFFFFF; --numero: #9FB0D2;
   --cat-colore: #3C7A12; --ora-colore: #2B5CB8;
+  --etichetta: #2A5BD0; --attivo: #0E1A33;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -55,13 +58,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .vuoto { color: var(--secondario); text-align: center; padding: 40px 10px; line-height: 1.5; }
 
 .carta { position: relative; flex: none; border-radius: var(--raggio); }
-.grande-carta { border-radius: 22px; }
-.grande { position: relative; display: block; width: 100%; min-height: 220px; border-radius: 22px; overflow: hidden; background: var(--immagine); border: 0; padding: 0; text-align: left; }
+.grande-carta { border-radius: calc(var(--raggio) + 4px); }
+.grande { position: relative; display: block; width: 100%; min-height: 220px; border-radius: calc(var(--raggio) + 4px); overflow: hidden; background: var(--immagine); border: 0; padding: 0; text-align: left; }
 .grande img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .grande .testo { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 56px 14px 16px; background: linear-gradient(to top, rgba(10,15,30,.95) 55%, rgba(10,15,30,0)); color: #EEF3FF; display: flex; flex-direction: column; gap: 4px; }
-.etichetta-cat { font-size: 11px; font-weight: 800; color: var(--accento); letter-spacing: 1px; text-transform: uppercase; }
-:root[data-tema="chiaro"] .etichetta-cat { color: #2A5BD0; }
-.grande .etichetta-cat { color: #C6F432; }
+.etichetta-cat { font-size: 11px; font-weight: 800; color: var(--cat, var(--etichetta)); letter-spacing: 1px; text-transform: uppercase; }
+.grande .etichetta-cat { color: var(--etichetta-foto); }
 .grande h2 { margin: 0; font-size: 19px; line-height: 1.2; font-weight: 800; }
 .meta { font-size: 12px; color: var(--secondario); }
 .grande .meta { color: #C3CDE3; }
@@ -129,8 +131,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 
 .barra { display: flex; justify-content: space-around; background: var(--scheda); padding: 6px 0 calc(8px + env(safe-area-inset-bottom)); flex: none; }
 .barra button { background: none; border: 0; min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--secondario); }
-.barra button.attiva { color: var(--accento); }
-:root[data-tema="chiaro"] .barra button.attiva { color: var(--testo); }
+.barra button.attiva { color: var(--attivo); }
 
 .velo { position: fixed; inset: 0; background: rgba(4, 9, 20, .72); display: grid; place-items: center; padding: 22px; z-index: 10; }
 .velo[hidden] { display: none; }
@@ -161,9 +162,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 @media (max-width: 360px) { .etichetta-agg { font-size: 10px; } .logo { font-size: 21px; } .sottotitolo-logo { font-size: 10px; } .live { font-size: 17px; } }
 
 /* tira per aggiornare */
-.tira { position: absolute; left: 50%; top: 120px; margin-left: -20px; width: 40px; height: 40px; border-radius: 50%; background: var(--scheda); color: var(--accento); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.3); opacity: 0; visibility: hidden; pointer-events: none; z-index: 5; transform: translateY(-44px); }
+.tira { position: absolute; left: 50%; top: 120px; margin-left: -20px; width: 40px; height: 40px; border-radius: 50%; background: var(--scheda); color: var(--attivo); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.3); opacity: 0; visibility: hidden; pointer-events: none; z-index: 5; transform: translateY(-44px); }
 .tira.attiva { visibility: visible; }
-:root[data-tema="chiaro"] .tira { color: var(--testo); }
 .pannello-vicino { position: absolute; overflow: hidden; pointer-events: none; z-index: 1; will-change: translate; }
 .tira.rientra, .contenuto.rientra { transition: transform .25s ease, opacity .25s ease; }
 .tira.gira svg { animation: gira .8s linear infinite; }
@@ -171,3 +171,23 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 @keyframes gira { to { transform: rotate(360deg); } }
 .avviso { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); margin: 0; background: var(--accento); color: var(--su-accento); font-size: 14px; font-weight: 800; padding: 10px 16px; border-radius: 22px; z-index: 6; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
 .avviso.visibile { opacity: 1; }
+
+/* titoli: nello stile Giornale hanno le grazie */
+.nome-logo, .titolo-vista, .grande h2, .scheda-notizia h3, .finestra h2 { font-family: var(--font-titoli); }
+
+/* Impostazioni: scelta dello stile (riquadri con un'anteprima dei colori) */
+.stili { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stile-btn { border: 2px solid var(--linea); background: none; border-radius: 14px; padding: 6px 6px 8px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; min-height: 44px; }
+.stile-btn[aria-pressed="true"] { border-color: var(--attivo); box-shadow: inset 0 0 0 1px var(--attivo); }
+.anteprima-stile { width: 100%; height: 44px; border-radius: 9px; background: var(--a-sfondo); padding: 6px; display: flex; flex-direction: column; gap: 4px; border: 1px solid rgba(127,127,127,.25); }
+.anteprima-stile span { display: block; border-radius: 3px; background: var(--a-scheda); height: 9px; }
+.anteprima-stile span:first-child { width: 45%; background: var(--a-accento); }
+/* Impostazioni: voci secondarie che si aprono con un tocco */
+.voci { background: var(--scheda); border-radius: var(--raggio); flex: none; overflow: hidden; }
+.voce-altro + .voce-altro { border-top: 1px solid var(--linea); }
+.voce-altro summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.voce-altro summary::-webkit-details-marker { display: none; }
+.voce-altro summary .valore { margin-left: auto; color: var(--secondario); font-weight: 500; font-size: 14px; }
+.voce-altro summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--secondario); border-bottom: 2px solid var(--secondario); transform: rotate(45deg); margin: -4px 4px 0 0; transition: transform .15s; flex: none; }
+.voce-altro[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.voce-altro .dentro { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
