@@ -126,6 +126,60 @@
     "ambito": "provincia"
   },
   {
+    "id": "mondoreale",
+    "nome": "Mondoreale",
+    "sito": "https://www.mondoreale.it",
+    "feed": "https://www.mondoreale.it/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
+    "id": "latinanews",
+    "nome": "LatinaNews",
+    "sito": "https://www.latinanews.eu",
+    "feed": "https://www.latinanews.eu/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
+    "id": "latinacorriere",
+    "nome": "Latina Corriere",
+    "sito": "https://www.latinacorriere.it",
+    "feed": "https://www.latinacorriere.it/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
+    "id": "laprovincialatina",
+    "nome": "La Provincia di Latina",
+    "sito": "https://laprovincialatina.it",
+    "feed": "https://laprovincialatina.it/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
+    "id": "ilclandestino",
+    "nome": "Il Clandestino Giornale",
+    "sito": "https://ilclandestinogiornale.radioroma.it",
+    "feed": "https://ilclandestinogiornale.radioroma.it/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
+    "id": "telegolfo",
+    "nome": "Telegolfo",
+    "sito": "https://www.telegolfo.com",
+    "feed": "https://www.telegolfo.com/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
     "id": "googlenews",
     "nome": "Google Notizie",
     "sito": "https://news.google.com",

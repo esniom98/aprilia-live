@@ -14,6 +14,7 @@ import { luogoPrincipale } from './rilevanza.mjs';
 import { leggiRisultatiGoogle } from './scopri-siti.mjs';
 import { trovaFotoMancanti, controllaFoto } from './immagini.mjs';
 import { trovaOriginaliGoogle } from './originali-google.mjs';
+import { pulisciPrefissoTitolo } from './testo.mjs';
 
 const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
 const GIORNO = 24 * 3600e3;
@@ -128,12 +129,14 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const ambiti = new Map((await leggiJson(path.join(cfg, 'siti.json'), [])).map((s) => [s.id, s.ambito ?? 'provincia']));
   const archivio = new Map(archivioPrec.articoli.map((a) => [a.id, a]));
   const stato = { aggiornato: new Date(adesso).toISOString(), siti: {} };
+  const luoghi = [...(rilevanzaCfg?.luogo?.citta ?? []), ...(rilevanzaCfg?.luogo?.altriComuni ?? []), ...(rilevanzaCfg?.luogo?.comuniInizioTitolo ?? [])];
 
   for (const sito of siti) {
     const prec = statoPrec.siti[sito.id] ?? {};
     try {
       const letto = sito.tipo === 'googlenews' ? await leggiGoogleNotizie(fetchFn, sito, siti.filter((s) => s.tipo !== 'googlenews')) : await leggiSito(fetchFn, sito);
-      let notizie = letto.notizie;
+      // "APRILIA | titolo" (Mondoreale) diventa "Aprilia, titolo"; "RUNNING | titolo" diventa "titolo"
+      let notizie = letto.notizie.map((n) => ({ ...n, titolo: pulisciPrefissoTitolo(n.titolo, luoghi) }));
       // soloAprilia: true o "provincia" = giornale locale; "nazionale" = serve anche la conferma del luogo
       if (sito.soloAprilia) notizie = notizie.filter((n) => eAprilia(n, filtro, sito.soloAprilia === 'nazionale' ? 'nazionale' : 'provincia'));
       let nuove = 0;
