@@ -135,7 +135,9 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
     if (a.sottotitolo) a.sottotitolo = pulisciSottotitolo(riparaCodifica(a.sottotitolo), a.titolo, togliPerSito.get(a.fonteId) ?? []);
   }
   const ambiti = new Map((await leggiJson(path.join(cfg, 'siti.json'), [])).map((s) => [s.id, s.ambito ?? 'provincia']));
-  const archivio = new Map(archivioPrec.articoli.map((a) => [a.id, a]));
+  // fonte disattivata ("attivo": false in siti.json): le sue notizie già in archivio spariscono al giro successivo
+  const spenti = new Set((await leggiJson(path.join(cfg, 'siti.json'), [])).filter((s) => !s.attivo).map((s) => s.id));
+  const archivio = new Map(archivioPrec.articoli.filter((a) => !spenti.has(a.fonteId)).map((a) => [a.id, a]));
   const stato = { aggiornato: new Date(adesso).toISOString(), siti: {} };
   const luoghi = [...(rilevanzaCfg?.luogo?.citta ?? []), ...(rilevanzaCfg?.luogo?.altriComuni ?? []), ...(rilevanzaCfg?.luogo?.comuniInizioTitolo ?? [])];
 
