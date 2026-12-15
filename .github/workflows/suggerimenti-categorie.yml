@@ -1,0 +1,47 @@
+name: Suggerimenti per le categorie (settimanale)
+
+# Ogni lunedì mattina: se il raccoglitore ha trovato qualcosa da imparare (dati/suggerimenti-categorie.json,
+# scritto a ogni giro da raccoglitore/src/impara.mjs), apre una segnalazione per l'admin.
+# NON cambia nessuna regola: per approvare un suggerimento basta dirlo a Claude.
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  avvisa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Avvisa l'admin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f dati/suggerimenti-categorie.json ]; then echo "Nessun suggerimento."; exit 0; fi
+          N=$(node -e "const s=JSON.parse(require('fs').readFileSync('dati/suggerimenti-categorie.json','utf8'));console.log(s.sezioni.length+s.casiDaImparare.length)")
+          if [ "$N" = "0" ]; then echo "Nessun suggerimento."; exit 0; fi
+          node -e "
+            const s = JSON.parse(require('fs').readFileSync('dati/suggerimenti-categorie.json','utf8'));
+            const r = ['Questa settimana il programma ha trovato dei modi per mettere le notizie nella categoria giusta. Non ho cambiato niente: decidi tu.', ''];
+            if (s.sezioni.length) {
+              r.push('**Sezioni dei siti da collegare a una categoria**', '');
+              for (const x of s.sezioni) r.push('- \"' + x.sezione + '\" → ' + x.categoria + ' (' + x.concordi + ' notizie su ' + x.notizie + '). Esempio: ' + x.esempi[0]);
+              r.push('');
+            }
+            if (s.casiDaImparare.length) {
+              r.push('**Notizie che hai corretto a mano e che il programma sbaglierebbe ancora**', '');
+              for (const x of s.casiDaImparare) r.push('- ' + x.caso.titolo + ' (' + x.caso.fonte + '): il programma dice ' + x.calcolata + ', tu ' + x.caso.attesa + '. Parole che potrebbero aiutare: ' + (x.paroleProposte.join(', ') || 'nessuna'));
+              r.push('');
+            }
+            r.push('Per approvare basta dirlo a Claude (anche solo alcuni). Ogni caso approvato entra nel banco di prova, così l\'errore non torna.');
+            console.log(r.join('\n'));
+          " > /tmp/corpo.md
+          gh issue create --title "Suggerimenti per le categorie ($(date +%d/%m/%Y))" --body-file /tmp/corpo.md

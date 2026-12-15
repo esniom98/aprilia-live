@@ -23,7 +23,7 @@ cd raccoglitore
 npm test                 # prove automatiche, senza internet
 node src/raccogli.mjs    # legge i siti veri e scrive dati/
 node strumenti/confronta-top.mjs   # Top di ieri e oggi: prima e dopo le regole di varietà
-node strumenti/controlla-categorie.mjs   # categorie, raggruppamenti e possibili doppioni di tutto l'archivio, con il perché
+node strumenti/controlla-categorie.mjs   # categorie, categorie dubbie (controllo prima della pubblicazione), raggruppamenti e possibili doppioni di tutto l'archivio, con il perché
 node strumenti/controlla-foto.mjs        # foto per fonte: quante mancano, se si caricano, quanto pesano e perché (legge i siti veri)
 ```
 Serve Node 20 o più recente. Nessuna libreria da installare.
@@ -44,3 +44,4 @@ cd app && npm test       # prove della logica
 - `dati/config/siti-ignorati.json`: siti scartati dai suggerimenti mensili
 - `dati/config/ranking.json`: pesi del punteggio, raggruppamento delle notizie, regole dell'ultim'ora e varietà della Top (sezione `top`)
 - `dati/config/correzioni.json`: correzioni manuali (il pannello admin scriverà qui)
+- `dati/suggerimenti-categorie.json`: proposte per migliorare le categorie (sezioni dei siti, correzioni dell'admin), da approvare

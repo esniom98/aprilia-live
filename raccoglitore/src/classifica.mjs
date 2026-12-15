@@ -1,6 +1,7 @@
 // Costruisce le "storie" (notizie raggruppate), il punteggio per la homepage e l'ultim'ora.
 import { raggruppa } from './raggruppa.mjs';
 import { calcolaRilevanza } from './rilevanza.mjs';
+import { controllaCategoria } from './coerenza.mjs';
 
 const ORA = 3600e3;
 
@@ -44,7 +45,9 @@ export function unoPerFonte(articoli) {
   return articoli.filter((a) => [...scelti.values()].includes(a));
 }
 
-export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg = null) {
+// categorieCfg (dati/config/categorie.json): se c'è, la categoria di ogni storia passa dal controllo di coerenza
+// (src/coerenza.mjs) prima della pubblicazione. Le correzioni a mano dell'admin non vengono toccate.
+export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg = null, categorieCfg = null) {
   const visibili = articoli.filter((a) => !correzioni.notizie?.[a.id]?.nascondi);
   const gruppi = raggruppa(visibili, ranking);
   const storie = gruppi.map(({ articoli: tutti }) => {
@@ -53,7 +56,9 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
     const foto = fotoDellaStoria(principale, tutti);
     const corretta = tutti.map((a) => correzioni.notizie?.[a.id]?.categoria).find(Boolean);
     // categoria unica per tutta la storia: voto delle fonti, pesato su quanto è sicura ognuna; a parità vale la principale
-    const categoria = corretta ?? categoriaDellaStoria(arts, principale);
+    const votata = corretta ?? categoriaDellaStoria(arts, principale);
+    const controllo = corretta || !categorieCfg ? null : controllaCategoria(arts, votata, categorieCfg);
+    const categoria = controllo?.categoria ?? votata;
     const evidenza = tutti.some((a) => correzioni.notizie?.[a.id]?.evidenza);
     const fonti = [...new Set(arts.map((a) => a.fonte))];
     const piuRecente = Math.max(...arts.map((a) => new Date(a.data).getTime()));
@@ -91,6 +96,7 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
       motiviRilevanza: rilevanza.motivi,
       localita: rilevanza.localita,
       altreFonti: arts.filter((a) => a.id !== principale.id).sort((a, b) => new Date(b.data) - new Date(a.data)).map((a) => ({ fonte: a.fonte, titolo: a.titolo, link: a.link, data: a.data })),
+      ...(controllo?.dubbia ? { categoriaDubbia: { scartata: controllo.scartata, motivo: controllo.motivo } } : {}),
       _primo: piuVecchia,
       _fonti: fonti.length
     };

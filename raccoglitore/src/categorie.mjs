@@ -1,5 +1,6 @@
 // Assegna una categoria a ogni notizia mettendo insieme più indizi, ognuno con un peso:
-//  1. la sezione dichiarata dal sito nel feed (es. <category>Eventi</category>)
+//  1. la sezione dichiarata dal sito nel feed (es. <category>Eventi</category>). Se la sezione intera non è
+//     nell'elenco, valgono le sue singole parole con un peso più basso (es. "spettacolo e cultura" → spettacolo → Eventi)
 //  2. la sezione nell'indirizzo dell'articolo (es. aprilianews.it/eventi/...)
 //  3. le parole chiave: "forti" (quasi sicure, es. "concerto", "arrestato") e normali (indizi deboli, es. "teatro", "natale")
 //     Il titolo pesa il doppio del sottotitolo. Ogni parola conta una volta sola per campo.
@@ -7,11 +8,13 @@
 //     argomento (titolo simile o stesso nome proprio, es. "Antonino") che hanno una categoria sicura.
 //     I nomi di città e paesi (Cisterna, Nettuno, Terracina...) non contano: due notizie dallo stesso comune
 //     non parlano per forza della stessa cosa.
+//  Cronaca e Politica (elenco richiedonoIndizioForte) sono sicure solo con una parola forte o la sezione del sito.
+//  Ogni categoria può avere frasi "escludi" che annullano le sue parole deboli (es. "comitato di quartiere").
 //  5. solo se non c'è proprio nulla: la categoria predefinita (Annunci utili: mai più Cronaca per difetto).
 // Tutte le parole e i pesi stanno in dati/config/categorie.json.
 import { normalizza, trova, parole, similarita, creaDizionario, nomiPropri } from './testo.mjs';
 
-const PESI_PREDEFINITI = { sezioneSito: 6, indirizzo: 6, forte: 3, parola: 1, titolo: 2, sottotitolo: 1, sogliaSicura: 3, contesto: 4 };
+const PESI_PREDEFINITI = { sezioneSito: 6, parteDiSezione: 4, indirizzo: 6, forte: 3, parola: 1, titolo: 2, sottotitolo: 1, sogliaSicura: 3, contesto: 4 };
 const GIORNO = 24 * 3600e3;
 
 /** Le parti dell'indirizzo che possono essere una sezione (tutte tranne l'ultima, che è il titolo dell'articolo). */
@@ -29,31 +32,50 @@ export function puntiCategorie(notizia, config) {
   const pesi = { ...PESI_PREDEFINITI, ...(config.pesi ?? {}) };
   const punti = {};
   const motivi = {};
-  const aggiungi = (id, p, motivo) => {
+  // categorie con almeno un indizio sicuro (sezione del sito o parola forte): servono per Cronaca e Politica
+  const sicure = new Set();
+  const aggiungi = (id, p, motivo, sicuro = false) => {
     if (!categorie[id]) return;
     punti[id] = (punti[id] ?? 0) + p;
     (motivi[id] ??= []).push(motivo);
+    if (sicuro) sicure.add(id);
   };
   // 1 e 2: sezioni del sito (una categoria conta una volta sola per tipo di indizio)
   const daSezioni = new Set((notizia.sezioniSito ?? []).map((s) => traduzioneSezioniSito[s.toLowerCase().trim()]).filter(Boolean));
-  for (const id of daSezioni) aggiungi(id, pesi.sezioneSito, 'sezione del sito');
+  for (const id of daSezioni) aggiungi(id, pesi.sezioneSito, 'sezione del sito', true);
+  // sezioni non tradotte per intero: contano le singole parole (es. "babbo natale in vespa" → natale → Eventi)
+  const daParti = new Map();
+  for (const s of notizia.sezioniSito ?? []) {
+    const chiave = s.toLowerCase().trim();
+    if (traduzioneSezioniSito[chiave]) continue;
+    for (const p of chiave.split(/[\s,/#-]+/)) {
+      const id = traduzioneSezioniSito[p];
+      if (id && !daSezioni.has(id) && !daParti.has(id)) daParti.set(id, s);
+    }
+  }
+  for (const [id, s] of daParti) aggiungi(id, pesi.parteDiSezione, `parte della sezione "${s}"`, true);
   const daIndirizzo = new Set(sezioniDaIndirizzo(notizia.link).map((s) => traduzioneSezioniSito[s]).filter(Boolean));
-  for (const id of daIndirizzo) aggiungi(id, pesi.indirizzo, 'sezione nell\'indirizzo');
+  for (const id of daIndirizzo) aggiungi(id, pesi.indirizzo, 'sezione nell\'indirizzo', true);
   // 3: parole chiave
   const campi = [
     [` ${normalizza(notizia.titolo)} `, pesi.titolo, 'titolo'],
     [` ${normalizza(notizia.sottotitolo)} `, pesi.sottotitolo, 'sottotitolo']
   ];
+  // frasi che escludono una categoria (es. "comitato di quartiere" per la Politica): se ci sono, per quella
+  // categoria non valgono le parole deboli; valgono ancora le parole forti e le sezioni del sito
+  const testoIntero = campi.map(([t]) => t).join(' ');
   for (const [id, cat] of Object.entries(categorie)) {
+    const esclusa = (cat.escludi ?? []).find((f) => trova(testoIntero, f));
+    if (esclusa) (motivi[id] ??= []).push(`parole deboli escluse da "${esclusa.replace(/\$$/, '')}"`);
     for (const [testo, pesoCampo, nomeCampo] of campi) {
-      for (const [lista, pesoParola] of [[cat.forti ?? [], pesi.forte], [cat.parole ?? [], pesi.parola]]) {
+      for (const [lista, pesoParola, forte] of [[cat.forti ?? [], pesi.forte, true], [esclusa ? [] : cat.parole ?? [], pesi.parola, false]]) {
         for (const parola of lista) {
-          if (trova(testo, parola)) aggiungi(id, pesoParola * pesoCampo, `"${parola.replace(/\$$/, '')}" nel ${nomeCampo}`);
+          if (trova(testo, parola)) aggiungi(id, pesoParola * pesoCampo, `"${parola.replace(/\$$/, '')}" nel ${nomeCampo}`, forte);
         }
       }
     }
   }
-  return { punti, motivi, pesi };
+  return { punti, motivi, pesi, sicure };
 }
 
 function migliore(punti, ordine = []) {
@@ -68,12 +90,15 @@ function migliore(punti, ordine = []) {
  *  certezza = 'sezione' (il sito lo dice), 'parole' (indizi sufficienti), 'debole' (pochi indizi), 'predefinita' (nessun indizio)
  */
 export function spiegaCategoria(notizia, config) {
-  const { punti, motivi, pesi } = puntiCategorie(notizia, config);
+  const { punti, motivi, pesi, sicure } = puntiCategorie(notizia, config);
   const m = migliore(punti, config.ordine);
   if (!m) return { categoria: config.predefinita, certezza: 'predefinita', motivo: 'nessun indizio', punti };
   const daSito = motivi[m.id].some((x) => x.startsWith('sezione'));
-  const certezza = daSito ? 'sezione' : m.punti >= pesi.sogliaSicura && m.punti > m.secondo ? 'parole' : 'debole';
-  return { categoria: m.id, certezza, motivo: `${motivi[m.id].join(', ')} (${m.punti} punti)`, punti };
+  // Cronaca e Politica (config.richiedonoIndizioForte) non sono mai sicure con le sole parole deboli
+  const serveForte = (config.richiedonoIndizioForte ?? []).includes(m.id) && !sicure.has(m.id);
+  const certezza = daSito ? 'sezione' : m.punti >= pesi.sogliaSicura && m.punti > m.secondo && !serveForte ? 'parole' : 'debole';
+  const nota = serveForte ? ', nessuna parola forte' : '';
+  return { categoria: m.id, certezza, motivo: `${motivi[m.id].join(', ')} (${m.punti} punti${nota})`, punti };
 }
 
 /** Compatibilità: solo l'id della categoria. */
