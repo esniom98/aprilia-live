@@ -1,0 +1,17 @@
+{
+  "_aiuto": "Suggerimenti per migliorare le categorie, rifatti a ogni giro (raccoglitore/src/impara.mjs). Nessuno è già attivo: per approvarne uno basta dirlo a Claude. 'sezioni': sezioni dei siti non ancora conosciute che un sito usa per notizie sempre della stessa categoria (si aggiungono a traduzioneSezioniSito in dati/config/categorie.json). 'casiDaImparare': notizie corrette a mano dall'admin che le regole mettono ancora nella categoria sbagliata, con le parole che potrebbero diventare indizi; una volta sistemate le regole il caso entra nel banco di prova (raccoglitore/test/fixture/notizie-verificate.json), così l'errore non torna.",
+  "sezioni": [
+    {
+      "sezione": "open day",
+      "categoria": "scuola",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Aprilia, l’Istituto Comprensivo “Gramsci\" apre le porte della nuova sede di Piazza dei Bersaglieri.",
+        "L’I.C. “Antonio Gramsci” apre le porte della nuova sede di Piazza dei Bersaglieri",
+        "Aprilia, Open Day dell'Istituto “Giacomo Matteotti”: oggi porte aperte alla Deledda"
+      ]
+    }
+  ],
+  "casiDaImparare": []
+}

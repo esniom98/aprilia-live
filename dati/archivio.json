@@ -38,8 +38,8 @@
    "fonte": "Studio 93",
    "fonteId": "studio93",
    "categoria": "eventi",
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"natale\" nel titolo (2 punti)",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"natale\" nel titolo (8 punti)",
    "immagineVerificata": true
   },
   {
@@ -58,9 +58,9 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "politica",
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"comitato\" nel sottotitolo (1 punti)",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"presepe\" nel titolo, \"presepe\" nel sottotitolo (9 punti)",
    "immagineVerificata": true
   },
   {
@@ -97,7 +97,7 @@
    "fonteId": "sferamagazine",
    "categoria": "scuola",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"istituto comprensivo\" nel sottotitolo, \"istituto\" nel sottotitolo (4 punti)",
+   "categoriaMotivo": "parte della sezione \"scuola gramsci\", \"istituto comprensivo\" nel sottotitolo, \"istituto\" nel sottotitolo (8 punti)",
    "immagineVerificata": true
   },
   {
@@ -373,8 +373,8 @@
    "fonte": "Sfera Magazine",
    "fonteId": "sferamagazine",
    "categoria": "eventi",
-   "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"festival\" nel titolo, \"teatro\" nel titolo, \"festival\" nel sottotitolo, \"teatro\" nel sottotitolo (12 punti)",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"festival\" nel titolo, \"teatro\" nel titolo, \"festival\" nel sottotitolo, \"teatro\" nel sottotitolo (18 punti)",
    "immagineVerificata": true
   },
   {
@@ -394,8 +394,8 @@
    "fonte": "Studio 93",
    "fonteId": "studio93",
    "categoria": "eventi",
-   "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"natale\" nel titolo, \"iniziativa\" nel sottotitolo, \"natale\" nel sottotitolo, \"babbo natale\" nel sottotitolo (5 punti)",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"natale\" nel titolo, \"iniziativa\" nel sottotitolo, \"natale\" nel sottotitolo, \"babbo natale\" nel sottotitolo (11 punti)",
    "immagineVerificata": true
   },
   {
@@ -428,9 +428,9 @@
    ],
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "annunci",
-   "categoriaCertezza": "predefinita",
-   "categoriaMotivo": "nessun indizio",
+   "categoria": "eventi",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, si rinnova la magia del Presepe al quartiere Carroc\"; indizi deboli: \"presepe\" nel titolo (2 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -449,8 +449,8 @@
    "fonte": "Studio 93",
    "fonteId": "studio93",
    "categoria": "eventi",
-   "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"festival\" nel titolo, \"teatro\" nel titolo, \"festival\" nel sottotitolo, \"teatro\" nel sottotitolo (12 punti)",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"festival\" nel titolo, \"teatro\" nel titolo, \"festival\" nel sottotitolo, \"teatro\" nel sottotitolo (18 punti)",
    "immagineVerificata": true
   },
   {
@@ -1041,8 +1041,8 @@
    "fonteId": "ilcaffe",
    "categoria": "politica",
    "immagineProvata": true,
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"pignora\" nel titolo (2 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"pignora\" nel titolo (6 punti)",
    "immagineVerificata": true
   },
   {
@@ -1175,8 +1175,8 @@
    "fonte": "LatinaNews",
    "fonteId": "googlenews",
    "categoria": "politica",
-   "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"acqua pubblica\" nel titolo, \"assemblea\" nel titolo, \"acqua pubblica\" nel sottotitolo (5 punti)",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia: “Acqua bene comune”, l’incontro pubblico del PD il \"; indizi deboli: \"acqua pubblica\" nel titolo, \"assemblea\" nel titolo, \"acqua pubblica\" nel sottotitolo (5 punti, nessuna parola forte)",
    "fonteUrl": "https://www.latinanews.eu",
    "originaleTentativi": 2,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ETE4zZk92UHRac3o5RkJJSFlDZVBhWjRFaEZxR3JzZ2pmSThKWUphY0dPOVp2eVVZeV9FS2pfYlV4S0htN3NVZHlUUdIBlwFBVV95cUxNX2pEdU5ZWDhxQnIzQjRfcllaWVAtN2ZSYXByZGZfQkt2dTlKMzhNTW9UejJPWHRwY0U5ck5CWmlXQUZIemJYVm1tWkZ6bmpBSGVUcmJISmw5ZEFsUktDZ1pLSGI0cnU1c25vUUVWeFozemtHbDAzQTU2a0dnMGdJNzZHVGVaU0U4MXZlekdCaHlJY1JQQmN3?oc=5",
@@ -1196,7 +1196,7 @@
    "fonteId": "googlenews",
    "categoria": "politica",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"progetto civico\" nel titolo, \"comitato\" nel titolo, \"progetto civico\" nel sottotitolo, \"movimento\" nel sottotitolo, \"assemblea\" nel sottotitolo (13 punti)",
+   "categoriaMotivo": "\"progetto civico\" nel titolo, \"progetto civico\" nel sottotitolo, \"movimento\" nel sottotitolo, \"assemblea\" nel sottotitolo (11 punti)",
    "fonteUrl": "https://www.mondoreale.it",
    "originaleTentativi": 3,
    "linkGoogle": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZHdxRklnbmMtZTF6TTRrZ240bUhyZk1PRnluU3Bkb01fdUpRa1RLU1NsZnZoZHJsUXpZY1NubUREUkZtWTdhRExBMFdhYmNuRlhkT1hUUDg4elhWSlBDNUtZbmowYTZubXFJdGpqVDRqWHFLb0IzNjJOOTVUMFZJbU02cFhEU0xBZS1pQUI3c3FmOUU2MHpjRF9UT3U4S1k5XzZxMWp1aHpsSEZIN3c1WExaVUxHSWZCTnI3TzNpNnBqZkdVdXV5OXBFVTFJUQ?oc=5",
@@ -1439,8 +1439,8 @@
    "fonte": "Sfera Magazine",
    "fonteId": "sferamagazine",
    "categoria": "eventi",
-   "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"programma\" nel titolo, \"natale\" nel sottotitolo (3 punti)"
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"programma\" nel titolo, \"natale\" nel sottotitolo (9 punti)"
   },
   {
    "id": "92b7ddb8a5dd",
