@@ -130,12 +130,14 @@ export function categoriaVicina(ordine, corrente, direzione) {
 }
 
 /**
- * Il gesto è uno scorrimento laterale? Restituisce +1 (dito verso sinistra = categoria successiva),
- * -1 (dito verso destra = precedente) oppure 0 (non è uno scorrimento laterale: scroll normale, tocco, ecc.).
- * Deve essere abbastanza lungo, abbastanza orizzontale e abbastanza veloce.
+ * Lasciando il dito dopo uno scorrimento laterale: si passa alla categoria vicina? Restituisce +1 (dito verso
+ * sinistra = categoria successiva), -1 (dito verso destra = precedente) oppure 0 (la pagina torna al suo posto).
+ * Si cambia se il dito ha percorso almeno un terzo dello schermo, oppure se il colpo è veloce nella stessa direzione.
  */
-export function riconosciScorrimento({ dx, dy, ms }, { minimo = 60, rapporto = 1.8, durataMax = 700 } = {}) {
-  if (Math.abs(dx) < minimo || ms > durataMax) return 0;
-  if (Math.abs(dx) < Math.abs(dy) * rapporto) return 0;
-  return dx < 0 ? 1 : -1;
+export function decidiScorrimento({ dx, velocita = 0, larghezza }, { quota = 0.33, velocitaMin = 0.35, minimo = 24 } = {}) {
+  if (Math.abs(dx) < minimo) return 0;
+  const verso = dx < 0 ? 1 : -1;
+  if (Math.abs(dx) >= larghezza * quota) return verso;
+  if (Math.abs(velocita) >= velocitaMin && Math.sign(velocita) === Math.sign(dx)) return verso;
+  return 0;
 }

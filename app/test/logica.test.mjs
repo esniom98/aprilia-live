@@ -74,7 +74,7 @@ test('ora dell\'ultimo aggiornamento in ora italiana', () => {
   assert.equal(oraAggiornamento('non una data', adesso), '');
 });
 
-import { categoriaVicina, riconosciScorrimento } from '../js/logica.js';
+import { categoriaVicina, decidiScorrimento } from '../js/logica.js';
 
 test('categoria vicina: avanti, indietro, ai bordi resta ferma', () => {
   const o = ['top', 'cronaca', 'sport'];
@@ -85,13 +85,14 @@ test('categoria vicina: avanti, indietro, ai bordi resta ferma', () => {
   assert.equal(categoriaVicina(o, 'scomparsa', 1), 'top');
 });
 
-test('scorrimento laterale: lungo, orizzontale e veloce', () => {
-  assert.equal(riconosciScorrimento({ dx: -120, dy: 10, ms: 250 }), 1); // dito a sinistra: successiva
-  assert.equal(riconosciScorrimento({ dx: 120, dy: -10, ms: 250 }), -1); // dito a destra: precedente
-  assert.equal(riconosciScorrimento({ dx: -40, dy: 0, ms: 200 }), 0); // troppo corto
-  assert.equal(riconosciScorrimento({ dx: -120, dy: 120, ms: 250 }), 0); // diagonale: è uno scroll verticale
-  assert.equal(riconosciScorrimento({ dx: -90, dy: 60, ms: 250 }), 0); // ancora troppo inclinato
-  assert.equal(riconosciScorrimento({ dx: -120, dy: 5, ms: 1500 }), 0); // troppo lento
+test('scorrimento laterale: si cambia con un terzo di schermo o con un colpo veloce', () => {
+  const larghezza = 390;
+  assert.equal(decidiScorrimento({ dx: -140, velocita: 0, larghezza }), 1); // oltre un terzo, dito a sinistra: successiva
+  assert.equal(decidiScorrimento({ dx: 140, velocita: 0, larghezza }), -1); // dito a destra: precedente
+  assert.equal(decidiScorrimento({ dx: -80, velocita: -0.1, larghezza }), 0); // corto e lento: torna al suo posto
+  assert.equal(decidiScorrimento({ dx: -80, velocita: -0.6, larghezza }), 1); // corto ma veloce: cambia
+  assert.equal(decidiScorrimento({ dx: -80, velocita: 0.6, larghezza }), 0); // il dito è tornato indietro: resta
+  assert.equal(decidiScorrimento({ dx: -15, velocita: -2, larghezza }), 0); // quasi fermo: è solo un tocco
 });
 
 test('datiFermi: avvisa solo se i dati hanno più di 45 minuti', () => {

@@ -94,20 +94,36 @@ function disegnaSchede() {
   if (attiva) nav.scrollLeft = attiva.offsetLeft - (nav.clientWidth - attiva.offsetWidth) / 2;
 }
 
-function cambiaCategoria(nuova, direzione = 0) {
+// Cambio di categoria toccando il menu: la pagina scivola di lato, dalla parte della scheda scelta.
+let scivolaA = null; // pronto dopo l'avvio (vedi attivaScorrimento in fondo)
+function cambiaCategoria(nuova) {
   if (nuova === ctx.categoria) return;
-  ctx.categoria = nuova;
-  disegna();
-  contenuto.scrollTop = 0;
-  if (direzione && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    contenuto.animate([{ transform: `translateX(${direzione * 36}px)`, opacity: 0.35 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'ease-out' });
-  }
+  const ordine = schedeAttuali();
+  const direzione = Math.sign(ordine.indexOf(nuova) - ordine.indexOf(ctx.categoria));
+  // la scheda scelta si accende subito, mentre la pagina scivola
+  document.querySelectorAll('#schede .scheda-btn').forEach((b, i) => b.setAttribute('aria-current', String(ordine[i] === nuova)));
+  if (scivolaA?.(nuova, direzione)) return;
+  mostraCategoria(nuova);
 }
 
-function disegna() {
+// Mostra una categoria in cima alla lista. "pezzi" sono quelli già disegnati durante lo scorrimento (se ci sono).
+function mostraCategoria(nuova, pezzi) {
+  ctx.categoria = nuova;
+  disegna(pezzi);
+  contenuto.scrollTop = 0;
+}
+
+// Pezzi della Home di un'altra categoria, per la pagina vicina che compare scorrendo di lato.
+function anteprimaCategoria(categoria) {
+  const prima = ctx.categoria;
+  ctx.categoria = categoria;
+  try { return vistaHome(ctx); } finally { ctx.categoria = prima; }
+}
+
+function disegna(pezzi) {
   const vista = { home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni }[ctx.vista];
   const posizione = contenuto.scrollTop;
-  contenuto.replaceChildren(...vista(ctx));
+  contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
   contenuto.scrollTop = ctx.vista === 'home' ? posizione : 0;
   disegnaSchede();
   disegnaUltimaOra();
@@ -213,9 +229,11 @@ attivaIndietro({
   bloccato: () => !$('aggiornamento').hidden,
   avvisa: mostraAvviso
 });
-attivaScorrimento(contenuto, {
-  abilitato: () => ctx.vista === 'home' && $('aggiornamento').hidden,
-  alCambio: (direzione) => cambiaCategoria(categoriaVicina(schedeAttuali(), ctx.categoria, direzione), direzione)
+scivolaA = attivaScorrimento(contenuto, {
+  abilitato: () => ctx.vista === 'home' && $('aggiornamento').hidden && contenuto.style.transform === '',
+  vicina: (direzione) => { const c = categoriaVicina(schedeAttuali(), ctx.categoria, direzione); return c === ctx.categoria ? null : c; },
+  anteprima: anteprimaCategoria,
+  alCambio: mostraCategoria
 });
 attivaTira(contenuto, $('tira'), () => caricaNotizie({ conAvviso: true }));
 
