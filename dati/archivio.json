@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "bd7f7d5a7a97",
+   "titolo": "Come ripresentarsi l’8 gennaio senza troppi chili in eccesso?",
+   "sottotitolo": "Aprilia – Una nuova interessate puntata della rubrica curata dal Dottor Greci cardiologo presso Centro Sana...",
+   "link": "https://www.aprilianews.it/attualita/come-ripresentarsi-l8-gennaio-senza-troppi-chili-in-eccesso/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2025/11/20251014_110835-scaled.jpg",
+   "data": "2026-12-15T12:03:48.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineProvata": true
+  },
+  {
    "id": "25c367440b91",
    "titolo": "Aprilia - L'Anpi \"Vittorio Arrigoni\" convoca il terzo congresso",
    "sottotitolo": "Dopo la conversazione con lo storico Ugo Mancini, ci sarà la nomina del Presidente del Congresso e costituzioni delle commissioni",
@@ -34,7 +51,7 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"tour\" nel titolo, \"christmas\" nel titolo (8 punti)",
    "fonteUrl": "https://www.latestata.it",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "8daf318a2041",
@@ -329,7 +346,7 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"parco\" nel titolo, \"degrado\" nel titolo (4 punti)",
    "fonteUrl": "https://etrurianews.it",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "983593582657",
@@ -462,7 +479,7 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo, \"sequestr\" nel titolo (8 punti)",
    "fonteUrl": "https://alphabetcity.it",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "b74fe71d0e76",
@@ -541,7 +558,7 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"calcio\" nel titolo, \"partita\" nel titolo, \"tabellino\" nel titolo (18 punti)",
    "fonteUrl": "https://www.tuttocampo.it",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "6e1232083dcb",
@@ -556,11 +573,12 @@
    "fonteId": "googlenews",
    "categoria": "politica",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"acqua pubblica\" nel titolo, \"assemblea\" nel titolo (4 punti)",
+   "categoriaMotivo": "\"acqua pubblica\" nel titolo, \"assemblea\" nel titolo, \"acqua pubblica\" nel sottotitolo (5 punti)",
    "fonteUrl": "https://www.latinanews.eu",
    "originaleTentativi": 2,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ETE4zZk92UHRac3o5RkJJSFlDZVBhWjRFaEZxR3JzZ2pmSThKWUphY0dPOVp2eVVZeV9FS2pfYlV4S0htN3NVZHlUUdIBlwFBVV95cUxNX2pEdU5ZWDhxQnIzQjRfcllaWVAtN2ZSYXByZGZfQkt2dTlKMzhNTW9UejJPWHRwY0U5ck5CWmlXQUZIemJYVm1tWkZ6bmpBSGVUcmJISmw5ZEFsUktDZ1pLSGI0cnU1c25vUUVWeFozemtHbDAzQTU2a0dnMGdJNzZHVGVaU0U4MXZlekdCaHlJY1JQQmN3?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "93cd18d9cf52",
@@ -576,7 +594,8 @@
    "categoria": "politica",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"progetto civico\" nel titolo, \"comitato\" nel titolo (8 punti)",
-   "fonteUrl": "https://www.mondoreale.it"
+   "fonteUrl": "https://www.mondoreale.it",
+   "originaleTentativi": 1
   },
   {
    "id": "fee82fed961a",
@@ -609,7 +628,8 @@
    "fonteId": "studio93",
    "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"canta\" nel titolo, \"natale\" nel titolo, \"teatro\" nel titolo, \"cantante\" nel sottotitolo, \"sul palco\" nel sottotitolo, \"evento\" nel sottotitolo, \"band\" nel sottotitolo, \"palco\" nel sottotitolo (15 punti)"
+   "categoriaMotivo": "\"canta\" nel titolo, \"natale\" nel titolo, \"teatro\" nel titolo, \"cantante\" nel sottotitolo, \"sul palco\" nel sottotitolo, \"evento\" nel sottotitolo, \"band\" nel sottotitolo, \"palco\" nel sottotitolo (15 punti)",
+   "immagineVerificata": true
   },
   {
    "id": "3c7617a32bae",
