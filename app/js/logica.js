@@ -11,6 +11,12 @@ export function urlSicuro(url) {
 }
 
 /** "12 min fa", "3 ore fa", "ieri", "3 giorni fa". */
+// Foto da provare per una notizia, in ordine: la sua e poi quelle degli altri articoli dello stesso gruppo
+// (campo altreFoto scritto dal raccoglitore). Senza doppioni e senza voci vuote.
+export function fotoDaProvare(storia) {
+  return [...new Set([storia?.immagine, ...(storia?.altreFoto ?? [])].filter(Boolean))];
+}
+
 export function tempoFa(dataIso, adesso = Date.now()) {
   const minuti = Math.round((adesso - new Date(dataIso).getTime()) / 60000);
   if (!Number.isFinite(minuti)) return '';

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { urlSicuro, tempoFa, scegliStorie, ordineSchede, confrontaVersioni, serveAggiornamento } from '../js/logica.js';
+import { urlSicuro, fotoDaProvare, tempoFa, scegliStorie, ordineSchede, confrontaVersioni, serveAggiornamento } from '../js/logica.js';
 
 const storie = [
   { id: '1', titolo: 'Incidente sulla Pontina', sottotitolo: 'Un ferito', categoria: 'cronaca', localita: 'aprilia' },
@@ -13,6 +13,12 @@ test('solo indirizzi https', () => {
   assert.equal(urlSicuro('http://a.it'), null);
   assert.equal(urlSicuro('javascript:alert(1)'), null);
   assert.equal(urlSicuro('non un url'), null);
+});
+
+test('foto: prima quella della notizia, poi quelle degli altri articoli del gruppo, senza doppioni', () => {
+  assert.deepEqual(fotoDaProvare({ immagine: 'https://a.it/1.jpg', altreFoto: ['https://b.it/2.jpg', 'https://a.it/1.jpg'] }), ['https://a.it/1.jpg', 'https://b.it/2.jpg']);
+  assert.deepEqual(fotoDaProvare({ immagine: null }), []);
+  assert.deepEqual(fotoDaProvare({ immagine: 'https://a.it/1.jpg' }), ['https://a.it/1.jpg']); // notizie.json vecchio, senza altreFoto
 });
 
 test('tempo fa in italiano', () => {

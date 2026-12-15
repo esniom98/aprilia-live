@@ -26,7 +26,7 @@ export const salvate = {
     const lista = this.leggi();
     const i = lista.findIndex((s) => s.id === storia.id);
     if (i >= 0) lista.splice(i, 1);
-    else lista.unshift({ id: storia.id, titolo: storia.titolo, sottotitolo: storia.sottotitolo, immagine: storia.immagine, link: storia.link, fonte: storia.fonte, data: storia.data, categoria: storia.categoria, localita: storia.localita });
+    else lista.unshift({ id: storia.id, titolo: storia.titolo, sottotitolo: storia.sottotitolo, immagine: storia.immagine, altreFoto: storia.altreFoto, link: storia.link, fonte: storia.fonte, data: storia.data, categoria: storia.categoria, localita: storia.localita });
     this.scrivi(lista);
     return i < 0;
   }

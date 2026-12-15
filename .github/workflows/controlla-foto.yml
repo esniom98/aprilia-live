@@ -1,0 +1,25 @@
+name: Controlla foto
+
+# A mano (Actions → Controlla foto → Run workflow): per ogni fonte quante notizie hanno la foto,
+# se le foto si caricano, quanto pesano e perché mancano. Il risultato è nel riepilogo del giro.
+# Non cambia nessun file.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Controlla le foto
+        run: |
+          node raccoglitore/strumenti/controlla-foto.mjs 3 controllo-foto.md
+          cat controllo-foto.md
+          cat controllo-foto.md >> "$GITHUB_STEP_SUMMARY"

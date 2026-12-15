@@ -12,7 +12,8 @@ import { vietato } from './robots.mjs';
 import { eAprilia, ammessa } from './omonimie.mjs';
 import { luogoPrincipale } from './rilevanza.mjs';
 import { leggiRisultatiGoogle } from './scopri-siti.mjs';
-import { trovaFotoMancanti } from './immagini.mjs';
+import { trovaFotoMancanti, controllaFoto } from './immagini.mjs';
+import { trovaOriginaliGoogle } from './originali-google.mjs';
 
 const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
 const GIORNO = 24 * 3600e3;
@@ -78,7 +79,8 @@ async function leggiGoogleNotizie(fetchFn, sito, sitiNoti) {
       for (const n of risultati) {
         const d = dominioDi(n.fonteUrl);
         if (!d || noti.has(d) || /(^|\.)google\./.test(d) || /(^|\.)msn\.com$/.test(d)) continue;
-        notizie.push({ id: n.id, titolo: n.titolo, sottotitolo: '', link: n.link, immagine: null, data: n.data, sezioniSito: [], fonteNome: n.fonteNome || d });
+        // fonteUrl (il sito del giornale) serve a cercare l'articolo vero e la sua foto (src/originali-google.mjs)
+        notizie.push({ id: n.id, titolo: n.titolo, sottotitolo: '', link: n.link, immagine: null, data: n.data, sezioniSito: [], fonteNome: n.fonteNome || d, fonteUrl: n.fonteUrl });
       }
     } catch (e) { errori.push(`${q}: ${e.message}`); }
   }
@@ -136,7 +138,12 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
       if (sito.soloAprilia) notizie = notizie.filter((n) => eAprilia(n, filtro, sito.soloAprilia === 'nazionale' ? 'nazionale' : 'provincia'));
       let nuove = 0;
       for (const n of notizie) {
-        if (archivio.has(n.id)) continue;
+        if (archivio.has(n.id)) {
+          // notizie di Google Notizie già in archivio da prima che si salvasse il sito del giornale
+          const gia = archivio.get(n.id);
+          if (n.fonteUrl && !gia.fonteUrl) gia.fonteUrl = n.fonteUrl;
+          continue;
+        }
         const articolo = { ...n, fonte: n.fonteNome ?? sito.nome, fonteId: sito.id, data: n.data ?? new Date(adesso).toISOString() };
         archivio.set(articolo.id, articolo);
         nuove++;
@@ -158,7 +165,12 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   // le categorie si ricalcolano a ogni giro con le regole più recenti, tutte insieme: così una notizia con pochi indizi
   // prende la categoria delle altre notizie sullo stesso argomento (vedi src/categorie.mjs)
   categorizzaTutti(articoli, categorie);
-  // foto mancanti: si leggono dalla pagina dell'articolo (poche per giro)
+  // foto (vedi src/immagini.mjs e src/originali-google.mjs), poche richieste per giro:
+  // 1) notizie di Google Notizie: articolo vero e foto dal feed del giornale che l'ha scritto
+  // 2) foto delle notizie nuove: si controlla che l'indirizzo funzioni, quelle rotte si tolgono
+  // 3) notizie ancora senza foto: si legge la foto di anteprima dalla pagina dell'articolo
+  await trovaOriginaliGoogle(articoli, { fetchFn, adesso }).catch(() => null);
+  await controllaFoto(articoli, { fetchFn, adesso }).catch(() => null);
   await trovaFotoMancanti(articoli, { fetchFn, adesso }).catch(() => null);
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - ranking.giorniInFeed * GIORNO);
   const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg);
