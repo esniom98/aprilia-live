@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { leggiFeed, riparaCodifica, pulisciSottotitolo } from './rss.mjs';
 import { categorizzaTutti } from './categorie.mjs';
 import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
-import { elencoDubbie } from './coerenza.mjs';
+import { elencoDubbie, controlliDaGuardare } from './coerenza.mjs';
 import { scegliTop, ordinaConTop } from './top.mjs';
 import { vietato } from './robots.mjs';
 import { eAprilia, ammessa } from './omonimie.mjs';
@@ -187,6 +187,8 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   // quelle con indizi troppo deboli vanno in Annunci utili e finiscono in stato.json → categorieDubbie
   const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg, categorie);
   stato.categorieDubbie = elencoDubbie(tutteLeStorie);
+  // altri controlli da guardare (non cambiano niente): categorie quasi alla pari, sezioni dei siti sconosciute
+  stato.controlloCategorie = controlliDaGuardare(recenti, categorie);
   const ultimora = trovaUltimaOra(tutteLeStorie, correzioni, ranking, adesso);
   // Top con varietà: le storie scelte vanno in testa all'elenco e 'limiti.top' dice all'app quante sono (anche meno di 10)
   const limiti = { top: 10, altre: 20, ...ranking.limiti };

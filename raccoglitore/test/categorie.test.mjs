@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { spiegaCategoria, categorizzaTutti, sezioniDaIndirizzo } from '../src/categorie.mjs';
 import { raggruppa } from '../src/raggruppa.mjs';
 import { costruisciStorie, categoriaDellaStoria } from '../src/classifica.mjs';
-import { controllaCategoria, elencoDubbie } from '../src/coerenza.mjs';
+import { controllaCategoria, elencoDubbie, controlliDaGuardare } from '../src/coerenza.mjs';
 import { scegliTop } from '../src/top.mjs';
 import { creaDizionario, nomiPropri } from '../src/testo.mjs';
 
@@ -14,6 +14,11 @@ const leggi = async (f) => JSON.parse(await readFile(new URL(`../../dati/config/
 const categorie = await leggi('categorie.json');
 const ranking = await leggi('ranking.json');
 const rilevanzaCfg = await leggi('rilevanza.json');
+// Banco di prova: tutte le notizie vere dall'11 al 15/12/2026 (83 articoli), con la categoria giusta controllata a mano
+// (campo "attesa"). Ogni modifica alle regole deve lasciarle tutte giuste. Per aggiungere un caso: copiarlo da
+// dati/archivio.json con titolo, sottotitolo, link, fonte, data, sezioniSito e la categoria giusta in "attesa".
+const VERIFICATE = JSON.parse(await readFile(new URL('./fixture/notizie-verificate.json', import.meta.url), 'utf8'));
+const LUOGHI = [...(rilevanzaCfg.luogo?.citta ?? []), ...(rilevanzaCfg.luogo?.altriComuni ?? [])];
 
 let n = 0;
 const art = (titolo, sottotitolo = '', link = `https://esempio.test/${++n}`, extra = {}) => ({
@@ -263,8 +268,8 @@ test('raggruppa: la frase fissa di un sito (es. Sfera Magazine) non unisce notiz
 });
 
 // ---- Stesso fatto riscritto con parole diverse (regola del contenuto) ----
-// Sfondo: le 80 notizie vere dell'archivio del 14-15/12/2026, così il peso delle parole (rare o comuni) è realistico.
-const sfondo = JSON.parse(await readFile(new URL('./fixture/archivio-15-dicembre.json', import.meta.url), 'utf8'));
+// Sfondo: le notizie vere dell'archivio dell'11-15/12/2026, così il peso delle parole (rare o comuni) è realistico.
+const sfondo = VERIFICATE.map(({ attesa, ...a }) => ({ ...a, categoria: attesa }));
 let k = 0;
 const fatto = (titolo, sottotitolo, categoria = 'cronaca') => ({ titolo, sottotitolo, categoria, fonte: `Testata${++k}`, link: `https://prova.test/${k}`, data: '2026-12-15T10:00:00Z' });
 const insieme = (x, y) => raggruppa([...sfondo, x, y], ranking).some((g) => g.articoli.some((a) => a.link === x.link) && g.articoli.some((a) => a.link === y.link));
@@ -326,6 +331,8 @@ test('controllo prima della pubblicazione: una sola parola debole non basta per 
   // con le regole di prima: "comitato" nel sottotitolo (1 punto) → Politica; l'altra fonte senza indizi
   const vecchie = structuredClone(categorie);
   vecchie.categorie.politica.parole.push('comitato');
+  vecchie.categorie.politica.escludi = [];
+  vecchie.richiedonoIndizioForte = [];
   vecchie.categorie.eventi.parole = vecchie.categorie.eventi.parole.filter((p) => !p.startsWith('presep'));
   vecchie.traduzioneSezioniSito = {};
   const lista = categorizzaTutti([
@@ -355,4 +362,43 @@ test('controllo prima della pubblicazione: indizi deboli di più fonti insieme b
     { notizie: { corretta: { categoria: 'politica' } } }, ranking, Date.parse('2026-12-15T18:00:00Z'), rilevanzaCfg, categorie);
   assert.equal(storie[0].categoria, 'politica');
   assert.equal(storie[0].categoriaDubbia, undefined);
+});
+
+// ---- Banco di prova con le notizie vere controllate a mano ----
+test('banco di prova: tutte le notizie vere dall\'11 al 15/12 vanno nella categoria giusta', () => {
+  const articoli = categorizzaTutti(VERIFICATE.map(({ attesa, ...a }) => ({ ...a })), categorie, { luoghi: LUOGHI });
+  const sbagliate = articoli.filter((a, i) => a.categoria !== VERIFICATE[i].attesa)
+    .map((a) => `${a.titolo} → ${a.categoria} (attesa ${VERIFICATE.find((v) => v.id === a.id).attesa}; ${a.categoriaMotivo})`);
+  assert.deepEqual(sbagliate, []);
+  // e nessuna storia viene giudicata dubbia dal controllo prima della pubblicazione
+  const storie = costruisciStorie(articoli, { notizie: {} }, ranking, Date.parse('2026-12-15T18:00:00Z'), rilevanzaCfg, categorie);
+  assert.deepEqual(elencoDubbie(storie), []);
+});
+
+test('Cronaca e Politica: con le sole parole deboli la categoria non è mai sicura', () => {
+  // "assemblea" e "delegazione" sono indizi deboli della Politica: 3 punti, ma nessuna parola forte
+  const r = spiegaCategoria(art('Assemblea della delegazione dei genitori', ''), categorie);
+  assert.equal(r.categoria, 'politica');
+  assert.equal(r.certezza, 'debole');
+  assert.match(r.motivo, /nessuna parola forte/);
+  // con una parola forte sì
+  assert.equal(spiegaCategoria(art('Il sindaco incontra la delegazione', ''), categorie).certezza, 'parole');
+  // e il controllo prima della pubblicazione non la mette in Politica
+  const sola = categorizzaTutti([art('Assemblea della delegazione dei genitori', '')], categorie);
+  assert.equal(controllaCategoria(sola, sola[0].categoria, categorie).categoria, 'annunci');
+});
+
+test('frasi che escludono: "comitato di quartiere" annulla le parole deboli della Politica, non quelle forti', () => {
+  const r = spiegaCategoria(art('Assemblea del comitato di quartiere', 'Incontro pubblico con i residenti'), categorie);
+  assert.notEqual(r.categoria, 'politica');
+  const s = spiegaCategoria(art('Il comitato di quartiere incontra il sindaco', ''), categorie);
+  assert.equal(s.categoria, 'politica');
+});
+
+test('controlli da guardare: categorie quasi alla pari e sezioni dei siti sconosciute', () => {
+  const quasi = categorizzaTutti([art('Rifiuti, la giunta approva', '')], categorie);
+  const r = controlliDaGuardare(quasi, categorie);
+  assert.equal(r.margineStretto.length, 1);
+  const ignote = categorizzaTutti([art('Una giornata speciale', '', 'https://esempio.test/z', { sezioniSito: ['in primo piano', 'solidarietà'] })], categorie);
+  assert.deepEqual(controlliDaGuardare(ignote, categorie).sezioniSconosciute, [{ sezione: 'solidarietà', volte: 1 }]);
 });

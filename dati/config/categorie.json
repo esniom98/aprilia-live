@@ -1,5 +1,5 @@
 {
-  "_aiuto": "Come si sceglie la categoria di una notizia (raccoglitore/src/categorie.mjs). Si sommano i punti di più indizi: sezione dichiarata dal sito nel feed ('pesi.sezioneSito') e sezione nell'indirizzo dell'articolo, es. /eventi/ ('pesi.indirizzo'), tradotte con 'traduzioneSezioniSito'; se una sezione del sito non è nell'elenco per intero, valgono le sue singole parole ('pesi.parteDiSezione', es. 'spettacolo e cultura' → 'spettacolo'); parole 'forti' (quasi sicure, valgono 'pesi.forte') e 'parole' normali (indizi deboli, valgono 'pesi.parola'), moltiplicate per 'pesi.titolo' se nel titolo e 'pesi.sottotitolo' se nel sottotitolo. Una parola vale se una parola del testo inizia così ('arrest' trova arrestato); con '$' in fondo deve essere la parola intera ('tour$'). Se la categoria migliore ha meno di 'pesi.sogliaSicura' punti, contano anche le notizie degli stessi giorni sullo stesso argomento (titolo simile o stesso nome proprio raro), ognuna vale 'pesi.contesto'. Solo se non c'è nessun indizio vale 'predefinita' ('annunci', Annunci utili: raccoglie anche consigli, rubriche, ricette, oroscopo; mai Cronaca per difetto). Nel contesto i nomi di città e paesi (rilevanza.json, 'luogo') non valgono come stesso nome. A parità di punti vince la categoria che viene prima in 'ordine'. Le sezioni generiche come 'attualità' o 'primo piano' non vanno tradotte: non dicono di cosa parla la notizia. Parole troppo generiche (es. 'comitato', che vale anche per i comitati di quartiere) non vanno messe in nessuna categoria. Prima della pubblicazione c'è un controllo (raccoglitore/src/coerenza.mjs): una notizia che ha solo indizi deboli, sommando tutte le sue fonti, va in 'predefinita' ed è segnata come dubbia in stato.json.",
+  "_aiuto": "Come si sceglie la categoria di una notizia (raccoglitore/src/categorie.mjs). Si sommano i punti di più indizi: sezione dichiarata dal sito nel feed ('pesi.sezioneSito') e sezione nell'indirizzo dell'articolo, es. /eventi/ ('pesi.indirizzo'), tradotte con 'traduzioneSezioniSito'; se una sezione del sito non è nell'elenco per intero, valgono le sue singole parole ('pesi.parteDiSezione', es. 'spettacolo e cultura' → 'spettacolo'); parole 'forti' (quasi sicure, valgono 'pesi.forte') e 'parole' normali (indizi deboli, valgono 'pesi.parola'), moltiplicate per 'pesi.titolo' se nel titolo e 'pesi.sottotitolo' se nel sottotitolo. Una parola vale se una parola del testo inizia così ('arrest' trova arrestato); con '$' in fondo deve essere la parola intera ('tour$'). Se la categoria migliore ha meno di 'pesi.sogliaSicura' punti, contano anche le notizie degli stessi giorni sullo stesso argomento (titolo simile o stesso nome proprio raro), ognuna vale 'pesi.contesto'. Solo se non c'è nessun indizio vale 'predefinita' ('annunci', Annunci utili: raccoglie anche consigli, rubriche, ricette, oroscopo; mai Cronaca per difetto). Nel contesto i nomi di città e paesi (rilevanza.json, 'luogo') non valgono come stesso nome. A parità di punti vince la categoria che viene prima in 'ordine'. Le sezioni generiche come 'attualità' o 'primo piano' non vanno tradotte: non dicono di cosa parla la notizia. Parole troppo generiche (es. 'comitato', che vale anche per i comitati di quartiere) non vanno messe in nessuna categoria. Prima della pubblicazione c'è un controllo (raccoglitore/src/coerenza.mjs): una notizia che ha solo indizi deboli, sommando tutte le sue fonti, va in 'predefinita' ed è segnata come dubbia in stato.json. 'richiedonoIndizioForte': categorie (Cronaca, Politica) che con le sole parole deboli non sono mai sicure: serve una parola forte o la sezione del sito. 'escludi' (dentro una categoria): frasi che, se presenti, annullano le parole deboli di quella categoria (es. 'comitato di quartiere' per la Politica). 'sezioniGeneriche': sezioni dei siti che non dicono niente (es. 'in primo piano'); servono solo al controllo 'sezioniSconosciute' in stato.json.",
   "ordine": [
     "cronaca",
     "politica",
@@ -24,9 +24,37 @@
     "sogliaSicura": 3,
     "contesto": 4
   },
+  "richiedonoIndizioForte": [
+    "cronaca",
+    "politica"
+  ],
+  "sezioniGeneriche": [
+    "aprilia",
+    "in primo piano",
+    "primo piano",
+    "* primo piano",
+    "prima pagina",
+    "attualità",
+    "altre notizie",
+    "news",
+    "notizie in copertina",
+    "topnews",
+    "ultime notizie",
+    "vari",
+    "notizie",
+    "home",
+    "senza categoria",
+    "uncategorized"
+  ],
   "categorie": {
     "cronaca": {
       "nome": "Cronaca",
+      "escludi": [
+        "controlli gratuiti",
+        "controlli medici",
+        "controlli della vista",
+        "controlli del cuore"
+      ],
       "forti": [
         "carabinieri",
         "polizia",
@@ -98,6 +126,14 @@
     },
     "politica": {
       "nome": "Politica",
+      "escludi": [
+        "comitato di quartiere",
+        "comitati di quartiere",
+        "cdq$",
+        "comitato festeggiamenti",
+        "comitato genitori",
+        "comitato dei genitori"
+      ],
       "forti": [
         "consiglio comunale",
         "sindaco",

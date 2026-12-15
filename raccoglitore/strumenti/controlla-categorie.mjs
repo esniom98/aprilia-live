@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { categorizzaTutti } from '../src/categorie.mjs';
 import { costruisciStorie } from '../src/classifica.mjs';
 import { possibiliDoppioni } from '../src/raggruppa.mjs';
-import { elencoDubbie } from '../src/coerenza.mjs';
+import { elencoDubbie, controlliDaGuardare } from '../src/coerenza.mjs';
 
 const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const leggi = async (f) => JSON.parse(await readFile(path.isAbsolute(f) ? f : path.join(radice, 'dati', f), 'utf8'));
@@ -41,6 +41,13 @@ const storie = costruisciStorie(articoli, correzioni, ranking, adesso, rilevanza
 righe.push('', '## Controllo prima della pubblicazione (categorie dubbie, messe in Annunci utili)', '');
 for (const d of elencoDubbie(storie)) righe.push(`- ${d.fonte} — **${d.scartata} → ${d.messaIn}** — ${d.titolo}  \n  _${d.motivo}_`);
 if (!elencoDubbie(storie).length) righe.push('Nessuna.');
+const daGuardare = controlliDaGuardare(articoli, categorie);
+righe.push('', '## Categorie quasi alla pari (da guardare)', '');
+for (const m of daGuardare.margineStretto) righe.push(`- ${m.fonte} — **${m.categoria}** — ${m.titolo}  \n  _${m.punti}_`);
+if (!daGuardare.margineStretto.length) righe.push('Nessuna.');
+righe.push('', '## Sezioni dei siti sconosciute (nelle notizie con categoria debole)', '');
+for (const x of daGuardare.sezioniSconosciute) righe.push(`- "${x.sezione}" (${x.volte} volte)`);
+if (!daGuardare.sezioniSconosciute.length) righe.push('Nessuna.');
 righe.push('', '## Storie con più articoli', '');
 for (const s of storie.filter((x) => x.altreFonti.length)) {
   righe.push(`- **${s.categoria}** — ${s.titolo} (${s.fonte})`);
