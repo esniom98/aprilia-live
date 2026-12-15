@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.25",
+  "versione": "0.1.28",
   "obbligatoria": false,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "Foto nelle notizie: ora compaiono anche per molte notizie che prima ne erano senza, e se una foto non si carica l'app prova quella di un altro giornale.",
+  "messaggio": "Novità: scegli lo stile dell'app tra 10 (Impostazioni → Stile), Impostazioni più semplici, coppa 🏆 accanto a Top e scorrimento più fluido tra le categorie.",
   "apk": null
 }
