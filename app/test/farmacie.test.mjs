@@ -1,0 +1,124 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { adessoAprilia, eFestivo, statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, soloTurno, linkChiama, linkMappa, farmacieValide, stagione } from '../js/farmacie.js';
+
+const dati = JSON.parse(readFileSync(new URL('../../dati/farmacie.json', import.meta.url), 'utf8')); // il file vero
+const per = (id) => dati.farmacie.find((f) => f.id === id);
+// Date di Aprilia (ora italiana) trasformate in istanti: dicembre e gennaio sono UTC+1, aprile-ottobre UTC+2
+const alle = (data, hhmm, utc = '+01:00') => new Date(`${data}T${hhmm}:00${utc}`);
+
+test('il file delle farmacie è valido e completo', () => {
+  assert.ok(farmacieValide(dati));
+  assert.equal(dati.farmacie.length, 19);
+  assert.equal(new Set(dati.farmacie.map((f) => f.id)).size, 19, 'id tutti diversi');
+  for (const f of dati.farmacie) {
+    assert.ok(['citta', 'frazioni'].includes(f.zona), f.id);
+    if (f.indirizzoSicuro) assert.ok(f.indirizzo, `${f.id}: indirizzo sicuro ma vuoto`);
+    if (f.telefono) assert.ok(f.telefonoFonte, `${f.id}: un telefono mostrato deve avere la fonte`);
+    for (const stag of Object.values(f.orari ?? {})) for (const [da, a] of stag) assert.ok(da < a, `${f.id}: fascia ${da}-${a}`);
+  }
+});
+
+test('mai un numero o una mappa senza conferma', () => {
+  assert.equal(linkChiama(per('palmieri-dr-max-lauri')), 'tel:0692012035');
+  assert.equal(linkChiama(per('nencini')), null, 'numero solo da un sito senza data: non si mostra');
+  assert.equal(linkChiama({ telefono: '12ab' }), null);
+  assert.match(linkMappa(per('nencini')), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Via%20degli%20Aranci%2015%2C%20Aprilia%20LT$/);
+  assert.equal(linkMappa(per('farma-aprilia')), null, 'indirizzo in contrasto: niente mappa');
+  assert.equal(linkMappa(per('del-campo')), null);
+});
+
+test('ora di Aprilia anche se il telefono ha un altro fuso', () => {
+  // 23:30 UTC del 15/12 sono le 00:30 del 16/12 in Italia
+  assert.deepEqual(adessoAprilia(new Date('2026-12-15T23:30:00Z')), { y: 2026, m: 12, d: 16, minuti: 30 });
+  assert.deepEqual(adessoAprilia(new Date('2026-07-01T22:30:00Z')), { y: 2026, m: 7, d: 2, minuti: 30 }); // ora legale
+});
+
+test('mercoledì pomeriggio: Nencini aperta fino alle 19:30', () => {
+  assert.deepEqual(statoFarmacia(per('nencini'), alle('2026-12-16', '17:34')), { tipo: 'aperta', testo: 'Aperta fino alle 19:30' });
+});
+
+test('mercoledì mattina Nencini è chiusa (mezza giornata) e riapre alle 16:00', () => {
+  assert.deepEqual(statoFarmacia(per('nencini'), alle('2026-12-16', '10:00')), { tipo: 'chiusa', testo: 'Chiusa · riapre alle 16:00' });
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-16', '10:00')).tipo, 'aperta'); // Asole chiude il sabato, non il mercoledì
+});
+
+test('pausa pranzo, sera e dopo la chiusura', () => {
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-16', '14:00')).testo, 'Chiusa · riapre alle 16:00');
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-16', '20:40')).testo, 'Chiusa · riapre domani alle 8:30');
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-16', '19:30')).tipo, 'chiusa', 'alle 19:30 precise ha già chiuso');
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-16', '08:30')).tipo, 'aperta');
+});
+
+test('sabato pomeriggio chiuso: riapre lunedì, saltando la domenica', () => {
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-19', '10:00')).tipo, 'aperta');
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-19', '17:00')).testo, 'Chiusa · riapre lunedì alle 8:30');
+});
+
+test('domenica e feste: nessuna farmacia è "aperta", solo quella di turno', () => {
+  for (const data of ['2026-12-20', '2026-12-25', '2026-12-08', '2026-04-06' /* lunedì dell'Angelo */, '2026-08-15']) {
+    assert.ok(eFestivo({ y: +data.slice(0, 4), m: +data.slice(5, 7), d: +data.slice(8) }), data);
+    assert.equal(statoFarmacia(per('asole'), alle(data, '11:00', data.startsWith('2026-12') ? '+01:00' : '+02:00')).tipo, 'festivo', data);
+  }
+  assert.ok(!eFestivo({ y: 2026, m: 12, d: 16 }));
+  assert.ok(!eFestivo({ y: 2026, m: 4, d: 7 }));
+});
+
+test('orario estivo da aprile a settembre', () => {
+  assert.equal(stagione({ m: 3 }), 'inverno'); assert.equal(stagione({ m: 4 }), 'estate'); assert.equal(stagione({ m: 9 }), 'estate'); assert.equal(stagione({ m: 10 }), 'inverno');
+  assert.equal(statoFarmacia(per('asole'), alle('2026-06-10', '19:45', '+02:00')).testo, 'Aperta fino alle 20:00');
+  assert.equal(statoFarmacia(per('asole'), alle('2026-06-10', '16:10', '+02:00')).testo, 'Chiusa · riapre alle 16:30');
+  assert.equal(testoOrari(per('asole'), alle('2026-12-16', '12:00')), '8:30–13:00 · 16:00–19:30');
+  assert.equal(testoOrari(per('asole'), alle('2026-06-10', '12:00', '+02:00')), '8:30–13:00 · 16:30–20:00');
+});
+
+test('ferie delle farmacie rurali', () => {
+  assert.deepEqual(statoFarmacia(per('lupo'), alle('2026-08-12', '10:00', '+02:00')), { tipo: 'ferie', testo: 'In ferie fino al 23/8' });
+  assert.equal(statoFarmacia(per('lupo'), alle('2026-08-24', '10:00', '+02:00')).tipo, 'aperta');
+  assert.equal(statoFarmacia(per('lupo'), alle('2026-08-22', '19:30', '+02:00')).testo, 'In ferie fino al 23/8');
+});
+
+test('Lilium: il sabato ha un orario diverso', () => {
+  assert.equal(statoFarmacia(per('lilium'), alle('2026-12-19', '09:00')).testo, 'Chiusa · riapre alle 9:30');
+  assert.equal(statoFarmacia(per('lilium'), alle('2026-12-19', '10:00')).testo, 'Aperta fino alle 13:00');
+});
+
+test('farmacie con dati incerti: mai "aperta" o "chiusa"', () => {
+  for (const id of ['dr-max-ponchielli', 'del-campo', 'toscanini']) assert.equal(statoFarmacia(per(id), alle('2026-12-16', '10:00')), null, id);
+  assert.equal(testoOrari(per('toscanini')), 'Orari da controllare');
+});
+
+test('fuori dall\'anno dei dati (2026) non si dice nulla', () => {
+  assert.equal(statoFarmacia(per('asole'), alle('2027-01-12', '10:00')), null);
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-31', '23:00')).tipo, 'chiusa'); // 31/12 è ancora 2026
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-31', '23:00')).testo, 'Chiusa'); // la prossima apertura è nel 2027: non si dice
+});
+
+test('chiusure scritte in italiano', () => {
+  assert.equal(testoChiusura(per('nencini')), 'Chiusa il mercoledì mattina');
+  assert.equal(testoChiusura(per('asole')), 'Chiusa il sabato pomeriggio');
+  assert.equal(testoChiusura(per('fiorillo')), 'Chiusa il giovedì pomeriggio');
+  assert.equal(testoChiusura(per('toscanini')), null);
+});
+
+test('filtri: zona, nome, via, frazione, accenti', () => {
+  assert.equal(filtraFarmacie(dati.farmacie, { zona: 'frazioni' }).length, 8);
+  assert.equal(filtraFarmacie(dati.farmacie, { zona: 'citta' }).length, 11);
+  assert.deepEqual(filtraFarmacie(dati.farmacie, { cerca: 'asole' }).map((f) => f.id), ['asole']);
+  assert.deepEqual(filtraFarmacie(dati.farmacie, { cerca: 'campoverde' }).map((f) => f.id), ['lupo']);
+  assert.ok(filtraFarmacie(dati.farmacie, { cerca: 'via carroceto' }).some((f) => f.id === 'gianni'));
+  assert.equal(filtraFarmacie(dati.farmacie, { cerca: 'zzz' }).length, 0);
+});
+
+test('gruppi: aperte, chiuse, incerte; e avviso "solo la farmacia di turno"', () => {
+  const pom = raggruppa(dati.farmacie, alle('2026-12-16', '17:34'));
+  assert.ok(pom.aperte.length >= 10);
+  assert.ok(pom.incerte.some(({ f }) => f.id === 'toscanini'));
+  assert.equal(soloTurno(dati.farmacie, alle('2026-12-16', '17:34')), null);
+  assert.equal(soloTurno(dati.farmacie, alle('2026-12-16', '20:40')), 'chiuse');
+  assert.equal(soloTurno(dati.farmacie, alle('2026-12-20', '11:00')), 'festivo');
+  assert.equal(soloTurno(dati.farmacie, alle('2027-01-12', '11:00')), null, 'fuori dall\'anno: nessun avviso');
+  const sera = raggruppa(dati.farmacie, alle('2026-12-16', '20:40'));
+  assert.equal(sera.aperte.length, 0);
+});

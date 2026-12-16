@@ -1,5 +1,5 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
-const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo' };
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie' };
 // testo: 'normale' | 'grande' | 'molto-grande'; contrastoAlto e tastiGrandi: Impostazioni > Testo e tasti
 const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false };
 
@@ -42,4 +42,10 @@ export const cache = {
 export const cacheMeteo = {
   leggi: () => leggi(CHIAVI.meteo, null),
   scrivi: (v) => scrivi(CHIAVI.meteo, v)
+};
+
+// Ultimo elenco delle farmacie visto (per l'uso senza rete)
+export const cacheFarmacie = {
+  leggi: () => leggi(CHIAVI.farmacie, null),
+  scrivi: (v) => scrivi(CHIAVI.farmacie, v)
 };

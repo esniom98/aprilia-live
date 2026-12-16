@@ -1,0 +1,130 @@
+// Farmacie di Aprilia: logica senza grafica (facile da provare con `node --test`).
+// Gli orari sono quelli ORDINARI del PDF di Federfarma Latina e Asl Latina. Meglio dire meno che dire una cosa sbagliata:
+// nei festivi, in ferie, fuori dall'anno dei dati o per le farmacie con dati incerti l'app NON dice "aperta".
+
+const FUSO = 'Europe/Rome';
+const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+
+/** Data e ora di Aprilia, qualunque sia il fuso del telefono. */
+export function adessoAprilia(quando = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+    .formatToParts(quando).filter((x) => x.type !== 'literal').map((x) => [x.type, Number(x.value)]));
+  return { y: p.year, m: p.month, d: p.day, minuti: p.hour * 60 + p.minute };
+}
+
+const giornoSettimana = ({ y, m, d }) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+const piuGiorni = ({ y, m, d }, n) => { const t = new Date(Date.UTC(y, m - 1, d + n)); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
+const mmdd = ({ m, d }) => `${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const aMinuti = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+const aOra = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
+
+// Pasqua (calcolo di Gauss/Meeus): serve per il lunedì dell'Angelo.
+function pasqua(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mese = Math.floor((h + l - 7 * m + 114) / 31), giorno = ((h + l - 7 * m + 114) % 31) + 1;
+  return { y, m: mese, d: giorno };
+}
+const FESTE_FISSE = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'];
+export function eFestivo(data) {
+  if (giornoSettimana(data) === 0) return true;
+  if (FESTE_FISSE.includes(mmdd(data))) return true;
+  const lunedi = piuGiorni(pasqua(data.y), 1);
+  return lunedi.m === data.m && lunedi.d === data.d;
+}
+
+export const stagione = (data) => (data.m >= 4 && data.m <= 9 ? 'estate' : 'inverno'); // dal PDF: aprile-settembre orario estivo
+
+function inFerie(f, data) {
+  const oggi = mmdd(data);
+  return (f.ferie ?? []).find(([da, a]) => oggi >= da && oggi <= a) ?? null;
+}
+
+/** Fasce di apertura (in minuti) di una farmacia in un giorno. Vuoto = chiusa; null = non lo sappiamo. */
+export function fasce(f, data, validoAnno) {
+  if (!f.orari || f.statoAffidabile === false || data.y !== validoAnno) return null;
+  if (eFestivo(data) || inFerie(f, data)) return [];
+  const gs = giornoSettimana(data);
+  let lista = (gs === 6 && f.sabato) || f.orari[stagione(data)];
+  lista = lista.map(([da, a]) => [aMinuti(da), aMinuti(a)]);
+  if (f.chiusura?.giorno === gs) {
+    lista = lista.filter(([da]) => (f.chiusura.parte === 'mattina' ? da >= 14 * 60 : da < 14 * 60));
+  }
+  return lista;
+}
+
+/**
+ * Stato di una farmacia adesso: { tipo: 'aperta' | 'chiusa' | 'festivo' | 'ferie', testo } oppure null se non siamo sicuri.
+ * Nei festivi c'è solo la farmacia di turno, che non conosciamo: per questo nessuna è mai "aperta" in un festivo.
+ */
+export function statoFarmacia(f, quando = new Date(), validoAnno = 2026) {
+  const ora = adessoAprilia(quando);
+  if (!f.orari || f.statoAffidabile === false || ora.y !== validoAnno) return null;
+  if (eFestivo(ora)) return { tipo: 'festivo', testo: 'Oggi festivo: aperta solo la farmacia di turno' };
+  const ferie = inFerie(f, ora);
+  if (ferie) return { tipo: 'ferie', testo: `In ferie fino al ${Number(ferie[1].slice(3))}/${Number(ferie[1].slice(0, 2))}` };
+  const oggi = fasce(f, ora, validoAnno) ?? [];
+  const dentro = oggi.find(([da, a]) => ora.minuti >= da && ora.minuti < a);
+  if (dentro) return { tipo: 'aperta', testo: `Aperta fino alle ${aOra(dentro[1])}` };
+  const dopo = oggi.find(([da]) => da > ora.minuti);
+  if (dopo) return { tipo: 'chiusa', testo: `Chiusa · riapre alle ${aOra(dopo[0])}` };
+  for (let i = 1; i <= 8; i++) { // prossima apertura: salta festivi, ferie e giorni senza orario
+    const giorno = piuGiorni(ora, i);
+    if (giorno.y !== validoAnno) return { tipo: 'chiusa', testo: 'Chiusa' };
+    const lista = fasce(f, giorno, validoAnno);
+    if (lista?.length) return { tipo: 'chiusa', testo: `Chiusa · riapre ${i === 1 ? 'domani' : GIORNI[giornoSettimana(giorno)]} alle ${aOra(lista[0][0])}` };
+  }
+  return { tipo: 'chiusa', testo: 'Chiusa' };
+}
+
+/** Riga di orari per la scheda, nella stagione di oggi: "8:30–13:00 · 16:00–19:30". */
+export function testoOrari(f, quando = new Date()) {
+  if (!f.orari) return 'Orari da controllare';
+  const ora = adessoAprilia(quando);
+  return f.orari[stagione(ora)].map(([da, a]) => `${aOra(aMinuti(da))}–${aOra(aMinuti(a))}`).join(' · ');
+}
+
+const NOMI_GIORNO = { 1: 'lunedì', 3: 'mercoledì', 4: 'giovedì', 6: 'sabato' };
+export function testoChiusura(f) {
+  if (!f.chiusura) return null;
+  return `Chiusa il ${NOMI_GIORNO[f.chiusura.giorno] ?? GIORNI[f.chiusura.giorno]} ${f.chiusura.parte}`;
+}
+
+const senzaAccenti = (t = '') => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+/** Filtra per zona (tutte / citta / frazioni) e per testo (nome, via, frazione). */
+export function filtraFarmacie(elenco, { zona = 'tutte', cerca = '' } = {}) {
+  const parole = senzaAccenti(cerca).split(/\s+/).filter(Boolean);
+  return elenco.filter((f) => (zona === 'tutte' || f.zona === zona)
+    && parole.every((p) => senzaAccenti(`${f.nome} ${f.indirizzo ?? ''} ${f.localita ?? ''}`).includes(p)));
+}
+
+/** Gruppi per la lista: aperte adesso, chiuse adesso, e quelle di cui non siamo sicuri (in ordine alfabetico dentro ogni gruppo). */
+export function raggruppa(elenco, quando = new Date(), validoAnno = 2026) {
+  const g = { aperte: [], chiuse: [], incerte: [] };
+  const alfabetico = [...elenco].sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
+  for (const f of alfabetico) {
+    const stato = statoFarmacia(f, quando, validoAnno);
+    (!stato ? g.incerte : stato.tipo === 'aperta' ? g.aperte : g.chiuse).push({ f, stato });
+  }
+  return g;
+}
+
+/** Tutte le farmacie con orario sono chiuse (sera, festivo): si avvisa che resta solo quella di turno. */
+export function soloTurno(elenco, quando = new Date(), validoAnno = 2026) {
+  const conStato = elenco.map((f) => statoFarmacia(f, quando, validoAnno)).filter(Boolean);
+  if (!conStato.length) return null;
+  if (conStato.some((s) => s.tipo === 'aperta')) return null;
+  return conStato.every((s) => s.tipo === 'festivo') ? 'festivo' : 'chiuse';
+}
+
+/** Collegamenti: chiama (solo con numero confermato) e mappe (solo con indirizzo sicuro). */
+export function linkChiama(f) { return /^\d{6,12}$/.test(f.telefono ?? '') ? `tel:${f.telefono}` : null; }
+export function linkMappa(f) {
+  if (!f.indirizzoSicuro || !f.indirizzo) return null;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${f.indirizzo}, Aprilia LT`)}`;
+}
+/** Numero per la scheda: "06 9201 2035" non si spezza; si mostra come lo scrive la farmacia. */
+export const numeroLeggibile = (t) => (/^06\d{6,8}$/.test(t ?? '') ? `${t.slice(0, 2)} ${t.slice(2)}` : t);
+
+export function farmacieValide(dati) { return Array.isArray(dati?.farmacie) && dati.farmacie.length > 0 && dati.farmacie.every((f) => f.id && f.nome); }
