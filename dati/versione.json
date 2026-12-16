@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.33",
+  "versione": "0.1.34",
   "obbligatoria": false,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "Novità: il meteo di Aprilia sotto il titolo, la pagina «Aprilia oggi» e il nuovo tasto «Farmacie» con orari, chiamata e mappa.",
+  "messaggio": "Novità: tasti meteo e Farmacie più chiari sotto il titolo, con la parola del tempo e «Orari e di turno».",
   "apk": null
 }
