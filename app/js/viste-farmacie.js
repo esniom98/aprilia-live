@@ -107,7 +107,7 @@ export function vistaFarmacie(ctx) {
     barra,
     !turni.length && tastoLinkTurno(ctx),
     lista,
-    h('p', { class: 'nota' }, 'Orari e turni possono cambiare: se è urgente chiama prima. In emergenza 112.',
-      turni.length > 0 && [' Turno: ', h('button', { type: 'button', class: 'nota-link', onclick: () => ctx.apri({ link: (ctx.turno?.fonte?.link) ?? PAGINA_TURNO }) }, `${ctx.turno?.fonte?.nome ?? 'farmaciediturno.org'}`), '.'])
+    h('p', { class: 'nota' }, 'Orari e turni possono cambiare: se è urgente chiama prima.'),
+    h('p', { class: 'nota' }, 'In emergenza 112.', turni.length > 0 && [h('br'), 'Turno: ', h('button', { type: 'button', class: 'nota-link', onclick: () => ctx.apri({ link: (ctx.turno?.fonte?.link) ?? PAGINA_TURNO }) }, `${ctx.turno?.fonte?.nome ?? 'farmaciediturno.org'}`), '.'])
   ].filter(Boolean);
 }

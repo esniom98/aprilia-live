@@ -212,7 +212,7 @@ function mostraAvviso(testo, durataMs = 2200) {
 function aggiornaStato() {
   const box = $('stato-agg');
   const ora = ctx.dati.aggiornato ? oraAggiornamento(ctx.dati.aggiornato) : '';
-  box.hidden = !ora;
+  box.hidden = !ora || ctx.vista === 'farmacie'; // nella pagina Farmacie l'orario di aggiornamento delle notizie non serve
   $('ora-agg').textContent = ora;
   // se i dati sono vecchi (oltre 45 minuti) il pallino diventa grigio e lo dice
   const fermo = datiFermi(ctx.dati.aggiornato);
