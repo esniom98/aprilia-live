@@ -15,7 +15,7 @@
    "categoria": "eventi",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Il Comitato di Quartiere Fossignano invita la cittadinanza a\"; indizi deboli: \"presepe\" nel titolo (2 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "2374212af1d2",
@@ -35,7 +35,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito (6 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "1ff62a527cc8",
