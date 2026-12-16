@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "ded9f599c35f",
+   "titolo": "Accoltellamento di Halloween : Il quinto arrestato è di Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVU1sVFFfdERhbUdqVVZZZlNKSmNxRzV4TDV5WHV4MjZoaUJMX3RETU02QWRjY3V4dHpkZGpfa0xvb1dyRzhXb0FXTWkxVXRWSDVmUVM4WGJTdUFCdGFTWlpMS1ZScDN3a1dZZTIwTFJZSkJIZVA1WnFQcFpEbFB2OWFJWXZtcGxjTUVZb3l3?oc=5",
+   "immagine": null,
+   "data": "2026-12-16T07:43:09.000Z",
+   "sezioniSito": [],
+   "fonteNome": "news-24.it",
+   "fonteUrl": "https://www.news-24.it",
+   "fonte": "news-24.it",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "d4d8552f628a",
    "titolo": "Aprilia - A Fossignano domenica si benedice il Presepe 2026",
    "sottotitolo": "L'appuntamento è fissato per domenica 20 dicembre 2026, alle ore 16:00, presso la sede Frangipane, in via Fossignano 65, ad Aprilia.",
