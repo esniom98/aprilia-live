@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "e3d53df8e672",
+   "titolo": "APRILIA: Cagnolino trovato senza una zampa, parte la raccolta fondi",
+   "sottotitolo": "Aprilia – Cagnolino intrappolato perde una zampa. Parte raccolta fondi per le cure veterinarie. Ad Aprilia...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-cagnolino-trovato-senza-una-zampa-parte-la-raccolta-fondi/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2020/01/Occhioni-dolci-di-un-cane.jpg",
+   "data": "2026-12-16T13:16:51.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"raccolta fondi\" nel titolo, \"raccolta fondi\" nel sottotitolo (3 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "23d258e8017b",
    "titolo": "Aprilia, il presepe tutto l’anno nel quartiere Don Angelo Zanardo",
    "sottotitolo": "Le statuine e l’ambientazione sono opera di Fabiana Brigido, con la collaborazione del Comitato di Quartiere L'articolo Aprilia, il presepe tutto l’anno nel quartiere Don Angelo…",
@@ -233,6 +250,23 @@
    "categoriaMotivo": "\"orari\" nel titolo, \"orari\" nel sottotitolo (3 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
+  },
+  {
+   "id": "fba955f13607",
+   "titolo": "Tabellino partita Campus Aprilia vs Futsal Altipiani Calcio a 5",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZzBhSmZBODFrY1BObzc3WHlTUF9mN0xpU2gwT0pjaG91WXphVjZPVGlNdHY2RGNpeVMyTGxBNXFEckRUcUdMTzRPSGRoX1E3Y2JMbDA5VlEtLWxLZklrdWk5Q3NxVVR0WWtnV044WmZ4V0cyYTF6ek1oVjlickt2Qy0yZVBGUm0xaEJEUXJRQXZnTzQwcm9DeGxKQUNubjdWQzVpSXZzamJLV1pzNFNpOWYxUHlXWC1MZmsxdw?oc=5",
+   "immagine": null,
+   "data": "2026-12-16T08:14:19.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Tuttocampo",
+   "fonteUrl": "https://www.tuttocampo.it",
+   "fonte": "Tuttocampo",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"calcio\" nel titolo, \"partita\" nel titolo, \"tabellino\" nel titolo, \"calcio a 5\" nel titolo, \"futsal\" nel titolo (30 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "ded9f599c35f",
