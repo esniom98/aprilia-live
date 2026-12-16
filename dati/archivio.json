@@ -20,7 +20,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"sanzion\" nel sottotitolo (18 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "f0295ab25473",
