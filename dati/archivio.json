@@ -1,6 +1,30 @@
 {
  "articoli": [
   {
+   "id": "01839b044e6b",
+   "titolo": "Aprilia, conti comunali in rosso: anticipazione per pagare gli stipendi",
+   "sottotitolo": "Il Comune chiede alla tesoreria una cifra significativa che riaccende l'attenzione sulla liquidità e sulla situazione finanziaria dell'Ente L'articolo Aprilia, conti comunali in…",
+   "link": "https://www.latinanews.eu/aprilia-conti-comunali-in-rosso-anticipazione-per-pagare-gli-stipendi/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/07/APRILIA_COMUNE-e1784133374674.jpeg",
+   "data": "2026-12-16T18:36:55.000Z",
+   "sezioniSito": [
+    "attualità",
+    "30",
+    "anticipazione",
+    "aprilia",
+    "comune",
+    "liquidità",
+    "milioni",
+    "stipendi"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineProvata": true
+  },
+  {
    "id": "5b778982a947",
    "titolo": "Aprilia, il 20 dicembre a Fossignano la benedizione del presepe",
    "sottotitolo": "",
@@ -15,7 +39,7 @@
    "categoria": "eventi",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Il Comitato di Quartiere Fossignano invita la cittadinanza a\"; indizi deboli: \"presepe\" nel titolo (2 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "2374212af1d2",
