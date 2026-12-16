@@ -150,7 +150,7 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"festival\" nel titolo, \"sul palco\" nel titolo, \"palco\" nel titolo, \"teatro\" nel titolo (16 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "502b865c07d1",
@@ -187,7 +187,7 @@
    "categoria": "salute",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"ospedale\" nel titolo (6 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "25b016460292",
@@ -407,7 +407,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo (18 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "97a67f671707",
@@ -876,7 +876,7 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"canta\" nel titolo, \"teatro\" nel titolo (4 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "bd7f7d5a7a97",
@@ -1360,7 +1360,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"dissequestr\" nel titolo (2 punti, nessuna parola forte)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "e22f23649b47",
