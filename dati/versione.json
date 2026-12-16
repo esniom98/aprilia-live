@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.38",
+  "versione": "0.1.39",
   "obbligatoria": false,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "Novità: nelle Farmacie la ricerca è sempre visibile, c'è la freccia per tornare indietro, la croce verde con il serpente e i pallini verdi/rossi per aperte e chiuse.",
+  "messaggio": "Novità nelle Farmacie: tasto «Vicino a me» che apre Google Maps, Indietro azzera la ricerca e il bordo della ricerca è più chiaro.",
   "apk": null
 }
