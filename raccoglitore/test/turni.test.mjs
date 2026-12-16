@@ -33,6 +33,22 @@ test('si rilegge la pagina solo se serve', () => {
   const adesso = Date.parse('2026-12-16T12:00:00Z');
   assert.equal(serveAggiornare(null, '2026-12-16', adesso), true);
   assert.equal(serveAggiornare({ data: '2026-12-15', controllato: '2026-12-16T11:59:00Z' }, '2026-12-16', adesso), true);
-  assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T11:00:00Z' }, '2026-12-16', adesso), false);
-  assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T08:00:00Z' }, '2026-12-16', adesso), true);
+  assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T11:00:00Z', domani: null }, '2026-12-16', adesso), false);
+  assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T08:00:00Z', domani: null }, '2026-12-16', adesso), true);
+  assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T11:59:00Z' }, '2026-12-16', adesso), true, 'file senza "domani": si rilegge una volta');
+});
+
+test('la pagina di domani si legge e finisce in "domani"', () => {
+  const domani = html5.replace('di oggi 16/12/2026', 'di domani 17/12/2026');
+  assert.equal(leggiTurni(domani).data, '2026-12-17');
+  const t = costruisciTurno(html5, '2026-12-16', new Date('2026-12-16T17:00:00Z'), domani);
+  assert.equal(t.domani.data, '2026-12-17');
+  assert.ok(t.domani.turni.length > 0);
+  assert.equal(costruisciTurno(html5, '2026-12-16', new Date(), null).domani, null, 'senza pagina di domani: null');
+  assert.equal(costruisciTurno(html5, '2026-12-16', new Date(), html5).domani, null, 'una pagina con la data sbagliata non vale come domani');
+});
+
+test('legge anche "Turno*:" con l\'asterisco e gli spazi &nbsp;', () => {
+  const v = html5.replace(/Turno:/g, 'Turno*:').replace('8:30 fino a domani', '0:00-13:00&nbsp;&nbsp;&nbsp;15:00-19:30');
+  assert.equal(leggiTurni(v).turni[0].turno, '0:00-13:00 15:00-19:30');
 });

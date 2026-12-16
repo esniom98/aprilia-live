@@ -121,18 +121,42 @@ export const numeroLeggibile = (t) => (/^06\d{6,8}$/.test(t ?? '') ? `${t.slice(
 
 export function farmacieValide(dati) { return Array.isArray(dati?.farmacie) && dati.farmacie.length > 0 && dati.farmacie.every((f) => f.id && f.nome); }
 
-/** Farmacia di turno di oggi (dati/turno.json, letto dal raccoglitore): vale solo se la data del file è quella di oggi ad Aprilia. */
-export function turnoDiOggi(turno, elenco, quando = new Date()) {
-  if (!Array.isArray(turno?.turni) || !turno.turni.length) return [];
-  const a = adessoAprilia(quando);
-  const oggi = `${a.y}-${String(a.m).padStart(2, '0')}-${String(a.d).padStart(2, '0')}`;
-  if (turno.data !== oggi) return [];
-  return turno.turni.filter((t) => typeof t.nome === 'string' && t.nome).map((t) => ({
-    nome: t.nome, turno: String(t.turno ?? ''), f: elenco.find((x) => x.id === t.id) ?? null
-  }));
+/** Orario di un turno in parole semplici: "8:30-24:00" -> "dalle 8:30 a mezzanotte"; "0:00-13:00 15:00-19:30" -> "fino alle 13:00 e dalle 15:00 alle 19:30". */
+export function orarioTurno(t) {
+  const testo = String(t ?? '').trim();
+  const m = /^(\d{1,2}:\d{2})\s+fino\s+a\s+domani$/i.exec(testo);
+  if (m) return `dalle ${m[1]}, tutta la notte`;
+  const fasce = testo.split(/\s+(?:e\s+)?/).map((x) => /^(\d{1,2}:\d{2})-(\d{1,2}:\d{2})$/.exec(x));
+  if (!fasce.length || fasce.some((x) => !x)) return '';
+  // la prima fascia in parole, le altre in forma breve ("fino alle 13:00 e 15:00–19:30")
+  return fasce.map(([, da, a], i) => (a === '24:00' ? `dalle ${da} a mezzanotte` : da === '0:00' ? `fino alle ${a}` : i ? `${da}–${a}` : `dalle ${da} alle ${a}`)).join(' e ');
 }
-/** "8:30 fino a domani" -> "da 8:30 a domani" (frase breve per la striscia verde). */
-export function testoTurno(t) {
-  const m = /^(\d{1,2}:\d{2})\s+fino\s+(.+)$/i.exec(t ?? '');
-  return m ? `da ${m[1]} a ${m[2].replace(/^a\s+/i, '')}` : 'oggi';
+
+const eNotte = (t) => /fino\s+a\s+domani/i.test(t ?? '');
+const daiTurni = (lista, elenco) => (Array.isArray(lista) ? lista : []).filter((t) => typeof t.nome === 'string' && t.nome)
+  .map((t) => ({ nome: t.nome, turno: String(t.turno ?? ''), f: elenco.find((x) => x.id === t.id) ?? null }));
+const FINE_NOTTE = 8 * 60 + 30; // il turno della notte finisce alle 8:30 (da confermare sul sito: vedi PROGETTO.md)
+
+/** Farmacia di turno adesso e quella successiva (dati/turno.json, letto dal raccoglitore).
+ *  Oggi: la farmacia di oggi e, sotto, quella di domani. Dopo la mezzanotte e fino alle 8:30 resta quella della notte (file di ieri), con sotto quella di oggi.
+ *  Dati troppo vecchi o di un altro giorno: niente (la striscia sparisce, meglio che mostrare la farmacia sbagliata).
+ *  Risultato: { ora: [{ nome, turno, f }], titolo, domani: [{ nome, turno, f }], etichettaDomani } */
+export function turniAdesso(turno, elenco, quando = new Date()) {
+  const vuoto = { ora: [], titolo: '', domani: [], etichettaDomani: 'Domani' };
+  if (!Array.isArray(turno?.turni) || !turno.turni.length) return vuoto;
+  const a = adessoAprilia(quando);
+  const fmt = (d) => `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
+  const oggi = fmt(a), ieri = fmt(piuGiorni(a, -1)), domani = fmt(piuGiorni(a, 1));
+  const successivo = (giorno) => (turno.domani?.data === giorno ? daiTurni(turno.domani.turni, elenco) : []);
+  if (turno.data === oggi) {
+    const ora = daiTurni(turno.turni, elenco);
+    const t = ora.length === 1 && eNotte(ora[0].turno) ? 'OGGI E STANOTTE' : `OGGI${orarioTurno(ora[0]?.turno) ? `, ${orarioTurno(ora[0].turno).toUpperCase()}` : ''}`;
+    return { ora, titolo: t, domani: successivo(domani), etichettaDomani: 'Domani' };
+  }
+  if (turno.data === ieri && a.minuti < FINE_NOTTE) {
+    const ora = daiTurni(turno.turni, elenco).filter((t) => eNotte(t.turno));
+    if (!ora.length) return vuoto;
+    return { ora, titolo: `STANOTTE, FINO ALLE ${aOra(FINE_NOTTE)}`, domani: successivo(oggi), etichettaDomani: 'Oggi' };
+  }
+  return vuoto;
 }
