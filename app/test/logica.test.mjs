@@ -38,6 +38,8 @@ test('scelta storie: categoria, altri comuni, ricerca senza accenti', () => {
   assert.deepEqual(scegliStorie(storie, { ricerca: 'weekend FESTA' }).map((s) => s.id), ['3']);
   assert.deepEqual(scegliStorie(storie, { ricerca: 'pontina ferito' }).map((s) => s.id), ['1']);
   assert.deepEqual(scegliStorie(storie, { ricerca: 'inesistente' }), []);
+  // notizia senza sottotitolo: la parola "undefined" non deve trovarla
+  assert.deepEqual(scegliStorie([{ id: '9', titolo: 'Senza sottotitolo', categoria: 'eventi' }], { ricerca: 'undefined' }), []);
 });
 
 test('ordine delle schede: preferite prima, niente categorie vuote', () => {

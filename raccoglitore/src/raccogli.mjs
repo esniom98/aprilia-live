@@ -62,6 +62,12 @@ async function candidati(fetchFn, sito) {
   } catch { /* home non leggibile: si provano comunque gli altri */ }
   const base = new URL(sito.sito).origin;
   lista.push(`${base}/feed/`, `${base}/rss/`, `${base}/rss.xml`, `${base}/index.xml`);
+  // ultima prova: lo stesso feed con e senza "www." (es. certificato del sito valido solo per uno dei due indirizzi)
+  try {
+    const f = new URL(sito.feed);
+    f.hostname = f.hostname.startsWith('www.') ? f.hostname.slice(4) : `www.${f.hostname}`;
+    lista.push(f.href);
+  } catch { /* indirizzo del feed non valido */ }
   return [...new Set(lista)];
 }
 
@@ -142,12 +148,22 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const esclusiGoogle = new Set(((await leggiJson(path.join(cfg, 'siti.json'), [])).find((s) => s.tipo === 'googlenews')?.escludiDomini ?? []).map((d) => d.toLowerCase()));
   const archivio = new Map(archivioPrec.articoli.filter((a) => !spenti.has(a.fonteId) && !(a.fonteUrl && esclusiGoogle.has(dominioDi(a.fonteUrl)))).map((a) => [a.id, a]));
   const stato = { aggiornato: new Date(adesso).toISOString(), siti: {} };
+  // Google Notizie salta le testate che leggiamo già direttamente, ma solo se la lettura diretta funziona:
+  // una testata che non si legge da più di ORE_SENZA_LETTURA ore (o mai) arriva almeno da Google Notizie
+  // (prima La Voce di Aprilia, Latina Oggi e Il Corriere di Latina non arrivavano né dal sito né da Google).
+  const ORE_SENZA_LETTURA = 6;
+  const siLegge = (s) => {
+    const st = stato.siti[s.id] ?? statoPrec.siti?.[s.id];
+    if (st?.ok) return true;
+    const ultimo = new Date(statoPrec.siti?.[s.id]?.ultimoSuccesso ?? 0).getTime();
+    return adesso - ultimo <= ORE_SENZA_LETTURA * 3600e3;
+  };
   const luoghi = [...(rilevanzaCfg?.luogo?.citta ?? []), ...(rilevanzaCfg?.luogo?.altriComuni ?? []), ...(rilevanzaCfg?.luogo?.comuniInizioTitolo ?? [])];
 
   for (const sito of siti) {
     const prec = statoPrec.siti[sito.id] ?? {};
     try {
-      const letto = sito.tipo === 'googlenews' ? await leggiGoogleNotizie(fetchFn, sito, siti.filter((s) => s.tipo !== 'googlenews')) : await leggiSito(fetchFn, sito);
+      const letto = sito.tipo === 'googlenews' ? await leggiGoogleNotizie(fetchFn, sito, siti.filter((s) => s.tipo !== 'googlenews' && siLegge(s))) : await leggiSito(fetchFn, sito);
       // "APRILIA | titolo" (Mondoreale) diventa "Aprilia, titolo"; "RUNNING | titolo" diventa "titolo"
       let notizie = letto.notizie.map((n) => ({ ...n, titolo: pulisciPrefissoTitolo(n.titolo, luoghi) }));
       // soloAprilia: true o "provincia" = giornale locale; "nazionale" = serve anche la conferma del luogo
@@ -171,7 +187,10 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   }
 
   // tiene solo gli ultimi giorni (e scarta date strane nel futuro)
-  const limite = adesso - ranking.giorniArchivio * GIORNO;
+  // valori di riserva: senza questi numeri in ranking.json l'archivio si svuoterebbe tutto
+  const giorniArchivio = ranking.giorniArchivio ?? 30;
+  const giorniInFeed = ranking.giorniInFeed ?? 7;
+  const limite = adesso - giorniArchivio * GIORNO;
   const articoli = [...archivio.values()]
     .filter((a) => new Date(a.data).getTime() >= limite && new Date(a.data).getTime() <= adesso + 6 * 3600e3)
     // solo notizie con luogo principale Aprilia (vale anche per l'archivio già presente: si ripulisce da solo).
@@ -194,7 +213,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   await trovaOriginaliGoogle(articoli, { fetchFn, adesso }).catch(() => null);
   await controllaFoto(articoli, { fetchFn, adesso }).catch(() => null);
   await trovaFotoMancanti(articoli, { fetchFn, adesso }).catch(() => null);
-  const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - ranking.giorniInFeed * GIORNO);
+  const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - giorniInFeed * GIORNO);
   // prima della pubblicazione ogni storia passa dal controllo delle categorie (src/coerenza.mjs):
   // quelle con indizi troppo deboli vanno in Annunci utili e finiscono in stato.json → categorieDubbie
   const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg, categorie);

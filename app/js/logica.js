@@ -42,7 +42,7 @@ export function scegliStorie(storie, { categoria = 'top', nascondiAltriComuni = 
     if (nascondiAltriComuni && s.localita === 'altro') return false;
     if (categoria !== 'top' && s.categoria !== categoria) return false;
     if (parole.length) {
-      const testo = senzaAccenti(`${s.titolo} ${s.sottotitolo}`);
+      const testo = senzaAccenti(`${s.titolo ?? ''} ${s.sottotitolo ?? ''}`);
       if (!parole.every((p) => testo.includes(p))) return false;
     }
     return true;

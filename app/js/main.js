@@ -123,6 +123,9 @@ function anteprimaCategoria(categoria) {
 }
 
 function disegna(pezzi) {
+  // la categoria aperta non ha più notizie (es. dopo un aggiornamento): si torna a Top PRIMA di disegnare la lista,
+  // altrimenti si vedeva "Nessuna notizia per ora" con la scheda Top accesa
+  if (ctx.vista === 'home' && !pezzi && !schedeAttuali().includes(ctx.categoria)) ctx.categoria = 'top';
   const vista = { home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni }[ctx.vista];
   const posizione = contenuto.scrollTop;
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));

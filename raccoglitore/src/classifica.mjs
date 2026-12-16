@@ -38,10 +38,14 @@ function scegliPrincipale(articoli) {
 // Così l'elenco delle fonti non ripete lo stesso sito e la ripubblicazione non fa sembrare nuova la notizia.
 export function unoPerFonte(articoli) {
   const scelti = new Map();
+  const linkVisti = new Set();
   // a parità di testata vince l'articolo ammesso davvero su quello "soloFonte"
   for (const a of [...articoli].sort((x, y) => (x.soloFonte ? 1 : 0) - (y.soloFonte ? 1 : 0) || migliorePrima(x, y))) {
     const chiave = (a.fonte ?? '').trim().toLowerCase();
-    if (!scelti.has(chiave)) scelti.set(chiave, a);
+    // lo stesso articolo (stesso indirizzo) arrivato due volte, anche con un nome di testata un po' diverso: conta una volta
+    if (scelti.has(chiave) || linkVisti.has(a.link)) continue;
+    scelti.set(chiave, a);
+    linkVisti.add(a.link);
   }
   return articoli.filter((a) => [...scelti.values()].includes(a));
 }

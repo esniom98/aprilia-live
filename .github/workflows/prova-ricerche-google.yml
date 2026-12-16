@@ -9,9 +9,6 @@ on:
       ricerche:
         description: "Ricerche da provare, separate da |"
         default: "Aprilia|notizie Aprilia|news Aprilia"
-  push:
-    branches: ['claude/project-thread-8qhbr7']
-    paths: ['.github/workflows/prova-ricerche-google.yml']
 
 permissions:
   contents: read

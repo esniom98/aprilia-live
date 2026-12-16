@@ -5,9 +5,6 @@ name: Controlla testate nuove
 # Non cambia nessun file.
 on:
   workflow_dispatch: {}
-  push:
-    branches: ['claude/project-thread-8qhbr7']
-    paths: ['.github/workflows/controlla-testate.yml']
 
 permissions:
   contents: read

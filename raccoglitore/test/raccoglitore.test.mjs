@@ -35,6 +35,26 @@ test('robots.txt', () => {
   assert.equal(vietato('User-agent: altro\nDisallow: /', '/feed/'), false);
 });
 
+test('robots.txt: regole standard (gruppi con più User-agent, Allow più preciso, * e $)', () => {
+  // prima un "Allow: /feed/" cancellava "Disallow: /" e si poteva leggere tutto il sito
+  const soloFeed = 'User-agent: *\nDisallow: /\nAllow: /feed/';
+  assert.equal(vietato(soloFeed, '/feed/'), false);
+  assert.equal(vietato(soloFeed, '/cronaca/articolo-1/'), true);
+  // prima il secondo "User-agent" faceva dimenticare il "*" dello stesso gruppo
+  assert.equal(vietato('User-agent: *\nUser-agent: Googlebot\nDisallow: /', '/feed/'), true);
+  // Allow più lungo vince, Disallow più lungo vince
+  assert.equal(vietato('User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php', '/wp-admin/x'), true);
+  assert.equal(vietato('User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php', '/wp-admin/admin-ajax.php'), false);
+  // * e $
+  assert.equal(vietato('User-agent: *\nDisallow: /*?s=', '/?s=sindaco&feed=rss2'), true);
+  assert.equal(vietato('User-agent: *\nDisallow: /*.pdf$', '/doc.pdf'), true);
+  assert.equal(vietato('User-agent: *\nDisallow: /*.pdf$', '/doc.pdf.html'), false);
+  // un gruppo scritto per noi vale al posto di quello per tutti
+  assert.equal(vietato('User-agent: *\nDisallow: /\n\nUser-agent: AprilialiveBot\nAllow: /', '/feed/'), false);
+  // "Disallow:" vuoto = tutto permesso
+  assert.equal(vietato('User-agent: *\nDisallow:', '/feed/'), false);
+});
+
 async function prova(extra = {}) {
   const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
   await mkdir(path.join(radice, 'dati'), { recursive: true });
@@ -361,4 +381,42 @@ test('Google Notizie: le testate in "escludiDomini" non entrano e quelle già in
   assert.ok(archivio.articoli.every((a) => !/comune\.aprilia/.test(a.fonteUrl)), 'nessuna notizia del Comune');
   assert.ok(archivio.articoli.some((a) => a.fonte === 'LatinaNews'));
   await rm(radice, { recursive: true, force: true });
+});
+
+test('stesso articolo arrivato due volte (due voci di Google Notizie con lo stesso link vero): una storia sola, una fonte sola', async () => {
+  const { costruisciStorie } = await import('../src/classifica.mjs');
+  const ranking = JSON.parse(await readFile(path.join(radiceVera, 'dati', 'config', 'ranking.json'), 'utf8'));
+  const link = 'https://giornale.test/cronaca/123/incendio-aprilia/';
+  const art = (id, fonte, titolo, ore) => ({ id, titolo, sottotitolo: '', link, fonte, fonteId: 'googlenews', data: new Date(ADESSO - ore * 3600e3).toISOString(), categoria: 'cronaca', categoriaCertezza: 'parole' });
+  const storie = costruisciStorie([
+    art('g1', 'Il Giornale', 'Aprilia, incendio in un capannone a Campoverde', 3),
+    // stesso articolo, titolo ripreso in modo diverso da Google e nome della testata con un'aggiunta
+    art('g2', 'Il Giornale - IlGiornale', 'Incendio nella notte, a fuoco un deposito', 2)
+  ], {}, ranking, ADESSO);
+  assert.equal(storie.length, 1);
+  assert.equal(storie[0].altreFonti.length, 0);
+});
+
+test('Google Notizie porta le testate che non riusciamo a leggere direttamente (e salta quelle che leggiamo)', async () => {
+  const { writeFile } = await import('node:fs/promises');
+  const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
+  await mkdir(path.join(radice, 'dati'), { recursive: true });
+  await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
+  await writeFile(path.join(radice, 'dati', 'config', 'siti.json'), JSON.stringify([
+    { id: 'buono', nome: 'Buono', sito: 'https://buono.test', feed: 'https://buono.test/feed/', soloAprilia: false, ambito: 'aprilia', attivo: true },
+    { id: 'rotto', nome: 'Rotto', sito: 'https://rotto.test', feed: 'https://rotto.test/feed/', soloAprilia: false, ambito: 'aprilia', attivo: true },
+    { id: 'googlenews', nome: 'Google Notizie', sito: 'https://news.google.com', tipo: 'googlenews', ricerche: ['Aprilia'], soloAprilia: 'provincia', ambito: 'provincia', attivo: true }
+  ]));
+  const voce = (n, dominio) => `<item><title>Aprilia, notizia ${n} - ${dominio}</title><link>https://news.google.com/rss/articles/${n}</link><pubDate>${new Date(ADESSO - 3600e3).toUTCString()}</pubDate><source url="https://${dominio}">${dominio}</source></item>`;
+  const google = `<rss><channel>${voce('uno', 'buono.test')}${voce('due', 'rotto.test')}</channel></rss>`;
+  const fetchFn = async (url) => {
+    if (url === 'https://buono.test/feed/') return { ok: true, status: 200, text: async () => fix('a.xml') };
+    if (url.startsWith('https://news.google.com/rss/search')) return { ok: true, status: 200, text: async () => google };
+    return { ok: false, status: 404, text: async () => '' };
+  };
+  await esegui({ radice, fetchFn, adesso: ADESSO });
+  const { articoli } = JSON.parse(await readFile(path.join(radice, 'dati', 'archivio.json'), 'utf8'));
+  const daGoogle = articoli.filter((a) => a.fonteId === 'googlenews').map((a) => a.fonteUrl);
+  assert.deepEqual(daGoogle, ['https://rotto.test']);
+  await rm(radice, { recursive: true });
 });

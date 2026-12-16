@@ -81,8 +81,10 @@ export function raggruppa(articoli, cfg) {
     let scelta = null;
     let migliore = 0;
     for (const s of storie) {
+      // stesso indirizzo = stesso articolo (es. due voci di Google Notizie che portano allo stesso articolo vero):
+      // va nella stessa storia, mai in una storia nuova (prima diventava un doppione nell'app)
+      if (s.articoli.some((x) => x.link === art.link)) { scelta = s; break; }
       if (Math.abs(t - s.ultimaData) > finestra) continue;
-      if (s.articoli.some((x) => x.link === art.link)) continue;
       const sim = Math.max(...s.articoli.map((x) => somiglianza(art, x)));
       if (sim >= sogliaSimilarita && sim > migliore) { migliore = sim; scelta = s; }
     }
