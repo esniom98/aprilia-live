@@ -198,7 +198,6 @@ function vaiAllaHomeTop() {
   $('schede').scrollLeft = 0;
 }
 document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => (b.dataset.vista === 'home' ? vaiAllaHomeTop() : vai(b.dataset.vista))));
-$('btn-cerca').addEventListener('click', () => vai('cerca'));
 // Toccando "Aprilia Live" si torna alla Home, scheda Top, in cima alla lista
 $('logo').addEventListener('click', vaiAllaHomeTop);
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applicaTema);
