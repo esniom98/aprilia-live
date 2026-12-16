@@ -107,8 +107,7 @@ export function vistaFarmacie(ctx) {
     barra,
     !turni.length && tastoLinkTurno(ctx),
     lista,
-    h('p', { class: 'nota' }, 'Orari ordinari (Federfarma Latina e Asl Latina): festivi, turni e ferie possono cambiare, se è urgente chiama prima. In emergenza chiama il 112.'),
-    turni.length > 0 && h('p', { class: 'nota' }, 'Chi è di turno: fonte ', h('button', { type: 'button', class: 'nota-link', onclick: () => ctx.apri({ link: (ctx.turno?.fonte?.link) ?? PAGINA_TURNO }) }, `${ctx.turno?.fonte?.nome ?? 'farmaciediturno.org'} ›`), ', letta ogni poche ore: può non essere aggiornata, se è urgente chiama prima.'),
-    h('p', { class: 'nota' }, `Dati controllati il ${dati.controllato?.split('-').reverse().join('/') ?? ''}.`)
+    h('p', { class: 'nota' }, 'Orari e turni possono cambiare: se è urgente chiama prima. In emergenza 112.',
+      turni.length > 0 && [' Turno: ', h('button', { type: 'button', class: 'nota-link', onclick: () => ctx.apri({ link: (ctx.turno?.fonte?.link) ?? PAGINA_TURNO }) }, `${ctx.turno?.fonte?.nome ?? 'farmaciediturno.org'}`), '.'])
   ].filter(Boolean);
 }
