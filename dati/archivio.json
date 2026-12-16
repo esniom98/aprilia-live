@@ -1,6 +1,49 @@
 {
  "articoli": [
   {
+   "id": "00e20ee48d8d",
+   "titolo": "Aprilia, differenziata: attenzione alle variazioni dei ritiri. Stop il 25 dicembre, il 1 e il 6 gennaio",
+   "sottotitolo": "Ecco tutte le variazioni al normale calendario di ritiro per i mesi di dicembre e gennaio. Consulta i calendari della tua zona.",
+   "link": "https://www.studio93.it/aprilia-raccolta-differenziata-cambiano-i-calendari-per-le-feste-di-natale-ecco-dicembre-e-gennaio",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/GdXtsaiFGmTvgqmcINK2Rz2h9zXzMimmswgbm6Ec.jpg",
+   "data": "2026-12-16T09:45:00.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano",
+    "raccolta differenziata",
+    "natale"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"differenziata\" nel titolo (6 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "4cbb8d514eef",
+   "titolo": "Aprilia, controlli straordinari: fermate 107 persone e 91 veicoli",
+   "sottotitolo": "Sicurezza e prevenzione ad Aprilia: maxi-controllo dei Carabinieri con 30 militari e supporto aereo, sequestrati 9 veicoli e segnalate 9 persone per droga Servizio ad “alto…",
+   "link": "https://www.sferamagazine.it/aprilia/cronaca/aprilia-controlli-straordinari-fermate-107-persone-e-91-veicoli/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/06/carabinieri-aprilia-caserma-300x163.png",
+   "data": "2026-12-16T09:44:03.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "alto impatto",
+    "carabinieri",
+    "controlli",
+    "servizio",
+    "straorindario"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (19 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "1416abafd8a2",
    "titolo": "Il Comitato di Quartiere Fossignano invita la cittadinanza alla benedizione del Presepe 2026",
    "sottotitolo": "Aprilia – Domenica 20 dicembre, alle ore 16:00, appuntamento presso la sede Frangipane in via Fossignano...",
