@@ -284,14 +284,11 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .cerca-box .cerca-farmacie { appearance: none; -webkit-appearance: none; padding: 0 38px 0 34px; }
 .cerca-azzera { position: absolute; right: 2px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--testo); font-size: calc(16px * var(--scala-testo)); font-weight: 800; }
 .cerca-azzera[hidden] { display: none; }
-.filtro-aperte { flex: none; min-height: 36px; padding: 0 12px; border-radius: 14px; border: 2px solid var(--linea); background: none; color: var(--testo); font-size: calc(13px * var(--scala-testo)); font-weight: 700; white-space: nowrap; }
-.filtro-aperte small { margin-left: 4px; font-size: calc(11px * var(--scala-testo)); font-weight: 600; opacity: .75; }
-.filtro-aperte[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); border-color: var(--accento); }
 .vicino-a-me { flex: none; min-height: 40px; padding: 0 10px 0 8px; gap: 2px; font-size: calc(13px * var(--scala-testo)); font-weight: 700; border-radius: 14px; display: flex; align-items: center; background: #2457D6; color: #fff; text-decoration: none; }
 .vicino-a-me svg { fill: currentColor; stroke: none; width: 20px; height: 20px; }
 :root[data-tasti-grandi] .vicino-a-me { min-height: 50px; }
 .turno-slot:empty { display: none; }
-:root[data-tasti-grandi] .filtro-aperte, :root[data-tasti-grandi] .cerca-azzera, :root[data-tasti-grandi] .indietro-testata { min-height: 50px; min-width: 50px; }
+:root[data-tasti-grandi] :root[data-tasti-grandi] .cerca-azzera, :root[data-tasti-grandi] .indietro-testata { min-height: 50px; min-width: 50px; }
 .indietro-testata { flex: none; width: 36px; height: 40px; margin-left: -8px; border: 0; background: none; color: var(--testo); font-size: 34px; line-height: 1; font-weight: 400; padding: 0 0 4px; }
 .indietro-testata[hidden] { display: none; }
 .turno-oggi { flex: none; border-radius: 12px; background: #C6F432; color: #0A0F1E; padding: 6px 8px 6px 12px; display: flex; flex-direction: column; gap: 4px; }
