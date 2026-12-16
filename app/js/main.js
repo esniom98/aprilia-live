@@ -122,8 +122,8 @@ function disegnaMeteo() {
   box.replaceChildren(
     h('span', { class: 'meteo-simbolo', 'aria-hidden': 'true' }, simbolo),
     h('span', { class: 'meteo-testi', 'aria-hidden': 'true' }, [
-      h('strong', { class: 'meteo-gradi' }, `${m.adesso.temp}°`),
-      h('span', { class: 'meteo-sotto' }, testo)]));
+      h('strong', { class: 'meteo-gradi' }, 'Meteo'),
+      h('span', { class: 'meteo-sotto' }, `${m.adesso.temp}° · ${testo}`)]));
 }
 
 const schedeAttuali = () => ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);

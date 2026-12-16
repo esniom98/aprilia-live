@@ -259,6 +259,9 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .oggi-nome { width: 5.5em; font-weight: 700; }
 .oggi-pioggia { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); }
 .oggi-minmax { margin-left: auto; white-space: nowrap; }
+.sezione-sole { display: flex; justify-content: space-between; align-items: center; }
+.sole-orari { text-transform: none; letter-spacing: 0; font-size: calc(13px * var(--scala-testo)); white-space: pre; }
+.oggi-vento { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); white-space: nowrap; }
 .allerte-oggi { gap: 6px; }
 .allerte-tasti { display: flex; flex-wrap: wrap; gap: 6px; }
 .allerte-tasti .pulsante { flex: 1 1 auto; padding: 0 10px; min-height: 40px; }

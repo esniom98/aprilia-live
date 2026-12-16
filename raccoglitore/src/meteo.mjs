@@ -14,13 +14,15 @@ export function indirizzoMeteo() {
     forecast_days: '5',
     current: 'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day',
     hourly: 'temperature_2m,weather_code,precipitation_probability,is_day',
-    daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+    daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,sunrise,sunset'
   });
   return `https://api.open-meteo.com/v1/forecast?${p}`;
 }
 
 const numero = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const intero = (v) => (numero(v) === null ? null : Math.round(v));
+const decimo = (v) => (numero(v) === null ? null : Math.round(v * 10) / 10);
+const orario = (t) => (typeof t === 'string' && /T\d{2}:\d{2}/.test(t) ? t.slice(11, 16) : null); // "2026-12-16T07:12" -> "07:12"
 
 // Trasforma la risposta di Open-Meteo nel piccolo file che serve all'app. Se mancano i dati essenziali restituisce null
 // (così non si pubblica mai un meteo a metà). Gli orari sono quelli di Aprilia, come li dà Open-Meteo ("2026-12-16T16:15").
@@ -50,7 +52,8 @@ export function normalizzaMeteo(r, adesso = new Date()) {
       const max = intero(d.temperature_2m_max?.[i]);
       const codice = numero(d.weather_code?.[i]);
       if (min === null || max === null || codice === null) continue;
-      giorni.push({ data: d.time[i], codice, min, max, pioggia: intero(d.precipitation_probability_max?.[i]) });
+      giorni.push({ data: d.time[i], codice, min, max, pioggia: intero(d.precipitation_probability_max?.[i]),
+        mm: decimo(d.precipitation_sum?.[i]), ventoMax: intero(d.wind_speed_10m_max?.[i]), alba: orario(d.sunrise?.[i]), tramonto: orario(d.sunset?.[i]) });
     }
   }
   if (!giorni.length) return null;
