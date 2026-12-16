@@ -15,7 +15,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"presepe\" nel titolo, \"appuntamento\" nel sottotitolo (3 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "ff5d64c066af",
@@ -31,7 +32,7 @@
    "fonteId": "googlenews",
    "categoria": "sport",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"volley\" nel titolo, \"vittoria\" nel titolo, \"trasferta\" nel titolo (10 punti)",
+   "categoriaMotivo": "\"volley\" nel titolo, \"vittoria\" nel titolo, \"trasferta\" nel titolo, \"volley\" nel sottotitolo (13 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOR3NZcFVqRmUyRm0xRVVwUXJ5VWE3UUFZckRaT1hJVjR0elpkekRmb1dkVjZoeVRGQjd1RUt3cHZGdjFNbjBZWTFpSHJ4Z2JoQjdscFJvU0EwWVRMRTVoVDluNDdtY0t2TlB1ODNVQkZWMFlxS3F5ckNBeXFsNklLR3VJd3NSLXIzU2N1ZU5HaVVhVGVrN0MyZWo0M0laaFdtdXlLZUtiaFJWLTZKQm9SNGJISFVUZU1mY3c?oc=5",
    "immagineVerificata": true
@@ -51,7 +52,8 @@
    "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"orari\" nel titolo, \"orari\" nel sottotitolo (3 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "ded9f599c35f",
