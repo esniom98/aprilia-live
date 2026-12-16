@@ -29,5 +29,6 @@ export function icona(percorso) {
 
 export const ICONE = {
   stella: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
-  scarica: 'M12 4v11M7 10l5 5 5-5M5 20h14'
+  scarica: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  condividi: 'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4'
 };

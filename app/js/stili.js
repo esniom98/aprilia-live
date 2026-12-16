@@ -67,10 +67,24 @@ export const COLORI_CATEGORIE = {
 
 export const trovaStile = (id) => STILI.find((s) => s.id === id) ?? STILI.find((s) => s.id === STILE_PREDEFINITO);
 
-// Mette i colori dello stile sulla pagina. Restituisce il colore di sfondo (serve per la barra del telefono).
-export function applicaStile(radice, id, chiaro) {
+// "Contrasto alto" (Impostazioni > Testo e tasti): vale per tutti gli stili. Sfondi nero o bianco, testo pieno,
+// testi secondari quasi come il testo, linee ben visibili. Restano i colori dello stile (accento, etichette).
+const CONTRASTO_ALTO = {
+  scuro: { sfondo: '#000000', scheda: '#141414', testo: '#FFFFFF', secondario: '#E6E6E6', linea: '#8C8C8C', numero: '#BDBDBD' },
+  chiaro: { sfondo: '#FFFFFF', scheda: '#FFFFFF', testo: '#000000', secondario: '#1F1F1F', linea: '#595959', numero: '#4D4D4D' }
+};
+
+// Colori di uno stile nel tema scelto (scuro o chiaro), con o senza contrasto alto.
+export function coloriStile(id, chiaro, contrastoAlto = false) {
   const stile = trovaStile(id);
-  const colori = chiaro ? stile.chiaro : stile.scuro;
+  const base = chiaro ? stile.chiaro : stile.scuro;
+  return contrastoAlto ? { ...base, ...CONTRASTO_ALTO[chiaro ? 'chiaro' : 'scuro'] } : base;
+}
+
+// Mette i colori dello stile sulla pagina. Restituisce il colore di sfondo (serve per la barra del telefono).
+export function applicaStile(radice, id, chiaro, contrastoAlto = false) {
+  const stile = trovaStile(id);
+  const colori = coloriStile(id, chiaro, contrastoAlto);
   for (const [nome, valore] of Object.entries(colori)) radice.style.setProperty(`--${nome}`, valore);
   radice.style.setProperty('--font-titoli', stile.fontTitoli ?? 'var(--font)');
   radice.style.setProperty('--raggio', stile.raggio ?? '18px');
