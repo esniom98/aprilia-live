@@ -1,6 +1,46 @@
 {
  "articoli": [
   {
+   "id": "85ec57c516b9",
+   "titolo": "SERIE A - Atalanta-Napoli, arbitra Mariani di Aprilia, ecco tutte le designazioni nel dettaglio",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxObFVIMkZDd2lCRmpHejk5Q09UQzlYRk8wYU9tM2swU29SYTZqWFZROGtzOEdpVzRHU3ZTV3lMZUF3RXZueWl6MGstdFE5VXZYcjNZcG5tdDZYdWZZVmJ2WGZyRmVrWTJMX1ljRkhLVDlOWmFqSUJMazFqc2RSaGdINlg4X0xUNy11SllCNDF4S1N4VXF2anAyeUNkUDVKaEpCbjd5TU5OdGJwZTB6WjJCVEtSRFhuNno2STM5ZnBKOWt0eDBtMThyazdDSUh5ZkVtX0Z5RVdRaW0wbXdYUUQxWFFXWEJ2dEExV1E?oc=5",
+   "immagine": null,
+   "data": "2026-12-16T11:07:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Napoli Magazine",
+   "fonteUrl": "https://www.napolimagazine.com",
+   "fonte": "Napoli Magazine",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"serie a\" nel titolo (6 punti)",
+   "originaleTentativi": 1
+  },
+  {
+   "id": "6ef9e9727098",
+   "titolo": "Violenza sulle donne, nuova panchina rossa al Parco Carroceto",
+   "sottotitolo": "Violenza sulle donne, ad Aprilia inaugurata una panchina rossa nel Parco Carroceto: l’iniziativa dell’Ospedale Città di Aprilia e della fondazione Lifenet Un segno concreto per…",
+   "link": "https://www.sferamagazine.it/aprilia/violenza-sulle-donne-nuova-panchina-rossa-al-parco-carroceto/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/inaugurazione_panchina_rossa-225x300.jpeg",
+   "data": "2026-12-16T11:00:40.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "donne",
+    "lifenet",
+    "ospedale",
+    "panchina rossa",
+    "parco",
+    "violenza"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "annunci",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Una panchina rossa nel parco davanti all'ospedale \"Città di \"; indizi deboli: \"parco\" nel titolo, \"parco\" nel sottotitolo (3 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "96b450205209",
    "titolo": "Aprilia, controlli straordinari dei Carabinieri: 107 persone identificate e 91 veicoli controllati",
    "sottotitolo": "Controlli straordinari dei Carabinieri ad Aprilia, con un servizio ad alto impatto finalizzato alla prevenzione e al contrasto dell’illegalità. L’operazione, svolta nella…",
@@ -301,7 +341,7 @@
    "fonteUrl": "https://www.latinaoggi.eu",
    "fonte": "Latina Oggi",
    "fonteId": "googlenews",
-   "categoria": "salute",
+   "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"ospedale\" nel titolo (6 punti)",
    "originaleTentativi": 3
@@ -362,7 +402,7 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"istituto comprensivo\" nel titolo, \"istituto\" nel titolo, \"open day\" nel sottotitolo, \"istituto\" nel sottotitolo (12 punti)",
    "immagineVerificata": true
@@ -463,7 +503,7 @@
    ],
    "fonte": "Sfera Magazine",
    "fonteId": "sferamagazine",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "parte della sezione \"scuola gramsci\", \"istituto comprensivo\" nel sottotitolo, \"istituto\" nel sottotitolo (8 punti)",
    "immagineVerificata": true
@@ -741,7 +781,7 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"scuola\" nel titolo, \"istituto comprensivo\" nel sottotitolo, \"istituto\" nel sottotitolo (10 punti)",
    "immagineVerificata": true
@@ -855,7 +895,7 @@
    "fonteUrl": "https://www.agenpress.it",
    "fonte": "Agenpress",
    "fonteId": "googlenews",
-   "categoria": "salute",
+   "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"ospedale\" nel sottotitolo (3 punti)",
    "originaleTentativi": 1,
@@ -1009,7 +1049,7 @@
    "fonteId": "aprilianews",
    "categoria": "annunci",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"chili in eccesso\" nel titolo, \"rubrica\" nel sottotitolo (9 punti)",
+   "categoriaMotivo": "\"chili in eccesso\" nel titolo, \"rubrica\" nel sottotitolo, \"cardiolog\" nel sottotitolo, \"dottor\" nel sottotitolo (13 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1049,7 +1089,7 @@
    ],
    "fonte": "Sfera Magazine",
    "fonteId": "sferamagazine",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"open day\" nel sottotitolo (9 punti)",
    "immagineVerificata": true
@@ -1067,9 +1107,9 @@
    ],
    "fonte": "In Libera Uscita",
    "fonteId": "inliberauscita",
-   "categoria": "cultura",
+   "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"cinema\" nel titolo, \"film\" nel titolo, \"cinema\" nel sottotitolo (5 punti)",
+   "categoriaMotivo": "\"programma\" nel titolo, \"cinema\" nel titolo, \"film\" nel titolo, \"programma\" nel sottotitolo, \"cinema\" nel sottotitolo (8 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1123,7 +1163,7 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"open day\" nel titolo, \"istituto\" nel titolo, \"istituto\" nel sottotitolo (15 punti)",
    "immagineVerificata": true
@@ -1299,7 +1339,7 @@
    "fonteId": "studio93",
    "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"in scena\" nel titolo, \"in scena\" nel sottotitolo, \"teatro\" nel sottotitolo (10 punti)",
+   "categoriaMotivo": "\"in scena\" nel titolo, \"diario\" nel titolo, \"pionieri\" nel titolo, \"in scena\" nel sottotitolo, \"teatro\" nel sottotitolo, \"memoria\" nel sottotitolo (15 punti)",
    "immagineVerificata": true
   },
   {
@@ -1331,7 +1371,7 @@
    "data": "2026-12-14T15:05:46.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"lezioni\" nel titolo, \"genitori\" nel titolo, \"al freddo\" nel titolo, \"genitori\" nel sottotitolo (7 punti)",
    "immagineVerificata": true
@@ -1362,9 +1402,9 @@
    "data": "2026-12-14T14:10:05.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"istituto\" nel titolo, \"scuola\" nel sottotitolo, \"scolastic\" nel sottotitolo (8 punti)",
+   "categoriaMotivo": "\"presepi\" nel titolo, \"istituto\" nel titolo, \"scuola\" nel sottotitolo, \"scolastic\" nel sottotitolo, \"mostra\" nel sottotitolo, \"presepi\" nel sottotitolo (12 punti)",
    "immagineVerificata": true
   },
   {
@@ -1426,7 +1466,7 @@
    "data": "2026-12-14T13:10:51.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "immagineProvata": true,
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione nell'indirizzo, \"scuola\" nel titolo, \"studenti\" nel titolo, \"genitori degli studenti\" nel titolo, \"genitori\" nel titolo, \"al freddo\" nel titolo, \"scuola\" nel sottotitolo (27 punti)",
@@ -1539,7 +1579,7 @@
    "data": "2026-12-14T10:30:00.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"open day\" nel titolo, \"istituto\" nel sottotitolo (7 punti)",
    "immagineVerificata": true
@@ -1674,9 +1714,9 @@
    ],
    "fonte": "Sfera Magazine",
    "fonteId": "sferamagazine",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"alunni\" nel sottotitolo (9 punti)",
+   "categoriaMotivo": "sezione del sito, \"teatro\" nel titolo, \"presepe\" nel titolo, \"alunni\" nel sottotitolo, \"natalizi\" nel sottotitolo (14 punti)",
    "immagineVerificata": true
   },
   {
@@ -1724,7 +1764,7 @@
    "data": "2026-12-14T08:42:00.000Z",
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"open day\" nel titolo, \"istituto comprensivo\" nel titolo, \"istituto\" nel titolo, \"docenti\" nel sottotitolo, \"istituto\" nel sottotitolo (18 punti)",
    "immagineVerificata": true
@@ -1918,7 +1958,7 @@
    "data": "2026-12-13T10:42:11.000Z",
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "scuola",
+   "categoria": "eventi",
    "immagineProvata": true,
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione nell'indirizzo, \"open day\" nel titolo, \"istituto comprensivo\" nel titolo, \"istituto\" nel titolo, \"open day\" nel sottotitolo, \"istituto comprensivo\" nel sottotitolo, \"istituto\" nel sottotitolo (27 punti)"
