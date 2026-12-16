@@ -1,6 +1,59 @@
 {
  "articoli": [
   {
+   "id": "1416abafd8a2",
+   "titolo": "Il Comitato di Quartiere Fossignano invita la cittadinanza alla benedizione del Presepe 2026",
+   "sottotitolo": "Aprilia – Domenica 20 dicembre, alle ore 16:00, appuntamento presso la sede Frangipane in via Fossignano...",
+   "link": "https://www.aprilianews.it/diamo-voce/il-comitato-di-quartiere-fossignano-invita-la-cittadinanza-alla-benedizione-del-presepe-2026/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/126090-750x750.png",
+   "data": "2026-12-16T09:11:58.000Z",
+   "sezioniSito": [
+    "diamo voce"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"presepe\" nel titolo, \"appuntamento\" nel sottotitolo (3 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "ff5d64c066af",
+   "titolo": "Piedimonte Matese (CE). Vittoria per 0-3 in trasferta contro l’Aprilia Volley N1",
+   "sottotitolo": "TeleradioNews © Diritti riservati all'autore © www.teleradio.news.it A Piedimonte Matese si è svolto l’incontro di Serie B2 femminile di volley sul campo dell’ASD Aprilia Volley…",
+   "link": "https://www.teleradio-news.it/2026/12/16/piedimonte-matese-ce-vittoria-per-0-3-in-trasferta-contro-laprilia-volley-n1/",
+   "immagine": "https://www.teleradio-news.it/wp-content/uploads/2026/11/tn-foto-riserva.jpg.webp",
+   "data": "2026-12-16T09:02:39.000Z",
+   "sezioniSito": [],
+   "fonteNome": "TeleradioNews",
+   "fonteUrl": "https://www.teleradio-news.it",
+   "fonte": "TeleradioNews",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"volley\" nel titolo, \"vittoria\" nel titolo, \"trasferta\" nel titolo (10 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOR3NZcFVqRmUyRm0xRVVwUXJ5VWE3UUFZckRaT1hJVjR0elpkekRmb1dkVjZoeVRGQjd1RUt3cHZGdjFNbjBZWTFpSHJ4Z2JoQjdscFJvU0EwWVRMRTVoVDluNDdtY0t2TlB1ODNVQkZWMFlxS3F5ckNBeXFsNklLR3VJd3NSLXIzU2N1ZU5HaVVhVGVrN0MyZWo0M0laaFdtdXlLZUtiaFJWLTZKQm9SNGJISFVUZU1mY3c?oc=5",
+   "immagineVerificata": true
+  },
+  {
+   "id": "f15ed12e33af",
+   "titolo": "Aprilia – Ecocentro ed Ecosportello, giovedì modifiche agli orari di apertura",
+   "sottotitolo": "Aprilia – Domani, giovedì 17 dicembre 2026, gli orari dei servizi Ecocentro ed Ecosportello subiranno le...",
+   "link": "https://www.aprilianews.it/info/aprilia-ecocentro-ed-ecosportello-giovedi-modifiche-agli-orari-di-apertura/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2020/05/ecocentro-sidebar.jpg",
+   "data": "2026-12-16T09:02:25.000Z",
+   "sezioniSito": [
+    "info"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"orari\" nel titolo, \"orari\" nel sottotitolo (3 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "ded9f599c35f",
    "titolo": "Accoltellamento di Halloween : Il quinto arrestato è di Aprilia",
    "sottotitolo": "I carabinieri della Stazione di Nettuno hanno arrestato anche una quinta persona per l’accoltellamento avvenuto nella notte di Halloween all’interno del Borgo Medievale di…",
