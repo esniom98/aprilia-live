@@ -64,7 +64,7 @@ const tastoLinkTurno = (ctx) => h('button', { type: 'button', class: 'turno-link
 
 export function vistaFarmacie(ctx) {
   const dati = ctx.farmacie;
-  const stato = ctx.statoFarmacie ??= { aperte: false, cerca: '' };
+  const stato = ctx.statoFarmacie ??= { cerca: '' };
   const titolo = h('span', { class: 'farmacie-titolo' }, croceFarmacia(), 'Farmacie');
   if (!dati) {
     ctx.testaFarmacie([titolo]);
@@ -78,20 +78,16 @@ export function vistaFarmacie(ctx) {
   const quando = new Date();
   const turni = turnoDiOggi(ctx.turno, dati.farmacie, quando);
   const rifai = () => ctx.ridisegna();
-  // conteggio delle aperte adesso
-  const nAperte = raggruppa(dati.farmacie, quando, dati.validoAnno).aperte.length;
   ctx.testaFarmacie([titolo]);
   const slotTurno = h('div', { class: 'turno-slot' });
-  const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca e i filtri', onclick: () => { stato.cerca = ''; stato.aperte = false; rifai(); } }, '✕');
+  const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca', onclick: () => { stato.cerca = ''; rifai(); } }, '✕');
   const campo = h('input', { type: 'search', id: 'cerca-farmacie', class: 'cerca-farmacie', placeholder: 'Cerca farmacia o via', 'aria-label': 'Cerca una farmacia per nome o via', autocomplete: 'off', value: stato.cerca,
     oninput: (e) => { stato.cerca = e.target.value; mostra(); } });
-  const aggiornaX = () => { x.hidden = !stato.cerca && !stato.aperte; }; // la ✕ c'è solo quando c'è qualcosa da azzerare
-  const interruttore = h('button', { type: 'button', class: 'filtro-aperte', 'data-fuoco': 'farm-aperte', 'aria-pressed': String(stato.aperte), onclick: () => { stato.aperte = !stato.aperte; rifai(); } },
-    'Aperte ora', h('small', {}, String(nAperte)));
+  const aggiornaX = () => { x.hidden = !stato.cerca; }; // la ✕ c'è solo quando c'è qualcosa da azzerare
   const barra = h('div', { class: 'farmacie-barra' },
     h('div', { class: 'farmacie-ricerca' },
       h('div', { class: 'cerca-box' }, lente(), campo, x),
-      interruttore),
+      h('a', { class: 'vicino-a-me', href: 'https://www.google.com/maps/search/farmacia+vicino+a+me', target: '_blank', rel: 'noopener', 'aria-label': 'Farmacie vicino a me, su Google Maps', title: 'Vicino a me' }, posizione(), h('span', {}, 'Vicino a me'))),
     slotTurno);
   const lista = h('div', { class: 'farmacie-lista' });
   const mostra = () => {
@@ -106,11 +102,9 @@ export function vistaFarmacie(ctx) {
     const hhmm = `${Math.floor(ora.minuti / 60)}:${String(ora.minuti % 60).padStart(2, '0')}`;
     const sezione = (titolo, voci) => voci.length ? [h('h2', { class: 'farmacie-sezione' }, titolo), ...voci.map(({ f, stato: s }) => scheda(f, s, quando))] : [];
     const festivo = g.chiuse.some(({ stato: s }) => s.tipo === 'festivo');
-    const parti = stato.aperte
-      ? sezione(`Aperte adesso (${hhmm})`, g.aperte)
-      : [...sezione(`Aperte adesso (${hhmm})`, g.aperte),
-        ...sezione(festivo ? 'Oggi festivo' : `Chiuse adesso (${hhmm})`, g.chiuse),
-        ...sezione(g.aperte.length || g.chiuse.length ? 'Orari da controllare' : 'Farmacie', g.incerte)];
+    const parti = [...sezione(`Aperte adesso (${hhmm})`, g.aperte),
+      ...sezione(festivo ? 'Oggi festivo' : `Chiuse adesso (${hhmm})`, g.chiuse),
+      ...sezione(g.aperte.length || g.chiuse.length ? 'Orari da controllare' : 'Farmacie', g.incerte)];
     lista.replaceChildren(...(parti.length ? parti : [h('p', { class: 'vuoto' }, 'Nessuna farmacia trovata.')]));
     // altezza della barra fissa (cambia se la striscia di turno compare o sparisce): tiene sotto di lei i titoli "Aperte adesso" / "Chiuse adesso"
     requestAnimationFrame(() => { const b = document.querySelector('.farmacie-barra'); if (b) b.parentElement.style.setProperty('--barra-farmacie', `${b.offsetHeight}px`); });

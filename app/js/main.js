@@ -308,8 +308,15 @@ controllaAggiornamento($('aggiornamento'));
 setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); } }, MINUTI_RICONTROLLO * 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); controllaAggiornamento($('aggiornamento')); } });
 
+// Indietro del telefono nella pagina Farmacie con la ricerca attiva: la azzera e mostra di nuovo tutte le farmacie
+function azzeraFarmacie() {
+  const st = ctx.statoFarmacie;
+  if (ctx.vista !== 'farmacie' || !st || !st.cerca) return false;
+  st.cerca = ''; disegna(); contenuto.scrollTop = 0;
+  return true;
+}
 attivaIndietro({
-  chiudiSovrapposto: chiudiFoglio,
+  chiudiSovrapposto: () => chiudiFoglio() || azzeraFarmacie(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
   siTrovaInTop: () => ctx.vista === 'home' && ctx.categoria === 'top' && contenuto.scrollTop < 40,
   vaiInTop: () => { ctx.categoria = 'top'; ctx.ricerca = ''; vai('home'); $('schede').scrollLeft = 0; },
   bloccato: () => !$('aggiornamento').hidden,
