@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.1.34';
+export const VERSIONE_APP = '0.1.35';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -17,6 +17,12 @@ export const URL_METEO = [
 export const URL_FARMACIE = [
   'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/farmacie.json',
   './dati/farmacie.json'
+];
+
+// Farmacia di turno di oggi (dati/turno.json, lo scrive il raccoglitore): prima GitHub, poi la copia pubblicata con l'app.
+export const URL_TURNO = [
+  'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/turno.json',
+  './dati/turno.json'
 ];
 
 // Messaggio di aggiornamento deciso dall'admin (stesso sistema delle notizie).

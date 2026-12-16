@@ -22,11 +22,12 @@ test('il file delle farmacie è valido e completo', () => {
 
 test('mai un numero o una mappa senza conferma', () => {
   assert.equal(linkChiama(per('palmieri-dr-max-lauri')), 'tel:0692012035');
-  assert.equal(linkChiama(per('nencini')), null, 'numero solo da un sito senza data: non si mostra');
+  assert.equal(linkChiama(per('nencini')), 'tel:0692708549', 'numero confermato da due elenchi');
+  assert.equal(linkChiama(per('lupo')), null, 'numeri in contrasto tra i siti: non si mostra');
   assert.equal(linkChiama({ telefono: '12ab' }), null);
   assert.match(linkMappa(per('nencini')), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Via%20degli%20Aranci%2015%2C%20Aprilia%20LT$/);
-  assert.equal(linkMappa(per('farma-aprilia')), null, 'indirizzo in contrasto: niente mappa');
-  assert.equal(linkMappa(per('del-campo')), null);
+  assert.match(linkMappa(per('farma-aprilia')), /Via%20Inghilterra%20108/, 'indirizzo confermato da due elenchi');
+  assert.equal(linkMappa(per('san-michele')), null, 'indirizzo in contrasto: niente mappa');
 });
 
 test('ora di Aprilia anche se il telefono ha un altro fuso', () => {
@@ -121,4 +122,19 @@ test('gruppi: aperte, chiuse, incerte; e avviso "solo la farmacia di turno"', ()
   assert.equal(soloTurno(dati.farmacie, alle('2027-01-12', '11:00')), null, 'fuori dall\'anno: nessun avviso');
   const sera = raggruppa(dati.farmacie, alle('2026-12-16', '20:40'));
   assert.equal(sera.aperte.length, 0);
+});
+
+test('farmacia di turno: solo se la data del file è oggi', async () => {
+  const { turnoDiOggi, testoTurno } = await import('../js/farmacie.js');
+  const turno = { data: '2026-12-16', turni: [{ nome: 'ASOLE', id: 'asole', turno: '8:30 fino a domani' }, { nome: 'Sconosciuta', id: null, turno: '' }] };
+  const oggi = new Date('2026-12-16T17:00:00Z');
+  const r = turnoDiOggi(turno, dati.farmacie, oggi);
+  assert.equal(r.length, 2);
+  assert.equal(r[0].f.id, 'asole');
+  assert.equal(r[1].f, null, 'una farmacia non in elenco si mostra solo con il nome');
+  assert.deepEqual(turnoDiOggi(turno, dati.farmacie, new Date('2026-12-17T17:00:00Z')), [], 'file di ieri: niente turno');
+  assert.deepEqual(turnoDiOggi(null, dati.farmacie, oggi), []);
+  assert.deepEqual(turnoDiOggi({ data: '2026-12-16', turni: [] }, dati.farmacie, oggi), []);
+  assert.equal(testoTurno('8:30 fino a domani'), 'da 8:30 a domani');
+  assert.equal(testoTurno(''), 'oggi');
 });

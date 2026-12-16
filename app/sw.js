@@ -1,6 +1,6 @@
 // Fa funzionare l'app anche senza rete. Regola importante: con la rete si prende SEMPRE la versione
 // aggiornata dei file (mai una copia vecchia mischiata con file nuovi); la copia serve solo offline.
-const VERSIONE = 'aprilia-live-0.1.34';
+const VERSIONE = 'aprilia-live-0.1.35';
 const FILE = ['./', 'index.html', 'css/stile.css', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/config.js', 'manifest.webmanifest', 'icone/icona.svg', 'icone/icona-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -16,7 +16,7 @@ self.addEventListener('fetch', (e) => {
   if (richiesta.method !== 'GET') return;
   const url = new URL(richiesta.url);
   if (url.origin !== location.origin) return; // immagini e siti esterni: li gestisce il browser
-  if (/\/dati\/(notizie|versione|meteo|farmacie)\.json$/.test(url.pathname)) return; // notizie, meteo e versione: dalla rete (la copia la tiene l'app)
+  if (/\/dati\/(notizie|versione|meteo|farmacie|turno)\.json$/.test(url.pathname)) return; // notizie, meteo e versione: dalla rete (la copia la tiene l'app)
   e.respondWith(
     fetch(richiesta, { cache: 'no-cache' }) // chiede al sito se il file è cambiato (rapido se non lo è)
       .then((r) => { if (r.ok) { const copia = r.clone(); caches.open(VERSIONE).then((c) => c.put(richiesta, copia)); } return r; })

@@ -1,709 +1,713 @@
 {
- "_aiuto": "Elenco delle farmacie di Aprilia. L'app mostra il tasto chiama solo se c'è 'telefono' (dato confermato) e il tasto mappa solo se 'indirizzoSicuro' è true. 'telefonoDaConfermare' e 'note' NON si mostrano. Orari: dal PDF di Federfarma Latina e Asl Latina (2026). 'validoAnno': dopo quell'anno l'app non dice più aperta/chiusa. Dr Max via dei Lauri: telefono dal sito ufficiale.",
- "validoAnno": 2026,
- "controllato": "2026-12-16",
- "fonti": [
-  {
-   "nome": "Federfarma Latina e Asl Latina, Aprilia 2026 (orari e chiusure)",
-   "link": "https://www.federfarmalatina.it/media/attachments/2026/02/02/aprilia.pdf"
+  "_aiuto": "Elenco delle farmacie di Aprilia. L'app mostra il tasto chiama solo se c'è 'telefono' (dato confermato) e il tasto mappa solo se 'indirizzoSicuro' è true. 'telefonoDaConfermare' e 'note' NON si mostrano. Orari: dal PDF di Federfarma Latina e Asl Latina (2026). 'validoAnno': dopo quell'anno l'app non dice più aperta/chiusa. Dr Max via dei Lauri: telefono dal sito ufficiale.",
+  "validoAnno": 2026,
+  "controllato": "2026-12-16",
+  "fonti": [
+    {
+      "nome": "Federfarma Latina e Asl Latina, Aprilia 2026 (orari e chiusure)",
+      "link": "https://www.federfarmalatina.it/media/attachments/2026/02/02/aprilia.pdf"
+    },
+    {
+      "nome": "Torrino Medica (indirizzi)",
+      "link": "https://www.torrinomedica.it/farmacie/aprilia/"
+    },
+    {
+      "nome": "comuni-italiani.it (elenco del registro)",
+      "link": "https://www.comuni-italiani.it/059/001/farmacie/index.html"
+    },
+    {
+      "nome": "Dr Max via dei Lauri (telefono)",
+      "link": "https://www.drmax.it/le-nostre-farmacie/aprilia-via-dei-lauri-110"
+    },
+    {
+      "nome": "farmaciediturno.org (solo per controllare indirizzi e numeri)",
+      "link": "https://www.farmaciediturno.org/comune.asp?cod=59001"
+    }
+  ],
+  "turnoOggi": {
+    "nome": "Pharmaround",
+    "link": "https://web.pharmaround.it/farmacie/aprilia"
   },
-  {
-   "nome": "Torrino Medica (indirizzi)",
-   "link": "https://www.torrinomedica.it/farmacie/aprilia/"
-  },
-  {
-   "nome": "comuni-italiani.it (elenco del registro)",
-   "link": "https://www.comuni-italiani.it/059/001/farmacie/index.html"
-  },
-  {
-   "nome": "Dr Max via dei Lauri (telefono)",
-   "link": "https://www.drmax.it/le-nostre-farmacie/aprilia-via-dei-lauri-110"
-  }
- ],
- "turnoOggi": {
-  "nome": "Pharmaround",
-  "link": "https://web.pharmaround.it/farmacie/aprilia"
- },
- "farmacie": [
-  {
-   "id": "nencini",
-   "nome": "Farmacia Nencini",
-   "zona": "citta",
-   "indirizzo": "Via degli Aranci 15",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 3,
-    "parte": "mattina"
-   },
-   "telefonoDaConfermare": "0692708549"
-  },
-  {
-   "id": "palmieri-dr-max-lauri",
-   "nome": "Dr Max · via dei Lauri",
-   "zona": "citta",
-   "indirizzo": "Via dei Lauri 110",
-   "indirizzoSicuro": true,
-   "telefono": "0692012035",
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 6,
-    "parte": "pomeriggio"
-   },
-   "telefonoFonte": "sito ufficiale Dr Max"
-  },
-  {
-   "id": "asole",
-   "nome": "Farmacia Asole",
-   "zona": "citta",
-   "indirizzo": "Piazza Benedetto Croce",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 6,
-    "parte": "pomeriggio"
-   },
-   "telefonoDaConfermare": "0692703885",
-   "note": "Numero civico da confermare: 25 o 29/30"
-  },
-  {
-   "id": "savo",
-   "nome": "Farmacia Savo",
-   "zona": "citta",
-   "indirizzo": "Corso Giovanni XXIII 33",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 6,
-    "parte": "pomeriggio"
-   }
-  },
-  {
-   "id": "dr-max-ponchielli",
-   "nome": "Dr Max · via Ponchielli",
-   "zona": "citta",
-   "indirizzo": "Via Ponchielli 40/44",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 1,
-    "parte": "mattina"
-   },
-   "statoAffidabile": false,
-   "note": "Da confermare che sia la 'Dr Max Aprilia' del PDF Federfarma"
-  },
-  {
-   "id": "ratuis",
-   "nome": "Farmacia Ratuis",
-   "zona": "citta",
-   "indirizzo": "Via Salvatore di Giacomo 4",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 1,
-    "parte": "mattina"
-   },
-   "telefonoDaConfermare": "0692012046"
-  },
-  {
-   "id": "farma-aprilia",
-   "nome": "Farma Aprilia",
-   "zona": "citta",
-   "indirizzo": null,
-   "indirizzoSicuro": false,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 3,
-    "parte": "mattina"
-   },
-   "note": "Indirizzo da confermare: via Inghilterra 108 o via Parigi 6"
-  },
-  {
-   "id": "agroverde",
-   "nome": "Farmacia Agroverde (comunale)",
-   "zona": "citta",
-   "indirizzo": "Via A. De Gasperi 68",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 6,
-    "parte": "pomeriggio"
-   }
-  },
-  {
-   "id": "aprilia-nord",
-   "nome": "Farmacia Aprilia Nord",
-   "zona": "citta",
-   "indirizzo": "Via delle Margherite 259",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 6,
-    "parte": "pomeriggio"
-   }
-  },
-  {
-   "id": "san-michele",
-   "nome": "Farmacia San Michele",
-   "zona": "citta",
-   "indirizzo": null,
-   "indirizzoSicuro": false,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 6,
-    "parte": "pomeriggio"
-   },
-   "note": "Indirizzo da confermare: via Rossellini o via Carroceto 37"
-  },
-  {
-   "id": "toscanini",
-   "nome": "Farmacia Toscanini",
-   "zona": "citta",
-   "indirizzo": "Via Arturo Toscanini 130",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": null,
-   "note": "Non è nel PDF Federfarma 2026: orari da trovare"
-  },
-  {
-   "id": "lupo",
-   "nome": "Farmacia Lupo · Campoverde",
-   "zona": "frazioni",
-   "indirizzo": "Via Mediana 60",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "12:30"
-     ],
-     [
-      "15:30",
-      "19:00"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "12:30"
-     ],
-     [
-      "15:30",
-      "19:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 6,
-    "parte": "pomeriggio"
-   },
-   "localita": "Campoverde",
-   "telefonoDaConfermare": "0692902045",
-   "ferie": [
-    [
-     "08-10",
-     "08-23"
-    ]
-   ]
-  },
-  {
-   "id": "fiorillo",
-   "nome": "Farmacia Fiorillo · Campoleone",
-   "zona": "frazioni",
-   "indirizzo": "Via Nettunense 44",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "12:30"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "12:30"
-     ],
-     [
-      "16:00",
-      "19:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 4,
-    "parte": "pomeriggio"
-   },
-   "localita": "Campoleone",
-   "telefonoDaConfermare": "069278503",
-   "ferie": [
-    [
-     "08-14",
-     "08-23"
-    ]
-   ]
-  },
-  {
-   "id": "arpaia",
-   "nome": "Farmacia Arpaia · Campo di Carne",
-   "zona": "frazioni",
-   "indirizzo": null,
-   "indirizzoSicuro": false,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "09:00",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "09:00",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "19:30"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 6,
-    "parte": "pomeriggio"
-   },
-   "localita": "Campo di Carne",
-   "telefonoDaConfermare": "069268306",
-   "ferie": [
-    [
-     "08-17",
-     "08-22"
-    ]
-   ],
-   "note": "Indirizzo da confermare: via Nettunense 271 o via Genio Civile 473"
-  },
-  {
-   "id": "marcon",
-   "nome": "Farmacia Marcon · Casalazzara",
-   "zona": "frazioni",
-   "indirizzo": "Via Casalazzara",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 1,
-    "parte": "mattina"
-   },
-   "localita": "Casalazzara",
-   "ferie": [
-    [
-     "04-27",
-     "05-03"
-    ],
-    [
-     "08-10",
-     "08-30"
-    ]
-   ]
-  },
-  {
-   "id": "gianni",
-   "nome": "Farmacia Sant'Antonio · Carroceto",
-   "zona": "frazioni",
-   "indirizzo": "Via Carroceto 227/A",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 1,
-    "parte": "mattina"
-   },
-   "localita": "Carroceto",
-   "telefonoDaConfermare": "0692860167"
-  },
-  {
-   "id": "quarta",
-   "nome": "Farmacia Quarta · Fossignano",
-   "zona": "frazioni",
-   "indirizzo": null,
-   "indirizzoSicuro": false,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "09:00",
-      "13:00"
-     ],
-     [
-      "16:15",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "09:00",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "19:30"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 1,
-    "parte": "mattina"
-   },
-   "localita": "Fossignano",
-   "note": "Indirizzo da confermare: via Aprilliana 2/4 o via Fossignano 78"
-  },
-  {
-   "id": "lilium",
-   "nome": "Farmacia Lilium · La Cogna",
-   "zona": "frazioni",
-   "indirizzo": "Via della Cogna",
-   "indirizzoSicuro": true,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ]
-   },
-   "chiusura": {
-    "giorno": 1,
-    "parte": "mattina"
-   },
-   "localita": "La Cogna",
-   "sabato": [
-    [
-     "09:30",
-     "13:00"
-    ],
-    [
-     "16:00",
-     "19:30"
-    ]
-   ]
-  },
-  {
-   "id": "del-campo",
-   "nome": "Farmacia Del Campo",
-   "zona": "frazioni",
-   "indirizzo": "Via Pontina",
-   "indirizzoSicuro": false,
-   "telefono": null,
-   "orari": {
-    "inverno": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:00",
-      "19:30"
-     ]
-    ],
-    "estate": [
-     [
-      "08:30",
-      "13:00"
-     ],
-     [
-      "16:30",
-      "20:00"
-     ]
-    ]
-   },
-   "statoAffidabile": false,
-   "note": "Km sulla Pontina da confermare (50,700 o 50,850) e mezza giornata di chiusura non chiara nel PDF"
-  }
- ]
+  "farmacie": [
+    {
+      "id": "nencini",
+      "nome": "Farmacia Nencini",
+      "zona": "citta",
+      "indirizzo": "Via degli Aranci 15",
+      "indirizzoSicuro": true,
+      "telefono": "0692708549",
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 3,
+        "parte": "mattina"
+      },
+      "telefonoFonte": "due elenchi concordano"
+    },
+    {
+      "id": "palmieri-dr-max-lauri",
+      "nome": "Dr Max · via dei Lauri",
+      "zona": "citta",
+      "indirizzo": "Via dei Lauri 110",
+      "indirizzoSicuro": true,
+      "telefono": "0692012035",
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 6,
+        "parte": "pomeriggio"
+      },
+      "telefonoFonte": "sito ufficiale Dr Max"
+    },
+    {
+      "id": "asole",
+      "nome": "Farmacia Asole",
+      "zona": "citta",
+      "indirizzo": "Piazza Benedetto Croce",
+      "indirizzoSicuro": true,
+      "telefono": "0692703885",
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 6,
+        "parte": "pomeriggio"
+      },
+      "note": "Numero civico da confermare: 25 o 29/30",
+      "telefonoFonte": "due elenchi concordano"
+    },
+    {
+      "id": "savo",
+      "nome": "Farmacia Savo",
+      "zona": "citta",
+      "indirizzo": "Corso Giovanni XXIII 33",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 6,
+        "parte": "pomeriggio"
+      }
+    },
+    {
+      "id": "dr-max-ponchielli",
+      "nome": "Dr Max · via Ponchielli",
+      "zona": "citta",
+      "indirizzo": "Via Ponchielli 40/44",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 1,
+        "parte": "mattina"
+      },
+      "statoAffidabile": false,
+      "note": "Da confermare che sia la 'Dr Max Aprilia' del PDF Federfarma"
+    },
+    {
+      "id": "ratuis",
+      "nome": "Farmacia Ratuis",
+      "zona": "citta",
+      "indirizzo": "Via Salvatore di Giacomo 4",
+      "indirizzoSicuro": true,
+      "telefono": "0692012046",
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 1,
+        "parte": "mattina"
+      },
+      "telefonoFonte": "due elenchi concordano"
+    },
+    {
+      "id": "farma-aprilia",
+      "nome": "Farma Aprilia",
+      "zona": "citta",
+      "indirizzo": "Via Inghilterra 108",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 3,
+        "parte": "mattina"
+      },
+      "note": "Indirizzo da confermare: via Inghilterra 108 o via Parigi 6 · indirizzo confermato da due elenchi (16/12)"
+    },
+    {
+      "id": "agroverde",
+      "nome": "Farmacia Agroverde (comunale)",
+      "zona": "citta",
+      "indirizzo": "Via A. De Gasperi 68",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 6,
+        "parte": "pomeriggio"
+      }
+    },
+    {
+      "id": "aprilia-nord",
+      "nome": "Farmacia Aprilia Nord",
+      "zona": "citta",
+      "indirizzo": "Via delle Margherite 259",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 6,
+        "parte": "pomeriggio"
+      }
+    },
+    {
+      "id": "san-michele",
+      "nome": "Farmacia San Michele",
+      "zona": "citta",
+      "indirizzo": null,
+      "indirizzoSicuro": false,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 6,
+        "parte": "pomeriggio"
+      },
+      "note": "Indirizzo da confermare: via Rossellini o via Carroceto 37"
+    },
+    {
+      "id": "toscanini",
+      "nome": "Farmacia Toscanini",
+      "zona": "citta",
+      "indirizzo": "Via Arturo Toscanini 130",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": null,
+      "note": "Non è nel PDF Federfarma 2026: orari da trovare"
+    },
+    {
+      "id": "lupo",
+      "nome": "Farmacia Lupo · Campoverde",
+      "zona": "frazioni",
+      "indirizzo": "Via Mediana 60",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "12:30"
+          ],
+          [
+            "15:30",
+            "19:00"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "12:30"
+          ],
+          [
+            "15:30",
+            "19:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 6,
+        "parte": "pomeriggio"
+      },
+      "localita": "Campoverde",
+      "telefonoDaConfermare": "0692902045",
+      "ferie": [
+        [
+          "08-10",
+          "08-23"
+        ]
+      ]
+    },
+    {
+      "id": "fiorillo",
+      "nome": "Farmacia Fiorillo · Campoleone",
+      "zona": "frazioni",
+      "indirizzo": "Via Nettunense 44",
+      "indirizzoSicuro": true,
+      "telefono": "069278503",
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "12:30"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "12:30"
+          ],
+          [
+            "16:00",
+            "19:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 4,
+        "parte": "pomeriggio"
+      },
+      "localita": "Campoleone",
+      "ferie": [
+        [
+          "08-14",
+          "08-23"
+        ]
+      ],
+      "telefonoFonte": "due elenchi concordano"
+    },
+    {
+      "id": "arpaia",
+      "nome": "Farmacia Arpaia · Campo di Carne",
+      "zona": "frazioni",
+      "indirizzo": "Via Nettunense 271",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "09:00",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "09:00",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "19:30"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 6,
+        "parte": "pomeriggio"
+      },
+      "localita": "Campo di Carne",
+      "telefonoDaConfermare": "069268306",
+      "ferie": [
+        [
+          "08-17",
+          "08-22"
+        ]
+      ],
+      "note": "Indirizzo da confermare: via Nettunense 271 o via Genio Civile 473 · indirizzo confermato da due elenchi (16/12)"
+    },
+    {
+      "id": "marcon",
+      "nome": "Farmacia Marcon · Casalazzara",
+      "zona": "frazioni",
+      "indirizzo": "Via Casalazzara",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 1,
+        "parte": "mattina"
+      },
+      "localita": "Casalazzara",
+      "ferie": [
+        [
+          "04-27",
+          "05-03"
+        ],
+        [
+          "08-10",
+          "08-30"
+        ]
+      ]
+    },
+    {
+      "id": "gianni",
+      "nome": "Farmacia Sant'Antonio · Carroceto",
+      "zona": "frazioni",
+      "indirizzo": "Via Carroceto 227/A",
+      "indirizzoSicuro": true,
+      "telefono": "0692860167",
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 1,
+        "parte": "mattina"
+      },
+      "localita": "Carroceto",
+      "telefonoFonte": "due elenchi concordano"
+    },
+    {
+      "id": "quarta",
+      "nome": "Farmacia Quarta · Fossignano",
+      "zona": "frazioni",
+      "indirizzo": "Via Apriliana 2/4",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "09:00",
+            "13:00"
+          ],
+          [
+            "16:15",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "09:00",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "19:30"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 1,
+        "parte": "mattina"
+      },
+      "localita": "Fossignano",
+      "note": "Indirizzo da confermare: via Aprilliana 2/4 o via Fossignano 78 · indirizzo confermato da due elenchi (16/12)"
+    },
+    {
+      "id": "lilium",
+      "nome": "Farmacia Lilium · La Cogna",
+      "zona": "frazioni",
+      "indirizzo": "Via della Cogna",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ]
+      },
+      "chiusura": {
+        "giorno": 1,
+        "parte": "mattina"
+      },
+      "localita": "La Cogna",
+      "sabato": [
+        [
+          "09:30",
+          "13:00"
+        ],
+        [
+          "16:00",
+          "19:30"
+        ]
+      ]
+    },
+    {
+      "id": "del-campo",
+      "nome": "Farmacia Del Campo",
+      "zona": "frazioni",
+      "indirizzo": "Via Pontina km 50,850",
+      "indirizzoSicuro": true,
+      "telefono": null,
+      "orari": {
+        "inverno": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:00",
+            "19:30"
+          ]
+        ],
+        "estate": [
+          [
+            "08:30",
+            "13:00"
+          ],
+          [
+            "16:30",
+            "20:00"
+          ]
+        ]
+      },
+      "statoAffidabile": false,
+      "note": "Km sulla Pontina da confermare (50,700 o 50,850) e mezza giornata di chiusura non chiara nel PDF · indirizzo confermato da due elenchi (16/12)"
+    }
+  ]
 }

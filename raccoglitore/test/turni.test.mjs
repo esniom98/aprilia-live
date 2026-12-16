@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { leggiTurni, costruisciTurno, serveAggiornare } from '../src/turni.mjs';
+
+const html = new TextDecoder('iso-8859-1').decode(readFileSync(new URL('./fixture/farmaciediturno.html', import.meta.url)));
+// la pagina vera ha 19 farmacie: la prova ne usa 3, quindi duplichiamo i blocchi per arrivare a 5
+const box = html.split('class="farmacia-box"');
+const html5 = html.replace('</body>', box.slice(1).map((b) => `<div class="farmacia-box"${b.replace(/<\/body>[\s\S]*/, '')}`).join('') + '</body>');
+
+test('legge la data e la farmacia di turno', () => {
+  const r = leggiTurni(html5);
+  assert.equal(r.data, '2026-12-16');
+  assert.equal(r.turni.length, 2); // Asole due volte (blocchi duplicati nella prova)
+  assert.equal(r.turni[0].nome, 'ASOLE');
+  assert.equal(r.turni[0].id, 'asole');
+  assert.match(r.turni[0].turno, /8:30 fino a domani/);
+});
+
+test('pagina diversa dal solito: niente turno', () => {
+  assert.equal(leggiTurni('<html>boh</html>'), null);
+  assert.equal(leggiTurni(html), null, 'troppo poche farmacie: la pagina è cambiata');
+});
+
+test('data diversa da oggi: niente turno', () => {
+  assert.equal(costruisciTurno(html5, '2026-12-17'), null);
+  const t = costruisciTurno(html5, '2026-12-16', new Date('2026-12-16T17:00:00Z'));
+  assert.equal(t.fonte.nome, 'farmaciediturno.org');
+  assert.equal(t.controllato, '2026-12-16T17:00:00.000Z');
+});
+
+test('si rilegge la pagina solo se serve', () => {
+  const adesso = Date.parse('2026-12-16T12:00:00Z');
+  assert.equal(serveAggiornare(null, '2026-12-16', adesso), true);
+  assert.equal(serveAggiornare({ data: '2026-12-15', controllato: '2026-12-16T11:59:00Z' }, '2026-12-16', adesso), true);
+  assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T11:00:00Z' }, '2026-12-16', adesso), false);
+  assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T08:00:00Z' }, '2026-12-16', adesso), true);
+});
