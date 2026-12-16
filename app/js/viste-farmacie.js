@@ -9,7 +9,16 @@ function disegno(viewBox, percorso, classe) {
   const p = document.createElementNS(SVG, 'path'); p.setAttribute('d', percorso); s.append(p);
   return s;
 }
-export const croceFarmacia = (classe = 'croce') => disegno('0 0 24 24', 'M9 2h6v7h7v6h-7v7H9v-7H2V9h7z', classe); // croce verde, simbolo delle farmacie
+// Croce verde con il bastone e il serpente di Asclepio: il simbolo delle farmacie.
+export function croceFarmacia(classe = 'croce') {
+  const s = disegno('0 0 24 24', 'M9 1.5h6V9h7.5v6H15v7.5H9V15H1.5V9H9z', classe);
+  const el = (nome, attr) => { const e = document.createElementNS(SVG, nome); for (const [k, v] of Object.entries(attr)) e.setAttribute(k, v); return e; };
+  const bianco = { stroke: '#fff', fill: 'none', 'stroke-linecap': 'round' };
+  s.append(el('path', { ...bianco, d: 'M12 4.2v15.6', 'stroke-width': '1.5' }),
+    el('path', { ...bianco, d: 'M12 7c3.4 0 3.4 3.1 0 3.1s-3.4 3.1 0 3.1 3.4 3.1 0 3.1', 'stroke-width': '1.4' }),
+    el('circle', { cx: '12', cy: '4.6', r: '1.1', fill: '#fff' }));
+  return s;
+}
 const telefono = () => disegno('0 0 24 24', 'M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z');
 const posizione = () => disegno('0 0 24 24', 'M12 2a7 7 0 0 0-7 7c0 5.200 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z');
 const lente = () => disegno('0 0 24 24', 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5');
@@ -55,7 +64,7 @@ const tastoLinkTurno = (ctx) => h('button', { type: 'button', class: 'turno-link
 
 export function vistaFarmacie(ctx) {
   const dati = ctx.farmacie;
-  const stato = ctx.statoFarmacie ??= { aperte: false, cerca: '', mostraCerca: false };
+  const stato = ctx.statoFarmacie ??= { aperte: false, cerca: '' };
   const titolo = h('span', { class: 'farmacie-titolo' }, croceFarmacia(), 'Farmacie');
   if (!dati) {
     ctx.testaFarmacie([titolo]);
@@ -69,24 +78,29 @@ export function vistaFarmacie(ctx) {
   const quando = new Date();
   const turni = turnoDiOggi(ctx.turno, dati.farmacie, quando);
   const rifai = () => ctx.ridisegna();
-  // conteggi: tutte, aperte adesso
-  const tutte = dati.farmacie.length;
+  // conteggio delle aperte adesso
   const nAperte = raggruppa(dati.farmacie, quando, dati.validoAnno).aperte.length;
-  const gruppo = (etichetta, ...voci) => h('div', { class: 'segmento', role: 'group', 'aria-label': etichetta }, ...voci);
-  const voce = (testo, conta, attivo, onclick, fuoco) => h('button', { type: 'button', 'data-fuoco': fuoco, 'aria-pressed': String(attivo), onclick },
-    testo, conta !== undefined && h('small', {}, String(conta)));
-  const campo = h('input', { type: 'search', id: 'cerca-farmacie', class: 'cerca-farmacie', placeholder: 'Cerca per nome o via', 'aria-label': 'Cerca una farmacia per nome o via', autocomplete: 'off', value: stato.cerca,
+  ctx.testaFarmacie([titolo]);
+  const slotTurno = h('div', { class: 'turno-slot' });
+  const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca e i filtri', onclick: () => { stato.cerca = ''; stato.aperte = false; rifai(); } }, '✕');
+  const campo = h('input', { type: 'search', id: 'cerca-farmacie', class: 'cerca-farmacie', placeholder: 'Cerca farmacia o via', 'aria-label': 'Cerca una farmacia per nome o via', autocomplete: 'off', value: stato.cerca,
     oninput: (e) => { stato.cerca = e.target.value; mostra(); } });
-  const lenteBtn = h('button', { type: 'button', class: 'lente', 'aria-label': 'Cerca una farmacia', 'aria-pressed': String(stato.mostraCerca), onclick: () => { stato.mostraCerca = !stato.mostraCerca; if (!stato.mostraCerca) stato.cerca = ''; rifai(); if (stato.mostraCerca) document.getElementById('cerca-farmacie')?.focus(); } }, lente());
-  ctx.testaFarmacie([stato.mostraCerca ? campo : titolo, lenteBtn]);
+  const aggiornaX = () => { x.hidden = !stato.cerca && !stato.aperte; }; // la ✕ c'è solo quando c'è qualcosa da azzerare
+  const interruttore = h('button', { type: 'button', class: 'filtro-aperte', 'data-fuoco': 'farm-aperte', 'aria-pressed': String(stato.aperte), onclick: () => { stato.aperte = !stato.aperte; rifai(); } },
+    'Aperte ora', h('small', {}, String(nAperte)));
   const barra = h('div', { class: 'farmacie-barra' },
-    h('div', { class: 'farmacie-filtri' },
-      gruppo('Quali farmacie', voce('Tutte', tutte, !stato.aperte, () => { stato.aperte = false; rifai(); }, 'farm-tutte'), voce('Aperte ora', nAperte, stato.aperte, () => { stato.aperte = true; rifai(); }, 'farm-aperte'))),
-    turni.length > 0 && strisciaTurno(ctx, turni));
+    h('div', { class: 'farmacie-ricerca' },
+      h('div', { class: 'cerca-box' }, lente(), campo, x),
+      interruttore),
+    slotTurno);
   const lista = h('div', { class: 'farmacie-lista' });
-  const inTurno = new Set(turni.map((t) => t.f?.id).filter(Boolean));
   const mostra = () => {
-    const trovate = filtraFarmacie(dati.farmacie, { cerca: stato.cerca }).filter((f) => !inTurno.has(f.id)); // quella di turno sta già nella striscia verde
+    aggiornaX();
+    // la striscia verde resta se la ricerca non la esclude; la farmacia di turno non si ripete nella lista
+    const visibili = turni.filter((t) => !stato.cerca || filtraFarmacie([t.f ?? { nome: t.nome }], { cerca: stato.cerca }).length);
+    slotTurno.replaceChildren(...(visibili.length ? [strisciaTurno(ctx, visibili)] : []));
+    const inTurno = new Set(visibili.map((t) => t.f?.id).filter(Boolean));
+    const trovate = filtraFarmacie(dati.farmacie, { cerca: stato.cerca }).filter((f) => !inTurno.has(f.id));
     const g = raggruppa(trovate, quando, dati.validoAnno);
     const ora = adessoAprilia(quando);
     const hhmm = `${Math.floor(ora.minuti / 60)}:${String(ora.minuti % 60).padStart(2, '0')}`;
@@ -98,10 +112,10 @@ export function vistaFarmacie(ctx) {
         ...sezione(festivo ? 'Oggi festivo' : `Chiuse adesso (${hhmm})`, g.chiuse),
         ...sezione(g.aperte.length || g.chiuse.length ? 'Orari da controllare' : 'Farmacie', g.incerte)];
     lista.replaceChildren(...(parti.length ? parti : [h('p', { class: 'vuoto' }, 'Nessuna farmacia trovata.')]));
+    // altezza della barra fissa (cambia se la striscia di turno compare o sparisce): tiene sotto di lei i titoli "Aperte adesso" / "Chiuse adesso"
+    requestAnimationFrame(() => { const b = document.querySelector('.farmacie-barra'); if (b) b.parentElement.style.setProperty('--barra-farmacie', `${b.offsetHeight}px`); });
   };
   mostra();
-  // altezza della barra fissa: serve a tenere sotto di lei i titoli "Aperte adesso" / "Chiuse adesso"
-  requestAnimationFrame(() => { const b = document.querySelector('.farmacie-barra'); if (b) b.parentElement.style.setProperty('--barra-farmacie', `${b.offsetHeight}px`); });
   return [
     barra,
     !turni.length && tastoLinkTurno(ctx),

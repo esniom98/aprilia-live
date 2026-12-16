@@ -48,7 +48,7 @@ const ctx = {
   ridisegna: () => disegna(),
   vaiAlleNotizie: () => vaiAllaHomeTop(),
   caricaFarmacie: () => caricaFarmacie(),
-  testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; }, // titolo e lente della pagina Farmacie stanno in alto, accanto ad Aprilia LIVE
+  testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; $('indietro-farmacie').hidden = !nodi.length; }, // titolo e lente della pagina Farmacie stanno in alto, accanto ad Aprilia LIVE
   vaiAInstallazione() { vai('impostazioni'); document.getElementById('installa')?.scrollIntoView({ block: 'start' }); },
   chiudiBannerInstalla() { chiudiBanner(); disegna(); }
 };
@@ -173,7 +173,7 @@ function disegna(pezzi) {
   if (ctx.vista === 'home' && !pezzi && !schedeAttuali().includes(ctx.categoria)) ctx.categoria = 'top';
   const vista = { home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi, farmacie: vistaFarmacie }[ctx.vista];
   const posizione = contenuto.scrollTop;
-  if (ctx.vista !== 'farmacie') ctx.testaFarmacie([]);
+  if (ctx.vista !== 'farmacie') { ctx.testaFarmacie([]); ctx.statoFarmacie = undefined; } // uscendo dalla pagina, ricerca e filtro si azzerano da soli
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
   contenuto.scrollTop = posizione; // si resta dove si era (cambiando schermata ci pensa vai() a tornare in cima)
   disegnaSchede();
@@ -277,6 +277,7 @@ function vaiAllaHomeTop() {
 document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => (b.dataset.vista === 'home' ? vaiAllaHomeTop() : vai(b.dataset.vista))));
 // Toccando "Aprilia Live" si torna alla Home, scheda Top, in cima alla lista
 $('logo').addEventListener('click', vaiAllaHomeTop);
+$('indietro-farmacie').addEventListener('click', vaiAllaHomeTop);
 $('meteo').addEventListener('click', () => vai('oggi'));
 $('farmacie').addEventListener('click', () => vai('farmacie'));
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applicaTema);
