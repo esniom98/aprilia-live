@@ -43,13 +43,13 @@ const CASI_REALI = [
   ['Acqua pubblica, il ruolo dei Comuni nell’assemblea di Aprilia', '', GN, 'politica'],
   ['Experience Barber Shop! A Natale regala un’emozione', 'Il Natale è il momento perfetto per dedicare un pensiero speciale alle persone a cui vogliamo...', 'https://www.aprilianews.it/attualita/experience-barber-shop/', 'economia'],
   ['Aprilia, scarichi nel Fosso Carrocetello: controlli dei Forestali e sanzioni per uno stabilimento', 'I cattivi odori provenienti dal Fosso Carrocetello, nella zona di via F. Baracca ad Aprilia, hanno fatto scattare i controlli dei Carabinieri Forestali.', 'https://www.h24notizie.com/2026/12/11/aprilia-scarichi/', 'ambiente'],
-  ['Aprilia - Lezioni al freddo anche alla "Da Vinci", i genitori: "Inviata diffida e chiesto sopralluogo alla Asl"', '"Non è possibile che, ancora oggi, siano i genitori a doversi attivare per cercare risposte"', 'https://www.studio93.it/aprilia-lezioni-al-freddo', 'scuola'],
+  ['Aprilia - Lezioni al freddo anche alla "Da Vinci", i genitori: "Inviata diffida e chiesto sopralluogo alla Asl"', '"Non è possibile che, ancora oggi, siano i genitori a doversi attivare per cercare risposte"', 'https://www.studio93.it/aprilia-lezioni-al-freddo', 'eventi'],
   // casi che erano già giusti e devono restarlo
   ['Fabbrica clandestina di sigarette scoperta ad Aprilia dalla Guardia di finanza, 17 arresti', '', GN, 'cronaca'],
   ['Aprilia - Controlli ad Alto Impatto in corso a Toscanini', 'Importante spiegamento di militari in viale Europa, in ausilio anche un elicottero che sta sorvolando la città', 'https://www.studio93.it/controlli', 'cronaca'],
   ['Giacomo Fabris, da 17 mesi non si trova: nuove ricerche nelle campagne tra Ardea e Aprilia', 'Proseguono le ricerche di Giacomo Fabris, il ragazzo scomparso da Ardea il 21 luglio 2025.', 'https://ilcaffe.tv/articolo/268944/giacomo-fabris', 'cronaca'],
   ['Aprilia, tentati omicidi e narcotraffico: il sistema di Demce & Co.', '', GN, 'cronaca'],
-  ['Aprilia, open day all\'Istituto Comprensivo "Pascoli": tappa a Montarelli', 'Un’occasione preziosa per visitare i diversi plessi, conoscere i docenti e scoprire le attività didattiche dell’istituto.', 'https://www.studio93.it/open-day-pascoli', 'scuola'],
+  ['Aprilia, open day all\'Istituto Comprensivo "Pascoli": tappa a Montarelli', 'Un’occasione preziosa per visitare i diversi plessi, conoscere i docenti e scoprire le attività didattiche dell’istituto.', 'https://www.studio93.it/open-day-pascoli', 'eventi'],
   ['Aprilia: “Acqua bene comune”, l’incontro pubblico del PD il 18 dicembre', '', 'https://www.aprilianews.it/politica/acqua-bene-comune/', 'politica'],
   ['Tabellino partita Virtus Gavignano C5 vs Campus Aprilia', '', GN, 'sport'],
   ['“SPAZIO alla Musica”, 5 concerti di Musica classica e Opera', '', 'https://www.aprilianews.it/eventi/spazio-alla-musica/', 'eventi'],
@@ -60,8 +60,8 @@ const CASI_REALI = [
   ['OBIETTIVO TERRA 2027: al via le iscrizioni al concorso fotografico dedicato alle Aree Protette', 'Cerimonia di premiazione a Roma il 24 maggio 2027', GN, 'eventi'],
   // segnalato da Simone il 15/12 sera: il presepe del Comitato di Quartiere era in Politica per la parola "comitato"
   ['Aprilia, si rinnova la magia del Presepe al quartiere Carroceto.', 'Un progetto comunitario del Comitato di Quartiere, dove ognuno ha contribuito come ha potuto, per realizzare un presepe rappresentativo di idee e sentimenti.', 'https://www.studio93.it/aprilia-si-rinnova-la-magia-del-presepe-al-quartiere-carroceto', 'eventi'],
-  // un concorso di presepi vinto da una scuola resta in Scuola
-  ['Presepi della Regione Lazio, vince l\'Istituto Matteotti di Aprilia', 'Gran parte del lavoro presepiale è stato realizzato con materiale riciclato dagli alunni della scuola: un lavoro scolastico.', 'https://www.studio93.it/presepi-regione-lazio', 'scuola'],
+  // un concorso di presepi vinto da una scuola: Eventi e cultura (dentro c'è anche la scuola)
+  ['Presepi della Regione Lazio, vince l\'Istituto Matteotti di Aprilia', 'Gran parte del lavoro presepiale è stato realizzato con materiale riciclato dagli alunni della scuola: un lavoro scolastico.', 'https://www.studio93.it/presepi-regione-lazio', 'eventi'],
   ['Aprilia, una cittadina pignora il Comune: se l’assicurazione non paga devono farlo le casse pubbliche', 'Una vicenda iniziata oltre quattro anni fa', 'https://ilcaffe.tv/articolo/268985/pignora', 'politica']
 ];
 
@@ -100,24 +100,24 @@ const CHILI = ['Come ripresentarsi l’8 gennaio senza troppi chili in eccesso?'
   'Aprilia – Una nuova interessate puntata della rubrica curata dal Dottor Greci cardiologo presso Centro Sana...',
   'https://www.aprilianews.it/attualita/come-ripresentarsi-l8-gennaio-senza-troppi-chili-in-eccesso/'];
 
-test('caso reale: la rubrica sui chili in eccesso va in Annunci utili (scelta di Simone), non in Cronaca', () => {
+test('caso reale: la rubrica sui chili in eccesso va in Info utili (scelta di Simone), non in Cronaca', () => {
   const r = spiegaCategoria(art(...CHILI, { sezioniSito: ['attualità'] }), categorie);
   assert.equal(r.categoria, 'annunci');
   assert.equal(r.certezza, 'parole');
 });
 
-test('consigli, benessere, ricette, oroscopo: in Annunci utili, mai in Cronaca', () => {
+test('consigli, benessere, ricette, oroscopo: in Info utili, mai in Cronaca', () => {
   for (const [t, attesa] of [
     ['Dieta dopo le feste: i consigli del nutrizionista', 'annunci'],
     ['Perdere peso senza rinunce, cosa dice il dietologo', 'annunci'],
     ['Oroscopo della settimana', 'annunci'],
     ['La ricetta del giorno: tortellini in brodo', 'annunci'],
-    // la salute vera resta in Salute
-    ['Pronto soccorso dell\'ospedale, lunghe attese', 'salute']
+    // anche la salute sta in Info utili
+    ['Pronto soccorso dell\'ospedale, lunghe attese', 'annunci']
   ]) assert.equal(spiegaCategoria(art(t), categorie).categoria, attesa, t);
 });
 
-test('senza indizi la categoria di riserva è Annunci utili, mai Cronaca; Varie non c\'è più', () => {
+test('senza indizi la categoria di riserva è Info utili, mai Cronaca; Varie non c\'è più', () => {
   assert.equal(categorie.predefinita, 'annunci');
   assert.equal(categorie.categorie.varie, undefined);
   assert.ok(!categorie.ordine.includes('varie'));
@@ -172,9 +172,9 @@ test('un articolo in archivio con una categoria che non esiste più (es. "varie"
 });
 
 test('un articolo già in archivio che oggi non ha indizi tiene la categoria sicura che aveva', () => {
-  const a = { ...art('Aprilia, ecco cosa è successo oggi'), categoria: 'cultura', categoriaCertezza: 'sezione', categoriaMotivo: 'sezione del sito' };
+  const a = { ...art('Aprilia, ecco cosa è successo oggi'), categoria: 'eventi', categoriaCertezza: 'sezione', categoriaMotivo: 'sezione del sito' };
   categorizzaTutti([a], categorie);
-  assert.equal(a.categoria, 'cultura');
+  assert.equal(a.categoria, 'eventi');
 });
 
 test('nomi propri: Antonino sì, Teatro Europa no (è un luogo), parole comuni no', () => {
@@ -218,7 +218,7 @@ test('raggruppa: i tre articoli su Antonino diventano una storia sola in Eventi,
 });
 
 test('categoria della storia: chi dichiara la sezione pesa più di chi ha solo parole chiave', () => {
-  const a = { categoria: 'cultura', categoriaCertezza: 'parole' };
+  const a = { categoria: 'sport', categoriaCertezza: 'parole' };
   const b = { categoria: 'eventi', categoriaCertezza: 'sezione' };
   assert.equal(categoriaDellaStoria([a, b], a), 'eventi');
   // la categoria "per difetto" non vince contro una sicura
@@ -229,7 +229,7 @@ test('Top: due notizie con lo stesso protagonista (nome raro) non occupano due p
   const st = (id, titolo, categoria, punteggio) => ({ id, titolo, sottotitolo: '', categoria, punteggio, fonte: id, motiviRilevanza: [], rilevanza: 1, localita: 'aprilia' });
   const storie = [
     st('x1', 'Antonino canta il Natale al Teatro Europa', 'eventi', 3),
-    st('x2', 'Il nuovo disco di Antonino presentato in libreria', 'cultura', 2.9),
+    st('x2', 'Il nuovo disco di Antonino presentato in libreria', 'eventi', 2.9),
     st('x3', 'Buche pericolose sulla Nettunense', 'viabilita', 2.5)
   ];
   const r = scegliTop(storie, { ...ranking.top, posti: 2, riservati: [] });

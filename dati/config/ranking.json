@@ -7,8 +7,20 @@
   "sogliaNomiDiversi": 0.75,
   "raggruppaPerNome": {
     "categorie": [
-      "eventi",
-      "cultura"
+      "eventi"
+    ],
+    "nonPer": [
+      "scuol",
+      "scolastic",
+      "istitut",
+      "liceo",
+      "studenti",
+      "alunni",
+      "docenti",
+      "asilo",
+      "open day",
+      "plesso",
+      "plessi"
     ],
     "massimoTitoli": 3
   },
@@ -18,7 +30,7 @@
   "contenuto": {
     "soglia": 0.4
   },
-  "_aiuto_raggruppa": "Due articoli sono la stessa storia se i titoli si somigliano almeno 'sogliaSimilarita' e sono entro 'finestraRaggruppamentoOre' ore. Ma se i due titoli nominano persone, scuole o posti diversi (es. open day alla 'Orzini' e alla 'Pascoli') restano separati, salvo titoli quasi uguali (almeno 'sogliaNomiDiversi'). Per le categorie di 'raggruppaPerNome.categorie' basta anche lo stesso nome proprio raro (che compare in al massimo 'massimoTitoli' titoli), es. 'Antonino' per lo stesso concerto. Stesso comunicato con titoli diversi: se i sottotitoli hanno almeno 'testoUguale.paroleDiFila' parole di fila identiche e i titoli almeno una parola in comune, è la stessa storia (0 = regola spenta). Stesso fatto riscritto con parole diverse: titolo + sottotitolo con molte parole rare in comune (somiglianza pesata almeno 'contenuto.soglia', 0 = regola spenta), stessa categoria, almeno una parola in comune nei titoli, almeno un dettaglio in comune (nome, via, numero) e nessun dettaglio che si contraddice (nomi del titolo assenti nell'altro articolo, numeri tutti diversi).",
+  "_aiuto_raggruppa": "Due articoli sono la stessa storia se i titoli si somigliano almeno 'sogliaSimilarita' e sono entro 'finestraRaggruppamentoOre' ore. Ma se i due titoli nominano persone, scuole o posti diversi (es. open day alla 'Orzini' e alla 'Pascoli') restano separati, salvo titoli quasi uguali (almeno 'sogliaNomiDiversi'). Per le categorie di 'raggruppaPerNome.categorie' basta anche lo stesso nome proprio raro (che compare in al massimo 'massimoTitoli' titoli), es. 'Antonino' per lo stesso concerto; non vale se uno dei due articoli ha una parola di 'raggruppaPerNome.nonPer' (la scuola: la stessa scuola fa notizie diverse, es. la 'Gramsci' premiata e la 'Gramsci' che apre la nuova sede). Stesso comunicato con titoli diversi: se i sottotitoli hanno almeno 'testoUguale.paroleDiFila' parole di fila identiche e i titoli almeno una parola in comune, è la stessa storia (0 = regola spenta). Stesso fatto riscritto con parole diverse: titolo + sottotitolo con molte parole rare in comune (somiglianza pesata almeno 'contenuto.soglia', 0 = regola spenta), stessa categoria, almeno una parola in comune nei titoli, almeno un dettaglio in comune (nome, via, numero) e nessun dettaglio che si contraddice (nomi del titolo assenti nell'altro articolo, numeri tutti diversi).",
   "giorniArchivio": 30,
   "giorniInFeed": 7,
   "ultimora": {

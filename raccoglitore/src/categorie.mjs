@@ -10,7 +10,7 @@
 //     non parlano per forza della stessa cosa.
 //  Cronaca e Politica (elenco richiedonoIndizioForte) sono sicure solo con una parola forte o la sezione del sito.
 //  Ogni categoria può avere frasi "escludi" che annullano le sue parole deboli (es. "comitato di quartiere").
-//  5. solo se non c'è proprio nulla: la categoria predefinita (Annunci utili: mai più Cronaca per difetto).
+//  5. solo se non c'è proprio nulla: la categoria predefinita (Info utili: mai più Cronaca per difetto).
 // Tutte le parole e i pesi stanno in dati/config/categorie.json.
 import { normalizza, trova, parole, similarita, creaDizionario, nomiPropri } from './testo.mjs';
 
