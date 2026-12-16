@@ -45,6 +45,25 @@
    "immagineVerificata": true
   },
   {
+   "id": "bd6fc2c8d2d9",
+   "titolo": "Mariani \"amuleto\" del Napoli: nessun'altra squadra ha vinto così tanto con l'arbitro di Aprilia",
+   "sottotitolo": "Il direttore di gara di Atalanta-Napoli \"porta bene\" al club di De Laurentiis: con lui in campo, la squadra azzurra ha vinto più di tutti.",
+   "link": "https://www.areanapoli.it/campionato/mariani-amuleto-del-napoli-nessun-altra-squadra-ha-vinto-cosi-tanto-con-l-arbitro-di-aprilia_644100.html",
+   "immagine": "https://www.areanapoli.it/immagini/notizie/webp/1200/a/arbitro_mariani.webp",
+   "data": "2026-12-16T18:30:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "AreaNapoli",
+   "fonteUrl": "https://www.areanapoli.it",
+   "fonte": "AreaNapoli",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: stesso nome: mariani con \"SERIE A - Atalanta-Napoli, arbitra Mariani di Aprilia, ecco \"; indizi deboli: \"squadra\" nel titolo (2 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNOFBISmNkN09BUG1jZTFFU2o4UmRMNWNUOUd2X1RjRUd2Q05FQmhCNklHOHRCbXFSZ2pZODdSWWZUWkxOb21rSVBDbk5kYmNTMzhZWXpGaERXRHBhR2pEN0wzMFd5S0VJekhBdXV0Y3lpTHptX1RfdV9IajJkLXdaT1JmS3lKazlIMnJrNEdBMTJCZTBfdld6bzFDNk45ekNPbndUMjB1LVRBVzZjbXlld1RuSm9vTWVhcG1zMmFWSHhsRUc5dUpOc1lTMHJVakZwRDZFT0lwVnU?oc=5",
+   "immagineProvata": true
+  },
+  {
    "id": "5b778982a947",
    "titolo": "Aprilia, il 20 dicembre a Fossignano la benedizione del presepe",
    "sottotitolo": "",
@@ -536,6 +555,23 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (19 punti)",
    "immagineVerificata": true
+  },
+  {
+   "id": "1a198f6b3638",
+   "titolo": "Tabellino partita Tigers Aprilia vs Project Don Bosco",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNT19LRVdHdU16LUhTdzNZQkVwOFBJMXB6UTdHREU3YUl3QTVFWFJrQVhDT3RaNC1yWjZrUHhubDJXdkxwVE5vaEN6ZlJEUDlhSDIwMlpleDIxbzdhZEthc0FSTkNGajlhREZFMjgyVUU5RE9uVU5WakpFLXhSdjhhUU1TX3J0T2V1ZTJqQW90VW9JY0FxVEpraGJvd0o2cFdaMl9PSHVQNjU2SmNSdDJPaHB0Nll1UFFZ?oc=5",
+   "immagine": null,
+   "data": "2026-12-16T09:17:13.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Tuttocampo",
+   "fonteUrl": "https://www.tuttocampo.it",
+   "fonte": "Tuttocampo",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo (12 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "ae87501a6879",
