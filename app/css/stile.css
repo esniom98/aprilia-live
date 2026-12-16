@@ -261,7 +261,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .servizi[hidden] { display: none; }
 .striscia-meteo, .tasto-farmacie { flex: 1 1 0; min-width: 0; min-height: max(44px, var(--tocco)); display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--scheda); color: var(--testo); font-size: calc(13px * var(--scala-testo)); font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; }
 .striscia-meteo[hidden] { display: none; }
-.tasto-farmacie { justify-content: flex-start; }
+.tasto-farmacie, .striscia-meteo { justify-content: center; }
 .croce { flex: none; width: calc(22px * var(--scala-testo)); height: calc(22px * var(--scala-testo)); fill: #1FAE5F; stroke: none; }
 .farmacie-testi { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; line-height: 1.1; }
 .farmacie-testi strong { font-size: calc(15px * var(--scala-testo)); }
