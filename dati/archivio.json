@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "96b450205209",
+   "titolo": "Aprilia, controlli straordinari dei Carabinieri: 107 persone identificate e 91 veicoli controllati",
+   "sottotitolo": "Controlli straordinari dei Carabinieri ad Aprilia, con un servizio ad alto impatto finalizzato alla prevenzione e al contrasto dell’illegalità. L’operazione, svolta nella…",
+   "link": "https://ilclandestinogiornale.radioroma.it/cronaca/250915/aprilia-controlli-straordinari-carabinieri-107-persone-91-veicoli/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/5kNG8ZawlxgvsEzq8FpJ8Gonga0BoRXCM4qWKYPx-e1797415613633.jpg",
+   "data": "2026-12-16T10:07:13.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "ultime notizie"
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"carabinieri\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo (27 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "00e20ee48d8d",
    "titolo": "Aprilia, differenziata: attenzione alle variazioni dei ritiri. Stop il 25 dicembre, il 1 e il 6 gennaio",
    "sottotitolo": "Ecco tutte le variazioni al normale calendario di ritiro per i mesi di dicembre e gennaio. Consulta i calendari della tua zona.",
