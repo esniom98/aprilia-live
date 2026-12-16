@@ -13,8 +13,8 @@
    "fonte": "Tutto Atalanta",
    "fonteId": "googlenews",
    "categoria": "sport",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"SERIE A - Atalanta-Napoli, arbitra Mariani di Aprilia, ecco \"",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"campionato\" nel sottotitolo, \"serie a\" nel sottotitolo, \"campion\" nel sottotitolo (7 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxONmloWk5Nc20xMWVDZW8zMVFpamxOUGV1NWNUcC1vNjZoeHVZaldQc2t6al9ncUxicnBEUmdWUFB0c0I5eUcwR3pIR3FDZDlvRlg3QVdvVnpBZ2RGQ2N5QlRjMkF5SnFsVnBySW1LQ25ucUZXWDRVOEJFRnQ2SVlCeWV5M0FOY0JwaFYzQkdjU2FaV2NwN2x3NDVYeHpPNGRjSDUwOEx4Yjh3WkFwcVRXSEp2WnZKRU1LU2Zza1AxRE5MUQ?oc=5",
    "immagineVerificata": true
