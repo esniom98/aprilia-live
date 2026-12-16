@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "f0295ab25473",
+   "titolo": "UNA PANCHINA ROSSA PER DIRE NO ALLA VIOLENZA DI GENERE",
+   "sottotitolo": "Una panchina rossa, un impegno condiviso contro la violenza sulle donne. Prosegue l’impegno di Fondazione Lifenet e dell’Ospedale Città di Aprilia nella sensibilizzazione e nel…",
+   "link": "https://latinatu.it/una-panchina-rossa-per-dire-no-alla-violenza-di-genere/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/962293131_2257342534996723_1836035969389620807_n-1152x1536.jpg",
+   "data": "2026-12-16T05:55:26.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#violenzadigenere"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "f2408d7adbcb",
    "titolo": "Aprilia, controlli con l’elicottero dei Carabinieri: 24 multe e nove veicoli sequestrati",
    "sottotitolo": "Operazione straordinaria con 30 militari e 15 pattuglie. Identificate 107 persone e controllati 91 veicoli. Nove persone segnalate alla Prefettura per possesso di droga L'articolo…",
@@ -30,7 +49,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"sequestr\" nel titolo, \"controlli\" nel titolo, \"droga\" nel sottotitolo (17 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "eabb11cd30fb",
