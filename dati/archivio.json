@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "5d9267fe0070",
+   "titolo": "Aprilia Multiservizi, ecco il profilo del nuovo liquidatore unico",
+   "sottotitolo": "Sarà Giampiero Sirleo ad occuparsi della chiusura dell’Asam. Il curriculum",
+   "link": "https://www.studio93.it/aprilia-multiservizi-ecco-il-profilo-del-nuovo-liquidatore-unico",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01KN6M1APQ4SS1236B7VC03MW2.jpg",
+   "data": "2026-12-16T16:03:55.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineVerificata": true
+  },
+  {
    "id": "e0273f927e57",
    "titolo": "Foto: Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia",
    "sottotitolo": "",
@@ -15,7 +34,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRAR\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "bd9934ea90c5",
@@ -32,7 +51,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRAR\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "00c1294a5ea7",
@@ -69,7 +88,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRAR\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "bfadad4c94a9",
@@ -102,7 +121,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRAR\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "1d9c48d37b8d",
@@ -374,11 +393,12 @@
    "fonte": "Gazzettino del Golfo",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Nettuno, cuoco accoltellato la notte di Halloween: arrestato\"",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo (9 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVmliaXdBMWl4TDFoTWtPQ3JPalhGcUdBcTdkcjNyRjBLWE1LMGhEam1XWC16bTdYMjdzbjRJd2syclI5enlIeWl4R3VYdUx5YkZBU1BZMGFjeXVYVFVVQkZNVk5PckxBUEdqcWd1c3BlVEMxUkJIUGtvTFNNd2RvMmd5Q2tlMXd0cHhMMkVzTzNPMzZJVGRQT0lVblJqR25Fd084SDB3?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "1416abafd8a2",
