@@ -21,7 +21,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"sequestr\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"inchiesta\" nel sottotitolo (13 punti)",
    "immagineProvata": true,
-   "immagineControlli": 1
+   "immagineControlli": 1,
+   "immagineVerificata": true
   },
   {
    "id": "dbc7cc3dca24",
