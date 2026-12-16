@@ -1,6 +1,43 @@
 {
  "articoli": [
   {
+   "id": "5b778982a947",
+   "titolo": "Aprilia, il 20 dicembre a Fossignano la benedizione del presepe",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSFVQT1pzTVpXa2Rjd0xPWXZiRnI1TkZHbXRyQlZfODlTY1BtUFUtdHZ3eGFJOFNrUHNmeTd3V0h6QWR0OFF6VGhXUERhaVFXVGp4TFU0Zld2Yk5kVVk1YzFadVAzTlBFdFE4OWFnTmtOOUp0TGQ1dGdUNTFBVmRzTmFZMVVwVnFObTQxdHZ0VHIyUzk1Q0dCMFJsLU0zTXdoeDVLWlktcUtLbGd4Y0l0Yjd1aGp3TVIwYVE?oc=5",
+   "immagine": null,
+   "data": "2026-12-16T18:00:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "eventi",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Il Comitato di Quartiere Fossignano invita la cittadinanza a\"; indizi deboli: \"presepe\" nel titolo (2 punti)",
+   "originaleTentativi": 1
+  },
+  {
+   "id": "2374212af1d2",
+   "titolo": "Aprilia, addio al progetto dei pannolini ecologici: dopo 15 anni arriva la chiusura",
+   "sottotitolo": "Il progetto dei “Pannolini Ecologici”, istituito ad Aprilia nel 2011, doveva incentivare le famiglie a scegliere pannolini lavabili per i propri bambini, riducendo così la…",
+   "link": "https://ilcaffe.tv/articolo/269155/aprilia-addio-al-progetto-dei-pannolini-ecologici-dopo-15-anni-arriva-la-chiusura",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/pannolini-riutilizzabili-e-usa-e-getta-1140x815.webp",
+   "data": "2026-12-16T17:59:40.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "politica",
+    "ambiente"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "1ff62a527cc8",
    "titolo": "Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia",
    "sottotitolo": "",
@@ -15,7 +52,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Inchiesta kartodromi partita da Aprilia: dissequestrata la p\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "898d7cd83edc",
