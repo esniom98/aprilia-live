@@ -113,8 +113,7 @@ function disegnaUltimaOra() {
 function disegnaMeteo() {
   const box = $('meteo');
   const m = ctx.meteo;
-  $('servizi').hidden = ctx.vista !== 'home';
-  document.querySelector('.testata').hidden = ctx.vista === 'farmacie'; // nella pagina Farmacie il titolo grande si toglie per fare spazio // meteo e tasto Farmacie stanno insieme sotto il titolo, solo nella Home
+  $('servizi').hidden = ctx.vista !== 'home'; // meteo e tasto Farmacie stanno insieme sotto il titolo, solo nella Home
   if (ctx.vista !== 'home' || !meteoValido(m)) { box.hidden = true; return; }
   const { simbolo, testo } = descrizioneMeteo(m.adesso.codice, m.adesso.giorno);
   box.hidden = false;

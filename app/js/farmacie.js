@@ -139,8 +139,8 @@ export function turnoDiOggi(turno, elenco, quando = new Date()) {
     nome: t.nome, turno: String(t.turno ?? ''), f: elenco.find((x) => x.id === t.id) ?? null
   }));
 }
-/** "8:30 fino a domani" -> "fino a domani 8:30" (frase breve per la striscia verde). */
+/** "8:30 fino a domani" -> "da 8:30 a domani" (frase breve per la striscia verde). */
 export function testoTurno(t) {
   const m = /^(\d{1,2}:\d{2})\s+fino\s+(.+)$/i.exec(t ?? '');
-  return m ? `dalle ${m[1]} fino ${m[2]}` : 'oggi';
+  return m ? `da ${m[1]} a ${m[2].replace(/^a\s+/i, '')}` : 'oggi';
 }

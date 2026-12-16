@@ -286,13 +286,14 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .segmento button[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); }
 .segmento small { margin-left: 4px; font-size: calc(11px * var(--scala-testo)); font-weight: 600; opacity: .75; }
 :root[data-tasti-grandi] .lente, :root[data-tasti-grandi] .segmento button { min-height: 50px; min-width: 50px; }
-.turno-oggi { flex: none; border-radius: 14px; background: #C6F432; color: #0A0F1E; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
-.turno-titolo { margin: 0; font-size: calc(12px * var(--scala-testo)); font-weight: 800; letter-spacing: .4px; }
-.turno-riga { display: flex; align-items: center; gap: 10px; }
-.turno-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: calc(13px * var(--scala-testo)); }
-.turno-testo strong { font-size: calc(17px * var(--scala-testo)); font-weight: 800; }
-.turno-azioni { flex: none; display: flex; gap: 8px; }
-.turno-fonte { align-self: flex-start; min-height: 32px; padding: 0; border: 0; background: none; color: #0A0F1E; font-size: calc(12px * var(--scala-testo)); font-weight: 700; text-decoration: underline; text-align: left; }
+.turno-oggi { flex: none; border-radius: 12px; background: #C6F432; color: #0A0F1E; padding: 6px 8px 6px 12px; display: flex; flex-direction: column; gap: 4px; }
+.turno-riga { display: flex; align-items: center; gap: 8px; }
+.turno-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: calc(12px * var(--scala-testo)); line-height: 1.15; }
+.turno-titolo { font-size: calc(11px * var(--scala-testo)); font-weight: 800; letter-spacing: .3px; }
+.turno-testo strong { font-size: calc(16px * var(--scala-testo)); font-weight: 800; }
+.turno-azioni { flex: none; display: flex; gap: 6px; }
+.turno-oggi .tondo { width: max(40px, var(--tocco)); height: max(40px, var(--tocco)); }
+.nota-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; min-height: 32px; }
 .turno-link { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 2px solid var(--accento); border-radius: 14px; background: none; color: var(--testo); font-size: calc(14px * var(--scala-testo)); text-align: left; }
 .turno-link .croce { width: calc(18px * var(--scala-testo)); height: calc(18px * var(--scala-testo)); }
 .farmacie-lista { flex: none; display: flex; flex-direction: column; gap: 8px; }

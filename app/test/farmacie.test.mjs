@@ -135,6 +135,6 @@ test('farmacia di turno: solo se la data del file è oggi', async () => {
   assert.deepEqual(turnoDiOggi(turno, dati.farmacie, new Date('2026-12-17T17:00:00Z')), [], 'file di ieri: niente turno');
   assert.deepEqual(turnoDiOggi(null, dati.farmacie, oggi), []);
   assert.deepEqual(turnoDiOggi({ data: '2026-12-16', turni: [] }, dati.farmacie, oggi), []);
-  assert.equal(testoTurno('8:30 fino a domani'), 'dalle 8:30 fino a domani');
+  assert.equal(testoTurno('8:30 fino a domani'), 'da 8:30 a domani');
   assert.equal(testoTurno(''), 'oggi');
 });
