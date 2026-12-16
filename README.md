@@ -4,6 +4,7 @@ App gratuita con le notizie della città di Aprilia (LT), raccolte dai siti loca
 Android (APK) e iPhone (app web installabile). Italiano, senza pubblicità.
 
 Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
+Regole (diritto d'autore, privacy, Android 2027) e idee per far crescere l'app: [docs/GUIDA-REGOLE-E-CRESCITA.md](docs/GUIDA-REGOLE-E-CRESCITA.md)
 
 ## Cartelle
 
