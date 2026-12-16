@@ -15,7 +15,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"raccolta fondi\" nel titolo, \"raccolta fondi\" nel sottotitolo (3 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "23d258e8017b",
@@ -266,7 +267,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"calcio\" nel titolo, \"partita\" nel titolo, \"tabellino\" nel titolo, \"calcio a 5\" nel titolo, \"futsal\" nel titolo (30 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "ded9f599c35f",
