@@ -14,7 +14,7 @@
    "fonteId": "googlenews",
    "categoria": "sport",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Atalanta-Napoli, designato l'arbitro: un fischietto di April\"",
+   "categoriaMotivo": "contesto: titolo simile con \"Atalanta-Napoli, designato l'arbitro: un fischietto di April\"; indizi deboli: \"modulo\" nel sottotitolo (1 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNY1VZMGdYV2lqZnhFeWFDNVFtRmVqbE9LcTZxSV9haFYxWVM4MEwtelMyZ2Z6b0Q1Z1VaQTlWWFA0aVluenVDd1ZDTEJhT0V1MXo1ZW1Xa01JYjlCY1lROUhXSDgzdUd5a09VUUtHRWZiMFdYdjRvNzNhOTB2MVg1bU51SHprTnJXVWNkVTZyX1ZqZ3RxM0VIZ3lDZUc0T0tV?oc=5",
    "immagineVerificata": true
