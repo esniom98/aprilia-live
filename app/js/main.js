@@ -1,13 +1,14 @@
 // Avvio dell'app: carica le notizie, disegna le schermate, gestisce stile e tema, salvate e aggiornamenti.
 import { h } from './dom.js';
-import { URL_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
+import { URL_NOTIZIE, URL_METEO, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
-import { impostazioni as memImp, salvate as memSalvate, cache } from './memoria.js';
+import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo } from './memoria.js';
+import { descrizioneMeteo, meteoValido, frasePerLettore } from './meteo.js';
 import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
 import { attivaScorrimento } from './scorri.js';
-import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni, chiudiFoglio } from './viste.js';
+import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni, vistaOggi, chiudiFoglio } from './viste.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
 import { applicaStile } from './stili.js';
@@ -18,6 +19,7 @@ const contenuto = $('contenuto');
 
 const ctx = {
   dati: { storie: [], categorie: { ordine: [], nomi: {} }, ultimora: null, aggiornato: null },
+  meteo: null,
   vista: 'home',
   categoria: 'top',
   ricerca: '',
@@ -40,6 +42,7 @@ const ctx = {
     if (fuoco) contenuto.querySelector(`[data-fuoco="${fuoco}"]`)?.focus({ preventScroll: true });
   },
   ridisegna: () => disegna(),
+  vaiAlleNotizie: () => vaiAllaHomeTop(),
   vaiAInstallazione() { vai('impostazioni'); document.getElementById('installa')?.scrollIntoView({ block: 'start' }); },
   chiudiBannerInstalla() { chiudiBanner(); disegna(); }
 };
@@ -100,6 +103,24 @@ function disegnaUltimaOra() {
   testo.style.animation = `entra ${entrata}s linear 1 both, scorri ${giro}s linear ${entrata}s infinite`;
 }
 
+// Striscia del meteo sotto il titolo (solo nella Home): simbolo, gradi, parole e minima/massima. Un tocco apre "Aprilia oggi".
+// Se il meteo manca o è vecchio la striscia non si vede: meglio niente che un meteo sbagliato.
+function disegnaMeteo() {
+  const box = $('meteo');
+  const m = ctx.meteo;
+  if (ctx.vista !== 'home' || !meteoValido(m)) { box.hidden = true; return; }
+  const { testo, simbolo } = descrizioneMeteo(m.adesso.codice, m.adesso.giorno);
+  const oggi = m.giorni[0];
+  box.hidden = false;
+  box.setAttribute('aria-label', frasePerLettore(m));
+  box.replaceChildren(
+    h('span', { class: 'meteo-simbolo', 'aria-hidden': 'true' }, simbolo),
+    h('strong', { class: 'meteo-gradi', 'aria-hidden': 'true' }, `${m.adesso.temp}°`),
+    h('span', { class: 'meteo-testo', 'aria-hidden': 'true' }, testo),
+    h('span', { class: 'meteo-minmax', 'aria-hidden': 'true' }, `${oggi.min}° / ${oggi.max}°`),
+    h('span', { class: 'meteo-freccia', 'aria-hidden': 'true' }, '›'));
+}
+
 const schedeAttuali = () => ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);
 
 function disegnaSchede() {
@@ -145,11 +166,12 @@ function disegna(pezzi) {
   // la categoria aperta non ha più notizie (es. dopo un aggiornamento): si torna a Top PRIMA di disegnare la lista,
   // altrimenti si vedeva "Nessuna notizia per ora" con la scheda Top accesa
   if (ctx.vista === 'home' && !pezzi && !schedeAttuali().includes(ctx.categoria)) ctx.categoria = 'top';
-  const vista = { home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni }[ctx.vista];
+  const vista = { home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi }[ctx.vista];
   const posizione = contenuto.scrollTop;
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
   contenuto.scrollTop = posizione; // si resta dove si era (cambiando schermata ci pensa vai() a tornare in cima)
   disegnaSchede();
+  disegnaMeteo();
   disegnaUltimaOra();
   aggiornaStato();
   document.querySelectorAll('.barra button').forEach((b) => {
@@ -212,6 +234,17 @@ async function caricaNotizie({ conAvviso = false } = {}) {
   }
 }
 
+async function caricaMeteo() {
+  try {
+    const meteo = await scaricaJson(URL_METEO);
+    if (!meteoValido(meteo)) return;
+    if (ctx.meteo && Date.parse(meteo.aggiornato) < Date.parse(ctx.meteo.aggiornato)) return; // copia di riserva più vecchia: si tiene la più nuova
+    ctx.meteo = meteo;
+    cacheMeteo.scrivi(meteo);
+    disegna();
+  } catch { /* senza rete resta l'ultimo meteo, finché non diventa troppo vecchio */ }
+}
+
 // Il tasto Home in basso e il titolo portano alla scheda Top, in cima, da qualsiasi schermata.
 function vaiAllaHomeTop() {
   ctx.categoria = 'top';
@@ -222,11 +255,12 @@ function vaiAllaHomeTop() {
 document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => (b.dataset.vista === 'home' ? vaiAllaHomeTop() : vai(b.dataset.vista))));
 // Toccando "Aprilia Live" si torna alla Home, scheda Top, in cima alla lista
 $('logo').addEventListener('click', vaiAllaHomeTop);
+$('meteo').addEventListener('click', () => vai('oggi'));
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applicaTema);
 document.addEventListener('al-installabile', () => { if (ctx.vista === 'impostazioni') disegna(); });
 
 const daIndirizzo = location.hash.slice(1);
-if (['cerca', 'salvate', 'impostazioni'].includes(daIndirizzo)) ctx.vista = daIndirizzo; // collegamenti diretti, es. #cerca
+if (['cerca', 'salvate', 'impostazioni', 'oggi'].includes(daIndirizzo)) ctx.vista = daIndirizzo; // collegamenti diretti, es. #cerca
 
 // Schermata di avvio (in index.html): sparisce in dissolvenza, senza spostarsi, appena la Home è disegnata.
 function chiudiAvvio() {
@@ -241,12 +275,14 @@ function chiudiAvvio() {
 
 applicaTema();
 usaDati(cache.leggi()); // subito le ultime notizie viste, anche senza rete
+if (meteoValido(cacheMeteo.leggi())) { ctx.meteo = cacheMeteo.leggi(); disegna(); }
+caricaMeteo();
 if (ctx.dati.storie.length) chiudiAvvio(); // notizie già in memoria: si parte subito
 caricaNotizie().finally(chiudiAvvio); // prima apertura: si aspetta la rete (o l'errore)
 setTimeout(chiudiAvvio, 4000); // mai più di 4 secondi
 controllaAggiornamento($('aggiornamento'));
-setInterval(() => { if (!document.hidden) caricaNotizie(); }, MINUTI_RICONTROLLO * 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); controllaAggiornamento($('aggiornamento')); } });
+setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); } }, MINUTI_RICONTROLLO * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); controllaAggiornamento($('aggiornamento')); } });
 
 attivaIndietro({
   chiudiSovrapposto: chiudiFoglio,
@@ -261,6 +297,6 @@ scivolaA = attivaScorrimento(contenuto, {
   anteprima: anteprimaCategoria,
   alCambio: mostraCategoria
 });
-attivaTira(contenuto, $('tira'), () => caricaNotizie({ conAvviso: true }));
+attivaTira(contenuto, $('tira'), () => { caricaMeteo(); return caricaNotizie({ conAvviso: true }); });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
