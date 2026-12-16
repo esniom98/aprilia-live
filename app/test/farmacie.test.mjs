@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { adessoAprilia, eFestivo, statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, soloTurno, linkChiama, linkMappa, farmacieValide, stagione } from '../js/farmacie.js';
+import { adessoAprilia, eFestivo, statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, linkChiama, linkMappa, farmacieValide, stagione } from '../js/farmacie.js';
 
 const dati = JSON.parse(readFileSync(new URL('../../dati/farmacie.json', import.meta.url), 'utf8')); // il file vero
 const per = (id) => dati.farmacie.find((f) => f.id === id);
@@ -112,14 +112,10 @@ test('filtri: zona, nome, via, frazione, accenti', () => {
   assert.equal(filtraFarmacie(dati.farmacie, { cerca: 'zzz' }).length, 0);
 });
 
-test('gruppi: aperte, chiuse, incerte; e avviso "solo la farmacia di turno"', () => {
+test('gruppi: aperte, chiuse, incerte', () => {
   const pom = raggruppa(dati.farmacie, alle('2026-12-16', '17:34'));
   assert.ok(pom.aperte.length >= 10);
   assert.ok(pom.incerte.some(({ f }) => f.id === 'toscanini'));
-  assert.equal(soloTurno(dati.farmacie, alle('2026-12-16', '17:34')), null);
-  assert.equal(soloTurno(dati.farmacie, alle('2026-12-16', '20:40')), 'chiuse');
-  assert.equal(soloTurno(dati.farmacie, alle('2026-12-20', '11:00')), 'festivo');
-  assert.equal(soloTurno(dati.farmacie, alle('2027-01-12', '11:00')), null, 'fuori dall\'anno: nessun avviso');
   const sera = raggruppa(dati.farmacie, alle('2026-12-16', '20:40'));
   assert.equal(sera.aperte.length, 0);
 });

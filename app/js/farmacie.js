@@ -110,14 +110,6 @@ export function raggruppa(elenco, quando = new Date(), validoAnno = 2026) {
   return g;
 }
 
-/** Tutte le farmacie con orario sono chiuse (sera, festivo): si avvisa che resta solo quella di turno. */
-export function soloTurno(elenco, quando = new Date(), validoAnno = 2026) {
-  const conStato = elenco.map((f) => statoFarmacia(f, quando, validoAnno)).filter(Boolean);
-  if (!conStato.length) return null;
-  if (conStato.some((s) => s.tipo === 'aperta')) return null;
-  return conStato.every((s) => s.tipo === 'festivo') ? 'festivo' : 'chiuse';
-}
-
 /** Collegamenti: chiama (solo con numero confermato) e mappe (solo con indirizzo sicuro). */
 export function linkChiama(f) { return /^\d{6,12}$/.test(f.telefono ?? '') ? `tel:${f.telefono}` : null; }
 export function linkMappa(f) {
