@@ -1,6 +1,6 @@
 // Schermata "Farmacie": elenco con orari, aperta/chiusa adesso, chiama e mappe. Si apre dal tasto Farmacie della Home.
 import { h } from './dom.js';
-import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, soloTurno, turnoDiOggi, testoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia } from './farmacie.js';
+import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, turnoDiOggi, testoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia } from './farmacie.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 function disegno(viewBox, percorso, classe) {
@@ -79,11 +79,10 @@ export function vistaFarmacie(ctx) {
     oninput: (e) => { stato.cerca = e.target.value; mostra(); } });
   const lenteBtn = h('button', { type: 'button', class: 'lente', 'aria-label': 'Cerca una farmacia', 'aria-pressed': String(stato.mostraCerca), onclick: () => { stato.mostraCerca = !stato.mostraCerca; if (!stato.mostraCerca) stato.cerca = ''; rifai(); if (stato.mostraCerca) document.getElementById('cerca-farmacie')?.focus(); } }, lente());
   const barra = h('div', { class: 'farmacie-barra' },
-    h('div', { class: 'farmacie-testa' }, indietro, h('h1', {}, croceFarmacia(), 'Farmacie'), lenteBtn),
+    h('div', { class: 'farmacie-testa' }, indietro, h('h1', {}, croceFarmacia(), 'Farmacie'), stato.mostraCerca && campo, lenteBtn),
     h('div', { class: 'farmacie-filtri' },
       gruppo('Quali farmacie', voce('Tutte', tutte, !stato.aperte, () => { stato.aperte = false; rifai(); }, 'farm-tutte'), voce('Aperte ora', nAperte, stato.aperte, () => { stato.aperte = true; rifai(); }, 'farm-aperte')),
       gruppo('Zona', voce('Città', undefined, stato.zona === 'citta', () => { stato.zona = stato.zona === 'citta' ? 'tutte' : 'citta'; rifai(); }, 'farm-citta'), voce('Frazioni', undefined, stato.zona === 'frazioni', () => { stato.zona = stato.zona === 'frazioni' ? 'tutte' : 'frazioni'; rifai(); }, 'farm-frazioni'))),
-    stato.mostraCerca && campo,
     turni.length > 0 && strisciaTurno(ctx, turni));
   const lista = h('div', { class: 'farmacie-lista' });
   const inTurno = new Set(turni.map((t) => t.f?.id).filter(Boolean));
@@ -102,14 +101,10 @@ export function vistaFarmacie(ctx) {
     lista.replaceChildren(...(parti.length ? parti : [h('p', { class: 'vuoto' }, 'Nessuna farmacia trovata.')]));
   };
   mostra();
-  const avvisoTurno = soloTurno(dati.farmacie, quando, dati.validoAnno);
-  const avviso = avvisoTurno && h('div', { class: 'farmacie-avviso', role: 'status' }, h('span', { 'aria-hidden': 'true' }, '🌙'),
-    h('span', {}, avvisoTurno === 'festivo' ? h('strong', {}, 'Oggi è festivo: aperta solo la farmacia di turno. ') : h('strong', {}, 'Chiuse tutte, tranne quella di turno, '), avvisoTurno === 'festivo' ? 'Di sera e di notte apre a chiamata.' : 'che di sera apre a chiamata.'));
   // altezza della barra fissa: serve a tenere sotto di lei i titoli "Aperte adesso" / "Chiuse adesso"
   requestAnimationFrame(() => { const b = document.querySelector('.farmacie-barra'); if (b) b.parentElement.style.setProperty('--barra-farmacie', `${b.offsetHeight}px`); });
   return [
     barra,
-    avviso,
     !turni.length && tastoLinkTurno(ctx),
     lista,
     h('p', { class: 'nota' }, 'Orari ordinari (Federfarma Latina e Asl Latina): festivi, turni e ferie possono cambiare, se è urgente chiama prima. In emergenza chiama il 112.'),
