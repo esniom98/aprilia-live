@@ -11,6 +11,7 @@ import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni, chiudiFoglio } 
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
 import { applicaStile } from './stili.js';
+import { condividi } from './condividi.js';
 
 const $ = (id) => document.getElementById(id);
 const contenuto = $('contenuto');
@@ -23,8 +24,21 @@ const ctx = {
   impostazioni: memImp.leggi(),
   salvate: memSalvate.leggi(),
   apri(storia) { apriArticolo(storia.link); },
+  async condividi(storia) {
+    const esito = await condividi(storia);
+    if (esito === 'copiata') mostraAvviso('Link copiato: incollalo dove vuoi');
+    else if (esito === 'errore') mostraAvviso('Non riesco a condividere');
+  },
   alternaSalvata(storia) { const ora = memSalvate.alterna(storia); ctx.salvate = memSalvate.leggi(); return ora; },
-  cambiaImpostazioni(parziale) { ctx.impostazioni = { ...ctx.impostazioni, ...parziale }; memImp.scrivi(ctx.impostazioni); applicaTema(); disegna(); },
+  cambiaImpostazioni(parziale) {
+    // il tasto appena toccato resta "a fuoco" anche dopo il ridisegno (importante per chi usa il lettore di schermo)
+    const fuoco = document.activeElement?.dataset?.fuoco;
+    ctx.impostazioni = { ...ctx.impostazioni, ...parziale };
+    memImp.scrivi(ctx.impostazioni);
+    applicaTema();
+    disegna();
+    if (fuoco) contenuto.querySelector(`[data-fuoco="${fuoco}"]`)?.focus({ preventScroll: true });
+  },
   ridisegna: () => disegna(),
   vaiAInstallazione() { vai('impostazioni'); document.getElementById('installa')?.scrollIntoView({ block: 'start' }); },
   chiudiBannerInstalla() { chiudiBanner(); disegna(); }
@@ -42,8 +56,13 @@ function apriArticolo(link) {
 function applicaTema() {
   const t = ctx.impostazioni.tema;
   const chiaro = t === 'chiaro' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
-  document.documentElement.dataset.tema = chiaro ? 'chiaro' : 'scuro';
-  const sfondo = applicaStile(document.documentElement, ctx.impostazioni.stile, chiaro);
+  const radice = document.documentElement;
+  radice.dataset.tema = chiaro ? 'chiaro' : 'scuro';
+  // Testo e tasti (accessibilità): le misure cambiano in stile.css in base a questi attributi
+  radice.dataset.testo = ctx.impostazioni.testo ?? 'normale';
+  radice.toggleAttribute('data-contrasto-alto', !!ctx.impostazioni.contrastoAlto);
+  radice.toggleAttribute('data-tasti-grandi', !!ctx.impostazioni.tastiGrandi);
+  const sfondo = applicaStile(radice, ctx.impostazioni.stile, chiaro, !!ctx.impostazioni.contrastoAlto);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', sfondo);
 }
 
@@ -129,11 +148,14 @@ function disegna(pezzi) {
   const vista = { home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni }[ctx.vista];
   const posizione = contenuto.scrollTop;
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
-  contenuto.scrollTop = ctx.vista === 'home' ? posizione : 0;
+  contenuto.scrollTop = posizione; // si resta dove si era (cambiando schermata ci pensa vai() a tornare in cima)
   disegnaSchede();
   disegnaUltimaOra();
   aggiornaStato();
-  document.querySelectorAll('.barra button').forEach((b) => b.classList.toggle('attiva', b.dataset.vista === ctx.vista));
+  document.querySelectorAll('.barra button').forEach((b) => {
+    b.classList.toggle('attiva', b.dataset.vista === ctx.vista);
+    if (b.dataset.vista === ctx.vista) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); // il lettore di schermo dice dove si è
+  });
 }
 
 function vai(vista) {

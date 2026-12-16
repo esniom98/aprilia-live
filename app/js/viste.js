@@ -75,6 +75,12 @@ function stella(s, ctx) {
     onclick: (e) => { const ora = ctx.alternaSalvata(s); e.currentTarget.setAttribute('aria-pressed', String(ora)); e.currentTarget.setAttribute('aria-label', ora ? `Togli dai salvati: ${s.titolo}` : `Salva: ${s.titolo}`); } }, icona(ICONE.stella));
 }
 
+// Tasti in basso a destra di ogni card: Condividi e stella per salvare (area da toccare 44x44, 56x56 con "Tasti più grandi")
+function condividiBtn(s, ctx) {
+  return h('button', { type: 'button', class: 'condividi', 'aria-label': `Condividi: ${s.titolo}`, onclick: () => ctx.condividi(s) }, icona(ICONE.condividi));
+}
+const azioni = (s, ctx) => h('div', { class: 'azioni' }, condividiBtn(s, ctx), stella(s, ctx));
+
 function cartaGrande(s, ctx) {
   const img = immagine(s, '', () => segnaposto(s.categoria, 'seg-grande'));
   const bottone = h('button', { type: 'button', class: 'grande', onclick: () => ctx.apri(s), 'aria-label': `Apri: ${s.titolo}` },
@@ -85,7 +91,7 @@ function cartaGrande(s, ctx) {
       meta(s, ctx)
     )
   );
-  return h('div', { class: 'carta grande-carta' }, bottone, stella(s, ctx));
+  return h('div', { class: 'carta grande-carta' }, bottone, azioni(s, ctx));
 }
 
 function cartaLista(s, numero, ctx) {
@@ -101,7 +107,7 @@ function cartaLista(s, numero, ctx) {
       ),
       img
     ),
-    stella(s, ctx)
+    azioni(s, ctx)
   );
 }
 
@@ -175,20 +181,28 @@ export function vistaSalvate(ctx) {
 export function vistaImpostazioni(ctx) {
   const imp = ctx.impostazioni;
   const stileAttuale = trovaStile(imp.stile).id;
-  const segmento = (valore, testo) => h('button', { type: 'button', 'aria-pressed': String(imp.tema === valore), onclick: () => ctx.cambiaImpostazioni({ tema: valore }) }, testo);
+  const segmento = (valore, testo) => h('button', { type: 'button', 'data-fuoco': `tema-${valore}`, 'aria-pressed': String(imp.tema === valore), onclick: () => ctx.cambiaImpostazioni({ tema: valore }) }, testo);
   // anteprima con i colori dello stile nel tema che si vede adesso (scuro o chiaro)
   const chiaro = document.documentElement.dataset.tema === 'chiaro';
   const sceltaStile = (st) => {
     const c = chiaro ? st.chiaro : st.scuro;
-    return h('button', { type: 'button', class: 'stile-btn', 'aria-pressed': String(st.id === stileAttuale), 'aria-label': `Stile ${st.nome}: ${st.descrizione}`, onclick: () => ctx.cambiaImpostazioni({ stile: st.id }) },
+    return h('button', { type: 'button', class: 'stile-btn', 'data-fuoco': `stile-${st.id}`, 'aria-pressed': String(st.id === stileAttuale), 'aria-label': `Stile ${st.nome}: ${st.descrizione}`, onclick: () => ctx.cambiaImpostazioni({ stile: st.id }) },
       h('span', { class: 'anteprima-stile', 'aria-hidden': 'true', style: `--a-sfondo:${c.sfondo};--a-scheda:${c.scheda};--a-accento:${c.accento}` }, h('span'), h('span'), h('span')),
       st.nome);
   };
   const pillole = ctx.dati.categorie.ordine.map((c) => {
     const attiva = imp.preferite.includes(c);
-    return h('button', { type: 'button', class: 'pillola', 'aria-pressed': String(attiva),
+    return h('button', { type: 'button', class: 'pillola', 'data-fuoco': `pref-${c}`, 'aria-pressed': String(attiva),
       onclick: () => ctx.cambiaImpostazioni({ preferite: attiva ? imp.preferite.filter((x) => x !== c) : [...imp.preferite, c] }) }, ctx.dati.categorie.nomi[c] ?? c);
   });
+  // Testo e tasti: per chi vede poco o ha le dita meno precise. Si vede subito il risultato.
+  const sceltaTesto = (valore, testo) => h('button', { type: 'button', 'data-fuoco': `testo-${valore}`, 'aria-pressed': String((imp.testo ?? 'normale') === valore), onclick: () => ctx.cambiaImpostazioni({ testo: valore }) }, testo);
+  const interruttore = (chiave, titolo, spiegazione) => {
+    const id = `int-${chiave}`;
+    return h('div', { class: 'riga' },
+      h('span', { id }, titolo, h('small', {}, spiegazione)),
+      h('button', { type: 'button', class: 'interruttore', 'data-fuoco': id, role: 'switch', 'aria-checked': String(!!imp[chiave]), 'aria-labelledby': id, onclick: () => ctx.cambiaImpostazioni({ [chiave]: !imp[chiave] }) }));
+  };
   const voce = (titolo, valore, ...dentro) => h('details', { class: 'voce-altro' }, h('summary', {}, h('span', {}, titolo), valore && h('span', { class: 'valore' }, valore)), h('div', { class: 'dentro' }, ...dentro));
   return [
     h('h1', { class: 'titolo-vista' }, 'Impostazioni'),
@@ -196,6 +210,13 @@ export function vistaImpostazioni(ctx) {
       h('h3', {}, 'Stile'),
       h('div', { class: 'stili', role: 'group', 'aria-label': 'Stile dell\'app' }, STILI.map(sceltaStile)),
       h('div', { class: 'riga' }, h('span', {}, 'Tema'), h('div', { class: 'segmenti', role: 'group', 'aria-label': 'Tema' }, segmento('scuro', 'Scuro'), segmento('chiaro', 'Chiaro'), segmento('auto', 'Auto')))
+    ),
+    h('section', { class: 'gruppo' },
+      h('h3', {}, 'Testo e tasti'),
+      h('div', { class: 'blocco' }, h('span', { id: 'etichetta-testo' }, 'Dimensione del testo'),
+        h('div', { class: 'segmenti larghi', role: 'group', 'aria-labelledby': 'etichetta-testo' }, sceltaTesto('normale', 'Normale'), sceltaTesto('grande', 'Grande'), sceltaTesto('molto-grande', 'Molto grande'))),
+      interruttore('contrastoAlto', 'Contrasto alto', 'Colori più netti, testo più facile da leggere'),
+      interruttore('tastiGrandi', 'Tasti più grandi', 'Più facili da toccare')
     ),
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Categorie preferite'),

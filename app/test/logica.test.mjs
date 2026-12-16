@@ -160,3 +160,40 @@ test('stili: colori completi e testi leggibili', () => {
     if (st.coloriCategorie) for (const [cat, [scuro, chiaro]] of Object.entries(COLORI_CATEGORIE)) assert.ok(contrasto(modo === 'scuro' ? scuro : chiaro, c.scheda) >= 4.5, `${dove}: colore di ${cat}`);
   }
 });
+
+test('contrasto alto: con tutti gli stili, scuro e chiaro, i testi si leggono ancora meglio', async () => {
+  const { coloriStile } = await import('../js/stili.js');
+  for (const st of STILI) for (const chiaro of [false, true]) {
+    const c = coloriStile(st.id, chiaro, true);
+    const dove = `${st.nome} ${chiaro ? 'chiaro' : 'scuro'} contrasto alto`;
+    assert.ok(contrasto(c.testo, c.sfondo) >= 15 && contrasto(c.testo, c.scheda) >= 15, `${dove}: testo`);
+    assert.ok(contrasto(c.secondario, c.scheda) >= 12, `${dove}: testo secondario`);
+    assert.ok(contrasto(c.linea, c.scheda) >= 3, `${dove}: bordi visibili`);
+    assert.ok(contrasto(c.etichetta, c.scheda) >= 4.5, `${dove}: etichetta categoria`);
+    assert.ok(contrasto(c.attivo, c.scheda) >= 3, `${dove}: tasto attivo in basso`);
+    assert.ok(contrasto(c.accento, c.scheda) >= 3 || contrasto(c.accento, c.sfondo) >= 3, `${dove}: tasti colorati visibili`);
+    assert.ok(contrasto(c['cat-colore'], c.scheda) >= 4.5 && contrasto(c['ora-colore'], c.scheda) >= 4.5, `${dove}: colori Ultim'ora`);
+    if (st.coloriCategorie) for (const [cat, [scuro, chiaroCat]] of Object.entries(COLORI_CATEGORIE)) assert.ok(contrasto(chiaro ? chiaroCat : scuro, c.scheda) >= 4.5, `${dove}: colore di ${cat}`);
+  }
+  assert.deepEqual(coloriStile('live', false), trovaStile('live').scuro); // senza contrasto alto: colori dello stile, invariati
+});
+
+import { testoCondivisione } from '../js/logica.js';
+
+test('Condividi: link all\'articolo originale, poi "Letta su Aprilia LIVE" con il link dell\'app', () => {
+  const s = { titolo: '  Nuova rotatoria in via Nettunense ', link: 'https://www.ilcaffe.tv/articolo/123' };
+  const r = testoCondivisione(s, 'https://esniom98.github.io/aprilia-live/');
+  assert.equal(r.title, 'Nuova rotatoria in via Nettunense');
+  assert.equal(r.text, 'Nuova rotatoria in via Nettunense\nhttps://www.ilcaffe.tv/articolo/123\n\nLetta su Aprilia LIVE: https://esniom98.github.io/aprilia-live/');
+  // link non sicuro: non si condivide
+  assert.ok(!testoCondivisione({ titolo: 'X', link: 'javascript:alert(1)' }, 'https://a.it/').text.includes('javascript'));
+  // senza indirizzo dell'app: solo titolo e link
+  assert.equal(testoCondivisione(s, '').text, 'Nuova rotatoria in via Nettunense\nhttps://www.ilcaffe.tv/articolo/123');
+});
+
+test('Condividi: l\'indirizzo dell\'app è uno solo, in config.js, ed è https', async () => {
+  const { readFileSync } = await import('node:fs');
+  const config = readFileSync(new URL('../js/config.js', import.meta.url), 'utf8');
+  const m = config.match(/INDIRIZZO_APP = '([^']+)'/);
+  assert.ok(m && m[1].startsWith('https://'));
+});
