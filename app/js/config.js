@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.1.32';
+export const VERSIONE_APP = '0.1.33';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -11,6 +11,12 @@ export const URL_NOTIZIE = [
 export const URL_METEO = [
   'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/meteo.json',
   './dati/meteo.json'
+];
+
+// Elenco delle farmacie di Aprilia (dati/farmacie.json, a mano): prima GitHub, poi la copia pubblicata con l'app.
+export const URL_FARMACIE = [
+  'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/farmacie.json',
+  './dati/farmacie.json'
 ];
 
 // Messaggio di aggiornamento deciso dall'admin (stesso sistema delle notizie).
@@ -29,4 +35,4 @@ export const INDIRIZZO_APP = 'https://esniom98.github.io/aprilia-live/';
 export const MINUTI_RICONTROLLO = 5;
 
 // File dell'app: servono per l'aggiornamento (si riscaricano tutti, saltando la memoria del telefono).
-export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/meteo.js', 'js/config.js'];
+export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/config.js'];
