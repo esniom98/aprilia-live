@@ -1,6 +1,43 @@
 {
  "articoli": [
   {
+   "id": "1ff62a527cc8",
+   "titolo": "Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSDU3cVVMWm1HSU1IS3pKR21vTldMbW56NVpzaGZ6OWVGbnZWdWdicW02cWsweFpqMDFGXzdfZ2xQazJJdHhZeU9uSWZmQTgydmZtTE4yZWVkeVRlUjJBaXZlbDdlQUpjcWZaVHFhOG1UcndYcHBlWTgtZGFrSERNS0hDamhfZkhCdzN1MGxncEp6WkJBeVpBMUxYUmZHSFp2UkF2VWMwYUtMcmZtNUpGTzlR?oc=5",
+   "immagine": null,
+   "data": "2026-12-16T17:38:21.000Z",
+   "sezioniSito": [],
+   "fonteNome": "L'Adige",
+   "fonteUrl": "https://www.ladige.it",
+   "fonte": "L'Adige",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Inchiesta kartodromi partita da Aprilia: dissequestrata la p\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
+   "originaleTentativi": 1
+  },
+  {
+   "id": "898d7cd83edc",
+   "titolo": "Aprilia, stasera al Teatro Europa il concerto di Daniele De Martino.",
+   "sottotitolo": "Una serata all’insegna delle emozioni, durante la quale l'artista ripercorrerà le tappe principali della sua carriera.",
+   "link": "https://www.studio93.it/aprilia-serata-neomelodica-al-teatro-europa-con-il-concerto-di-daniele-de-martino",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/BZ4GZCUqQAdX8bXVogpYhIa3vB3fxXcDzLyZSn70.jpg",
+   "data": "2026-12-16T17:21:00.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "lazio",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"teatro\" nel titolo, \"serata\" nel sottotitolo (15 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "4f61eed1b38c",
    "titolo": "Inchiesta kartodromi partita da Aprilia: dissequestrata la pista di Ferrara.",
    "sottotitolo": "Il Riesame di Roma rimuove i sigilli all'impianto dopo la caduta di autoriciclaggio e aggravante mafiosa. Restano in carcere gli indagati pontini.",
