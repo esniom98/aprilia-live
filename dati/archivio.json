@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "00548671c0d7",
+   "titolo": "Ad Aprilia nasce NEXUM MIND: il tuo futuro inizia dalle relazioni",
+   "sottotitolo": "Una nuova opportunità di formazione e crescita professionale arriva ad Aprilia con NEXUM MIND, la Scuola...",
+   "link": "https://www.aprilianews.it/attualita/ad-aprilia-nasce-nexum-mind-il-tuo-futuro-inizia-dalle-relazioni/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Iscrizioni-aperte-alla-scuola-Nexum-Mind.png",
+   "data": "2026-12-16T13:44:54.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"scuola\" nel sottotitolo (3 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "e3d53df8e672",
    "titolo": "APRILIA: Cagnolino trovato senza una zampa, parte la raccolta fondi",
    "sottotitolo": "Aprilia – Cagnolino intrappolato perde una zampa. Parte raccolta fondi per le cure veterinarie. Ad Aprilia...",
@@ -267,7 +284,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"calcio\" nel titolo, \"partita\" nel titolo, \"tabellino\" nel titolo, \"calcio a 5\" nel titolo, \"futsal\" nel titolo (30 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "ded9f599c35f",
