@@ -83,7 +83,7 @@ export function vistaFarmacie(ctx) {
   ctx.testaFarmacie([titolo]);
   const slotTurno = h('div', { class: 'turno-slot' });
   const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca e i filtri', onclick: () => { stato.cerca = ''; stato.aperte = false; rifai(); } }, '✕');
-  const campo = h('input', { type: 'search', id: 'cerca-farmacie', class: 'cerca-farmacie', placeholder: 'Cerca farmacia o via', 'aria-label': 'Cerca una farmacia per nome o via', autocomplete: 'off', value: stato.cerca,
+  const campo = h('input', { type: 'search', id: 'cerca-farmacie', class: 'cerca-farmacie', placeholder: 'Cerca', 'aria-label': 'Cerca una farmacia per nome o via', autocomplete: 'off', value: stato.cerca,
     oninput: (e) => { stato.cerca = e.target.value; mostra(); } });
   const aggiornaX = () => { x.hidden = !stato.cerca && !stato.aperte; }; // la ✕ c'è solo quando c'è qualcosa da azzerare
   const interruttore = h('button', { type: 'button', class: 'filtro-aperte', 'data-fuoco': 'farm-aperte', 'aria-pressed': String(stato.aperte), onclick: () => { stato.aperte = !stato.aperte; rifai(); } },
@@ -91,7 +91,8 @@ export function vistaFarmacie(ctx) {
   const barra = h('div', { class: 'farmacie-barra' },
     h('div', { class: 'farmacie-ricerca' },
       h('div', { class: 'cerca-box' }, lente(), campo, x),
-      interruttore),
+      interruttore,
+      h('a', { class: 'vicino-a-me', href: 'https://www.google.com/maps/search/farmacia+vicino+a+me', target: '_blank', rel: 'noopener', 'aria-label': 'Farmacie vicino a me, su Google Maps', title: 'Vicino a me' }, posizione(), h('span', {}, 'Vicino'))),
     slotTurno);
   const lista = h('div', { class: 'farmacie-lista' });
   const mostra = () => {
