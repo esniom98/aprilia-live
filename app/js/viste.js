@@ -247,48 +247,53 @@ export function vistaImpostazioni(ctx) {
 // "Aprilia oggi": meteo di adesso, delle prossime ore e dei prossimi giorni. Si apre toccando la striscia del meteo in Home.
 // Le allerte della Protezione civile NON sono ancora automatiche: c'è un riquadro che manda ai canali ufficiali.
 const LINK_ALLERTE = [
-  ['Protezione civile Regione Lazio', 'https://protezionecivile.regione.lazio.it/'],
-  ['Allertamento meteo-idro nazionale', 'https://rischi.protezionecivile.gov.it/it/approfondimento/rischio-meteo-idro-lallertamento']
+  ['Protezione civile Lazio', 'https://protezionecivile.regione.lazio.it/'],
+  ['Allerte nazionali', 'https://rischi.protezionecivile.gov.it/it/approfondimento/rischio-meteo-idro-lallertamento']
 ];
 
 export function vistaOggi(ctx) {
   const m = ctx.meteo;
-  const titolo = [
-    h('button', { type: 'button', class: 'indietro', onclick: () => ctx.vaiAlleNotizie() }, h('span', { 'aria-hidden': 'true' }, '‹ '), 'Notizie'),
-    h('h1', { class: 'titolo-vista' }, 'Aprilia oggi')
-  ];
-  const allerte = h('section', { class: 'scheda-oggi' },
-    h('h3', {}, 'Allerte meteo'),
-    h('p', { class: 'nota' }, "Qui non compaiono ancora le allerte in automatico. Con temporali o maltempo forte controlla sempre i canali ufficiali, che dicono se c'è un'allerta su Aprilia:"),
-    ...LINK_ALLERTE.map(([nome, link]) => h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: () => ctx.apri({ link }) }, nome)));
-  if (!meteoValido(m)) {
-    return [...titolo, h('p', { class: 'vuoto' }, 'Il meteo non è disponibile in questo momento. Riprova tra poco.'), allerte];
+  const valido = meteoValido(m);
+  const { testo, simbolo } = valido ? descrizioneMeteo(m.adesso.codice, m.adesso.giorno) : { testo: '', simbolo: '🌡️' };
+  // in alto, accanto ad "Aprilia LIVE" (come nella pagina Farmacie): il titolo con il simbolo del tempo di adesso
+  ctx.testaFarmacie([h('span', { class: 'farmacie-titolo' }, h('span', { class: 'titolo-simbolo', 'aria-hidden': 'true' }, simbolo), 'Meteo')]);
+  const allerte = h('section', { class: 'scheda-oggi allerte-oggi' },
+    h('p', { class: 'nota' }, 'Le allerte non sono ancora automatiche: con maltempo forte guarda i canali ufficiali.'),
+    h('div', { class: 'allerte-tasti' }, ...LINK_ALLERTE.map(([nome, link]) => h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: () => ctx.apri({ link }) }, nome))));
+  if (!valido) {
+    return [h('p', { class: 'vuoto' }, 'Il meteo non è disponibile in questo momento. Riprova tra poco.'), allerte];
   }
-  const { testo, simbolo } = descrizioneMeteo(m.adesso.codice, m.adesso.giorno);
-  const dettagli = [m.adesso.percepita != null && `Percepita ${m.adesso.percepita}°`, m.adesso.vento != null && `Vento ${m.adesso.vento} km/h`, m.adesso.umidita != null && `Umidità ${m.adesso.umidita}%`].filter(Boolean).join(' · ');
   const oggi = dataLocale(m);
+  const dettagli = [m.adesso.percepita != null && `Percepita ${m.adesso.percepita}°`, m.adesso.vento != null && `Vento ${m.adesso.vento} km/h`, m.adesso.umidita != null && `Umidità ${m.adesso.umidita}%`].filter(Boolean).join(' · ');
+  const giornoOggi = m.giorni.find((g) => g.data === oggi);
+  const prossimi = m.giorni.filter((g) => g.data !== oggi);
+  const conPioggia = m.ore.some((o) => o.pioggia >= 30); // la riga della pioggia c'è solo se serve
+  // barra fissa: "adesso" resta in alto mentre scorre il resto
+  const barra = h('div', { class: 'farmacie-barra' },
+    h('section', { class: 'oggi-adesso', 'aria-label': `Adesso ad Aprilia: ${m.adesso.temp} gradi, ${testo.toLowerCase()}` },
+      h('span', { class: 'oggi-simbolo', 'aria-hidden': 'true' }, simbolo),
+      h('strong', { class: 'oggi-gradi' }, `${m.adesso.temp}°`),
+      h('div', { class: 'oggi-descrizione' }, h('strong', {}, testo)),
+      giornoOggi && h('div', { class: 'oggi-oggi', 'aria-label': `Oggi massima ${giornoOggi.max}, minima ${giornoOggi.min}` }, h('strong', { 'aria-hidden': 'true' }, `${giornoOggi.max}°`), h('span', { class: 'nota', 'aria-hidden': 'true' }, `${giornoOggi.min}°`)),
+      dettagli && h('span', { class: 'oggi-dettagli nota' }, dettagli)));
+  // l'altezza della barra serve a tenere sotto di lei i titoli delle sezioni
+  requestAnimationFrame(() => { const x = document.querySelector('.farmacie-barra'); if (x) x.parentElement.style.setProperty('--barra-farmacie', `${x.offsetHeight}px`); });
   return [
-    ...titolo,
-    h('section', { class: 'scheda-oggi' },
-      h('h3', {}, 'Adesso ad Aprilia'),
-      h('div', { class: 'oggi-adesso' },
-        h('span', { class: 'oggi-simbolo', 'aria-hidden': 'true' }, simbolo),
-        h('strong', { class: 'oggi-gradi' }, `${m.adesso.temp}°`),
-        h('div', { class: 'oggi-descrizione' }, h('strong', {}, testo), h('span', { class: 'nota' }, dettagli)))),
-    m.ore.length > 0 && h('section', { class: 'scheda-oggi' },
-      h('h3', {}, 'Prossime ore'),
-      h('ul', { class: 'oggi-ore' }, ...m.ore.map((o) => h('li', { role: 'group', 'aria-label': `Alle ${oraDi(o.ora)}: ${o.temp} gradi, ${descrizioneMeteo(o.codice, o.giorno).testo.toLowerCase()}` },
-        h('span', { class: 'nota', 'aria-hidden': 'true' }, oraDi(o.ora)),
-        h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(o.codice, o.giorno).simbolo),
-        h('strong', { 'aria-hidden': 'true' }, `${o.temp}°`))))),
-    h('section', { class: 'scheda-oggi' },
-      h('h3', {}, 'Prossimi giorni'),
-      h('ul', { class: 'oggi-giorni' }, ...m.giorni.map((g) => h('li', { role: 'group', 'aria-label': `${nomeGiorno(g.data, oggi)}: ${descrizioneMeteo(g.codice).testo.toLowerCase()}${g.pioggia >= 30 ? `, pioggia ${g.pioggia} per cento` : ''}, massima ${g.max}, minima ${g.min}` },
-        h('span', { class: 'oggi-nome', 'aria-hidden': 'true' }, nomeGiorno(g.data, oggi)),
-        h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(g.codice).simbolo),
-        g.pioggia >= 30 && h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, `💧 ${g.pioggia}%`),
-        h('span', { class: 'oggi-minmax', 'aria-hidden': 'true' }, h('strong', {}, `${g.max}°`), ' ', h('span', { class: 'nota' }, `${g.min}°`)))))),
+    barra,
+    m.ore.length > 0 && h('h2', { class: 'farmacie-sezione' }, 'Prossime ore'),
+    m.ore.length > 0 && h('ul', { class: 'oggi-ore scheda-oggi' }, ...m.ore.map((o) => h('li', { role: 'group', 'aria-label': `Alle ${oraDi(o.ora)}: ${o.temp} gradi, ${descrizioneMeteo(o.codice, o.giorno).testo.toLowerCase()}${o.pioggia >= 30 ? `, pioggia ${o.pioggia} per cento` : ''}` },
+      h('span', { class: 'nota', 'aria-hidden': 'true' }, oraDi(o.ora)),
+      h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(o.codice, o.giorno).simbolo),
+      h('strong', { 'aria-hidden': 'true' }, `${o.temp}°`),
+      conPioggia && h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, o.pioggia >= 30 ? `💧${o.pioggia}%` : '')))),
+    prossimi.length > 0 && h('h2', { class: 'farmacie-sezione' }, 'Prossimi giorni'),
+    prossimi.length > 0 && h('ul', { class: 'oggi-giorni scheda-oggi' }, ...prossimi.map((g) => h('li', { role: 'group', 'aria-label': `${nomeGiorno(g.data, oggi)}: ${descrizioneMeteo(g.codice).testo.toLowerCase()}${g.pioggia >= 30 ? `, pioggia ${g.pioggia} per cento` : ''}, massima ${g.max}, minima ${g.min}` },
+      h('span', { class: 'oggi-nome', 'aria-hidden': 'true' }, nomeGiorno(g.data, oggi)),
+      h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(g.codice).simbolo),
+      h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, g.pioggia >= 30 ? `💧 ${g.pioggia}%` : ''),
+      h('span', { class: 'oggi-minmax', 'aria-hidden': 'true' }, h('strong', {}, `${g.max}°`), ' ', h('span', { class: 'nota' }, `${g.min}°`))))),
+    h('h2', { class: 'farmacie-sezione' }, 'Allerte meteo'),
     allerte,
-    h('p', { class: 'nota' }, 'Meteo: ', h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ` (licenza CC BY 4.0). Aggiornato alle ${oraAggiornamento(m.aggiornato)}. Le previsioni possono cambiare: per decisioni importanti guarda le fonti ufficiali.`)
+    h('p', { class: 'nota' }, 'Meteo: ', h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ` (CC BY 4.0), aggiornato alle ${oraAggiornamento(m.aggiornato)}. Le previsioni possono cambiare.`)
   ].filter(Boolean);
 }
