@@ -24,10 +24,9 @@ a { color: inherit; }
 #app { position: relative; overflow: hidden; display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 640px; margin: 0 auto; padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-.testata { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 8px; }
-.logo { background: none; border: 0; padding: 0; color: inherit; min-height: 44px; text-align: left; font-size: 25px; font-weight: 800; letter-spacing: -0.5px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.testata { display: flex; align-items: center; justify-content: space-between; padding: 6px 18px 4px; }
+.logo { background: none; border: 0; padding: 0; color: inherit; min-height: 40px; text-align: left; font-size: 25px; font-weight: 800; letter-spacing: -0.5px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .nome-logo { display: flex; align-items: center; gap: 8px; line-height: 1.1; }
-.sottotitolo-logo { font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--secondario); line-height: 1.2; }
 .live { background: var(--accento); color: var(--su-accento); border-radius: 7px; padding: 0 8px; font-size: 20px; }
 
 .ultimora { background: var(--scheda); color: var(--testo); display: flex; align-items: center; min-height: 28px; overflow: hidden; width: 100%; border-block: 1px solid var(--linea, rgba(127,127,127,.18)); }
@@ -153,7 +152,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .passi { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; line-height: 1.4; font-size: calc(15px * var(--scala-testo)); }
 
 /* ultimo aggiornamento, a destra del nome */
-.stato-agg { margin-left: auto; margin-right: 10px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.stato-agg { margin-left: auto; margin-right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 6px; line-height: 1.2; }
 .stato-agg[hidden] { display: none; }
 .etichetta-agg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--secondario); font-weight: 600; }
 .stato-agg strong { font-size: 13px; }
@@ -161,7 +160,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .stato-agg.fermo .puntino-rosso { background: var(--secondario); animation: none; }
 @keyframes pulsa { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .puntino-rosso { animation: none; } }
-@media (max-width: 360px) { .etichetta-agg { font-size: 10px; } .logo { font-size: 21px; } .sottotitolo-logo { font-size: 10px; } .live { font-size: 17px; } }
+@media (max-width: 360px) { .etichetta-agg { font-size: 10px; } .logo { font-size: 21px; } .live { font-size: 17px; } }
 
 /* tira per aggiornare */
 .tira { position: absolute; left: 50%; top: 120px; margin-left: -20px; width: 40px; height: 40px; border-radius: 50%; background: var(--scheda); color: var(--attivo); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.3); opacity: 0; visibility: hidden; pointer-events: none; z-index: 5; transform: translateY(-44px); }
