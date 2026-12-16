@@ -1,11 +1,12 @@
 name: Pubblica sito (app web)
 
 # Pubblica l'app web su GitHub Pages (indirizzo gratuito tipo esniom98.github.io/aprilia-live).
-# Parte da sola quando cambia l'app o il messaggio di aggiornamento, e si può lanciare anche a mano.
+# Pubblica anche la pagina di download (cartella sito/, indirizzo .../aprilia-live/scarica/).
+# Parte da sola quando cambia l'app, la pagina di download o il messaggio di aggiornamento, e si può lanciare anche a mano.
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'dati/versione.json', '.github/workflows/pubblica-sito.yml']
+    paths: ['app/**', 'sito/**', 'dati/versione.json', '.github/workflows/pubblica-sito.yml']
   workflow_dispatch: {}
 
 permissions:
@@ -34,6 +35,7 @@ jobs:
           rm -rf _sito/test _sito/package.json
           mkdir _sito/dati
           cp dati/notizie.json dati/versione.json _sito/dati/   # copia di riserva: l'app legge i dati aggiornati da GitHub
+          cp -r sito _sito/scarica   # pagina di download: .../aprilia-live/scarica/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
