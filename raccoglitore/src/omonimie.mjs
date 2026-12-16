@@ -2,6 +2,36 @@
 import { normalizza } from './testo.mjs';
 
 const contiene = (testo, lista) => lista.some((p) => testo.includes(` ${normalizza(p)}`));
+const dominio = (url) => { try { return new URL(url).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
+
+/**
+ * Testata di moto e motori (es. Motorcycle Sports da Google Notizie): scartata sempre, anche se il titolo
+ * non ha parole da moto ("Márquez: avvisai Ducati di Aprilia..."). Guarda il sito del giornale (fonteUrl,
+ * o il link se non è di Google) e il nome della testata. Elenchi in filtro-aprilia.json → fontiMoto.
+ */
+export function fonteMoto(notizia, filtro) {
+  const cfg = filtro.fontiMoto ?? {};
+  const domini = (cfg.domini ?? []).map((d) => d.toLowerCase());
+  for (const url of [notizia.fonteUrl, notizia.link]) {
+    const d = dominio(url);
+    if (d && domini.some((x) => d === x || d.endsWith(`.${x}`))) return true;
+  }
+  // nome della testata: solo per Google Notizie (per i siti letti direttamente è il nome scelto da noi)
+  const nome = ` ${normalizza(notizia.fonteNome ?? (notizia.fonteId === 'googlenews' ? notizia.fonte ?? '' : ''))} `;
+  return contiene(nome, cfg.paroleNelNome ?? []);
+}
+
+/**
+ * Conferma forte che si parla della città: titolo che inizia con "Aprilia", "ad/a/in Aprilia", "comune/sindaco di Aprilia"
+ * nel titolo, oppure una delle "conferme" di luogo (Latina, Pontina, Campoverde...). "di Aprilia" da solo NON basta:
+ * può essere la casa motociclistica ("Márquez: avvisai Ducati di Aprilia...", 16/12).
+ */
+export function cittaCerta(notizia, filtro) {
+  const titolo = ` ${normalizza(notizia.titolo)} `;
+  if (/^ aprilia /.test(titolo) || /\b(ad|a|in|comune di|sindaco di|citta di)\s+aprilia\b/.test(titolo)) return true;
+  const testo = titolo + ` ${normalizza(`${notizia.sottotitolo ?? ''} ${(notizia.sezioniSito ?? []).join(' ')}`)} `;
+  return contiene(testo, filtro.conferme ?? []);
+}
 
 /**
  * modo:
@@ -13,6 +43,7 @@ export function eAprilia(notizia, filtro, modo = 'provincia') {
   const resto = ` ${normalizza(`${notizia.sottotitolo} ${notizia.link} ${(notizia.sezioniSito ?? []).join(' ')}`)} `;
   const testo = titolo + resto;
   if (!/\baprilia\b/.test(testo)) return false;
+  if (fonteMoto(notizia, filtro)) return false;
   if (contiene(testo, filtro.altroLuogo ?? [])) return false;
   // Se il titolo cita Aprilia e parla di moto: è la moto. Se ne parla solo il testo si guarda anche lì.
   if (contiene(testo, filtro.moto ?? [])) {
@@ -33,6 +64,7 @@ export function eAprilia(notizia, filtro, modo = 'provincia') {
 export function ammessa(articolo, ambito, filtro, luogoCfg, luogoPrincipale) {
   const titolo = ` ${normalizza(articolo.titolo)} `;
   const testo = titolo + ` ${normalizza(`${articolo.sottotitolo ?? ''} ${articolo.link ?? ''}`)} `;
+  if (fonteMoto(articolo, filtro)) return false;
   if (contiene(testo, filtro.altroLuogo ?? [])) return false;
   const citaAprilia = /\baprilia\b/.test(testo);
   if (citaAprilia && contiene(testo, filtro.moto ?? [])) {
@@ -58,7 +90,7 @@ export function soloComeFonte(articolo, filtro, luogoCfg, luogoPrincipale) {
   const titolo = ` ${normalizza(articolo.titolo)} `;
   const testo = titolo + ` ${normalizza(`${articolo.sottotitolo ?? ''} ${articolo.link ?? ''}`)} `;
   if (contiene(testo, filtro.altroLuogo ?? [])) return false;
-  if (contiene(testo, filtro.moto ?? [])) return false;
+  if (contiene(testo, filtro.moto ?? []) || fonteMoto(articolo, filtro)) return false;
   if (luogoPrincipale(articolo, luogoCfg).dove !== 'inizio-titolo') return false;
   // Aprilia nel resto del titolo: si toglie il comune in testa e si guarda se resta un luogo di Aprilia
   const resto = { titolo: String(articolo.titolo ?? '').replace(/^[^,:\-–—]*[,:\-–—]/, ''), sottotitolo: '', link: '' };

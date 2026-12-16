@@ -11,7 +11,7 @@ import { elencoDubbie, controlliDaGuardare } from './coerenza.mjs';
 import { suggerisciSezioni, casiDaImparare, AIUTO_SUGGERIMENTI } from './impara.mjs';
 import { scegliTop, ordinaConTop } from './top.mjs';
 import { vietato } from './robots.mjs';
-import { eAprilia, ammessa, soloComeFonte } from './omonimie.mjs';
+import { eAprilia, ammessa, soloComeFonte, cittaCerta } from './omonimie.mjs';
 import { luogoPrincipale } from './rilevanza.mjs';
 import { leggiRisultatiGoogle } from './scopri-siti.mjs';
 import { trovaFotoMancanti, controllaFoto } from './immagini.mjs';
@@ -191,7 +191,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const giorniArchivio = ranking.giorniArchivio ?? 30;
   const giorniInFeed = ranking.giorniInFeed ?? 7;
   const limite = adesso - giorniArchivio * GIORNO;
-  const articoli = [...archivio.values()]
+  let articoli = [...archivio.values()]
     .filter((a) => new Date(a.data).getTime() >= limite && new Date(a.data).getTime() <= adesso + 6 * 3600e3)
     // solo notizie con luogo principale Aprilia (vale anche per l'archivio già presente: si ripulisce da solo).
     // Eccezione: "Nettuno, ... arrestato ad Aprilia" resta come soloFonte: può comparire solo tra le fonti
@@ -206,6 +206,12 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   // le categorie si ricalcolano a ogni giro con le regole più recenti, tutte insieme: così una notizia con pochi indizi
   // prende la categoria delle altre notizie sullo stesso argomento (vedi src/categorie.mjs)
   categorizzaTutti(articoli, categorie, { luoghi: [...(rilevanzaCfg?.luogo?.citta ?? []), ...(rilevanzaCfg?.luogo?.altriComuni ?? [])] });
+  // la categoria di riserva (Info utili) non è un posto per le notizie "di passaggio": una notizia arrivata da
+  // Google Notizie (testata qualsiasi) senza nessun indizio di categoria entra solo se è sicuramente sulla città
+  // (titolo "Aprilia, ...", "ad Aprilia", Latina, Pontina, Campoverde...). Caso vero del 16/12: "Márquez: avvisai
+  // Ducati di Aprilia prima della lotta per il titolo 2026" (MotoGP) finito in Info utili.
+  const tipoSito = new Map((await leggiJson(path.join(cfg, 'siti.json'), [])).map((s) => [s.id, s.tipo]));
+  articoli = articoli.filter((a) => !(tipoSito.get(a.fonteId) === 'googlenews' && a.categoriaCertezza === 'predefinita' && !cittaCerta(a, filtro)));
   // foto (vedi src/immagini.mjs e src/originali-google.mjs), poche richieste per giro:
   // 1) notizie di Google Notizie: articolo vero e foto dal feed del giornale che l'ha scritto
   // 2) foto delle notizie nuove: si controlla che l'indirizzo funzioni, quelle rotte si tolgono

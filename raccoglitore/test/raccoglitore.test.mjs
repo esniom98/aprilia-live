@@ -170,6 +170,83 @@ test('ricerche generiche di Google ("Aprilia"): la moto e il mercato dei team no
   assert.equal(eAprilia(n('Violenza sulle donne, ad Aprilia una panchina rossa nel parco Carroceto'), filtro), true);
 });
 
+// Caso vero del 16/12 (segnalato da Simone con uno screenshot): da Google Notizie, ricerca "Aprilia", la testata
+// Motorcycle Sports ha portato una notizia di MotoGP finita in Info utili. Il titolo non aveva parole da moto
+// dell'elenco di allora e "di Aprilia" sembrava un luogo.
+const MARQUEZ = {
+  id: '4a2719f832d9',
+  titolo: 'Márquez: avvisai Ducati di Aprilia prima della lotta per il titolo 2026',
+  sottotitolo: '',
+  link: 'https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZ1F1TnV5R1ptNTBPUElnNUtVMVl6NjZ6US1PaUJMRUs2ZU83OXlrdkNOT200Z1k2cFl4VDFHZXVPcWdKTk1NWm5FaE9DU0JLNDctVk01d042VlRtb2xJakpQRlI5aHhsNEM0cndtOGVhbm1SM0ViSm5pSE1xZVVSMVM1cVBkazhFOXRqcFFSYjRrNjlFdDB1NVoya2dVbEo5ck1uR0ctdlRhWFUwYUZiNm1NcEdkSy1kX185eVk4R1FpbUIxbmxkWUNiN1JYUk1DVU1acmFEdw?oc=5',
+  immagine: null,
+  data: '2026-12-16T09:24:46.000Z',
+  sezioniSito: [],
+  fonteNome: 'Motorcycle Sports',
+  fonteUrl: 'https://motorcyclesports.net',
+  fonte: 'Motorcycle Sports',
+  fonteId: 'googlenews',
+  categoria: 'annunci',
+  categoriaCertezza: 'predefinita'
+};
+
+test('MotoGP da Google Notizie (caso vero del 16/12): fermata dal titolo e dalla testata, anche separatamente', async () => {
+  const { fonteMoto, ammessa } = await import('../src/omonimie.mjs');
+  const { luogoPrincipale } = await import('../src/rilevanza.mjs');
+  const rilevanza = JSON.parse(await readFile(path.join(radiceVera, 'dati', 'config', 'rilevanza.json'), 'utf8'));
+  // la notizia vera: non entra da Google e, se è già in archivio, sparisce
+  assert.equal(eAprilia(MARQUEZ, filtro), false);
+  assert.equal(ammessa(MARQUEZ, 'provincia', filtro, rilevanza.luogo, luogoPrincipale), false);
+  // solo il titolo (testata qualsiasi): Márquez e Ducati sono parole da moto
+  assert.equal(eAprilia(n(MARQUEZ.titolo), filtro), false);
+  // solo la testata (titolo senza parole da moto): Motorcycle Sports è una testata di moto, per sito e per nome
+  const neutro = { ...n('Le parole del campione su Aprilia e il futuro'), fonteNome: 'Motorcycle Sports', fonteUrl: 'https://motorcyclesports.net' };
+  assert.equal(fonteMoto(neutro, filtro), true);
+  assert.equal(eAprilia(neutro, filtro), false);
+  assert.equal(fonteMoto({ ...neutro, fonteNome: 'Altro nome', fonteUrl: 'https://www.gpone.com' }, filtro), true);
+  assert.equal(fonteMoto({ ...neutro, fonteNome: 'Corse di Moto', fonteUrl: 'https://sconosciuto.test' }, filtro), true);
+  // altri titoli tipici di MotoGP con "Aprilia" e senza le parole di prima
+  for (const t of [
+    'Pecco Bagnaia ad Aprilia? Le prime parole dopo il test',
+    'Acosta: «Aprilia è stata la sorpresa dell\'anno»',
+    'Quartararo e Yamaha guardano ad Aprilia per il 2027',
+    'Ducati, Dall\'Igna: Aprilia ci ha dato filo da torcere',
+    'Aprilia al Mugello, giornata di test',
+    'Aprilia, la pole position di Bezzecchi a Misano'
+  ]) assert.equal(eAprilia(n(t), filtro), false, t);
+  // le testate locali vere non sono scambiate per testate di moto
+  for (const [nome, url] of [['Latina Oggi', 'https://www.latinaoggi.eu'], ['LatinaNews', 'https://www.latinanews.eu'], ['Il Corriere di Latina', 'https://www.ilcorrieredilatina.it'], ['Il Quotidiano del Lazio', 'https://www.ilquotidianodellazio.it'], ['Etruria News', 'https://etrurianews.it']]) {
+    assert.equal(fonteMoto({ ...n('Aprilia, notizia'), fonteNome: nome, fonteUrl: url }, filtro), false, nome);
+  }
+});
+
+test('Info utili (categoria di riserva) non fa passare le notizie di Google Notizie che non sono sicuramente sulla città', async () => {
+  const { writeFile } = await import('node:fs/promises');
+  const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
+  await mkdir(path.join(radice, 'dati'), { recursive: true });
+  await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
+  const siti = [{ id: 'googlenews', nome: 'Google Notizie', sito: 'https://news.google.com', feed: 'https://news.google.com/rss', tipo: 'googlenews', ricerche: ['Aprilia'], giorni: 2, soloAprilia: 'provincia', ambito: 'provincia', attivo: true }];
+  await writeFile(path.join(radice, 'dati', 'config', 'siti.json'), JSON.stringify(siti));
+  const art = (id, titolo, fonte, fonteUrl) => ({ id, titolo, sottotitolo: '', link: `https://news.google.com/rss/articles/${id}`, immagine: null, data: '2026-12-16T09:00:00.000Z', sezioniSito: [], fonte, fonteNome: fonte, fonteId: 'googlenews', fonteUrl });
+  // in archivio: la notizia MotoGP vera, una pagina di risultati senza indizi e una notizia vera sulla città
+  await writeFile(path.join(radice, 'dati', 'archivio.json'), JSON.stringify({ articoli: [
+    MARQUEZ,
+    art('s1', 'Akkademy Aprilia contro F.C. Montenero risultati in diretta, testa a testa e formazioni', 'Sofascore', 'https://www.sofascore.test'),
+    art('v1', 'Aprilia, una panchina rossa contro la violenza di genere', 'Agenzia', 'https://agenzia.test')
+  ] }));
+  // da Google ritorna la stessa notizia MotoGP (con un altro link) e un'altra notizia vaga
+  const item = (t, l, nome, url) => `<item><title>${t} - ${nome}</title><link>${l}</link><pubDate>Wed, 16 Dec 2026 09:24:46 GMT</pubDate><source url="${url}">${nome}</source></item>`;
+  const rss = `<rss><channel>${item(MARQUEZ.titolo, 'https://news.google.com/rss/articles/altro', 'Motorcycle Sports', 'https://motorcyclesports.net')}${item('Le pagelle di Aprilia nel 2026', 'https://news.google.com/rss/articles/vaga', 'Sito Qualsiasi', 'https://qualsiasi.test')}</channel></rss>`;
+  const fetchFn = async (url) => (String(url).includes('news.google.com/rss/search') ? { ok: true, status: 200, headers: { get: () => null }, text: async () => rss } : { ok: false, status: 404, headers: { get: () => null }, text: async () => '' });
+  await esegui({ radice, fetchFn, adesso: Date.parse('2026-12-16T14:00:00Z') });
+  const archivio = JSON.parse(await readFile(path.join(radice, 'dati', 'archivio.json'), 'utf8'));
+  const notizie = JSON.parse(await readFile(path.join(radice, 'dati', 'notizie.json'), 'utf8'));
+  const titoli = archivio.articoli.map((a) => a.titolo);
+  assert.ok(!titoli.some((t) => /Márquez|Akkademy|pagelle/.test(t)), titoli.join(' | '));
+  assert.ok(titoli.some((t) => /panchina rossa/.test(t)), 'la notizia vera sulla città resta');
+  assert.ok(!notizie.storie.some((s) => /Márquez|Ducati/.test(s.titolo)));
+  await rm(radice, { recursive: true, force: true });
+});
+
 test('scopre il feed dalla home quando l\'indirizzo scritto è sbagliato e spiega gli errori', async () => {
   const { writeFile } = await import('node:fs/promises');
   const radice = await mkdtemp(path.join(tmpdir(), 'raccoglitore-'));
