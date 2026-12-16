@@ -246,6 +246,7 @@ export function vistaImpostazioni(ctx) {
 
 // "Aprilia oggi": meteo di adesso, delle prossime ore e dei prossimi giorni. Si apre toccando la striscia del meteo in Home.
 // Le allerte della Protezione civile NON sono ancora automatiche: c'è un riquadro che manda ai canali ufficiali.
+const LINK_FARMACIE = 'https://web.pharmaround.it/farmacie/aprilia'; // sito esterno: l'app non copia i suoi dati, apre solo la pagina
 const LINK_ALLERTE = [
   ['Protezione civile Regione Lazio', 'https://protezionecivile.regione.lazio.it/'],
   ['Allertamento meteo-idro nazionale', 'https://rischi.protezionecivile.gov.it/it/approfondimento/rischio-meteo-idro-lallertamento']
@@ -257,12 +258,16 @@ export function vistaOggi(ctx) {
     h('button', { type: 'button', class: 'indietro', onclick: () => ctx.vaiAlleNotizie() }, h('span', { 'aria-hidden': 'true' }, '‹ '), 'Notizie'),
     h('h1', { class: 'titolo-vista' }, 'Aprilia oggi')
   ];
+  const farmacie = h('section', { class: 'scheda-oggi' },
+    h('h3', {}, 'Farmacia di turno'),
+    h('button', { type: 'button', class: 'pulsante piccolo', onclick: () => ctx.apri({ link: LINK_FARMACIE }) }, '💊 Chi è di turno oggi ad Aprilia'),
+    h('p', { class: 'nota' }, 'Si apre il sito Pharmaround. I turni possono cambiare: in caso di urgenza chiama la farmacia.'));
   const allerte = h('section', { class: 'scheda-oggi' },
     h('h3', {}, 'Allerte meteo'),
     h('p', { class: 'nota' }, "Qui non compaiono ancora le allerte in automatico. Con temporali o maltempo forte controlla sempre i canali ufficiali, che dicono se c'è un'allerta su Aprilia:"),
     ...LINK_ALLERTE.map(([nome, link]) => h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: () => ctx.apri({ link }) }, nome)));
   if (!meteoValido(m)) {
-    return [...titolo, h('p', { class: 'vuoto' }, 'Il meteo non è disponibile in questo momento. Riprova tra poco.'), allerte];
+    return [...titolo, h('p', { class: 'vuoto' }, 'Il meteo non è disponibile in questo momento. Riprova tra poco.'), farmacie, allerte];
   }
   const { testo, simbolo } = descrizioneMeteo(m.adesso.codice, m.adesso.giorno);
   const dettagli = [m.adesso.percepita != null && `Percepita ${m.adesso.percepita}°`, m.adesso.vento != null && `Vento ${m.adesso.vento} km/h`, m.adesso.umidita != null && `Umidità ${m.adesso.umidita}%`].filter(Boolean).join(' · ');
@@ -288,6 +293,7 @@ export function vistaOggi(ctx) {
         h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(g.codice).simbolo),
         g.pioggia >= 30 && h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, `💧 ${g.pioggia}%`),
         h('span', { class: 'oggi-minmax', 'aria-hidden': 'true' }, h('strong', {}, `${g.max}°`), ' ', h('span', { class: 'nota' }, `${g.min}°`)))))),
+    farmacie,
     allerte,
     h('p', { class: 'nota' }, 'Meteo: ', h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ` (licenza CC BY 4.0). Aggiornato alle ${oraAggiornamento(m.aggiornato)}. Le previsioni possono cambiare: per decisioni importanti guarda le fonti ufficiali.`)
   ].filter(Boolean);
