@@ -268,15 +268,15 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-testo="molto-grande"] .meteo-sotto, :root[data-testo="molto-grande"] .farmacie-sotto { display: none; } /* a metà larghezza col testo molto grande restano simbolo e gradi */
 
 /* ===== Pagina Farmacie ===== */
-.indietro-freccia { flex: none; width: var(--tocco); height: var(--tocco); margin-left: -8px; border: 0; background: none; color: var(--secondario); font-size: calc(28px * var(--scala-testo)); line-height: 1; }
 .cerca-farmacie { flex: 1; min-width: 0; min-height: 36px; border-radius: 14px; border: 2px solid var(--linea); background: var(--scheda); color: var(--testo); padding: 0 14px; font: inherit; font-size: calc(16px * var(--scala-testo)); }
 .testata[hidden] { display: none; }
 /* barra fissa della pagina Farmacie: titolo, filtri e (se serve) la ricerca restano in alto mentre scorre la lista */
-.farmacie-barra { position: sticky; top: 0; z-index: 5; flex: none; margin: 0 -18px -10px; padding: 6px 18px 0; background: var(--sfondo); display: flex; flex-direction: column; gap: 6px; }
-.farmacie-testa { display: flex; align-items: center; gap: 6px; min-height: 36px; }
-.farmacie-testa h1 { margin: 0; display: flex; align-items: center; gap: 6px; font-size: calc(20px * var(--scala-testo)); font-weight: 800; min-width: 0; }
-.farmacie-testa .croce { width: calc(20px * var(--scala-testo)); height: calc(20px * var(--scala-testo)); }
-.lente { flex: none; margin-left: auto; width: 36px; height: 36px; border-radius: 12px; border: 2px solid var(--linea); background: none; color: var(--testo); display: grid; place-items: center; }
+.farmacie-barra { position: sticky; top: 0; z-index: 5; flex: none; margin: 0 -18px -10px; padding: 2px 18px 0; background: var(--sfondo); display: flex; flex-direction: column; gap: 6px; }
+.testa-farmacie { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-left: 10px; }
+.testa-farmacie[hidden] { display: none; }
+.farmacie-titolo { display: flex; align-items: center; gap: 6px; font-size: calc(18px * var(--scala-testo)); font-weight: 800; white-space: nowrap; }
+.farmacie-titolo .croce { width: calc(18px * var(--scala-testo)); height: calc(18px * var(--scala-testo)); }
+.lente { flex: none; width: 36px; height: 36px; border-radius: 12px; border: 2px solid var(--linea); background: none; color: var(--testo); display: grid; place-items: center; }
 .lente[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); border-color: var(--accento); }
 .farmacie-filtri { display: flex; flex-wrap: wrap; gap: 6px; }
 .segmento { flex: 1 1 auto; display: flex; border: 2px solid var(--linea); border-radius: 12px; overflow: hidden; }
