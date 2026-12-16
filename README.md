@@ -14,7 +14,8 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `docs/` | Documenti del progetto |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
-| `admin/`, `sito/` | (in arrivo) pannello admin, pagina di download |
+| `sito/` | Pagina di download (pubblicata in `/scarica/`, vedi PROGETTO.md 7) |
+| `admin/` | (in arrivo) pannello admin |
 
 ## Provare il raccoglitore
 
