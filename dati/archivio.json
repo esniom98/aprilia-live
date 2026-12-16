@@ -1,6 +1,38 @@
 {
  "articoli": [
   {
+   "id": "f2408d7adbcb",
+   "titolo": "Aprilia, controlli con l’elicottero dei Carabinieri: 24 multe e nove veicoli sequestrati",
+   "sottotitolo": "Operazione straordinaria con 30 militari e 15 pattuglie. Identificate 107 persone e controllati 91 veicoli. Nove persone segnalate alla Prefettura per possesso di droga L'articolo…",
+   "link": "https://www.latinanews.eu/aprilia-controlli-con-lelicottero-dei-carabinieri-24-multe-e-nove-veicoli-sequestrati/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/Immagine5-e1797379795828.jpg",
+   "data": "2026-12-16T05:31:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "blue arma",
+    "carabinieri aprilia",
+    "codice della strada",
+    "controlli del territorio",
+    "cronaca aprilia",
+    "elicottero carabinieri",
+    "nh-500",
+    "patenti ritirate",
+    "pratica di mare",
+    "prefettura di latina",
+    "sicurezza stradale",
+    "sostanze stupefacenti",
+    "topnews",
+    "veicoli sequestrati"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"sequestr\" nel titolo, \"controlli\" nel titolo, \"droga\" nel sottotitolo (17 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "eabb11cd30fb",
    "titolo": "Nettuno, cuoco accoltellato la notte di Halloween: arrestato il quinto indagato, un 20enne di Aprilia",
    "sottotitolo": "L’episodio risale alla notte del 31 ottobre 2026. Il 28enne, residente a Nettuno, aveva appena terminato il proprio turno di lavoro come cuoco quando, attraversando piazza…",
