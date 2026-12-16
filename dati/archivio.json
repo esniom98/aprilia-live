@@ -57,11 +57,12 @@
    "fonte": "AreaNapoli",
    "fonteId": "googlenews",
    "categoria": "sport",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: stesso nome: mariani con \"SERIE A - Atalanta-Napoli, arbitra Mariani di Aprilia, ecco \"; indizi deboli: \"squadra\" nel titolo (2 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"squadra\" nel titolo, \"squadra\" nel sottotitolo, \"gara\" nel sottotitolo (4 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNOFBISmNkN09BUG1jZTFFU2o4UmRMNWNUOUd2X1RjRUd2Q05FQmhCNklHOHRCbXFSZ2pZODdSWWZUWkxOb21rSVBDbk5kYmNTMzhZWXpGaERXRHBhR2pEN0wzMFd5S0VJekhBdXV0Y3lpTHptX1RfdV9IajJkLXdaT1JmS3lKazlIMnJrNEdBMTJCZTBfdld6bzFDNk45ekNPbndUMjB1LVRBVzZjbXlld1RuSm9vTWVhcG1zMmFWSHhsRUc5dUpOc1lTMHJVakZwRDZFT0lwVnU?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "5b778982a947",
@@ -571,7 +572,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo (12 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "ae87501a6879",
