@@ -115,14 +115,14 @@ function disegnaMeteo() {
   const m = ctx.meteo;
   $('servizi').hidden = ctx.vista !== 'home'; // meteo e tasto Farmacie stanno insieme sotto il titolo, solo nella Home
   if (ctx.vista !== 'home' || !meteoValido(m)) { box.hidden = true; return; }
-  const { simbolo } = descrizioneMeteo(m.adesso.codice, m.adesso.giorno);
-  const oggi = m.giorni[0];
+  const { simbolo, testo } = descrizioneMeteo(m.adesso.codice, m.adesso.giorno);
   box.hidden = false;
   box.setAttribute('aria-label', frasePerLettore(m));
   box.replaceChildren(
     h('span', { class: 'meteo-simbolo', 'aria-hidden': 'true' }, simbolo),
-    h('strong', { class: 'meteo-gradi', 'aria-hidden': 'true' }, `${m.adesso.temp}°`),
-    h('span', { class: 'meteo-minmax', 'aria-hidden': 'true' }, `${oggi.min}° / ${oggi.max}°`));
+    h('span', { class: 'meteo-testi', 'aria-hidden': 'true' }, [
+      h('strong', { class: 'meteo-gradi' }, `${m.adesso.temp}°`),
+      h('span', { class: 'meteo-sotto' }, testo)]));
 }
 
 const schedeAttuali = () => ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);
