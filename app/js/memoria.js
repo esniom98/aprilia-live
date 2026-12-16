@@ -1,5 +1,5 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
-const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache' };
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo' };
 // testo: 'normale' | 'grande' | 'molto-grande'; contrastoAlto e tastiGrandi: Impostazioni > Testo e tasti
 const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false };
 
@@ -36,4 +36,10 @@ export const salvate = {
 export const cache = {
   leggi: () => leggi(CHIAVI.cache, null),
   scrivi: (v) => scrivi(CHIAVI.cache, v)
+};
+
+// Ultimo meteo visto (per l'uso senza rete: si mostra solo se è ancora abbastanza recente)
+export const cacheMeteo = {
+  leggi: () => leggi(CHIAVI.meteo, null),
+  scrivi: (v) => scrivi(CHIAVI.meteo, v)
 };
