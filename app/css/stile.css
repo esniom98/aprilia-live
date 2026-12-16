@@ -257,10 +257,16 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .oggi-giorni li { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: calc(15px * var(--scala-testo)); border-top: 1px solid var(--linea); }
 .oggi-giorni li:first-child { border-top: 0; }
 .oggi-nome { width: 5.5em; font-weight: 700; }
-.oggi-pioggia { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); }
+.oggi-pioggia { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); white-space: nowrap; }
 .oggi-minmax { margin-left: auto; white-space: nowrap; }
-.sezione-sole { display: flex; justify-content: space-between; align-items: center; }
-.sole-orari { text-transform: none; letter-spacing: 0; font-size: calc(13px * var(--scala-testo)); white-space: pre; }
+.sezione-sole { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 10px; }
+.sole-orari { display: flex; gap: 10px; text-transform: none; letter-spacing: 0; font-size: calc(13px * var(--scala-testo)); font-weight: 700; color: var(--testo); white-space: nowrap; }
+.sole-voce { display: flex; align-items: center; gap: 3px; }
+.icona-sole { width: calc(20px * var(--scala-testo)); height: calc(20px * var(--scala-testo)); stroke-width: 2; }
+.icona-sole.alba { color: #FFB020; }
+.icona-sole.tramonto { color: #FF7A45; }
+.oggi-giorni .oggi-pioggia { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+.oggi-pioggia small { font-size: calc(11px * var(--scala-testo)); }
 .oggi-vento { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); white-space: nowrap; }
 .allerte-oggi { gap: 6px; }
 .allerte-tasti { display: flex; flex-wrap: wrap; gap: 6px; }

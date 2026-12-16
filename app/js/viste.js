@@ -245,11 +245,23 @@ export function vistaImpostazioni(ctx) {
 }
 
 // "Aprilia oggi": meteo di adesso, delle prossime ore e dei prossimi giorni. Si apre toccando la striscia del meteo in Home.
+// Icona di alba (sole che sale: freccia in su) e tramonto (sole che scende: freccia in giù): mezzo sole sull'orizzonte e una freccia.
+function iconaSole(sale) {
+  const s = icona('M2.5 19h19M6.5 19a5.5 5.5 0 0 1 11 0');
+  s.setAttribute('class', `icona-sole ${sale ? 'alba' : 'tramonto'}`);
+  const f = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  f.setAttribute('d', sale ? 'M12 11V3.5M8.8 6.5L12 3.3l3.2 3.2' : 'M12 3.5V11M8.8 8l3.2 3.2L15.2 8');
+  s.append(f);
+  return s;
+}
+
 // Le allerte della Protezione civile NON sono ancora automatiche: c'è un riquadro che manda ai canali ufficiali.
 const LINK_ALLERTE = [
   ['Protezione civile Lazio', 'https://protezionecivile.regione.lazio.it/'],
   ['Allerte nazionali', 'https://rischi.protezionecivile.gov.it/it/approfondimento/rischio-meteo-idro-lallertamento']
 ];
+
+const senzaZero = (hhmm) => String(hhmm).replace(/^0/, '');
 
 export function vistaOggi(ctx) {
   const m = ctx.meteo;
@@ -280,7 +292,9 @@ export function vistaOggi(ctx) {
   requestAnimationFrame(() => { const x = document.querySelector('.farmacie-barra'); if (x) x.parentElement.style.setProperty('--barra-farmacie', `${x.offsetHeight}px`); });
   return [
     barra,
-    m.ore.length > 0 && h('h2', { class: 'farmacie-sezione sezione-sole' }, h('span', {}, 'Prossime ore'), giornoOggi?.alba && giornoOggi?.tramonto && h('span', { class: 'sole-orari', 'aria-label': `Alba alle ${giornoOggi.alba.replace(/^0/, '')}, tramonto alle ${giornoOggi.tramonto.replace(/^0/, '')}` }, h('span', { 'aria-hidden': 'true' }, `🌅 ${giornoOggi.alba.replace(/^0/, '')}  🌇 ${giornoOggi.tramonto.replace(/^0/, '')}`))),
+    m.ore.length > 0 && h('h2', { class: 'farmacie-sezione sezione-sole' }, h('span', {}, 'Prossime ore'), giornoOggi?.alba && giornoOggi?.tramonto && h('span', { class: 'sole-orari', 'aria-label': `Alba alle ${senzaZero(giornoOggi.alba)}, tramonto alle ${senzaZero(giornoOggi.tramonto)}` },
+      h('span', { class: 'sole-voce', 'aria-hidden': 'true' }, iconaSole(true), `Alba ${senzaZero(giornoOggi.alba)}`),
+      h('span', { class: 'sole-voce', 'aria-hidden': 'true' }, iconaSole(false), `Tramonto ${senzaZero(giornoOggi.tramonto)}`))),
     m.ore.length > 0 && h('ul', { class: 'oggi-ore scheda-oggi' }, ...m.ore.map((o) => h('li', { role: 'group', 'aria-label': `Alle ${oraDi(o.ora)}: ${o.temp} gradi, ${descrizioneMeteo(o.codice, o.giorno).testo.toLowerCase()}${o.pioggia >= 30 ? `, pioggia ${o.pioggia} per cento` : ''}` },
       h('span', { class: 'nota', 'aria-hidden': 'true' }, oraDi(o.ora)),
       h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(o.codice, o.giorno).simbolo),
@@ -290,7 +304,7 @@ export function vistaOggi(ctx) {
     prossimi.length > 0 && h('ul', { class: 'oggi-giorni scheda-oggi' }, ...prossimi.map((g) => h('li', { role: 'group', 'aria-label': `${nomeGiorno(g.data, oggi)}: ${descrizioneMeteo(g.codice).testo.toLowerCase()}${g.pioggia >= 30 ? `, pioggia ${g.pioggia} per cento${g.mm >= 1 ? `, circa ${Math.round(g.mm)} millimetri` : ''}` : ''}${g.ventoMax >= 30 ? `, vento fino a ${g.ventoMax} chilometri orari` : ''}, massima ${g.max}, minima ${g.min}` },
       h('span', { class: 'oggi-nome', 'aria-hidden': 'true' }, nomeGiorno(g.data, oggi)),
       h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(g.codice).simbolo),
-      h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, g.pioggia >= 30 ? `💧 ${g.pioggia}%${g.mm >= 1 ? ` · ${String(Math.round(g.mm)).replace('.', ',')} mm` : ''}` : ''),
+      h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, g.pioggia >= 30 && [`💧 ${g.pioggia}%`, g.mm >= 1 && h('small', {}, `${Math.round(g.mm)} mm`)]),
       g.ventoMax >= 30 && h('span', { class: 'oggi-vento', 'aria-hidden': 'true' }, `💨 ${g.ventoMax}`),
       h('span', { class: 'oggi-minmax', 'aria-hidden': 'true' }, h('strong', {}, `${g.max}°`), ' ', h('span', { class: 'nota' }, `${g.min}°`))))),
     h('h2', { class: 'farmacie-sezione' }, 'Allerte meteo'),
