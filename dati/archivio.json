@@ -1,6 +1,29 @@
 {
  "articoli": [
   {
+   "id": "23d258e8017b",
+   "titolo": "Aprilia, il presepe tutto l’anno nel quartiere Don Angelo Zanardo",
+   "sottotitolo": "Le statuine e l’ambientazione sono opera di Fabiana Brigido, con la collaborazione del Comitato di Quartiere L'articolo Aprilia, il presepe tutto l’anno nel quartiere Don Angelo…",
+   "link": "https://www.latinanews.eu/aprilia-il-presepe-tutto-lanno-nel-quartiere-don-angelo-zanardo/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/Screenshot_20261216-073035_Gallery.jpg",
+   "data": "2026-12-16T12:16:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "brigido",
+    "permanente",
+    "presepe",
+    "quartiere",
+    "zanardo"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"presepe\" nel titolo, \"presepe\" nel sottotitolo (9 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "6044f78d3fbe",
    "titolo": "Atalanta-Napoli, designato l'arbitro: un fischietto di Aprilia dirigerà la sfida di Bergamo",
    "sottotitolo": "è Maurizio Mariani della sezione di Aprilia l'arbitro designato per Atalanta-Napoli, incontro valido per il campionato di Serie A e in programma domenica 20 dicembre alle ore…",
@@ -120,6 +143,23 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (19 punti)",
    "immagineVerificata": true
+  },
+  {
+   "id": "4a2719f832d9",
+   "titolo": "Márquez: avvisai Ducati di Aprilia prima della lotta per il titolo 2026",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZ1F1TnV5R1ptNTBPUElnNUtVMVl6NjZ6US1PaUJMRUs2ZU83OXlrdkNOT200Z1k2cFl4VDFHZXVPcWdKTk1NWm5FaE9DU0JLNDctVk01d042VlRtb2xJakpQRlI5aHhsNEM0cndtOGVhbm1SM0ViSm5pSE1xZVVSMVM1cVBkazhFOXRqcFFSYjRrNjlFdDB1NVoya2dVbEo5ck1uR0ctdlRhWFUwYUZiNm1NcEdkSy1kX185eVk4R1FpbUIxbmxkWUNiN1JYUk1DVU1acmFEdw?oc=5",
+   "immagine": null,
+   "data": "2026-12-16T09:24:46.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Motorcycle Sports",
+   "fonteUrl": "https://motorcyclesports.net",
+   "fonte": "Motorcycle Sports",
+   "fonteId": "googlenews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "originaleTentativi": 1
   },
   {
    "id": "1416abafd8a2",
