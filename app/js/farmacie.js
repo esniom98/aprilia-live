@@ -128,3 +128,19 @@ export function linkMappa(f) {
 export const numeroLeggibile = (t) => (/^06\d{6,8}$/.test(t ?? '') ? `${t.slice(0, 2)} ${t.slice(2)}` : t);
 
 export function farmacieValide(dati) { return Array.isArray(dati?.farmacie) && dati.farmacie.length > 0 && dati.farmacie.every((f) => f.id && f.nome); }
+
+/** Farmacia di turno di oggi (dati/turno.json, letto dal raccoglitore): vale solo se la data del file è quella di oggi ad Aprilia. */
+export function turnoDiOggi(turno, elenco, quando = new Date()) {
+  if (!Array.isArray(turno?.turni) || !turno.turni.length) return [];
+  const a = adessoAprilia(quando);
+  const oggi = `${a.y}-${String(a.m).padStart(2, '0')}-${String(a.d).padStart(2, '0')}`;
+  if (turno.data !== oggi) return [];
+  return turno.turni.filter((t) => typeof t.nome === 'string' && t.nome).map((t) => ({
+    nome: t.nome, turno: String(t.turno ?? ''), f: elenco.find((x) => x.id === t.id) ?? null
+  }));
+}
+/** "8:30 fino a domani" -> "fino a domani 8:30" (frase breve per la striscia verde). */
+export function testoTurno(t) {
+  const m = /^(\d{1,2}:\d{2})\s+fino\s+(.+)$/i.exec(t ?? '');
+  return m ? `dalle ${m[1]} fino ${m[2]}` : 'oggi';
+}

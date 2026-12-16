@@ -1,6 +1,6 @@
 // Avvio dell'app: carica le notizie, disegna le schermate, gestisce stile e tema, salvate e aggiornamenti.
 import { h } from './dom.js';
-import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, MINUTI_RICONTROLLO } from './config.js';
+import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie } from './memoria.js';
 import { descrizioneMeteo, meteoValido, frasePerLettore } from './meteo.js';
@@ -113,7 +113,8 @@ function disegnaUltimaOra() {
 function disegnaMeteo() {
   const box = $('meteo');
   const m = ctx.meteo;
-  $('servizi').hidden = ctx.vista !== 'home'; // meteo e tasto Farmacie stanno insieme sotto il titolo, solo nella Home
+  $('servizi').hidden = ctx.vista !== 'home';
+  document.querySelector('.testata').hidden = ctx.vista === 'farmacie'; // nella pagina Farmacie il titolo grande si toglie per fare spazio // meteo e tasto Farmacie stanno insieme sotto il titolo, solo nella Home
   if (ctx.vista !== 'home' || !meteoValido(m)) { box.hidden = true; return; }
   const { simbolo, testo } = descrizioneMeteo(m.adesso.codice, m.adesso.giorno);
   box.hidden = false;
@@ -261,6 +262,7 @@ async function caricaFarmacie() {
   } catch {
     ctx.farmacieErrore = !ctx.farmacie; // se c'è già l'ultimo elenco buono si tiene quello
   }
+  try { ctx.turno = await scaricaJson(URL_TURNO); } catch { /* senza il turno la pagina funziona lo stesso */ }
   if (ctx.vista === 'farmacie') disegna();
 }
 

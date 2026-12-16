@@ -45,12 +45,16 @@ jobs:
         if: steps.serve.outputs.fare == 'si'
         continue-on-error: true
         run: node raccoglitore/src/aggiorna-meteo.mjs
+      - name: Leggi la farmacia di turno
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        run: node raccoglitore/src/aggiorna-turno.mjs
       - name: Salva i dati nuovi
         if: steps.serve.outputs.fare == 'si'
         run: |
           git config user.name "aprilia-live-bot"
           git config user.email "aprilia-live-bot@users.noreply.github.com"
-          git add dati/archivio.json dati/notizie.json dati/stato.json dati/suggerimenti-categorie.json dati/meteo.json
+          git add dati/archivio.json dati/notizie.json dati/stato.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json
           if git diff --cached --quiet; then
             echo "Nessuna novità."
           else
