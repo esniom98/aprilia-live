@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "7aa3b4f20b3a",
+   "titolo": "Aprilia, controlli dei Carabinieri: identificate 107 persone e verificati 91 veicoli",
+   "sottotitolo": "Servizio straordinario dei Carabinieri ad Aprilia con 30 militari e l’elicottero “Blue Arma”. Identificate 107 persone ed elevate 24 sanzioni stradali. [Leggi Tutto] L'articolo…",
+   "link": "https://www.telegolfo.com/aprilia-controlli-carabinieri-107-persone-91-veicoli/",
+   "immagine": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-controlli-dei-carabinieri-identificate-107-persone-e-verificati-91-veicoli-001-1122x630.webp",
+   "data": "2026-12-16T06:45:41.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "blue arma",
+    "carabinieri",
+    "controllo del territorio",
+    "prefettura di latina",
+    "sicurezza stradale"
+   ],
+   "fonte": "Telegolfo",
+   "fonteId": "telegolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"sanzion\" nel sottotitolo (18 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "f0295ab25473",
    "titolo": "UNA PANCHINA ROSSA PER DIRE NO ALLA VIOLENZA DI GENERE",
    "sottotitolo": "Una panchina rossa, un impegno condiviso contro la violenza sulle donne. Prosegue l’impegno di Fondazione Lifenet e dell’Ospedale Città di Aprilia nella sensibilizzazione e nel…",
