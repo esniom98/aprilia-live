@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "e0273f927e57",
+   "titolo": "Foto: Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUml5VXI2TUNERGhsc3VaVkFhbjlhMDQzSXp6STFSZHVjV0owXzJiQnZYUVJxSmpBUmR0LU0zQS1yWmRGb3F6U3dUOFMwb3pGSXpfNV9aX0xlZ3VJMG9TUVVvZ0dJM0dfYWhKRTNsWEc5d0JDeE4zMlpNMnB1R2hlYlhlc2NWeWNOdHFVcGtmS2NJVVFOYzBJdGdyaGp3ajk1QUt4bXlJZ1MtSUIxY0tfU3UxeDJNbTZVSFR6aEtoRnhPS28?oc=5",
+   "immagine": null,
+   "data": "2026-12-16T16:01:59.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Bresciaoggi",
+   "fonteUrl": "https://www.bresciaoggi.it",
+   "fonte": "Bresciaoggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRAR\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "bd9934ea90c5",
    "titolo": "Dissequestrato kartodromo di Ferrara in inchiesta Dda anche Acerra e Aprilia",
    "sottotitolo": "",
@@ -15,7 +32,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRAR\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "00c1294a5ea7",
@@ -52,7 +69,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRAR\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "bfadad4c94a9",
@@ -67,7 +84,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRAR\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "7e73217590d4",
@@ -84,7 +102,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRAR\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "1d9c48d37b8d",
@@ -101,7 +119,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"natale\" nel titolo, \"musica\" nel sottotitolo, \"teatro\" nel sottotitolo (16 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "b3a1577cb3e8",
@@ -341,6 +360,25 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (19 punti)",
    "immagineVerificata": true
+  },
+  {
+   "id": "ae87501a6879",
+   "titolo": "Aprilia, a Campoverde preso un 20enne per l’accoltellamento di Nettuno",
+   "sottotitolo": "Arrestato a Campoverde di Aprilia un 20enne: è il quinto indagato per il tentato omicidio avvenuto a Nettuno la notte di Halloween. Ora è a Velletri. L'articolo Aprilia, a…",
+   "link": "https://www.gazzettinodelgolfo.it/aprilia-a-campoverde-preso-un-20enne-per-laccoltellamento-di-nettuno/",
+   "immagine": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2026/12/aprilia-a-campoverde-preso-un-20enne-per-laccoltellamento-di-nettuno-1024x683.jpg",
+   "data": "2026-12-16T09:14:23.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Gazzettino del Golfo",
+   "fonteUrl": "https://www.gazzettinodelgolfo.it",
+   "fonte": "Gazzettino del Golfo",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Nettuno, cuoco accoltellato la notte di Halloween: arrestato\"",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVmliaXdBMWl4TDFoTWtPQ3JPalhGcUdBcTdkcjNyRjBLWE1LMGhEam1XWC16bTdYMjdzbjRJd2syclI5enlIeWl4R3VYdUx5YkZBU1BZMGFjeXVYVFVVQkZNVk5PckxBUEdqcWd1c3BlVEMxUkJIUGtvTFNNd2RvMmd5Q2tlMXd0cHhMMkVzTzNPMzZJVGRQT0lVblJqR25Fd084SDB3?oc=5",
+   "immagineProvata": true
   },
   {
    "id": "1416abafd8a2",
