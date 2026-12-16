@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "2667b51921e3",
+   "titolo": "Meteo Aprilia, 17 dicembre 2026: giornata grigia, poi aumenta il rischio di pioggia",
+   "sottotitolo": "Ad Aprilia il 17 dicembre 2026 nubi estese e temperature miti nelle ore centrali: ecco quando è prevista la pioggia.",
+   "link": "https://www.studio93.it/meteo-aprilia-17-dicembre-2026-giornata-grigia-poi-aumenta-il-rischio-di-pioggia",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/SenQ1JTm8nryht4qnsewwoquDoSakmZyowPyPAXU.jpg",
+   "data": "2026-12-16T14:00:07.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "00548671c0d7",
    "titolo": "Ad Aprilia nasce NEXUM MIND: il tuo futuro inizia dalle relazioni",
    "sottotitolo": "Una nuova opportunità di formazione e crescita professionale arriva ad Aprilia con NEXUM MIND, la Scuola...",
@@ -15,7 +32,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"scuola\" nel sottotitolo (3 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "e3d53df8e672",
