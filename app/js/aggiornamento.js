@@ -55,8 +55,10 @@ function apri(url) {
 }
 
 export function mostraFinestra(velo, info) {
-  const obbligatoria = info.obbligatoria !== false;
   const android = eAndroidApp();
+  // nell'app Android senza un link valido al file APK il tasto non potrebbe fare niente:
+  // la finestra non blocca l'app (resta "Più tardi"), così nessuno resta chiuso fuori
+  const obbligatoria = info.obbligatoria !== false && !(android && !urlSicuro(info.apk));
   const nota = h('p', { class: 'nota' }, 'Le tue preferenze e le notizie salvate restano.');
   const pulsante = h('button', {
     type: 'button', class: 'pulsante',
