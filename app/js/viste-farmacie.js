@@ -1,6 +1,6 @@
 // Schermata "Farmacie": elenco con orari, aperta/chiusa adesso, chiama e mappe. Si apre dal tasto Farmacie della Home.
 import { h } from './dom.js';
-import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, turnoDiOggi, testoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia } from './farmacie.js';
+import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, turniAdesso, orarioTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia } from './farmacie.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 function disegno(viewBox, percorso, classe) {
@@ -42,21 +42,27 @@ function scheda(f, stato, quando) {
 
 const PAGINA_TURNO = 'https://www.farmaciediturno.org/comune.asp?cod=59001';
 
-// Striscia verde FISSA: la farmacia di turno di oggi resta sempre in vista sotto i filtri. Senza dati di oggi: un tasto con il link al sito.
-function strisciaTurno(ctx, turni) {
-  return h('section', { class: 'turno-oggi', 'aria-label': 'Farmacia di turno oggi' },
-    ...turni.map(({ nome, turno, f }) => {
+// Striscia verde FISSA: la farmacia di turno resta sempre in vista sotto la ricerca; sotto c'è quella di domani (o, dopo la mezzanotte, di oggi).
+// Senza dati validi: un tasto con il link al sito.
+function strisciaTurno(ctx, adesso, visibili) {
+  const riga = ({ nome, f, turno }) => {
+    const orario = orarioTurno(turno);
+    return h('div', { class: 'turno-dopo' }, h('strong', {}, (f?.nome ?? nome).replace(/^Farmacia /i, '')), orario && ` · ${orario}`);
+  };
+  return h('section', { class: 'turno-oggi', 'aria-label': 'Farmacia di turno' },
+    ...visibili.map(({ nome, f }, i) => {
       const chiama = f && linkChiama(f);
       const mappa = f && linkMappa(f);
       return h('div', { class: 'turno-riga' },
         h('div', { class: 'turno-testo' },
-          h('span', { class: 'turno-titolo' }, `✚ DI TURNO OGGI · ${testoTurno(turno)}`),
+          h('span', { class: 'turno-titolo' }, i === 0 ? `✚ DI TURNO ${adesso.titolo}` : '✚ DI TURNO'),
           h('strong', {}, f?.nome ?? nome),
           f?.indirizzo && h('span', { class: 'turno-indirizzo' }, f.indirizzo)),
         (chiama || mappa) && h('div', { class: 'turno-azioni' },
           chiama && h('a', { class: 'tondo chiama', href: chiama, 'aria-label': `Chiama ${f.nome}` }, telefono()),
           mappa && h('a', { class: 'tondo mappa', href: mappa, target: '_blank', rel: 'noopener', 'aria-label': `Indicazioni stradali per ${f.nome}` }, posizione())));
-    }));
+    }),
+    adesso.domani.length > 0 && h('div', { class: 'turno-dopo-gruppo' }, h('span', { class: 'turno-titolo' }, adesso.etichettaDomani.toUpperCase()), ...adesso.domani.map(riga)));
 }
 
 const tastoLinkTurno = (ctx) => h('button', { type: 'button', class: 'turno-link', onclick: () => ctx.apri({ link: PAGINA_TURNO }) },
@@ -76,7 +82,8 @@ export function vistaFarmacie(ctx) {
       h('p', { class: 'nota' }, 'In caso di emergenza chiama il 112.')].filter(Boolean);
   }
   const quando = new Date();
-  const turni = turnoDiOggi(ctx.turno, dati.farmacie, quando);
+  const adesso = turniAdesso(ctx.turno, dati.farmacie, quando);
+  const turni = adesso.ora;
   const rifai = () => ctx.ridisegna();
   ctx.testaFarmacie([titolo]);
   const slotTurno = h('div', { class: 'turno-slot' });
@@ -94,7 +101,7 @@ export function vistaFarmacie(ctx) {
     aggiornaX();
     // la striscia verde resta se la ricerca non la esclude; la farmacia di turno non si ripete nella lista
     const visibili = turni.filter((t) => !stato.cerca || filtraFarmacie([t.f ?? { nome: t.nome }], { cerca: stato.cerca }).length);
-    slotTurno.replaceChildren(...(visibili.length ? [strisciaTurno(ctx, visibili)] : []));
+    slotTurno.replaceChildren(...(visibili.length ? [strisciaTurno(ctx, adesso, visibili)] : []));
     const inTurno = new Set(visibili.map((t) => t.f?.id).filter(Boolean));
     const trovate = filtraFarmacie(dati.farmacie, { cerca: stato.cerca }).filter((f) => !inTurno.has(f.id));
     const g = raggruppa(trovate, quando, dati.validoAnno);
