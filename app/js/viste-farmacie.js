@@ -55,11 +55,11 @@ const tastoLinkTurno = (ctx) => h('button', { type: 'button', class: 'turno-link
 
 export function vistaFarmacie(ctx) {
   const dati = ctx.farmacie;
-  const stato = ctx.statoFarmacie ??= { zona: 'tutte', aperte: false, cerca: '', mostraCerca: false };
-  const indietro = h('button', { type: 'button', class: 'indietro-freccia', 'aria-label': 'Torna alle notizie', onclick: () => ctx.vaiAlleNotizie() }, '‹');
+  const stato = ctx.statoFarmacie ??= { aperte: false, cerca: '', mostraCerca: false };
+  const titolo = h('span', { class: 'farmacie-titolo' }, croceFarmacia(), 'Farmacie');
   if (!dati) {
-    return [h('div', { class: 'farmacie-barra' }, h('div', { class: 'farmacie-testa' }, indietro, h('h1', {}, croceFarmacia(), 'Farmacie'))),
-      h('p', { class: 'vuoto' }, ctx.farmacieErrore
+    ctx.testaFarmacie([titolo]);
+    return [h('p', { class: 'vuoto' }, ctx.farmacieErrore
         ? 'Non riesco a caricare l\'elenco delle farmacie. Controlla la connessione e riprova.'
         : 'Carico l\'elenco delle farmacie…'),
       ctx.farmacieErrore && h('button', { type: 'button', class: 'pulsante', onclick: () => ctx.caricaFarmacie() }, 'Riprova'),
@@ -78,16 +78,15 @@ export function vistaFarmacie(ctx) {
   const campo = h('input', { type: 'search', id: 'cerca-farmacie', class: 'cerca-farmacie', placeholder: 'Cerca per nome o via', 'aria-label': 'Cerca una farmacia per nome o via', autocomplete: 'off', value: stato.cerca,
     oninput: (e) => { stato.cerca = e.target.value; mostra(); } });
   const lenteBtn = h('button', { type: 'button', class: 'lente', 'aria-label': 'Cerca una farmacia', 'aria-pressed': String(stato.mostraCerca), onclick: () => { stato.mostraCerca = !stato.mostraCerca; if (!stato.mostraCerca) stato.cerca = ''; rifai(); if (stato.mostraCerca) document.getElementById('cerca-farmacie')?.focus(); } }, lente());
+  ctx.testaFarmacie([stato.mostraCerca ? campo : titolo, lenteBtn]);
   const barra = h('div', { class: 'farmacie-barra' },
-    h('div', { class: 'farmacie-testa' }, indietro, h('h1', {}, croceFarmacia(), 'Farmacie'), stato.mostraCerca && campo, lenteBtn),
     h('div', { class: 'farmacie-filtri' },
-      gruppo('Quali farmacie', voce('Tutte', tutte, !stato.aperte, () => { stato.aperte = false; rifai(); }, 'farm-tutte'), voce('Aperte ora', nAperte, stato.aperte, () => { stato.aperte = true; rifai(); }, 'farm-aperte')),
-      gruppo('Zona', voce('Città', undefined, stato.zona === 'citta', () => { stato.zona = stato.zona === 'citta' ? 'tutte' : 'citta'; rifai(); }, 'farm-citta'), voce('Frazioni', undefined, stato.zona === 'frazioni', () => { stato.zona = stato.zona === 'frazioni' ? 'tutte' : 'frazioni'; rifai(); }, 'farm-frazioni'))),
+      gruppo('Quali farmacie', voce('Tutte', tutte, !stato.aperte, () => { stato.aperte = false; rifai(); }, 'farm-tutte'), voce('Aperte ora', nAperte, stato.aperte, () => { stato.aperte = true; rifai(); }, 'farm-aperte'))),
     turni.length > 0 && strisciaTurno(ctx, turni));
   const lista = h('div', { class: 'farmacie-lista' });
   const inTurno = new Set(turni.map((t) => t.f?.id).filter(Boolean));
   const mostra = () => {
-    const trovate = filtraFarmacie(dati.farmacie, stato).filter((f) => !inTurno.has(f.id)); // quella di turno sta già nella striscia verde
+    const trovate = filtraFarmacie(dati.farmacie, { cerca: stato.cerca }).filter((f) => !inTurno.has(f.id)); // quella di turno sta già nella striscia verde
     const g = raggruppa(trovate, quando, dati.validoAnno);
     const ora = adessoAprilia(quando);
     const hhmm = `${Math.floor(ora.minuti / 60)}:${String(ora.minuti % 60).padStart(2, '0')}`;
@@ -107,7 +106,7 @@ export function vistaFarmacie(ctx) {
     barra,
     !turni.length && tastoLinkTurno(ctx),
     lista,
-    h('p', { class: 'nota' }, 'Orari e turni possono cambiare: se è urgente chiama prima. In emergenza 112.',
-      turni.length > 0 && [' Turno: ', h('button', { type: 'button', class: 'nota-link', onclick: () => ctx.apri({ link: (ctx.turno?.fonte?.link) ?? PAGINA_TURNO }) }, `${ctx.turno?.fonte?.nome ?? 'farmaciediturno.org'}`), '.'])
+    h('p', { class: 'nota' }, 'Orari e turni possono cambiare: se è urgente chiama prima.'),
+    h('p', { class: 'nota' }, 'In emergenza 112.', turni.length > 0 && [h('br'), 'Turno: ', h('button', { type: 'button', class: 'nota-link', onclick: () => ctx.apri({ link: (ctx.turno?.fonte?.link) ?? PAGINA_TURNO }) }, `${ctx.turno?.fonte?.nome ?? 'farmaciediturno.org'}`), '.'])
   ].filter(Boolean);
 }
