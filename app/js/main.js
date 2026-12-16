@@ -122,8 +122,8 @@ function disegnaMeteo() {
   box.replaceChildren(
     h('span', { class: 'meteo-simbolo', 'aria-hidden': 'true' }, simbolo),
     h('span', { class: 'meteo-testi', 'aria-hidden': 'true' }, [
-      h('strong', { class: 'meteo-gradi' }, `${m.adesso.temp}°`),
-      h('span', { class: 'meteo-sotto' }, testo)]));
+      h('strong', { class: 'meteo-gradi' }, 'Meteo'),
+      h('span', { class: 'meteo-sotto' }, `${m.adesso.temp}° · ${testo}`)]));
 }
 
 const schedeAttuali = () => ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);
@@ -173,7 +173,8 @@ function disegna(pezzi) {
   if (ctx.vista === 'home' && !pezzi && !schedeAttuali().includes(ctx.categoria)) ctx.categoria = 'top';
   const vista = { home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi, farmacie: vistaFarmacie }[ctx.vista];
   const posizione = contenuto.scrollTop;
-  if (ctx.vista !== 'farmacie') { ctx.testaFarmacie([]); ctx.statoFarmacie = undefined; } // uscendo dalla pagina, ricerca e filtro si azzerano da soli
+  if (ctx.vista !== 'farmacie' && ctx.vista !== 'oggi') ctx.testaFarmacie([]);
+  if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
   contenuto.scrollTop = posizione; // si resta dove si era (cambiando schermata ci pensa vai() a tornare in cima)
   disegnaSchede();
@@ -214,7 +215,7 @@ function mostraAvviso(testo, durataMs = 2200) {
 function aggiornaStato() {
   const box = $('stato-agg');
   const ora = ctx.dati.aggiornato ? oraAggiornamento(ctx.dati.aggiornato) : '';
-  box.hidden = !ora || ctx.vista === 'farmacie'; // nella pagina Farmacie l'orario di aggiornamento delle notizie non serve
+  box.hidden = !ora || ctx.vista === 'farmacie' || ctx.vista === 'oggi'; // nelle pagine Farmacie e Meteo l'orario di aggiornamento delle notizie non serve
   $('ora-agg').textContent = ora;
   // se i dati sono vecchi (oltre 45 minuti) il pallino diventa grigio e lo dice
   const fermo = datiFermi(ctx.dati.aggiornato);

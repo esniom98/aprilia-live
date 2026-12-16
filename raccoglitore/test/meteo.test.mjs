@@ -27,6 +27,18 @@ test('dalla risposta vera esce un meteo completo', () => {
   assert.equal(m.fonte.nome, 'Open-Meteo.com');
 });
 
+test('ogni giorno ha pioggia in mm, vento massimo, alba e tramonto (se Open-Meteo li dà)', () => {
+  const conAlba = { ...risposta, daily: { ...risposta.daily, precipitation_sum: [0, 2.34, 8, 0.04, 12], wind_speed_10m_max: [12.4, 30, 18, 5, 40], sunrise: risposta.daily.time.map((d) => `${d}T07:12`), sunset: risposta.daily.time.map((d) => `${d}T16:52`) } };
+  const m = normalizzaMeteo(conAlba, ADESSO);
+  assert.equal(m.giorni[1].mm, 2.3);
+  assert.equal(m.giorni[0].ventoMax, 12);
+  assert.equal(m.giorni[0].alba, '07:12');
+  assert.equal(m.giorni[0].tramonto, '16:52');
+  const senza = normalizzaMeteo(risposta, ADESSO); // la risposta vecchia della prova non li ha: restano null, il meteo funziona lo stesso
+  assert.equal(senza.giorni[0].alba, null);
+  assert.equal(senza.giorni[0].mm, null);
+});
+
 test('le fasce orarie vanno di 2 ore in 2 ore', () => {
   const m = normalizzaMeteo(risposta, ADESSO);
   const ore = m.ore.map((o) => Number(o.ora.slice(11, 13)));
