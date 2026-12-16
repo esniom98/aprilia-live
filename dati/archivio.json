@@ -145,6 +145,23 @@
    "originaleTentativi": 3
   },
   {
+   "id": "f1e3d573176a",
+   "titolo": "Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTG1EQ2RLelE4MFlCb185UG0tSlBtSUpPVFRDNkVicFV6THdXeE5uY2FvRXdUMmdBU2pudWI1WWhrbE50bDBJVHJZb0J0OTAzZ2ZNSlZSSkh4eVpwOUNwT3dkMjlTb1hMcDQ3emlQbkRUbUQ2SEROOHNIZGpBcGRGZG1uNkJReXVvRlFXS3lxcW0tTXVEUjNfak5yT2Y4VUh3ZzdoVnBLdlBmSnYzakRYMUVVWlVGZnpGc1RZbg?oc=5",
+   "immagine": null,
+   "data": "2026-12-16T15:21:28.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Corriere delle Alpi",
+   "fonteUrl": "https://www.corrierealpi.it",
+   "fonte": "Corriere delle Alpi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Inchiesta kartodromi partita da Aprilia: dissequestrata la p\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "1d9c48d37b8d",
    "titolo": "APRILIA: Grande successo per il Natale di Kite Schools insieme ad Antonino e centinaia di bambini",
    "sottotitolo": "Aprilia – Una giornata di musica, emozioni e solidarietà quella di martedì 15 dicembre al Teatro...",
