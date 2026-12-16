@@ -28,7 +28,7 @@
    "riconoscimento",
    "scuola gramsci"
   ],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "a890b7330d63",
@@ -130,7 +130,7 @@
    "agpha",
    "comunità raggio di sole"
   ],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "a3ae4ab26de7",
@@ -324,7 +324,7 @@
    "scuola",
    "sede"
   ],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "c9a88d94d591",
@@ -360,7 +360,7 @@
    "scuola",
    "open day"
   ],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "63f64c41a756",
@@ -486,7 +486,7 @@
   "fonte": "Studio 93",
   "data": "2026-12-14T15:05:46.000Z",
   "sezioniSito": [],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "1ecd62d93b4b",
@@ -496,7 +496,7 @@
   "fonte": "Studio 93",
   "data": "2026-12-14T14:10:05.000Z",
   "sezioniSito": [],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "958a90382068",
@@ -542,7 +542,7 @@
   "fonte": "Aprilia News",
   "data": "2026-12-14T13:10:51.000Z",
   "sezioniSito": [],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "2b97cc13cb5d",
@@ -602,7 +602,7 @@
   "fonte": "Studio 93",
   "data": "2026-12-14T10:30:00.000Z",
   "sezioniSito": [],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "3b79448d0925",
@@ -700,7 +700,7 @@
    "presep",
    "scuola"
   ],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "4a2da95e02df",
@@ -720,7 +720,7 @@
   "fonte": "Studio 93",
   "data": "2026-12-14T08:42:00.000Z",
   "sezioniSito": [],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "9215e98eb9d8",
@@ -840,7 +840,7 @@
   "fonte": "Aprilia News",
   "data": "2026-12-13T10:42:11.000Z",
   "sezioniSito": [],
-  "attesa": "scuola"
+  "attesa": "eventi"
  },
  {
   "id": "2bcf13f68dd7",
@@ -937,7 +937,7 @@
    "sabrina cenciarelli",
    "sanità"
   ],
-  "attesa": "salute"
+  "attesa": "annunci"
  },
  {
   "id": "efdf6f70ffb6",

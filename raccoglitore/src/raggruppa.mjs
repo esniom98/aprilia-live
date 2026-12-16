@@ -8,8 +8,10 @@
 //    stessa categoria, tutti e due con sottotitolo, almeno una parola in comune nei titoli,
 //    almeno un DETTAGLIO in comune (nome proprio, via, numero come "107" o "46enne") e nessun dettaglio
 //    del titolo che manca nell'altro articolo (es. "Trastevere" contro "Albalonga": partite diverse)
-//  - per eventi e cultura basta anche lo stesso nome proprio raro (es. "Antonino" in tre articoli sullo stesso concerto)
-import { parole, similarita, normalizza, creaDizionario, nomiPropri, frasiTesto, testoInComune, pulisciSottotitolo, pesiParole, similaritaPesata, dettagli } from './testo.mjs';
+//  - per eventi e cultura basta anche lo stesso nome proprio raro (es. "Antonino" in tre articoli sullo stesso concerto),
+//    ma non per le notizie di scuola (parole in raggruppaPerNome.nonPer): la stessa scuola fa notizie diverse
+//    (es. la "Gramsci" premiata in tv e la "Gramsci" che apre la nuova sede)
+import { parole, similarita, normalizza, trova, creaDizionario, nomiPropri, frasiTesto, testoInComune, pulisciSottotitolo, pesiParole, similaritaPesata, dettagli } from './testo.mjs';
 import { nomiRari } from './categorie.mjs';
 
 // Prepara gli articoli e la funzione che dice quanto due articoli parlano della stessa cosa (0-1).
@@ -18,6 +20,7 @@ function confrontatore(articoli, { sogliaSimilarita, raggruppaPerNome = {}, sogl
   const rari = nomiRari(articoli, dizionario, raggruppaPerNome.massimoTitoli ?? 3);
   const paroleDiFila = testoUguale.paroleDiFila ?? 8;
   const categoriePerNome = new Set(raggruppaPerNome.categorie ?? []);
+  const nonPerNome = raggruppaPerNome.nonPer ?? [];
   // frasi "di sito": compaiono nei sottotitoli di 3 o più articoli della stessa testata (es. "News di Aprilia in tempo reale"
   // di Sfera Magazine). Sono testo fisso del sito, non del fatto: non contano come testo in comune.
   const frasiDi = new Map(articoli.map((a) => [a, paroleDiFila > 0 ? frasiTesto(a.sottotitolo, paroleDiFila) : new Set()]));
@@ -42,7 +45,8 @@ function confrontatore(articoli, { sogliaSimilarita, raggruppaPerNome = {}, sogl
     _dettagli: dettagli(`${a.titolo ?? ''}. ${pulisciSottotitolo(a.sottotitolo)}`, dizionario),
     _dettagliTitolo: dettagli(a.titolo, dizionario),
     _testo: new Set(normalizza(`${a.titolo ?? ''} ${pulisciSottotitolo(a.sottotitolo)}`).replace(/\b(\d+)([a-z]+)\b/g, '$1 $1$2').split(' ')),
-    _haSotto: normalizza(pulisciSottotitolo(a.sottotitolo)).split(' ').length >= 5
+    _haSotto: normalizza(pulisciSottotitolo(a.sottotitolo)).split(' ').length >= 5,
+    _noNome: nonPerNome.some((f) => trova(` ${normalizza(`${a.titolo ?? ''} ${pulisciSottotitolo(a.sottotitolo)}`)} `, f))
   });
   // dettagli: almeno uno in comune, e quelli di ogni titolo presenti anche nell'altro articolo (titolo o sottotitolo)
   // e se tutti e due hanno numeri (età, quantità), almeno uno uguale: "35enne" e "42enne" sono due persone diverse
@@ -62,7 +66,7 @@ function confrontatore(articoli, { sogliaSimilarita, raggruppaPerNome = {}, sogl
     // stesso contenuto: molte parole rare in comune in titolo + sottotitolo, stessa categoria
     if (sim < sogliaSimilarita && sim > 0 && sogliaContenuto > 0 && a._haSotto && b._haSotto && a.categoria && a.categoria === b.categoria
       && dettagliCompatibili(a, b) && similaritaPesata(a._contenuto, b._contenuto, pesi) >= sogliaContenuto) return sogliaSimilarita;
-    if (sim < sogliaSimilarita && a.categoria && a.categoria === b.categoria && categoriePerNome.has(a.categoria) && comuni.some((n) => rari.has(n))) return sogliaSimilarita;
+    if (sim < sogliaSimilarita && a.categoria && a.categoria === b.categoria && categoriePerNome.has(a.categoria) && !a._noNome && !b._noNome && comuni.some((n) => rari.has(n))) return sogliaSimilarita;
     return sim;
   };
   const somiglianzaContenuto = (a, b) => similaritaPesata(a._contenuto, b._contenuto, pesi);

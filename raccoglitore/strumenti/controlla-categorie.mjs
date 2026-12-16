@@ -39,7 +39,7 @@ if (!incerte.length) righe.push('Nessuna.');
 
 const adesso = Math.max(...articoli.map((a) => new Date(a.data).getTime())) + 3600e3;
 const storie = costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg, categorie);
-righe.push('', '## Controllo prima della pubblicazione (categorie dubbie, messe in Annunci utili)', '');
+righe.push('', '## Controllo prima della pubblicazione (categorie dubbie, messe in Info utili)', '');
 for (const d of elencoDubbie(storie)) righe.push(`- ${d.fonte} — **${d.scartata} → ${d.messaIn}** — ${d.titolo}  \n  _${d.motivo}_`);
 if (!elencoDubbie(storie).length) righe.push('Nessuna.');
 const daGuardare = controlliDaGuardare(articoli, categorie);

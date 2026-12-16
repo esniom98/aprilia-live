@@ -29,12 +29,12 @@ test('configurazione della Top: numeri sensati e categorie riservate esistenti',
 
 test('penalità progressiva: la quinta notizia di cronaca lascia il posto a una buona notizia di un\'altra categoria', () => {
   const cronaca = [9, 8, 7, 6, 5].map((p, i) => st(diverso(i), 'cronaca', p));
-  const scuola = st('Mensa scolastica senza riscaldamento in via Verdi', 'scuola', 3);
+  const scuola = st('Mensa scolastica senza riscaldamento in via Verdi', 'eventi', 3);
   const r = scegliTop([...cronaca, scuola], { ...regole, posti: 5, riservati: [] });
   assert.ok(titoli(r).includes(scuola.titolo));
   assert.ok(!titoli(r).includes(cronaca[4].titolo));
   // non è un limite fisso: se le altre categorie sono deboli la cronaca può avere più posti
-  const debole = st('Mostra di presepi in biblioteca', 'cultura', 0.4);
+  const debole = st('Mostra di presepi in biblioteca', 'eventi', 0.4);
   const r2 = scegliTop([...cronaca, debole], { ...regole, posti: 5, riservati: [] });
   assert.equal(r2.scelte.filter((s) => s.categoria === 'cronaca').length, 5);
 });
@@ -66,13 +66,13 @@ test('stesso fatto: un solo posto anche se arriva come due storie diverse', () =
 test('stesso argomento o quartiere: la seconda notizia scende', () => {
   const a = st('Toscanini, controlli della polizia nel quartiere', 'cronaca', 5);
   const b = st('Furto in un negozio a Toscanini', 'cronaca', 4, { motivi: [] });
-  const c = st('Scuola Da Vinci al freddo, protestano i genitori', 'scuola', 2.5);
+  const c = st('Scuola Da Vinci al freddo, protestano i genitori', 'eventi', 2.5);
   const r = scegliTop([a, b, c], { ...regole, posti: 2, minimoNotizie: 1, riservati: [] });
   assert.deepEqual(titoli(r), [a.titolo, c.titolo]);
 });
 
 test('nessuna testata oltre il massimo (le gravi sì)', () => {
-  const stessa = [8, 7, 6, 5, 4].map((p, i) => st(diverso(i), ['cronaca', 'politica', 'scuola', 'ambiente', 'salute'][i], p, { fonte: 'Aprilia News' }));
+  const stessa = [8, 7, 6, 5, 4].map((p, i) => st(diverso(i), ['cronaca', 'politica', 'eventi', 'ambiente', 'annunci'][i], p, { fonte: 'Aprilia News' }));
   const altre = [0.9, 0.8].map((p, i) => st(diverso(5 + i), 'economia', p));
   const r = scegliTop([...stessa, ...altre], { ...regole, posti: 6, riservati: [] });
   assert.equal(r.scelte.filter((s) => s.fonte === 'Aprilia News').length, regole.massimoPerFonte);
@@ -82,7 +82,7 @@ test('nessuna testata oltre il massimo (le gravi sì)', () => {
 });
 
 test('posti riservati: politica ed eventi/sport entrano solo se abbastanza buoni', () => {
-  const cronaca = Array.from({ length: 12 }, (_, i) => st(diverso(i), ['cronaca', 'ambiente', 'salute'][i % 3], 9 - i * 0.3));
+  const cronaca = Array.from({ length: 12 }, (_, i) => st(diverso(i), ['cronaca', 'ambiente', 'annunci'][i % 3], 9 - i * 0.3));
   const politica = st('Consiglio comunale sul piano regolatore', 'politica', 1.0);
   const sport = st('Aprilia calcio vince il derby', 'sport', 0.7);
   const r = scegliTop([...cronaca, politica, sport], regole);
@@ -98,8 +98,8 @@ test('posti riservati: politica ed eventi/sport entrano solo se abbastanza buoni
 });
 
 test('meglio meno di 10 notizie che notizie deboli (ma mai una homepage vuota)', () => {
-  const buone = [5, 4, 3, 2, 1.5, 1].map((p, i) => st(diverso(i), ['cronaca', 'politica', 'scuola', 'ambiente', 'salute', 'economia'][i], p));
-  const deboli = [0.2, 0.1, 0.05, 0.02].map((p, i) => st(diverso(8 + i), 'cultura', p));
+  const buone = [5, 4, 3, 2, 1.5, 1].map((p, i) => st(diverso(i), ['cronaca', 'politica', 'eventi', 'ambiente', 'annunci', 'economia'][i], p));
+  const deboli = [0.2, 0.1, 0.05, 0.02].map((p, i) => st(diverso(8 + i), 'eventi', p));
   const r = scegliTop([...buone, ...deboli], regole);
   assert.equal(r.scelte.length, 6);
   const poche = scegliTop([st(diverso(13), 'cronaca', 2), ...deboli], regole);

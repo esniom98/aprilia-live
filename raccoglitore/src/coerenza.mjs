@@ -7,7 +7,7 @@
 //  2. altrimenti si sommano gli indizi di TUTTE le fonti (titoli, sottotitoli e sezioni): se una categoria arriva
 //     alla soglia sicura (pesi.sogliaSicura) e supera le altre → si usa quella;
 //     Cronaca e Politica (richiedonoIndizioForte in categorie.json) servono almeno una parola forte o una sezione del sito;
-//  3. altrimenti la categoria è dubbia: la notizia va nella categoria predefinita (Annunci utili) e finisce
+//  3. altrimenti la categoria è dubbia: la notizia va nella categoria predefinita (Info utili) e finisce
 //     nell'elenco "categorieDubbie" di dati/stato.json, così l'admin la può correggere a mano (correzioni.json).
 import { puntiCategorie } from './categorie.mjs';
 

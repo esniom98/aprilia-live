@@ -1,5 +1,5 @@
 {
-  "_aiuto": "Quanto è importante una notizia per i cittadini di Aprilia. Ogni gruppo ha un peso: positivo = più importante, negativo = futile. Le parole/frasi valgono se iniziano con quel testo (es. 'arrest' trova arresto, arrestato, arresti). Una parola nel titolo vale il doppio che nel sottotitolo. Di ogni gruppo contano al massimo 2 parole, per non gonfiare il punteggio. Moltiplicatore finale = base della categoria × 2^(punti / scala), tenuto tra min e max.",
+  "_aiuto": "Quanto è importante una notizia per i cittadini di Aprilia. Ogni gruppo ha un peso: positivo = più importante, negativo = futile. Le parole/frasi valgono se iniziano con quel testo (es. 'arrest' trova arresto, arrestato, arresti). Una parola nel titolo vale il doppio che nel sottotitolo. Di ogni gruppo contano al massimo 2 parole, per non gonfiare il punteggio. Moltiplicatore finale = base della categoria × 2^(punti / scala), tenuto tra min e max. Il gruppo 'scuolaQuotidiana' (peso basso) esiste da quando Scuola è dentro Eventi e cultura (base 0.75): ridà alle notizie di scuola più o meno il peso che avevano prima (base 1.1).",
   "scala": 3,
   "min": 0.1,
   "max": 6,
@@ -11,12 +11,9 @@
     "politica": 1.2,
     "ambiente": 1.0,
     "viabilita": 1.2,
-    "scuola": 1.1,
-    "salute": 1.2,
     "economia": 1.1,
     "annunci": 1.0,
     "sport": 0.8,
-    "cultura": 0.8,
     "eventi": 0.75
   },
   "durataImportanti": {
@@ -467,6 +464,24 @@
         "iscrizioni",
         "dirigente scolastic",
         "edilizia scolastica"
+      ]
+    },
+    "scuolaQuotidiana": {
+      "peso": 0.5,
+      "frasi": [
+        "scuol",
+        "studenti",
+        "alunni",
+        "liceo",
+        "istituto comprensivo",
+        "docenti",
+        "insegnanti",
+        "asilo",
+        "nido$",
+        "classe$",
+        "classi$",
+        "open day",
+        "mensa"
       ]
     },
     "lavoroEconomia": {

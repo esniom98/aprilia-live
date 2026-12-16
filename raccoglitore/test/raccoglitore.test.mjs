@@ -292,7 +292,7 @@ test('Sfera Magazine: entrano solo le notizie su Aprilia, con foto, categoria gi
   assert.equal(per('Aprilia, evade i domiciliari').categoria, 'cronaca');
   assert.equal(per('Aprilia, serra indoor').categoria, 'cronaca');
   assert.equal(per('Aprilia presente a Fiano Romano').categoria, 'politica');
-  assert.equal(per('L’I.C. “Antonio Gramsci”').categoria, 'scuola');
+  assert.equal(per('L’I.C. “Antonio Gramsci”').categoria, 'eventi');
   assert.equal(per('Aprilia Teatro Festival').categoria, 'eventi');
   assert.equal(per('“Acqua come bene comune').categoria, 'ambiente');
   for (const s of notizie.storie) assert.equal(s.fonte, 'Sfera Magazine');

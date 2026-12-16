@@ -33,7 +33,7 @@ test('moltiplicatori: importante alto, futile basso, neutro vicino a 1', () => {
   const m = (titolo, cat = 'cronaca', sotto = '') => calcolaRilevanza({ titolo, sottotitolo: sotto }, cat, rilevanzaCfg).moltiplicatore;
   assert.ok(m('Grave incidente sulla Pontina: un morto e due feriti') > 2);
   assert.ok(m('Il sindaco firma l\'ordinanza: scuole chiuse per l\'allerta meteo', 'politica') > 2);
-  assert.ok(m('Pronto soccorso al collasso: l\'Asl convoca i sindacati', 'salute') > 2);
+  assert.ok(m('Pronto soccorso al collasso: l\'Asl convoca i sindacati', 'annunci') > 2);
   assert.ok(m('Oroscopo di domani: ecco cosa dicono le stelle', 'eventi') < 0.4);
   assert.ok(m('Gossip: il vip avvistato in centro, ecco chi era con lui', 'cronaca') < 0.4);
   assert.ok(m('Torna la sagra della salsiccia: il programma del weekend', 'eventi') < 0.6);
@@ -71,7 +71,7 @@ test('a parità di importanza vince la notizia ripresa da più siti', () => {
 
 test('una notizia importante di 10 ore fa batte una futile appena uscita', () => {
   const storie = classifica([
-    art('Aprilia, chiusura del reparto all\'ospedale: protestano i medici', 'a', 10, 'salute'),
+    art('Aprilia, chiusura del reparto all\'ospedale: protestano i medici', 'a', 10, 'annunci'),
     art('Scopri l\'oroscopo di domani: ecco cosa dicono le stelle', 'b', 0.2, 'eventi')
   ]);
   assert.equal(posizione(storie, 'ospedale'), 0);
@@ -216,11 +216,11 @@ const reale = (titolo, sottotitolo, fonte, oreFa, categoria = 'cronaca') => art(
 test('Top: ’ndrangheta e blitz delle forze dell\'ordine stanno sopra negozi, attività commerciali e curiosità', () => {
   const arts = [
     reale('Experience Barber Shop! A Natale regala un’emozione', 'Il barbiere ti aspetta con sconti e regali', 'a', 1, 'eventi'),
-    reale('La P Arts Academy di Barbara Lavalle trionfa ancora: podi e prestigiose borse di studio', '', 'a', 1, 'cultura'),
+    reale('La P Arts Academy di Barbara Lavalle trionfa ancora: podi e prestigiose borse di studio', '', 'a', 1, 'eventi'),
     reale('Meteo Aprilia, 15 dicembre: nuvole e schiarite, ecco come sarà', '', 'a', 0.5, 'ambiente'),
     reale('‘NDRANGHETA, DISSEQUESTRATI I KARTODROMI TRA APRILIA, FERRARA E ACERRA', 'Il Riesame dissequestra i kartodromi controllati dal 47enne di Aprilia arrestato lo scorso ottobre', 'b', 6),
     reale('Aprilia - Controlli ad Alto Impatto in corso a Toscanini', 'Importante spiegamento di militari in viale Europa, in ausilio anche un elicottero', 'c', 5),
-    reale('Aprilia - Open day all\'Istituto Comprensivo: scopri le scuole', 'Date e orari', 'a', 2, 'scuola')
+    reale('Aprilia - Open day all\'Istituto Comprensivo: scopri le scuole', 'Date e orari', 'a', 2, 'eventi')
   ];
   const storie = classifica(arts);
   const pos = (t) => posizione(storie, t);
@@ -268,12 +268,23 @@ test('freschezza: dopo un giorno una notizia perde peso in fretta', () => {
 // ---- Notizie simili: la scuola "Da Vinci" su due giornali (14/12/2026) ----
 test('raggruppa: la stessa notizia scritta con parole diverse da due giornali diventa una sola storia, con una sola categoria', () => {
   const storie = classifica([
-    art('Aprilia – Scuola Da Vinci al freddo, i genitori degli studenti diffidano il Comune', 'aprilianews', 2, 'scuola', 'Siamo preoccupati per la situazione della scuola dell’infanzia Leonardo Da Vinci'),
-    art('Aprilia - Lezioni al freddo anche alla "Da Vinci", i genitori: "Inviata diffida al Comune"', 'studio93', 0.5, 'salute', 'Le lezioni si svolgono al freddo, la Asl è stata informata')
+    art('Aprilia – Scuola Da Vinci al freddo, i genitori degli studenti diffidano il Comune', 'aprilianews', 2, 'eventi', 'Siamo preoccupati per la situazione della scuola dell’infanzia Leonardo Da Vinci'),
+    art('Aprilia - Lezioni al freddo anche alla "Da Vinci", i genitori: "Inviata diffida al Comune"', 'studio93', 0.5, 'annunci', 'Le lezioni si svolgono al freddo, la Asl è stata informata')
   ]);
   assert.equal(storie.length, 1);
   assert.equal(storie[0].altreFonti.length, 1);
-  assert.equal(storie[0].categoria, 'scuola'); // una sola categoria: vince la principale a parità solo se non c'è di meglio
+  assert.equal(storie[0].categoria, 'eventi'); // una sola categoria: vince la principale a parità solo se non c'è di meglio
+});
+
+// ---- Stessa scuola, notizie diverse: la "Gramsci" (15/12/2026) ----
+// Da quando Scuola è dentro Eventi e cultura, il raggruppamento per nome raro (pensato per i concerti) non deve
+// unire due notizie diverse sulla stessa scuola: l'una sparirebbe perché viene dallo stesso giornale.
+test('raggruppa: due notizie diverse sulla stessa scuola restano due storie', () => {
+  const storie = classifica([
+    art('La Gramsci di Aprilia conquista il TgR Lazio con il suo progetto sull’IA', 'sfera', 1, 'eventi', 'L’Istituto Comprensivo Antonio Gramsci di Aprilia premiato per l’utilizzo…'),
+    art('L’I.C. “Antonio Gramsci” apre le porte della nuova sede di Piazza dei Bersaglieri', 'sfera', 2, 'eventi', 'Inaugurata la nuova sede della scuola')
+  ]);
+  assert.equal(storie.length, 2);
 });
 
 // ---- Stessa testata due volte: la donna evasa dai domiciliari (12-14/12/2026) ----
@@ -296,7 +307,7 @@ test('raggruppa: se una testata ripubblica lo stesso fatto, nella storia compare
 
 test('raggruppa: notizie diverse non si fondono per una parola in comune', () => {
   const storie = classifica([
-    art('Aprilia, open day all\'Istituto Pascoli', 'a', 2, 'scuola'),
+    art('Aprilia, open day all\'Istituto Pascoli', 'a', 2, 'eventi'),
     art('Aprilia, il Comune stanzia fondi per le scuole', 'b', 2, 'politica'),
     art('Aprilia, blitz dei carabinieri a Toscanini', 'c', 2)
   ]);
@@ -309,7 +320,7 @@ test('rilevanza: politica importante, forze dell\'ordine ed eventi grandi stanno
     art('Aprilia, arrestati tre uomini: sequestrata droga dalla squadra mobile', 'b', 3),
     art('Aprilia, arriva il festival internazionale con migliaia di persone', 'c', 3, 'eventi'),
     art('Aprilia, aperto un nuovo mercatino di quartiere', 'd', 1, 'eventi'),
-    art('Aprilia, presentato il laboratorio di pittura per bambini', 'e', 1, 'cultura'),
+    art('Aprilia, presentato il laboratorio di pittura per bambini', 'e', 1, 'eventi'),
     art('Aprilia, passeggiata nel parco con le associazioni', 'f', 1, 'eventi')
   ]);
   const p = (t) => posizione(storie, t);

@@ -215,7 +215,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   await trovaFotoMancanti(articoli, { fetchFn, adesso }).catch(() => null);
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - giorniInFeed * GIORNO);
   // prima della pubblicazione ogni storia passa dal controllo delle categorie (src/coerenza.mjs):
-  // quelle con indizi troppo deboli vanno in Annunci utili e finiscono in stato.json → categorieDubbie
+  // quelle con indizi troppo deboli vanno in Info utili e finiscono in stato.json → categorieDubbie
   const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg, categorie);
   stato.categorieDubbie = elencoDubbie(tutteLeStorie);
   // altri controlli da guardare (non cambiano niente): categorie quasi alla pari, sezioni dei siti sconosciute
