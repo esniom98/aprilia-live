@@ -14,10 +14,11 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (12 punti)",
    "originaleTentativi": 2,
    "linkGoogle": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVU1sVFFfdERhbUdqVVZZZlNKSmNxRzV4TDV5WHV4MjZoaUJMX3RETU02QWRjY3V4dHpkZGpfa0xvb1dyRzhXb0FXTWkxVXRWSDVmUVM4WGJTdUFCdGFTWlpMS1ZScDN3a1dZZTIwTFJZSkJIZVA1WnFQcFpEbFB2OWFJWXZtcGxjTUVZb3l3?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d4d8552f628a",
@@ -135,6 +136,23 @@
    "immagineVerificata": true
   },
   {
+   "id": "1e9ccc21e00a",
+   "titolo": "Aprilia Teatro Festival 2027, al via la nuova stagione: sul palco anche Carrozzeria Orfeo e Rezza-Mastrella",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOd2ZGeUJibXktWGhfRDZnRW5RWHJWYjVIVWFMSk5FY0VRMC1DOFZjRFk5N1ltbmxhNWwxQURmY0pQWXhlRC0wek9qNUwxT1lIY2tTcjBHTnZsYXVLZW40NVdmcGlMTkNJekY0dEpCNFVPSWlObFlkREZSZDctZEdGb21EdWh3RnFWMC1LMWVCNE5KSmdxa2NuZzBJRndLamgzOWd1QmxtY21KSGF4d3gtajA4QjBYS2wxcGhIWmlaTDVnbV9xb1lqQk5LbFBDTnZaMnVWUWo1MzU4VEcxSjNSUlBBWUhmSElva1VGSlFUZ2hoblB0cmJBbEt5cFN0TTZCUkE?oc=5",
+   "immagine": null,
+   "data": "2026-12-15T19:00:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"festival\" nel titolo, \"sul palco\" nel titolo, \"palco\" nel titolo, \"teatro\" nel titolo (16 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "502b865c07d1",
    "titolo": "ACCOLTELLAMENTO DI HALLOWEEN: IL QUINTO ARRESTATO È DI APRILIA",
    "sottotitolo": "I carabinieri della Stazione di Nettuno hanno arrestato anche una quinta persona per l’accoltellamento avvenuto nella notte di Halloween all’interno del Borgo Medievale di…",
@@ -153,6 +171,23 @@
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (18 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
+  },
+  {
+   "id": "b8ac6b74c04f",
+   "titolo": "Una panchina rossa nel parco davanti all'ospedale \"Città di Aprilia\" contro la violenza sulle donne",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQWmtwVVZGWkNpZzk3YlRiN29Hak9iMENmZEVzMUlRSFplTnlzejRILThiTjZqRjB2dVZpSHpFMTY1QUZKN2FhazhlTVkwUjVBbk5zWW4zQjJELXR4N1BhNkdMOGhSYVExdGpPS1l5UUt4OWpUMWNSVXR6RTNfZUg1WGFJajRMV3R5MGNGYTdIQlBWZVo5Smx6X2tzbk9lV2xzcGZIZlo5TE1Fa0dKMXVCZHUxTG15MG5kdFVCclhmczlhdzFNTDQ3eFlScndpclJvYU9od0V4M0ZyRGVkWVZFYTFQa2MtVmdR?oc=5",
+   "immagine": null,
+   "data": "2026-12-15T18:30:04.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "salute",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"ospedale\" nel titolo (6 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "25b016460292",
@@ -356,6 +391,23 @@
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNVlHUXQwNlNnSGo0NWwyLXp0NGhvTTJSVVYweEtLcFltZXMwS04wTl9PUkVPNU42VDRYRUFGRG8yeHlmRm1haDNmVHhoM0tFVjFyQjZpNUthWkVQdjVEX3g3dmlZS3pUZkhpTThpY21Nd1hHSkFxX3JRR2VBSmJVRkhHbWZGd19hMHFIVng4QTJ6aEJwQ2VYbnJnSGtLZFhWWk9qVWZGazU5aEFtbU1meVZXR09BR0VIX3ZIY2F5c29qdlhhcnFqZTlaXzFSVFZwOHc?oc=5",
    "immagineVerificata": true
+  },
+  {
+   "id": "4c441e6e3742",
+   "titolo": "Tentato omicidio a Nettuno, arrestato il quinto uomo: è un 20enne di Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd2M4OEs2MWVfQUs3azZvWWdwRVZLMTduTXpsTjF1N3NZOFBXSzhXdzR3NzNHRDE2OGJBeUpkQ2VLQzNuSThVeWUzTGlablV1MG9KZlNCaENJN1kyYkxhY2JFVGFrVG5VLWtmR3Iyb0NFRWs0MjdBMW15Q3dnanhndnM3R1ZjMVctTzBlcmtpUGQ5eHJXQnNuUV9GNWluMVhxOXJfMzFIQS1ZMGxYX05QLTk0bEpkZ08zVWhhXzlVdnJ2OFE?oc=5",
+   "immagine": null,
+   "data": "2026-12-15T15:45:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo (18 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "97a67f671707",
@@ -808,6 +860,23 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"festival\" nel titolo, \"teatro\" nel titolo, \"festival\" nel sottotitolo, \"teatro\" nel sottotitolo (18 punti)",
    "immagineVerificata": true
+  },
+  {
+   "id": "e2a359464895",
+   "titolo": "Michela Borgia canta Mina al Teatro Europa di Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxON20wdzZ5a1ZMQXdES3N2eVdTSG5yZWYtYlBTQlRaX3ZQekF6RnFCV3N6UFhfOGxNTkxHd0dPS0ZoVDZWZ1FqLUdXV0JDZUx1QXdVREotZ1FBVHBEajgxZVRxUjRQa0Y0cFN6OTFQZGJYc3oycGZmN3dyRmpZOXhOTVc1bUJmZEg4MjB6NVRmNmI0bEJzNDJuX05vSkxlTFVqWGpPTHc3QQ?oc=5",
+   "immagine": null,
+   "data": "2026-12-15T13:00:01.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"canta\" nel titolo, \"teatro\" nel titolo (4 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "bd7f7d5a7a97",
@@ -1275,6 +1344,23 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"ndrangheta\" nel titolo, \"dissequestr\" nel titolo, \"arrest\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"tribunale\" nel sottotitolo (13 punti)",
    "immagineVerificata": true
+  },
+  {
+   "id": "b01b68751c7f",
+   "titolo": "Aprilia, dissequestrato il kartodromo di Campo di Carne: la decisione del Riesame",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZ0xMZEVkamRybG4xRVpWa3BFNEFWZ1Q2X1htYVAtLU04ZkFpZDV6cFNnODhpeG16VWl1MkRTcFRXamIzeVQyZi1wZE1jMERmMDB5ZUUyVjQ0NERkVzF3bGdPLXdEMkp2X2UwbkZyXzJMODRueGxiX183ME1wcUxPbGhyUkhIM0dCUjVacUlBbXkxQXA1Q0I5OWNKSGNEUXdXODhNS0l3Y2xIclJ4a1RnREl4eG9pU0lVNGFLbFFzeWpxMkJKekE?oc=5",
+   "immagine": null,
+   "data": "2026-12-14T12:00:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"dissequestr\" nel titolo (2 punti, nessuna parola forte)",
+   "originaleTentativi": 1
   },
   {
    "id": "e22f23649b47",

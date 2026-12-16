@@ -1,10 +1,10 @@
 {
-  "aggiornato": "2026-12-16T08:12:54.145Z",
+  "aggiornato": "2026-12-16T08:27:24.223Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
@@ -13,7 +13,7 @@
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -23,7 +23,7 @@
       "nome": "La Voce di Aprilia",
       "ok": false,
       "ultimoSuccesso": null,
-      "errore": "https://www.lavocediaprilia.it/feed/: fetch failed (ERR_TLS_CERT_ALTNAME_INVALID) | https://www.lavocediaprilia.it/rss/: fetch failed (ERR_TLS_CERT_ALTNAME_INVALID) | https://www.lavocediaprilia.it/rss.xml: fetch failed (ERR_TLS_CERT_ALTNAME_INVALID) | https://www.lavocediaprilia.it/index.xml: fetch failed (ERR_TLS_CERT_ALTNAME_INVALID)",
+      "errore": "https://www.lavocediaprilia.it/feed/: fetch failed (ERR_TLS_CERT_ALTNAME_INVALID) | https://www.lavocediaprilia.it/rss/: fetch failed (ERR_TLS_CERT_ALTNAME_INVALID) | https://www.lavocediaprilia.it/rss.xml: fetch failed (ERR_TLS_CERT_ALTNAME_INVALID) | https://www.lavocediaprilia.it/index.xml: fetch failed (ERR_TLS_CERT_ALTNAME_INVALID) | https://lavocediaprilia.it/feed/: fetch failed (ERR_TLS_CERT_ALTNAME_INVALID)",
       "feedUsato": null,
       "lette": 0,
       "nuove": 0
@@ -31,7 +31,7 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
       "lette": 9,
@@ -40,7 +40,7 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
@@ -48,18 +48,18 @@
     },
     "latinatoday": {
       "nome": "LatinaToday",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-16T07:00:48.770Z",
-      "errore": "https://www.latinatoday.it/rss/: risposta 403 | https://www.latinatoday.it/rss: risposta 403 | https://www.latinatoday.it/feed/: risposta 404 | https://www.latinatoday.it/rss.xml: risposta 403 | https://www.latinatoday.it/index.xml: risposta 404",
-      "feedUsato": null,
-      "lette": 0,
+      "ok": true,
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
+      "errore": null,
+      "feedUsato": "https://www.latinatoday.it/rss",
+      "lette": 1,
       "nuove": 0
     },
     "latinaoggi": {
       "nome": "Latina Oggi",
       "ok": false,
       "ultimoSuccesso": null,
-      "errore": "https://www.latinaoggi.eu/rss/: risposta 404 | https://www.latinaoggi.eu/feed/: risposta 404 | https://www.latinaoggi.eu/rss.xml: risposta 404 | https://www.latinaoggi.eu/index.xml: risposta 404",
+      "errore": "https://www.latinaoggi.eu/rss/: risposta 404 | https://www.latinaoggi.eu/feed/: risposta 404 | https://www.latinaoggi.eu/rss.xml: risposta 404 | https://www.latinaoggi.eu/index.xml: risposta 404 | https://latinaoggi.eu/rss/: risposta 404",
       "feedUsato": null,
       "lette": 0,
       "nuove": 0
@@ -67,7 +67,7 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 2,
@@ -77,7 +77,7 @@
       "nome": "Il Corriere di Latina",
       "ok": false,
       "ultimoSuccesso": null,
-      "errore": "https://www.ilcorrieredilatina.it/feed/: nessuna notizia leggibile (inizio risposta: <!DOCTYPE html> <html lang=\"it-IT\" prefix=\"og: https://ogp.me/ns#\"> <head><meta charset=\"UTF-8\"> <!-- Set the viewport width to device width for mobile --> <met) | https://www.ilcorrieredilatina.it/rss/: nessuna notizia leggibile (inizio risposta: <!DOCTYPE html> <html lang=\"it-IT\" prefix=\"og: https://ogp.me/ns#\"> <head><meta charset=\"UTF-8\"> <!-- Set the viewport width to device width for mobile --> <met) | https://www.ilcorrieredilatina.it/rss.xml: risposta 404 | https://www.ilcorrieredilatina.it/index.xml: risposta 404",
+      "errore": "https://www.ilcorrieredilatina.it/feed/: nessuna notizia leggibile (inizio risposta: <!DOCTYPE html> <html lang=\"it-IT\" prefix=\"og: https://ogp.me/ns#\"> <head><meta charset=\"UTF-8\"> <!-- Set the viewport width to device width for mobile --> <met) | https://www.ilcorrieredilatina.it/rss/: nessuna notizia leggibile (inizio risposta: <!DOCTYPE html> <html lang=\"it-IT\" prefix=\"og: https://ogp.me/ns#\"> <head><meta charset=\"UTF-8\"> <!-- Set the viewport width to device width for mobile --> <met) | https://www.ilcorrieredilatina.it/rss.xml: risposta 404 | https://www.ilcorrieredilatina.it/index.xml: risposta 404 | https://ilcorrieredilatina.it/feed/: nessuna notizia leggibile (inizio risposta: <!DOCTYPE html> <html lang=\"it-IT\" prefix=\"og: https://ogp.me/ns#\"> <head><meta charset=\"UTF-8\"> <!-- Set the viewport width to device width for mobile --> <met)",
       "feedUsato": null,
       "lette": 0,
       "nuove": 0
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 0,
@@ -94,7 +94,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 1,
@@ -103,7 +103,7 @@
     "ansalazio": {
       "nome": "ANSA Lazio",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
       "lette": 0,
@@ -112,7 +112,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -130,7 +130,7 @@
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -139,7 +139,7 @@
     "latinanews": {
       "nome": "LatinaNews",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.latinanews.eu/feed/",
       "lette": 1,
@@ -148,7 +148,7 @@
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 1,
@@ -157,7 +157,7 @@
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://laprovincialatina.it/feed/",
       "lette": 0,
@@ -166,16 +166,16 @@
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
-      "lette": 1,
+      "lette": 0,
       "nuove": 0
     },
     "telegolfo": {
       "nome": "Telegolfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.telegolfo.com/feed/",
       "lette": 1,
@@ -184,7 +184,7 @@
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 1,
@@ -193,7 +193,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 1,
@@ -202,14 +202,23 @@
     "googlenews": {
       "nome": "Google Notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-16T08:12:54.145Z",
+      "ultimoSuccesso": "2026-12-16T08:27:24.223Z",
       "errore": null,
       "feedUsato": "Google Notizie",
-      "lette": 27,
-      "nuove": 0
+      "lette": 36,
+      "nuove": 5
     }
   },
   "categorieDubbie": [
+    {
+      "id": "b01b68751c7f",
+      "titolo": "Aprilia, dissequestrato il kartodromo di Campo di Carne: la decisione del Riesame",
+      "fonte": "Latina Oggi",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZ0xMZEVkamRybG4xRVpWa3BFNEFWZ1Q2X1htYVAtLU04ZkFpZDV6cFNnODhpeG16VWl1MkRTcFRXamIzeVQyZi1wZE1jMERmMDB5ZUUyVjQ0NERkVzF3bGdPLXdEMkp2X2UwbkZyXzJMODRueGxiX183ME1wcUxPbGhyUkhIM0dCUjVacUlBbXkxQXA1Q0I5OWNKSGNEUXdXODhNS0l3Y2xIclJ4a1RnREl4eG9pU0lVNGFLbFFzeWpxMkJKekE?oc=5",
+      "messaIn": "annunci",
+      "scartata": "cronaca",
+      "motivo": "indizi troppo deboli (cronaca 2; cronaca senza parole forti)"
+    },
     {
       "id": "48b1e15f269d",
       "titolo": "Interruzione Idrica nel Comune di Aprilia",
