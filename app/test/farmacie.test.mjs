@@ -142,6 +142,18 @@ test('farmacia di turno: oggi, stanotte e domani', async () => {
   assert.deepEqual(turniAdesso(turno, dati.farmacie, new Date('2026-12-18T10:00:00Z')).ora, [], 'file vecchio: niente');
   assert.deepEqual(turniAdesso(null, dati.farmacie, new Date()).ora, []);
   assert.deepEqual(turniAdesso({ data: '2026-12-16', turni: [] }, dati.farmacie, new Date('2026-12-16T17:00:00Z')).ora, []);
+  // il 17: il sito elenca Savo "8:30 fino a domani" e Asole negli orari di apertura (0:00-13:00 15:00-19:30)
+  const g17 = { data: '2026-12-17', turni: [{ nome: 'ASOLE', id: 'asole', turno: '0:00-13:00 15:00-19:30' }, { nome: 'SAVO', id: 'savo', turno: '8:30 fino a domani' }], domani: null };
+  const giorno = turniAdesso(g17, dati.farmacie, new Date('2026-12-17T10:00:00Z')); // 11:00
+  assert.equal(giorno.ora.length, 1);
+  assert.equal(giorno.ora[0].f.id, 'savo', 'di giorno in cima la farmacia che copre anche la notte');
+  assert.equal(giorno.titolo, 'OGGI E STANOTTE');
+  assert.equal(giorno.anche[0].f.id, 'asole');
+  const alba = turniAdesso(g17, dati.farmacie, new Date('2026-12-17T06:15:00Z')); // 7:15: è ancora di turno quella della notte
+  assert.equal(alba.ora[0].f.id, 'asole');
+  assert.match(alba.titolo, /STANOTTE, FINO ALLE 8:30/);
+  assert.equal(alba.anche[0].f.id, 'savo');
+  assert.match(alba.etichettaAnche, /DALLE 8:30/);
   // senza "domani" (pagina non letta): solo oggi
   assert.deepEqual(turniAdesso({ ...turno, domani: null }, dati.farmacie, new Date('2026-12-16T17:00:00Z')).domani, []);
   assert.equal(orarioTurno('8:30-24:00'), 'dalle 8:30 a mezzanotte');
