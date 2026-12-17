@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "6424fc46d8c8",
+   "titolo": "Gratta e Vinci, 600mila euro vinti in provincia di Latina: 500mila a Fondi e 100mila ad Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxONGFHbmxONXF1SGNIYTg4c3ZaVmdLcjhmV29pU2xySDZsUHJzeEpQZVV5NWh1Sk5rZkNWc2lkWkdZZmxMNE45NWhlNExGNFNWM0cwOW9SdllxMERBREdzaVdqR0FPTzQxWlpDeEE5UDMtQjFUYlprU3Y3dmpLMGNVNGhLSXd0MnFoem5LdWY5LUlwSHhsM3NwN1ZFS3VHSkRyV19OdGdqVmpoNnlmdXBoZUgzd1VkeGlvV0NQbk8zemFpZXpWMmNNc3F0MXluY3MzNFNKNENncjY?oc=5",
+   "immagine": null,
+   "data": "2026-12-17T14:45:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "eventi",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: stesso nome: vinci con \"Aprilia - Lezioni al freddo anche alla \"Da Vinci\", i genitor\"; indizi deboli: \"fondi\" nel titolo (2 punti, nessuna parola forte)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "5571a34172c5",
    "titolo": "DIFFERENZIATA: APRILIA PREMIATA TRA I SEI COMUNI PIÙ VIRTUOSI DEL LAZIO",
    "sottotitolo": "Aprilia è Comune Riciclone: Legambiente premia la città tra i sei grandi comuni più virtuosi del Lazio Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune…",
@@ -17,7 +34,8 @@
    "categoria": "ambiente",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"differenziata\" nel titolo, \"differenziata\" nel sottotitolo, \"riciclo\" nel sottotitolo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "f3bd44129118",
@@ -36,7 +54,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"sequestr\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (22 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d7b1b68a8bda",
@@ -53,7 +72,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "9e9032466e25",
