@@ -1,6 +1,66 @@
 {
  "articoli": [
   {
+   "id": "8572e26b661d",
+   "titolo": "Droga e contanti in auto e a casa, arrestata pusher ad Aprilia",
+   "sottotitolo": "Doveva essere un ordinario controllo stradale, si è trasformato in un arresto per spaccio e nel sequestro di droga e oltre undicimila euro in contanti. I Carabinieri della Sezione…",
+   "link": "https://www.latinacorriere.it/droga-e-contanti-in-auto-e-a-casa-arrestata-pusher-ad-aprilia/",
+   "immagine": "https://www.latinacorriere.it/ltcwp/wp-content/uploads/2026/12/Screenshot-2026-12-17-alle-10.22.13-1024x600.jpg",
+   "data": "2026-12-17T09:25:45.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "arrestata",
+    "donna",
+    "pontina",
+    "spaccio"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (25 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "aaee61e95c1b",
+   "titolo": "Aprilia, troppo nervosa al distributore sulla Pontina: 46enne sorpresa con droga e oltre 11mila euro.",
+   "sottotitolo": "Controllo antidroga dei Carabinieri in un distributore verso Latina. Scatta anche la perquisizione in casa.",
+   "link": "https://www.studio93.it/aprilia-troppo-nervosa-al-distributore-sulla-pontina-46enne-sorpresa-con-droga-e-oltre-11mila-euro",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/3NYPrmccd1oKVevB9M4qFzBVqc2MmJEXo6TC6Fcl.jpg",
+   "data": "2026-12-17T09:21:06.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano",
+    "carabinieri",
+    "droga"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"perquisizion\" nel sottotitolo (14 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "bc93d7ad156f",
+   "titolo": "Aprilia, Fermata sulla Pontina con hashish e 8mila euro, arrestata 46enne: droga anche in casa",
+   "sottotitolo": "Una donna di 46 anni è stata arrestata dai Carabinieri del Reparto Territoriale di Aprilia con l’accusa di detenzione ai fini di spaccio di sostanze stupefacenti. L’operazione,…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-fermata-sulla-pontina-con-hashish-e-8mila-euro-arrestata-46enne-droga-anche-in-casa/",
+   "immagine": "https://www.mondoreale.it/wp-content/uploads/2026/12/aprilia_carabinieri_foto-c6246c8162.jpg",
+   "data": "2026-12-17T09:16:38.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "importante"
+   ],
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (23 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "7a2fb48a0168",
    "titolo": "Comune di Aprilia, nel 2026 perdite di acqua per 400mila €, come una fila di autobotti lunga 65 Km!",
    "sottotitolo": "Nel 2026 il Comune di Aprilia dovrà sostenere una spesa per i consumi idrici quasi doppia rispetto allo stanziamento iniziale. È quanto emerge dagli atti amministrativi relativi…",
