@@ -285,11 +285,13 @@ export function vistaOggi(ctx) {
   const uv = livelloUv(giornoOggi?.uv);
   const aria = livelloAria(m.aria?.aqi);
   const dirVento = direzioneVento(m.adesso.direzione);
+  // la freccia indica dove va il vento (opposto a "da dove arriva")
+  const frecciaVento = () => { const f = icona('M12 20V4M6 10l6-6 6 6'); f.setAttribute('class', 'freccia-vento'); f.style.transform = `rotate(${(m.adesso.direzione + 180) % 360}deg)`; return f; };
   const riquadri = [
-    m.adesso.vento != null && { nome: 'Vento', valore: `${m.adesso.vento}`, unita: 'km/h', sotto: [dirVento && `da ${dirVento.sigla}`, m.adesso.raffiche >= 20 && `raff. ${m.adesso.raffiche}`].filter(Boolean).join(' · ') || 'calmo',
-      voce: `Vento ${m.adesso.vento} chilometri orari${dirVento ? ` da ${dirVento.nome}` : ''}${m.adesso.raffiche >= 20 ? `, raffiche fino a ${m.adesso.raffiche}` : ''}`, livello: m.adesso.vento >= 40 ? 2 : m.adesso.vento >= 25 ? 1 : 0 },
-    uv && { nome: 'UV oggi', valore: String(giornoOggi.uv).replace('.', ','), sotto: uv.testo, voce: `Indice UV massimo di oggi ${giornoOggi.uv}: ${uv.testo.toLowerCase()}`, livello: uv.livello },
-    aria && { nome: 'Aria', valore: String(m.aria.aqi), sotto: aria.testo, voce: `Qualità dell'aria ${aria.testo.toLowerCase()}, indice ${m.aria.aqi}`, livello: aria.livello }
+    m.adesso.vento != null && { nome: 'Vento', valore: `${m.adesso.vento}`, unita: 'km/h', sotto: dirVento ? `da ${dirVento.nome.replace('-', '\u2011')}` : 'calmo', segno: dirVento && frecciaVento(), extra: m.adesso.raffiche >= 20 ? `raffiche ${m.adesso.raffiche} km/h` : null,
+      voce: `Vento ${m.adesso.vento} chilometri orari${dirVento ? `, da ${dirVento.nome}` : ''}${m.adesso.raffiche >= 20 ? `, raffiche fino a ${m.adesso.raffiche}` : ''}`, livello: m.adesso.vento >= 40 ? 2 : m.adesso.vento >= 25 ? 1 : 0 },
+    uv && { nome: 'Raggi UV', valore: String(giornoOggi.uv).replace('.', ','), sotto: uv.testo, extra: 'massimo di oggi', voce: `Raggi UV, massimo di oggi ${giornoOggi.uv}: ${uv.testo.toLowerCase()}`, livello: uv.livello },
+    aria && { nome: 'Qualità dell\'aria', valore: String(m.aria.aqi), sotto: aria.testo, extra: 'indice europeo', voce: `Qualità dell'aria ${aria.testo.toLowerCase()}, indice europeo ${m.aria.aqi}`, livello: aria.livello }
   ].filter(Boolean);
   // barra fissa: "adesso" resta in alto mentre scorre il resto
   const barra = h('div', { class: 'farmacie-barra' },
@@ -323,11 +325,12 @@ export function vistaOggi(ctx) {
       h('span', { class: 'oggi-min-col', 'aria-hidden': 'true' }, `${g.min}°`),
       h('span', { class: 'oggi-barra', 'aria-hidden': 'true' }, h('span', { class: 'oggi-barra-riempi', style: `left:${((g.min - scalaMin) / scala) * 100}%;width:${Math.max(((g.max - g.min) / scala) * 100, 8)}%` })),
       h('strong', { class: 'oggi-max-col', 'aria-hidden': 'true' }, `${g.max}°`)))),
-    riquadri.length > 0 && h('h2', { class: 'farmacie-sezione' }, 'Vento, UV e aria'),
+    riquadri.length > 0 && h('h2', { class: 'farmacie-sezione' }, 'Vento, raggi UV e qualità dell\'aria'),
     riquadri.length > 0 && h('ul', { class: 'oggi-riquadri' }, ...riquadri.map((q) => h('li', { class: `riquadro livello-${q.livello}`, role: 'group', 'aria-label': q.voce },
       h('span', { class: 'nota', 'aria-hidden': 'true' }, q.nome),
       h('strong', { 'aria-hidden': 'true' }, q.valore, q.unita && h('small', {}, ` ${q.unita}`)),
-      h('span', { class: 'riquadro-sotto', 'aria-hidden': 'true' }, h('i', { class: 'pallino' }), q.sotto)))),
+      h('span', { class: 'riquadro-sotto', 'aria-hidden': 'true' }, q.segno || h('i', { class: 'pallino' }), q.sotto),
+      q.extra && h('span', { class: 'riquadro-extra', 'aria-hidden': 'true' }, q.extra)))),
     h('h2', { class: 'farmacie-sezione' }, 'Allerte meteo'),
     allerte,
     h('p', { class: 'nota' }, h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ` (CC BY 4.0) · agg. ${oraAggiornamento(m.aggiornato)}`)

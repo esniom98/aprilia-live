@@ -288,13 +288,15 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .riquadro { background: var(--scheda); border-radius: var(--raggio); padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: calc(12px * var(--scala-testo)); }
 .riquadro strong { font-size: calc(22px * var(--scala-testo)); line-height: 1.15; font-weight: 800; font-variant-numeric: tabular-nums; }
 .riquadro strong small { font-size: calc(12px * var(--scala-testo)); font-weight: 600; color: var(--secondario); }
-.riquadro-sotto { display: flex; align-items: center; gap: 5px; color: var(--secondario); line-height: 1.2; }
+.riquadro-sotto { display: flex; align-items: flex-start; gap: 5px; color: var(--secondario); line-height: 1.2; }
+.freccia-vento { flex: none; margin-top: 1px; width: 16px; height: 16px; stroke: var(--testo); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.riquadro-extra { font-size: calc(11px * var(--scala-testo)); color: var(--secondario); opacity: .85; line-height: 1.2; }
 .pallino { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #4CC38A; }
 .livello-1 .pallino { background: #F2C230; }
 .livello-2 .pallino { background: #FF8A3D; }
 .livello-3 .pallino { background: #FF5A4E; }
 :root[data-testo="grande"] .oggi-riquadri, :root[data-testo="molto-grande"] .oggi-riquadri { grid-template-columns: 1fr; }
-:root[data-testo="grande"] .riquadro, :root[data-testo="molto-grande"] .riquadro { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px; }
+:root[data-testo="grande"] .riquadro, :root[data-testo="molto-grande"] .riquadro { gap: 2px; }
 .allerte-oggi { gap: 6px; }
 .allerte-tasti { display: flex; flex-wrap: wrap; gap: 6px; }
 .allerte-tasti .pulsante { flex: 1 1 auto; padding: 0 10px; min-height: 40px; }
