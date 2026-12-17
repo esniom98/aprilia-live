@@ -64,3 +64,31 @@ export function frasePerLettore(meteo) {
   const oggi = meteo.giorni[0];
   return `Meteo ad Aprilia: ${temp} gradi, ${descrizioneMeteo(codice, giorno).testo.toLowerCase()}. Massima ${oggi.max}, minima ${oggi.min}. Apri la pagina Aprilia oggi.`;
 }
+
+// Indice UV: parola e livello (0 = niente da segnalare ... 3 = alto) per colorare il riquadro.
+export function livelloUv(uv) {
+  if (typeof uv !== 'number' || !Number.isFinite(uv) || uv < 0) return null;
+  if (uv < 3) return { testo: 'Basso', livello: 0 };
+  if (uv < 6) return { testo: 'Moderato', livello: 1 };
+  if (uv < 8) return { testo: 'Alto', livello: 2 };
+  if (uv < 11) return { testo: 'Molto alto', livello: 3 };
+  return { testo: 'Estremo', livello: 3 };
+}
+
+// Qualità dell'aria (indice europeo): parola e livello come sopra.
+export function livelloAria(aqi) {
+  if (typeof aqi !== 'number' || !Number.isFinite(aqi) || aqi < 0) return null;
+  if (aqi <= 20) return { testo: 'Buona', livello: 0 };
+  if (aqi <= 40) return { testo: 'Discreta', livello: 0 };
+  if (aqi <= 60) return { testo: 'Moderata', livello: 1 };
+  if (aqi <= 80) return { testo: 'Scadente', livello: 2 };
+  return { testo: 'Molto scadente', livello: 3 };
+}
+
+const VENTI = ['Nord', 'Nord-Est', 'Est', 'Sud-Est', 'Sud', 'Sud-Ovest', 'Ovest', 'Nord-Ovest'];
+/** Da dove soffia il vento: 79 gradi -> { sigla: 'E', nome: 'Est' }. */
+export function direzioneVento(gradi) {
+  if (typeof gradi !== 'number' || !Number.isFinite(gradi)) return null;
+  const i = Math.round((((gradi % 360) + 360) % 360) / 45) % 8;
+  return { nome: VENTI[i], sigla: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][i] };
+}

@@ -1,7 +1,7 @@
 // Le schermate dell'app. Ogni funzione costruisce e restituisce i pezzi da mettere in pagina.
 import { h, icona, ICONE } from './dom.js';
 import { tempoFa, urlSicuro, fotoDaProvare, scegliStorie, limitaScheda, oraAggiornamento } from './logica.js';
-import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale } from './meteo.js';
+import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento } from './meteo.js';
 import { VERSIONE_APP } from './config.js';
 import { riscaricaApp } from './aggiornamento.js';
 import { STILI, trovaStile } from './stili.js';
@@ -257,8 +257,8 @@ function iconaSole(sale) {
 
 // Le allerte della Protezione civile NON sono ancora automatiche: c'è un riquadro che manda ai canali ufficiali.
 const LINK_ALLERTE = [
-  ['Protezione civile Lazio', 'https://protezionecivile.regione.lazio.it/'],
-  ['Allerte nazionali', 'https://rischi.protezionecivile.gov.it/it/approfondimento/rischio-meteo-idro-lallertamento']
+  ['Regione Lazio', 'Protezione civile Regione Lazio', 'https://protezionecivile.regione.lazio.it/'],
+  ['Italia', 'Allerte meteo nazionali', 'https://rischi.protezionecivile.gov.it/it/approfondimento/rischio-meteo-idro-lallertamento']
 ];
 
 const senzaZero = (hhmm) => String(hhmm).replace(/^0/, '');
@@ -270,8 +270,8 @@ export function vistaOggi(ctx) {
   // in alto, accanto ad "Aprilia LIVE" (come nella pagina Farmacie): il titolo con il simbolo del tempo di adesso
   ctx.testaFarmacie([h('span', { class: 'farmacie-titolo' }, h('span', { class: 'titolo-simbolo', 'aria-hidden': 'true' }, simbolo), 'Meteo')]);
   const allerte = h('section', { class: 'scheda-oggi allerte-oggi' },
-    h('p', { class: 'nota' }, 'Le allerte non sono ancora automatiche: con maltempo forte guarda i canali ufficiali.'),
-    h('div', { class: 'allerte-tasti' }, ...LINK_ALLERTE.map(([nome, link]) => h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: () => ctx.apri({ link }) }, nome))));
+    h('p', { class: 'nota' }, 'Non automatiche: con maltempo controlla qui.'),
+    h('div', { class: 'allerte-tasti' }, ...LINK_ALLERTE.map(([nome, nomeLungo, link]) => h('button', { type: 'button', class: 'pulsante piccolo secondario', 'aria-label': nomeLungo, onclick: () => ctx.apri({ link }) }, nome))));
   if (!valido) {
     return [h('p', { class: 'vuoto' }, 'Il meteo non è disponibile in questo momento. Riprova tra poco.'), allerte];
   }
@@ -279,14 +279,30 @@ export function vistaOggi(ctx) {
   const dettagli = [m.adesso.percepita != null && `Percepita ${m.adesso.percepita}°`, m.adesso.vento != null && `Vento ${m.adesso.vento} km/h`, m.adesso.umidita != null && `Umidità ${m.adesso.umidita}%`].filter(Boolean).join(' · ');
   const giornoOggi = m.giorni.find((g) => g.data === oggi);
   const prossimi = m.giorni.filter((g) => g.data !== oggi);
-  const conPioggia = m.ore.some((o) => o.pioggia >= 30); // la riga della pioggia c'è solo se serve
+  const scalaMin = Math.min(...prossimi.map((g) => g.min));
+  const scala = Math.max(Math.max(...prossimi.map((g) => g.max)) - scalaMin, 1);
+  // riquadri "Vento, UV, Aria": ognuno compare solo se il dato c'è (l'aria può mancare)
+  const uv = livelloUv(giornoOggi?.uv);
+  const aria = livelloAria(m.aria?.aqi);
+  const dirVento = direzioneVento(m.adesso.direzione);
+  // la freccia indica dove va il vento (opposto a "da dove arriva")
+  const frecciaVento = () => { const f = icona('M12 20V4M6 10l6-6 6 6'); f.setAttribute('class', 'freccia-vento'); f.style.transform = `rotate(${(m.adesso.direzione + 180) % 360}deg)`; return f; };
+  const riquadri = [
+    m.adesso.vento != null && { nome: 'Vento', valore: `${m.adesso.vento}`, unita: 'km/h', sotto: dirVento ? `da ${dirVento.nome.replace('-', '\u2011')}` : 'calmo', segno: dirVento && frecciaVento(), extra: m.adesso.raffiche >= 20 ? `raffiche ${m.adesso.raffiche} km/h` : null,
+      voce: `Vento ${m.adesso.vento} chilometri orari${dirVento ? `, da ${dirVento.nome}` : ''}${m.adesso.raffiche >= 20 ? `, raffiche fino a ${m.adesso.raffiche}` : ''}`, livello: m.adesso.vento >= 40 ? 2 : m.adesso.vento >= 25 ? 1 : 0 },
+    uv && { nome: 'Raggi UV', valore: String(giornoOggi.uv).replace('.', ','), sotto: uv.testo, extra: 'massimo di oggi', voce: `Raggi UV, massimo di oggi ${giornoOggi.uv}: ${uv.testo.toLowerCase()}`, livello: uv.livello },
+    aria && { nome: 'Qualità dell\'aria', valore: String(m.aria.aqi), sotto: aria.testo, extra: 'indice europeo', voce: `Qualità dell'aria ${aria.testo.toLowerCase()}, indice europeo ${m.aria.aqi}`, livello: aria.livello }
+  ].filter(Boolean);
   // barra fissa: "adesso" resta in alto mentre scorre il resto
   const barra = h('div', { class: 'farmacie-barra' },
     h('section', { class: 'oggi-adesso', 'aria-label': `Adesso ad Aprilia: ${m.adesso.temp} gradi, ${testo.toLowerCase()}` },
       h('span', { class: 'oggi-simbolo', 'aria-hidden': 'true' }, simbolo),
       h('strong', { class: 'oggi-gradi' }, `${m.adesso.temp}°`),
       h('div', { class: 'oggi-descrizione' }, h('strong', {}, testo)),
-      giornoOggi && h('div', { class: 'oggi-oggi', 'aria-label': `Oggi massima ${giornoOggi.max}, minima ${giornoOggi.min}` }, h('strong', { 'aria-hidden': 'true' }, `${giornoOggi.max}°`), h('span', { class: 'nota', 'aria-hidden': 'true' }, `${giornoOggi.min}°`)),
+      // massima e minima di oggi: frecce colorate (su = massima, giù = minima), stessa misura, in colonna a destra
+      giornoOggi && h('div', { class: 'oggi-oggi', 'aria-label': `Oggi massima ${giornoOggi.max}, minima ${giornoOggi.min}` },
+        h('span', { class: 'oggi-max', 'aria-hidden': 'true' }, h('span', { class: 'freccia-max' }, '↑'), `${giornoOggi.max}°`),
+        h('span', { class: 'oggi-min', 'aria-hidden': 'true' }, h('span', { class: 'freccia-min' }, '↓'), `${giornoOggi.min}°`)),
       dettagli && h('span', { class: 'oggi-dettagli nota' }, dettagli)));
   // l'altezza della barra serve a tenere sotto di lei i titoli delle sezioni
   requestAnimationFrame(() => { const x = document.querySelector('.farmacie-barra'); if (x) x.parentElement.style.setProperty('--barra-farmacie', `${x.offsetHeight}px`); });
@@ -299,16 +315,24 @@ export function vistaOggi(ctx) {
       h('span', { class: 'nota', 'aria-hidden': 'true' }, oraDi(o.ora)),
       h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(o.codice, o.giorno).simbolo),
       h('strong', { 'aria-hidden': 'true' }, `${o.temp}°`),
-      conPioggia && h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, o.pioggia >= 30 ? `💧${o.pioggia}%` : '')))),
+      o.pioggia >= 30 && h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, `💧${o.pioggia}%`)))),
     prossimi.length > 0 && h('h2', { class: 'farmacie-sezione' }, 'Prossimi giorni'),
     prossimi.length > 0 && h('ul', { class: 'oggi-giorni scheda-oggi' }, ...prossimi.map((g) => h('li', { role: 'group', 'aria-label': `${nomeGiorno(g.data, oggi)}: ${descrizioneMeteo(g.codice).testo.toLowerCase()}${g.pioggia >= 30 ? `, pioggia ${g.pioggia} per cento${g.mm >= 1 ? `, circa ${Math.round(g.mm)} millimetri` : ''}` : ''}${g.ventoMax >= 30 ? `, vento fino a ${g.ventoMax} chilometri orari` : ''}, massima ${g.max}, minima ${g.min}` },
       h('span', { class: 'oggi-nome', 'aria-hidden': 'true' }, nomeGiorno(g.data, oggi)),
       h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(g.codice).simbolo),
-      h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, g.pioggia >= 30 && [`💧 ${g.pioggia}%`, g.mm >= 1 && h('small', {}, `${Math.round(g.mm)} mm`)]),
-      g.ventoMax >= 30 && h('span', { class: 'oggi-vento', 'aria-hidden': 'true' }, `💨 ${g.ventoMax}`),
-      h('span', { class: 'oggi-minmax', 'aria-hidden': 'true' }, h('strong', {}, `${g.max}°`), ' ', h('span', { class: 'nota' }, `${g.min}°`))))),
+      h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, g.pioggia >= 30 && [`💧${g.pioggia}%`, g.mm >= 1 && h('small', {}, `${Math.round(g.mm)} mm`)]),
+      // minima, barra da minima a massima (stessa scala per tutti i giorni) e massima: colonne di misura fissa, così i numeri stanno in fila
+      h('span', { class: 'oggi-min-col', 'aria-hidden': 'true' }, `${g.min}°`),
+      h('span', { class: 'oggi-barra', 'aria-hidden': 'true' }, h('span', { class: 'oggi-barra-riempi', style: `left:${((g.min - scalaMin) / scala) * 100}%;width:${Math.max(((g.max - g.min) / scala) * 100, 8)}%` })),
+      h('strong', { class: 'oggi-max-col', 'aria-hidden': 'true' }, `${g.max}°`)))),
+    riquadri.length > 0 && h('h2', { class: 'farmacie-sezione' }, 'Vento, raggi UV e qualità dell\'aria'),
+    riquadri.length > 0 && h('ul', { class: 'oggi-riquadri' }, ...riquadri.map((q) => h('li', { class: `riquadro livello-${q.livello}`, role: 'group', 'aria-label': q.voce },
+      h('span', { class: 'nota', 'aria-hidden': 'true' }, q.nome),
+      h('strong', { 'aria-hidden': 'true' }, q.valore, q.unita && h('small', {}, ` ${q.unita}`)),
+      h('span', { class: 'riquadro-sotto', 'aria-hidden': 'true' }, q.segno || h('i', { class: 'pallino' }), q.sotto),
+      q.extra && h('span', { class: 'riquadro-extra', 'aria-hidden': 'true' }, q.extra)))),
     h('h2', { class: 'farmacie-sezione' }, 'Allerte meteo'),
     allerte,
-    h('p', { class: 'nota' }, 'Meteo: ', h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ` (CC BY 4.0), aggiornato alle ${oraAggiornamento(m.aggiornato)}. Le previsioni possono cambiare.`)
+    h('p', { class: 'nota' }, h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ` (CC BY 4.0) · agg. ${oraAggiornamento(m.aggiornato)}`)
   ].filter(Boolean);
 }
