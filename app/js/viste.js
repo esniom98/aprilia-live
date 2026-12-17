@@ -257,8 +257,8 @@ function iconaSole(sale) {
 
 // Le allerte della Protezione civile NON sono ancora automatiche: c'è un riquadro che manda ai canali ufficiali.
 const LINK_ALLERTE = [
-  ['Protezione civile Lazio', 'https://protezionecivile.regione.lazio.it/'],
-  ['Allerte nazionali', 'https://rischi.protezionecivile.gov.it/it/approfondimento/rischio-meteo-idro-lallertamento']
+  ['Regione Lazio', 'Protezione civile Regione Lazio', 'https://protezionecivile.regione.lazio.it/'],
+  ['Italia', 'Allerte meteo nazionali', 'https://rischi.protezionecivile.gov.it/it/approfondimento/rischio-meteo-idro-lallertamento']
 ];
 
 const senzaZero = (hhmm) => String(hhmm).replace(/^0/, '');
@@ -270,8 +270,8 @@ export function vistaOggi(ctx) {
   // in alto, accanto ad "Aprilia LIVE" (come nella pagina Farmacie): il titolo con il simbolo del tempo di adesso
   ctx.testaFarmacie([h('span', { class: 'farmacie-titolo' }, h('span', { class: 'titolo-simbolo', 'aria-hidden': 'true' }, simbolo), 'Meteo')]);
   const allerte = h('section', { class: 'scheda-oggi allerte-oggi' },
-    h('p', { class: 'nota' }, 'Le allerte non sono ancora automatiche: con maltempo forte guarda i canali ufficiali.'),
-    h('div', { class: 'allerte-tasti' }, ...LINK_ALLERTE.map(([nome, link]) => h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: () => ctx.apri({ link }) }, nome))));
+    h('p', { class: 'nota' }, 'Non automatiche: con maltempo controlla qui.'),
+    h('div', { class: 'allerte-tasti' }, ...LINK_ALLERTE.map(([nome, nomeLungo, link]) => h('button', { type: 'button', class: 'pulsante piccolo secondario', 'aria-label': nomeLungo, onclick: () => ctx.apri({ link }) }, nome))));
   if (!valido) {
     return [h('p', { class: 'vuoto' }, 'Il meteo non è disponibile in questo momento. Riprova tra poco.'), allerte];
   }
@@ -286,7 +286,10 @@ export function vistaOggi(ctx) {
       h('span', { class: 'oggi-simbolo', 'aria-hidden': 'true' }, simbolo),
       h('strong', { class: 'oggi-gradi' }, `${m.adesso.temp}°`),
       h('div', { class: 'oggi-descrizione' }, h('strong', {}, testo)),
-      giornoOggi && h('div', { class: 'oggi-oggi', 'aria-label': `Oggi massima ${giornoOggi.max}, minima ${giornoOggi.min}` }, h('strong', { 'aria-hidden': 'true' }, `${giornoOggi.max}°`), h('span', { class: 'nota', 'aria-hidden': 'true' }, `${giornoOggi.min}°`)),
+      // massima e minima di oggi: frecce colorate (su = massima, giù = minima), stessa misura, in colonna a destra
+      giornoOggi && h('div', { class: 'oggi-oggi', 'aria-label': `Oggi massima ${giornoOggi.max}, minima ${giornoOggi.min}` },
+        h('span', { class: 'oggi-max', 'aria-hidden': 'true' }, h('span', { class: 'freccia-max' }, '↑'), `${giornoOggi.max}°`),
+        h('span', { class: 'oggi-min', 'aria-hidden': 'true' }, h('span', { class: 'freccia-min' }, '↓'), `${giornoOggi.min}°`)),
       dettagli && h('span', { class: 'oggi-dettagli nota' }, dettagli)));
   // l'altezza della barra serve a tenere sotto di lei i titoli delle sezioni
   requestAnimationFrame(() => { const x = document.querySelector('.farmacie-barra'); if (x) x.parentElement.style.setProperty('--barra-farmacie', `${x.offsetHeight}px`); });
@@ -309,6 +312,6 @@ export function vistaOggi(ctx) {
       h('span', { class: 'oggi-minmax', 'aria-hidden': 'true' }, h('strong', {}, `${g.max}°`), ' ', h('span', { class: 'nota' }, `${g.min}°`))))),
     h('h2', { class: 'farmacie-sezione' }, 'Allerte meteo'),
     allerte,
-    h('p', { class: 'nota' }, 'Meteo: ', h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ` (CC BY 4.0), aggiornato alle ${oraAggiornamento(m.aggiornato)}. Le previsioni possono cambiare.`)
+    h('p', { class: 'nota' }, h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ` (CC BY 4.0) · agg. ${oraAggiornamento(m.aggiornato)}`)
   ].filter(Boolean);
 }
