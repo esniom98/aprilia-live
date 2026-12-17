@@ -22,7 +22,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (23 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "7efa7b4f383e",
