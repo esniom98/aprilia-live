@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "dc4e6a69afce",
+   "titolo": "APRILIA: TROVATA CON HASHISH E 8 MILA EURO IN CONTANTI, ARRESTATA",
+   "sottotitolo": "APRILIA – I Carabinieri del Reparto Territoriale di Aprilia, nella tarda serata di lunedì scorso, hanno...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-trovata-con-hashish-e-8-mila-euro-in-contanti-arrestata/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261217_111257.jpg",
+   "data": "2026-12-17T10:16:46.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo (21 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "602796760bd1",
+   "titolo": "Aprilia, Carabinieri fermano donna 46enne al distributore: nell’auto scoperti droga e molti soldi in contanti",
+   "sottotitolo": "Una donna di 46 anni è stata arrestata dai Carabinieri ad Aprilia dopo essere stata trovata in possesso di 220 grammi di hashish, 120 grammi di marijuana e circa 11.500 euro in…",
+   "link": "https://ilcaffe.tv/articolo/269189/aprilia-carabinieri-fermano-donna-46enne-al-distributore-nellauto-scoperti-droga-e-molti-soldi-in-contanti",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Carabinieri-Aprilia-donna-droga-1140x815.webp",
+   "data": "2026-12-17T10:15:58.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cronaca"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (20 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "8458fd18e60d",
    "titolo": "Aprilia, rifiuti: mastelli pieni da giorni in diverse zone della città.",
    "sottotitolo": "Salta la raccolta porta a porta di umido, indifferenziato e vetro: i residenti lamentano il disservizio a Progetto Ambiente.",
