@@ -19,7 +19,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (25 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "aaee61e95c1b",
@@ -58,7 +59,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (23 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineControlli": 1
   },
   {
    "id": "7a2fb48a0168",
