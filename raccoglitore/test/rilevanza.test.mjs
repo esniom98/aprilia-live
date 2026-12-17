@@ -384,3 +384,25 @@ test('Top reale: il lavoro delle forze dell\'ordine e i fatti gravi stanno sopra
   assert.deepEqual(storie.slice(0, 3).map((s) => s.titolo.split(',')[1].trim().split(' ')[0]).sort(), ['blitz', 'il', 'incidente'].sort());
   assert.ok(posizione(storie, 'negozio') >= 4 && posizione(storie, 'meteo') >= 3);
 });
+
+test('luogo scritto in maiuscolo all\'inizio del sottotitolo ("PONZA – ..."): notizia di un altro posto', async () => {
+  const { luogoPrincipale } = await import('../src/rilevanza.mjs');
+  const l = rilevanzaCfg.luogo;
+  const dove = (titolo, sottotitolo, link = 'https://www.aprilianews.it/cronaca/x/') => luogoPrincipale({ titolo, sottotitolo, link }, l).luogo;
+  // il caso vero del 17 dicembre 2026 (Aprilia News, sezione cronaca)
+  assert.equal(dove('Aliscafo si schianta contro uno scoglio e affonda: 7 feriti, uno grave', 'PONZA – Un aliscafo, partito da Napoli e diretto verso il porto di Ponza, ha urtato...'), 'altro');
+  // un posto che non è in nessun elenco conta lo stesso
+  assert.equal(dove('Incidente in mare: due feriti', 'LAMPEDUSA – Un barcone si è ribaltato...'), 'altro');
+  assert.equal(dove('Incidente in mare: due feriti', 'NETTUNO - Due ragazzi di Aprilia soccorsi...'), 'altro');
+  // Aprilia o un suo quartiere in testa: Aprilia
+  assert.equal(dove('Furto in un negozio', 'APRILIA – Ieri sera i ladri...'), 'aprilia');
+  assert.equal(dove('Furto in un negozio', 'CAMPOVERDE – Ieri sera i ladri...'), 'aprilia');
+  // parole che non sono luoghi non contano
+  assert.equal(dove('Furto in un negozio', 'FOTO – Ieri sera i ladri in via dei Lauri...'), 'aprilia');
+  assert.equal(dove('Furto in un negozio', "ULTIM'ORA – Ieri sera i ladri..."), 'non-indicata');
+  // Aprilia nel titolo vince sempre sul sottotitolo
+  assert.equal(dove('Aprilia, furto in un negozio', 'LATINA – La polizia...'), 'aprilia');
+  // senza trattino o in minuscolo non è un'intestazione
+  assert.equal(dove('Furto in un negozio', 'Ponza ha un nuovo porto'), 'altro');
+  assert.equal(dove('Furto in un negozio', 'Ieri sera - in centro - i ladri...'), 'non-indicata');
+});

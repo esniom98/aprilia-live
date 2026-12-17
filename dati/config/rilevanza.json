@@ -1168,7 +1168,7 @@
     }
   },
   "luogo": {
-    "_aiuto": "Collegamento con la città. Se il testo nomina un luogo di Aprilia: bonus in punti (nel titolo vale intero, nel solo sottotitolo metà). Se nomina solo altri comuni e nessun luogo di Aprilia: il punteggio di rilevanza viene moltiplicato per 'moltiplicatoreAltriComuni' (0.1 = un decimo, applicato dopo il tetto). Il segno ^ davanti a una frase la fa valere solo all'inizio del titolo.",
+    "_aiuto": "Collegamento con la città. Se il testo nomina un luogo di Aprilia: bonus in punti (nel titolo vale intero, nel solo sottotitolo metà). Se nomina solo altri comuni e nessun luogo di Aprilia: il punteggio di rilevanza viene moltiplicato per 'moltiplicatoreAltriComuni' (0.1 = un decimo, applicato dopo il tetto). Il segno ^ davanti a una frase la fa valere solo all'inizio del titolo. Se il sottotitolo inizia con un luogo in maiuscolo seguito da un trattino (\"PONZA – ...\"), quello è il luogo della notizia: se non è un luogo di Aprilia la notizia è di un altro posto. Le parole in 'intestazioniNonLuogo' (FOTO, VIDEO, ULTIM'ORA...) non contano come luogo.",
     "bonusCitta": 2,
     "citta": [
       "aprilia",
@@ -1258,7 +1258,14 @@
       "lido dei pini",
       "santa palomba",
       "torvaianica",
-      "ostia"
+      "ostia",
+      "ponza",
+      "ventotene",
+      "isole pontine",
+      "palmarola",
+      "ischia",
+      "procida",
+      "capri"
     ],
     "moltiplicatoreAltriComuni": 0.05,
     "comuniInizioTitolo": [
@@ -1311,6 +1318,39 @@
       "castelli romani",
       "lazio",
       "lavinio"
+    ],
+    "intestazioniNonLuogo": [
+      "foto",
+      "video",
+      "ultim'ora",
+      "ultima ora",
+      "ultimissime",
+      "aggiornamento",
+      "aggiornato",
+      "esclusiva",
+      "breaking news",
+      "news",
+      "comunicato",
+      "comunicato stampa",
+      "nota stampa",
+      "lettera",
+      "opinione",
+      "intervista",
+      "editoriale",
+      "l'intervento",
+      "sport",
+      "cronaca",
+      "politica",
+      "attualità",
+      "eventi",
+      "cultura",
+      "ambiente",
+      "economia",
+      "meteo",
+      "viabilità",
+      "traffico",
+      "video e foto",
+      "foto e video"
     ]
   },
   "_aiuto_vocabolario": "Ogni gruppo ha 'peso' e 'frasi'. Una frase vale se inizia una parola del testo (es. 'arrest' trova arrestato, arresti). Con il segno $ in fondo vale solo la parola intera (es. 'dia$', 'tar$', 'morto$'). Con ^ davanti vale solo all'inizio del titolo. 'escludi' elenca, per frase, i contesti che la annullano (es. 'operazione' non vale in 'operazione sconti')."

@@ -22,9 +22,22 @@ function trova(testo, frase) {
  *  1. Il titolo INIZIA con un altro comune ("Nettuno, ...", "Latina - ...", "Roma: ..."): è quel comune, anche se più avanti cita Aprilia.
  *  2. Aprilia (o un suo quartiere) nel titolo: Aprilia.
  *  3. Nel titolo c'è un altro comune e Aprilia compare solo nel sottotitolo: l'altro comune.
+ *  3b. Il sottotitolo inizia con il luogo in maiuscolo, come nei giornali ("PONZA – Un aliscafo..."): se è un luogo
+ *      di Aprilia vale Aprilia, altrimenti è un altro posto (anche se il posto non è in nessun elenco).
+ *      Le parole in luogo.intestazioniNonLuogo ("FOTO –", "VIDEO –"...) non contano come luogo.
  *  4. Aprilia nel sottotitolo o nell'indirizzo (URL) dell'articolo: Aprilia.
  *  5. Solo altri comuni nel testo: altro. Altrimenti: non indicata.
  */
+// "PONZA – ..." / "NETTUNO - ..." all'inizio del sottotitolo: il luogo scritto in maiuscolo dal giornale.
+function luogoInTesta(sottotitolo, luogo) {
+  const m = String(sottotitolo ?? '').trim().match(/^([A-ZÀ-Ý][A-ZÀ-Ý'’. ]{1,38}[A-ZÀ-Ý.])\s*[–—-]\s/);
+  if (!m) return null;
+  const nome = ` ${normalizza(m[1])} `;
+  if ((luogo.intestazioniNonLuogo ?? []).some((x) => nome.trim() === normalizza(x))) return null;
+  if (luogo.citta.some((x) => trova(nome, x))) return { luogo: 'aprilia', dove: 'sottotitolo' };
+  return { luogo: 'altro', dove: 'intestazione-sottotitolo' };
+}
+
 export function luogoPrincipale(notizia, luogo) {
   const titolo = ` ${normalizza(notizia.titolo)} `;
   const sotto = ` ${normalizza(notizia.sottotitolo ?? '')} `;
@@ -39,6 +52,8 @@ export function luogoPrincipale(notizia, luogo) {
   if (inizioAltro) return { luogo: 'altro', dove: 'inizio-titolo' };
   if (aprilia(titolo)) return { luogo: 'aprilia', dove: 'titolo' };
   if (altro(titolo)) return { luogo: 'altro', dove: 'titolo' };
+  const intestazione = luogoInTesta(notizia.sottotitolo, luogo);
+  if (intestazione) return intestazione;
   if (aprilia(sotto)) return { luogo: 'aprilia', dove: 'sottotitolo' };
   if (/ aprilia /.test(indirizzo)) return { luogo: 'aprilia', dove: 'indirizzo' };
   if (altro(sotto)) return { luogo: 'altro', dove: 'sottotitolo' };
