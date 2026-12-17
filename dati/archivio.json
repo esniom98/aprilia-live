@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "7efa7b4f383e",
+   "titolo": "Aprilia, arrestata una donna per spaccio: sequestrati hashish, marijuana e 11mila euro",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYnRhMTlaSTFLeDFyUmF4cXEtTmlHdEgtRnB6VkU1MmgwVkRvUmN2Y3dia0hOcjNvUnFmU2x0U2Vabnc3eEliSTlHQ0s5ejlsbmYwQXNja2hLYWQ1Q0RUb2lBVC1ZajdueUw1UmozTHI1aFVNZ0RCTTVQREUwTjNmWnhtdTZ2X3NrVjc1ck9NSHZ1T3kwWVZtdVQya1ZsdWNtTkwzbTU0aS1yY2oyR3J2cnFGQ1ZIeERGci1ld3JST3o4SE84VUtNemFtZw?oc=5",
+   "immagine": null,
+   "data": "2026-12-17T10:30:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"spaccio\" nel titolo, \"sequestr\" nel titolo (14 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "dc4e6a69afce",
    "titolo": "APRILIA: TROVATA CON HASHISH E 8 MILA EURO IN CONTANTI, ARRESTATA",
    "sottotitolo": "APRILIA – I Carabinieri del Reparto Territoriale di Aprilia, nella tarda serata di lunedì scorso, hanno...",
@@ -15,7 +32,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo (21 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "602796760bd1",
@@ -34,7 +52,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (20 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "8458fd18e60d",
@@ -76,6 +95,23 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (21 punti)",
    "immagineProvata": true,
+   "immagineVerificata": true
+  },
+  {
+   "id": "fd445052cc4b",
+   "titolo": "Fermata in un distributore sulla Pontina: nello zaino due etti di hashish e 8mila euro in contanti",
+   "sottotitolo": "La donna controllata durante un servizio di monitoraggio sulle strade. In casa aveva un etto di marijuana e altro denaro",
+   "link": "https://www.latinatoday.it/cronaca/arresto-droga-denaro-aprilia-17-dicembre-2026.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/47571215379483/sequestro-droga-arresto-aprilia-dicembre.jpg",
+   "data": "2026-12-17T09:39:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
    "immagineVerificata": true
   },
   {
