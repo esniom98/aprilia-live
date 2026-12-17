@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "8458fd18e60d",
+   "titolo": "Aprilia, rifiuti: mastelli pieni da giorni in diverse zone della città.",
+   "sottotitolo": "Salta la raccolta porta a porta di umido, indifferenziato e vetro: i residenti lamentano il disservizio a Progetto Ambiente.",
+   "link": "https://www.studio93.it/aprilia-rifiuti-mastelli-pieni-da-giorni-in-diverse-zone-della-citta",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/a4qhFE2OiIJueoxqHfB2Od3TgEmO9kuM2soVSqSu.jpg",
+   "data": "2026-12-17T09:59:41.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano",
+    "rifiuti",
+    "raccolta differenziata",
+    "progetto ambiente"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "parte della sezione \"progetto ambiente\", \"rifiuti\" nel titolo, \"ambiente\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "7ce9c68054bc",
    "titolo": "FERMATA IN AUTO, AVEVA OLTRE TRE ETTI TRA HASHISH E MARIJUANA: ARRESTATA 46ENNE AD APRILIA",
    "sottotitolo": "I Carabinieri del Reparto Territoriale di Aprilia, nella tarda serata di lunedì scorso, hanno arrestato, per detenzione ai fini di spaccio di sostanze stupefacenti, una 46enne di…",
@@ -17,7 +39,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (21 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "8572e26b661d",
