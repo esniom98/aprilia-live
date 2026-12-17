@@ -1,6 +1,49 @@
 {
  "articoli": [
   {
+   "id": "a28e03e52340",
+   "titolo": "Aprilia, arrestata 46enne per spaccio: trovata droga e oltre 11mila euro",
+   "sottotitolo": "Aprilia, maxi operazione antidroga dei Carabinieri: arrestata una donna ad Aprilia, sequestrati 220 grammi di hashish e 110 grammi di marijuana I Carabinieri del Reparto…",
+   "link": "https://www.sferamagazine.it/aprilia/cronaca/aprilia-arrestata-46enne-per-spaccio-trovata-droga-e-oltre-11mila-euro/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/Screenshot-2026-12-17-alle-14.47.24-225x300.png",
+   "data": "2026-12-17T13:52:19.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "arresto",
+    "carabinieri",
+    "droga",
+    "hashish",
+    "marijuana",
+    "spaccio"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"spaccio\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"sequestr\" nel sottotitolo (33 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "0c9c4cbe5307",
+   "titolo": "Aprilia - Magia di Natale a Campoleone con i LIberi Cantores",
+   "sottotitolo": "Il prossimo appuntamento è fissato per sabato 19 dicembre, alle ore 19:30, presso la Chiesa di San Michele Arcangelo ad Aprilia",
+   "link": "https://www.studio93.it/aprilia-magia-di-natale-a-campoleone-con-i-liberi-cantores",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/GfCSb3WuDRpJKKkHWrlEHMOBHqPDyHoY1yJV0hnD.jpg",
+   "data": "2026-12-17T13:50:59.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"natale\" nel titolo, \"appuntamento\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "637225e58fa8",
    "titolo": "Aprilia, fermata sulla Pontina con hashish e 8mila euro: altra droga trovata in casa, arrestata 46enne",
    "sottotitolo": "I Carabinieri hanno controllato una donna di origine spagnola presso un distributore di carburante. Sequestrati anche marijuana, sigarette elettroniche con resina di cannabis e…",
@@ -30,7 +73,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"sequestr\" nel sottotitolo (18 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "5adeef85c057",

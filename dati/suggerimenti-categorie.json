@@ -2,6 +2,28 @@
   "_aiuto": "Suggerimenti per migliorare le categorie, rifatti a ogni giro (raccoglitore/src/impara.mjs). Nessuno è già attivo: per approvarne uno basta dirlo a Claude. 'sezioni': sezioni dei siti non ancora conosciute che un sito usa per notizie sempre della stessa categoria (si aggiungono a traduzioneSezioniSito in dati/config/categorie.json). 'casiDaImparare': notizie corrette a mano dall'admin che le regole mettono ancora nella categoria sbagliata, con le parole che potrebbero diventare indizi; una volta sistemate le regole il caso entra nel banco di prova (raccoglitore/test/fixture/notizie-verificate.json), così l'errore non torna.",
   "sezioni": [
     {
+      "sezione": "arresto",
+      "categoria": "cronaca",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Aprilia, arrestata 46enne per spaccio: trovata droga e oltre 11mila euro",
+        "Aprilia, aveva droga e oltre 11mila euro: arrestata una 46enne",
+        "Aprilia, evade i domiciliari per prelevare con carta rubata: 46enne in carcere"
+      ]
+    },
+    {
+      "sezione": "droga",
+      "categoria": "cronaca",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Aprilia, arrestata 46enne per spaccio: trovata droga e oltre 11mila euro",
+        "Aprilia, aveva droga e oltre 11mila euro: arrestata una 46enne",
+        "Aprilia, troppo nervosa al distributore sulla Pontina: 46enne sorpresa con droga e oltre 11mila euro."
+      ]
+    },
+    {
       "sezione": "cronaca aprilia",
       "categoria": "cronaca",
       "notizie": 3,
