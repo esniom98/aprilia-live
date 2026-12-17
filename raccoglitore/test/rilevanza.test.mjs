@@ -406,3 +406,20 @@ test('luogo scritto in maiuscolo all\'inizio del sottotitolo ("PONZA – ..."): 
   assert.equal(dove('Furto in un negozio', 'Ponza ha un nuovo porto'), 'altro');
   assert.equal(dove('Furto in un negozio', 'Ieri sera - in centro - i ladri...'), 'non-indicata');
 });
+
+test('lo stesso lancio d\'agenzia ripubblicato da tanti giornali conta come una voce sola', async () => {
+  const { vociDiverse } = await import('../src/classifica.mjs');
+  const t = 'Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia';
+  const copie = [{ titolo: t }, { titolo: `Foto: ${t}` }, { titolo: t.replace(',', '') }, { titolo: 'Inchiesta kartodromi partita da Aprilia: dissequestrata la pista di Ferrara.' }];
+  assert.equal(vociDiverse(copie), 2);
+  // una storia con 9 copie dello stesso testo non vale più di una con due articoli diversi
+  const una = classifica([art(t, 'ansa', 2, 'cronaca'), ...['adige', 'brescia', 'vicenza', 'padova', 'alpi'].map((f) => art(t, f, 2, 'cronaca'))]);
+  const due = classifica([art(t, 'ansa', 2, 'cronaca'), art('Inchiesta kartodromi partita da Aprilia: dissequestrata la pista di Ferrara', 'studio93', 2, 'cronaca')]);
+  assert.ok(una[0].punteggio <= due[0].punteggio, `${una[0].punteggio} > ${due[0].punteggio}`);
+});
+
+test('panchina rossa contro la violenza: iniziativa, non la massima importanza', () => {
+  const m = (titolo) => calcolaRilevanza({ titolo, sottotitolo: '' }, 'eventi', rilevanzaCfg).motivi.join(' ');
+  assert.ok(!m('Violenza sulle donne, ad Aprilia una panchina rossa nel parco Carroceto').includes('violenza'));
+  assert.ok(m('Aprilia, violenza sulla compagna: arrestato').includes('violenza'));
+});

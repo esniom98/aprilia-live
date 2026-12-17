@@ -2,6 +2,7 @@
 import { raggruppa } from './raggruppa.mjs';
 import { calcolaRilevanza } from './rilevanza.mjs';
 import { controllaCategoria } from './coerenza.mjs';
+import { normalizza } from './testo.mjs';
 
 const ORA = 3600e3;
 
@@ -50,6 +51,14 @@ export function unoPerFonte(articoli) {
   return articoli.filter((a) => [...scelti.values()].includes(a));
 }
 
+// Quante voci DIVERSE parlano della storia. Lo stesso lancio d'agenzia ripubblicato identico da tanti giornali
+// (es. ANSA ripreso da L'Adige, Bresciaoggi, Il Mattino di Padova...) conta una volta sola: è un solo testo, non
+// tanti giornali che hanno seguito il fatto. Titoli uguali a parte "Foto:" / "Video:" davanti e la punteggiatura.
+export function vociDiverse(articoli) {
+  const titoli = new Set(articoli.map((a) => normalizza(String(a.titolo ?? '').replace(/^\s*(foto|video|gallery)\s*[:|-]\s*/i, ''))));
+  return titoli.size;
+}
+
 // categorieCfg (dati/config/categorie.json): se c'è, la categoria di ogni storia passa dal controllo di coerenza
 // (src/coerenza.mjs) prima della pubblicazione. Le correzioni a mano dell'admin non vengono toccate.
 export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg = null, categorieCfg = null) {
@@ -77,7 +86,8 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
     const d = rilevanzaCfg?.durataImportanti;
     const durata = !d ? 1 : rilevanza.moltiplicatore >= d.sogliaAlta ? d.moltiplicatoreAlta : rilevanza.moltiplicatore <= d.sogliaBassa ? d.moltiplicatoreBassa : 1;
     // la copertura (più siti ne parlano) aiuta, ma non può valere più dell'importanza della notizia stessa
-    const bonusFonti = Math.min(1 + ranking.bonusPerFonteInPiu * (fonti.length - 1), Math.max(1, rilevanza.moltiplicatore));
+    // (le copie identiche dello stesso articolo contano una volta sola, vedi vociDiverse)
+    const bonusFonti = Math.min(1 + ranking.bonusPerFonteInPiu * (vociDiverse(arts) - 1), Math.max(1, rilevanza.moltiplicatore));
     // freschezza: nelle prime 24 ore scende piano (decide l'importanza), poi dimezza ogni mezzaVita ore
     const giorno = ranking.oreGiornoPieno ?? 24;
     const fine = ranking.freschezzaFineGiorno ?? 0.65;
