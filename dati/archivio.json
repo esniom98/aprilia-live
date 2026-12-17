@@ -605,7 +605,7 @@
    "fonteId": "studio93",
    "categoria": "viabilita",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"pontina\" nel titolo, \"traffico\" nel sottotitolo (9 punti)",
+   "categoriaMotivo": "sezione del sito, \"pontina\" nel titolo, \"bloccata\" nel titolo, \"traffico\" nel sottotitolo (11 punti)",
    "immagineVerificata": true
   },
   {
@@ -640,7 +640,7 @@
    "fonteId": "aprilianews",
    "categoria": "sport",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arbitr\" nel titolo, \"arbitr\" nel sottotitolo (15 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -681,8 +681,8 @@
    "fonte": "Sport Napoli News",
    "fonteId": "googlenews",
    "categoria": "sport",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Atalanta-Napoli, designato l'arbitro: un fischietto di April\"; indizi deboli: \"modulo\" nel sottotitolo (1 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arbitr\" nel titolo, \"arbitr\" nel sottotitolo (3 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNY1VZMGdYV2lqZnhFeWFDNVFtRmVqbE9LcTZxSV9haFYxWVM4MEwtelMyZ2Z6b0Q1Z1VaQTlWWFA0aVluenVDd1ZDTEJhT0V1MXo1ZW1Xa01JYjlCY1lROUhXSDgzdUd5a09VUUtHRWZiMFdYdjRvNzNhOTB2MVg1bU51SHprTnJXVWNkVTZyX1ZqZ3RxM0VIZ3lDZUc0T0tV?oc=5",
    "immagineVerificata": true
@@ -708,7 +708,7 @@
    "fonteId": "latinanews",
    "categoria": "politica",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"conti comunali\" nel titolo, \"comunali\" nel titolo, \"conti comunali\" nel sottotitolo, \"tesoreria\" nel sottotitolo, \"il comune\" nel sottotitolo, \"comunali\" nel sottotitolo, \"situazione finanziaria\" nel sottotitolo, \"liquidità\" nel sottotitolo (18 punti)",
+   "categoriaMotivo": "\"conti comunali\" nel titolo, \"conti comunali\" nel sottotitolo, \"tesoreria\" nel sottotitolo, \"il comune\" nel sottotitolo, \"situazione finanziaria\" nel sottotitolo, \"liquidità\" nel sottotitolo (15 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -726,7 +726,7 @@
    "fonteId": "googlenews",
    "categoria": "sport",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"squadra\" nel titolo, \"squadra\" nel sottotitolo, \"gara\" nel sottotitolo (4 punti)",
+   "categoriaMotivo": "\"squadra\" nel titolo, \"arbitr\" nel titolo, \"squadra\" nel sottotitolo, \"gara\" nel sottotitolo (6 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNOFBISmNkN09BUG1jZTFFU2o4UmRMNWNUOUd2X1RjRUd2Q05FQmhCNklHOHRCbXFSZ2pZODdSWWZUWkxOb21rSVBDbk5kYmNTMzhZWXpGaERXRHBhR2pEN0wzMFd5S0VJekhBdXV0Y3lpTHptX1RfdV9IajJkLXdaT1JmS3lKazlIMnJrNEdBMTJCZTBfdld6bzFDNk45ekNPbndUMjB1LVRBVzZjbXlld1RuSm9vTWVhcG1zMmFWSHhsRUc5dUpOc1lTMHJVakZwRDZFT0lwVnU?oc=5",
    "immagineProvata": true,
@@ -825,7 +825,7 @@
    "fonteId": "studio93",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"riesame\" nel sottotitolo, \"sigilli\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"indagati\" nel sottotitolo, \"carcere\" nel sottotitolo (23 punti)",
+   "categoriaMotivo": "sezione del sito, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"riesame\" nel sottotitolo, \"sigilli\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"indagati\" nel sottotitolo (22 punti)",
    "immagineVerificata": true
   },
   {
@@ -1118,7 +1118,7 @@
    "fonteId": "googlenews",
    "categoria": "sport",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"campionato\" nel sottotitolo, \"serie a\" nel sottotitolo, \"campion\" nel sottotitolo (7 punti)",
+   "categoriaMotivo": "\"arbitr\" nel titolo, \"campionato\" nel sottotitolo, \"serie a\" nel sottotitolo, \"campion\" nel sottotitolo, \"arbitr\" nel sottotitolo (10 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxONmloWk5Nc20xMWVDZW8zMVFpamxOUGV1NWNUcC1vNjZoeHVZaldQc2t6al9ncUxicnBEUmdWUFB0c0I5eUcwR3pIR3FDZDlvRlg3QVdvVnpBZ2RGQ2N5QlRjMkF5SnFsVnBySW1LQ25ucUZXWDRVOEJFRnQ2SVlCeWV5M0FOY0JwaFYzQkdjU2FaV2NwN2x3NDVYeHpPNGRjSDUwOEx4Yjh3WkFwcVRXSEp2WnZKRU1LU2Zza1AxRE5MUQ?oc=5",
    "immagineVerificata": true
@@ -1137,7 +1137,7 @@
    "fonteId": "googlenews",
    "categoria": "sport",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"serie a\" nel titolo (6 punti)",
+   "categoriaMotivo": "\"serie a\" nel titolo, \"arbitr\" nel titolo (8 punti)",
    "originaleTentativi": 3
   },
   {
@@ -1256,7 +1256,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"indagato\" nel sottotitolo (12 punti)",
+   "categoriaMotivo": "\"arrest\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"indagato\" nel sottotitolo (9 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVmliaXdBMWl4TDFoTWtPQ3JPalhGcUdBcTdkcjNyRjBLWE1LMGhEam1XWC16bTdYMjdzbjRJd2syclI5enlIeWl4R3VYdUx5YkZBU1BZMGFjeXVYVFVVQkZNVk5PckxBUEdqcWd1c3BlVEMxUkJIUGtvTFNNd2RvMmd5Q2tlMXd0cHhMMkVzTzNPMzZJVGRQT0lVblJqR25Fd084SDB3?oc=5",
    "immagineProvata": true,
@@ -1331,7 +1331,7 @@
    "fonteId": "googlenews",
    "categoria": "sport",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"calcio\" nel titolo, \"partita\" nel titolo, \"tabellino\" nel titolo, \"calcio a 5\" nel titolo, \"futsal\" nel titolo (30 punti)",
+   "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo, \"calcio a 5\" nel titolo, \"futsal\" nel titolo (24 punti)",
    "originaleTentativi": 3
   },
   {
@@ -1483,7 +1483,7 @@
    "fonteId": "googlenews",
    "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"festival\" nel titolo, \"sul palco\" nel titolo, \"palco\" nel titolo, \"teatro\" nel titolo (16 punti)",
+   "categoriaMotivo": "\"festival\" nel titolo, \"sul palco\" nel titolo, \"teatro\" nel titolo (14 punti)",
    "originaleTentativi": 3
   },
   {
@@ -1581,7 +1581,7 @@
    "fonteId": "studio93",
    "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"istituto comprensivo\" nel titolo, \"istituto\" nel titolo, \"open day\" nel sottotitolo, \"istituto\" nel sottotitolo (12 punti)",
+   "categoriaMotivo": "\"istituto comprensivo\" nel titolo, \"open day\" nel sottotitolo, \"istituto\" nel sottotitolo (10 punti)",
    "immagineVerificata": true
   },
   {
@@ -1644,7 +1644,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo (36 punti)",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo (27 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1662,7 +1662,7 @@
    "fonteId": "latinatoday",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"accoltellat\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo (30 punti)",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"accoltellat\" nel titolo, \"rubat\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo (36 punti)",
    "immagineVerificata": true
   },
   {
@@ -1682,7 +1682,7 @@
    "fonteId": "sferamagazine",
    "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "parte della sezione \"scuola gramsci\", \"istituto comprensivo\" nel sottotitolo, \"istituto\" nel sottotitolo (8 punti)",
+   "categoriaMotivo": "parte della sezione \"scuola gramsci\", \"istituto comprensivo\" nel sottotitolo (7 punti)",
    "immagineVerificata": true
   },
   {
@@ -1703,7 +1703,7 @@
    "fonteId": "latinacorriere",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"inchiesta\" nel sottotitolo (16 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"inchiesta\" nel sottotitolo (13 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1721,7 +1721,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"indagato\" nel titolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"indagato\" nel sottotitolo (21 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"indagato\" nel titolo, \"rubat\" nel titolo, \"tentato omicidio\" nel sottotitolo, \"indagato\" nel sottotitolo (24 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNVlHUXQwNlNnSGo0NWwyLXp0NGhvTTJSVVYweEtLcFltZXMwS04wTl9PUkVPNU42VDRYRUFGRG8yeHlmRm1haDNmVHhoM0tFVjFyQjZpNUthWkVQdjVEX3g3dmlZS3pUZkhpTThpY21Nd1hHSkFxX3JRR2VBSmJVRkhHbWZGd19hMHFIVng4QTJ6aEJwQ2VYbnJnSGtLZFhWWk9qVWZGazU5aEFtbU1meVZXR09BR0VIX3ZIY2F5c29qdlhhcnFqZTlaXzFSVFZwOHc?oc=5",
    "immagineVerificata": true
@@ -1740,7 +1740,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo (18 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"tentato omicidio\" nel titolo (12 punti)",
    "originaleTentativi": 3
   },
   {
@@ -1793,7 +1793,7 @@
    "fonteId": "latinanews",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"indagato\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo, \"accoltellat\" nel sottotitolo (39 punti)",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"indagato\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo, \"accoltellat\" nel sottotitolo, \"rubat\" nel sottotitolo (36 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1812,7 +1812,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"in carcere\" nel titolo, \"carcere\" nel titolo, \"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"carcere\" nel sottotitolo (39 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"in carcere\" nel titolo, \"arrest\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"in carcere\" nel sottotitolo (27 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNnBmM1BjYmd6dVQ2R25NWTJ0LUU1emh3YkhLd0czcllxS25ES2RPTjhsaVVram9JOVNPSWxWdFNvdGpvRHZNdnJpMnRvQWF0YVRlTGpZRGFhOTQ4bEFDelhRTGpoLUs2MVhmaUtLdERSVmQ5VXY2M1VoUGVaTXpHUDUtUzU5bzlKZ1BUbTRBc1NLeGo0SHJZYjRmWmxSOTlJMktYcjhfc0JKSVVKYUFteVk5eFl5RGx5OWlFX1QzUVZ4WkxRbDUwMndmNFduQlhTMUtCcDR30gHbAUFVX3lxTFBmTDNVY3hrZGFPYnlBeFZjcUNhUGVGVWFzamxtcXNRTmVyN0ZGZzJtVXctczlucUJiVlJkcnFVMjFBTDNnRjU3bVUxZkN2LUd0NjZXenpsYWZUbE1PdzJWYk1oRy04ek5SN0dKeXlrWnhkeHFDd04wWExsNlNGai1naGN1WUwtYWU3eS1xdmxiTEc2MFhPMHlYSnVCYnp4NnUyU0xLOGJINmVxREI3OTQ3NlpyLTBNNS1za1NDdC13VkROaC0wS2dTY01oVk5Sck9ZVlF0RVYwaE11aw?oc=5",
    "immagineVerificata": true
@@ -1877,7 +1877,7 @@
    "fonteId": "aprilianews",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo (33 punti)",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo (27 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1896,7 +1896,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"carcere\" nel sottotitolo (31 punti)",
+   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo (24 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNM0Voc1pqSnlveXRMY3I1aVl5RDdCaE1EYlVqWms4WTJDdDFKcF9KYkhmRWxEcFVZRWM0bjdycFBqZlBEcUFIUjhpM0NFbEVUQ0lfaWsxclNlQ2w0WlZEUGJnN0NKWW4tbjVvc1hFejU0TDRpZk5mYjhmdDVmOHFYeWVzX2RIa0ZjVklhNnQydkVZaFYxbzUwaVVHZU9XZzFjdGstTW5hUVhET3RmSnRmM1NOUVIySWdlNFA3NExVdGN4VEpRNXNmb0gwa0NYT09Na2hYMmIwUm1UdGYyQTNyYVlZMW9aeHgzWXhrOUtKTERac1l3ZDdZaUZmMTI1VmPSAdMDQVVfeXFMTlNablBydC1COWE0d3dLTDRhbVUyM2lBVDdqNEdYTHlkOVpqSkR5ZkNpU1Atc3BnRWZMdVVhbk41YUJKbDFWVzJYNHBLWjhIZnFKN3VPSDByVGlmSVVXRXlBNjhDak90LXdmRFRqYXZyRFcwM0NGN0RndHQyeEtUT3ZHa1FmNXZLblU1Mjg2TEVaVXBoam5oVnVKeHJqS0lpQTRUZDExMmEtdVd5UmswcXRGbV9SZWFhNlh0MnkycmQ4SEItWGJ3SnlrdnZGUWhlTGZJSkVWNGNfaGlNVWhaSWRtT1V1bzItYjBPNmZBTWd3MC1zS0hueTktMUtFZ3ppR2JTZTY5V1FJcDc1dVVUWUFpTVA2S1BUVW1LSGxVRFV6d1N5cXdHdDd2VjBtcGNNcW5tZDZWUHZKS2FJUzdoWTdMbDAzSWJMbXo0dzkzLXota01jY3BuNFBxc05qdmRiS3lRZFJnTEs0czROckYweC1vMWpLXzJzeXpKek9YaWlNWkNmUFhnMjQwV3pvSFMyazVLRF9jUVhwQWxqakJ1ZFdqUXVjWDNuUEt5REFMNTJuRTdSQ3lIdjN4dHFYcGFOSzJpYjRpLWluRVZQY1dIOTV6MHc?oc=5",
    "immagineProvata": true,
@@ -1917,7 +1917,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"carcere\" nel sottotitolo (31 punti)",
+   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo (24 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNM0Voc1pqSnlveXRMY3I1aVl5RDdCaE1EYlVqWms4WTJDdDFKcF9KYkhmRWxEcFVZRWM0bjdycFBqZlBEcUFIUjhpM0NFbEVUQ0lfaWsxclNlQ2w0WlZEUGJnN0NKWW4tbjVvc1hFejU0TDRpZk5mYjhmdDVmOHFYeWVzX2RIa0ZjVklhNnQydkVZaFYxbzUwaVVHZU9XZzFjdGstTW5hUVhET3RmSnRmM1NOUVIySWdlNFA3NExVdGN4VEpRNXNmb0gwa0NYT09Na2hYMmIwUm1UdGYyQTNyYVlZMW9aeHgzWXhrOUtKTERac1l3ZDdZaUZmMTI1VmPSAeADQVVfeXFMTzdhdjhZUzRyMnAxYWI4VDc3WHVGekRtZEZ1azZ5VWlMb2lFb2dvSWZ1UUljdnRxTVE4R0NlVnpsbEZYMkRVb0g3MHd3QWl2amd2aVN2Z3IxZml0STRBbUl2Y0tnUXQtaDhNbnN6eGFNZ3BDZVY5bWpPTWJ5X18xbkRfLVoxU3Btc18xZkRkU1h5ZjFseW5heUxHTDV4WkxnbmZUaDVjalVfRzRXV09acXRGSTBXeVNabWtxUVQtZ2VpR2hJVk5yemM1OHctT2Zoa1M1bGY4SHhPSUFWX0V0MlFsYjM3eTl0SkRxN0haWUoxVWNmcTVTcEZkVGhZOW04WEJyNUJKSTFZYzdtTzhQLW1hRkpraGN3aVpIU1lpd0twbVpSOW5aeTJranRfQTRraUJFek02eE4zaDIxalBIaGJwMlJsUnRmZnV3ZGloVkxtU1QwaWp6Mm9kZTVvTjhXUlhmQkg1cW9lR1ZPNy04a2N1VW1VN1RkeEdkV0FqS3lnRHFSVUx1ZFROVkVuRXQ2T3JualhvMGlLWHVwZUVocjhXdVVNdTR0c3J2V3h3TlhEYTNhSUM4QVlVM3RKVGsxRnBBZVd5T0tfbGtVeXU3VW5ieTBBeUFXX19LT1REVHZS?oc=5",
    "immagineProvata": true,
@@ -1938,7 +1938,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"carcere\" nel sottotitolo (37 punti)",
+   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo (30 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1960,7 +1960,7 @@
    "fonteId": "studio93",
    "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"scuola\" nel titolo, \"istituto comprensivo\" nel sottotitolo, \"istituto\" nel sottotitolo (10 punti)",
+   "categoriaMotivo": "\"scuola\" nel titolo, \"istituto comprensivo\" nel sottotitolo (9 punti)",
    "immagineVerificata": true
   },
   {
@@ -1982,7 +1982,7 @@
    "fonteId": "studio93",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"accoltellat\" nel sottotitolo, \"custodia cautelare\" nel sottotitolo (33 punti)",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"accoltellat\" nel sottotitolo, \"custodia cautelare\" nel sottotitolo (27 punti)",
    "immagineVerificata": true
   },
   {
@@ -2057,7 +2057,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"narcotraffico\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"sequestr\" nel titolo (20 punti)",
+   "categoriaMotivo": "\"narcotraffico\" nel titolo, \"tentato omicidio\" nel titolo, \"sequestr\" nel titolo (14 punti)",
    "originaleTentativi": 3
   },
   {
@@ -2137,7 +2137,7 @@
    "fonteId": "studio93",
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"natale\" nel titolo, \"iniziativa\" nel sottotitolo, \"natale\" nel sottotitolo, \"babbo natale\" nel sottotitolo (11 punti)",
+   "categoriaMotivo": "sezione del sito, \"natale\" nel titolo, \"iniziativa\" nel sottotitolo, \"babbo natale\" nel sottotitolo (10 punti)",
    "immagineVerificata": true
   },
   {
@@ -2246,7 +2246,7 @@
    "fonteId": "studio93",
    "categoria": "politica",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito (6 punti)",
+   "categoriaMotivo": "sezione del sito, \"congresso\" nel titolo, \"congresso\" nel sottotitolo (9 punti)",
    "immagineVerificata": true
   },
   {
@@ -2286,7 +2286,7 @@
    "fonteId": "inliberauscita",
    "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"programma\" nel titolo, \"cinema\" nel titolo, \"film\" nel titolo, \"programma\" nel sottotitolo, \"cinema\" nel sottotitolo (8 punti)",
+   "categoriaMotivo": "\"programma\" nel titolo, \"cinema\" nel titolo, \"film\" nel titolo, \"cinema\" nel sottotitolo (7 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -2388,7 +2388,7 @@
    "fonteId": "sferamagazine",
    "categoria": "ambiente",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"acqua\" nel titolo, \"acqua\" nel sottotitolo (15 punti)",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"acqua\" nel titolo (14 punti)",
    "immagineVerificata": true
   },
   {
@@ -2404,7 +2404,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"domiciliari\" nel sottotitolo, \"indagin\" nel sottotitolo (28 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"rubat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"domiciliari\" nel sottotitolo, \"indagin\" nel sottotitolo (34 punti)",
    "fonteUrl": "https://ilclandestinogiornale.radioroma.it",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNcmNXZjczUkFRY211WjhIX0tYRWE5N3BCT1lfdmVjWXo0Nzd1SWNlS3N4UUJ3eDVRQk9NOXhiX3FDWFlRa2JBVDRncjFIRjQyazJ2WUVteW1KY250YnNWb1JYUGhwdk1UblpTYXp4a3Nia2xQblhpbEpVLXhheGJ1NnlJdjdsQlZjSFUxdjRHMHBxUDVMNzJqV2FSYXBkTm1icEpZelFLbnUtWmlhSUdsd1M3MHdQY0JBNmlkRFNFcHZMMFFpWWhGOEhIYTkta1NIdDI0NC1YTXgyd2N6bkpubHB1S0Fua0x0Q0FyZDNBVXFVaUZ6eDUtOWNqU0llS1E3ZmlrYTBBTW9yOVVZT1VUenFteV9xTC1ISlhR?oc=5",
@@ -2481,7 +2481,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"narcotraffico\" nel titolo, \"omicidi\" nel titolo, \"tentati omicidi\" nel titolo, \"omicidi\" nel sottotitolo, \"tentati omicidi\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"indagati\" nel sottotitolo, \"inchiesta\" nel sottotitolo, \"carcere\" nel sottotitolo (32 punti)",
+   "categoriaMotivo": "\"narcotraffico\" nel titolo, \"tentati omicidi\" nel titolo, \"tentati omicidi\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"indagati\" nel sottotitolo, \"inchiesta\" nel sottotitolo (22 punti)",
    "fonteUrl": "https://www.latinanews.eu",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNaG5QR1J0Z1VHSE5naU03aGdNa2pMbWZPbzk2cVduLWttQk5YcGJfV0RQTnJVNEZJdVJ6MmR1QmFPWUlpcE1rajU5R2hrbXE5eEY3TmtjdXdtcmhIbEYxdzhhM1hGYXR0MTN0YzdYMG80X1kwSUhsT2UyMWxyZVY2VllscEVFOVBrcE9SVWNCRGxNcjTSAZsBQVVfeXFMTjE1M1NSNmdwS0RmUjBoQnNGZ2IycTdJNXhmVFM4OG82ZV9sdmNBcThDODZrVllRMGhUTGlDMHFCcWhxamJnUkVlY3liTWI5LUR5Mmh2MGREbEVzRWpiQ3BzNkoyOFFtMlM0ZVloa1VzTE9HUUlnT05mdkpaOVF6UDE3RDU4WkFfWlJMZklVZkJfNk1KVnF1WG5yeEE?oc=5",
@@ -2629,7 +2629,7 @@
    "categoria": "eventi",
    "immagineProvata": true,
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione nell'indirizzo, \"scuola\" nel titolo, \"studenti\" nel titolo, \"genitori degli studenti\" nel titolo, \"genitori\" nel titolo, \"al freddo\" nel titolo, \"scuola\" nel sottotitolo (27 punti)",
+   "categoriaMotivo": "sezione nell'indirizzo, \"scuola\" nel titolo, \"genitori degli studenti\" nel titolo, \"al freddo\" nel titolo, \"scuola\" nel sottotitolo (19 punti)",
    "immagineVerificata": true
   },
   {
@@ -2810,7 +2810,7 @@
    "fonteId": "sferamagazine",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"in carcere\" nel titolo, \"carcere\" nel titolo, \"domiciliari\" nel sottotitolo, \"stalking\" nel sottotitolo (38 punti)",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"in carcere\" nel titolo, \"rubat\" nel titolo, \"domiciliari\" nel sottotitolo, \"stalking\" nel sottotitolo (42 punti)",
    "immagineVerificata": true
   },
   {
@@ -2825,7 +2825,7 @@
    "categoria": "annunci",
    "immagineProvata": true,
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"lettura dei contatori\" nel titolo, \"contatori\" nel titolo (8 punti)",
+   "categoriaMotivo": "\"lettura dei contatori\" nel titolo (6 punti)",
    "immagineVerificata": true
   },
   {
@@ -2854,7 +2854,7 @@
    "categoria": "politica",
    "immagineProvata": true,
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"pignora\" nel titolo, \"il comune\" nel titolo, \"casse del comune\" nel sottotitolo, \"del comune\" nel sottotitolo (12 punti)",
+   "categoriaMotivo": "\"pignora\" nel titolo, \"il comune\" nel titolo, \"casse del comune\" nel sottotitolo (11 punti)",
    "immagineVerificata": true
   },
   {
@@ -2909,8 +2909,8 @@
    "fonte": "Gaeta.it",
    "fonteId": "googlenews",
    "categoria": "sport",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: stesso nome: maratona con \"All’Aprilia Sporting Village la Maratona di Capodanno per be\"; indizi deboli: \"maratona\" nel titolo, \"maratona\" nel sottotitolo (3 punti)",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"maratona\" nel titolo, \"maratona\" nel sottotitolo (3 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZ1o3ZGtLX0hSX2pwUlFVQ2ZaSktjMjRLbkZELU5pREoxRS1CS3E1NDdjZ2VFVlRaT1RTZWlPY3dBcGFhdHJvU0FaNTRsa2dGdVpOdl9oWGh3cXZ4MTFlYUxKamFvMlI5ZzZuS0EtUm1JbWxhcTJuSDRqb2EzaUdwelhmWlUyRjA1UnB1S0Z3?oc=5",
    "immagineVerificata": true
@@ -2926,7 +2926,7 @@
    "fonteId": "studio93",
    "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"open day\" nel titolo, \"istituto comprensivo\" nel titolo, \"istituto\" nel titolo, \"docenti\" nel sottotitolo, \"istituto\" nel sottotitolo (18 punti)",
+   "categoriaMotivo": "\"open day\" nel titolo, \"istituto comprensivo\" nel titolo, \"docenti\" nel sottotitolo, \"istituto\" nel sottotitolo (16 punti)",
    "immagineVerificata": true
   },
   {
@@ -2940,7 +2940,7 @@
    "fonteId": "studio93",
    "categoria": "annunci",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"lettura dei contatori\" nel titolo, \"contatori\" nel titolo, \"lettura dei contatori\" nel sottotitolo, \"contatori\" nel sottotitolo (12 punti)",
+   "categoriaMotivo": "\"lettura dei contatori\" nel titolo, \"lettura dei contatori\" nel sottotitolo (9 punti)",
    "immagineVerificata": true
   },
   {
@@ -3006,8 +3006,8 @@
    "fonte": "LatinaNews",
    "fonteId": "googlenews",
    "categoria": "politica",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia: “Acqua bene comune”, l’incontro pubblico del PD il \"; indizi deboli: \"acqua pubblica\" nel titolo, \"assemblea\" nel titolo, \"acqua pubblica\" nel sottotitolo (5 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"acqua pubblica\" nel titolo, \"assemblea\" nel titolo, \"acqua pubblica\" nel sottotitolo (5 punti)",
    "fonteUrl": "https://www.latinanews.eu",
    "originaleTentativi": 2,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ETE4zZk92UHRac3o5RkJJSFlDZVBhWjRFaEZxR3JzZ2pmSThKWUphY0dPOVp2eVVZeV9FS2pfYlV4S0htN3NVZHlUUdIBlwFBVV95cUxNX2pEdU5ZWDhxQnIzQjRfcllaWVAtN2ZSYXByZGZfQkt2dTlKMzhNTW9UejJPWHRwY0U5ck5CWmlXQUZIemJYVm1tWkZ6bmpBSGVUcmJISmw5ZEFsUktDZ1pLSGI0cnU1c25vUUVWeFozemtHbDAzQTU2a0dnMGdJNzZHVGVaU0U4MXZlekdCaHlJY1JQQmN3?oc=5",
@@ -3064,7 +3064,7 @@
    "fonteId": "studio93",
    "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"canta\" nel titolo, \"natale\" nel titolo, \"teatro\" nel titolo, \"cantante\" nel sottotitolo, \"sul palco\" nel sottotitolo, \"evento\" nel sottotitolo, \"band\" nel sottotitolo, \"palco\" nel sottotitolo (15 punti)",
+   "categoriaMotivo": "\"canta\" nel titolo, \"natale\" nel titolo, \"teatro\" nel titolo, \"cantante\" nel sottotitolo, \"sul palco\" nel sottotitolo, \"evento\" nel sottotitolo, \"band\" nel sottotitolo (14 punti)",
    "immagineVerificata": true
   },
   {
@@ -3121,7 +3121,7 @@
    "categoria": "eventi",
    "immagineProvata": true,
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione nell'indirizzo, \"open day\" nel titolo, \"istituto comprensivo\" nel titolo, \"istituto\" nel titolo, \"open day\" nel sottotitolo, \"istituto comprensivo\" nel sottotitolo, \"istituto\" nel sottotitolo (27 punti)"
+   "categoriaMotivo": "sezione nell'indirizzo, \"open day\" nel titolo, \"istituto comprensivo\" nel titolo, \"open day\" nel sottotitolo, \"istituto comprensivo\" nel sottotitolo (24 punti)"
   },
   {
    "id": "2bcf13f68dd7",
@@ -3164,7 +3164,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo (18 punti)"
+   "categoriaMotivo": "\"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"rubat\" nel titolo (24 punti)"
   },
   {
    "id": "a07af3faf5ba",
@@ -3236,7 +3236,7 @@
    "fonteId": "latinatoday",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"stalking\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"carcere\" nel sottotitolo (31 punti)"
+   "categoriaMotivo": "sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"stalking\" nel titolo, \"rubat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"carcere\" nel sottotitolo (37 punti)"
   },
   {
    "id": "efdf6f70ffb6",
@@ -3250,7 +3250,7 @@
    "categoria": "cronaca",
    "immagineProvata": true,
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione nell'indirizzo, \"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (30 punti)"
+   "categoriaMotivo": "sezione nell'indirizzo, \"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"rubat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (36 punti)"
   },
   {
    "id": "c46c14b441e2",
@@ -3340,9 +3340,9 @@
    ],
    "fonte": "Acqualatina",
    "fonteId": "acqualatina",
-   "categoria": "politica",
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"comune di aprilia\" nel titolo, \"comune di aprilia\" nel sottotitolo (3 punti, nessuna parola forte)"
+   "categoria": "annunci",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"interruzione idrica\" nel titolo, \"interruzione idrica\" nel sottotitolo (9 punti)"
   }
  ]
 }
