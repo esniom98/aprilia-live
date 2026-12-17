@@ -37,7 +37,8 @@
    "categoria": "ambiente",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"inquinamento\" nel titolo, \"acqua\" nel titolo, \"acqua\" nel sottotitolo, \"fosso\" nel sottotitolo (10 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "6424fc46d8c8",
