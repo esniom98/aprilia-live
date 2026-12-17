@@ -1,6 +1,84 @@
 {
  "articoli": [
   {
+   "id": "7bcced4d56c3",
+   "titolo": "Aprilia «Comune Riciclone» per Legambiente: 70,3% di raccolta differenziata",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSHpBLW15ajRucTZIbjhsc042TFVReGU0RlVHQzJTUTNYWlRhcnF0UGxNRXEzZlpFc0Nta2NVWXpMY0dEUE1KbmxJRDdXT1hZa3kxbkxhZ3dDM1hEOGZGWmRMNE1Ua0N5czVKQkxzXzZpblNjbGlzUUdRYjVNRFpWNlEtZWt6MXVfNnp2Q1lzTW5TcndNbC1ib29Mblk0dWpvWmJuM3Q3TmhSLVdpXzFhQUZ1aUl0Skx0SHVpUzlDbw?oc=5",
+   "immagine": null,
+   "data": "2026-12-17T16:30:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"differenziata\" nel titolo, \"riciclo\" nel titolo (12 punti)",
+   "originaleTentativi": 2
+  },
+  {
+   "id": "326f1010c3d9",
+   "titolo": "Aprilia, Legambiente premia la città tra i sei comuni più virtuosi del Lazio",
+   "sottotitolo": "Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune sopra i 50 mila abitanti della provincia di a ricevere il riconoscimento all’Ecoforum Lazio 2026…",
+   "link": "https://www.sferamagazine.it/aprilia/aprilia-legambiente-premia-la-citta-tra-i-sei-comuni-piu-virtuosi-del-lazio/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/premiazione-300x224.png",
+   "data": "2026-12-17T16:18:28.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "comune riciclone",
+    "legambiente",
+    "premiazione",
+    "progetto ambiente"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "parte della sezione \"progetto ambiente\", \"differenziata\" nel sottotitolo (7 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "20eb3b9499c5",
+   "titolo": "Aprilia e la raccolta differenziata: dopo il record del 2019 la città perde oltre 5 punti, ma resta Comune Riciclone",
+   "sottotitolo": "Dopo il massimo storico del 2019, è stato un lento calo fino alla percentuale ufficiale del 2025. Nel confronto con il resto del territorio, Aprilia mantiene comunque un vantaggio…",
+   "link": "https://www.studio93.it/aprilia-e-la-raccolta-differenziata-dopo-il-record-del-2019-la-citta-perde-oltre-5-punti-ma-resta-comune-riciclone",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/FlIjOUePXU2B7MxU0cjzpbkVV6sVQYmjtcYL0Ydz.png",
+   "data": "2026-12-17T15:38:16.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"differenziata\" nel titolo, \"riciclo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "6fa70ae42274",
+   "titolo": "Aprilia: moria di pesci nell’Acqua Buona, ipotesi inquinamento",
+   "sottotitolo": "Nel fosso alcuni agricoltori hanno visto una fitta schiuma trasportata dalla corrente nel corso d'acqua lasciando una scia di morte L'articolo Aprilia: moria di pesci nell’Acqua…",
+   "link": "https://www.latinanews.eu/aprilia-moria-di-pesci-nellacqua-buona-ipotesi-inquinamento/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/moria-pesci-corso-acqua-aprilia.jpeg",
+   "data": "2026-12-17T15:32:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "acqua",
+    "aprilia",
+    "buona"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"inquinamento\" nel titolo, \"acqua\" nel titolo, \"acqua\" nel sottotitolo, \"fosso\" nel sottotitolo (10 punti)",
+   "immagineProvata": true,
+   "immagineVerificata": true
+  },
+  {
    "id": "6424fc46d8c8",
    "titolo": "Gratta e Vinci, 600mila euro vinti in provincia di Latina: 500mila a Fondi e 100mila ad Aprilia",
    "sottotitolo": "",
@@ -12,10 +90,10 @@
    "fonteUrl": "https://www.latinaoggi.eu",
    "fonte": "Latina Oggi",
    "fonteId": "googlenews",
-   "categoria": "eventi",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: stesso nome: vinci con \"Aprilia - Lezioni al freddo anche alla \"Da Vinci\", i genitor\"; indizi deboli: \"fondi\" nel titolo (2 punti, nessuna parola forte)",
-   "originaleTentativi": 2
+   "categoria": "annunci",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"gratta e vinci\" nel titolo (6 punti)",
+   "originaleTentativi": 3
   },
   {
    "id": "5571a34172c5",

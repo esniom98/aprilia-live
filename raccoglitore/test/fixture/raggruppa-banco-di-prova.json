@@ -1,5 +1,5 @@
 {
- "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 17/12/2026 (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
+ "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 17/12/2026 (fino al giro delle 17:45 del 17/12, con il Comune Riciclone segnalato da Simone) (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
  "dubbi": [
   [
    "eb2254fd3d7d",
@@ -2426,7 +2426,7 @@
   },
   {
    "id": "5adeef85c057",
-   "storia": "comune-riciclone-legambiente-premia",
+   "storia": "comune-riciclone-legambiente",
    "titolo": "Aprilia è Comune Riciclone: Legambiente premia la città tra i sei grandi comuni più virtuosi del Lazio",
    "sottotitolo": "Con il 70,3% di raccolta differenziata certificata, Aprilia è l'unico comune sopra i 50 mila abitanti della provincia di Latina a ricevere il riconoscimento all'Ecoforum Lazio 2026",
    "link": "https://www.studio93.it/aprilia-e-comune-riciclone-legambiente-premia-la-citta-tra-i-sei-grandi-comuni-piu-virtuosi-del-lazio",
@@ -2456,6 +2456,138 @@
    "fonte": "Studio 93",
    "fonteId": "studio93",
    "categoria": "annunci"
+  },
+  {
+   "id": "5571a34172c5",
+   "storia": "comune-riciclone-legambiente",
+   "titolo": "DIFFERENZIATA: APRILIA PREMIATA TRA I SEI COMUNI PIÙ VIRTUOSI DEL LAZIO",
+   "sottotitolo": "Aprilia è Comune Riciclone: Legambiente premia la città tra i sei grandi comuni più virtuosi del Lazio Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune…",
+   "link": "https://latinatu.it/differenziata-aprilia-premiata-tra-i-sei-comuni-piu-virtuosi-del-lazio/",
+   "data": "2026-12-17T14:41:21.000Z",
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "ambiente"
+  },
+  {
+   "id": "20eb3b9499c5",
+   "storia": "comune-riciclone-legambiente",
+   "titolo": "Aprilia e la raccolta differenziata: dopo il record del 2019 la città perde oltre 5 punti, ma resta Comune Riciclone",
+   "sottotitolo": "Dopo il massimo storico del 2019, è stato un lento calo fino alla percentuale ufficiale del 2025. Nel confronto con il resto del territorio, Aprilia mantiene comunque un vantaggio…",
+   "link": "https://www.studio93.it/aprilia-e-la-raccolta-differenziata-dopo-il-record-del-2019-la-citta-perde-oltre-5-punti-ma-resta-comune-riciclone",
+   "data": "2026-12-17T15:38:16.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente"
+  },
+  {
+   "id": "326f1010c3d9",
+   "storia": "comune-riciclone-legambiente",
+   "titolo": "Aprilia, Legambiente premia la città tra i sei comuni più virtuosi del Lazio",
+   "sottotitolo": "Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune sopra i 50 mila abitanti della provincia di a ricevere il riconoscimento all’Ecoforum Lazio 2026…",
+   "link": "https://www.sferamagazine.it/aprilia/aprilia-legambiente-premia-la-citta-tra-i-sei-comuni-piu-virtuosi-del-lazio/",
+   "data": "2026-12-17T16:18:28.000Z",
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "ambiente"
+  },
+  {
+   "id": "7bcced4d56c3",
+   "storia": "comune-riciclone-legambiente",
+   "titolo": "Aprilia «Comune Riciclone» per Legambiente: 70,3% di raccolta differenziata",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSHpBLW15ajRucTZIbjhsc042TFVReGU0RlVHQzJTUTNYWlRhcnF0UGxNRXEzZlpFc0Nta2NVWXpMY0dEUE1KbmxJRDdXT1hZa3kxbkxhZ3dDM1hEOGZGWmRMNE1Ua0N5czVKQkxzXzZpblNjbGlzUUdRYjVNRFpWNlEtZWt6MXVfNnp2Q1lzTW5TcndNbC1ib29Mblk0dWpvWmJuM3Q3TmhSLVdpXzFhQUZ1aUl0Skx0SHVpUzlDbw?oc=5",
+   "data": "2026-12-17T16:30:00.000Z",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "ambiente"
+  },
+  {
+   "id": "6fa70ae42274",
+   "storia": "moria-pesci-acqua-buona",
+   "titolo": "Aprilia: moria di pesci nell’Acqua Buona, ipotesi inquinamento",
+   "sottotitolo": "Nel fosso alcuni agricoltori hanno visto una fitta schiuma trasportata dalla corrente nel corso d'acqua lasciando una scia di morte L'articolo Aprilia: moria di pesci nell’Acqua…",
+   "link": "https://www.latinanews.eu/aprilia-moria-di-pesci-nellacqua-buona-ipotesi-inquinamento/",
+   "data": "2026-12-17T15:32:00.000Z",
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "ambiente"
+  },
+  {
+   "id": "6424fc46d8c8",
+   "storia": "gratta-vinci-600mila",
+   "titolo": "Gratta e Vinci, 600mila euro vinti in provincia di Latina: 500mila a Fondi e 100mila ad Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxONGFHbmxONXF1SGNIYTg4c3ZaVmdLcjhmV29pU2xySDZsUHJzeEpQZVV5NWh1Sk5rZkNWc2lkWkdZZmxMNE45NWhlNExGNFNWM0cwOW9SdllxMERBREdzaVdqR0FPTzQxWlpDeEE5UDMtQjFUYlprU3Y3dmpLMGNVNGhLSXd0MnFoem5LdWY5LUlwSHhsM3NwN1ZFS3VHSkRyV19OdGdqVmpoNnlmdXBoZUgzd1VkeGlvV0NQbk8zemFpZXpWMmNNc3F0MXluY3MzNFNKNENncjY?oc=5",
+   "data": "2026-12-17T14:45:00.000Z",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "annunci"
+  },
+  {
+   "id": "f3bd44129118",
+   "storia": "fermata-sulla-pontina-hashish",
+   "titolo": "Aprilia, controlli antidroga sulla Pontina: arrestata una 46enne, sequestrati hashish, marijuana e 11.500 euro",
+   "sottotitolo": "I Carabinieri del Reparto Territoriale di Aprilia hanno arrestato una donna di 46 anni, di origine spagnola e residente da tempo in città, con l’accusa di detenzione di sostanze…",
+   "link": "https://www.h24notizie.com/2026/12/17/aprilia-controlli-antidroga-sulla-pontina-arrestata-una-46enne-sequestrati-hashish-marijuana-e-11-500-euro/",
+   "data": "2026-12-17T14:34:13.000Z",
+   "fonte": "h24 notizie",
+   "fonteId": "h24notizie",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "d7b1b68a8bda",
+   "storia": "fermata-sulla-pontina-hashish",
+   "titolo": "Aprilia, hashish e contanti sulla Pontina: arresto",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQV08xNW54bnRmNmsxM25CTzh4aUlxdzRuZUEtSnNHREN4YkN6czVKMXpQUWQycy1GdmdlckpTMDY5M3F6R0VyWXNlWmd1UFlsQWxYenh0OG8xd2dKM2VJb25obnR3OGltVi1kUTIyTlZDYjRORzFmOUlwM19VY01HV1pOYjNqSFRsdHNfTUdwWERodkVoajh0RU5ZZXlOWXFiS3N5YTZ4MTlKdw?oc=5",
+   "data": "2026-12-17T14:25:41.000Z",
+   "fonte": "RadioRoma.it",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "9e9032466e25",
+   "storia": "droga-auto-noleggio-furno",
+   "titolo": "DROGA CON L’AUTO A NOLEGGIO: FURNO CONDANNATO A 5 ANNI E 4 MESI",
+   "sottotitolo": "Fermato in auto con un chilo di cocaina a Campoverde: rito abbreviato per Giovanni Furno Hanno scelto due riti diversi il 21enne Yuri Spinelli, difeso dagli avvocati Gaetano…",
+   "link": "https://latinatu.it/droga-con-lauto-a-noleggio-furno-condannato-a-5-anni-e-4-mesi/",
+   "data": "2026-12-17T14:14:16.000Z",
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "bf6b9ef22239",
+   "storia": "magia-natale-campoleone-liberi",
+   "titolo": "Musica ed emozioni a Campoleone: grande successo per il quarto concerto natalizio “Candlelight” dei Liberi Cantores",
+   "sottotitolo": "Musica ed emozioni a Campoleone: grande successo per il quarto concerto natalizio “Candlelight” dei Liberi Cantores....",
+   "link": "https://www.aprilianews.it/eventi/musica-ed-emozioni-a-campoleone-grande-successo-per-il-quarto-concerto-natalizio-candlelight-dei-liberi-cantores/",
+   "data": "2026-12-17T13:58:05.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi"
+  },
+  {
+   "id": "9653c2cf04db",
+   "storia": "tentato-omicidio-halloween-nettuno",
+   "titolo": "Nettuno, tentato omicidio della notte di Halloween arrestato dai Carabinieri il quinto presunto responsabile, un 20enne di Aprilia",
+   "sottotitolo": "IN CARCERE UN 20ENNE DI APRILIA. COMPLETATO IL QUADRO INDIZIARIO SULL’AGGRESSIONE DI PIAZZA MARCANTONIO COLONNA NETTUNO (RM) – Prosegue senza sosta l’attività investigativa dei…",
+   "link": "https://inliberauscita.it/cronoca/209937/nettuno-tentato-omicidio-della-notte-di-halloween-arrestato-dai-carabinieri-il-quinto-presunto-responsabile-un-20enne-di-aprilia/",
+   "data": "2026-12-15T15:16:49.000Z",
+   "fonte": "In Libera Uscita - InLiberaUscita",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "974c019fb104",
+   "storia": "tentato-omicidio-halloween-nettuno",
+   "titolo": "Nettuno, tentato omicidio della notte di Halloween arrestato dai Carabinieri il quinto presunto responsabile, un 20enne di Aprilia",
+   "sottotitolo": "IN CARCERE UN 20ENNE DI APRILIA. COMPLETATO IL QUADRO INDIZIARIO SULL’AGGRESSIONE DI PIAZZA MARCANTONIO COLONNA NETTUNO (RM) – Prosegue senza sosta l’attività investigativa dei…",
+   "link": "https://inliberauscita.it/cronoca/209937/nettuno-tentato-omicidio-della-notte-di-halloween-arrestato-dai-carabinieri-il-quinto-presunto-responsabile-un-20enne-di-aprilia/",
+   "data": "2026-12-15T15:16:49.000Z",
+   "fonte": "In Libera Uscita",
+   "fonteId": "inliberauscita",
+   "categoria": "cronaca"
   }
  ]
 }
