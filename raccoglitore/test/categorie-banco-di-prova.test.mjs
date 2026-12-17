@@ -4,6 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { misuraCategorie, misuraNelTempo } from '../src/misura-categorie.mjs';
+import { ammessa, soloComeFonte } from '../src/omonimie.mjs';
+import { luogoPrincipale } from '../src/rilevanza.mjs';
 
 const leggi = async (f) => JSON.parse(await readFile(new URL(f, import.meta.url), 'utf8'));
 const config = await leggi('../../dati/config/categorie.json');
@@ -43,4 +45,13 @@ test('banco di prova delle categorie: senza sezioni del sito e senza sottotitolo
   const soloTitolo = banco.articoli.map((a) => ({ ...a, sottotitolo: '', sezioniSito: [], link: `https://news.google.com/rss/articles/${a.id}` }));
   const m = misuraCategorie(soloTitolo, config, { luoghi });
   assert.ok(m.erroriArticoli.length <= 10, m.erroriArticoli.map((e) => `${e.titolo} → ${e.data}`).join('\n'));
+});
+
+test('banco di prova delle categorie: sulle notizie che l\'app mostra (solo Aprilia) nessuna storia sbagliata', async () => {
+  const filtro = await leggi('../../dati/config/filtro-aprilia.json');
+  const ambiti = new Map((await leggi('../../dati/config/siti.json')).map((s) => [s.id, s.ambito ?? 'provincia']));
+  const nellApp = banco.articoli.filter((a) => ammessa(a, ambiti.get(a.fonteId) ?? 'provincia', filtro, rilevanza.luogo, luogoPrincipale) || soloComeFonte(a, filtro, rilevanza.luogo, luogoPrincipale));
+  const m = misuraCategorie(nellApp, config, { luoghi, ranking, rilevanza });
+  assert.deepEqual(m.erroriStorie, []);
+  assert.ok(m.erroriArticoli.length <= 1, m.erroriArticoli.map((e) => e.titolo).join('\n'));
 });
