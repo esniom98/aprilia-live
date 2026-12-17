@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "bd45ea67ca11",
+   "titolo": "Meteo Aprilia, 18 dicembre 2026: pioggia a più riprese e cielo coperto",
+   "sottotitolo": "Ad Aprilia il 18 dicembre 2026 si preannuncia una giornata umida e nuvolosa: ecco quando la pioggia potrebbe essere più presente.",
+   "link": "https://www.studio93.it/meteo-aprilia-18-dicembre-2026-pioggia-a-piu-riprese-e-cielo-coperto",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/MzerGUNYtViNR6Ul7GEXbduIY1oX8LHh2D2vsYB1.jpg",
+   "data": "2026-12-17T14:00:13.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "a28e03e52340",
    "titolo": "Aprilia, arrestata 46enne per spaccio: trovata droga e oltre 11mila euro",
    "sottotitolo": "Aprilia, maxi operazione antidroga dei Carabinieri: arrestata una donna ad Aprilia, sequestrati 220 grammi di hashish e 110 grammi di marijuana I Carabinieri del Reparto…",
