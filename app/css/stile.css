@@ -376,3 +376,18 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 @media (max-width: 380px) { .farmacia-azioni { flex-direction: column; gap: 6px; } }
 
 :root[data-testo="grande"] .oggi-ore li, :root[data-testo="molto-grande"] .oggi-ore li { flex-basis: 25%; }
+
+/* riga del giorno toccabile + finestra dei dettagli */
+.giorno-riga { cursor: pointer; }
+.giorno-riga:active { background: rgba(127, 140, 170, .12); }
+.oggi-vai { flex: none; width: .6em; color: var(--secondario); font-size: calc(20px * var(--scala-testo)); line-height: 1; text-align: right; }
+.giorno-sintesi { display: flex; align-items: center; gap: 10px; padding: 2px 6px 6px; }
+.giorno-testo { flex: 1 1 0; min-width: 0; font-size: calc(17px * var(--scala-testo)); }
+.giorno-ore { background: var(--sfondo); border-radius: 16px; flex: none; margin: 0; }
+.giorno-dettagli { margin: 0; background: var(--sfondo); border-radius: 16px; padding: 4px 14px; display: grid; grid-template-columns: 1fr auto; font-size: calc(15px * var(--scala-testo)); }
+.giorno-dettagli dt, .giorno-dettagli dd { margin: 0; padding: 9px 0; border-top: 1px solid var(--linea); }
+.giorno-dettagli dt:first-of-type, .giorno-dettagli dt:first-of-type + dd { border-top: 0; }
+.giorno-dettagli dt { color: var(--secondario); }
+.giorno-dettagli dd { font-weight: 700; text-align: right; }
+:root[data-testo="grande"] .giorno-ore li, :root[data-testo="molto-grande"] .giorno-ore li { flex-basis: 33.33%; }
+:root[data-contrasto-alto] .giorno-ore, :root[data-contrasto-alto] .giorno-dettagli { box-shadow: inset 0 0 0 2px var(--linea); }

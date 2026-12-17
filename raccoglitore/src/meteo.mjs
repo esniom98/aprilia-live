@@ -56,6 +56,10 @@ export function affinaConModelli(meteo, r) {
   }
   const giorni = new Map(r.daily.time.map((t, i) => [t, i]));
   for (const g of meteo.giorni) {
+    for (const o of g.ore ?? []) {
+      const v = per(r.hourly, 'temperature_2m', tempi.get(`${g.data}T${o.ora}`));
+      if (v.length >= 2) o.temp = Math.round(mediana(v));
+    }
     const i = giorni.get(g.data);
     const max = per(r.daily, 'temperature_2m_max', i);
     const min = per(r.daily, 'temperature_2m_min', i);
@@ -71,6 +75,8 @@ export function indirizzoAria() {
   const p = new URLSearchParams({ latitude: String(LATITUDINE), longitude: String(LONGITUDINE), timezone: 'Europe/Rome', current: 'european_aqi,pm2_5' });
   return `https://air-quality-api.open-meteo.com/v1/air-quality?${p}`;
 }
+
+export const FASCE_GIORNO = ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00'];
 
 const numero = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const intero = (v) => (numero(v) === null ? null : Math.round(v));
@@ -110,6 +116,18 @@ export function normalizzaMeteo(r, adesso = new Date(), aria = null) {
     }
   }
   if (!giorni.length) return null;
+  // per ogni giorno 6 fasce (ogni 3 ore, dalle 6 alle 21) per la finestra dei dettagli
+  if (h && Array.isArray(h.time)) {
+    for (const g of giorni) {
+      g.ore = [];
+      for (const ora of FASCE_GIORNO) {
+        const i = h.time.indexOf(`${g.data}T${ora}`);
+        const t = i >= 0 ? intero(h.temperature_2m?.[i]) : null;
+        const codice = i >= 0 ? numero(h.weather_code?.[i]) : null;
+        if (t !== null && codice !== null) g.ore.push({ ora, temp: t, codice, giorno: h.is_day?.[i] !== 0, pioggia: intero(h.precipitation_probability?.[i]) });
+      }
+    }
+  }
 
   return {
     aggiornato: adesso.toISOString(),
