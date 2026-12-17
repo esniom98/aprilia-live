@@ -19,7 +19,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"spaccio\" nel titolo, \"arrest\" nel sottotitolo, \"perquisizion\" nel sottotitolo (24 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "5b76ce3565a9",
@@ -35,7 +36,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"droga\" nel titolo (8 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (17 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUkdzQzRqVWU0X2p5MXo1N3plMF84Y0Z3Wms3TUhwck1MQ192cDFhV0l0YzlmTWUtRVBTZjY3U0k2ZkQ5Q2hoR1JIVE5PRWRzOU1wWG1yaTBEbUo1X2JWQ3M2Z1pfcTB5Z01nQi00dlJ1bzdpNlJTQV9jSmZkYnVXdTNSRXpJOXp5bGljdktVS1cyUTRmeTc3OTlWVjVBNWduT0Rka1NnbzVnemI2LU5NYXNNTzFJNTg?oc=5",
    "immagineVerificata": true
