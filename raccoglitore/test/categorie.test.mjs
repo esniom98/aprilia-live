@@ -15,7 +15,7 @@ const leggi = async (f) => JSON.parse(await readFile(new URL(`../../dati/config/
 const categorie = await leggi('categorie.json');
 const ranking = await leggi('ranking.json');
 const rilevanzaCfg = await leggi('rilevanza.json');
-// Banco di prova: tutte le notizie vere dall'11 al 15/12/2026 (83 articoli) più i casi segnalati dopo (87 dal 17/12), con la categoria giusta controllata a mano
+// Banco di prova: tutte le notizie vere dall'11 al 15/12/2026 (83 articoli) più i casi segnalati dopo (88 dal 17/12 pomeriggio), con la categoria giusta controllata a mano
 // (campo "attesa"). Ogni modifica alle regole deve lasciarle tutte giuste. Per aggiungere un caso: copiarlo da
 // dati/archivio.json con titolo, sottotitolo, link, fonte, data, sezioniSito e la categoria giusta in "attesa".
 const VERIFICATE = JSON.parse(await readFile(new URL('./fixture/notizie-verificate.json', import.meta.url), 'utf8'));
@@ -484,4 +484,46 @@ test('Economia e lavoro non c\'è più (17/12): lavoro in Cronaca, appalti e fon
     const finale = controllaCategoria([{ ...a, categoria: r.categoria, categoriaCertezza: r.certezza }], r.categoria, categorie).categoria;
     assert.equal(finale, attesa, `${titolo} (${r.motivo})`);
   }
+});
+
+test('lotterie sempre in Info utili, mai in Eventi e cultura (17/12, segnalazione di Simone)', () => {
+  // il caso vero: da Google Notizie, senza sottotitolo; prima finiva in Eventi e cultura per il "contesto"
+  // (stessa parola "Vinci" della scuola "Da Vinci")
+  const vero = VERIFICATE.find((a) => a.titolo.startsWith('Gratta e Vinci, 600mila euro'));
+  assert.ok(vero);
+  const sfondo = VERIFICATE.filter((a) => a !== vero).map(({ attesa, ...a }) => ({ ...a }));
+  const [r] = categorizzaTutti([{ ...vero }, ...sfondo], categorie, { luoghi: LUOGHI });
+  assert.equal(r.categoria, 'annunci', r.categoriaMotivo);
+  assert.equal(r.categoriaCertezza, 'parole');
+  const casi = [
+    // lotterie, giochi e vincite: Info utili, anche quando c'è una festa, un concerto o la sezione "eventi" del sito
+    ['Gratta e vinci da 100mila euro in una tabaccheria di Aprilia', '', 'annunci'],
+    ['Superenalotto, centrato un 5 ad Aprilia: vincita da 30mila euro', '', 'annunci'],
+    ['Lotto, ad Aprilia vinti 50mila euro con un terno', 'Estrazioni del lotto di martedì: la giocata fortunata in una ricevitoria del centro', 'annunci'],
+    ['Lotteria Italia, i biglietti vincenti venduti in provincia di Latina', '', 'annunci'],
+    ['Lotteria di beneficenza della parrocchia: ecco i numeri estratti', 'I biglietti vincenti della festa di San Michele', 'annunci'],
+    ['Festa di Natale con lotteria di beneficenza in piazza Roma', 'Serata con musica e ospiti', 'annunci'],
+    ['Concerto di Natale e lotteria per le scuole di Aprilia', '', 'annunci'],
+    ['Sagra del carciofo: tutti i biglietti vincenti della lotteria', '', 'annunci'],
+    ['MillionDay e 10eLotto, la fortuna bacia Aprilia', '', 'annunci'],
+    ['Eurojackpot, il jackpot sale a 60 milioni', '', 'annunci'],
+    // cronaca vera con una lotteria resta Cronaca
+    ['Rapina alla ricevitoria di via Nettunense, arrestato un 30enne', '', 'cronaca'],
+    ['Truffa dei biglietti della lotteria: denunciati due uomini dai carabinieri', '', 'cronaca'],
+    // eventi senza lotterie restano Eventi e cultura ("lotto" da solo non conta)
+    ['Concerto di Natale al Teatro Europa con il coro della parrocchia', '', 'eventi'],
+    ['Festa di San Michele: musica, stand e spettacolo pirotecnico', '', 'eventi'],
+    ['Leonardo da Vinci, una mostra in biblioteca', '', 'eventi'],
+    ['Torneo di tennis, il vincitore è di Aprilia', '', 'sport'],
+    ['Lavori sulla via Nettunense: parte il primo lotto del nuovo marciapiede', '', 'viabilita']
+  ];
+  for (const [titolo, sottotitolo, attesa] of casi) {
+    const a = art(titolo, sottotitolo);
+    const r = spiegaCategoria(a, categorie);
+    const finale = controllaCategoria([{ ...a, categoria: r.categoria, categoriaCertezza: r.certezza }], r.categoria, categorie).categoria;
+    assert.equal(finale, attesa, `${titolo} (${r.motivo})`);
+  }
+  // anche con la sezione "eventi" del sito la lotteria non va in Eventi e cultura
+  const conSezione = art('La lotteria del Carnevale apriliano: estrazione domenica', '', 'https://www.aprilianews.it/eventi/lotteria-carnevale/', { sezioniSito: ['Eventi'] });
+  assert.equal(spiegaCategoria(conSezione, categorie).categoria, 'annunci');
 });

@@ -10,6 +10,8 @@
 //     non parlano per forza della stessa cosa.
 //  Cronaca e Politica (elenco richiedonoIndizioForte) sono sicure solo con una parola forte o la sezione del sito.
 //  Ogni categoria può avere frasi "escludi" che annullano le sue parole deboli (es. "comitato di quartiere").
+//  Ogni categoria può avere frasi "maiCon" che la tolgono del tutto, parole forti e sezioni del sito comprese
+//  (es. "lotteria" e "gratta e vinci" per Eventi e cultura: le lotterie vanno sempre in Info utili).
 //  5. solo se non c'è proprio nulla: la categoria predefinita (Info utili: mai più Cronaca per difetto).
 // Tutte le parole e i pesi stanno in dati/config/categorie.json.
 import { normalizza, trova, parole, similarita, creaDizionario, nomiPropri } from './testo.mjs';
@@ -34,8 +36,15 @@ export function puntiCategorie(notizia, config) {
   const motivi = {};
   // categorie con almeno un indizio sicuro (sezione del sito o parola forte): servono per Cronaca e Politica
   const sicure = new Set();
+  // categorie tolte del tutto da una frase "maiCon" (es. le lotterie non sono mai Eventi e cultura)
+  const testoTutto = ` ${normalizza(notizia.titolo)}   ${normalizza(notizia.sottotitolo)} `;
+  const vietate = new Map();
+  for (const [id, cat] of Object.entries(categorie)) {
+    const f = (cat.maiCon ?? []).find((x) => trova(testoTutto, x));
+    if (f) vietate.set(id, f.replace(/\$$/, ''));
+  }
   const aggiungi = (id, p, motivo, sicuro = false) => {
-    if (!categorie[id]) return;
+    if (!categorie[id] || vietate.has(id)) return;
     punti[id] = (punti[id] ?? 0) + p;
     (motivi[id] ??= []).push(motivo);
     if (sicuro) sicure.add(id);
@@ -75,7 +84,8 @@ export function puntiCategorie(notizia, config) {
       }
     }
   }
-  return { punti, motivi, pesi, sicure };
+  for (const [id, f] of vietate) (motivi[id] ??= []).push(`tolta da "${f}"`);
+  return { punti, motivi, pesi, sicure, vietate: new Set(vietate.keys()) };
 }
 
 function migliore(punti, ordine = []) {
@@ -156,13 +166,13 @@ export function paroleDiLuogo(frasi = []) {
  */
 export function categorizzaTutti(articoli, config, { luoghi = [] } = {}) {
   const pesi = { ...PESI_PREDEFINITI, ...(config.pesi ?? {}) };
-  const risultati = articoli.map((a) => ({ a, r: spiegaCategoria(a, config) }));
+  const risultati = articoli.map((a) => ({ a, r: spiegaCategoria(a, config), vietate: puntiCategorie(a, config).vietate }));
   const dizionario = creaDizionario(articoli);
   const rari = nomiRari(articoli, dizionario);
   const nomiLuogo = paroleDiLuogo(luoghi);
   const sicuri = risultati.filter(({ r }) => r.certezza === 'sezione' || r.certezza === 'parole');
   for (const x of risultati) {
-    const { a, r } = x;
+    const { a, r, vietate } = x;
     if (r.certezza === 'sezione' || r.certezza === 'parole') continue;
     // contesto: le notizie sicure sullo stesso argomento, entro 3 giorni
     const t = new Date(a.data).getTime();
@@ -171,7 +181,7 @@ export function categorizzaTutti(articoli, config, { luoghi = [] } = {}) {
     for (const { a: b, r: rb } of sicuri) {
       if (b === a || Math.abs(new Date(b.data).getTime() - t) > 3 * GIORNO) continue;
       const rel = stessoArgomento(a, b, { dizionario, rari, luoghi: nomiLuogo });
-      if (!rel) continue;
+      if (!rel || vietate.has(rb.categoria)) continue;
       voti[rb.categoria] = (voti[rb.categoria] ?? 0) + pesi.contesto;
       esempi[rb.categoria] ??= `${rel.perche} con "${b.titolo.slice(0, 60)}"`;
     }
@@ -180,7 +190,7 @@ export function categorizzaTutti(articoli, config, { luoghi = [] } = {}) {
     const m = migliore(voti) ? migliore(tot, config.ordine) : null;
     if (m && voti[m.id]) {
       x.r = { categoria: m.id, certezza: 'contesto', motivo: `contesto: ${esempi[m.id]}${r.certezza === 'debole' ? `; indizi deboli: ${r.motivo}` : ''}`, punti: tot };
-    } else if (r.certezza === 'predefinita' && config.categorie[a.categoria] && a.categoriaCertezza && a.categoriaCertezza !== 'predefinita') {
+    } else if (r.certezza === 'predefinita' && config.categorie[a.categoria] && !vietate.has(a.categoria) && a.categoriaCertezza && a.categoriaCertezza !== 'predefinita') {
       x.r = { categoria: a.categoria, certezza: a.categoriaCertezza, motivo: a.categoriaMotivo ?? 'categoria precedente' };
     }
   }
