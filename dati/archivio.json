@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "7ca681da6740",
+   "titolo": "Aprilia Comune Riciclone: Legambiente premia la città tra i sei grandi comuni più virtuosi del Lazio",
+   "sottotitolo": "Aprilja – Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune sopra i 50...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-comune-riciclone-legambiente-premia-la-citta-tra-i-sei-grandi-comuni-piu-virtuosi-del-lazio/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/premiazione.png",
+   "data": "2026-12-17T18:32:59.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"riciclo\" nel titolo, \"differenziata\" nel sottotitolo (9 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "14af9e3c57cd",
    "titolo": "Gratta e Vinci, 600mila euro vinti in provincia di Latina: 500mila a Fondi e 100mila ad Aprilia",
    "sottotitolo": "",
@@ -15,7 +32,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"gratta e vinci\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "7bcced4d56c3",
