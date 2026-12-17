@@ -70,7 +70,7 @@ for (const a of persi) righe.push(`- ${a.fonte} — ${a.titolo}`);
 if (!persi.length) righe.push('Nessuno.');
 righe.push('', '## Possibili doppioni (simili ma in storie diverse: da guardare)', '');
 const doppioni = possibiliDoppioni(articoli, ranking);
-for (const d of doppioni) righe.push(`- titoli ${d.titoli} · contenuto ${d.contenuto}${d.bloccata ? ' · separati apposta (nomi diversi)' : ''}  \n  ${d.a.fonte}: ${d.a.titolo}  \n  ${d.b.fonte}: ${d.b.titolo}`);
+for (const d of doppioni) righe.push(`- titoli ${d.titoli} · contenuto ${d.contenuto}${d.bloccata ? ` · separati apposta (${d.motivo})` : ''}  \n  ${d.a.fonte}: ${d.a.titolo}  \n  ${d.b.fonte}: ${d.b.titolo}`);
 if (!doppioni.length) righe.push('Nessuno.');
 
 const testo = righe.join('\n') + '\n';

@@ -316,7 +316,7 @@ test('contenuto: fatti simili ma diversi restano separati', () => {
 
 test('contenuto: sulle notizie vere del 14-15/12 non cambia nessun raggruppamento giusto', () => {
   const chiavi = (cfg) => raggruppa(sfondo, cfg).map((g) => g.articoli.map((a) => a.link).sort().join('|')).sort();
-  assert.deepEqual(chiavi(ranking), chiavi({ ...ranking, contenuto: { soglia: 0 } }));
+  assert.deepEqual(chiavi(ranking), chiavi({ ...ranking, raggruppamento: { ...ranking.raggruppamento, sogliaContenuto: 0 } }));
 });
 
 test('possibili doppioni: elenca le coppie simili rimaste separate, senza cambiare le storie', async () => {

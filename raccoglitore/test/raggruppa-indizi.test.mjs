@@ -46,10 +46,13 @@ test('indizi: notizie diverse con parole generiche in comune restano separate', 
   assert.ok(pontina.articoli.every((a) => a.categoria === 'cronaca' && a.data >= '2026-12-17'));
 });
 
-test('indizi: con "minimo": 0 la regola è spenta (le due storie della Pontina restano separate)', () => {
-  const spenta = raggruppa(NOTIZIE, { ...ranking, indizi: { ...ranking.indizi, minimo: 0 } });
+test('indizi: con "minimo": 0 la regola è spenta (più storie separate)', () => {
+  const spenta = raggruppa(NOTIZIE, { ...ranking, raggruppamento: { ...ranking.raggruppamento, indizi: { ...ranking.raggruppamento.indizi, minimo: 0 } } });
+  assert.ok(spenta.length > storie.length, `${spenta.length} storie senza indizi, ${storie.length} con`);
+  // dal 17/12 sera (raggruppamento riscritto) la Pontina si unisce anche senza indizi, passando da un articolo all'altro;
+  // senza indizi resta fuori Telegolfo ("detenzione di stupefacenti": nel titolo solo "46enne" in comune)
   const di = (pezzo) => spenta.find((g) => g.articoli.some((a) => a.titolo.includes(pezzo)));
-  assert.notEqual(di('troppo nervosa al distributore'), di('Fermata sulla Pontina con hashish'));
+  assert.notEqual(di('arrestata una 46enne per detenzione di stupefacenti'), di('Fermata sulla Pontina con hashish'));
 });
 
 test('indizi: età diverse = persone diverse, anche con altri indizi in comune', () => {

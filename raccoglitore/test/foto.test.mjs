@@ -119,7 +119,7 @@ test('controllo foto: indirizzo rotto (404 o pagina al posto della foto) si togl
 });
 
 test('gruppo della stessa notizia: vince l\'articolo con la foto e le foto degli altri restano come riserva', () => {
-  const ranking = { sogliaSimilarita: 0.5, finestraRaggruppamentoOre: 36, bonusPerFonteInPiu: 0.2, mezzaVitaOre: 12 };
+  const ranking = { raggruppamento: { sogliaTitoli: 0.5, finestraOre: 36 }, bonusPerFonteInPiu: 0.2, mezzaVitaOre: 12 };
   const base = { sottotitolo: 'Controlli della polizia locale in via dei Rutuli', categoria: 'cronaca', sezioniSito: [] };
   const storie = costruisciStorie([
     { ...base, id: 'a', titolo: 'Aprilia, maxi controlli in via dei Rutuli: tre denunce', link: 'https://a.test/1', fonte: 'A', data: oreFa(3), immagine: null },
