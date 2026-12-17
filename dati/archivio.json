@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "2e6be45a4e83",
+   "titolo": "13 nuovi arbitri alla sezione AIA di APRILIA",
+   "sottotitolo": "APRILIA – Nella giornata di ieri, martedì 15 dicembre, presso i locali sezionali, 13 aspiranti arbitri hanno...",
+   "link": "https://www.aprilianews.it/sport/13-nuovi-arbitri-alla-sezione-aia-di-aprilia/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261217_062335.jpg",
+   "data": "2026-12-17T07:11:38.000Z",
+   "sezioniSito": [
+    "sport"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "915e92a95bbd",
    "titolo": "Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia",
    "sottotitolo": "Sono stati rimossi questa mattina i sigilli al kartodromo X Bikes di Ferrara, sequestrato lo scorso ottobre nell’ambito di un’inchiesta L'articolo Dissequestrato kartodromo di…",
@@ -19,7 +36,7 @@
    "fonteId": "laprovincialatina",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"sequestr\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"inchiesta\" nel sottotitolo (13 punti)",
+   "categoriaMotivo": "sezione del sito, \"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"sigilli\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"inchiesta\" nel sottotitolo (22 punti)",
    "immagineProvata": true,
    "immagineControlli": 1,
    "immagineVerificata": true
@@ -139,8 +156,8 @@
    "fonte": "L'Adige",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (10 punti)",
    "originaleTentativi": 3
   },
   {
@@ -181,7 +198,7 @@
    "fonteId": "studio93",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"carcere\" nel sottotitolo (11 punti)",
+   "categoriaMotivo": "sezione del sito, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"riesame\" nel sottotitolo, \"sigilli\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"indagati\" nel sottotitolo, \"carcere\" nel sottotitolo (23 punti)",
    "immagineVerificata": true
   },
   {
@@ -216,8 +233,8 @@
    "fonte": "Bresciaoggi",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (10 punti)",
    "originaleTentativi": 3
   },
   {
@@ -233,8 +250,8 @@
    "fonte": "Zazoom Social News",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (10 punti)",
    "originaleTentativi": 3
   },
   {
@@ -270,8 +287,8 @@
    "fonte": "Il Giornale di Vicenza",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (10 punti)",
    "originaleTentativi": 3
   },
   {
@@ -285,8 +302,8 @@
    "fonte": "ANSA Lazio",
    "fonteId": "ansalazio",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"sigilli\" nel sottotitolo (13 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -303,8 +320,8 @@
    "fonte": "Il Mattino di Padova",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (10 punti)",
    "originaleTentativi": 3
   },
   {
@@ -320,8 +337,8 @@
    "fonte": "Corriere delle Alpi",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche\"; indizi deboli: \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (4 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (10 punti)",
    "originaleTentativi": 3
   },
   {
@@ -514,9 +531,9 @@
    ],
    "fonte": "Sfera Magazine",
    "fonteId": "sferamagazine",
-   "categoria": "annunci",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Una panchina rossa nel parco davanti all'ospedale \"Città di \"; indizi deboli: \"parco\" nel titolo, \"parco\" nel sottotitolo (3 punti)",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"panchina rossa\" nel titolo, \"panchina rossa\" nel sottotitolo, \"iniziativa\" nel sottotitolo (10 punti)",
    "immagineVerificata": true
   },
   {
@@ -612,7 +629,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo (9 punti)",
+   "categoriaMotivo": "\"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"indagato\" nel sottotitolo (12 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVmliaXdBMWl4TDFoTWtPQ3JPalhGcUdBcTdkcjNyRjBLWE1LMGhEam1XWC16bTdYMjdzbjRJd2syclI5enlIeWl4R3VYdUx5YkZBU1BZMGFjeXVYVFVVQkZNVk5PckxBUEdqcWd1c3BlVEMxUkJIUGtvTFNNd2RvMmd5Q2tlMXd0cHhMMkVzTzNPMzZJVGRQT0lVblJqR25Fd084SDB3?oc=5",
    "immagineProvata": true,
@@ -766,9 +783,9 @@
    ],
    "fonte": "LatinaTu",
    "fonteId": "latinatu",
-   "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito (6 punti)",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"panchina rossa\" nel titolo, \"panchina rossa\" nel sottotitolo (9 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -820,7 +837,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"accoltellat\" nel titolo (12 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"accoltellat\" nel titolo, \"indagato\" nel titolo (18 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQk93OGowd0dGdGdPUGxkdVNKajEwckJ1V1hZTkk3TFpTaFVtbHI4dFBXTU5talVqYjhWY0VCSHRYbUVCdzg5UEZHUjM4bDB1X2xkb0pvbkJGNTYxT2ZvSDZHbW9zWlhPYXJ1Yk5ROEg5NXh4TVBBa2VQUVVUWjJyZ1Z2WGtKNFktQi0wbUNwUEdqVXhuNkplVDZiYkRhWU9lbHFZUzR4ZkxrRjZxQVNibWxpR01BU0pMY0hfSXU2YV9acFJhWDcxdlUxbVZhN2d1dHBNYmx3?oc=5",
    "immagineVerificata": true
@@ -874,9 +891,9 @@
    "fonteUrl": "https://www.latinaoggi.eu",
    "fonte": "Latina Oggi",
    "fonteId": "googlenews",
-   "categoria": "annunci",
-   "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"ospedale\" nel titolo (6 punti)",
+   "categoria": "eventi",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Violenza sulle donne, nuova panchina rossa al Parco Carrocet\"; indizi deboli: \"panchina rossa\" nel titolo (6 punti)",
    "originaleTentativi": 3
   },
   {
@@ -1077,7 +1094,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo (12 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"indagato\" nel titolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"indagato\" nel sottotitolo (21 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNVlHUXQwNlNnSGo0NWwyLXp0NGhvTTJSVVYweEtLcFltZXMwS04wTl9PUkVPNU42VDRYRUFGRG8yeHlmRm1haDNmVHhoM0tFVjFyQjZpNUthWkVQdjVEX3g3dmlZS3pUZkhpTThpY21Nd1hHSkFxX3JRR2VBSmJVRkhHbWZGd19hMHFIVng4QTJ6aEJwQ2VYbnJnSGtLZFhWWk9qVWZGazU5aEFtbU1meVZXR09BR0VIX3ZIY2F5c29qdlhhcnFqZTlaXzFSVFZwOHc?oc=5",
    "immagineVerificata": true
@@ -1149,7 +1166,7 @@
    "fonteId": "latinanews",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo, \"accoltellat\" nel sottotitolo (33 punti)",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"indagato\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo, \"accoltellat\" nel sottotitolo (39 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1168,7 +1185,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carcere\" nel titolo, \"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"carcere\" nel sottotitolo (30 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"in carcere\" nel titolo, \"carcere\" nel titolo, \"arrest\" nel sottotitolo, \"omicidi\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"carcere\" nel sottotitolo (39 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNnBmM1BjYmd6dVQ2R25NWTJ0LUU1emh3YkhLd0czcllxS25ES2RPTjhsaVVram9JOVNPSWxWdFNvdGpvRHZNdnJpMnRvQWF0YVRlTGpZRGFhOTQ4bEFDelhRTGpoLUs2MVhmaUtLdERSVmQ5VXY2M1VoUGVaTXpHUDUtUzU5bzlKZ1BUbTRBc1NLeGo0SHJZYjRmWmxSOTlJMktYcjhfc0JKSVVKYUFteVk5eFl5RGx5OWlFX1QzUVZ4WkxRbDUwMndmNFduQlhTMUtCcDR30gHbAUFVX3lxTFBmTDNVY3hrZGFPYnlBeFZjcUNhUGVGVWFzamxtcXNRTmVyN0ZGZzJtVXctczlucUJiVlJkcnFVMjFBTDNnRjU3bVUxZkN2LUd0NjZXenpsYWZUbE1PdzJWYk1oRy04ek5SN0dKeXlrWnhkeHFDd04wWExsNlNGai1naGN1WUwtYWU3eS1xdmxiTEc2MFhPMHlYSnVCYnp4NnUyU0xLOGJINmVxREI3OTQ3NlpyLTBNNS1za1NDdC13VkROaC0wS2dTY01oVk5Sck9ZVlF0RVYwaE11aw?oc=5",
    "immagineVerificata": true
@@ -1252,7 +1269,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"carcere\" nel sottotitolo (28 punti)",
+   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"carcere\" nel sottotitolo (31 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNM0Voc1pqSnlveXRMY3I1aVl5RDdCaE1EYlVqWms4WTJDdDFKcF9KYkhmRWxEcFVZRWM0bjdycFBqZlBEcUFIUjhpM0NFbEVUQ0lfaWsxclNlQ2w0WlZEUGJnN0NKWW4tbjVvc1hFejU0TDRpZk5mYjhmdDVmOHFYeWVzX2RIa0ZjVklhNnQydkVZaFYxbzUwaVVHZU9XZzFjdGstTW5hUVhET3RmSnRmM1NOUVIySWdlNFA3NExVdGN4VEpRNXNmb0gwa0NYT09Na2hYMmIwUm1UdGYyQTNyYVlZMW9aeHgzWXhrOUtKTERac1l3ZDdZaUZmMTI1VmPSAdMDQVVfeXFMTlNablBydC1COWE0d3dLTDRhbVUyM2lBVDdqNEdYTHlkOVpqSkR5ZkNpU1Atc3BnRWZMdVVhbk41YUJKbDFWVzJYNHBLWjhIZnFKN3VPSDByVGlmSVVXRXlBNjhDak90LXdmRFRqYXZyRFcwM0NGN0RndHQyeEtUT3ZHa1FmNXZLblU1Mjg2TEVaVXBoam5oVnVKeHJqS0lpQTRUZDExMmEtdVd5UmswcXRGbV9SZWFhNlh0MnkycmQ4SEItWGJ3SnlrdnZGUWhlTGZJSkVWNGNfaGlNVWhaSWRtT1V1bzItYjBPNmZBTWd3MC1zS0hueTktMUtFZ3ppR2JTZTY5V1FJcDc1dVVUWUFpTVA2S1BUVW1LSGxVRFV6d1N5cXdHdDd2VjBtcGNNcW5tZDZWUHZKS2FJUzdoWTdMbDAzSWJMbXo0dzkzLXota01jY3BuNFBxc05qdmRiS3lRZFJnTEs0czROckYweC1vMWpLXzJzeXpKek9YaWlNWkNmUFhnMjQwV3pvSFMyazVLRF9jUVhwQWxqakJ1ZFdqUXVjWDNuUEt5REFMNTJuRTdSQ3lIdjN4dHFYcGFOSzJpYjRpLWluRVZQY1dIOTV6MHc?oc=5",
    "immagineProvata": true,
@@ -1273,7 +1290,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"carcere\" nel sottotitolo (28 punti)",
+   "categoriaMotivo": "\"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"carcere\" nel sottotitolo (31 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNM0Voc1pqSnlveXRMY3I1aVl5RDdCaE1EYlVqWms4WTJDdDFKcF9KYkhmRWxEcFVZRWM0bjdycFBqZlBEcUFIUjhpM0NFbEVUQ0lfaWsxclNlQ2w0WlZEUGJnN0NKWW4tbjVvc1hFejU0TDRpZk5mYjhmdDVmOHFYeWVzX2RIa0ZjVklhNnQydkVZaFYxbzUwaVVHZU9XZzFjdGstTW5hUVhET3RmSnRmM1NOUVIySWdlNFA3NExVdGN4VEpRNXNmb0gwa0NYT09Na2hYMmIwUm1UdGYyQTNyYVlZMW9aeHgzWXhrOUtKTERac1l3ZDdZaUZmMTI1VmPSAeADQVVfeXFMTzdhdjhZUzRyMnAxYWI4VDc3WHVGekRtZEZ1azZ5VWlMb2lFb2dvSWZ1UUljdnRxTVE4R0NlVnpsbEZYMkRVb0g3MHd3QWl2amd2aVN2Z3IxZml0STRBbUl2Y0tnUXQtaDhNbnN6eGFNZ3BDZVY5bWpPTWJ5X18xbkRfLVoxU3Btc18xZkRkU1h5ZjFseW5heUxHTDV4WkxnbmZUaDVjalVfRzRXV09acXRGSTBXeVNabWtxUVQtZ2VpR2hJVk5yemM1OHctT2Zoa1M1bGY4SHhPSUFWX0V0MlFsYjM3eTl0SkRxN0haWUoxVWNmcTVTcEZkVGhZOW04WEJyNUJKSTFZYzdtTzhQLW1hRkpraGN3aVpIU1lpd0twbVpSOW5aeTJranRfQTRraUJFek02eE4zaDIxalBIaGJwMlJsUnRmZnV3ZGloVkxtU1QwaWp6Mm9kZTVvTjhXUlhmQkg1cW9lR1ZPNy04a2N1VW1VN1RkeEdkV0FqS3lnRHFSVUx1ZFROVkVuRXQ2T3JualhvMGlLWHVwZUVocjhXdVVNdTR0c3J2V3h3TlhEYTNhSUM4QVlVM3RKVGsxRnBBZVd5T0tfbGtVeXU3VW5ieTBBeUFXX19LT1REVHZS?oc=5",
    "immagineProvata": true,
@@ -1294,7 +1311,7 @@
    "soloFonte": true,
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"carcere\" nel sottotitolo (34 punti)",
+   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"carcere\" nel sottotitolo (37 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1338,7 +1355,7 @@
    "fonteId": "studio93",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"accoltellat\" nel sottotitolo (30 punti)",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"omicidi\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"accoltellat\" nel sottotitolo, \"custodia cautelare\" nel sottotitolo (33 punti)",
    "immagineVerificata": true
   },
   {
@@ -1428,9 +1445,9 @@
    "fonteUrl": "https://www.agenpress.it",
    "fonte": "Agenpress",
    "fonteId": "googlenews",
-   "categoria": "annunci",
+   "categoria": "eventi",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"ospedale\" nel sottotitolo (3 punti)",
+   "categoriaMotivo": "\"panchina rossa\" nel titolo, \"iniziativa\" nel sottotitolo (7 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdDNJM0RGV1lMWWJmN2FHNFpzYjNuNzBJT1MxaWY3VDRLZzNlS3V3ajZoZGRZVkZ0anhSckpNRnFsLXBvankwX3pDYUJ2bGtEX0pHXzZlT01sT3NRMDdXQ1NNampLVlR5c3lUQkxSRTVmTldrMkU2LUZ4VGdpd0NFdExnZjFjT2N4cHdlWnlzMHpicGpKQ3VNQVc0OVhYeVZjVGR1RXdVY1NSckU?oc=5",
    "immagineProvata": true,
@@ -1837,7 +1854,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"narcotraffico\" nel titolo, \"omicidi\" nel titolo, \"tentati omicidi\" nel titolo, \"omicidi\" nel sottotitolo, \"tentati omicidi\" nel sottotitolo, \"inchiesta\" nel sottotitolo, \"carcere\" nel sottotitolo (26 punti)",
+   "categoriaMotivo": "\"narcotraffico\" nel titolo, \"omicidi\" nel titolo, \"tentati omicidi\" nel titolo, \"omicidi\" nel sottotitolo, \"tentati omicidi\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"indagati\" nel sottotitolo, \"inchiesta\" nel sottotitolo, \"carcere\" nel sottotitolo (32 punti)",
    "fonteUrl": "https://www.latinanews.eu",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNaG5QR1J0Z1VHSE5naU03aGdNa2pMbWZPbzk2cVduLWttQk5YcGJfV0RQTnJVNEZJdVJ6MmR1QmFPWUlpcE1rajU5R2hrbXE5eEY3TmtjdXdtcmhIbEYxdzhhM1hGYXR0MTN0YzdYMG80X1kwSUhsT2UyMWxyZVY2VllscEVFOVBrcE9SVWNCRGxNcjTSAZsBQVVfeXFMTjE1M1NSNmdwS0RmUjBoQnNGZ2IycTdJNXhmVFM4OG82ZV9sdmNBcThDODZrVllRMGhUTGlDMHFCcWhxamJnUkVlY3liTWI5LUR5Mmh2MGREbEVzRWpiQ3BzNkoyOFFtMlM0ZVloa1VzTE9HUUlnT05mdkpaOVF6UDE3RDU4WkFfWlJMZklVZkJfNk1KVnF1WG5yeEE?oc=5",
@@ -2000,7 +2017,7 @@
    "categoria": "cronaca",
    "immagineProvata": true,
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"ndrangheta\" nel titolo, \"dissequestr\" nel titolo, \"arrest\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"tribunale\" nel sottotitolo (13 punti)",
+   "categoriaMotivo": "\"ndrangheta\" nel titolo, \"dissequestr\" nel titolo, \"arrest\" nel sottotitolo, \"riesame\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"tribunale\" nel sottotitolo (16 punti)",
    "immagineVerificata": true
   },
   {
@@ -2015,7 +2032,7 @@
    "categoria": "cronaca",
    "immagineProvata": true,
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"ndrangheta\" nel titolo, \"dissequestr\" nel titolo, \"arrest\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"tribunale\" nel sottotitolo (13 punti)",
+   "categoriaMotivo": "\"ndrangheta\" nel titolo, \"dissequestr\" nel titolo, \"arrest\" nel sottotitolo, \"riesame\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"tribunale\" nel sottotitolo (16 punti)",
    "immagineVerificata": true
   },
   {
@@ -2031,8 +2048,8 @@
    "fonte": "Latina Oggi",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"dissequestr\" nel titolo (2 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"riesame\" nel titolo, \"dissequestr\" nel titolo (8 punti)",
    "originaleTentativi": 3
   },
   {
@@ -2166,7 +2183,7 @@
    "fonteId": "sferamagazine",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"carcere\" nel titolo, \"domiciliari\" nel sottotitolo, \"stalking\" nel sottotitolo (32 punti)",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"in carcere\" nel titolo, \"carcere\" nel titolo, \"domiciliari\" nel sottotitolo, \"stalking\" nel sottotitolo (38 punti)",
    "immagineVerificata": true
   },
   {
