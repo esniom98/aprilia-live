@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "02089d875c66",
+   "titolo": "Pontina bloccata verso Roma: incidente verso Roma e lavori a Casalazzara.",
+   "sottotitolo": "Traffico rallentato in direzione Capitale in due punti distinti.",
+   "link": "https://www.studio93.it/pontina-bloccata-verso-roma-incidente-verso-roma-e-lavori-a-casalazzara",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/o6YLuX4hJEMtJ8AbXR79kf6pGfjaEZMsxILJDbXP.jpg",
+   "data": "2026-12-17T08:19:11.000Z",
+   "sezioniSito": [
+    "roma",
+    "pomezia",
+    "altre notizie",
+    "in primo piano",
+    "pontina",
+    "viabilità"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "viabilita",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"pontina\" nel titolo, \"traffico\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "ca039c5cf38d",
    "titolo": "La Cucina del Riuso – Salute, tradizione e sana alimentazione anti spreco",
    "sottotitolo": "Rubrica: Mangiare Informati A cura della Prof.ssa Luigina De Chiara (Biologa e socia SIPOD APS) e...",
@@ -15,7 +37,8 @@
    "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"alimentazion\" nel titolo, \"salute\" nel titolo, \"rubrica\" nel sottotitolo (7 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "2e6be45a4e83",
