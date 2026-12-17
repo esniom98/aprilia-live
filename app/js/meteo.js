@@ -92,3 +92,17 @@ export function direzioneVento(gradi) {
   const i = Math.round((((gradi % 360) + 360) % 360) / 45) % 8;
   return { nome: VENTI[i], sigla: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][i] };
 }
+
+// Modelli meteo di cui il raccoglitore fa la mediana (scritti in `meteo.modelli`): nome breve e chi li produce.
+const NOMI_MODELLI = {
+  italia_meteo_arpae_icon_2i: 'ICON-2I (ItaliaMeteo-Arpae)',
+  icon_eu: 'ICON-EU (DWD)',
+  ecmwf_ifs025: 'IFS (ECMWF)',
+  arpege_europe: 'ARPEGE (Météo-France)'
+};
+
+/** Modelli usati, nell'ordine di quelli noti; i nomi sconosciuti si ignorano. */
+export function modelliUsati(meteo) {
+  const usati = Array.isArray(meteo?.modelli) ? meteo.modelli : [];
+  return Object.keys(NOMI_MODELLI).filter((k) => usati.includes(k)).map((k) => NOMI_MODELLI[k]);
+}

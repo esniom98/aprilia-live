@@ -19,6 +19,53 @@ export function indirizzoMeteo() {
   return `https://api.open-meteo.com/v1/forecast?${p}`;
 }
 
+// Modelli meteo confrontati per rendere più precisi gradi e pioggia in millimetri (tutti letti tramite Open-Meteo).
+// Il valore pubblicato è la MEDIANA dei modelli che rispondono: un modello che sbaglia di molto non pesa.
+export const MODELLI = ['italia_meteo_arpae_icon_2i', 'icon_eu', 'ecmwf_ifs025', 'arpege_europe'];
+
+export function indirizzoModelli() {
+  const p = new URLSearchParams({
+    latitude: String(LATITUDINE), longitude: String(LONGITUDINE), timezone: 'Europe/Rome', forecast_days: '7', models: MODELLI.join(','),
+    hourly: 'temperature_2m', daily: 'temperature_2m_max,temperature_2m_min,precipitation_sum'
+  });
+  return `https://api.open-meteo.com/v1/forecast?${p}`;
+}
+
+/** Mediana dei numeri validi (null se non ce n'è nessuno). */
+export function mediana(valori) {
+  const v = valori.filter((x) => typeof x === 'number' && Number.isFinite(x)).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+}
+
+// Migliora gradi (ore, minime, massime) e millimetri di pioggia con la mediana dei modelli. Servono almeno 2 modelli che hanno
+// il dato: altrimenti resta quello del meteo di base. Restituisce i modelli che hanno contribuito (per mostrarli in basso).
+export function affinaConModelli(meteo, r) {
+  if (!r?.hourly?.time || !r?.daily?.time) return [];
+  const usati = new Set();
+  const per = (blocco, nome, i) => MODELLI.map((m) => {
+    const x = blocco[`${nome}_${m}`]?.[i];
+    if (typeof x === 'number' && Number.isFinite(x)) usati.add(m);
+    return x;
+  }).filter((x) => typeof x === 'number' && Number.isFinite(x));
+  const tempi = new Map(r.hourly.time.map((t, i) => [t, i]));
+  for (const o of meteo.ore) {
+    const v = per(r.hourly, 'temperature_2m', tempi.get(o.ora));
+    if (v.length >= 2) o.temp = Math.round(mediana(v));
+  }
+  const giorni = new Map(r.daily.time.map((t, i) => [t, i]));
+  for (const g of meteo.giorni) {
+    const i = giorni.get(g.data);
+    const max = per(r.daily, 'temperature_2m_max', i);
+    const min = per(r.daily, 'temperature_2m_min', i);
+    const mm = per(r.daily, 'precipitation_sum', i);
+    if (max.length >= 2 && min.length >= 2) { g.max = Math.round(mediana(max)); g.min = Math.round(mediana(min)); if (g.min > g.max) g.min = g.max; }
+    if (mm.length >= 2) g.mm = decimo(mediana(mm));
+  }
+  return MODELLI.filter((m) => usati.has(m));
+}
+
 // Qualità dell'aria (servizio gratuito a parte di Open-Meteo): indice europeo, da 0 a 100 e oltre.
 export function indirizzoAria() {
   const p = new URLSearchParams({ latitude: String(LATITUDINE), longitude: String(LONGITUDINE), timezone: 'Europe/Rome', current: 'european_aqi,pm2_5' });
@@ -89,5 +136,8 @@ export async function scaricaMeteo({ fetchFn = fetch, adesso = new Date() } = {}
   const aria = await fetchFn(indirizzoAria(), { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(10000) }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
   const meteo = normalizzaMeteo(await r.json(), adesso, aria);
   if (!meteo) throw new Error('risposta di Open-Meteo incompleta');
+  // confronto tra più modelli: è un extra, se non risponde restano i dati di base
+  const modelli = await fetchFn(indirizzoModelli(), { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(15000) }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  meteo.modelli = modelli ? affinaConModelli(meteo, modelli) : [];
   return meteo;
 }

@@ -1,7 +1,7 @@
 // Le schermate dell'app. Ogni funzione costruisce e restituisce i pezzi da mettere in pagina.
 import { h, icona, ICONE } from './dom.js';
 import { tempoFa, urlSicuro, fotoDaProvare, scegliStorie, limitaScheda, oraAggiornamento } from './logica.js';
-import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento } from './meteo.js';
+import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati } from './meteo.js';
 import { VERSIONE_APP } from './config.js';
 import { riscaricaApp } from './aggiornamento.js';
 import { STILI, trovaStile } from './stili.js';
@@ -285,6 +285,7 @@ export function vistaOggi(ctx) {
   const uv = livelloUv(giornoOggi?.uv);
   const aria = livelloAria(m.aria?.aqi);
   const dirVento = direzioneVento(m.adesso.direzione);
+  const modelli = modelliUsati(m);
   // la freccia indica dove va il vento (opposto a "da dove arriva")
   const frecciaVento = () => { const f = icona('M12 20V4M6 10l6-6 6 6'); f.setAttribute('class', 'freccia-vento'); f.style.transform = `rotate(${(m.adesso.direzione + 180) % 360}deg)`; return f; };
   const riquadri = [
@@ -316,7 +317,7 @@ export function vistaOggi(ctx) {
       h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(o.codice, o.giorno).simbolo),
       h('strong', { 'aria-hidden': 'true' }, `${o.temp}°`),
       o.pioggia >= 30 && h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, `💧${o.pioggia}%`)))),
-    prossimi.length > 0 && h('h2', { class: 'farmacie-sezione' }, 'Prossimi giorni'),
+    prossimi.length > 0 && h('h2', { class: 'farmacie-sezione sezione-sole' }, h('span', {}, 'Prossimi giorni'), h('span', { class: 'sole-orari aggiornato' }, `Aggiornato alle ${oraAggiornamento(m.aggiornato)}`)),
     prossimi.length > 0 && h('ul', { class: 'oggi-giorni scheda-oggi' }, ...prossimi.map((g) => h('li', { role: 'group', 'aria-label': `${nomeGiorno(g.data, oggi)}: ${descrizioneMeteo(g.codice).testo.toLowerCase()}${g.pioggia >= 30 ? `, pioggia ${g.pioggia} per cento${g.mm >= 1 ? `, circa ${Math.round(g.mm)} millimetri` : ''}` : ''}${g.ventoMax >= 30 ? `, vento fino a ${g.ventoMax} chilometri orari` : ''}, massima ${g.max}, minima ${g.min}` },
       h('span', { class: 'oggi-nome', 'aria-hidden': 'true' }, nomeGiorno(g.data, oggi)),
       h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(g.codice).simbolo),
@@ -333,6 +334,9 @@ export function vistaOggi(ctx) {
       q.extra && h('span', { class: 'riquadro-extra', 'aria-hidden': 'true' }, q.extra)))),
     h('h2', { class: 'farmacie-sezione' }, 'Allerte meteo'),
     allerte,
-    h('p', { class: 'nota' }, h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ` (CC BY 4.0) · agg. ${oraAggiornamento(m.aggiornato)}`)
+    h('div', { class: 'nota fonti-meteo' },
+      h('p', {}, h('strong', {}, 'Fonti: '), h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ' (CC BY 4.0)'),
+      modelli.length > 0 && h('p', {}, `Previsioni: media dei modelli ${modelli.join(', ')}.`),
+      aria && h('p', {}, 'Qualità dell\'aria: CAMS (Copernicus).'))
   ].filter(Boolean);
 }
