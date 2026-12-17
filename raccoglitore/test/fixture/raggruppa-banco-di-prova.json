@@ -1,5 +1,5 @@
 {
- "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 17/12/2026 (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
+ "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 17/12/2026 (con il Comune Riciclone del 17/12 pomeriggio, segnalato da Simone) (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
  "dubbi": [
   [
    "eb2254fd3d7d",
@@ -2426,7 +2426,7 @@
   },
   {
    "id": "5adeef85c057",
-   "storia": "comune-riciclone-legambiente-premia",
+   "storia": "comune-riciclone-legambiente",
    "titolo": "Aprilia è Comune Riciclone: Legambiente premia la città tra i sei grandi comuni più virtuosi del Lazio",
    "sottotitolo": "Con il 70,3% di raccolta differenziata certificata, Aprilia è l'unico comune sopra i 50 mila abitanti della provincia di Latina a ricevere il riconoscimento all'Ecoforum Lazio 2026",
    "link": "https://www.studio93.it/aprilia-e-comune-riciclone-legambiente-premia-la-citta-tra-i-sei-grandi-comuni-piu-virtuosi-del-lazio",
@@ -2456,6 +2456,50 @@
    "fonte": "Studio 93",
    "fonteId": "studio93",
    "categoria": "annunci"
+  },
+  {
+   "id": "5571a34172c5",
+   "storia": "comune-riciclone-legambiente",
+   "titolo": "DIFFERENZIATA: APRILIA PREMIATA TRA I SEI COMUNI PIÙ VIRTUOSI DEL LAZIO",
+   "sottotitolo": "Aprilia è Comune Riciclone: Legambiente premia la città tra i sei grandi comuni più virtuosi del Lazio Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune…",
+   "link": "https://latinatu.it/differenziata-aprilia-premiata-tra-i-sei-comuni-piu-virtuosi-del-lazio/",
+   "data": "2026-12-17T14:41:21.000Z",
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "ambiente"
+  },
+  {
+   "id": "20eb3b9499c5",
+   "storia": "comune-riciclone-legambiente",
+   "titolo": "Aprilia e la raccolta differenziata: dopo il record del 2019 la città perde oltre 5 punti, ma resta Comune Riciclone",
+   "sottotitolo": "Dopo il massimo storico del 2019, è stato un lento calo fino alla percentuale ufficiale del 2025. Nel confronto con il resto del territorio, Aprilia mantiene comunque un vantaggio…",
+   "link": "https://www.studio93.it/aprilia-e-la-raccolta-differenziata-dopo-il-record-del-2019-la-citta-perde-oltre-5-punti-ma-resta-comune-riciclone",
+   "data": "2026-12-17T15:38:16.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente"
+  },
+  {
+   "id": "326f1010c3d9",
+   "storia": "comune-riciclone-legambiente",
+   "titolo": "Aprilia, Legambiente premia la città tra i sei comuni più virtuosi del Lazio",
+   "sottotitolo": "Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune sopra i 50 mila abitanti della provincia di a ricevere il riconoscimento all’Ecoforum Lazio 2026…",
+   "link": "https://www.sferamagazine.it/aprilia/aprilia-legambiente-premia-la-citta-tra-i-sei-comuni-piu-virtuosi-del-lazio/",
+   "data": "2026-12-17T16:18:28.000Z",
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "ambiente"
+  },
+  {
+   "id": "7bcced4d56c3",
+   "storia": "comune-riciclone-legambiente",
+   "titolo": "Aprilia «Comune Riciclone» per Legambiente: 70,3% di raccolta differenziata",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSHpBLW15ajRucTZIbjhsc042TFVReGU0RlVHQzJTUTNYWlRhcnF0UGxNRXEzZlpFc0Nta2NVWXpMY0dEUE1KbmxJRDdXT1hZa3kxbkxhZ3dDM1hEOGZGWmRMNE1Ua0N5czVKQkxzXzZpblNjbGlzUUdRYjVNRFpWNlEtZWt6MXVfNnp2Q1lzTW5TcndNbC1ib29Mblk0dWpvWmJuM3Q3TmhSLVdpXzFhQUZ1aUl0Skx0SHVpUzlDbw?oc=5",
+   "data": "2026-12-17T16:30:00.000Z",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "ambiente"
   }
  ]
 }
