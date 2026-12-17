@@ -62,7 +62,7 @@ const VALORI = {
   sogliaContenuto: 0.4,
   luoghi: [],
   protagonista: { categorie: ['eventi'], nonPer: [], massimoTitoli: 3 },
-  indizi: { minimo: 2, minimoTesto: 3, ore: 24, paroleGeneriche: [], luoghiValgonoMezzo: true }
+  indizi: { minimo: 2, minimoTesto: 3, ore: 24, massimoStorieSettimana: 4, paroleGeneriche: [], luoghiValgonoMezzo: true }
 };
 
 /** Le regole del raggruppamento, da ranking.json → raggruppamento (con i valori normali per quelle che mancano). */
@@ -248,7 +248,8 @@ const toglidati = (a) => a._originale;
  * Un indizio è una parola che nei giorni vicini compare SOLO in queste due storie (es. "46enne" e "distributore",
  * "kartodromo" e "dissequestrato"). I nomi dei quartieri e dei paesi valgono mezzo indizio (molte notizie diverse
  * succedono nello stesso posto: il presepe e la panchina rossa di Carroceto). Le parole di 'indizi.paroleGeneriche'
- * non sono mai indizi. Serve anche: stessa categoria, uscite a meno di 'indizi.ore' ore, due testate diverse,
+ * non sono mai indizi, e nemmeno le parole nei titoli di più di 'indizi.massimoStorieSettimana' storie di tutto l'elenco
+ * (parole di tutti i giorni che mancano dall'elenco, es. "raccolta"). Serve anche: stessa categoria, uscite a meno di 'indizi.ore' ore, due testate diverse,
  * numeri dei titoli compatibili, e nessun blocco tra gli articoli. Si ripete finché si unisce qualcosa.
  */
 function unisciPerIndizi(storie, R) {
@@ -270,6 +271,9 @@ function unisciPerIndizi(storie, R) {
       numeri: new Set(arts.flatMap((a) => [...a._numeri]))
     }));
     const vicine = (x, y) => x.da - y.a <= finestra && y.da - x.a <= finestra;
+    // in quante storie di tutto l'elenco (di solito 7 giorni) compare ogni parola dei titoli
+    const frequenti = new Map();
+    for (const z of info) for (const w of z.parole) frequenti.set(w, (frequenti.get(w) ?? 0) + 1);
     const candidate = [];
     for (let i = 0; i < info.length; i++) for (let j = i + 1; j < info.length; j++) {
       const x = info[i], y = info[j];
@@ -283,6 +287,8 @@ function unisciPerIndizi(storie, R) {
         for (const w of x[campo]) {
           if (!y[campo].has(w)) continue;
           if (info.filter((z) => z[campo].has(w) && (vicine(z, x) || vicine(z, y))).length > 2) continue;
+          // parola "di tutti i giorni": nei titoli di troppe storie della settimana (es. "raccolta": differenziata, fondi, porta a porta)
+          if (ind.massimoStorieSettimana && (frequenti.get(w) ?? 0) > ind.massimoStorieSettimana) continue;
           n += ind.luoghiValgonoMezzo && luoghi.has(w) ? 0.5 : 1;
         }
         return n;
