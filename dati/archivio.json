@@ -1,6 +1,45 @@
 {
  "articoli": [
   {
+   "id": "20eb3b9499c5",
+   "titolo": "Aprilia e la raccolta differenziata: dopo il record del 2019 la città perde oltre 5 punti, ma resta Comune Riciclone",
+   "sottotitolo": "Dopo il massimo storico del 2019, è stato un lento calo fino alla percentuale ufficiale del 2025. Nel confronto con il resto del territorio, Aprilia mantiene comunque un vantaggio…",
+   "link": "https://www.studio93.it/aprilia-e-la-raccolta-differenziata-dopo-il-record-del-2019-la-citta-perde-oltre-5-punti-ma-resta-comune-riciclone",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/FlIjOUePXU2B7MxU0cjzpbkVV6sVQYmjtcYL0Ydz.png",
+   "data": "2026-12-17T15:38:16.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"differenziata\" nel titolo, \"riciclo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "6fa70ae42274",
+   "titolo": "Aprilia: moria di pesci nell’Acqua Buona, ipotesi inquinamento",
+   "sottotitolo": "Nel fosso alcuni agricoltori hanno visto una fitta schiuma trasportata dalla corrente nel corso d'acqua lasciando una scia di morte L'articolo Aprilia: moria di pesci nell’Acqua…",
+   "link": "https://www.latinanews.eu/aprilia-moria-di-pesci-nellacqua-buona-ipotesi-inquinamento/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/moria-pesci-corso-acqua-aprilia.jpeg",
+   "data": "2026-12-17T15:32:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "acqua",
+    "aprilia",
+    "buona"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"inquinamento\" nel titolo, \"acqua\" nel titolo, \"acqua\" nel sottotitolo, \"fosso\" nel sottotitolo (10 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "6424fc46d8c8",
    "titolo": "Gratta e Vinci, 600mila euro vinti in provincia di Latina: 500mila a Fondi e 100mila ad Aprilia",
    "sottotitolo": "",
