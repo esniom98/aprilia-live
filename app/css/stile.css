@@ -255,23 +255,32 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .freccia-min { color: #6CB8FF; font-weight: 800; }
 :root[data-tema="chiaro"] .freccia-max { color: #C2410C; }
 :root[data-tema="chiaro"] .freccia-min { color: #1D63B8; }
-.oggi-ore { display: flex; justify-content: space-between; text-align: center; gap: 2px; padding: 6px 10px; flex-direction: row; }
-.oggi-ore li { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: calc(14px * var(--scala-testo)); min-width: 0; }
+.oggi-ore { display: flex; text-align: center; gap: 2px; padding: 6px 10px; flex-direction: row; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.oggi-ore::-webkit-scrollbar { display: none; }
+.oggi-ore li { flex: 1 0 auto; min-width: calc(58px * var(--scala-testo)); display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: calc(14px * var(--scala-testo)); }
 .oggi-ore .oggi-pioggia { min-height: 1.2em; font-size: calc(11px * var(--scala-testo)); }
 .oggi-ico { font-size: calc(22px * var(--scala-testo)); line-height: 1.2; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .oggi-giorni { gap: 0; padding: 2px 12px; }
 .oggi-giorni li { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: calc(15px * var(--scala-testo)); border-top: 1px solid var(--linea); }
 .oggi-giorni li:first-child { border-top: 0; }
-.oggi-nome { width: 5.5em; font-weight: 700; }
+.oggi-nome { flex: none; width: 5.4em; font-weight: 700; }
+.oggi-giorni .oggi-ico { flex: none; }
+:root[data-testo="grande"] .oggi-barra, :root[data-testo="molto-grande"] .oggi-barra { display: none; }
+:root[data-testo="grande"] .oggi-nome, :root[data-testo="molto-grande"] .oggi-nome { flex: 1 1 auto; width: auto; min-width: 0; }
+:root[data-testo="grande"] .oggi-giorni .oggi-pioggia, :root[data-testo="molto-grande"] .oggi-giorni .oggi-pioggia { width: auto; min-width: 3.2em; }
+:root[data-testo="grande"] .oggi-giorni li, :root[data-testo="molto-grande"] .oggi-giorni li { gap: 6px; }
 .oggi-pioggia { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); white-space: nowrap; }
-.oggi-minmax { margin-left: auto; white-space: nowrap; }
+.oggi-min-col, .oggi-max-col { flex: none; width: 2.4em; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.oggi-min-col { color: var(--secondario); }
+.oggi-barra { position: relative; flex: 1 1 0; min-width: 40px; height: 6px; border-radius: 3px; background: rgba(127,140,170,.35); }
+.oggi-barra-riempi { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #6CB8FF, #FF9A4D); }
 .sezione-sole { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 10px; }
 .sole-orari { display: flex; gap: 10px; text-transform: none; letter-spacing: 0; font-size: calc(13px * var(--scala-testo)); font-weight: 700; color: var(--testo); white-space: nowrap; }
 .sole-voce { display: flex; align-items: center; gap: 3px; }
 .icona-sole { width: calc(20px * var(--scala-testo)); height: calc(20px * var(--scala-testo)); stroke-width: 2; }
 .icona-sole.alba { color: #FFB020; }
 .icona-sole.tramonto { color: #FF7A45; }
-.oggi-giorni .oggi-pioggia { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+.oggi-giorni .oggi-pioggia { display: flex; flex-direction: column; line-height: 1.1; flex: none; width: 3.6em; }
 .oggi-pioggia small { font-size: calc(11px * var(--scala-testo)); }
 .oggi-vento { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); white-space: nowrap; }
 .allerte-oggi { gap: 6px; }

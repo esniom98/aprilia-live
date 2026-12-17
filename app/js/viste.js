@@ -279,6 +279,8 @@ export function vistaOggi(ctx) {
   const dettagli = [m.adesso.percepita != null && `Percepita ${m.adesso.percepita}°`, m.adesso.vento != null && `Vento ${m.adesso.vento} km/h`, m.adesso.umidita != null && `Umidità ${m.adesso.umidita}%`].filter(Boolean).join(' · ');
   const giornoOggi = m.giorni.find((g) => g.data === oggi);
   const prossimi = m.giorni.filter((g) => g.data !== oggi);
+  const scalaMin = Math.min(...prossimi.map((g) => g.min));
+  const scala = Math.max(Math.max(...prossimi.map((g) => g.max)) - scalaMin, 1);
   const conPioggia = m.ore.some((o) => o.pioggia >= 30); // la riga della pioggia c'è solo se serve
   // barra fissa: "adesso" resta in alto mentre scorre il resto
   const barra = h('div', { class: 'farmacie-barra' },
@@ -307,9 +309,11 @@ export function vistaOggi(ctx) {
     prossimi.length > 0 && h('ul', { class: 'oggi-giorni scheda-oggi' }, ...prossimi.map((g) => h('li', { role: 'group', 'aria-label': `${nomeGiorno(g.data, oggi)}: ${descrizioneMeteo(g.codice).testo.toLowerCase()}${g.pioggia >= 30 ? `, pioggia ${g.pioggia} per cento${g.mm >= 1 ? `, circa ${Math.round(g.mm)} millimetri` : ''}` : ''}${g.ventoMax >= 30 ? `, vento fino a ${g.ventoMax} chilometri orari` : ''}, massima ${g.max}, minima ${g.min}` },
       h('span', { class: 'oggi-nome', 'aria-hidden': 'true' }, nomeGiorno(g.data, oggi)),
       h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(g.codice).simbolo),
-      h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, g.pioggia >= 30 && [`💧 ${g.pioggia}%`, g.mm >= 1 && h('small', {}, `${Math.round(g.mm)} mm`)]),
-      g.ventoMax >= 30 && h('span', { class: 'oggi-vento', 'aria-hidden': 'true' }, `💨 ${g.ventoMax}`),
-      h('span', { class: 'oggi-minmax', 'aria-hidden': 'true' }, h('strong', {}, `${g.max}°`), ' ', h('span', { class: 'nota' }, `${g.min}°`))))),
+      h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, g.pioggia >= 30 && [`💧${g.pioggia}%`, g.mm >= 1 && h('small', {}, `${Math.round(g.mm)} mm`)]),
+      // minima, barra da minima a massima (stessa scala per tutti i giorni) e massima: colonne di misura fissa, così i numeri stanno in fila
+      h('span', { class: 'oggi-min-col', 'aria-hidden': 'true' }, `${g.min}°`),
+      h('span', { class: 'oggi-barra', 'aria-hidden': 'true' }, h('span', { class: 'oggi-barra-riempi', style: `left:${((g.min - scalaMin) / scala) * 100}%;width:${Math.max(((g.max - g.min) / scala) * 100, 8)}%` })),
+      h('strong', { class: 'oggi-max-col', 'aria-hidden': 'true' }, `${g.max}°`)))),
     h('h2', { class: 'farmacie-sezione' }, 'Allerte meteo'),
     allerte,
     h('p', { class: 'nota' }, h('a', { href: 'https://open-meteo.com/', onclick: (e) => { e.preventDefault(); ctx.apri({ link: 'https://open-meteo.com/' }); } }, 'Open-Meteo.com'), ` (CC BY 4.0) · agg. ${oraAggiornamento(m.aggiornato)}`)

@@ -11,7 +11,7 @@ export function indirizzoMeteo() {
     latitude: String(LATITUDINE),
     longitude: String(LONGITUDINE),
     timezone: 'Europe/Rome',
-    forecast_days: '5',
+    forecast_days: '7',
     current: 'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day',
     hourly: 'temperature_2m,weather_code,precipitation_probability,is_day',
     daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,sunrise,sunset'
@@ -31,12 +31,12 @@ export function normalizzaMeteo(r, adesso = new Date()) {
   const gradi = intero(c?.temperature_2m);
   if (!c || gradi === null || numero(c.weather_code) === null || typeof c.time !== 'string') return null;
 
-  // prossime 5 fasce, ogni 2 ore, a partire dall'ora piena successiva a quella attuale
+  // prossime 12 fasce, ogni 2 ore (24 ore), a partire dall'ora piena successiva a quella attuale
   const ore = [];
   const h = r.hourly;
   if (h && Array.isArray(h.time)) {
     const dopo = h.time.findIndex((t) => t > c.time);
-    for (let i = dopo; i >= 0 && i < h.time.length && ore.length < 5; i += 2) {
+    for (let i = dopo; i >= 0 && i < h.time.length && ore.length < 12; i += 2) {
       const t = intero(h.temperature_2m?.[i]);
       const codice = numero(h.weather_code?.[i]);
       if (t === null || codice === null) continue;
@@ -47,7 +47,7 @@ export function normalizzaMeteo(r, adesso = new Date()) {
   const giorni = [];
   const d = r.daily;
   if (d && Array.isArray(d.time)) {
-    for (let i = 0; i < d.time.length && giorni.length < 5; i++) {
+    for (let i = 0; i < d.time.length && giorni.length < 7; i++) {
       const min = intero(d.temperature_2m_min?.[i]);
       const max = intero(d.temperature_2m_max?.[i]);
       const codice = numero(d.weather_code?.[i]);
