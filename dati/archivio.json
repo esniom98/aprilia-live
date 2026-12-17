@@ -12,10 +12,10 @@
    "fonteUrl": "https://www.latinaoggi.eu",
    "fonte": "Latina Oggi",
    "fonteId": "googlenews",
-   "categoria": "eventi",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: stesso nome: vinci con \"Aprilia - Lezioni al freddo anche alla \"Da Vinci\", i genitor\"; indizi deboli: \"fondi\" nel titolo (2 punti, nessuna parola forte)",
-   "originaleTentativi": 2
+   "categoria": "annunci",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"gratta e vinci\" nel titolo (6 punti)",
+   "originaleTentativi": 3
   },
   {
    "id": "5571a34172c5",
