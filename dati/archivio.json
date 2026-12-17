@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "fdf7615940e9",
+   "titolo": "PIOGGIA E TEMPORALI, ALLERTA METEO",
+   "sottotitolo": "Dalla tarda mattinata di venerdì 18 dicembre e per le successive 24-36 ore, si prevedono precipitazioni...",
+   "link": "https://www.aprilianews.it/info/pioggia-e-temporali-allerta-meteo/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2019/10/meteo-domenica-pioggia-e-temporali-595f640ac70444-2.jpg",
+   "data": "2026-12-17T20:22:34.000Z",
+   "sezioniSito": [
+    "info"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"meteo\" nel titolo (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "7ca681da6740",
    "titolo": "Aprilia Comune Riciclone: Legambiente premia la città tra i sei grandi comuni più virtuosi del Lazio",
    "sottotitolo": "Aprilja – Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune sopra i 50...",
