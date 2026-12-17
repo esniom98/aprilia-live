@@ -1,6 +1,46 @@
 {
  "articoli": [
   {
+   "id": "b8111ed54e83",
+   "titolo": "Aprilia, arrestata una 46enne per detenzione di stupefacenti ai fini di spaccio",
+   "sottotitolo": "Una 46enne è stata arrestata ad Aprilia dopo un controllo sulla Pontina e le perquisizioni dell’auto e della casa. Il giudice ha convalidato l’arresto e disposto l’obbligo di…",
+   "link": "https://www.telegolfo.com/aprilia-arrestata-46enne-detenzione-stupefacenti/",
+   "immagine": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-arrestata-una-46enne-per-detenzione-di-stupefacenti-ai-fini-di-spaccio-001.webp",
+   "data": "2026-12-17T12:06:45.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "carabinieri",
+    "procura della repubblica di latina",
+    "ss pontina",
+    "stupefacenti"
+   ],
+   "fonte": "Telegolfo",
+   "fonteId": "telegolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"spaccio\" nel titolo, \"arrest\" nel sottotitolo, \"perquisizion\" nel sottotitolo (24 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "5b76ce3565a9",
+   "titolo": "Aprilia, droga in auto e 11,500 euro in contanti, arrestata una donna di 46 anni",
+   "sottotitolo": "APRILIA – I Carabinieri del Reparto Territoriale di Aprilia hanno arrestato, per detenzione ai fini di spaccio di sostanze stupefacenti, una 46enne di origine spagnola, da tempo…",
+   "link": "https://www.radioluna.it/news/2026/12/aprilia-droga-in-auto-e-11500-euro-in-contanti-arrestata-una-donna-di-46-anni/",
+   "immagine": "https://www.radioluna.it/news/wp-content/uploads/2026/09/Bodema-1200x600-banner-Suzuki-Latina-Aprilia_AX.jpg",
+   "data": "2026-12-17T11:46:08.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Luna Notizie",
+   "fonteUrl": "https://www.radioluna.it",
+   "fonte": "Luna Notizie",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"droga\" nel titolo (8 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUkdzQzRqVWU0X2p5MXo1N3plMF84Y0Z3Wms3TUhwck1MQ192cDFhV0l0YzlmTWUtRVBTZjY3U0k2ZkQ5Q2hoR1JIVE5PRWRzOU1wWG1yaTBEbUo1X2JWQ3M2Z1pfcTB5Z01nQi00dlJ1bzdpNlJTQV9jSmZkYnVXdTNSRXpJOXp5bGljdktVS1cyUTRmeTc3OTlWVjVBNWduT0Rka1NnbzVnemI2LU5NYXNNTzFJNTg?oc=5",
+   "immagineVerificata": true
+  },
+  {
    "id": "315d47e22ed4",
    "titolo": "Aprilia, aveva droga e oltre 11mila euro: arrestata una 46enne",
    "sottotitolo": "I Carabinieri del Reparto Territoriale di Aprilia, nella tarda serata di lunedì scorso, hanno arrestato, per detenzione ai fini di spaccio di sostanze stupefacenti, una 46enne di…",
