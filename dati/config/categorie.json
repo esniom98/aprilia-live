@@ -271,7 +271,13 @@
         "bonifica",
         "forestali",
         "depuratore",
-        "riciclo"
+        "riciclo",
+        "cagnolin",
+        "gattin",
+        "canile",
+        "veterinar",
+        "animali abbandonati",
+        "animale abbandonato"
       ],
       "parole": [
         "ambiente",
@@ -289,6 +295,12 @@
         "smaltimento",
         "animali",
         "randagi",
+        "cane$",
+        "cani$",
+        "gatto$",
+        "gatti$",
+        "zampa",
+        "animale$",
         "isola ecologica",
         "aree protette",
         "area protetta"
