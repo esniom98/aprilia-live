@@ -58,11 +58,13 @@ function confrontatore(articoli, { sogliaSimilarita, raggruppaPerNome = {}, sogl
     && (!numeri(a).length || !numeri(b).length || numeri(a).some((d) => numeri(b).includes(d)));
   // nomi propri in comune: un nome di uno dei due titoli che compare in tutti e due
   const nomiComuni = (a, b) => [...new Set([...a._nomi, ...b._nomi])].filter((n) => a._tutte.has(n) && b._tutte.has(n));
+  const nomiDiversi = (a, b, sim = similarita(a._parole, b._parole), comuni = nomiComuni(a, b)) =>
+    sim < sogliaNomiDiversi && a._nomiInMezzo.size > 0 && b._nomiInMezzo.size > 0 && !comuni.length;
   const somiglianza = (a, b) => {
     const sim = similarita(a._parole, b._parole);
     const comuni = nomiComuni(a, b);
     // nomi diversi: tutti e due i titoli nominano qualcuno, ma non lo stesso → fatti diversi (salvo titoli quasi uguali)
-    if (sim < sogliaNomiDiversi && a._nomiInMezzo.size && b._nomiInMezzo.size && !comuni.length) return 0;
+    if (nomiDiversi(a, b, sim, comuni)) return 0;
     // stesso comunicato: sottotitoli con un lungo pezzo identico (e titoli con almeno una parola in comune)
     if (sim < sogliaSimilarita && sim > 0 && testoInComune(a._frasi, b._frasi)) return sogliaSimilarita;
     // stesso contenuto: molte parole rare in comune in titolo + sottotitolo, stessa categoria
@@ -76,12 +78,12 @@ function confrontatore(articoli, { sogliaSimilarita, raggruppaPerNome = {}, sogl
   // (es. "contro il Trastevere" e "contro la Cynthialbalonga": due partite diverse)
   const soloQui = (x, y) => [...x._nomiInMezzo].filter((n) => !y._testo.has(n));
   const nomiInConflitto = (a, b) => soloQui(a, b).length > 0 && soloQui(b, a).length > 0;
-  return { prepara, somiglianza, somiglianzaContenuto, nomiInConflitto };
+  return { prepara, somiglianza, somiglianzaContenuto, nomiDiversi, nomiInConflitto };
 }
 
 export function raggruppa(articoli, cfg) {
   const { sogliaSimilarita, finestraRaggruppamentoOre } = cfg;
-  const { prepara, somiglianza, nomiInConflitto } = confrontatore(articoli, cfg);
+  const { prepara, somiglianza, nomiDiversi, nomiInConflitto } = confrontatore(articoli, cfg);
   const ordinati = [...articoli].sort((a, b) => new Date(a.data) - new Date(b.data));
   const storie = [];
   const finestra = finestraRaggruppamentoOre * 3600e3;
@@ -105,7 +107,7 @@ export function raggruppa(articoli, cfg) {
       storie.push({ articoli: [art], ultimaData: t });
     }
   }
-  return unisciPerIndizi(storie, cfg, (a, b) => somiglianza(a, b) === 0 || nomiInConflitto(a, b));
+  return unisciPerIndizi(storie, cfg, (a, b) => nomiDiversi(a, b) || nomiInConflitto(a, b));
 }
 
 // ---- Seconda passata: indizi ----
@@ -141,16 +143,31 @@ const eta = (t) => new Set([...uniformaNumeri(t).matchAll(/\b(\d{1,3})enne\b/g)]
  * "contro il Trastevere" e "contro la Cynthialbalonga").
  */
 function unisciPerIndizi(storie, cfg, bloccata) {
+  if (!(cfg.indizi?.minimo ?? 2)) return storie;
+  // si ripete finché si unisce qualcosa: dopo un'unione le parole della storia unita contano una volta sola
+  // (es. Studio 93 entra nella storia della Pontina, e allora "46enne" torna un indizio per l'articolo di Telegolfo)
+  for (let giro = 0; giro < 5; giro++) {
+    const prima = storie.length;
+    storie = unaPassataIndizi(storie, cfg, bloccata);
+    if (storie.length === prima) break;
+  }
+  return storie;
+}
+
+function unaPassataIndizi(storie, cfg, bloccata) {
   const ind = cfg.indizi ?? {};
   const minimo = ind.minimo ?? 2;
-  if (!minimo || storie.length < 2) return storie;
+  const minimoTesto = ind.minimoTesto ?? 3;
+  if (storie.length < 2) return storie;
   const finestra = (ind.ore ?? 24) * 3600e3;
   const generiche = new Set([...parole((ind.paroleGeneriche ?? []).join(' '))]);
   const info = storie.map((s) => {
     const tempi = s.articoli.map((a) => new Date(a.data).getTime());
-    const parTitolo = new Set(s.articoli.flatMap((a) => [...parole(uniformaNumeri(a.titolo))]).filter((w) => (w.length >= 4 || /\d/.test(w)) && !generiche.has(w)));
+    const utili = (testo) => [...parole(uniformaNumeri(testo))].filter((w) => (w.length >= 4 || /\d/.test(w)) && !generiche.has(w));
     return {
-      s, da: Math.min(...tempi), a: Math.max(...tempi), parole: parTitolo,
+      s, da: Math.min(...tempi), a: Math.max(...tempi),
+      parole: new Set(s.articoli.flatMap((a) => utili(a.titolo))),
+      testo: new Set(s.articoli.flatMap((a) => utili(`${a.titolo ?? ''} ${pulisciSottotitolo(a.sottotitolo)}`))),
       categorie: new Set(s.articoli.map((a) => a.categoria).filter(Boolean)),
       fonti: new Set(s.articoli.map((a) => a.fonte ?? a.fonteId)),
       eta: new Set(s.articoli.flatMap((a) => [...eta(`${a.titolo ?? ''} ${pulisciSottotitolo(a.sottotitolo)}`)]))
@@ -165,10 +182,14 @@ function unisciPerIndizi(storie, cfg, bloccata) {
     if (![...x.categorie].some((c) => y.categorie.has(c))) continue;
     if (new Set([...x.fonti, ...y.fonti]).size < 2) continue;
     if (x.eta.size && y.eta.size && ![...x.eta].some((e) => y.eta.has(e))) continue;
-    const comuni = [...x.parole].filter((w) => y.parole.has(w));
-    if (comuni.length < minimo) continue;
-    const indizi = comuni.filter((w) => info.filter((z) => z.parole.has(w) && (vicine(z, x) || vicine(z, y))).length <= 2);
-    if (indizi.length < minimo) continue;
+    // indizi = parole in comune che nei giorni vicini usano solo queste due storie (nei titoli, o in titoli e sottotitoli)
+    const indizi = (campo) => [...x[campo]].filter((w) => y[campo].has(w)
+      && info.filter((z) => z[campo].has(w) && (vicine(z, x) || vicine(z, y))).length <= 2);
+    const neiTitoli = indizi('parole');
+    // basta: 'minimo' indizi nei titoli, oppure almeno 1 nei titoli e 'minimoTesto' contando anche i sottotitoli
+    // (es. "arrestata una 46enne per detenzione di stupefacenti": nel titolo solo "46enne", nel sottotitolo
+    // "Pontina", "perquisizioni", "detenzione", "stupefacenti" come negli altri articoli della storia)
+    if (neiTitoli.length < minimo && !(neiTitoli.length >= 1 && minimoTesto && indizi('testo').length >= minimoTesto)) continue;
     if (x.s.articoli.some((a) => y.s.articoli.some((b) => bloccata(a, b)))) continue;
     padre[radice(j)] = radice(i);
   }
