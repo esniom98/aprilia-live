@@ -560,16 +560,6 @@
 "categoria": "cronaca"
 },
 {
-"id": "c477960e4eaf",
-"titolo": "Avviso relativo alla attivazione del nuovo portale di gestione informatizzata dei procedimenti dello Sportello Unico Edilizia (SUE) e del Settore Urbanistica | Città di Aprilia",
-"sottotitolo": "",
-"link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWTBKWGhqX2pYeXZRSEFHS3Uyb1lkR3dXR0doWTM3U0ZSYV9tckljc0FvdUc3OHliQWtSdS1scVo1bHNEUnNQOFd3RUJKZWRKalRxNHd2MmNCWUw1alNZN3lmWnlPaW1YXzI4UVI1Y0RkRDFDbVFrYkZBOUp2UU5mcmU0NWdpUzE0QVRmWkhrakp4UUZoTG5BekxvQXdtSWxjRzM5TXRBNDVwVnA3OUtXWmQ3MW92dGdQajRaUkJB?oc=5",
-"data": "2026-12-14T11:26:00.000Z",
-"fonte": "Comune di Aprilia",
-"fonteId": "googlenews",
-"categoria": "annunci"
-},
-{
 "id": "5791689d5fad",
 "titolo": "Basket - Quarto successo consecutivo per Latina",
 "sottotitolo": "Piombino sconfitta in trasferta con il risultato finale di 69 a 77.",
@@ -798,26 +788,6 @@
 "fonte": "Studio 93",
 "fonteId": "studio93",
 "categoria": "eventi"
-},
-{
-"id": "54f837efe7b6",
-"titolo": "Fondi celebra l’Infiorata, Patrimonio Unesco",
-"sottotitolo": "La città ha partecipato all’Infiorata nazionale diffusa promossa da Ministero della Cultura, Ministero del Turismo e UNPLI in 13 regioni italiane, per celebrare l’iscrizione della…",
-"link": "https://www.studio93.it/fondi-celebra-linfiorata-patrimonio-unesco",
-"data": "2026-12-14T14:13:00.000Z",
-"fonte": "Studio 93",
-"fonteId": "studio93",
-"categoria": "cultura"
-},
-{
-"id": "03733596182c",
-"titolo": "Morte di Erica Carroccia, sit-in a Roma per chiedere giustizia",
-"sottotitolo": "Domani, martedì 15 dicembre, parenti e amici si riuniranno in un sit-in davanti alla Procura di piazzale Clodio per sollecitare l'inchiesta",
-"link": "https://www.studio93.it/morte-di-erica-carroccia-sit-in-a-roma-per-chiedere-giustizia",
-"data": "2026-12-14T14:15:09.000Z",
-"fonte": "Studio 93",
-"fonteId": "studio93",
-"categoria": "cronaca"
 },
 {
 "id": "fae8e6536500",
@@ -1920,6 +1890,16 @@
 "categoria": "cronaca"
 },
 {
+"id": "5074cc673ad4",
+"titolo": "Aliscafo si schianta contro uno scoglio e affonda: 7 feriti, uno grave",
+"sottotitolo": "PONZA – Un aliscafo, partito da Napoli e diretto verso il porto di Ponza, ha urtato...",
+"link": "https://www.aprilianews.it/cronaca/aliscafo-si-schianta-contro-uno-scoglio-e-affonda-7-feriti-uno-grave/",
+"data": "2026-12-17T06:03:23.000Z",
+"fonte": "Aprilia News",
+"fonteId": "aprilianews",
+"categoria": "cronaca"
+},
+{
 "id": "2e6be45a4e83",
 "titolo": "13 nuovi arbitri alla sezione AIA di APRILIA",
 "sottotitolo": "APRILIA – Nella giornata di ieri, martedì 15 dicembre, presso i locali sezionali, 13 aspiranti arbitri hanno...",
@@ -1990,6 +1970,16 @@
 "categoria": "cronaca"
 },
 {
+"id": "fd445052cc4b",
+"titolo": "Fermata in un distributore sulla Pontina: nello zaino due etti di hashish e 8mila euro in contanti",
+"sottotitolo": "La donna controllata durante un servizio di monitoraggio sulle strade. In casa aveva un etto di marijuana e altro denaro",
+"link": "https://www.latinatoday.it/cronaca/arresto-droga-denaro-aprilia-17-dicembre-2026.html",
+"data": "2026-12-17T09:39:00.000Z",
+"fonte": "LatinaToday",
+"fonteId": "latinatoday",
+"categoria": "cronaca"
+},
+{
 "id": "7ce9c68054bc",
 "titolo": "FERMATA IN AUTO, AVEVA OLTRE TRE ETTI TRA HASHISH E MARIJUANA: ARRESTATA 46ENNE AD APRILIA",
 "sottotitolo": "I Carabinieri del Reparto Territoriale di Aprilia, nella tarda serata di lunedì scorso, hanno arrestato, per detenzione ai fini di spaccio di sostanze stupefacenti, una 46enne di…",
@@ -1997,6 +1987,76 @@
 "data": "2026-12-17T09:43:18.000Z",
 "fonte": "LatinaTu",
 "fonteId": "latinatu",
+"categoria": "cronaca"
+},
+{
+"id": "8458fd18e60d",
+"titolo": "Aprilia, rifiuti: mastelli pieni da giorni in diverse zone della città.",
+"sottotitolo": "Salta la raccolta porta a porta di umido, indifferenziato e vetro: i residenti lamentano il disservizio a Progetto Ambiente.",
+"link": "https://www.studio93.it/aprilia-rifiuti-mastelli-pieni-da-giorni-in-diverse-zone-della-citta",
+"data": "2026-12-17T09:59:41.000Z",
+"fonte": "Studio 93",
+"fonteId": "studio93",
+"categoria": "ambiente"
+},
+{
+"id": "602796760bd1",
+"titolo": "Aprilia, Carabinieri fermano donna 46enne al distributore: nell’auto scoperti droga e molti soldi in contanti",
+"sottotitolo": "Una donna di 46 anni è stata arrestata dai Carabinieri ad Aprilia dopo essere stata trovata in possesso di 220 grammi di hashish, 120 grammi di marijuana e circa 11.500 euro in…",
+"link": "https://ilcaffe.tv/articolo/269189/aprilia-carabinieri-fermano-donna-46enne-al-distributore-nellauto-scoperti-droga-e-molti-soldi-in-contanti",
+"data": "2026-12-17T10:15:58.000Z",
+"fonte": "Il Caffè",
+"fonteId": "ilcaffe",
+"categoria": "cronaca"
+},
+{
+"id": "dc4e6a69afce",
+"titolo": "APRILIA: TROVATA CON HASHISH E 8 MILA EURO IN CONTANTI, ARRESTATA",
+"sottotitolo": "APRILIA – I Carabinieri del Reparto Territoriale di Aprilia, nella tarda serata di lunedì scorso, hanno...",
+"link": "https://www.aprilianews.it/cronaca/aprilia-trovata-con-hashish-e-8-mila-euro-in-contanti-arrestata/",
+"data": "2026-12-17T10:16:46.000Z",
+"fonte": "Aprilia News",
+"fonteId": "aprilianews",
+"categoria": "cronaca"
+},
+{
+"id": "7efa7b4f383e",
+"titolo": "Aprilia, arrestata una donna per spaccio: sequestrati hashish, marijuana e 11mila euro",
+"sottotitolo": "",
+"link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYnRhMTlaSTFLeDFyUmF4cXEtTmlHdEgtRnB6VkU1MmgwVkRvUmN2Y3dia0hOcjNvUnFmU2x0U2Vabnc3eEliSTlHQ0s5ejlsbmYwQXNja2hLYWQ1Q0RUb2lBVC1ZajdueUw1UmozTHI1aFVNZ0RCTTVQREUwTjNmWnhtdTZ2X3NrVjc1ck9NSHZ1T3kwWVZtdVQya1ZsdWNtTkwzbTU0aS1yY2oyR3J2cnFGQ1ZIeERGci1ld3JST3o4SE84VUtNemFtZw?oc=5",
+"data": "2026-12-17T10:30:00.000Z",
+"fonte": "Latina Oggi",
+"fonteId": "googlenews",
+"categoria": "cronaca"
+},
+{
+"id": "315d47e22ed4",
+"titolo": "Aprilia, aveva droga e oltre 11mila euro: arrestata una 46enne",
+"sottotitolo": "I Carabinieri del Reparto Territoriale di Aprilia, nella tarda serata di lunedì scorso, hanno arrestato, per detenzione ai fini di spaccio di sostanze stupefacenti, una 46enne di…",
+"link": "https://ilclandestinogiornale.radioroma.it/primo-piano/251037/aprilia-aveva-droga-e-oltre-11mila-euro-arrestata-una-46enne/",
+"data": "2026-12-17T10:57:29.000Z",
+"fonte": "Il Clandestino Giornale",
+"fonteId": "ilclandestino",
+"categoria": "cronaca"
+},
+{
+"id": "5b76ce3565a9",
+"titolo": "Aprilia, droga in auto e 11,500 euro in contanti, arrestata una donna di 46 anni",
+"sottotitolo": "APRILIA – I Carabinieri del Reparto Territoriale di Aprilia hanno arrestato, per detenzione ai fini di spaccio di sostanze stupefacenti, una 46enne di origine spagnola, da tempo…",
+"link": "https://www.radioluna.it/news/2026/12/aprilia-droga-in-auto-e-11500-euro-in-contanti-arrestata-una-donna-di-46-anni/",
+"data": "2026-12-17T11:46:08.000Z",
+"fonte": "Luna Notizie",
+"fonteId": "googlenews",
+"categoria": "cronaca"
+},
+{
+"id": "b8111ed54e83",
+"titolo": "Aprilia, arrestata una 46enne per detenzione di stupefacenti ai fini di spaccio",
+"sottotitolo": "Una 46enne è stata arrestata ad Aprilia dopo un controllo sulla Pontina e le perquisizioni dell’auto e della casa. Il giudice ha convalidato l’arresto e disposto l’obbligo di…",
+"link": "https://www.telegolfo.com/aprilia-arrestata-46enne-detenzione-stupefacenti/",
+"data": "2026-12-17T12:06:45.000Z",
+"fonte": "Telegolfo",
+"fonteId": "telegolfo",
 "categoria": "cronaca"
 }
 ]

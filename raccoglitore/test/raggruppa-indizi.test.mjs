@@ -1,5 +1,5 @@
 // Prove della seconda passata del raggruppamento ("indizi"), con le notizie VERE dal 13 al 17/12/2026
-// (fixture/raggruppa-13-17-dicembre.json, copiate da dati/archivio.json). Caso segnalato da Simone il 17/12:
+// (fixture/raggruppa-13-17-dicembre.json, copiate da dati/archivio.json fino alle 13 del 17/12). Caso segnalato da Simone il 17/12:
 // "troppo nervosa al distributore sulla Pontina: 46enne..." (Studio 93) era una storia a parte rispetto a
 // "Fermata sulla Pontina con hashish e 8mila euro, arrestata 46enne" (Mondoreale + 2 fonti), ma è lo stesso fatto.
 import test from 'node:test';
@@ -18,8 +18,15 @@ const storiaDi = (pezzo) => {
 };
 const insieme = (...pezzi) => new Set(pezzi.map(storiaDi)).size === 1;
 
-test('indizi: le 4 notizie sulla 46enne fermata sulla Pontina diventano una storia sola', () => {
+test('indizi: le notizie sulla 46enne fermata sulla Pontina diventano una storia sola', () => {
   assert.ok(insieme('troppo nervosa al distributore', 'Fermata sulla Pontina con hashish', 'arrestata pusher ad Aprilia', 'FERMATA IN AUTO, AVEVA OLTRE TRE ETTI'));
+});
+
+test('indizi: anche Telegolfo, con un titolo quasi senza parole in comune, entra nella storia della Pontina (17/12, 13:27)', () => {
+  // titolo: solo "46enne" e "spaccio" in comune; sottotitolo: "Pontina", "perquisizioni", "detenzione", "stupefacenti"
+  assert.ok(insieme('troppo nervosa al distributore', 'arrestata una 46enne per detenzione di stupefacenti', 'Fermata in un distributore sulla Pontina',
+    'droga in auto e 11,500 euro', 'aveva droga e oltre 11mila euro', 'TROVATA CON HASHISH E 8 MILA EURO', 'Carabinieri fermano donna 46enne al distributore',
+    'arrestata una donna per spaccio'));
 });
 
 test('indizi: altri fatti uguali con titoli diversi (kartodromo, maratona in piscina, arbitro Mariani)', () => {
@@ -35,7 +42,8 @@ test('indizi: notizie diverse con parole generiche in comune restano separate', 
   assert.ok(!insieme('Gestione impianti termici', 'Sportello Unico Edilizia'));
   // altre storie vicine nel tempo non si attaccano alla storia della Pontina
   const pontina = storiaDi('troppo nervosa al distributore');
-  assert.equal(new Set(pontina.articoli.map((a) => a.link)).size, 4);
+  assert.equal(new Set(pontina.articoli.map((a) => a.fonte)).size, 11);
+  assert.ok(pontina.articoli.every((a) => a.categoria === 'cronaca' && a.data >= '2026-12-17'));
 });
 
 test('indizi: con "minimo": 0 la regola è spenta (le due storie della Pontina restano separate)', () => {
