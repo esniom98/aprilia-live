@@ -11,6 +11,8 @@
 //  - per eventi e cultura basta anche lo stesso nome proprio raro (es. "Antonino" in tre articoli sullo stesso concerto),
 //    ma non per le notizie di scuola (parole in raggruppaPerNome.nonPer): la stessa scuola fa notizie diverse
 //    (es. la "Gramsci" premiata in tv e la "Gramsci" che apre la nuova sede)
+//  - seconda passata (indizi): due storie già fatte si uniscono se nei titoli hanno almeno 2 parole che in quei giorni
+//    usano solo loro (es. "46enne" e "droga" per la donna fermata sulla Pontina), vedi unisciPerIndizi
 import { parole, similarita, normalizza, trova, creaDizionario, nomiPropri, frasiTesto, testoInComune, pulisciSottotitolo, pesiParole, similaritaPesata, dettagli } from './testo.mjs';
 import { nomiRari } from './categorie.mjs';
 
@@ -70,12 +72,16 @@ function confrontatore(articoli, { sogliaSimilarita, raggruppaPerNome = {}, sogl
     return sim;
   };
   const somiglianzaContenuto = (a, b) => similaritaPesata(a._contenuto, b._contenuto, pesi);
-  return { prepara, somiglianza, somiglianzaContenuto };
+  // nomi in conflitto: ognuno dei due titoli nomina qualcuno o qualcosa che nell'altro articolo (titolo e sottotitolo) non c'è
+  // (es. "contro il Trastevere" e "contro la Cynthialbalonga": due partite diverse)
+  const soloQui = (x, y) => [...x._nomiInMezzo].filter((n) => !y._testo.has(n));
+  const nomiInConflitto = (a, b) => soloQui(a, b).length > 0 && soloQui(b, a).length > 0;
+  return { prepara, somiglianza, somiglianzaContenuto, nomiInConflitto };
 }
 
 export function raggruppa(articoli, cfg) {
   const { sogliaSimilarita, finestraRaggruppamentoOre } = cfg;
-  const { prepara, somiglianza } = confrontatore(articoli, cfg);
+  const { prepara, somiglianza, nomiInConflitto } = confrontatore(articoli, cfg);
   const ordinati = [...articoli].sort((a, b) => new Date(a.data) - new Date(b.data));
   const storie = [];
   const finestra = finestraRaggruppamentoOre * 3600e3;
@@ -99,7 +105,82 @@ export function raggruppa(articoli, cfg) {
       storie.push({ articoli: [art], ultimaData: t });
     }
   }
-  return storie;
+  return unisciPerIndizi(storie, cfg, (a, b) => somiglianza(a, b) === 0 || nomiInConflitto(a, b));
+}
+
+// ---- Seconda passata: indizi ----
+// Numeri scritti in lettere e età scritte in modi diversi diventano uguali: "46 anni" = "46enne", "undicimila" = "11mila",
+// "ventenne" = "20enne". Così due giornali che scrivono la stessa età o la stessa cifra in modo diverso hanno lo stesso indizio.
+const DECINE = { venti: 20, trenta: 30, quaranta: 40, cinquanta: 50, sessanta: 60, settanta: 70, ottanta: 80, novanta: 90 };
+const UNITA = { uno: 1, un: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9 };
+const PICCOLI = { dieci: 10, undici: 11, dodici: 12, tredici: 13, quattordici: 14, quindici: 15, sedici: 16, diciassette: 17, diciotto: 18, diciannove: 19, ...DECINE };
+function numeroInLettere(w) {
+  if (PICCOLI[w]) return PICCOLI[w];
+  if (UNITA[w] && w !== 'un') return UNITA[w];
+  for (const [d, v] of Object.entries(DECINE)) {
+    const radice = d.slice(0, -1); // "quarant" + "asei" / "otto"
+    for (const [u, vu] of Object.entries(UNITA)) if (w === radice + u || w === d + u) return v + vu;
+  }
+  return null;
+}
+export function uniformaNumeri(testo = '') {
+  return normalizza(testo)
+    .replace(/\b(\d{1,3}) anni\b/g, '$1enne')
+    .replace(/\b([a-z]+?)(enne|mila)\b/g, (x, n, fine) => { const v = numeroInLettere(n) ?? numeroInLettere(`${n}i`) ?? numeroInLettere(`${n}a`) ?? numeroInLettere(`${n}e`) ?? numeroInLettere(`${n}o`); return v ? `${v}${fine}` : x; });
+}
+const eta = (t) => new Set([...uniformaNumeri(t).matchAll(/\b(\d{1,3})enne\b/g)].map((m) => m[1]));
+
+/**
+ * Seconda passata: unisce due storie che i titoli non hanno messo insieme ma che hanno almeno 'indizi.minimo' INDIZI in comune.
+ * Un indizio è una parola dei titoli che in quei giorni compare SOLO in queste due storie (es. "46enne" e "Pontina",
+ * "kartodromo" e "dissequestrato"). Per contare quante storie usano una parola si usano le storie già fatte,
+ * così una notizia ripresa da 10 giornali conta una volta sola.
+ * Le parole di 'indizi.paroleGeneriche' (es. "grande successo", "nuovo portale") non sono mai indizi.
+ * Serve anche: stessa categoria, uscite a meno di 'indizi.ore' ore, almeno due testate diverse,
+ * età compatibili (46enne e 35enne = persone diverse), nessuna coppia di articoli con nomi diversi (le scuole dell'open day,
+ * "contro il Trastevere" e "contro la Cynthialbalonga").
+ */
+function unisciPerIndizi(storie, cfg, bloccata) {
+  const ind = cfg.indizi ?? {};
+  const minimo = ind.minimo ?? 2;
+  if (!minimo || storie.length < 2) return storie;
+  const finestra = (ind.ore ?? 24) * 3600e3;
+  const generiche = new Set([...parole((ind.paroleGeneriche ?? []).join(' '))]);
+  const info = storie.map((s) => {
+    const tempi = s.articoli.map((a) => new Date(a.data).getTime());
+    const parTitolo = new Set(s.articoli.flatMap((a) => [...parole(uniformaNumeri(a.titolo))]).filter((w) => (w.length >= 4 || /\d/.test(w)) && !generiche.has(w)));
+    return {
+      s, da: Math.min(...tempi), a: Math.max(...tempi), parole: parTitolo,
+      categorie: new Set(s.articoli.map((a) => a.categoria).filter(Boolean)),
+      fonti: new Set(s.articoli.map((a) => a.fonte ?? a.fonteId)),
+      eta: new Set(s.articoli.flatMap((a) => [...eta(`${a.titolo ?? ''} ${pulisciSottotitolo(a.sottotitolo)}`)]))
+    };
+  });
+  const vicine = (x, y) => x.da - y.a <= finestra && y.da - x.a <= finestra;
+  const padre = info.map((_, i) => i);
+  const radice = (i) => (padre[i] === i ? i : (padre[i] = radice(padre[i])));
+  for (let i = 0; i < info.length; i++) for (let j = i + 1; j < info.length; j++) {
+    const x = info[i], y = info[j];
+    if (radice(i) === radice(j) || !vicine(x, y)) continue;
+    if (![...x.categorie].some((c) => y.categorie.has(c))) continue;
+    if (new Set([...x.fonti, ...y.fonti]).size < 2) continue;
+    if (x.eta.size && y.eta.size && ![...x.eta].some((e) => y.eta.has(e))) continue;
+    const comuni = [...x.parole].filter((w) => y.parole.has(w));
+    if (comuni.length < minimo) continue;
+    const indizi = comuni.filter((w) => info.filter((z) => z.parole.has(w) && (vicine(z, x) || vicine(z, y))).length <= 2);
+    if (indizi.length < minimo) continue;
+    if (x.s.articoli.some((a) => y.s.articoli.some((b) => bloccata(a, b)))) continue;
+    padre[radice(j)] = radice(i);
+  }
+  const gruppi = new Map();
+  info.forEach((x, i) => {
+    const r = radice(i);
+    if (!gruppi.has(r)) gruppi.set(r, { articoli: [], ultimaData: 0 });
+    const g = gruppi.get(r);
+    g.articoli.push(...x.s.articoli);
+    g.ultimaData = Math.max(g.ultimaData, x.s.ultimaData);
+  });
+  return [...gruppi.values()];
 }
 
 /**
