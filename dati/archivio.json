@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "7a2fb48a0168",
+   "titolo": "Comune di Aprilia, nel 2026 perdite di acqua per 400mila €, come una fila di autobotti lunga 65 Km!",
+   "sottotitolo": "Nel 2026 il Comune di Aprilia dovrà sostenere una spesa per i consumi idrici quasi doppia rispetto allo stanziamento iniziale. È quanto emerge dagli atti amministrativi relativi…",
+   "link": "https://ilcaffe.tv/articolo/269161/comune-di-aprilia-nel-2026-perdite-di-acqua-per-400mila-e-come-una-fila-di-autobotti-lunga-65-km",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/03/Aprilia-acqua-1140x815.webp",
+   "data": "2026-12-17T08:48:45.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "politica",
+    "economia"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"comune di aprilia\" nel titolo, \"comune di aprilia\" nel sottotitolo, \"il comune\" nel sottotitolo (10 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "02089d875c66",
    "titolo": "Pontina bloccata verso Roma: incidente verso Roma e lavori a Casalazzara.",
    "sottotitolo": "Traffico rallentato in direzione Capitale in due punti distinti.",

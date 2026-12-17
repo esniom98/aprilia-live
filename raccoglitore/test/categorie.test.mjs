@@ -41,7 +41,7 @@ const CASI_REALI = [
   ['Acqua - Primo ciclo di lettura dei contatori del 2027 ad Anzio, Aprilia, Sezze e Terracina', '', 'https://www.studio93.it/acqua-contatori', 'annunci'],
   ['Acqualatina – INIZIA IL PRIMO CICLO DI LETTURA DEI CONTATORI PER IL 2027 ad APRILIA', 'Nei Comuni di Anzio, Aprilia, Fondi, Formia, Sezze e Terracina è in corso il primo ciclo di...', 'https://www.aprilianews.it/attualita/acqualatina-contatori/', 'annunci'],
   ['Acqua pubblica, il ruolo dei Comuni nell’assemblea di Aprilia', '', GN, 'politica'],
-  ['Experience Barber Shop! A Natale regala un’emozione', 'Il Natale è il momento perfetto per dedicare un pensiero speciale alle persone a cui vogliamo...', 'https://www.aprilianews.it/attualita/experience-barber-shop/', 'economia'],
+  ['Experience Barber Shop! A Natale regala un’emozione', 'Il Natale è il momento perfetto per dedicare un pensiero speciale alle persone a cui vogliamo...', 'https://www.aprilianews.it/attualita/experience-barber-shop/', 'annunci'],
   ['Aprilia, scarichi nel Fosso Carrocetello: controlli dei Forestali e sanzioni per uno stabilimento', 'I cattivi odori provenienti dal Fosso Carrocetello, nella zona di via F. Baracca ad Aprilia, hanno fatto scattare i controlli dei Carabinieri Forestali.', 'https://www.h24notizie.com/2026/12/11/aprilia-scarichi/', 'ambiente'],
   ['Aprilia - Lezioni al freddo anche alla "Da Vinci", i genitori: "Inviata diffida e chiesto sopralluogo alla Asl"', '"Non è possibile che, ancora oggi, siano i genitori a doversi attivare per cercare risposte"', 'https://www.studio93.it/aprilia-lezioni-al-freddo', 'eventi'],
   // casi che erano già giusti e devono restarlo
@@ -137,7 +137,15 @@ test('casi reali del controllo del 15/12 che finivano in Cronaca per difetto o p
     art('Latina - In Prefettura la talea dell\'Albero di Giovanni Falcone, consegnate 12 onorificenze', 'A seguire, nella Sala Cambellotti, sono stati consegnati i diplomi.')
   ];
   categorizzaTutti(articoli, categorie, { luoghi });
-  assert.deepEqual(articoli.slice(1).map((a) => a.categoria), ['sport', 'economia', 'cronaca', 'economia', 'annunci']);
+  assert.deepEqual(articoli.slice(1).map((a) => a.categoria), ['sport', 'cronaca', 'cronaca', 'cronaca', 'annunci']);
+  // dal 17/12 Economia e lavoro non c'è più: la conferenza sull'economia dei Castelli e la protesta degli agricoltori
+  // hanno solo parole deboli di Cronaca, quindi il controllo prima della pubblicazione le mette in Info utili come dubbie
+  for (const a of [articoli[2], articoli[4]]) {
+    assert.equal(a.categoriaCertezza, 'debole', a.titolo);
+    const c = controllaCategoria([a], a.categoria, categorie);
+    assert.equal(c.categoria, 'annunci', a.titolo);
+    assert.equal(c.dubbia, true, a.titolo);
+  }
   for (const a of [articoli[1], articoli[2]]) assert.doesNotMatch(a.categoriaMotivo, /stesso nome: (cisterna|castelli)/);
 });
 
@@ -433,4 +441,47 @@ test('controllo del 17 dicembre: kartodromo dissequestrato in Cronaca, panchina 
   assert.equal(spiegaCategoria(art('Violenza sulle donne, ad Aprilia una panchina rossa nel parco Carroceto', "L'iniziativa dell'ospedale Città di Aprilia"), categorie).categoria, 'eventi');
   // ma una violenza vera resta in Cronaca
   assert.equal(spiegaCategoria(art('Aprilia, violenza sulla compagna: arrestato dai carabinieri'), categorie).categoria, 'cronaca');
+});
+
+test('Economia e lavoro non c\'è più (17/12): lavoro in Cronaca, appalti e fondi in Politica, tasse, bandi, concorsi e negozi in Info utili', () => {
+  assert.equal(categorie.categorie.economia, undefined);
+  assert.ok(!categorie.ordine.includes('economia'));
+  for (const s of ['economia', 'lavoro', 'economia e lavoro', 'lavoro e economia']) {
+    assert.equal(categorie.traduzioneSezioniSito[s], undefined, s);
+    assert.ok(categorie.sezioniGeneriche.includes(s), s);
+  }
+  const casi = [
+    ['Aprilia, 40 licenziamenti alla Catalent: i sindacati proclamano lo sciopero', 'cronaca'],
+    ['Cassa integrazione per 120 lavoratori dello stabilimento di Aprilia', 'cronaca'],
+    ['Incidente sul lavoro in un\'azienda di via del Commercio: operaio ferito', 'cronaca'],
+    ['Caporalato nei campi di Aprilia: denunciato un imprenditore agricolo', 'cronaca'],
+    ['Vertenza Corden Pharma, presidio dei lavoratori davanti ai cancelli', 'cronaca'],
+    ['Nuova azienda ad Aprilia: 200 posti di lavoro', 'cronaca'],
+    ['Rapina in un negozio di via Nettunense, arrestato un 30enne', 'cronaca'],
+    ['Appalto della mensa: il Comune affida il servizio per tre anni', 'politica'],
+    ['Fondi Pnrr, il Comune di Aprilia ottiene 2 milioni per le strade', 'politica'],
+    ['Gara d\'appalto per il nuovo centro sportivo, la giunta approva', 'politica'],
+    ['Tasse comunali, il sindaco annuncia: nessun aumento', 'politica'],
+    ['Il Comune aumenta la TARI: protesta l\'opposizione in consiglio comunale', 'politica'],
+    ['TARI 2027, scadenza della prima rata il 31 gennaio', 'annunci'],
+    ['IMU, come pagare l\'acconto: le date', 'annunci'],
+    ['Bonus affitti, domande entro il 15 gennaio', 'annunci'],
+    ['Bando per i contributi alle associazioni sportive', 'annunci'],
+    ['Concorso al Comune di Aprilia: 10 posti di lavoro per istruttori', 'annunci'],
+    ['Offerte di lavoro ad Aprilia: le aziende che cercano personale', 'annunci'],
+    ['Saldi invernali ad Aprilia: quando iniziano e le regole per i negozi', 'annunci'],
+    ['Nuovo negozio in centro: sconti per l\'inaugurazione', 'annunci'],
+    ['Asl, il pronto soccorso al collasso: i sindacati chiedono più personale', 'annunci'],
+    ['Sciopero dei trasporti venerdì: a rischio bus Cotral e treni', 'viabilita'],
+    ['Sciopero della scuola lunedì: lezioni a rischio', 'eventi'],
+    ['Raccolta fondi per il canile di Aprilia', 'ambiente'],
+    ['Aggiudicato il derby, l\'Aprilia calcio vince 2-1', 'sport']
+  ];
+  for (const [titolo, attesa] of casi) {
+    const a = art(titolo);
+    const r = spiegaCategoria(a, categorie);
+    // la categoria che si vede nell'app, dopo il controllo prima della pubblicazione
+    const finale = controllaCategoria([{ ...a, categoria: r.categoria, categoriaCertezza: r.certezza }], r.categoria, categorie).categoria;
+    assert.equal(finale, attesa, `${titolo} (${r.motivo})`);
+  }
 });
