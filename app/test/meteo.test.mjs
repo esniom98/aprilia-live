@@ -64,3 +64,10 @@ test('UV, aria e direzione del vento', () => {
   assert.equal(direzioneVento(225).nome, 'Sud-Ovest');
   assert.equal(direzioneVento(null), null);
 });
+
+import { modelliUsati } from '../js/meteo.js';
+test('modelli usati: solo quelli noti, nel loro ordine', () => {
+  assert.deepEqual(modelliUsati({ modelli: ['icon_eu', 'sconosciuto', 'italia_meteo_arpae_icon_2i'] }), ['ICON-2I (ItaliaMeteo-Arpae)', 'ICON-EU (DWD)']);
+  assert.deepEqual(modelliUsati({}), []);
+  assert.deepEqual(modelliUsati(null), []);
+});

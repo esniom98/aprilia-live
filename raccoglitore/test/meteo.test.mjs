@@ -74,3 +74,37 @@ test('se il servizio dell\'aria non risponde il meteo si pubblica lo stesso', as
   assert.equal(m.aria, null);
   assert.equal(m.giorni.length, 5);
 });
+
+import { mediana, affinaConModelli, indirizzoModelli, MODELLI } from '../src/meteo.mjs';
+test('mediana: ignora i valori mancanti e non si fa tirare da un modello che sbaglia', () => {
+  assert.equal(mediana([14, 15, 52]), 15);
+  assert.equal(mediana([10, null, 12]), 11);
+  assert.equal(mediana([null, undefined]), null);
+});
+
+test('più modelli: gradi e millimetri diventano la mediana, ma servono almeno 2 modelli', () => {
+  const m = normalizzaMeteo(risposta, ADESSO);
+  const g0 = m.giorni[0].data, o0 = m.ore[0].ora;
+  const r = { hourly: { time: [o0], temperature_2m_icon_eu: [10], temperature_2m_ecmwf_ifs025: [12], temperature_2m_arpege_europe: [20] },
+    daily: { time: [g0], temperature_2m_max_icon_eu: [14], temperature_2m_max_ecmwf_ifs025: [16], temperature_2m_min_icon_eu: [6], temperature_2m_min_ecmwf_ifs025: [8],
+      precipitation_sum_icon_eu: [1], precipitation_sum_ecmwf_ifs025: [3], precipitation_sum_arpege_europe: [30] } };
+  const usati = affinaConModelli(m, r);
+  assert.equal(m.ore[0].temp, 12);
+  assert.equal(m.giorni[0].max, 15);
+  assert.equal(m.giorni[0].min, 7);
+  assert.equal(m.giorni[0].mm, 3);
+  assert.deepEqual(usati, ['icon_eu', 'ecmwf_ifs025', 'arpege_europe']);
+  // un solo modello: non si cambia niente
+  const m2 = normalizzaMeteo(risposta, ADESSO);
+  const prima = m2.giorni[0].max;
+  affinaConModelli(m2, { hourly: { time: [] }, daily: { time: [g0], temperature_2m_max_icon_eu: [40], temperature_2m_min_icon_eu: [30] } });
+  assert.equal(m2.giorni[0].max, prima);
+  assert.ok(indirizzoModelli().includes(`models=${MODELLI.join('%2C')}`));
+});
+
+test('se il confronto tra modelli non risponde il meteo si pubblica lo stesso', async () => {
+  const fetchFn = async (u) => (String(u).includes('models=') ? { ok: false, status: 500 } : { ok: true, json: async () => risposta });
+  const m = await scaricaMeteo({ fetchFn, adesso: ADESSO });
+  assert.deepEqual(m.modelli, []);
+  assert.equal(m.giorni.length, 5);
+});
