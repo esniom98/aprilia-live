@@ -1,0 +1,63 @@
+// Prove della seconda passata del raggruppamento ("indizi"), con le notizie VERE dal 13 al 17/12/2026
+// (fixture/raggruppa-13-17-dicembre.json, copiate da dati/archivio.json). Caso segnalato da Simone il 17/12:
+// "troppo nervosa al distributore sulla Pontina: 46enne..." (Studio 93) era una storia a parte rispetto a
+// "Fermata sulla Pontina con hashish e 8mila euro, arrestata 46enne" (Mondoreale + 2 fonti), ma è lo stesso fatto.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { raggruppa, uniformaNumeri } from '../src/raggruppa.mjs';
+
+const ranking = JSON.parse(await readFile(new URL('../../dati/config/ranking.json', import.meta.url), 'utf8'));
+const NOTIZIE = JSON.parse(await readFile(new URL('./fixture/raggruppa-13-17-dicembre.json', import.meta.url), 'utf8'));
+
+const storie = raggruppa(NOTIZIE, ranking);
+const storiaDi = (pezzo) => {
+  const s = storie.find((g) => g.articoli.some((a) => a.titolo.includes(pezzo)));
+  assert.ok(s, `manca "${pezzo}"`);
+  return s;
+};
+const insieme = (...pezzi) => new Set(pezzi.map(storiaDi)).size === 1;
+
+test('indizi: le 4 notizie sulla 46enne fermata sulla Pontina diventano una storia sola', () => {
+  assert.ok(insieme('troppo nervosa al distributore', 'Fermata sulla Pontina con hashish', 'arrestata pusher ad Aprilia', 'FERMATA IN AUTO, AVEVA OLTRE TRE ETTI'));
+});
+
+test('indizi: altri fatti uguali con titoli diversi (kartodromo, maratona in piscina, arbitro Mariani)', () => {
+  assert.ok(insieme('DISSEQUESTRATI I KARTODROMI TRA APRILIA', 'dissequestrato il kartodromo di Campo di Carne'));
+  assert.ok(insieme('Maratona di Capodanno in piscina', 'Sporting Village la Maratona di Capodanno'));
+  assert.ok(insieme('arbitra Mariani di Aprilia', 'designato l\'arbitro: un fischietto di Aprilia'));
+});
+
+test('indizi: notizie diverse con parole generiche in comune restano separate', () => {
+  // "Grande successo" in due feste diverse
+  assert.ok(!insieme('Grande successo per il Natale di Kite Schools', 'Grande successo ad Aprilia per “La festa della luce”'));
+  // due avvisi diversi del Comune ("portale", "gestione", "procedura")
+  assert.ok(!insieme('Gestione impianti termici', 'Sportello Unico Edilizia'));
+  // altre storie vicine nel tempo non si attaccano alla storia della Pontina
+  const pontina = storiaDi('troppo nervosa al distributore');
+  assert.equal(new Set(pontina.articoli.map((a) => a.link)).size, 4);
+});
+
+test('indizi: con "minimo": 0 la regola è spenta (le due storie della Pontina restano separate)', () => {
+  const spenta = raggruppa(NOTIZIE, { ...ranking, indizi: { ...ranking.indizi, minimo: 0 } });
+  const di = (pezzo) => spenta.find((g) => g.articoli.some((a) => a.titolo.includes(pezzo)));
+  assert.notEqual(di('troppo nervosa al distributore'), di('Fermata sulla Pontina con hashish'));
+});
+
+test('indizi: età diverse = persone diverse, anche con altri indizi in comune', () => {
+  const base = { categoria: 'cronaca', data: '2026-12-20T10:00:00Z' };
+  const lista = [
+    { ...base, titolo: 'Aprilia, fermata sulla Pontina con hashish: arrestata 46enne', sottotitolo: '', link: 'https://prova.test/1', fonte: 'A' },
+    { ...base, titolo: 'Pontina, hashish nel cruscotto: in manette una 31enne', sottotitolo: '', link: 'https://prova.test/2', fonte: 'B' }
+  ];
+  assert.equal(raggruppa(lista, ranking).length, 2);
+  // stessa età scritta in modo diverso: "46 anni" = "46enne"
+  lista[1].titolo = 'Pontina, hashish nel cruscotto: in manette una donna di 46 anni';
+  assert.equal(raggruppa(lista, ranking).length, 1);
+});
+
+test('numeri in lettere: "46 anni", "quarantaseienne", "undicimila" diventano come scritti in cifre', () => {
+  assert.equal(uniformaNumeri('Donna di 46 anni'), 'donna di 46enne');
+  assert.equal(uniformaNumeri('un quarantaseienne con undicimila euro'), 'un 46enne con 11mila euro');
+  assert.equal(uniformaNumeri('il ventenne, il trentaduenne e il diciottenne'), 'il 20enne il 32enne e il 18enne');
+});
