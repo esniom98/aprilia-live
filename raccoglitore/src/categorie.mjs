@@ -4,11 +4,15 @@
 //  2. la sezione nell'indirizzo dell'articolo (es. aprilianews.it/eventi/...)
 //  3. le parole chiave: "forti" (quasi sicure, es. "concerto", "arrestato") e normali (indizi deboli, es. "teatro", "natale")
 //     Il titolo pesa il doppio del sottotitolo. Ogni parola conta una volta sola per campo.
+//     Vince la frase più lunga: "polizia stradale" (Viabilità) spegne "polizia" (Cronaca); le "frasiNeutre"
+//     (es. "partita da") non valgono per nessuna categoria e spengono le parole che contengono.
 //  4. se gli indizi sono deboli o assenti: il "contesto", cioè le altre notizie degli stessi giorni sullo stesso
-//     argomento (titolo simile o stesso nome proprio, es. "Antonino") che hanno una categoria sicura.
-//     I nomi di città e paesi (Cisterna, Nettuno, Terracina...) non contano: due notizie dallo stesso comune
-//     non parlano per forza della stessa cosa.
-//  Cronaca e Politica (elenco richiedonoIndizioForte) sono sicure solo con una parola forte o la sezione del sito.
+//     argomento (titolo simile, o stesso nome proprio, es. "Antonino", più almeno un'altra parola in comune) che
+//     hanno una categoria sicura. Non contano come nomi: città e paesi (Cisterna, Nettuno...), parole chiave delle
+//     categorie ("Vinci" di "gratta e vinci", "Fondi") e la prima parola dopo un trattino ("Acqua - Primo ciclo").
+//  Cronaca e Politica (elenco richiedonoIndizioForte) sono sicure solo con una parola forte, la sezione del sito
+//  o almeno 2 parole deboli diverse senza indizi forti di altre categorie (pesi.deboliDiverse).
+//  Le misure su notizie vere: strumenti/misura-categorie.mjs (banco di prova test/fixture/categorie-banco-di-prova.json).
 //  Ogni categoria può avere frasi "escludi" che annullano le sue parole deboli (es. "comitato di quartiere").
 //  Ogni categoria può avere frasi "maiCon" che la tolgono del tutto, parole forti e sezioni del sito comprese
 //  (es. "lotteria" e "gratta e vinci" per Eventi e cultura: le lotterie vanno sempre in Info utili).
@@ -16,7 +20,7 @@
 // Tutte le parole e i pesi stanno in dati/config/categorie.json.
 import { normalizza, trova, parole, similarita, creaDizionario, nomiPropri } from './testo.mjs';
 
-const PESI_PREDEFINITI = { sezioneSito: 6, parteDiSezione: 4, indirizzo: 6, forte: 3, parola: 1, titolo: 2, sottotitolo: 1, sogliaSicura: 3, contesto: 4 };
+const PESI_PREDEFINITI = { sezioneSito: 6, parteDiSezione: 4, indirizzo: 6, forte: 3, parola: 1, titolo: 2, sottotitolo: 1, sogliaSicura: 3, contesto: 4, deboliDiverse: 0 };
 const GIORNO = 24 * 3600e3;
 
 /** Le parti dell'indirizzo che possono essere una sezione (tutte tranne l'ultima, che è il titolo dell'articolo). */
@@ -26,6 +30,25 @@ export function sezioniDaIndirizzo(link) {
     if (/(^|\.)google\./.test(u.hostname)) return [];
     return u.pathname.split('/').filter(Boolean).slice(0, -1).map((s) => decodeURIComponent(s).toLowerCase().replace(/[-_]+/g, ' ').trim());
   } catch { return []; }
+}
+
+/** Dove una frase compare nel testo normalizzato (con uno spazio prima e dopo): [inizio, fine) di ogni volta.
+ *  Stesse regole di trova(): senza $ la frase può essere l'inizio di una parola ("arrest" → fino alla fine di "arrestato"),
+ *  con $ deve essere la parola intera, con ^ deve essere all'inizio. */
+export function posizioni(testo, frase) {
+  const inizio = frase.startsWith('^');
+  const intera = frase.endsWith('$');
+  const f = normalizza(frase.slice(inizio ? 1 : 0, intera ? -1 : undefined));
+  if (!f) return [];
+  const out = [];
+  for (let i = testo.indexOf(` ${f}`); i >= 0; i = testo.indexOf(` ${f}`, i + 1)) {
+    if (inizio && i !== 0) break;
+    let e = i + 1 + f.length;
+    if (intera && testo[e] !== ' ') continue;
+    while (e < testo.length && testo[e] !== ' ') e++;
+    out.push([i + 1, e]);
+  }
+  return out;
 }
 
 /** Il calcolo vero e proprio: punti per ogni categoria e il perché. */
@@ -65,7 +88,10 @@ export function puntiCategorie(notizia, config) {
   for (const [id, s] of daParti) aggiungi(id, pesi.parteDiSezione, `parte della sezione "${s}"`, true);
   const daIndirizzo = new Set(sezioniDaIndirizzo(notizia.link).map((s) => traduzioneSezioniSito[s]).filter(Boolean));
   for (const id of daIndirizzo) aggiungi(id, pesi.indirizzo, 'sezione nell\'indirizzo', true);
-  // 3: parole chiave
+  // 3: parole chiave. Vince la frase più lunga: se una parola sta dentro una frase più lunga trovata nello stesso
+  //    punto (di qualsiasi categoria, o tra le "frasiNeutre"), conta solo la frase lunga. Così "polizia stradale"
+  //    (Viabilità) non vale anche "polizia" (Cronaca), "spettacolo viaggiante" non vale "spettacolo" (Eventi),
+  //    "partita da Aprilia" (neutra) non vale "partita" (Sport)
   const campi = [
     [` ${normalizza(notizia.titolo)} `, pesi.titolo, 'titolo'],
     [` ${normalizza(notizia.sottotitolo)} `, pesi.sottotitolo, 'sottotitolo']
@@ -73,16 +99,38 @@ export function puntiCategorie(notizia, config) {
   // frasi che escludono una categoria (es. "comitato di quartiere" per la Politica): se ci sono, per quella
   // categoria non valgono le parole deboli; valgono ancora le parole forti e le sezioni del sito
   const testoIntero = campi.map(([t]) => t).join(' ');
+  const escluse = new Map();
   for (const [id, cat] of Object.entries(categorie)) {
     const esclusa = (cat.escludi ?? []).find((f) => trova(testoIntero, f));
-    if (esclusa) (motivi[id] ??= []).push(`parole deboli escluse da "${esclusa.replace(/\$$/, '')}"`);
-    for (const [testo, pesoCampo, nomeCampo] of campi) {
-      for (const [lista, pesoParola, forte] of [[cat.forti ?? [], pesi.forte, true], [esclusa ? [] : cat.parole ?? [], pesi.parola, false]]) {
-        for (const parola of lista) {
-          if (trova(testo, parola)) aggiungi(id, pesoParola * pesoCampo, `"${parola.replace(/\$$/, '')}" nel ${nomeCampo}`, forte);
-        }
+    if (esclusa) {
+      escluse.set(id, esclusa);
+      (motivi[id] ??= []).push(`parole deboli escluse da "${esclusa.replace(/\$$/, '')}"`);
+    }
+  }
+  const deboli = {};
+  for (const [testo, pesoCampo, nomeCampo] of campi) {
+    const trovate = [];
+    for (const f of config.frasiNeutre ?? []) for (const [s, e] of posizioni(testo, f)) trovate.push({ s, e });
+    for (const [id, cat] of Object.entries(categorie)) {
+      for (const [lista, pesoParola, forte] of [[cat.forti ?? [], pesi.forte, true], [escluse.has(id) ? [] : cat.parole ?? [], pesi.parola, false]]) {
+        for (const parola of lista) for (const [s, e] of posizioni(testo, parola)) trovate.push({ s, e, id, parola, pesoParola, forte });
       }
     }
+    const contate = new Set();
+    for (const t of trovate) {
+      if (!t.id || contate.has(`${t.id}|${t.parola}`)) continue;
+      if (trovate.some((u) => u !== t && u.s <= t.s && u.e >= t.e && u.e - u.s > t.e - t.s)) continue;
+      contate.add(`${t.id}|${t.parola}`);
+      if (!t.forte) (deboli[t.id] ??= new Set()).add(t.parola);
+      aggiungi(t.id, t.pesoParola * pesoCampo, `"${t.parola.replace(/\$$/, '')}" nel ${nomeCampo}`, t.forte);
+    }
+  }
+  // più parole deboli diverse della stessa categoria valgono come un indizio sicuro (es. "tribunale" + "processo"
+  // per la Cronaca): un indizio solo può ingannare (il "comitato" di quartiere), due diversi molto meno.
+  // Solo se arrivano alla soglia e le altre categorie hanno meno della metà dei punti (indizi non mescolati)
+  for (const [id, set] of Object.entries(deboli)) {
+    if (!pesi.deboliDiverse || set.size < pesi.deboliDiverse || vietate.has(id) || !(punti[id] >= pesi.sogliaSicura)) continue;
+    if (Object.entries(punti).every(([altra, p]) => altra === id || p < punti[id] / 2)) sicure.add(id);
   }
   for (const [id, f] of vietate) (motivi[id] ??= []).push(`tolta da "${f}"`);
   return { punti, motivi, pesi, sicure, vietate: new Set(vietate.keys()) };
@@ -120,18 +168,42 @@ export function assegnaCategoria(notizia, config) {
  * Le notizie "vicine" per argomento: stesso fatto (titoli simili) o stesso nome proprio raro (es. "Antonino"),
  * entro `giorni` giorni. Serve sia alle categorie (contesto) sia al raggruppamento.
  */
-export function stessoArgomento(a, b, { dizionario, rari, luoghi, sogliaTitoli = 0.34 }) {
+export function stessoArgomento(a, b, { dizionario, rari, luoghi, chiave, sogliaTitoli = 0.34 }) {
   const sim = similarita(a._parole ?? parole(a.titolo), b._parole ?? parole(b.titolo));
   if (sim >= sogliaTitoli) return { perche: 'titolo simile', sim };
-  const nomiA = nomiPropri(a.titolo, dizionario);
-  const nomiB = nomiPropri(b.titolo, dizionario);
-  const tuttiA = new Set(normalizza(a.titolo).split(' '));
-  const tuttiB = new Set(normalizza(b.titolo).split(' '));
-  for (const n of new Set([...nomiA, ...nomiB])) {
-    if (luoghi?.has(n)) continue;
-    if (tuttiA.has(n) && tuttiB.has(n) && (!rari || rari.has(n))) return { perche: `stesso nome: ${n}`, sim };
+  // stesso nome proprio: deve essere davvero un nome (non la prima parola dopo un trattino o i due punti, che ha
+  // sempre la maiuscola, es. "Acqua - Primo ciclo"), non una parola chiave delle categorie (es. "Vinci" di
+  // "gratta e vinci", "Fondi") e non un luogo; e i due titoli devono avere almeno un'altra parola in comune
+  // (es. "Antonino" + "Natale"). Un nome da solo non basta: "Gratta e Vinci" e "scuola Da Vinci" non c'entrano.
+  const nomiA = nomiDelTitolo(a.titolo, dizionario);
+  const nomiB = nomiDelTitolo(b.titolo, dizionario);
+  for (const n of nomiA) {
+    if (!nomiB.has(n) || luoghi?.has(n) || chiave?.has(n) || (rari && !rari.has(n))) continue;
+    const pa = a._parole ?? parole(a.titolo);
+    const pb = b._parole ?? parole(b.titolo);
+    const radiceNome = [...parole(n)][0];
+    const altre = [...pa].filter((p) => p !== radiceNome && pb.has(p) && !/^\d/.test(p) && !luoghi?.has(p) && ![...(luoghi ?? [])].some((l) => l.startsWith(p)));
+    if (altre.length) return { perche: `stesso nome: ${n}, e "${altre[0]}"`, sim };
   }
   return null;
+}
+
+/** I nomi propri di un titolo, senza la prima parola dei pezzi dopo un trattino o i due punti ("Acqua - Primo ciclo", "Latina: Nuovo..."). */
+export function nomiDelTitolo(titolo, dizionario) {
+  const out = new Set();
+  String(titolo ?? '').split(/\s[–—\-|]\s|:\s|\|/).forEach((pezzo, i) => {
+    for (const n of nomiPropri(pezzo, dizionario, { soloInMezzo: i > 0 })) out.add(n);
+  });
+  return out;
+}
+
+/** Tutte le parole che compaiono nelle parole chiave delle categorie (e nelle frasi maiCon e neutre): non sono nomi propri. */
+export function paroleChiave(config) {
+  const out = new Set();
+  const metti = (f) => { for (const p of normalizza(String(f).replace(/^\^|\$$/g, '')).split(' ')) if (p.length >= 3) out.add(p); };
+  for (const cat of Object.values(config.categorie ?? {})) for (const l of ['forti', 'parole', 'maiCon', 'escludi']) (cat[l] ?? []).forEach(metti);
+  (config.frasiNeutre ?? []).forEach(metti);
+  return out;
 }
 
 /** Nomi propri che compaiono in pochi titoli (al massimo `massimo`): i nomi ricorrenti (es. il sindaco) non bastano a dire "stesso argomento". */
@@ -170,6 +242,7 @@ export function categorizzaTutti(articoli, config, { luoghi = [] } = {}) {
   const dizionario = creaDizionario(articoli);
   const rari = nomiRari(articoli, dizionario);
   const nomiLuogo = paroleDiLuogo(luoghi);
+  const chiave = paroleChiave(config);
   const sicuri = risultati.filter(({ r }) => r.certezza === 'sezione' || r.certezza === 'parole');
   for (const x of risultati) {
     const { a, r, vietate } = x;
@@ -180,7 +253,7 @@ export function categorizzaTutti(articoli, config, { luoghi = [] } = {}) {
     const esempi = {};
     for (const { a: b, r: rb } of sicuri) {
       if (b === a || Math.abs(new Date(b.data).getTime() - t) > 3 * GIORNO) continue;
-      const rel = stessoArgomento(a, b, { dizionario, rari, luoghi: nomiLuogo });
+      const rel = stessoArgomento(a, b, { dizionario, rari, luoghi: nomiLuogo, chiave });
       if (!rel || vietate.has(rb.categoria)) continue;
       voti[rb.categoria] = (voti[rb.categoria] ?? 0) + pesi.contesto;
       esempi[rb.categoria] ??= `${rel.perche} con "${b.titolo.slice(0, 60)}"`;

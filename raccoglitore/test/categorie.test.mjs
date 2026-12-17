@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { spiegaCategoria, categorizzaTutti, sezioniDaIndirizzo } from '../src/categorie.mjs';
+import { spiegaCategoria, categorizzaTutti, sezioniDaIndirizzo, puntiCategorie, stessoArgomento, paroleChiave } from '../src/categorie.mjs';
 import { raggruppa } from '../src/raggruppa.mjs';
 import { costruisciStorie, categoriaDellaStoria } from '../src/classifica.mjs';
 import { controllaCategoria, elencoDubbie, controlliDaGuardare } from '../src/coerenza.mjs';
@@ -18,7 +18,8 @@ const rilevanzaCfg = await leggi('rilevanza.json');
 // Banco di prova: tutte le notizie vere dall'11 al 15/12/2026 (83 articoli) più i casi segnalati dopo (88 dal 17/12 pomeriggio), con la categoria giusta controllata a mano
 // (campo "attesa"). Ogni modifica alle regole deve lasciarle tutte giuste. Per aggiungere un caso: copiarlo da
 // dati/archivio.json con titolo, sottotitolo, link, fonte, data, sezioniSito e la categoria giusta in "attesa".
-const VERIFICATE = JSON.parse(await readFile(new URL('./fixture/notizie-verificate.json', import.meta.url), 'utf8'));
+// le notizie vere dal 10 al 17/12 con la categoria giusta decisa a mano (banco di prova delle categorie, vedi categorie-banco-di-prova.test.mjs)
+const VERIFICATE = JSON.parse(await readFile(new URL('./fixture/categorie-banco-di-prova.json', import.meta.url), 'utf8')).articoli.map(({ ancheBene, ...a }) => a);
 const LUOGHI = [...(rilevanzaCfg.luogo?.citta ?? []), ...(rilevanzaCfg.luogo?.altriComuni ?? [])];
 
 let n = 0;
@@ -139,12 +140,13 @@ test('casi reali del controllo del 15/12 che finivano in Cronaca per difetto o p
   categorizzaTutti(articoli, categorie, { luoghi });
   assert.deepEqual(articoli.slice(1).map((a) => a.categoria), ['sport', 'cronaca', 'cronaca', 'cronaca', 'annunci']);
   // dal 17/12 Economia e lavoro non c'è più: la conferenza sull'economia dei Castelli e la protesta degli agricoltori
-  // hanno solo parole deboli di Cronaca, quindi il controllo prima della pubblicazione le mette in Info utili come dubbie
+  // hanno solo parole deboli di Cronaca, ma più di una e diverse (competitività + sistema produttivo + economia;
+  // protesta + agricoltori + agricoltura), senza indizi di altre categorie: dal 17/12 sera valgono come sicure
   for (const a of [articoli[2], articoli[4]]) {
-    assert.equal(a.categoriaCertezza, 'debole', a.titolo);
+    assert.equal(a.categoriaCertezza, 'parole', a.titolo);
     const c = controllaCategoria([a], a.categoria, categorie);
-    assert.equal(c.categoria, 'annunci', a.titolo);
-    assert.equal(c.dubbia, true, a.titolo);
+    assert.equal(c.categoria, 'cronaca', a.titolo);
+    assert.equal(c.dubbia, false, a.titolo);
   }
   for (const a of [articoli[1], articoli[2]]) assert.doesNotMatch(a.categoriaMotivo, /stesso nome: (cisterna|castelli)/);
 });
@@ -164,13 +166,51 @@ test('contesto: una notizia senza indizi prende la categoria delle notizie sullo
   const articoli = [
     art('Aprilia: Domani sera al teatro Europa il concerto di Natale di Antonino', '', 'https://www.aprilianews.it/eventi/antonino/'),
     art('Antonino canta il Natale al Teatro Europa di Aprilia', 'Il cantante salirà sul palco con la sua band.'),
-    art('Antonino da Aprilia a La Maddalena e in Puglia', '', GN, { data: '2026-12-15T08:14:52.000Z' }),
+    art('Antonino, a Natale da Aprilia a La Maddalena e in Puglia', '', GN, { data: '2026-12-15T08:14:52.000Z' }),
     art('Il sindaco incontra i commercianti di piazza Roma')
   ];
   categorizzaTutti(articoli, categorie);
   assert.equal(articoli[2].categoria, 'eventi');
   assert.equal(articoli[2].categoriaCertezza, 'contesto');
   assert.match(articoli[2].categoriaMotivo, /antonino/);
+});
+
+test('contesto più severo (17/12): un nome in comune da solo non basta, serve un\'altra parola in comune', () => {
+  // caso reale: il Gratta e Vinci era finito in Eventi e cultura per la parola "Vinci" della scuola "Da Vinci"
+  const senzaLotterie = structuredClone(categorie);
+  for (const c of Object.values(senzaLotterie.categorie)) {
+    for (const l of ['forti', 'parole']) c[l] = (c[l] ?? []).filter((p) => !/gratta|lotteri|vincit|vinci/.test(p));
+    delete c.maiCon;
+  }
+  const articoli = [
+    art('Aprilia – Scuola Da Vinci al freddo, i genitori degli studenti diffidano il Comune', '', 'https://www.aprilianews.it/eventi/da-vinci/'),
+    art('Gratta e Vinci, 600mila euro in provincia di Latina: 500mila a Fondi e 100mila ad Aprilia', '', GN),
+    // "Primo" dopo il trattino è solo la prima parola di una frase, non un nome
+    art('Acqua - Primo ciclo di lettura dei contatori ad Aprilia', '', 'https://www.aprilianews.it/avvisi/contatori/'),
+    art('Primo Maggio a Roma: al via le iscrizioni per i nuovi artisti', '', GN)
+  ];
+  categorizzaTutti(articoli, senzaLotterie);
+  assert.notEqual(articoli[1].categoriaCertezza, 'contesto', articoli[1].categoriaMotivo);
+  assert.notEqual(articoli[1].categoria, 'eventi');
+  assert.notEqual(articoli[3].categoriaCertezza, 'contesto', articoli[3].categoriaMotivo);
+  // "Vinci" è anche una parola chiave (gratta e vinci): non vale mai come nome proprio
+  assert.equal(stessoArgomento(articoli[0], articoli[1], { dizionario: creaDizionario(articoli), chiave: paroleChiave(categorie) }), null);
+});
+
+test('la frase più lunga vince: "polizia stradale", "spettacolo viaggiante", "partita da", "consiglio" non ingannano', () => {
+  const casi = [
+    ['Autovelox mobili, le postazioni attive sulle strade del Lazio', 'La Polizia Stradale ha diffuso il calendario delle postazioni', 'viabilita'],
+    ['Avviso agli operatori dello spettacolo viaggiante e dei circhi equestri', 'Approvazione del regolamento dello spettacolo viaggiante', 'annunci'],
+    ['Inchiesta kartodromi partita da Aprilia: dissequestrata la pista di Ferrara', '', 'cronaca'],
+    ['Provincia – Il Consiglio approva il bilancio di previsione', '', 'politica'],
+    ['Il presidente della Pro Loco presenta il calendario', '', 'annunci']
+  ];
+  for (const [t, s, attesa] of casi) assert.equal(spiegaCategoria(art(t, s, GN), categorie).categoria, attesa, t);
+  // parole trappola: la radice non prende più parole che non c'entrano
+  for (const [t, non] of [['Ricettazione di auto rubate', 'annunci'], ['Il presidente del Consiglio comunale', 'eventi'], ['Nuova bottega in centro', 'cronaca'],
+    ['Negoziati con i sindacati per lo stabilimento', 'annunci'], ['Acqualatina, nuove tariffe', 'ambiente'], ['Mostrato il nuovo progetto', 'eventi']]) {
+    assert.ok(!puntiCategorie(art(t, '', GN), categorie).punti[non], `${t}: non deve dare punti a ${non}`);
+  }
 });
 
 test('un articolo in archivio con una categoria che non esiste più (es. "varie") prende quella di oggi', () => {
@@ -373,16 +413,7 @@ test('controllo prima della pubblicazione: indizi deboli di più fonti insieme b
   assert.equal(storie[0].categoriaDubbia, undefined);
 });
 
-// ---- Banco di prova con le notizie vere controllate a mano ----
-test('banco di prova: tutte le notizie vere dall\'11 al 15/12 vanno nella categoria giusta', () => {
-  const articoli = categorizzaTutti(VERIFICATE.map(({ attesa, ...a }) => ({ ...a })), categorie, { luoghi: LUOGHI });
-  const sbagliate = articoli.filter((a, i) => a.categoria !== VERIFICATE[i].attesa)
-    .map((a) => `${a.titolo} → ${a.categoria} (attesa ${VERIFICATE.find((v) => v.id === a.id).attesa}; ${a.categoriaMotivo})`);
-  assert.deepEqual(sbagliate, []);
-  // e nessuna storia viene giudicata dubbia dal controllo prima della pubblicazione
-  const storie = costruisciStorie(articoli, { notizie: {} }, ranking, Date.parse('2026-12-15T18:00:00Z'), rilevanzaCfg, categorie);
-  assert.deepEqual(elencoDubbie(storie), []);
-});
+// Il banco di prova con le notizie vere controllate a mano è in categorie-banco-di-prova.test.mjs
 
 test('Cronaca e Politica: con le sole parole deboli la categoria non è mai sicura', () => {
   // "assemblea" e "delegazione" sono indizi deboli della Politica: 3 punti, ma nessuna parola forte
