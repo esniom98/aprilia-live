@@ -1,8 +1,8 @@
 {
   "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
-  "versione": "0.1.41",
+  "versione": "0.1.42",
   "obbligatoria": false,
   "titolo": "Nuova versione disponibile",
-  "messaggio": "Novità: la pagina Meteo ha lo stile delle Farmacie, con alba e tramonto, pioggia in millimetri e vento. Il tasto Meteo in Home è più chiaro.",
+  "messaggio": "Novità nelle Farmacie: la farmacia di turno è più chiara, con quella della notte, quella di giorno e quella di domani.",
   "apk": null
 }
