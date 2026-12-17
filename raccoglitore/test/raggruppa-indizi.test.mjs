@@ -69,3 +69,27 @@ test('numeri in lettere: "46 anni", "quarantaseienne", "undicimila" diventano co
   assert.equal(uniformaNumeri('un quarantaseienne con undicimila euro'), 'un 46enne con 11mila euro');
   assert.equal(uniformaNumeri('il ventenne, il trentaduenne e il diciottenne'), 'il 20enne il 32enne e il 18enne');
 });
+
+// Caso segnalato da Simone il 17/12 alle 15:14: la storia della 46enne era sparita da Cronaca perché si era unita ai
+// "Controlli a tappeto dei carabinieri" del 15-16/12 (+12 fonti). Indizi trovati: "fermati 107 soggetti" / "fermata sulla
+// Pontina" più 3 parole dei sottotitoli ("strada", "possesso"). Notizie vere dell'archivio del 17/12 alle 14:54.
+test('indizi: i controlli dei Carabinieri (107 persone, 91 veicoli) non si uniscono alla 46enne fermata sulla Pontina', async () => {
+  const dopo = JSON.parse(await readFile(new URL('./fixture/raggruppa-17-dicembre-pomeriggio.json', import.meta.url), 'utf8'));
+  const st = raggruppa(dopo, ranking);
+  const di = (pezzo) => st.find((g) => g.articoli.some((a) => a.titolo.includes(pezzo)));
+  assert.notEqual(di('Controlli a tappeto dei carabinieri'), di('Fermata sulla Pontina con hashish'));
+  assert.equal(di('Controlli a tappeto dei carabinieri').articoli.length, 7);
+  const pontina = di('Fermata sulla Pontina con hashish');
+  assert.equal(pontina, di('troppo nervosa al distributore'));
+  assert.equal(pontina, di('arrestata una 46enne per detenzione di stupefacenti'));
+  assert.equal(pontina.articoli.length, 13);
+});
+
+test('indizi: numeri tutti diversi nei titoli = fatti diversi', () => {
+  const base = { categoria: 'cronaca', data: '2026-12-20T10:00:00Z', sottotitolo: '' };
+  const lista = [
+    { ...base, titolo: 'Aprilia, controlli straordinari: fermati 107 soggetti e 91 veicoli sulla Pontina', link: 'https://prova.test/1', fonte: 'A' },
+    { ...base, titolo: 'Fermata sulla Pontina con hashish e 8mila euro', link: 'https://prova.test/2', fonte: 'B' }
+  ];
+  assert.equal(raggruppa(lista, ranking).length, 2);
+});

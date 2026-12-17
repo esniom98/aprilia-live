@@ -131,6 +131,8 @@ export function uniformaNumeri(testo = '') {
     .replace(/\b([a-z]+?)(enne|mila)\b/g, (x, n, fine) => { const v = numeroInLettere(n) ?? numeroInLettere(`${n}i`) ?? numeroInLettere(`${n}a`) ?? numeroInLettere(`${n}e`) ?? numeroInLettere(`${n}o`); return v ? `${v}${fine}` : x; });
 }
 const eta = (t) => new Set([...uniformaNumeri(t).matchAll(/\b(\d{1,3})enne\b/g)].map((m) => m[1]));
+// numeri nei titoli ("107", "24", "8mila", "46enne"): se due storie ne hanno e nessuno è in comune, sono fatti diversi
+const numeri = (t) => [...uniformaNumeri(t).split(' ')].filter((w) => /\d/.test(w));
 
 /**
  * Seconda passata: unisce due storie che i titoli non hanno messo insieme ma che hanno almeno 'indizi.minimo' INDIZI in comune.
@@ -139,7 +141,8 @@ const eta = (t) => new Set([...uniformaNumeri(t).matchAll(/\b(\d{1,3})enne\b/g)]
  * così una notizia ripresa da 10 giornali conta una volta sola.
  * Le parole di 'indizi.paroleGeneriche' (es. "grande successo", "nuovo portale") non sono mai indizi.
  * Serve anche: stessa categoria, uscite a meno di 'indizi.ore' ore, almeno due testate diverse,
- * età compatibili (46enne e 35enne = persone diverse), nessuna coppia di articoli con nomi diversi (le scuole dell'open day,
+ * età compatibili (46enne e 35enne = persone diverse), almeno un numero in comune nei titoli se tutte e due ne hanno
+ * (107 e 91 contro 8mila e 46enne = fatti diversi), nessuna coppia di articoli con nomi diversi (le scuole dell'open day,
  * "contro il Trastevere" e "contro la Cynthialbalonga").
  */
 function unisciPerIndizi(storie, cfg, bloccata) {
@@ -170,7 +173,8 @@ function unaPassataIndizi(storie, cfg, bloccata) {
       testo: new Set(s.articoli.flatMap((a) => utili(`${a.titolo ?? ''} ${pulisciSottotitolo(a.sottotitolo)}`))),
       categorie: new Set(s.articoli.map((a) => a.categoria).filter(Boolean)),
       fonti: new Set(s.articoli.map((a) => a.fonte ?? a.fonteId)),
-      eta: new Set(s.articoli.flatMap((a) => [...eta(`${a.titolo ?? ''} ${pulisciSottotitolo(a.sottotitolo)}`)]))
+      eta: new Set(s.articoli.flatMap((a) => [...eta(`${a.titolo ?? ''} ${pulisciSottotitolo(a.sottotitolo)}`)])),
+      numeri: new Set(s.articoli.flatMap((a) => numeri(a.titolo ?? '')))
     };
   });
   const vicine = (x, y) => x.da - y.a <= finestra && y.da - x.a <= finestra;
@@ -182,6 +186,9 @@ function unaPassataIndizi(storie, cfg, bloccata) {
     if (![...x.categorie].some((c) => y.categorie.has(c))) continue;
     if (new Set([...x.fonti, ...y.fonti]).size < 2) continue;
     if (x.eta.size && y.eta.size && ![...x.eta].some((e) => y.eta.has(e))) continue;
+    // es. "fermati 107 soggetti e 91 veicoli" (controlli dei Carabinieri) e "fermata sulla Pontina con 8mila euro, 46enne":
+    // tutte e due con numeri nel titolo, nessuno uguale = fatti diversi (il 17/12 si erano uniti per "fermat" + parole dei sottotitoli)
+    if (x.numeri.size && y.numeri.size && ![...x.numeri].some((n) => y.numeri.has(n))) continue;
     // indizi = parole in comune che nei giorni vicini usano solo queste due storie (nei titoli, o in titoli e sottotitoli)
     const indizi = (campo) => [...x[campo]].filter((w) => y[campo].has(w)
       && info.filter((z) => z[campo].has(w) && (vicine(z, x) || vicine(z, y))).length <= 2);
