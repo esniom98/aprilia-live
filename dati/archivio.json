@@ -15,7 +15,8 @@
    "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"meteo\" nel titolo (6 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineControlli": 1
   },
   {
    "id": "7ca681da6740",
