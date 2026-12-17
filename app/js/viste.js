@@ -263,6 +263,39 @@ const LINK_ALLERTE = [
 
 const senzaZero = (hhmm) => String(hhmm).replace(/^0/, '');
 
+// Finestra dal basso con i dettagli di un giorno (si apre toccando la riga in "Prossimi giorni").
+const dataLunga = (data) => new Date(`${data}T12:00:00Z`).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+function apriDettaglioGiorno(g, oggi, ctx) {
+  chiudiFoglio();
+  const nome = nomeGiorno(g.data, oggi);
+  const { testo, simbolo } = descrizioneMeteo(g.codice);
+  const uv = livelloUv(g.uv);
+  const righe = [
+    g.pioggia != null && ['Pioggia', g.pioggia >= 30 ? `${g.pioggia}%${g.mm >= 1 ? ` · ${Math.round(g.mm)} mm` : ''}` : 'poco probabile'],
+    g.ventoMax != null && ['Vento massimo', `${g.ventoMax} km/h`],
+    uv && ['Raggi UV (massimo)', `${String(g.uv).replace('.', ',')} · ${uv.testo}`],
+    g.alba && g.tramonto && ['Alba e tramonto', `${senzaZero(g.alba)} · ${senzaZero(g.tramonto)}`]
+  ].filter(Boolean);
+  const fasce = (g.ore ?? []);
+  foglio = h('div', { class: 'velo-foglio', onclick: (e) => { if (e.target === e.currentTarget) chiudiFoglio(); } },
+    h('div', { class: 'foglio', role: 'dialog', 'aria-label': `Dettagli di ${nome.toLowerCase()} ${dataLunga(g.data)}` },
+      h('div', { class: 'foglio-testa' }, h('strong', {}, `${nome} ${dataLunga(g.data)}`), h('button', { type: 'button', class: 'foglio-chiudi', 'aria-label': 'Chiudi', onclick: () => chiudiFoglio() }, '✕')),
+      h('div', { class: 'foglio-elenco' },
+        h('div', { class: 'giorno-sintesi', 'aria-label': `${testo}, massima ${g.max}, minima ${g.min}` },
+          h('span', { class: 'oggi-simbolo', 'aria-hidden': 'true' }, simbolo),
+          h('strong', { class: 'giorno-testo', 'aria-hidden': 'true' }, testo),
+          h('span', { class: 'oggi-oggi', 'aria-hidden': 'true' },
+            h('span', { class: 'oggi-max' }, h('span', { class: 'freccia-max' }, '↑'), `${g.max}°`),
+            h('span', { class: 'oggi-min' }, h('span', { class: 'freccia-min' }, '↓'), `${g.min}°`))),
+        fasce.length > 0 && h('ul', { class: 'oggi-ore giorno-ore' }, ...fasce.map((o) => h('li', { role: 'group', 'aria-label': `Alle ${oraDi(`T${o.ora}`)}: ${o.temp} gradi, ${descrizioneMeteo(o.codice, o.giorno).testo.toLowerCase()}${o.pioggia >= 30 ? `, pioggia ${o.pioggia} per cento` : ''}` },
+          h('span', { class: 'nota', 'aria-hidden': 'true' }, o.ora),
+          h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(o.codice, o.giorno).simbolo),
+          h('strong', { 'aria-hidden': 'true' }, `${o.temp}°`),
+          o.pioggia >= 30 && h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, `💧${o.pioggia}%`)))),
+        righe.length > 0 && h('dl', { class: 'giorno-dettagli' }, ...righe.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])))));
+  document.getElementById('app').append(foglio);
+}
+
 export function vistaOggi(ctx) {
   const m = ctx.meteo;
   const valido = meteoValido(m);
@@ -318,14 +351,15 @@ export function vistaOggi(ctx) {
       h('strong', { 'aria-hidden': 'true' }, `${o.temp}°`),
       o.pioggia >= 30 && h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, `💧${o.pioggia}%`)))),
     prossimi.length > 0 && h('h2', { class: 'farmacie-sezione sezione-sole' }, h('span', {}, 'Prossimi giorni'), h('span', { class: 'sole-orari aggiornato' }, `Aggiornato alle ${oraAggiornamento(m.aggiornato)}`)),
-    prossimi.length > 0 && h('ul', { class: 'oggi-giorni scheda-oggi' }, ...prossimi.map((g) => h('li', { role: 'group', 'aria-label': `${nomeGiorno(g.data, oggi)}: ${descrizioneMeteo(g.codice).testo.toLowerCase()}${g.pioggia >= 30 ? `, pioggia ${g.pioggia} per cento${g.mm >= 1 ? `, circa ${Math.round(g.mm)} millimetri` : ''}` : ''}${g.ventoMax >= 30 ? `, vento fino a ${g.ventoMax} chilometri orari` : ''}, massima ${g.max}, minima ${g.min}` },
+    prossimi.length > 0 && h('ul', { class: 'oggi-giorni scheda-oggi' }, ...prossimi.map((g) => h('li', { role: 'button', tabindex: '0', class: 'giorno-riga', onclick: () => apriDettaglioGiorno(g, oggi, ctx), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apriDettaglioGiorno(g, oggi, ctx); } }, 'aria-label': `${nomeGiorno(g.data, oggi)}: ${descrizioneMeteo(g.codice).testo.toLowerCase()}${g.pioggia >= 30 ? `, pioggia ${g.pioggia} per cento${g.mm >= 1 ? `, circa ${Math.round(g.mm)} millimetri` : ''}` : ''}${g.ventoMax >= 30 ? `, vento fino a ${g.ventoMax} chilometri orari` : ''}, massima ${g.max}, minima ${g.min}. Tocca per i dettagli` },
       h('span', { class: 'oggi-nome', 'aria-hidden': 'true' }, nomeGiorno(g.data, oggi)),
       h('span', { class: 'oggi-ico', 'aria-hidden': 'true' }, descrizioneMeteo(g.codice).simbolo),
       h('span', { class: 'oggi-pioggia', 'aria-hidden': 'true' }, g.pioggia >= 30 && [`💧${g.pioggia}%`, g.mm >= 1 && h('small', {}, `${Math.round(g.mm)} mm`)]),
       // minima, barra da minima a massima (stessa scala per tutti i giorni) e massima: colonne di misura fissa, così i numeri stanno in fila
       h('span', { class: 'oggi-min-col', 'aria-hidden': 'true' }, `${g.min}°`),
       h('span', { class: 'oggi-barra', 'aria-hidden': 'true' }, h('span', { class: 'oggi-barra-riempi', style: `left:${((g.min - scalaMin) / scala) * 100}%;width:${Math.max(((g.max - g.min) / scala) * 100, 8)}%` })),
-      h('strong', { class: 'oggi-max-col', 'aria-hidden': 'true' }, `${g.max}°`)))),
+      h('strong', { class: 'oggi-max-col', 'aria-hidden': 'true' }, `${g.max}°`),
+      h('span', { class: 'oggi-vai', 'aria-hidden': 'true' }, '›')))),
     riquadri.length > 0 && h('h2', { class: 'farmacie-sezione' }, 'Vento, raggi UV e qualità dell\'aria'),
     riquadri.length > 0 && h('ul', { class: 'oggi-riquadri' }, ...riquadri.map((q) => h('li', { class: `riquadro livello-${q.livello}`, role: 'group', 'aria-label': q.voce },
       h('span', { class: 'nota', 'aria-hidden': 'true' }, q.nome),

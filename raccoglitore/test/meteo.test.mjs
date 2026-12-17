@@ -108,3 +108,11 @@ test('se il confronto tra modelli non risponde il meteo si pubblica lo stesso', 
   assert.deepEqual(m.modelli, []);
   assert.equal(m.giorni.length, 5);
 });
+
+test('ogni giorno ha le fasce per i dettagli (6, ogni 3 ore) e non si inventa niente', () => {
+  const m = normalizzaMeteo(risposta, ADESSO);
+  const g = m.giorni[1];
+  assert.ok(g.ore.length >= 1 && g.ore.length <= 6);
+  assert.ok(g.ore.every((o) => /^\d\d:00$/.test(o.ora) && typeof o.temp === 'number' && typeof o.codice === 'number'));
+  assert.ok(m.giorni.every((x) => x.ore.every((o) => ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00'].includes(o.ora))));
+});
