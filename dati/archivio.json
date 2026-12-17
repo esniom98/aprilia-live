@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "7ce9c68054bc",
+   "titolo": "FERMATA IN AUTO, AVEVA OLTRE TRE ETTI TRA HASHISH E MARIJUANA: ARRESTATA 46ENNE AD APRILIA",
+   "sottotitolo": "I Carabinieri del Reparto Territoriale di Aprilia, nella tarda serata di lunedì scorso, hanno arrestato, per detenzione ai fini di spaccio di sostanze stupefacenti, una 46enne di…",
+   "link": "https://latinatu.it/fermata-in-auto-aveva-oltre-tre-etti-tra-hashish-e-marijuana-arrestata-46enne-ad-aprilia/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/ccc-droga-939x1024.jpg",
+   "data": "2026-12-17T09:43:18.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#droga"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (21 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "8572e26b661d",
    "titolo": "Droga e contanti in auto e a casa, arrestata pusher ad Aprilia",
    "sottotitolo": "Doveva essere un ordinario controllo stradale, si è trasformato in un arresto per spaccio e nel sequestro di droga e oltre undicimila euro in contanti. I Carabinieri della Sezione…",
@@ -60,7 +79,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (23 punti)",
    "immagineProvata": true,
-   "immagineControlli": 1
+   "immagineControlli": 1,
+   "immagineVerificata": true
   },
   {
    "id": "7a2fb48a0168",
