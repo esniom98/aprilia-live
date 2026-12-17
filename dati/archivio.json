@@ -1,6 +1,44 @@
 {
  "articoli": [
   {
+   "id": "5571a34172c5",
+   "titolo": "DIFFERENZIATA: APRILIA PREMIATA TRA I SEI COMUNI PIÙ VIRTUOSI DEL LAZIO",
+   "sottotitolo": "Aprilia è Comune Riciclone: Legambiente premia la città tra i sei grandi comuni più virtuosi del Lazio Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune…",
+   "link": "https://latinatu.it/differenziata-aprilia-premiata-tra-i-sei-comuni-piu-virtuosi-del-lazio/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/premiazione-1024x765.png",
+   "data": "2026-12-17T14:41:21.000Z",
+   "sezioniSito": [
+    "politica",
+    "#aprilia",
+    "#rifiuti"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"differenziata\" nel titolo, \"differenziata\" nel sottotitolo, \"riciclo\" nel sottotitolo (12 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "f3bd44129118",
+   "titolo": "Aprilia, controlli antidroga sulla Pontina: arrestata una 46enne, sequestrati hashish, marijuana e 11.500 euro",
+   "sottotitolo": "I Carabinieri del Reparto Territoriale di Aprilia hanno arrestato una donna di 46 anni, di origine spagnola e residente da tempo in città, con l’accusa di detenzione di sostanze…",
+   "link": "https://www.h24notizie.com/2026/12/17/aprilia-controlli-antidroga-sulla-pontina-arrestata-una-46enne-sequestrati-hashish-marijuana-e-11-500-euro/",
+   "immagine": "https://www.h24notizie.com/wp-content/uploads/2026/12/carabinieri-droga-aprilia-1024x576.jpg",
+   "data": "2026-12-17T14:34:13.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "prima pagina"
+   ],
+   "fonte": "h24 notizie",
+   "fonteId": "h24notizie",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"sequestr\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (22 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "d7b1b68a8bda",
    "titolo": "Aprilia, hashish e contanti sulla Pontina: arresto",
    "sottotitolo": "",
@@ -15,7 +53,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "9e9032466e25",
@@ -35,7 +73,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"condannat\" nel titolo, \"droga\" nel titolo (10 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "bd45ea67ca11",
@@ -69,7 +108,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"concert\" nel titolo, \"musica\" nel titolo, \"natalizi\" nel titolo, \"concert\" nel sottotitolo, \"musica\" nel sottotitolo, \"natalizi\" nel sottotitolo (27 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "a28e03e52340",
