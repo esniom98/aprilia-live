@@ -48,3 +48,19 @@ test('frase per il lettore di schermo', () => {
   assert.match(f, /^Meteo ad Aprilia: -?\d+ gradi, /);
   assert.match(f, /Massima -?\d+, minima -?\d+\./);
 });
+
+import { livelloUv, livelloAria, direzioneVento } from '../js/meteo.js';
+test('UV, aria e direzione del vento', () => {
+  assert.equal(livelloUv(1.2).testo, 'Basso');
+  assert.equal(livelloUv(6).testo, 'Alto');
+  assert.equal(livelloUv(11).testo, 'Estremo');
+  assert.equal(livelloUv(null), null);
+  assert.equal(livelloAria(15).testo, 'Buona');
+  assert.equal(livelloAria(55).testo, 'Moderata');
+  assert.equal(livelloAria(120).testo, 'Molto scadente');
+  assert.equal(livelloAria(undefined), null);
+  assert.equal(direzioneVento(79).sigla, 'E');
+  assert.equal(direzioneVento(359).sigla, 'N');
+  assert.equal(direzioneVento(225).nome, 'Sud-Ovest');
+  assert.equal(direzioneVento(null), null);
+});

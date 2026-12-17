@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { normalizzaMeteo, indirizzoMeteo, scaricaMeteo } from '../src/meteo.mjs';
+import { normalizzaMeteo, normalizzaAria, indirizzoMeteo, indirizzoAria, scaricaMeteo } from '../src/meteo.mjs';
 
 const risposta = JSON.parse(await readFile(new URL('./fixture/open-meteo.json', import.meta.url), 'utf8')); // risposta vera di Open-Meteo del 16/12/2026
 const ADESSO = new Date('2026-12-16T15:20:00Z');
@@ -56,5 +56,21 @@ test('un errore del servizio non produce un file', async () => {
   await assert.rejects(scaricaMeteo({ fetchFn: async () => ({ ok: false, status: 503 }) }), /503/);
   await assert.rejects(scaricaMeteo({ fetchFn: async () => ({ ok: true, json: async () => ({ current: {} }) }) }), /incompleta/);
   const m = await scaricaMeteo({ fetchFn: async () => ({ ok: true, json: async () => risposta }), adesso: ADESSO });
+  assert.equal(m.giorni.length, 5);
+});
+
+test('qualità dell\'aria: indirizzo giusto, valori letti, dato mancante = niente riquadro', () => {
+  assert.match(indirizzoAria(), /^https:\/\/air-quality-api\.open-meteo\.com\/v1\/air-quality\?/);
+  assert.deepEqual(normalizzaAria({ current: { european_aqi: 23.4, pm2_5: 6.25 } }), { aqi: 23, pm25: 6.3 });
+  assert.equal(normalizzaAria({ current: {} }), null);
+  assert.equal(normalizzaAria(null), null);
+  assert.equal(normalizzaMeteo(risposta, ADESSO).aria, null);
+  assert.equal(normalizzaMeteo(risposta, ADESSO, { current: { european_aqi: 40 } }).aria.aqi, 40);
+});
+
+test('se il servizio dell\'aria non risponde il meteo si pubblica lo stesso', async () => {
+  const fetchFn = async (u) => (String(u).includes('air-quality') ? { ok: false, status: 403 } : { ok: true, json: async () => risposta });
+  const m = await scaricaMeteo({ fetchFn, adesso: ADESSO });
+  assert.equal(m.aria, null);
   assert.equal(m.giorni.length, 5);
 });

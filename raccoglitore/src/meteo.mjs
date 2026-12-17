@@ -12,11 +12,17 @@ export function indirizzoMeteo() {
     longitude: String(LONGITUDINE),
     timezone: 'Europe/Rome',
     forecast_days: '7',
-    current: 'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day',
+    current: 'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day',
     hourly: 'temperature_2m,weather_code,precipitation_probability,is_day',
-    daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,sunrise,sunset'
+    daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max,sunrise,sunset'
   });
   return `https://api.open-meteo.com/v1/forecast?${p}`;
+}
+
+// Qualità dell'aria (servizio gratuito a parte di Open-Meteo): indice europeo, da 0 a 100 e oltre.
+export function indirizzoAria() {
+  const p = new URLSearchParams({ latitude: String(LATITUDINE), longitude: String(LONGITUDINE), timezone: 'Europe/Rome', current: 'european_aqi,pm2_5' });
+  return `https://air-quality-api.open-meteo.com/v1/air-quality?${p}`;
 }
 
 const numero = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
@@ -26,7 +32,7 @@ const orario = (t) => (typeof t === 'string' && /T\d{2}:\d{2}/.test(t) ? t.slice
 
 // Trasforma la risposta di Open-Meteo nel piccolo file che serve all'app. Se mancano i dati essenziali restituisce null
 // (così non si pubblica mai un meteo a metà). Gli orari sono quelli di Aprilia, come li dà Open-Meteo ("2026-12-16T16:15").
-export function normalizzaMeteo(r, adesso = new Date()) {
+export function normalizzaMeteo(r, adesso = new Date(), aria = null) {
   const c = r?.current;
   const gradi = intero(c?.temperature_2m);
   if (!c || gradi === null || numero(c.weather_code) === null || typeof c.time !== 'string') return null;
@@ -53,7 +59,7 @@ export function normalizzaMeteo(r, adesso = new Date()) {
       const codice = numero(d.weather_code?.[i]);
       if (min === null || max === null || codice === null) continue;
       giorni.push({ data: d.time[i], codice, min, max, pioggia: intero(d.precipitation_probability_max?.[i]),
-        mm: decimo(d.precipitation_sum?.[i]), ventoMax: intero(d.wind_speed_10m_max?.[i]), alba: orario(d.sunrise?.[i]), tramonto: orario(d.sunset?.[i]) });
+        mm: decimo(d.precipitation_sum?.[i]), ventoMax: intero(d.wind_speed_10m_max?.[i]), uv: decimo(d.uv_index_max?.[i]), alba: orario(d.sunrise?.[i]), tramonto: orario(d.sunset?.[i]) });
     }
   }
   if (!giorni.length) return null;
@@ -61,17 +67,27 @@ export function normalizzaMeteo(r, adesso = new Date()) {
   return {
     aggiornato: adesso.toISOString(),
     oraLocale: c.time,
-    adesso: { temp: gradi, percepita: intero(c.apparent_temperature), umidita: intero(c.relative_humidity_2m), vento: intero(c.wind_speed_10m), codice: c.weather_code, giorno: c.is_day !== 0 },
+    adesso: { temp: gradi, percepita: intero(c.apparent_temperature), umidita: intero(c.relative_humidity_2m), vento: intero(c.wind_speed_10m), direzione: intero(c.wind_direction_10m), raffiche: intero(c.wind_gusts_10m), codice: c.weather_code, giorno: c.is_day !== 0 },
     ore,
     giorni,
+    aria: normalizzaAria(aria),
     fonte: { nome: 'Open-Meteo.com', link: 'https://open-meteo.com/', licenza: 'CC BY 4.0' }
   };
+}
+
+// Qualità dell'aria: se manca o non è un numero giusto resta null e l'app non mostra il riquadro.
+export function normalizzaAria(r) {
+  const aqi = intero(r?.current?.european_aqi);
+  if (aqi === null || aqi < 0) return null;
+  return { aqi, pm25: decimo(r.current.pm2_5) };
 }
 
 export async function scaricaMeteo({ fetchFn = fetch, adesso = new Date() } = {}) {
   const r = await fetchFn(indirizzoMeteo(), { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(15000) });
   if (!r.ok) throw new Error(`Open-Meteo ha risposto ${r.status}`);
-  const meteo = normalizzaMeteo(await r.json(), adesso);
+  // la qualità dell'aria è un extra: se non risponde il meteo si pubblica lo stesso, senza quel riquadro
+  const aria = await fetchFn(indirizzoAria(), { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(10000) }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  const meteo = normalizzaMeteo(await r.json(), adesso, aria);
   if (!meteo) throw new Error('risposta di Open-Meteo incompleta');
   return meteo;
 }
