@@ -46,9 +46,10 @@ const PAGINA_TURNO = 'https://www.farmaciediturno.org/comune.asp?cod=59001';
 // Senza dati validi: un tasto con il link al sito.
 function strisciaTurno(ctx, adesso, visibili) {
   const riga = ({ nome, f, turno }) => {
-    const orario = orarioTurno(turno);
-    return h('div', { class: 'turno-dopo' }, h('strong', {}, (f?.nome ?? nome).replace(/^Farmacia /i, '')), orario && ` · ${orario}`);
+    const orario = /fino a domani/i.test(turno) ? '' : orarioTurno(turno); // "8:30 fino a domani" lo dice già il titolo del gruppo
+    return h('div', { class: 'turno-dopo' }, h('strong', {}, (f?.nome ?? nome).replace(/^Farmacia /i, '').replace(/\s*\(.*\)$/, '')), orario && ` · ${orario}`);
   };
+  const gruppo = (etichetta, lista) => lista.length > 0 && h('div', { class: 'turno-dopo-gruppo' }, h('span', { class: 'turno-titolo' }, etichetta.toUpperCase()), ...lista.map(riga));
   return h('section', { class: 'turno-oggi', 'aria-label': 'Farmacia di turno' },
     ...visibili.map(({ nome, f }, i) => {
       const chiama = f && linkChiama(f);
@@ -62,7 +63,8 @@ function strisciaTurno(ctx, adesso, visibili) {
           chiama && h('a', { class: 'tondo chiama', href: chiama, 'aria-label': `Chiama ${f.nome}` }, telefono()),
           mappa && h('a', { class: 'tondo mappa', href: mappa, target: '_blank', rel: 'noopener', 'aria-label': `Indicazioni stradali per ${f.nome}` }, posizione())));
     }),
-    adesso.domani.length > 0 && h('div', { class: 'turno-dopo-gruppo' }, h('span', { class: 'turno-titolo' }, adesso.etichettaDomani.toUpperCase()), ...adesso.domani.map(riga)));
+    gruppo(adesso.etichettaAnche, adesso.anche),
+    gruppo(adesso.etichettaDomani, adesso.domani));
 }
 
 const tastoLinkTurno = (ctx) => h('button', { type: 'button', class: 'turno-link', onclick: () => ctx.apri({ link: PAGINA_TURNO }) },
