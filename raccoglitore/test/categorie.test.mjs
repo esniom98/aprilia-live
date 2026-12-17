@@ -424,3 +424,13 @@ test('impara: una correzione dell\'admin che le regole non rifanno diventa un ca
   // una correzione che le regole già rifanno non serve
   assert.equal(casiDaImparare([b], { notizie: { altro1: { categoria: spiegaCategoria(b, categorie).categoria } } }, categorie).length, 0);
 });
+
+test('controllo del 17 dicembre: kartodromo dissequestrato in Cronaca, panchina rossa in Eventi e cultura', () => {
+  // casi veri: il Riesame e la Dda sono cronaca giudiziaria (prima "Latina Oggi" finiva in Info utili)
+  assert.equal(spiegaCategoria(art('Aprilia, dissequestrato il kartodromo di Campo di Carne: la decisione del Riesame'), categorie).categoria, 'cronaca');
+  assert.equal(spiegaCategoria(art('Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia'), categorie).categoria, 'cronaca');
+  // l'inaugurazione di una panchina rossa contro la violenza sulle donne è un'iniziativa, non un fatto di cronaca
+  assert.equal(spiegaCategoria(art('Violenza sulle donne, ad Aprilia una panchina rossa nel parco Carroceto', "L'iniziativa dell'ospedale Città di Aprilia"), categorie).categoria, 'eventi');
+  // ma una violenza vera resta in Cronaca
+  assert.equal(spiegaCategoria(art('Aprilia, violenza sulla compagna: arrestato dai carabinieri'), categorie).categoria, 'cronaca');
+});
