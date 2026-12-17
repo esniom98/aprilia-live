@@ -15,7 +15,7 @@ const leggi = async (f) => JSON.parse(await readFile(new URL(`../../dati/config/
 const categorie = await leggi('categorie.json');
 const ranking = await leggi('ranking.json');
 const rilevanzaCfg = await leggi('rilevanza.json');
-// Banco di prova: tutte le notizie vere dall'11 al 15/12/2026 (83 articoli), con la categoria giusta controllata a mano
+// Banco di prova: tutte le notizie vere dall'11 al 15/12/2026 (83 articoli) più i casi segnalati dopo (85 dal 17/12), con la categoria giusta controllata a mano
 // (campo "attesa"). Ogni modifica alle regole deve lasciarle tutte giuste. Per aggiungere un caso: copiarlo da
 // dati/archivio.json con titolo, sottotitolo, link, fonte, data, sezioniSito e la categoria giusta in "attesa".
 const VERIFICATE = JSON.parse(await readFile(new URL('./fixture/notizie-verificate.json', import.meta.url), 'utf8'));

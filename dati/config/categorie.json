@@ -155,7 +155,25 @@
         "commissione consiliare",
         "delibera",
         "dimissioni",
-        "pignora"
+        "pignora",
+        "conti comunali",
+        "casse comunali",
+        "conti del comune",
+        "casse del comune",
+        "tesoreria",
+        "dissesto",
+        "predissesto",
+        "disavanzo",
+        "rendiconto",
+        "corte dei conti",
+        "revisori dei conti",
+        "commissario prefettizio",
+        "multiservizi",
+        "asam$",
+        "liquidator",
+        "società partecipat",
+        "partecipate del comune",
+        "municipalizzat"
       ],
       "parole": [
         "opposizione",
@@ -173,7 +191,12 @@
         "assemblea",
         "incontro pubblico",
         "civica$",
-        "amministrazione comunale"
+        "amministrazione comunale",
+        "il comune$",
+        "del comune$",
+        "comunali$",
+        "situazione finanziaria",
+        "liquidità"
       ]
     },
     "sport": {
