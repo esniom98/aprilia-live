@@ -62,9 +62,9 @@
    ],
    "fonte": "LatinaNews",
    "fonteId": "latinanews",
-   "categoria": "annunci",
-   "categoriaCertezza": "predefinita",
-   "categoriaMotivo": "nessun indizio",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"conti comunali\" nel titolo, \"comunali\" nel titolo, \"conti comunali\" nel sottotitolo, \"tesoreria\" nel sottotitolo, \"il comune\" nel sottotitolo, \"comunali\" nel sottotitolo, \"situazione finanziaria\" nel sottotitolo, \"liquidità\" nel sottotitolo (18 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -198,9 +198,9 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "annunci",
-   "categoriaCertezza": "predefinita",
-   "categoriaMotivo": "nessun indizio",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"multiservizi\" nel titolo, \"liquidator\" nel titolo, \"asam\" nel sottotitolo (15 punti)",
    "immagineVerificata": true
   },
   {
@@ -252,9 +252,9 @@
    ],
    "fonte": "Sfera Magazine",
    "fonteId": "sferamagazine",
-   "categoria": "eventi",
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"raccolta fondi\" nel titolo (2 punti)",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"cagnolin\" nel titolo, \"veterinar\" nel titolo, \"zampa\" nel titolo, \"cagnolin\" nel sottotitolo, \"randagi\" nel sottotitolo (18 punti)",
    "immagineVerificata": true
   },
   {
@@ -430,9 +430,9 @@
    ],
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "eventi",
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"raccolta fondi\" nel titolo, \"raccolta fondi\" nel sottotitolo (3 punti)",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"cagnolin\" nel titolo, \"zampa\" nel titolo, \"cagnolin\" nel sottotitolo, \"veterinar\" nel sottotitolo, \"zampa\" nel sottotitolo (15 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -2210,7 +2210,7 @@
    "categoria": "politica",
    "immagineProvata": true,
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"pignora\" nel titolo (6 punti)",
+   "categoriaMotivo": "\"pignora\" nel titolo, \"il comune\" nel titolo, \"casse del comune\" nel sottotitolo, \"del comune\" nel sottotitolo (12 punti)",
    "immagineVerificata": true
   },
   {
