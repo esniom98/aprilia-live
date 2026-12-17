@@ -73,7 +73,7 @@ test('stesso argomento o quartiere: la seconda notizia scende', () => {
 
 test('nessuna testata oltre il massimo (le gravi sì)', () => {
   const stessa = [8, 7, 6, 5, 4].map((p, i) => st(diverso(i), ['cronaca', 'politica', 'eventi', 'ambiente', 'annunci'][i], p, { fonte: 'Aprilia News' }));
-  const altre = [0.9, 0.8].map((p, i) => st(diverso(5 + i), 'economia', p));
+  const altre = [0.9, 0.8].map((p, i) => st(diverso(5 + i), 'viabilita', p));
   const r = scegliTop([...stessa, ...altre], { ...regole, posti: 6, riservati: [] });
   assert.equal(r.scelte.filter((s) => s.fonte === 'Aprilia News').length, regole.massimoPerFonte);
   const grave = st('Strage in una villetta, tre morti', 'cronaca', 3, { fonte: 'Aprilia News', motivi: ['gravitaPersone: strage (+10)'], rilevanza: 6 });
@@ -98,7 +98,7 @@ test('posti riservati: politica ed eventi/sport entrano solo se abbastanza buoni
 });
 
 test('meglio meno di 10 notizie che notizie deboli (ma mai una homepage vuota)', () => {
-  const buone = [5, 4, 3, 2, 1.5, 1].map((p, i) => st(diverso(i), ['cronaca', 'politica', 'eventi', 'ambiente', 'annunci', 'economia'][i], p));
+  const buone = [5, 4, 3, 2, 1.5, 1].map((p, i) => st(diverso(i), ['cronaca', 'politica', 'eventi', 'ambiente', 'annunci', 'viabilita'][i], p));
   const deboli = [0.2, 0.1, 0.05, 0.02].map((p, i) => st(diverso(8 + i), 'eventi', p));
   const r = scegliTop([...buone, ...deboli], regole);
   assert.equal(r.scelte.length, 6);
@@ -109,7 +109,7 @@ test('meglio meno di 10 notizie che notizie deboli (ma mai una homepage vuota)',
 test('le notizie di altri comuni non entrano mai in Top; ordinaConTop mette la Top in testa', () => {
   const fuori = st('Latina, nuovo parcheggio', 'cronaca', 50, { localita: 'altro' });
   const a = st('Aprilia, nuova rotatoria', 'viabilita', 3);
-  const b = st('Aprilia, mercato spostato', 'economia', 2);
+  const b = st('Aprilia, mercato spostato', 'annunci', 2);
   const r = scegliTop([fuori, a, b], regole);
   assert.ok(!titoli(r).includes(fuori.titolo));
   const elenco = ordinaConTop([fuori, a, b], r.scelte);

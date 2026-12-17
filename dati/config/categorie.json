@@ -1,5 +1,5 @@
 {
-  "_aiuto": "Come si sceglie la categoria di una notizia (raccoglitore/src/categorie.mjs). Si sommano i punti di più indizi: sezione dichiarata dal sito nel feed ('pesi.sezioneSito') e sezione nell'indirizzo dell'articolo, es. /eventi/ ('pesi.indirizzo'), tradotte con 'traduzioneSezioniSito'; se una sezione del sito non è nell'elenco per intero, valgono le sue singole parole ('pesi.parteDiSezione', es. 'spettacolo e cultura' → 'spettacolo'); parole 'forti' (quasi sicure, valgono 'pesi.forte') e 'parole' normali (indizi deboli, valgono 'pesi.parola'), moltiplicate per 'pesi.titolo' se nel titolo e 'pesi.sottotitolo' se nel sottotitolo. Una parola vale se una parola del testo inizia così ('arrest' trova arrestato); con '$' in fondo deve essere la parola intera ('tour$'). Se la categoria migliore ha meno di 'pesi.sogliaSicura' punti, contano anche le notizie degli stessi giorni sullo stesso argomento (titolo simile o stesso nome proprio raro), ognuna vale 'pesi.contesto'. Solo se non c'è nessun indizio vale 'predefinita' ('annunci', Info utili: avvisi, servizi, salute, consigli, rubriche, ricette, oroscopo; mai Cronaca per difetto). Nel contesto i nomi di città e paesi (rilevanza.json, 'luogo') non valgono come stesso nome. A parità di punti vince la categoria che viene prima in 'ordine'. Le sezioni generiche come 'attualità' o 'primo piano' non vanno tradotte: non dicono di cosa parla la notizia. Parole troppo generiche (es. 'comitato', che vale anche per i comitati di quartiere) non vanno messe in nessuna categoria. Prima della pubblicazione c'è un controllo (raccoglitore/src/coerenza.mjs): una notizia che ha solo indizi deboli, sommando tutte le sue fonti, va in 'predefinita' ed è segnata come dubbia in stato.json. 'richiedonoIndizioForte': categorie (Cronaca, Politica) che con le sole parole deboli non sono mai sicure: serve una parola forte o la sezione del sito. 'escludi' (dentro una categoria): frasi che, se presenti, annullano le parole deboli di quella categoria (es. 'comitato di quartiere' per la Politica). 'sezioniGeneriche': sezioni dei siti che non dicono niente (es. 'in primo piano'); servono solo al controllo 'sezioniSconosciute' in stato.json. Le sezioni sono 8 (dicembre 2026): Scuola e Cultura sono dentro 'eventi' (Eventi e cultura), Salute è dentro 'annunci' (Info utili). Gli id interni ('eventi', 'annunci') non cambiano, cambia solo il nome mostrato.",
+  "_aiuto": "Come si sceglie la categoria di una notizia (raccoglitore/src/categorie.mjs). Si sommano i punti di più indizi: sezione dichiarata dal sito nel feed ('pesi.sezioneSito') e sezione nell'indirizzo dell'articolo, es. /eventi/ ('pesi.indirizzo'), tradotte con 'traduzioneSezioniSito'; se una sezione del sito non è nell'elenco per intero, valgono le sue singole parole ('pesi.parteDiSezione', es. 'spettacolo e cultura' → 'spettacolo'); parole 'forti' (quasi sicure, valgono 'pesi.forte') e 'parole' normali (indizi deboli, valgono 'pesi.parola'), moltiplicate per 'pesi.titolo' se nel titolo e 'pesi.sottotitolo' se nel sottotitolo. Una parola vale se una parola del testo inizia così ('arrest' trova arrestato); con '$' in fondo deve essere la parola intera ('tour$'). Se la categoria migliore ha meno di 'pesi.sogliaSicura' punti, contano anche le notizie degli stessi giorni sullo stesso argomento (titolo simile o stesso nome proprio raro), ognuna vale 'pesi.contesto'. Solo se non c'è nessun indizio vale 'predefinita' ('annunci', Info utili: avvisi, servizi, salute, consigli, rubriche, ricette, oroscopo; mai Cronaca per difetto). Nel contesto i nomi di città e paesi (rilevanza.json, 'luogo') non valgono come stesso nome. A parità di punti vince la categoria che viene prima in 'ordine'. Le sezioni generiche come 'attualità' o 'primo piano' non vanno tradotte: non dicono di cosa parla la notizia. Parole troppo generiche (es. 'comitato', che vale anche per i comitati di quartiere) non vanno messe in nessuna categoria. Prima della pubblicazione c'è un controllo (raccoglitore/src/coerenza.mjs): una notizia che ha solo indizi deboli, sommando tutte le sue fonti, va in 'predefinita' ed è segnata come dubbia in stato.json. 'richiedonoIndizioForte': categorie (Cronaca, Politica) che con le sole parole deboli non sono mai sicure: serve una parola forte o la sezione del sito. 'escludi' (dentro una categoria): frasi che, se presenti, annullano le parole deboli di quella categoria (es. 'comitato di quartiere' per la Politica). 'sezioniGeneriche': sezioni dei siti che non dicono niente (es. 'in primo piano'); servono solo al controllo 'sezioniSconosciute' in stato.json. Le sezioni sono 7 (dal 17 dicembre 2026): Scuola e Cultura sono dentro 'eventi' (Eventi e cultura), Salute è dentro 'annunci' (Info utili). Economia e lavoro non c'è più: lavoro, sindacati, licenziamenti, aziende e fabbriche vanno in Cronaca; appalti e fondi pubblici in Politica; tasse (TARI, IMU), bandi, scadenze, concorsi, offerte di lavoro, negozi e offerte commerciali in Info utili; gli scioperi dei trasporti in Viabilità. Le sezioni dei siti 'economia' e 'lavoro' sono tra le generiche: non dicono da sole dove va la notizia. Gli id interni ('eventi', 'annunci') non cambiano, cambia solo il nome mostrato.",
   "ordine": [
     "cronaca",
     "politica",
@@ -7,7 +7,6 @@
     "ambiente",
     "eventi",
     "viabilita",
-    "economia",
     "annunci"
   ],
   "pesi": {
@@ -41,7 +40,11 @@
     "notizie",
     "home",
     "senza categoria",
-    "uncategorized"
+    "uncategorized",
+    "economia",
+    "lavoro",
+    "lavoro e economia",
+    "economia e lavoro"
   ],
   "categorie": {
     "cronaca": {
@@ -97,7 +100,22 @@
         "in carcere",
         "custodia cautelare",
         "indagato",
-        "indagati$"
+        "indagati$",
+        "licenziament",
+        "cassa integrazione",
+        "sciopero",
+        "scioperi$",
+        "vertenza",
+        "crisi aziendale",
+        "morto sul lavoro",
+        "morti sul lavoro",
+        "infortunio sul lavoro",
+        "incidente sul lavoro",
+        "caporalato",
+        "lavoro nero",
+        "chiusura dello stabilimento",
+        "posti di lavoro",
+        "posto di lavoro"
       ],
       "parole": [
         "incidente",
@@ -127,7 +145,34 @@
         "sanzion",
         "minacce",
         "botte",
-        "carcere"
+        "carcere",
+        "sindacat",
+        "lavoratori",
+        "operai",
+        "dipendenti",
+        "azienda",
+        "aziende",
+        "stabilimento",
+        "fabbrica",
+        "industria",
+        "industrial",
+        "imprese",
+        "impresa",
+        "imprenditor",
+        "occupazione",
+        "disoccupa",
+        "assunzioni",
+        "protesta",
+        "presidio",
+        "commercianti",
+        "attività commerciali",
+        "commercio",
+        "agricoltori",
+        "agricoltura",
+        "economia",
+        "competitività",
+        "sistema produttivo",
+        "risarcimento"
       ]
     },
     "politica": {
@@ -138,7 +183,8 @@
         "cdq$",
         "comitato festeggiamenti",
         "comitato genitori",
-        "comitato dei genitori"
+        "comitato dei genitori",
+        "raccolta fondi"
       ],
       "forti": [
         "consiglio comunale",
@@ -182,7 +228,13 @@
         "liquidator",
         "società partecipat",
         "partecipate del comune",
-        "municipalizzat"
+        "municipalizzat",
+        "appalto",
+        "appalti$",
+        "gara d appalto",
+        "aggiudicazione",
+        "affidamento del servizio",
+        "pnrr$"
       ],
       "parole": [
         "opposizione",
@@ -205,7 +257,10 @@
         "del comune$",
         "comunali$",
         "situazione finanziaria",
-        "liquidità"
+        "liquidità",
+        "fondi$",
+        "finanziament",
+        "investiment"
       ]
     },
     "sport": {
@@ -366,7 +421,9 @@
         "premio letterario",
         "archivio storico",
         "panchina rossa",
-        "scarpette rosse"
+        "scarpette rosse",
+        "sciopero della scuola",
+        "sciopero degli insegnanti"
       ],
       "parole": [
         "evento",
@@ -447,7 +504,12 @@
         "rotatoria",
         "semaforo",
         "deviazione",
-        "buche"
+        "buche",
+        "sciopero dei trasporti",
+        "sciopero del trasporto",
+        "sciopero dei mezzi",
+        "sciopero dei treni",
+        "sciopero cotral"
       ],
       "parole": [
         "traffico",
@@ -465,54 +527,6 @@
         "trasporto pubblico",
         "tangenziale",
         "autovelox"
-      ]
-    },
-    "economia": {
-      "nome": "Economia e lavoro",
-      "forti": [
-        "assunzioni",
-        "licenziament",
-        "sindacato",
-        "cassa integrazione",
-        "lavoratori",
-        "appalto",
-        "gara d appalto",
-        "occupazione",
-        "disoccupa"
-      ],
-      "parole": [
-        "lavoro",
-        "azienda",
-        "aziende",
-        "imprese",
-        "impresa",
-        "negozio",
-        "negozi",
-        "commercio",
-        "commercianti",
-        "bando",
-        "fondi$",
-        "tasse",
-        "tari$",
-        "imu$",
-        "barber",
-        "shop$",
-        "parrucchier",
-        "ristorante",
-        "offerte",
-        "sconti",
-        "regala",
-        "saldi",
-        "stabilimento",
-        "industria",
-        "attività commerciali",
-        "investiment",
-        "risarcimento",
-        "agricoltori",
-        "agricoltura",
-        "competitività",
-        "sistema produttivo",
-        "economia"
       ]
     },
     "annunci": {
@@ -553,7 +567,24 @@
         "avis$",
         "medico di base",
         "medici di base",
-        "cardiolog"
+        "cardiolog",
+        "tari$",
+        "imu$",
+        "isee$",
+        "bonus",
+        "avviso pubblico",
+        "concorso pubblico",
+        "concorsi pubblici",
+        "offerte di lavoro",
+        "offerta di lavoro",
+        "cerca personale",
+        "posizioni aperte",
+        "centro per l impiego",
+        "domanda di contributo",
+        "concorso al comune",
+        "concorso comunale",
+        "bando di concorso",
+        "graduatoria"
       ],
       "parole": [
         "avviso",
@@ -592,7 +623,35 @@
         "pediatr",
         "dermatolog",
         "psicolog",
-        "influenza"
+        "influenza",
+        "tasse",
+        "tassa$",
+        "rata$",
+        "rate$",
+        "pagamento",
+        "pagamenti",
+        "rimborso",
+        "rimborsi",
+        "esenzion",
+        "agevolazion",
+        "bando",
+        "bandi$",
+        "contributi",
+        "contributo",
+        "negozi",
+        "barber",
+        "shop$",
+        "parrucchier",
+        "ristorante",
+        "offerte",
+        "offerta$",
+        "sconti",
+        "sconto",
+        "saldi",
+        "regala",
+        "promozion",
+        "black friday",
+        "concorso$"
       ]
     }
   },
@@ -606,8 +665,6 @@
     "eventi": "eventi",
     "cultura": "eventi",
     "scuola": "eventi",
-    "economia": "economia",
-    "lavoro": "economia",
     "salute": "annunci",
     "sanità": "annunci",
     "viabilità": "viabilita",
@@ -636,8 +693,6 @@
     "cultura e spettacoli": "eventi",
     "libri": "eventi",
     "teatro": "eventi",
-    "lavoro e economia": "economia",
-    "economia e lavoro": "economia",
     "calcio a 5": "sport",
     "basket": "sport",
     "volley": "sport",
