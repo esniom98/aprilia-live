@@ -1,6 +1,57 @@
 {
  "articoli": [
   {
+   "id": "637225e58fa8",
+   "titolo": "Aprilia, fermata sulla Pontina con hashish e 8mila euro: altra droga trovata in casa, arrestata 46enne",
+   "sottotitolo": "I Carabinieri hanno controllato una donna di origine spagnola presso un distributore di carburante. Sequestrati anche marijuana, sigarette elettroniche con resina di cannabis e…",
+   "link": "https://www.latinanews.eu/aprilia-fermata-sulla-pontina-con-hashish-e-8mila-euro-altra-droga-trovata-in-casa-arrestata-46enne/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/Immagine1-7-e1797512198658.jpg",
+   "data": "2026-12-17T13:33:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "arresto per droga",
+    "carabinieri aprilia",
+    "controllo stradale",
+    "cronaca aprilia",
+    "denaro contante",
+    "hashish",
+    "marijuana",
+    "obbligo di dimora",
+    "pontina",
+    "procura di latina",
+    "sequestro droga",
+    "spaccio di stupefacenti",
+    "ss148",
+    "topnews"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"sequestr\" nel sottotitolo (18 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "5adeef85c057",
+   "titolo": "Aprilia è Comune Riciclone: Legambiente premia la città tra i sei grandi comuni più virtuosi del Lazio",
+   "sottotitolo": "Con il 70,3% di raccolta differenziata certificata, Aprilia è l'unico comune sopra i 50 mila abitanti della provincia di Latina a ricevere il riconoscimento all'Ecoforum Lazio 2026",
+   "link": "https://www.studio93.it/aprilia-e-comune-riciclone-legambiente-premia-la-citta-tra-i-sei-grandi-comuni-piu-virtuosi-del-lazio",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/UH73nwy3mYlApBhQodZS0AgFmILvA1LP2AGfSUzz.png",
+   "data": "2026-12-17T13:26:30.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"riciclo\" nel titolo, \"differenziata\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "9125e4ac8a46",
    "titolo": "PONTINA - INCIDENTE ALTEZZA APRILIA 2, LUNGHE CODE",
    "sottotitolo": "Il traffico risulta paralizzato anche sulla rotonda del centro commerciale, ripercussioni alla viabilità anche tra via Aldo Moro e vie limitrofe.",
