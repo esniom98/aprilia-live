@@ -1,6 +1,30 @@
 {
  "articoli": [
   {
+   "id": "315d47e22ed4",
+   "titolo": "Aprilia, aveva droga e oltre 11mila euro: arrestata una 46enne",
+   "sottotitolo": "I Carabinieri del Reparto Territoriale di Aprilia, nella tarda serata di lunedì scorso, hanno arrestato, per detenzione ai fini di spaccio di sostanze stupefacenti, una 46enne di…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/251037/aprilia-aveva-droga-e-oltre-11mila-euro-arrestata-una-46enne/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/APRILIA-OPERAZIONE-ANTIDROGA--876x420.jpeg",
+   "data": "2026-12-17T10:57:29.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "notizie",
+    "primo piano",
+    "ultime notizie",
+    "arresto",
+    "contanti",
+    "droga"
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (23 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "7efa7b4f383e",
    "titolo": "Aprilia, arrestata una donna per spaccio: sequestrati hashish, marijuana e 11mila euro",
    "sottotitolo": "",
@@ -15,7 +39,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo, \"spaccio\" nel titolo, \"sequestr\" nel titolo (14 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "dc4e6a69afce",
