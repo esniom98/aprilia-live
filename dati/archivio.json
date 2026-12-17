@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "326f1010c3d9",
+   "titolo": "Aprilia, Legambiente premia la città tra i sei comuni più virtuosi del Lazio",
+   "sottotitolo": "Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune sopra i 50 mila abitanti della provincia di a ricevere il riconoscimento all’Ecoforum Lazio 2026…",
+   "link": "https://www.sferamagazine.it/aprilia/aprilia-legambiente-premia-la-citta-tra-i-sei-comuni-piu-virtuosi-del-lazio/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/premiazione-300x224.png",
+   "data": "2026-12-17T16:18:28.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "comune riciclone",
+    "legambiente",
+    "premiazione",
+    "progetto ambiente"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "parte della sezione \"progetto ambiente\", \"differenziata\" nel sottotitolo (7 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "20eb3b9499c5",
    "titolo": "Aprilia e la raccolta differenziata: dopo il record del 2019 la città perde oltre 5 punti, ma resta Comune Riciclone",
    "sottotitolo": "Dopo il massimo storico del 2019, è stato un lento calo fino alla percentuale ufficiale del 2025. Nel confronto con il resto del territorio, Aprilia mantiene comunque un vantaggio…",
