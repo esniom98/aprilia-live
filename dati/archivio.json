@@ -1,6 +1,46 @@
 {
  "articoli": [
   {
+   "id": "d7fc55316c55",
+   "titolo": "Aprilia, maxi sequestro di droga: oltre 13 chili di hashish nascosti tra pacchi postali e boiler",
+   "sottotitolo": "Operazione della Guardia di Finanza tra controlli stradali e perquisizioni domiciliari. Scoperti 133 panetti di hashish per 13,35 chilogrammi L'articolo Aprilia, maxi sequestro di…",
+   "link": "https://www.latinanews.eu/aprilia-maxi-sequestro-di-droga-oltre-13-chili-di-hashish-nascosti-tra-pacchi-postali-e-boiler/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/18122026_111348_IMG_9807.JPG.jpg",
+   "data": "2026-12-18T12:00:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "droga",
+    "hashish",
+    "topnews"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"sequestr\" nel titolo, \"droga\" nel titolo, \"domiciliari\" nel sottotitolo, \"guardia di finanza\" nel sottotitolo, \"perquisizion\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"controlli\" nel sottotitolo (18 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "5d8c806387fa",
+   "titolo": "Aprilia, via degli Oleandri verso la riapertura: partiti i lavori di puntellamento della palazzina crollata.",
+   "sottotitolo": "Con il consolidamento dell’edificio crollato, ora, si punta a ripristinare al più presto il transito.",
+   "link": "https://www.studio93.it/aprilia-via-degli-oleandri-verso-la-riapertura-partiti-i-lavori-di-puntellamento-della-palazzina-crollata",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/FP29v1fWDr7uOdH8EBlFucSRo5Nyseij71tQhenI.jpg",
+   "data": "2026-12-18T11:51:17.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineVerificata": true
+  },
+  {
    "id": "3f46cd23c72b",
    "titolo": "Convegno gratuito “Fibromialgia: ascolto, cura e movimento” a cura dell'Aisf Aprilia. Appuntamento a Sonnino.",
    "sottotitolo": "L'evento è cura di Gabriella Lecce (Referente Pazienti AISF ODV Aprilia Lazio) con il patrocinio del Comune di Sonnino.",
@@ -53,7 +93,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "3b336f15dab0",
