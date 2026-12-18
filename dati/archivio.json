@@ -15,7 +15,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"carabinieri\" nel titolo (6 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "7179bba0ff1b",
@@ -30,11 +30,12 @@
    "fonte": "Radio Cassino",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Maxi retata antidroga ad Aprilia: in manette due spacciatori\"; indizi deboli: \"sequestr\" nel titolo (2 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"sequestr\" nel titolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo, \"finanzieri\" nel sottotitolo (9 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNd3BpNGE2Y3dTQVpNMi1ULURXbzBtU1d6S3JVY08zYk1nZzJZVUNzNjAyUEdDYmtSUjZDVDN3aVNRb3pWOFh3Q3g3UlhJcFlmdTZOazJEdEJIdW1Ua2ozcUFObXB5cE9OS1NZMUhsQWFqY1dDZWRtYktwMkNiTTZoRXVneVduUHBQUUQ0c3pNYVZkZy02S1c4ZlJrYS1JZTNfUGlF?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "47293ca25ce5",
