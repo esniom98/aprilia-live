@@ -161,6 +161,23 @@
    "immagineProvata": true
   },
   {
+   "id": "46dfbe39f1b6",
+   "titolo": "Violenza sulle donne, ad Aprilia una panchina rossa nel Parco Carroceto",
+   "sottotitolo": "Inaugurato un simbolo contro la violenza di genere davanti all'ospedale, con un cartello che indica come chiedere aiuto. L'iniziativa della struttura sanitaria e della fondazione…",
+   "link": "https://www.latinatoday.it/attualita/violenza-donne-panchina-rossa-parco-carroceto-ospedale-citta-aprilia.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/64244080625606/violenza-sulle-donne-ad-aprilia-una-panchina-rossa-nel-parco-carroceto-l-iniziativa-dell-ospedale-citta-di-aprilia-e-della-fondazione-lifenet.jpg",
+   "data": "2026-12-18T13:46:00.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"panchina rossa\" nel titolo, \"iniziativa\" nel sottotitolo (7 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "273a7d51a795",
    "titolo": "Aprilia, Aggredisce la moglie a Campoverde, scatta il divieto di avvicinamento per un 47enne",
    "sottotitolo": "Una telefonata rimasta senza risposta ha fatto scattare l’intervento dei Carabinieri, permettendo di portare alla luce una presunta situazione di violenza domestica. Nella…",
@@ -219,6 +236,24 @@
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"dipendenti\" nel sottotitolo (1 punti, nessuna parola forte)",
    "immagineVerificata": true
+  },
+  {
+   "id": "2b6928aa2da1",
+   "titolo": "Da Aprilia una nuova sfida al digitale internazionale: nasce l'app Diascroll",
+   "sottotitolo": "Sviluppata dalla società pontina LiMi Technologies S.r.l., l'applicazione raccoglie diario, impegni e attività in un'unica linea del tempo. I dati restano cifrati e custoditi…",
+   "link": "https://www.latinatoday.it/attualita/aprilia-applicazione-diascroll.html",
+   "immagine": "https://www.latinatoday.it/~shared/images/v2015/brands/citynews-latinatoday.png",
+   "data": "2026-12-18T13:32:31.000Z",
+   "sezioniSito": [
+    "attualità",
+    "economia"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "eventi",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"diario\" nel sottotitolo (1 punti)",
+   "immagineProvata": true
   },
   {
    "id": "7405f7088371",
@@ -2402,7 +2437,7 @@
    "fonteId": "googlenews",
    "categoria": "eventi",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Violenza sulle donne, nuova panchina rossa al Parco Carrocet\"; indizi deboli: \"panchina rossa\" nel titolo (6 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Violenza sulle donne, ad Aprilia una panchina rossa nel Parc\"; indizi deboli: \"panchina rossa\" nel titolo (6 punti)",
    "originaleTentativi": 3
   },
   {
