@@ -1,6 +1,33 @@
 {
  "articoli": [
   {
+   "id": "533513e63e6e",
+   "titolo": "Aprilia, chiama in centrale senza parlare: salvata dal marito violento",
+   "sottotitolo": "L'operatore dell'Arma si insospettisce e chiede l'invio di una pattuglia. A Campoverde i carabinieri assistono all'aggressione. Codice Rosso L'articolo Aprilia, chiama in centrale…",
+   "link": "https://www.latinanews.eu/aprilia-chiama-in-centrale-senza-parlare-salvata-dal-marito-violento/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/02/Carabinieri-Campoverde.jpg",
+   "data": "2026-12-18T18:33:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aggredita",
+    "aprilia",
+    "campoverde",
+    "chiamata",
+    "codice",
+    "moglie",
+    "operativa",
+    "rosso",
+    "sala",
+    "topnews"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"carabinieri\" nel sottotitolo, \"aggressione\" nel sottotitolo (9 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "5aa4a1e6a099",
    "titolo": "I LADRI ASSALTANO LE SEDI DI CB RONDINE E BANCO ALIMENTARE",
    "sottotitolo": "Effrazione notturna dei ladri ad Aprilia: assaltate le sedi della Protezione Civile Cb Rondine e del Banco Alimentare. Sono almento 8 le persone vestiti con tute e con dei…",
@@ -18,7 +45,25 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"ladri\" nel titolo, \"ladri\" nel sottotitolo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
+  },
+  {
+   "id": "3926acdef734",
+   "titolo": "Il marito la aggredisce, lei chiama il 112 in silenzio: una pattuglia arriva a casa e la mette in salvo",
+   "sottotitolo": "L'intervento dei carabinieri in un'abitazione di Campoverde. Per il marito violento scatta il divieto di avvicinamento con braccialetto elettronico",
+   "link": "https://www.latinatoday.it/cronaca/aggressione-aprilia-allontanamento-marito-violento.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/31151855106071/carabinieri-campoverde-2-2.jpeg",
+   "data": "2026-12-18T17:17:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"carabinieri\" nel sottotitolo, \"braccialetto elettronico\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
   },
   {
    "id": "e9b8d9c3e6f4",
