@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "3f46cd23c72b",
+   "titolo": "Convegno gratuito “Fibromialgia: ascolto, cura e movimento” a cura dell'Aisf Aprilia. Appuntamento a Sonnino.",
+   "sottotitolo": "L'evento è cura di Gabriella Lecce (Referente Pazienti AISF ODV Aprilia Lazio) con il patrocinio del Comune di Sonnino.",
+   "link": "https://www.studio93.it/convegno-gratuito-fibromialgia-ascolto-cura-e-movimento-a-cura-dellaisf-aprilia-appuntamento-a-sonnino",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/IZl6qz5m9HdPtm9rXoDEc40N5GHnrYIckOn0LcHh.jpg",
+   "data": "2026-12-18T11:34:24.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "sonnino",
+    "altre notizie",
+    "fibromialgia",
+    "aisf"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"appuntamento\" nel titolo, \"convegno\" nel titolo, \"evento\" nel sottotitolo (5 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "136b60ac18b3",
    "titolo": "Blitz antidroga ad Aprilia: 13 chili di hashish nei boiler, due arresti",
    "sottotitolo": "Droga nascosta nei pacchi e in casa: scatta il carcere per due.",
@@ -32,7 +53,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "3b336f15dab0",
