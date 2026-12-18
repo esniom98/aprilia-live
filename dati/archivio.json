@@ -1,6 +1,40 @@
 {
  "articoli": [
   {
+   "id": "e9b8d9c3e6f4",
+   "titolo": "Aprilia, furto alla C.B. Rondine: banda di ladri devasta la sede al polo Culturaprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWkpsMU9tOWxseGE4T3VQN1l1c0ZmWUQ3SnhuUFMxUlpfLWYxcmJ5cDZseUVlLU1vZk1xOVRjN01rMjJjeExIdHg5OV9QbHdFYzV5czJ4OFl0ZWRxUlNLWDg2ZVVlTS1NQ3EwTDVzcVV1WWlDSk5XV2FmMDhyNkRBU1o1WktoMUduTnpsRl9wRENnWlBQNlpJU3RVT2pXUEVDaEJVb1J3bHFfcEI2V0c3RWtZeHVMVjAtMy1sbFAwX2tUNFdFMGxrenl0bm43ZmM?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T17:00:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo, \"ladri\" nel titolo (12 punti)",
+   "originaleTentativi": 1
+  },
+  {
+   "id": "88e93cc9f780",
+   "titolo": "Aprilia, benedizione del Presepe 2026 a Fossignano: domenica 20 dicembre al via anche il tesseramento 2027",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOdjNMRnlWeUxMWVZkNEFNNVVDSzRTS1B2WWpPOVFFblpobE1SbU1zOWRrNHYxVjA4VDdIdjFuU25UVElOQTBXWTAzMVRzMG1fLU55YUFDN3I2TUtkLUpEcXFYcXRubkkxR3dfQzhEVGlJSVFUX2t3Vkw0a2lCNVNDNEZ5V0d5dmR5RzQzd0QwZ1Y4Y0VoeEdEb3MwWEZuVDIzVDU5QlNMX2cxNFhlNmpadnVIT0N3TG1rX3hxbTU4XzJ0dUNTYWowWkJYeEVhcTBZbWV5SlJZSUlleDZ5dFdBYw?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T16:43:36.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Il Giornale dei Castelli Romani",
+   "fonteUrl": "https://www.giornaleinfocastelliromani.it",
+   "fonte": "Il Giornale dei Castelli Romani",
+   "fonteId": "googlenews",
+   "categoria": "eventi",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Il Comitato di Quartiere Fossignano invita la cittadinanza a\"; indizi deboli: \"presepe\" nel titolo (2 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "fcc871fcadf1",
    "titolo": "APRILIA: Ladri nella sede della protezione civile Cb Rondine",
    "sottotitolo": "APRILIA – Vandali e ladri nella sede della associazione di protezione civile Cb Rondine di Aprilia....",
@@ -225,7 +259,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo, \"droga\" nel titolo (8 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "01113c7bc79c",
