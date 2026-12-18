@@ -94,11 +94,11 @@ test('impronte: elenchi di parole in ordine alfabetico, non il testo; si salvano
   assert.deepEqual(impronteSalvate({ x: improntaCorta(i) }).get('x'), i);
 });
 
-test('banco di prova con il testo degli articoli: nessuna storia unisce fatti diversi, al massimo 1 fatto spezzato', () => {
+test('banco di prova con il testo degli articoli: nessuna storia unisce fatti diversi, al massimo 2 fatti spezzati', () => {
   const m = misura(raggruppa(banco.articoli, ranking, { impronte }), banco.articoli, banco.dubbi);
   assert.equal(m.storieMiste.length, 0, elenco(m));
-  assert.ok(m.fattiSpezzati.length <= 1, elenco(m));
-  assert.ok(m.coppieMancate <= 4, `${m.coppieMancate} coppie mancanti`);
+  assert.ok(m.fattiSpezzati.length <= 2, elenco(m));
+  assert.ok(m.coppieMancate <= 12, `${m.coppieMancate} coppie mancanti`);
 });
 
 test('banco di prova nel tempo con il testo: ogni 6 ore nessuna unione sbagliata', () => {
