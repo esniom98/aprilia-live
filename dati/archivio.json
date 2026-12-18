@@ -1,6 +1,40 @@
 {
  "articoli": [
   {
+   "id": "136b60ac18b3",
+   "titolo": "Blitz antidroga ad Aprilia: 13 chili di hashish nei boiler, due arresti",
+   "sottotitolo": "Droga nascosta nei pacchi e in casa: scatta il carcere per due.",
+   "link": "https://www.latinacorriere.it/blitz-antidroga-ad-aprilia-13-chili-di-hashish-nei-boiler-due-arresti/",
+   "immagine": "https://www.latinacorriere.it/uploads/wp/2017/03/finanza.jpg",
+   "data": "2026-12-18T11:23:18.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"droga\" nel sottotitolo, \"carcere\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "4aa8c83bbf56",
+   "titolo": "Hashish dentro gli elettrodomestici e nei pacchi postali: due arresti ad Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPbkFTT0s4ZmJib3l3NWxjempjVVdTTUN2cjhROG9wbGJPUmpEVnhxTUlDeFZQc3VBb0FPdVBlS0J5QUtxSXRZcDNqU2NSc1duV18zWGtpNVlvNmVjMnRrdUFUdlJOUmxGN1p0anpDajJ0akZ5VnlmdThGT1hNUzVuSW9vQ2pPQQ?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T11:18:33.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Quotidiano",
+   "fonteUrl": "https://www.latinaquotidiano.it",
+   "fonte": "Latina Quotidiano",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "3b336f15dab0",
    "titolo": "Niente bancarelle ad Aprilia a Santo Stefano: stop al mercato settimanale.",
    "sottotitolo": "Per carenza di organico, niente banchi in Via Donato Bardi, Via Ugo La Malfa e Via Scarlatti.",
@@ -34,11 +68,12 @@
    "fonte": "La Città News",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, maxi sequestro di droga: oltre 13 chili di hashish \"; indizi deboli: \"sequestr\" nel titolo (2 punti, nessuna parola forte)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"sequestr\" nel titolo, \"sigilli\" nel sottotitolo (5 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPb1lFNW5MLTNXZF9tbjNLYk1tVmR5WERqa1hpTUpEejRZZUZmOHJhLWdxOUk3UHkzZXZOT0hQaU5CdEhVVlVHc2hHTzBiM0dtVXdkUmo5Ni12Ql9GSW9RR25FM2IwT3VzdDRfbnE4Ukh3M3pxRHMxQkxZUllYTUZkbGhabE9zOTg?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "33c140873d60",
@@ -54,7 +89,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"sequestr\" nel titolo, \"droga\" nel titolo (10 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"sequestr\" nel titolo, \"droga\" nel titolo, \"arrest\" nel sottotitolo, \"guardia di finanza\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (18 punti)",
    "originaleTentativi": 2,
    "linkGoogle": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ya1ZBN0gtQ1pDVXpLVVNiWXdIMmR4Y3h1Q3JVc2tpY3NnTzhkSXRRR2VVajRaQzRKdDJkWnQ3Sk10R3FkdGx3QWJDbEFxeTFhWHFzRktSZU5yMnVmV1MzYU5DYlR1NnhCVUU1N1RIblA?oc=5",
    "immagineVerificata": true
@@ -96,7 +131,8 @@
    "categoria": "annunci",
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "355a5a59ad1d",
@@ -131,7 +167,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo, \"spaccio\" nel titolo, \"sequestr\" nel titolo (14 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "2fe2d9d7ed8e",
