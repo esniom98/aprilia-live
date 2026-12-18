@@ -1,4 +1,4 @@
-// Le categorie sul banco di prova: 227 notizie vere dal 10 al 17/12 con la categoria giusta decisa a mano.
+// Le categorie sul banco di prova: 228 notizie vere dal 10 al 18/12 con la categoria giusta decisa a mano.
 // Restano solo gli errori conosciuti qui sotto: una modifica che ne aggiunge anche uno solo fa fallire la prova.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,12 +14,11 @@ const rilevanza = await leggi('../../dati/config/rilevanza.json');
 const banco = await leggi('./fixture/categorie-banco-di-prova.json');
 const luoghi = [...rilevanza.luogo.citta, ...rilevanza.luogo.altriComuni];
 
-// errori che restano (17/12 sera), con il perché
+// errori che restano (18/12 mattina), con il perché
 const CONOSCIUTI_ARTICOLI = [
   // "scuola" è una parola forte di Eventi e cultura; il mutuo del Comune è solo un indizio debole della Politica
-  'Nettuno, il mutuo per i lavori antincendio a scuola finanzia il restyling di via della Liberazione',
-  // il sito la mette nella sezione cronaca (indirizzo); la storia però va giusta in Eventi e cultura con le altre fonti
-  'Aprilia, una panchina rossa, simbolo della violenza di genere con un cartello che indica le modalità per chiedere aiuto'
+  'Nettuno, il mutuo per i lavori antincendio a scuola finanzia il restyling di via della Liberazione'
+  // la panchina rossa di AGR (sezione "cronaca" nell'indirizzo) è giusta dal 18/12: "cronaca" è una sezione larga
 ];
 const CONOSCIUTI_STORIE = [
   'Nettuno, il mutuo per i lavori antincendio a scuola finanzia il restyling di via della Liberazione',
@@ -53,5 +52,5 @@ test('banco di prova delle categorie: sulle notizie che l\'app mostra (solo Apri
   const nellApp = banco.articoli.filter((a) => ammessa(a, ambiti.get(a.fonteId) ?? 'provincia', filtro, rilevanza.luogo, luogoPrincipale) || soloComeFonte(a, filtro, rilevanza.luogo, luogoPrincipale));
   const m = misuraCategorie(nellApp, config, { luoghi, ranking, rilevanza });
   assert.deepEqual(m.erroriStorie, []);
-  assert.ok(m.erroriArticoli.length <= 1, m.erroriArticoli.map((e) => e.titolo).join('\n'));
+  assert.ok(m.erroriArticoli.length === 0, m.erroriArticoli.map((e) => e.titolo).join('\n'));
 });

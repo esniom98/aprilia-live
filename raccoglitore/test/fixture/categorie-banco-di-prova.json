@@ -1,5 +1,5 @@
 {
- "_aiuto": "Banco di prova delle categorie: tutti gli articoli diversi visti dal 10 al 17/12/2026 (archivio.json, la sua storia su git e i banchi di prova precedenti), 227 in tutto (tolti i 2 di MotoGP e la pagina di risultati di Sofascore, che il raccoglitore scarta sempre). attesa = la categoria giusta decisa a mano. ancheBene = altre categorie accettabili per le notizie davvero a metà (es. la conferenza sull economia dei Castelli Romani): non contano come errore. Si misura con: node strumenti/misura-categorie.mjs",
+ "_aiuto": "Banco di prova delle categorie: tutti gli articoli diversi visti dal 10 al 18/12/2026 (archivio.json, la sua storia su git e i banchi di prova precedenti), 228 in tutto (tolti i 2 di MotoGP e la pagina di risultati di Sofascore, che il raccoglitore scarta sempre). attesa = la categoria giusta decisa a mano. ancheBene = altre categorie accettabili per le notizie davvero a metà (es. la conferenza sull economia dei Castelli Romani): non contano come errore. Si misura con: node strumenti/misura-categorie.mjs",
  "articoli": [
   {
    "id": "48b1e15f269d",
@@ -3015,6 +3015,17 @@
    "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxONGFHbmxONXF1SGNIYTg4c3ZaVmdLcjhmV29pU2xySDZsUHJzeEpQZVV5NWh1Sk5rZkNWc2lkWkdZZmxMNE45NWhlNExGNFNWM0cwOW9SdllxMERBREdzaVdqR0FPTzQxWlpDeEE5UDMtQjFUYlprU3Y3dmpLMGNVNGhLSXd0MnFoem5LdWY5LUlwSHhsM3NwN1ZFS3VHSkRyV19OdGdqVmpoNnlmdXBoZUgzd1VkeGlvV0NQbk8zemFpZXpWMmNNc3F0MXluY3MzNFNKNENncjY?oc=5",
    "data": "2026-12-17T14:45:00.000Z",
    "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "sezioniSito": []
+  },
+  {
+   "id": "fe3e87dc5c5f",
+   "attesa": "sport",
+   "titolo": "Torneo Città di Aprilia. Argento per D’Amico",
+   "sottotitolo": "↪Un saluto sul podio, nel segno delle emozioni e dei risultati. Nadia D’Amico chiude nel migliore dei modi la sua...",
+   "link": "https://www.lanazione.it/grosseto/cronaca/torneo-citta-di-aprilia-argento-f035fc46",
+   "data": "2026-12-18T07:05:55.000Z",
+   "fonte": "La Nazione",
    "fonteId": "googlenews",
    "sezioniSito": []
   }
