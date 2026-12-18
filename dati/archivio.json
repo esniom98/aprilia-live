@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "fcc871fcadf1",
+   "titolo": "APRILIA: Ladri nella sede della protezione civile Cb Rondine",
+   "sottotitolo": "APRILIA – Vandali e ladri nella sede della associazione di protezione civile Cb Rondine di Aprilia....",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-ladri-nella-sede-della-protezione-civile-cb-rondine/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261218_170459.jpg",
+   "data": "2026-12-18T16:31:02.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"ladri\" nel titolo, \"ladri\" nel sottotitolo, \"vandali\" nel sottotitolo (16 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "c51f2e75d4be",
    "titolo": "PARCO CANILE AD APRILIA, PD: “SUBITO UN CONFRONTO TRA COMUNE E ASSOCIAZIONI”",
    "sottotitolo": "Parco canile, il Partito Democratico di Aprilia: “Subito un confronto tra Comune e associazioni sul bando regionale” Il Partito Democratico di Aprilia chiede alla Commissione…",
@@ -17,7 +34,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"pd\" nel titolo, \"partito\" nel sottotitolo (15 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "52238ea3b28b",
