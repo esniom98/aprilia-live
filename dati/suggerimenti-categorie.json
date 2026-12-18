@@ -35,6 +35,17 @@
       ]
     },
     {
+      "sezione": "importante",
+      "categoria": "cronaca",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Aprilia, Aggredisce la moglie a Campoverde, scatta il divieto di avvicinamento per un 47enne",
+        "Aprilia, Hashish nascosto in pacchi postali e boiler, due arresti e oltre 13 chili di droga sequestrati",
+        "Aprilia, Fermata sulla Pontina con hashish e 8mila euro, arrestata 46enne: droga anche in casa"
+      ]
+    },
+    {
       "sezione": "cronaca aprilia",
       "categoria": "cronaca",
       "notizie": 3,

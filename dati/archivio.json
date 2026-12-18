@@ -1,6 +1,83 @@
 {
  "articoli": [
   {
+   "id": "47293ca25ce5",
+   "titolo": "Campoverde, accusato di violenze sulla moglie: divieto di avvicinamento e braccialetto per un 47enne",
+   "sottotitolo": "Un 47enne accusato di violenze sulla moglie è stato sottoposto al divieto di avvicinamento con braccialetto elettronico a Campoverde, frazione di Aprilia. [Leggi Tutto] L'articolo…",
+   "link": "https://www.telegolfo.com/campoverde-47enne-divieto-avvicinamento-braccialetto-elettronico/",
+   "immagine": "https://www.telegolfo.com/wp-content/uploads/2026/12/campoverde-accusato-di-violenze-sulla-moglie-divieto-di-avvicinamento-e-braccialetto-per-u-001-1200x675.webp",
+   "data": "2026-12-18T14:01:27.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "braccialetto elettronico",
+    "campoverde",
+    "carabinieri",
+    "codice rosso",
+    "violenza domestica"
+   ],
+   "fonte": "Telegolfo",
+   "fonteId": "telegolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"braccialetto elettronico\" nel sottotitolo (9 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "50773f659118",
+   "titolo": "Meteo Aprilia, 19 dicembre 2026: piogge e possibili schiarite nella giornata",
+   "sottotitolo": "Ad Aprilia il 19 dicembre 2026 il tempo sarà variabile: scopri quando sono previste le piogge più consistenti e una possibile pausa.",
+   "link": "https://www.studio93.it/meteo-aprilia-19-dicembre-2026-piogge-e-possibili-schiarite-nella-giornata",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/3suZwC9cCfslIeur77UQ7s7ElhLrlgKAz8jMBS5z.jpg",
+   "data": "2026-12-18T14:00:11.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "aa7497f62cc0",
+   "titolo": "Aprilia, maltrattamenti alla moglie: divieto di avvicinamento e braccialetto elettronico",
+   "sottotitolo": "Nella giornata di giovedì, ad Aprilia, nella frazione di Campoverde, i carabinieri della Stazione locale hanno eseguito la misura cautelare del divieto di avvicinamento con…",
+   "link": "https://www.h24notizie.com/2026/12/18/aprilia-maltrattamenti-alla-moglie-divieto-di-avvicinamento-e-braccialetto-elettronico/",
+   "immagine": null,
+   "data": "2026-12-18T13:51:56.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "carabinieri",
+    "maltrattamenti in famiglia"
+   ],
+   "fonte": "h24 notizie",
+   "fonteId": "h24notizie",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"maltrattament\" nel titolo, \"braccialetto elettronico\" nel titolo, \"carabinieri\" nel sottotitolo (21 punti)",
+   "immagineTentativi": 1
+  },
+  {
+   "id": "273a7d51a795",
+   "titolo": "Aprilia, Aggredisce la moglie a Campoverde, scatta il divieto di avvicinamento per un 47enne",
+   "sottotitolo": "Una telefonata rimasta senza risposta ha fatto scattare l’intervento dei Carabinieri, permettendo di portare alla luce una presunta situazione di violenza domestica. Nella…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-aggredisce-la-moglie-a-campoverde-scatta-il-divieto-di-avvicinamento-per-un-47enne/",
+   "immagine": "https://www.mondoreale.it/wp-content/uploads/2026/12/Screenshot-2026-12-18-alle-14.41.18-e1797601305139.png",
+   "data": "2026-12-18T13:42:32.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "importante"
+   ],
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"carabinieri\" nel sottotitolo (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "1438cb99f2c3",
    "titolo": "AGGREDISCE LA MOGLIE: SCATTA IL DIVIETO DI AVVICINAMENTO E IL BRACCIALETTO",
    "sottotitolo": "Nella giornata di ieri, ad Aprilia nella frazione di Campoverde, i Carabinieri della locale Stazione hanno eseguito la misura cautelare del divieto di avvicinamento con…",
@@ -17,7 +94,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"carabinieri\" nel sottotitolo (6 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "ec56786fd564",
