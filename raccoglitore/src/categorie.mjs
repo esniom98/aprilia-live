@@ -20,7 +20,7 @@
 // Tutte le parole e i pesi stanno in dati/config/categorie.json.
 import { normalizza, trova, parole, similarita, creaDizionario, nomiPropri } from './testo.mjs';
 
-const PESI_PREDEFINITI = { sezioneSito: 6, parteDiSezione: 4, indirizzo: 6, forte: 3, parola: 1, titolo: 2, sottotitolo: 1, sogliaSicura: 3, contesto: 4, deboliDiverse: 0 };
+const PESI_PREDEFINITI = { sezioneSito: 6, parteDiSezione: 4, indirizzo: 6, sezioneLarga: 3, forte: 3, parola: 1, titolo: 2, sottotitolo: 1, sogliaSicura: 3, contesto: 4, deboliDiverse: 0 };
 const GIORNO = 24 * 3600e3;
 
 /** Le parti dell'indirizzo che possono essere una sezione (tutte tranne l'ultima, che è il titolo dell'articolo). */
@@ -72,9 +72,21 @@ export function puntiCategorie(notizia, config) {
     (motivi[id] ??= []).push(motivo);
     if (sicuro) sicure.add(id);
   };
-  // 1 e 2: sezioni del sito (una categoria conta una volta sola per tipo di indizio)
-  const daSezioni = new Set((notizia.sezioniSito ?? []).map((s) => traduzioneSezioniSito[s.toLowerCase().trim()]).filter(Boolean));
-  for (const id of daSezioni) aggiungi(id, pesi.sezioneSito, 'sezione del sito', true);
+  // 1 e 2: sezioni del sito (una categoria conta una volta sola per tipo di indizio).
+  //  Le "sezioniLarghe" (es. "cronaca") sono i contenitori in cui i giornali grandi mettono tutte le notizie della
+  //  città, anche sport ed eventi (La Nazione: /grosseto/cronaca/torneo-...): valgono come una parola forte
+  //  (pesi.sezioneLarga), non come una sezione sicura, così una parola forte di un'altra categoria nel titolo vince
+  const larghe = new Set((config.sezioniLarghe ?? []).map((s) => s.toLowerCase().trim()));
+  const sezione = (s, id, peso, motivo) => {
+    if (larghe.has(s)) return { id, peso: Math.min(peso, pesi.sezioneLarga), motivo: `sezione larga "${s}" (${motivo})` };
+    return { id, peso, motivo };
+  };
+  const unaVolta = (voci) => [...new Map(voci.filter((v) => v.id).sort((a, b) => a.peso - b.peso).map((v) => [v.id, v])).values()];
+  const daSezioni = new Set();
+  for (const v of unaVolta((notizia.sezioniSito ?? []).map((s) => s.toLowerCase().trim()).map((s) => sezione(s, traduzioneSezioniSito[s], pesi.sezioneSito, 'sezione del sito')))) {
+    daSezioni.add(v.id);
+    aggiungi(v.id, v.peso, v.motivo, true);
+  }
   // sezioni non tradotte per intero: contano le singole parole (es. "babbo natale in vespa" → natale → Eventi)
   const daParti = new Map();
   for (const s of notizia.sezioniSito ?? []) {
@@ -86,8 +98,9 @@ export function puntiCategorie(notizia, config) {
     }
   }
   for (const [id, s] of daParti) aggiungi(id, pesi.parteDiSezione, `parte della sezione "${s}"`, true);
-  const daIndirizzo = new Set(sezioniDaIndirizzo(notizia.link).map((s) => traduzioneSezioniSito[s]).filter(Boolean));
-  for (const id of daIndirizzo) aggiungi(id, pesi.indirizzo, 'sezione nell\'indirizzo', true);
+  for (const v of unaVolta(sezioniDaIndirizzo(notizia.link).map((s) => sezione(s, traduzioneSezioniSito[s], pesi.indirizzo, 'sezione nell\'indirizzo')))) {
+    aggiungi(v.id, v.peso, v.motivo, true);
+  }
   // 3: parole chiave. Vince la frase più lunga: se una parola sta dentro una frase più lunga trovata nello stesso
   //    punto (di qualsiasi categoria, o tra le "frasiNeutre"), conta solo la frase lunga. Così "polizia stradale"
   //    (Viabilità) non vale anche "polizia" (Cronaca), "spettacolo viaggiante" non vale "spettacolo" (Eventi),
@@ -151,7 +164,7 @@ export function spiegaCategoria(notizia, config) {
   const { punti, motivi, pesi, sicure } = puntiCategorie(notizia, config);
   const m = migliore(punti, config.ordine);
   if (!m) return { categoria: config.predefinita, certezza: 'predefinita', motivo: 'nessun indizio', punti };
-  const daSito = motivi[m.id].some((x) => x.startsWith('sezione'));
+  const daSito = motivi[m.id].some((x) => x.startsWith('sezione') && !x.startsWith('sezione larga'));
   // Cronaca e Politica (config.richiedonoIndizioForte) non sono mai sicure con le sole parole deboli
   const serveForte = (config.richiedonoIndizioForte ?? []).includes(m.id) && !sicure.has(m.id);
   const certezza = daSito ? 'sezione' : m.punti >= pesi.sogliaSicura && m.punti > m.secondo && !serveForte ? 'parole' : 'debole';

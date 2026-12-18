@@ -558,3 +558,39 @@ test('lotterie sempre in Info utili, mai in Eventi e cultura (17/12, segnalazion
   const conSezione = art('La lotteria del Carnevale apriliano: estrazione domenica', '', 'https://www.aprilianews.it/eventi/lotteria-carnevale/', { sezioniSito: ['Eventi'] });
   assert.equal(spiegaCategoria(conSezione, categorie).categoria, 'annunci');
 });
+
+// 18/12, segnalazione di Simone: "Torneo Città di Aprilia. Argento per D'Amico" (La Nazione, tiro con l'arco) era in
+// Cronaca solo perché il giornale mette tutte le notizie della città in /grosseto/cronaca/. "cronaca" ora è una sezione
+// larga (vale come una parola forte, non come una sezione sicura) e Sport conosce tornei, medaglie e sport minori
+test('sport: tornei, medaglie e sport minori vanno in Sport, anche con la sezione "cronaca" di un giornale grande', () => {
+  const vero = art('Torneo Città di Aprilia. Argento per D’Amico', '↪Un saluto sul podio, nel segno delle emozioni e dei risultati. Nadia D’Amico chiude nel migliore dei modi la sua...', 'https://www.lanazione.it/grosseto/cronaca/torneo-citta-di-aprilia-argento-f035fc46');
+  assert.equal(spiegaCategoria(vero, categorie).categoria, 'sport');
+  const casi = [
+    ['Tiro con l’arco, gli arcieri di Aprilia sul podio a Latina', '', 'sport'],
+    ['Medaglia d’oro per la giovane schermitrice apriliana', '', 'sport'],
+    ['Campionati italiani di pattinaggio, bronzo per Aprilia', '', 'sport'],
+    ['Taekwondo, tre atleti dell’Asd Aprilia ai campionati regionali', '', 'sport'],
+    ['Pallanuoto e canottaggio, la polisportiva apriliana fa il pieno di medaglie', '', 'sport'],
+    ['Ginnastica ritmica, argento per le ragazze di Aprilia', '', 'sport'],
+    ['Torneo di burraco per beneficenza al centro anziani', '', 'sport'],
+    // la sezione "cronaca" resta Cronaca quando non c'è niente di più preciso
+    ['Aprilia, incendio in un capannone: intervengono i vigili del fuoco', '', 'cronaca'],
+    // le parole forti della Cronaca vincono comunque sullo sport
+    ['Rissa dopo la partita di calcio: arrestati due tifosi', '', 'cronaca'],
+    ['Furto nella sede della polisportiva: rubate le medaglie', '', 'cronaca'],
+    // oro e argento da soli non bastano per lo sport
+    ['Compro oro, controlli della Guardia di Finanza ad Aprilia', '', 'cronaca']
+  ];
+  for (const [titolo, sottotitolo, attesa] of casi) {
+    const a = art(titolo, sottotitolo, `https://www.giornale.test/latina/cronaca/${++n}`);
+    const r = spiegaCategoria(a, categorie);
+    const finale = controllaCategoria([{ ...a, categoria: r.categoria, categoriaCertezza: r.certezza }], r.categoria, categorie).categoria;
+    assert.equal(finale, attesa, `${titolo} (${r.motivo})`);
+  }
+  // "argento" da solo è un indizio debole: senza altro, il controllo prima della pubblicazione non la mette in Sport
+  const nozze = art('Nozze d’argento in Comune per 20 coppie');
+  const rn = spiegaCategoria(nozze, categorie);
+  assert.notEqual(controllaCategoria([{ ...nozze, categoria: rn.categoria, categoriaCertezza: rn.certezza }], rn.categoria, categorie).categoria, 'sport');
+  // una sezione del sito precisa (es. "sport" di Aprilia News) vale ancora tutti i suoi punti
+  assert.equal(spiegaCategoria(art('Il Campus Aprilia pareggia', '', 'https://www.aprilianews.it/sport/campus/', { sezioniSito: ['Sport'] }), categorie).certezza, 'sezione');
+});

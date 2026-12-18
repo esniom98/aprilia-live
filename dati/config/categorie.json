@@ -1,5 +1,5 @@
 {
-  "_aiuto": "Come si sceglie la categoria di una notizia (raccoglitore/src/categorie.mjs). Si sommano i punti di più indizi: sezione dichiarata dal sito nel feed ('pesi.sezioneSito') e sezione nell'indirizzo dell'articolo, es. /eventi/ ('pesi.indirizzo'), tradotte con 'traduzioneSezioniSito'; se una sezione del sito non è nell'elenco per intero, valgono le sue singole parole ('pesi.parteDiSezione', es. 'spettacolo e cultura' → 'spettacolo'); parole 'forti' (quasi sicure, valgono 'pesi.forte') e 'parole' normali (indizi deboli, valgono 'pesi.parola'), moltiplicate per 'pesi.titolo' se nel titolo e 'pesi.sottotitolo' se nel sottotitolo. Una parola vale se una parola del testo inizia così ('arrest' trova arrestato); con '$' in fondo deve essere la parola intera ('tour$'). Se la categoria migliore ha meno di 'pesi.sogliaSicura' punti, contano anche le notizie degli stessi giorni sullo stesso argomento (titolo simile o stesso nome proprio raro), ognuna vale 'pesi.contesto'. Solo se non c'è nessun indizio vale 'predefinita' ('annunci', Info utili: avvisi, servizi, salute, consigli, rubriche, ricette, oroscopo; mai Cronaca per difetto). Nel contesto i nomi di città e paesi (rilevanza.json, 'luogo') non valgono come stesso nome. A parità di punti vince la categoria che viene prima in 'ordine'. Le sezioni generiche come 'attualità' o 'primo piano' non vanno tradotte: non dicono di cosa parla la notizia. Parole troppo generiche (es. 'comitato', che vale anche per i comitati di quartiere) non vanno messe in nessuna categoria. Prima della pubblicazione c'è un controllo (raccoglitore/src/coerenza.mjs): una notizia che ha solo indizi deboli, sommando tutte le sue fonti, va in 'predefinita' ed è segnata come dubbia in stato.json. 'richiedonoIndizioForte': categorie (Cronaca, Politica) che con le sole parole deboli non sono mai sicure: serve una parola forte o la sezione del sito. 'escludi' (dentro una categoria): frasi che, se presenti, annullano le parole deboli di quella categoria (es. 'comitato di quartiere' per la Politica). 'sezioniGeneriche': sezioni dei siti che non dicono niente (es. 'in primo piano'); servono solo al controllo 'sezioniSconosciute' in stato.json. Le sezioni sono 7 (dal 17 dicembre 2026): Scuola e Cultura sono dentro 'eventi' (Eventi e cultura), Salute è dentro 'annunci' (Info utili). Economia e lavoro non c'è più: lavoro, sindacati, licenziamenti, aziende e fabbriche vanno in Cronaca; appalti e fondi pubblici in Politica; tasse (TARI, IMU), bandi, scadenze, concorsi, offerte di lavoro, negozi e offerte commerciali in Info utili; gli scioperi dei trasporti in Viabilità. Le sezioni dei siti 'economia' e 'lavoro' sono tra le generiche: non dicono da sole dove va la notizia. Gli id interni ('eventi', 'annunci') non cambiano, cambia solo il nome mostrato. 'maiCon' (dentro una categoria): frasi che, se presenti nel titolo o nel sottotitolo, tolgono del tutto quella categoria (parole forti e sezioni del sito comprese, e anche il contesto). Usato per Eventi e cultura: lotterie, gratta e vinci, lotto, superenalotto e simili non sono mai Eventi e cultura (scelta di Simone, 17/12) e vanno in Info utili, dove sono parole forti. Non si usa 'lotto' da solo: vale anche per 'primo lotto dei lavori'. Dal 17/12 sera: (a) vince la frase più lunga: se una parola chiave sta dentro una frase più lunga trovata nello stesso punto (di qualsiasi categoria o di frasiNeutre), conta solo la frase lunga (es. 'polizia stradale' di Viabilità spegne 'polizia' di Cronaca); (b) 'frasiNeutre': frasi che non valgono per nessuna categoria e spengono le parole che contengono (es. 'partita da', 'partito da'); (c) 'pesi.deboliDiverse': con almeno 2 parole deboli diverse della stessa categoria che arrivano a 'sogliaSicura', e le altre categorie con meno della metà dei punti, la categoria è sicura anche senza parola forte (vale anche per Cronaca e Politica); (d) contesto per stesso nome: il nome non deve essere una parola chiave delle categorie (es. Vinci, Fondi), né la prima parola dopo un trattino o i due punti, e i due titoli devono avere almeno un'altra parola in comune. Prima di aggiungere una parola senza '$' controllare che non sia l'inizio di parole che non c'entrano (es. 'consigli' prendeva Consiglio, 'preside' prendeva presidente): per questo molte parole ora hanno '$'. Ogni modifica si misura con node raccoglitore/strumenti/misura-categorie.mjs sul banco di prova raccoglitore/test/fixture/categorie-banco-di-prova.json (227 notizie vere con la categoria giusta decisa a mano).",
+  "_aiuto": "Come si sceglie la categoria di una notizia (raccoglitore/src/categorie.mjs). Si sommano i punti di più indizi: sezione dichiarata dal sito nel feed ('pesi.sezioneSito') e sezione nell'indirizzo dell'articolo, es. /eventi/ ('pesi.indirizzo'), tradotte con 'traduzioneSezioniSito'; se una sezione del sito non è nell'elenco per intero, valgono le sue singole parole ('pesi.parteDiSezione', es. 'spettacolo e cultura' → 'spettacolo'); parole 'forti' (quasi sicure, valgono 'pesi.forte') e 'parole' normali (indizi deboli, valgono 'pesi.parola'), moltiplicate per 'pesi.titolo' se nel titolo e 'pesi.sottotitolo' se nel sottotitolo. Una parola vale se una parola del testo inizia così ('arrest' trova arrestato); con '$' in fondo deve essere la parola intera ('tour$'). Se la categoria migliore ha meno di 'pesi.sogliaSicura' punti, contano anche le notizie degli stessi giorni sullo stesso argomento (titolo simile o stesso nome proprio raro), ognuna vale 'pesi.contesto'. Solo se non c'è nessun indizio vale 'predefinita' ('annunci', Info utili: avvisi, servizi, salute, consigli, rubriche, ricette, oroscopo; mai Cronaca per difetto). Nel contesto i nomi di città e paesi (rilevanza.json, 'luogo') non valgono come stesso nome. A parità di punti vince la categoria che viene prima in 'ordine'. Le sezioni generiche come 'attualità' o 'primo piano' non vanno tradotte: non dicono di cosa parla la notizia. Parole troppo generiche (es. 'comitato', che vale anche per i comitati di quartiere) non vanno messe in nessuna categoria. Prima della pubblicazione c'è un controllo (raccoglitore/src/coerenza.mjs): una notizia che ha solo indizi deboli, sommando tutte le sue fonti, va in 'predefinita' ed è segnata come dubbia in stato.json. 'richiedonoIndizioForte': categorie (Cronaca, Politica) che con le sole parole deboli non sono mai sicure: serve una parola forte o la sezione del sito. 'escludi' (dentro una categoria): frasi che, se presenti, annullano le parole deboli di quella categoria (es. 'comitato di quartiere' per la Politica). 'sezioniGeneriche': sezioni dei siti che non dicono niente (es. 'in primo piano'); servono solo al controllo 'sezioniSconosciute' in stato.json. Le sezioni sono 7 (dal 17 dicembre 2026): Scuola e Cultura sono dentro 'eventi' (Eventi e cultura), Salute è dentro 'annunci' (Info utili). Economia e lavoro non c'è più: lavoro, sindacati, licenziamenti, aziende e fabbriche vanno in Cronaca; appalti e fondi pubblici in Politica; tasse (TARI, IMU), bandi, scadenze, concorsi, offerte di lavoro, negozi e offerte commerciali in Info utili; gli scioperi dei trasporti in Viabilità. Le sezioni dei siti 'economia' e 'lavoro' sono tra le generiche: non dicono da sole dove va la notizia. Gli id interni ('eventi', 'annunci') non cambiano, cambia solo il nome mostrato. 'maiCon' (dentro una categoria): frasi che, se presenti nel titolo o nel sottotitolo, tolgono del tutto quella categoria (parole forti e sezioni del sito comprese, e anche il contesto). Usato per Eventi e cultura: lotterie, gratta e vinci, lotto, superenalotto e simili non sono mai Eventi e cultura (scelta di Simone, 17/12) e vanno in Info utili, dove sono parole forti. Non si usa 'lotto' da solo: vale anche per 'primo lotto dei lavori'. Dal 17/12 sera: (a) vince la frase più lunga: se una parola chiave sta dentro una frase più lunga trovata nello stesso punto (di qualsiasi categoria o di frasiNeutre), conta solo la frase lunga (es. 'polizia stradale' di Viabilità spegne 'polizia' di Cronaca); (b) 'frasiNeutre': frasi che non valgono per nessuna categoria e spengono le parole che contengono (es. 'partita da', 'partito da'); (c) 'pesi.deboliDiverse': con almeno 2 parole deboli diverse della stessa categoria che arrivano a 'sogliaSicura', e le altre categorie con meno della metà dei punti, la categoria è sicura anche senza parola forte (vale anche per Cronaca e Politica); (d) contesto per stesso nome: il nome non deve essere una parola chiave delle categorie (es. Vinci, Fondi), né la prima parola dopo un trattino o i due punti, e i due titoli devono avere almeno un'altra parola in comune. Prima di aggiungere una parola senza '$' controllare che non sia l'inizio di parole che non c'entrano (es. 'consigli' prendeva Consiglio, 'preside' prendeva presidente): per questo molte parole ora hanno '$'. Ogni modifica si misura con node raccoglitore/strumenti/misura-categorie.mjs sul banco di prova raccoglitore/test/fixture/categorie-banco-di-prova.json (228 notizie vere con la categoria giusta decisa a mano). Dal 18/12: 'sezioniLarghe': sezioni (es. 'cronaca') in cui i giornali grandi mettono tutte le notizie della città, anche sport ed eventi (La Nazione: /grosseto/cronaca/torneo-...); valgono 'pesi.sezioneLarga' punti (come una parola forte) invece di quelli della sezione, e non rendono la categoria 'sezione', così una parola forte di un'altra categoria nel titolo vince. Sport conosce tornei, medaglie d'oro/d'argento/di bronzo, campionati italiani e regionali, polisportive, ASD e gli sport minori (tiro con l'arco, scherma, taekwondo, pallanuoto, pattinaggio...); 'argento' e 'bronzo' da soli sono solo indizi deboli, 'oro' non c'è (compro oro).",
   "ordine": [
     "cronaca",
     "politica",
@@ -19,7 +19,8 @@
     "sottotitolo": 1,
     "sogliaSicura": 3,
     "contesto": 4,
-    "deboliDiverse": 2
+    "deboliDiverse": 2,
+    "sezioneLarga": 3
   },
   "richiedonoIndizioForte": [
     "cronaca",
@@ -46,6 +47,11 @@
     "lavoro",
     "lavoro e economia",
     "economia e lavoro"
+  ],
+  "sezioniLarghe": [
+    "cronaca",
+    "cronaca locale",
+    "cronache"
   ],
   "categorie": {
     "cronaca": {
@@ -304,11 +310,52 @@
         "kickboxing",
         "atletica",
         "nuoto",
-        "superlega"
+        "superlega",
+        "torneo",
+        "tornei$",
+        "tiro con l arco",
+        "arcier",
+        "arco club",
+        "scherma",
+        "schermidor",
+        "ginnastica artistica",
+        "ginnastica ritmica",
+        "taekwondo",
+        "pallamano",
+        "pallanuoto",
+        "canottaggio",
+        "canoa$",
+        "triathlon",
+        "pesistica",
+        "powerlifting",
+        "tiro a segno",
+        "tiro a volo",
+        "pattinaggio",
+        "hockey",
+        "baseball",
+        "softball",
+        "equitazione",
+        "motocross",
+        "arrampicata sportiva",
+        "jiu jitsu",
+        "ju jitsu",
+        "muay thai",
+        "medaglia d oro",
+        "medaglia d argento",
+        "medaglia di bronzo",
+        "medaglie d oro",
+        "medaglie d argento",
+        "medaglie di bronzo",
+        "campionati italiani",
+        "campionati regionali",
+        "campionati provinciali",
+        "paralimpic",
+        "polisportiva",
+        "asd$",
+        "ssd$"
       ],
       "parole": [
         "squadra",
-        "torneo",
         "gara$",
         "gare$",
         "atleta",
@@ -325,7 +372,7 @@
         "fight",
         "podio",
         "podi$",
-        "medaglia",
+        "medagli",
         "campion",
         "maratona",
         "derby",
@@ -336,7 +383,15 @@
         "judo",
         "danza sportiva",
         "palestra",
-        "arbitr"
+        "arbitr",
+        "argento$",
+        "bronzo$",
+        "trofeo",
+        "olimpiad",
+        "agonist",
+        "bocce$",
+        "golf$",
+        "scacchi"
       ]
     },
     "ambiente": {
