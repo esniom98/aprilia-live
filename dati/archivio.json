@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "30477c7fb358",
+   "titolo": "“Natale Apriliano”, ultimo fine settimana di eventi in centro per questo mese di Dicembre.",
+   "sottotitolo": "Tra il 19 e il 20 dicembre spazio all'artigianato, al coro Liberi Cantores e all'iniziativa \"Scambialo\".",
+   "link": "https://www.studio93.it/natale-apriliano-ultimo-fine-settimana-di-eventi-in-centro-per-questo-mese-di-dicembre",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/T2WVw4gGFHvXnGb4c5OX1KUrkSKkp0ANRt7chKn5.jpg",
+   "data": "2026-12-18T09:48:10.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura",
+    "natale",
+    "natale apriliano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"eventi\" nel titolo, \"natale\" nel titolo, \"iniziativa\" nel sottotitolo, \"coro\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "dc2d8910cc52",
    "titolo": "Aprilia, nominato il liquidatore che dovrà chiudere la Multiservizi in 18 mesi. Chi spinge per la sua chiusura?",
    "sottotitolo": "Dopo anni di attesa, passaggi amministrativi e una liquidazione che si trascina dal 2017, per Aprilia Multiservizi si apre la fase che porterà l’azienda verso la chiusura. La…",
