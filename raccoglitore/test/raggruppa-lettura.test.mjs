@@ -14,8 +14,10 @@ const leggi = async (f) => JSON.parse(await readFile(new URL(f, import.meta.url)
 const ranking = await leggi('../../dati/config/ranking.json');
 const banco = await leggi('./fixture/raggruppa-banco-di-prova.json');
 const impronte = impronteSalvate((await leggi('./fixture/raggruppa-banco-impronte.json')).impronte);
+// il giudice è spento nella configurazione vera (scelta di Simone, 18/12): nelle prove del giudice si accende qui
+const conGiudice = (cfg) => { const c = structuredClone(cfg); c.raggruppamento.giudice = { ...c.raggruppamento.giudice, attivo: true }; return c; };
 const senzaToppe = (cfg) => {
-  const c = structuredClone(cfg);
+  const c = conGiudice(cfg);
   Object.assign(c.raggruppamento, { alias: [], sogliaContenuto: 0, indizi: { ...c.raggruppamento.indizi, minimo: 0 }, protagonista: { ...c.raggruppamento.protagonista, categorie: [] } });
   return c;
 };
@@ -140,14 +142,16 @@ test('giudice: si chiede solo per i casi dubbi, una volta sola, e unisce solo co
 });
 
 test('giudice: senza chiave è spento; errori e rifiuti non uniscono niente; tetto alle domande', async () => {
-  assert.equal(await creaGiudice(ranking, { env: {} }), null);
+  assert.equal(await creaGiudice(conGiudice(ranking), { env: {} }), null);
+  // spento in ranking.json: nemmeno con la chiave si chiede qualcosa
+  assert.equal(await creaGiudice(ranking, { env: { ANTHROPIC_API_KEY: 'x' } }), null);
   const rotto = { messages: { create: async () => { throw Object.assign(new Error('rete'), { status: 500 }); } } };
   rotto.beta = { messages: rotto.messages };
-  const g1 = await creaGiudice(ranking, { cliente: rotto });
+  const g1 = await creaGiudice(conGiudice(ranking), { cliente: rotto });
   assert.equal(await g1.chiedi({ titolo: 'a' }, { titolo: 'b' }), null);
   const rifiuto = { messages: { create: async () => ({ stop_reason: 'refusal', content: [] }) } };
   rifiuto.beta = { messages: rifiuto.messages };
-  assert.equal(await (await creaGiudice(ranking, { cliente: rifiuto })).chiedi({ titolo: 'a' }, { titolo: 'b' }), null);
+  assert.equal(await (await creaGiudice(conGiudice(ranking), { cliente: rifiuto })).chiedi({ titolo: 'a' }, { titolo: 'b' }), null);
   // tetto giornaliero: con 40 risposte nelle ultime 24 ore non si chiede più niente
   const finto = giudiceFinto(() => ({ stesso_fatto: true, sicurezza: 'alta', motivo: '' }));
   const g2 = await creaGiudice(senzaToppe(ranking), { cliente: finto.cliente });

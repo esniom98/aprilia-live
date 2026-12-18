@@ -188,7 +188,7 @@
       "nonAncore": []
     },
     "giudice": {
-      "attivo": true,
+      "attivo": false,
       "modello": "claude-opus-5-5",
       "sforzo": "low",
       "massimoPerGiro": 10,

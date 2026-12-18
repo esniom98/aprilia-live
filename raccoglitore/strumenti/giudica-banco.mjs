@@ -29,7 +29,7 @@ if (process.argv.includes('--senza-toppe')) {
   configurazioni.push(s);
 }
 for (const c of configurazioni) c.raggruppamento.giudice = { ...(c.raggruppamento.giudice ?? {}), massimoPerGiro: 1000 };
-const giudice = await creaGiudice(ranking, { log: console.log });
+const giudice = await creaGiudice({ raggruppamento: { giudice: { ...ranking.raggruppamento.giudice, attivo: true } } }, { log: console.log });
 if (!giudice) { console.log('Giudice spento: manca la chiave ANTHROPIC_API_KEY (o raggruppamento.giudice.attivo è false).'); process.exit(1); }
 giudice.regole.massimoPerGiro = 1000;
 giudice.regole.massimoAlGiorno = Infinity;
