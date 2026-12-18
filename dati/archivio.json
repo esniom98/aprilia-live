@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "5aa4a1e6a099",
+   "titolo": "I LADRI ASSALTANO LE SEDI DI CB RONDINE E BANCO ALIMENTARE",
+   "sottotitolo": "Effrazione notturna dei ladri ad Aprilia: assaltate le sedi della Protezione Civile Cb Rondine e del Banco Alimentare. Sono almento 8 le persone vestiti con tute e con dei…",
+   "link": "https://latinatu.it/i-ladri-assaltano-le-sedi-di-cb-rondine-e-banco-alimentare/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/961465285_1613061597516255_8616585823681618002_n-1024x461.jpg",
+   "data": "2026-12-18T18:09:26.000Z",
+   "sezioniSito": [
+    "notizie",
+    "cronaca",
+    "#aprilia",
+    "#furto"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"ladri\" nel titolo, \"ladri\" nel sottotitolo (12 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "e9b8d9c3e6f4",
    "titolo": "Aprilia, furto alla C.B. Rondine: banda di ladri devasta la sede al polo Culturaprilia",
    "sottotitolo": "",
