@@ -1,6 +1,49 @@
 {
  "articoli": [
   {
+   "id": "61193f08005e",
+   "titolo": "Aprilia, racconti, musica ed emozioni alla Festa della Luce",
+   "sottotitolo": "L'evento organizzato dal Comitato di Quartiere Grattacielo di Aprilia, in collaborazione con Angela Marchini e l'Archetipo Trio L'articolo Aprilia, racconti, musica ed emozioni…",
+   "link": "https://www.latinanews.eu/aprilia-racconti-musica-ed-emozioni-alla-festa-della-luce/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/APRILIA_FESTA-DELLA-LUCE_ARCHETIPO-e1797591957117.jpeg",
+   "data": "2026-12-18T19:13:00.000Z",
+   "sezioniSito": [
+    "spettacoli e cultura",
+    "aprilia",
+    "archetipo",
+    "luce",
+    "motociclistiche",
+    "natale",
+    "officine"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"festa\" nel titolo, \"musica\" nel titolo, \"evento\" nel sottotitolo, \"musica\" nel sottotitolo (12 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "5c8ddef94690",
+   "titolo": "Velletri, l’eccellenza di Superceramiche Mariani tra la nostra città e il lo showroom di Aprilia",
+   "sottotitolo": "Superceramiche Mariani a Velletri è sinonimo di eccellenza, serietà e innovazione nel proprio settore. Una storia lunga e solida che affonda le radici nel 1967 e che continua a…",
+   "link": "https://velletrilife.it/velletri-leccellenza-di-superceramiche-mariani-tra-la-nostra-citta-e-il-lo-showroom-di-aprilia/",
+   "immagine": "https://velletrilife.it/wp-content/uploads/2026/12/Superceramiche_showroom_01_pulita.jpg-1024x768.jpeg",
+   "data": "2026-12-18T19:11:11.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Velletri Life",
+   "fonteUrl": "https://velletrilife.it",
+   "fonte": "Velletri Life",
+   "fonteId": "googlenews",
+   "soloFonte": true,
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"eccellenza\" nel titolo (6 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOT0FUbHBGVWNDYkdMZUY4aVpMVHA1SzVFZUJKZENXNGdFaHp4X203VzI5a0h4czI2VGg1ckVjTU5yYk9JUUlxaTlvaXIxUm93UkpFSm9uZUlZaGJ0SXJIOXhDUlFzc05LcHprdDRFSjlieGNIei1DZDI3X1JrUVlpWkdYTG9kVW9RN05Heks1VTAtOTNqbkJ4MzAtem9FTUpkN2I5cFdzOXgyc2N2WDZEbmhpUnRyU1J4SHI0?oc=5",
+   "immagineProvata": true
+  },
+  {
    "id": "019114a51657",
    "titolo": "Experience Barber Shop! A Natale regala un’emozione",
    "sottotitolo": "Il Natale è il momento perfetto per dedicare un pensiero speciale alle persone a cui vogliamo...",
@@ -15,7 +58,8 @@
    "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"barber\" nel titolo, \"shop\" nel titolo, \"regala\" nel titolo (6 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "4bd88e51625f",
@@ -32,7 +76,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "80e1c4a7ed6c",
@@ -49,7 +93,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"carabinieri\" nel titolo (6 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "533513e63e6e",
