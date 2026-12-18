@@ -1,6 +1,57 @@
 {
  "articoli": [
   {
+   "id": "019114a51657",
+   "titolo": "Experience Barber Shop! A Natale regala un’emozione",
+   "sottotitolo": "Il Natale è il momento perfetto per dedicare un pensiero speciale alle persone a cui vogliamo...",
+   "link": "https://www.aprilianews.it/attualita/experience-barber-shop-a-natale-regala-unemozione-2/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261212-WA0057.jpg",
+   "data": "2026-12-18T18:48:54.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"barber\" nel titolo, \"shop\" nel titolo, \"regala\" nel titolo (6 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "4bd88e51625f",
+   "titolo": "Aprilia, oltre 13 chili di hashish nascosti in un'idropulitrice e nei boiler: due arresti",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOeEFmMVdZdWpGd19ZUjNQWEwtejVkMDVhNE1ENmhudEdPV0tZems0RkZ0WldaTzRqU3FZTXNrZWtacDdZSm9INGZYall2bXF1Ml9weFRRSnB2cVBndXJuOTQwZHZXRWx4T1RtRXpuTV9HX3pfQ3JmNzYwRWNmbUROOWUtNUhWSFk4alAydkIxZ2c2cUF4cXN6dS1WWFlFckQzNmRtNWdWQUg0V3ozTkxV?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T18:45:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Eventi e News",
+   "fonteUrl": "https://www.eventi.news",
+   "fonte": "Eventi e News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
+   "originaleTentativi": 1
+  },
+  {
+   "id": "80e1c4a7ed6c",
+   "titolo": "Aprilia, picchia la moglie davanti ai Carabinieri: 47enne allontanato da casa",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQS01QZjBPZEE3MEdLakIzLWw4cU1uS0xwY1ZTMWl1YlNPUnYzYm8yZ3BZakkxUmxZWTJJSWczNTFRZkw4U0lMOUJPbWxmYVlrRVUyTkhCUHJSWXVJeWN4cGotNWR0azZ2bWMwMHZ6N3VhdWhWNHpuUkhHaVV5b0pnWGU3aFNJZTFBcWUxS0lhUXZTb3ZIVHFiZEhZTlhQazJr?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T18:45:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Eventi e News",
+   "fonteUrl": "https://www.eventi.news",
+   "fonte": "Eventi e News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"carabinieri\" nel titolo (6 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "533513e63e6e",
    "titolo": "Aprilia, chiama in centrale senza parlare: salvata dal marito violento",
    "sottotitolo": "L'operatore dell'Arma si insospettisce e chiede l'invio di una pattuglia. A Campoverde i carabinieri assistono all'aggressione. Codice Rosso L'articolo Aprilia, chiama in centrale…",
