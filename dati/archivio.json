@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "01113c7bc79c",
+   "titolo": "Aprilia, picchia la moglie davanti ai Carabinieri: 47enne allontanato da casa",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbENCNnRkNzQ3R2h1ekpURlVLUmhHaVJUMWdEQWxsR1czbW1hcVVXd21QVzh4RjFacGxHSEdQVFBpNmswdUVuVnZHYldCOEdZem1IYmpyWmpGbHVmUXp5N1M1ZnU2eXF3TjAzaV9haS0xdW5nN2pUX0dSMDExaDlhZk8zN1RBdlVUWExPMzBEXzVycmhWYV9TenRDeTM0MmVRQURLRU1OV3I4MkJEU001V2phcWIyRlBmWWptZktvdWJ1Z0s4?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T14:30:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"carabinieri\" nel titolo (6 punti)",
+   "originaleTentativi": 1
+  },
+  {
+   "id": "7179bba0ff1b",
+   "titolo": "Aprilia (LT) – GdF di Latina, sequestrati 13 kg di hashish. In manette due persone",
+   "sottotitolo": "I Finanzieri del Gruppo di Latina e della Tenenza di Aprilia hanno arrestato in flagranza di reato due soggetti di nazionalità albanese e rumena per detenzione ai fini di spaccio…",
+   "link": "https://radiocassino.it/aprilia-lt-gdf-di-latina-sequestrati-13-kg-di-hashish-in-manette-due-persone/",
+   "immagine": "https://radiocassino.it/wp-content/uploads/2025/02/guardia-di-finanza-1024x576.jpg",
+   "data": "2026-12-18T14:15:37.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Radio Cassino",
+   "fonteUrl": "https://radiocassino.it",
+   "fonte": "Radio Cassino",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Maxi retata antidroga ad Aprilia: in manette due spacciatori\"; indizi deboli: \"sequestr\" nel titolo (2 punti, nessuna parola forte)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNd3BpNGE2Y3dTQVpNMi1ULURXbzBtU1d6S3JVY08zYk1nZzJZVUNzNjAyUEdDYmtSUjZDVDN3aVNRb3pWOFh3Q3g3UlhJcFlmdTZOazJEdEJIdW1Ua2ozcUFObXB5cE9OS1NZMUhsQWFqY1dDZWRtYktwMkNiTTZoRXVneVduUHBQUUQ0c3pNYVZkZy02S1c4ZlJrYS1JZTNfUGlF?oc=5",
+   "immagineProvata": true
+  },
+  {
    "id": "47293ca25ce5",
    "titolo": "Campoverde, accusato di violenze sulla moglie: divieto di avvicinamento e braccialetto per un 47enne",
    "sottotitolo": "Un 47enne accusato di violenze sulla moglie è stato sottoposto al divieto di avvicinamento con braccialetto elettronico a Campoverde, frazione di Aprilia. [Leggi Tutto] L'articolo…",
@@ -58,7 +94,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"maltrattament\" nel titolo, \"braccialetto elettronico\" nel titolo, \"carabinieri\" nel sottotitolo (21 punti)",
-   "immagineTentativi": 2
+   "immagineTentativi": 3,
+   "immagineProvata": true
   },
   {
    "id": "273a7d51a795",
