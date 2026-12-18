@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "14ad350c0047",
+   "titolo": "Aprilia, fermata alla guida con hashish e 8mila euro: arrestata una 46enne",
+   "sottotitolo": "Un controllo stradale lungo la Pontina si è trasformato in un’operazione antidroga, culminata con l’arresto di una donna di 46 L'articolo Aprilia, fermata alla guida con hashish e…",
+   "link": "https://laprovincialatina.it/2026/12/18/aprilia-fermata-alla-guida-con-hashish-e-8mila-euro-arrestata-una-46enne/",
+   "immagine": "https://laprovincialatina.it/wp-content/uploads/2026/12/droga-aprilia.png",
+   "data": "2026-12-18T07:40:02.000Z",
+   "sezioniSito": [
+    "* primo piano",
+    "cronaca",
+    "aprilia",
+    "arresto",
+    "carabinieri",
+    "guida"
+   ],
+   "fonte": "La Provincia di Latina",
+   "fonteId": "laprovincialatina",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"arrest\" nel sottotitolo (15 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "fe3e87dc5c5f",
    "titolo": "Torneo Città di Aprilia. Argento per D’Amico",
    "sottotitolo": "↪Un saluto sul podio, nel segno delle emozioni e dei risultati. Nadia D’Amico chiude nel migliore dei modi la sua...",
@@ -12,9 +34,9 @@
    "fonteUrl": "https://www.lanazione.it",
    "fonte": "La Nazione",
    "fonteId": "googlenews",
-   "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione nell'indirizzo (6 punti)",
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"torneo\" nel titolo, \"argento\" nel titolo, \"podio\" nel sottotitolo (9 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSUhsTWlsR2VkcE1wb1o5dWNFbWtuamp4S19SenpKM1pDRGxOcjlfYnVFTGNlVEFZbTNqVFEwcmpIRm54N3laZXI4MGdwWElXQUFHTnhlVE5iejRwNENJY2cwUExNQzFHOVJMR2JDNW5sWm9nQ3diUWV6Rm50Z0NycUxVUXhBR2tYY3c?oc=5",
    "immagineVerificata": true
@@ -255,8 +277,8 @@
    "fonte": "h24 notizie",
    "fonteId": "h24notizie",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"sequestr\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (22 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"sequestr\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (19 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -354,7 +376,7 @@
    "fonteId": "sferamagazine",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"spaccio\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"sequestr\" nel sottotitolo (33 punti)",
+   "categoriaMotivo": "sezione del sito, sezione larga \"cronaca\" (sezione nell'indirizzo), \"arrest\" nel titolo, \"spaccio\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"sequestr\" nel sottotitolo (30 punti)",
    "immagineVerificata": true
   },
   {
@@ -404,8 +426,8 @@
    "fonte": "LatinaNews",
    "fonteId": "latinanews",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"sequestr\" nel sottotitolo (18 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"sequestr\" nel sottotitolo (15 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -442,9 +464,9 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"incidente\" nel titolo (8 punti)",
+   "categoria": "viabilita",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"pontina\" nel titolo, \"code\" nel titolo, \"viabilità\" nel sottotitolo, \"traffico\" nel sottotitolo (8 punti)",
    "immagineVerificata": true
   },
   {
@@ -508,8 +530,8 @@
    "fonte": "Il Clandestino Giornale",
    "fonteId": "ilclandestino",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (23 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (20 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -543,8 +565,8 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo (21 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo (15 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -563,8 +585,8 @@
    "fonte": "Il Caffè",
    "fonteId": "ilcaffe",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (20 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"carabinieri\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (17 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -605,8 +627,8 @@
    "fonte": "LatinaTu",
    "fonteId": "latinatu",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (21 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (18 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -623,8 +645,8 @@
    "fonte": "LatinaToday",
    "fonteId": "latinatoday",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
    "immagineVerificata": true
   },
   {
@@ -644,8 +666,8 @@
    "fonte": "Latina Corriere",
    "fonteId": "latinacorriere",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (25 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (22 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -684,8 +706,8 @@
    "fonte": "Mondoreale",
    "fonteId": "mondoreale",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (23 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"spaccio\" nel sottotitolo (20 punti)",
    "immagineProvata": true,
    "immagineControlli": 1,
    "immagineVerificata": true
@@ -787,8 +809,8 @@
    "fonte": "La Provincia di Latina",
    "fonteId": "laprovincialatina",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"sigilli\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"inchiesta\" nel sottotitolo (22 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"sigilli\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"dissequestr\" nel sottotitolo, \"inchiesta\" nel sottotitolo (19 punti)",
    "immagineProvata": true,
    "immagineControlli": 1,
    "immagineVerificata": true
@@ -1320,8 +1342,8 @@
    "fonte": "Il Clandestino Giornale",
    "fonteId": "ilclandestino",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"carabinieri\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo (27 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"carabinieri\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo (21 punti)",
    "immagineVerificata": true
   },
   {
@@ -1364,7 +1386,7 @@
    "fonteId": "sferamagazine",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (19 punti)",
+   "categoriaMotivo": "sezione del sito, sezione larga \"cronaca\" (sezione nell'indirizzo), \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"droga\" nel sottotitolo (16 punti)",
    "immagineVerificata": true
   },
   {
@@ -1436,7 +1458,7 @@
    "fonteId": "googlenews",
    "categoria": "sport",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"volley\" nel titolo, \"vittoria\" nel titolo, \"trasferta\" nel titolo, \"volley\" nel sottotitolo (13 punti)",
+   "categoriaMotivo": "\"volley\" nel titolo, \"vittoria\" nel titolo, \"trasferta\" nel titolo, \"volley\" nel sottotitolo, \"asd\" nel sottotitolo (16 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOR3NZcFVqRmUyRm0xRVVwUXJ5VWE3UUFZckRaT1hJVjR0elpkekRmb1dkVjZoeVRGQjd1RUt3cHZGdjFNbjBZWTFpSHJ4Z2JoQjdscFJvU0EwWVRMRTVoVDluNDdtY0t2TlB1ODNVQkZWMFlxS3F5ckNBeXFsNklLR3VJd3NSLXIzU2N1ZU5HaVVhVGVrN0MyZWo0M0laaFdtdXlLZUtiaFJWLTZKQm9SNGJISFVUZU1mY3c?oc=5",
    "immagineVerificata": true
@@ -1586,8 +1608,8 @@
    "fonte": "LatinaNews",
    "fonteId": "latinanews",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"sequestr\" nel titolo, \"controlli\" nel titolo, \"droga\" nel sottotitolo (17 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"carabinieri\" nel titolo, \"sequestr\" nel titolo, \"controlli\" nel titolo, \"droga\" nel sottotitolo (14 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1643,8 +1665,8 @@
    "fonte": "LatinaTu",
    "fonteId": "latinatu",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (18 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (15 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1697,9 +1719,9 @@
    "fonteUrl": "https://www.agronline.it",
    "fonte": "AGR Agenzia di Stampa",
    "fonteId": "googlenews",
-   "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione nell'indirizzo (6 punti)",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"panchina rossa\" nel titolo (6 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOR3dDTVRTcHlncjJxR0c0bFloYVFsTWtkTTdlZHBxdWhvdW1vMXVxZHY0WTYzWHpfdVJDYmtuY0tQRmNWbkJubW01aGx3cHBxT0tHdTd0cVNpbXNFcGVxVXJ6ZExpaEFMX0h4T1pleW9kTHJTMkpFdDRKV3pjN2RSc0xjdlhDd29iZ0FUZlhtSVJVa19fbDNSTlBIV19NeC02QlNFTWwzdVp1VUJFMGxsbGFucXdfa3lPRnVIRFc0UXhRUUV0TDJVR2dCMGlwbkxyR0Q3MVBPaUhfTExhM0VCa3diYTRrallSNjBR?oc=5",
    "immagineProvata": true,
@@ -1785,8 +1807,8 @@
    "fonteId": "ilcaffe",
    "soloFonte": true,
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo (27 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"tentato omicidio\" nel sottotitolo (24 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -1803,8 +1825,8 @@
    "fonte": "LatinaToday",
    "fonteId": "latinatoday",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"accoltellat\" nel titolo, \"rubat\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo (36 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"arrest\" nel titolo, \"accoltellat\" nel titolo, \"rubat\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo (30 punti)",
    "immagineVerificata": true
   },
   {
@@ -1934,8 +1956,8 @@
    "fonte": "LatinaNews",
    "fonteId": "latinanews",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"indagato\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo, \"accoltellat\" nel sottotitolo, \"rubat\" nel sottotitolo (36 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"indagato\" nel titolo, \"arrest\" nel sottotitolo, \"aggressione\" nel sottotitolo, \"accoltellat\" nel sottotitolo, \"rubat\" nel sottotitolo (33 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -2018,8 +2040,8 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo (27 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"carabinieri\" nel sottotitolo (21 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -2079,8 +2101,8 @@
    "fonteId": "inliberauscita",
    "soloFonte": true,
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo (30 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"carabinieri\" nel titolo, \"arrest\" nel titolo, \"tentato omicidio\" nel titolo, \"aggressione\" nel sottotitolo, \"in carcere\" nel sottotitolo (27 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -2142,8 +2164,8 @@
    "fonte": "LatinaTu",
    "fonteId": "latinatu",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo, \"sanzion\" nel sottotitolo (16 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo, \"sanzion\" nel sottotitolo (13 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -2180,8 +2202,8 @@
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"carabinieri\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo, \"sanzion\" nel sottotitolo (28 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"carabinieri\" nel titolo, \"controlli\" nel titolo, \"carabinieri\" nel sottotitolo, \"alto impatto\" nel sottotitolo, \"controlli\" nel sottotitolo, \"sanzion\" nel sottotitolo (22 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -2952,7 +2974,7 @@
    "fonteId": "sferamagazine",
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"in carcere\" nel titolo, \"rubat\" nel titolo, \"domiciliari\" nel sottotitolo, \"stalking\" nel sottotitolo (42 punti)",
+   "categoriaMotivo": "sezione del sito, sezione larga \"cronaca\" (sezione nell'indirizzo), \"evade\" nel titolo, \"domiciliari\" nel titolo, \"in carcere\" nel titolo, \"rubat\" nel titolo, \"domiciliari\" nel sottotitolo, \"stalking\" nel sottotitolo (39 punti)",
    "immagineVerificata": true
   },
   {
@@ -3377,8 +3399,8 @@
    "fonte": "LatinaToday",
    "fonteId": "latinatoday",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione nell'indirizzo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"stalking\" nel titolo, \"rubat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"carcere\" nel sottotitolo (37 punti)"
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione nell'indirizzo), \"evade\" nel titolo, \"domiciliari\" nel titolo, \"stalking\" nel titolo, \"rubat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"carcere\" nel sottotitolo (34 punti)"
   },
   {
    "id": "efdf6f70ffb6",
@@ -3391,8 +3413,8 @@
    "fonteId": "aprilianews",
    "categoria": "cronaca",
    "immagineProvata": true,
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione nell'indirizzo, \"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"rubat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (36 punti)"
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione nell'indirizzo), \"arrest\" nel titolo, \"evade\" nel titolo, \"domiciliari\" nel titolo, \"rubat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (33 punti)"
   },
   {
    "id": "c46c14b441e2",
@@ -3454,8 +3476,8 @@
    "fonte": "La Provincia di Latina",
    "fonteId": "laprovincialatina",
    "categoria": "cronaca",
-   "categoriaCertezza": "sezione",
-   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"fabbrica\" nel titolo, \"fabbrica\" nel sottotitolo, \"industria\" nel sottotitolo, \"industrial\" nel sottotitolo (17 punti)"
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"fabbrica\" nel titolo, \"fabbrica\" nel sottotitolo, \"industria\" nel sottotitolo, \"industrial\" nel sottotitolo (14 punti)"
   },
   {
    "id": "df27a1ceaddb",
