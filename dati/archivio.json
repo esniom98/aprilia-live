@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "17f7762d0282",
+   "titolo": "Aprilia - Banda di 8 ladri prende di mira le sedi della Cb Rondine e del Banco Alimentare",
+   "sottotitolo": "I malviventi hanno agito in fretta, mettendo tutto a soqquadro, cercando qualcosa da portare via. Un tentativo di furto avvenuto attorno alle 2.50 della notte tra giovedì e…",
+   "link": "https://www.studio93.it/aprilia-banda-di-8-ladri-prende-di-mira-le-sedi-della-cb-rondine-e-del-banco-alimentare",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/AG9vnHVRnsmYcj2LUxsIlF5bvM8Z7pl42Q5JoVRJ.jpg",
+   "data": "2026-12-18T15:04:58.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"ladri\" nel titolo, \"furto\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "4fa7f9177dfe",
    "titolo": "Aprilia, il mercato si ferma a Santo Stefano: niente bancarelle",
    "sottotitolo": "Alla base della decisione ci sono le segnalazioni della Polizia Locale e di Progetto Ambiente, che hanno evidenziato difficoltà organizzative L'articolo Aprilia, il mercato si…",
@@ -21,7 +40,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"polizia\" nel sottotitolo (3 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "01113c7bc79c",
