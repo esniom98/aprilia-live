@@ -20,7 +20,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"braccialetto elettronico\" nel sottotitolo (9 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "50773f659118",
@@ -57,7 +58,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"maltrattament\" nel titolo, \"braccialetto elettronico\" nel titolo, \"carabinieri\" nel sottotitolo (21 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 2
   },
   {
    "id": "273a7d51a795",
@@ -75,7 +76,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"carabinieri\" nel sottotitolo (6 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "1438cb99f2c3",
