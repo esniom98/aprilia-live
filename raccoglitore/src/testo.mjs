@@ -1,5 +1,7 @@
 // Funzioni per confrontare i titoli.
-const PAROLE_VUOTE = new Set(['il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'uno', 'una', 'di', 'a', 'da', 'in', 'con', 'su', 'per', 'tra', 'fra', 'e', 'ed', 'o', 'che', 'del', 'dello', 'della', 'dei', 'degli', 'delle', 'al', 'allo', 'alla', 'ai', 'agli', 'alle', 'dal', 'dalla', 'dai', 'dalle', 'nel', 'nella', 'nei', 'nelle', 'sul', 'sulla', 'sui', 'sulle', 'si', 'è', 'non', 'più', 'ad', 'ha', 'sono', 'anche', 'dopo', 'prima', 'aprilia']);
+const PAROLE_VUOTE = new Set(['il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'uno', 'una', 'di', 'a', 'da', 'in', 'con', 'su', 'per', 'tra', 'fra', 'e', 'ed', 'o', 'che', 'del', 'dello', 'della', 'dei', 'degli', 'delle', 'al', 'allo', 'alla', 'ai', 'agli', 'alle', 'dal', 'dalla', 'dai', 'dalle', 'nel', 'nella', 'nei', 'nelle', 'sul', 'sulla', 'sui', 'sulle', 'si', 'è', 'non', 'più', 'ad', 'ha', 'sono', 'anche', 'dopo', 'prima', 'aprilia',
+  // articoli con l'apostrofo ("dell’Asam", "nell’area"): il segno ’ diventa uno spazio e restava la parola "dell"
+  'dell', 'nell', 'dall', 'sull', 'all', 'quell', 'quest']);
 
 export function normalizza(testo = '') {
   return testo
