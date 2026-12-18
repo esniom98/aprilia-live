@@ -1,5 +1,5 @@
 {
- "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 17/12/2026 (fino al giro delle 10:40 del 18/12, con il Comune Riciclone e il liquidatore di Asam/Multiservizi segnalati da Simone) (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
+ "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 17/12/2026 (fino al giro delle 11:00 del 18/12, con il Comune Riciclone e il liquidatore di Asam/Multiservizi segnalati da Simone e i 13 chili di hashish della Finanza, unito per errore alla 46enne della Pontina) (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
  "dubbi": [
   [
    "eb2254fd3d7d",
@@ -2750,6 +2750,83 @@
    "fonte": "Il Caffè",
    "fonteId": "ilcaffe",
    "categoria": "politica"
+  },
+  {
+   "id": "33c140873d60",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Aprilia, maxi sequestro di droga: oltre 13 chili di hashish e due arresti",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ya1ZBN0gtQ1pDVXpLVVNiWXdIMmR4Y3h1Q3JVc2tpY3NnTzhkSXRRR2VVajRaQzRKdDJkWnQ3Sk10R3FkdGx3QWJDbEFxeTFhWHFzRktSZU5yMnVmV1MzYU5DYlR1NnhCVUU1N1RIblA?oc=5",
+   "data": "2026-12-18T10:59:01.000Z",
+   "fonte": "Dayitalianews",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "7c00c812e8da",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Aprilia, oltre 13 Kg di droga nascosta in boiler e idropulitrici: due arresti.",
+   "sottotitolo": "Operazione di Gruppo di Latina e della Tenenza di Aprilia della Guardia di Finanza: sotto sequestro anche auto contanti",
+   "link": "https://www.studio93.it/aprilia-oltre-13-kg-di-droga-nascosta-in-boiler-e-idropulitrici-due-arresti",
+   "data": "2026-12-18T10:54:27.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "5c4c197d4c7f",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Spaccio ad Aprilia, due arresti della Finanza: sequestrati oltre 13 chili di hashish",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVjlrM3VuZWx4U3NmZGxodDlMaUtOMjlMaHhJM1UwV1E5NVRSRGNydm5tVlB4d0FBWGpUMTZzTTl2ZGdMRmNvUWJfeHdYRnJJSmNxOG9Db2F3ZU1SX2d3Xzhhd2JqdVlPaEtBM3dDM0VTbl9rVWo4eDhOeTBrWk81SzVqdzNIUWw3R3ZkZDhGTExYaUJRRTdXaGVnQkc0RkEyNk0xekNkSzg2TWY4OGVmTjljU1Z6S0hH?oc=5",
+   "data": "2026-12-18T10:47:13.000Z",
+   "fonte": "Etruria News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "2fe2d9d7ed8e",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Aprilia, due arresti per spaccio: sequestrati oltre 13 chili di hashish",
+   "sottotitolo": "Maxi operazione antidroga della Guardia di Finanza ad Aprilia, dove due persone, un cittadino albanese e uno rumeno, sono state arrestate in flagranza di reato con l’accusa di…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/251161/aprilia-arresti-spaccio-sequestro-hashish-cocaina/",
+   "data": "2026-12-18T10:41:26.000Z",
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "3f46924f8d4a",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Sequestro di hashish ad Aprilia: oltre 13 kg e due arresti",
+   "sottotitolo": "Il sequestro di hashish ad Aprilia è nato da controlli economici del territorio della Guardia di Finanza Latina, 18 dicembre 2026 – Due persone sono state arrestate in flagranza…",
+   "link": "https://www.grnet.it/sequestro-di-hashish-ad-aprilia-due-arresti/",
+   "data": "2026-12-18T10:40:54.000Z",
+   "fonte": "www.grnet.it",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "481e0873e91b",
+   "storia": "mma-team-warriors-medaglie",
+   "titolo": "MMA, il Team Warriors conquista 4 medaglie alla coppa del presidente",
+   "sottotitolo": "Team Warriors protagonista alla Coppa del Presidente: conquistate 4 medaglie, di cui 2 d’oro. Grande soddisfazione...",
+   "link": "https://www.aprilianews.it/sport/mma-il-team-warriors-conquista-4-medaglie-alla-coppa-del-presidente/",
+   "data": "2026-12-18T10:02:04.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport"
+  },
+  {
+   "id": "30477c7fb358",
+   "storia": "natale-apriliano-ultimo-weekend",
+   "titolo": "“Natale Apriliano”, ultimo fine settimana di eventi in centro per questo mese di Dicembre.",
+   "sottotitolo": "Tra il 19 e il 20 dicembre spazio all'artigianato, al coro Liberi Cantores e all'iniziativa \"Scambialo\".",
+   "link": "https://www.studio93.it/natale-apriliano-ultimo-fine-settimana-di-eventi-in-centro-per-questo-mese-di-dicembre",
+   "data": "2026-12-18T09:48:10.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi"
   }
  ]
 }

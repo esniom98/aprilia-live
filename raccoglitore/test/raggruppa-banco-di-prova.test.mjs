@@ -1,4 +1,4 @@
-// Prove del raggruppamento sul BANCO DI PROVA: 248 articoli veri dal 10 al 18/12/2026 con la storia giusta decisa a mano
+// Prove del raggruppamento sul BANCO DI PROVA: 255 articoli veri dal 10 al 18/12/2026 con la storia giusta decisa a mano
 // (fixture/raggruppa-banco-di-prova.json). Misura gli errori nelle due direzioni: fatti diversi uniti e stesso fatto spezzato.
 // Per vedere gli errori uno per uno: node strumenti/misura-raggruppamento.mjs
 import test from 'node:test';
@@ -16,10 +16,12 @@ test('banco di prova: nessuna storia unisce fatti diversi', () => {
   assert.equal(m.storieMiste.length, 0, elenco(m));
 });
 
-test('banco di prova: al massimo 1 fatto spezzato (i 4 arresti ai Castelli e "il sistema di Demce": titoli senza niente in comune)', () => {
+// dal 18/12 i numeri tutti diversi nei titoli bloccano le unioni per soli "titoli simili" (13 chili della Finanza e 46enne
+// della Pontina): resta separato anche il pezzo statistico sull'arbitro Mariani ("18 vittorie in 28 incontri")
+test('banco di prova: al massimo 2 fatti spezzati (i 4 arresti ai Castelli e "il sistema di Demce"; le statistiche di Mariani)', () => {
   const m = misura(raggruppa(banco.articoli, ranking), banco.articoli, banco.dubbi);
-  assert.ok(m.fattiSpezzati.length <= 1, elenco(m));
-  assert.ok(m.coppieMancate <= 5, `${m.coppieMancate} coppie mancanti`);
+  assert.ok(m.fattiSpezzati.length <= 2, elenco(m));
+  assert.ok(m.coppieMancate <= 14, `${m.coppieMancate} coppie mancanti`);
 });
 
 test('banco di prova nel tempo: ogni 6 ore, con gli articoli usciti fino a quel momento, nessuna unione sbagliata', () => {
@@ -39,6 +41,13 @@ test('le storie non dipendono dall\'ordine in cui arrivano gli articoli', () => 
   // mescolati in modo fisso
   const mescolati = banco.articoli.map((a, i) => [(i * 7919) % 223, a]).sort((x, y) => x[0] - y[0]).map(([, a]) => a);
   assert.deepEqual(chiavi(mescolati), dritto);
+});
+
+test('caso vero del 18/12: i 13 chili di hashish della Finanza non si uniscono alla 46enne della Pontina', () => {
+  const storie = raggruppa(banco.articoli, ranking);
+  const di = (pezzo) => storie.findIndex((s) => s.articoli.some((a) => a.titolo.includes(pezzo)));
+  assert.notEqual(di('oltre 13 chili di hashish e due arresti'), di('Fermata sulla Pontina con hashish e 8mila euro'));
+  assert.equal(di('Sequestro di hashish ad Aprilia: oltre 13 kg'), di('Spaccio ad Aprilia, due arresti della Finanza'));
 });
 
 test('casi veri: meteo di giorni diversi, avvisi diversi dello stesso Comune, presepe e panchina di Carroceto restano separati', () => {

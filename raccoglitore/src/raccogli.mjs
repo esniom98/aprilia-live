@@ -238,7 +238,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   const testoDi = new Map([...testi].filter(([, v]) => v?.testo).map(([id, v]) => [id, v.testo]));
   const giudice = giudiceDato !== undefined ? giudiceDato : await creaGiudice(ranking, { env, log: (m) => console.log(m) });
   const domandeGiudice = await decidiDubbi(recenti, ranking, { testi: testoDi, giudizi, giudice, adesso }).catch((e) => { console.log(`giudice: ${e.message}`); return 0; });
-  stato.raggruppamento = { testiLetti: testoDi.size, giudice: giudice ? 'attivo' : 'spento (manca la chiave ANTHROPIC_API_KEY)', domandeGiudice };
+  stato.raggruppamento = { testiLetti: testoDi.size, giudice: giudice ? 'attivo' : ranking.raggruppamento?.giudice?.attivo === false ? 'spento (scelta dell\'admin)' : 'spento (manca la chiave ANTHROPIC_API_KEY)', domandeGiudice };
   // prima della pubblicazione ogni storia passa dal controllo delle categorie (src/coerenza.mjs):
   // quelle con indizi troppo deboli vanno in Info utili e finiscono in stato.json → categorieDubbie
   const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg, categorie, { testi: testoDi, giudizi });

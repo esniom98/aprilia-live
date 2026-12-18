@@ -194,13 +194,22 @@ function confrontatore(articoli, cfg, impronte = new Map()) {
    * Blocchi tra due storie (gruppi di articoli già preparati): motivo (testo) se non possono stare insieme, altrimenti null.
    * forza = la prova che le vuole unire: con titoli quasi uguali ('quasiUguali') i nomi non bloccano.
    */
-  const bloccoStorie = (X, Y, forza = 0, { conLegati = false, conTesto = false } = {}) => {
+  const bloccoStorie = (X, Y, forza = 0, { conLegati = false, conTesto = false, conNumeri = false } = {}) => {
     const unione = (S, campo) => new Set(S.flatMap((a) => [...a[campo]]));
     const etaX = unione(X, '_eta'), etaY = unione(Y, '_eta');
     if (etaX.size && etaY.size && ![...etaX].some((e) => etaY.has(e))) return 'età diverse';
     const dateX = unione(X, '_date'), dateY = unione(Y, '_date');
     if (dateX.size && dateY.size && ![...dateX].some((d) => dateY.has(d))) return 'date diverse';
     if (forza >= R.quasiUguali) return null;
+    // numeri tutti diversi nei titoli, solo per le unioni con i soli "titoli simili" (18/12, caso vero): "oltre 13 chili di
+    // hashish, due arresti" (Guardia di Finanza) e "fermata con hashish e 8mila euro, arrestata 46enne" avevano 3-4 parole
+    // in comune (hashish, sequestro, spaccio, oltre) ma sono due fatti diversi: 13 contro 46enne, 8mila, 11mila.
+    // Non vale per le altre prove (stesso comunicato, contenuto, indizi): lo stesso controllo dei Carabinieri si racconta
+    // anche con numeri diversi ("24 multe" e "107 persone, 91 veicoli").
+    if (conNumeri) {
+      const numX = unione(X, '_numeri'), numY = unione(Y, '_numeri');
+      if (numX.size && numY.size && ![...numX].some((n) => numY.has(n))) return 'numeri diversi';
+    }
     // nomi in conflitto: le due storie hanno nomi "principali" (nel titolo di più di metà dei loro articoli),
     // nessuno in comune, e ognuna ne ha almeno uno che nell'altra storia (titoli e sottotitoli) non c'è proprio.
     // Es. open day alla "Orzini" e alla "Pascoli", "contro il Trastevere" e "contro la Cynthialbalonga",
@@ -284,13 +293,13 @@ export function raggruppa(articoliVeri, cfg, opzioni = {}) {
     const a = pronti[i], b = pronti[j];
     if (a.link !== b.link && b._ms - a._ms > finestra) break;
     const p = prova(a, b);
-    if (p && p.forza >= R.sogliaTitoli) coppie.push([p.forza, i, j]);
+    if (p && p.forza >= R.sogliaTitoli) coppie.push([p.forza, i, j, p.tipo]);
   }
   // stesso indirizzo anche fuori dalla finestra (es. due voci di Google Notizie che portano allo stesso articolo)
   const perLink = new Map();
   pronti.forEach((a, i) => { if (perLink.has(a.link)) coppie.push([2, perLink.get(a.link), i]); else perLink.set(a.link, i); });
   coppie.sort((x, y) => y[0] - x[0] || x[1] - y[1] || x[2] - y[2]);
-  for (const [forza, i, j] of coppie) storie.unisci(i, j, forza);
+  for (const [forza, i, j, tipo] of coppie) storie.unisci(i, j, forza, { conNumeri: tipo === 'titoli simili' });
   // fase 2: indizi tra storie
   unisciPerIndizi(storie, R);
   // fase 3: collegamenti letti nel testo degli articoli (e giudice per i casi dubbi)
