@@ -1,0 +1,31 @@
+name: Leggi testi del banco di prova
+
+# A mano (Actions → Leggi testi del banco di prova → Run workflow) o quando il banco di prova cambia in un ramo di lavoro
+# (non su main): legge il testo degli articoli del banco di prova del raggruppamento e ne salva le impronte nel ramo (non il testo).
+# Serve perché i giornali non si leggono da tutte le reti; GitHub Actions invece li raggiunge.
+on:
+  workflow_dispatch: {}
+  push:
+    branches-ignore: [main]
+    paths: ['raccoglitore/test/fixture/raggruppa-banco-di-prova.json', 'raccoglitore/strumenti/leggi-testi-banco.mjs', '.github/workflows/leggi-testi-banco.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  leggi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Leggi i testi
+        run: node raccoglitore/strumenti/leggi-testi-banco.mjs
+      - name: Salva nel ramo
+        run: |
+          git config user.name "aprilia-live-bot"
+          git config user.email "aprilia-live-bot@users.noreply.github.com"
+          git add raccoglitore/test/fixture/raggruppa-banco-impronte.json
+          if git diff --cached --quiet; then echo "Niente di nuovo."; else git commit -m "banco di prova: impronte del testo degli articoli" && git push; fi

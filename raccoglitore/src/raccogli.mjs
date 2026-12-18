@@ -17,6 +17,9 @@ import { leggiRisultatiGoogle } from './scopri-siti.mjs';
 import { trovaFotoMancanti, controllaFoto } from './immagini.mjs';
 import { trovaOriginaliGoogle } from './originali-google.mjs';
 import { pulisciPrefissoTitolo } from './testo.mjs';
+import { leggiTesti, potaTesti, pulisciTesto } from './lettura.mjs';
+import { creaGiudice } from './giudice.mjs';
+import { decidiDubbi } from './raggruppa.mjs';
 
 const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
 const GIORNO = 24 * 3600e3;
@@ -121,7 +124,7 @@ async function leggiSito(fetchFn, sito) {
   throw err;
 }
 
-export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = {}) {
+export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giudice: giudiceDato, env = process.env } = {}) {
   const cartellaDati = path.join(radice, 'dati');
   const cfg = path.join(cartellaDati, 'config');
   const siti = (await leggiJson(path.join(cfg, 'siti.json'), [])).filter((s) => s.attivo);
@@ -134,6 +137,12 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   const statoFile = path.join(cartellaDati, 'stato.json');
   const archivioPrec = await leggiJson(archivioFile, { articoli: [] });
   const statoPrec = await leggiJson(statoFile, { siti: {} });
+  // testi degli articoli (src/lettura.mjs) e risposte del giudice sui casi dubbi (src/giudice.mjs): servono al raggruppamento.
+  // I testi sono dei giornali: NON vanno nel repository (che è pubblico). Stanno in .cache/ (cache di GitHub Actions, non salvata con git).
+  const testiFile = path.join(radice, '.cache', 'testi.json');
+  const giudiziFile = path.join(cartellaDati, 'giudizi.json');
+  const testi = new Map(Object.entries((await leggiJson(testiFile, { testi: {} })).testi ?? {}));
+  const giudizi = new Map(Object.entries((await leggiJson(giudiziFile, { giudizi: {} })).giudizi ?? {}));
 
   const togliPerSito = new Map((await leggiJson(path.join(cfg, 'siti.json'), [])).map((s) => [s.id, s.togliDalSottotitolo ?? []]));
   // titoli e sottotitoli già in archivio si ripuliscono con le regole di oggi (codifica rotta, titolo o motto del sito in testa)
@@ -176,7 +185,9 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
           if (n.fonteUrl && !gia.fonteUrl) gia.fonteUrl = n.fonteUrl;
           continue;
         }
-        const articolo = { ...n, fonte: n.fonteNome ?? sito.nome, fonteId: sito.id, data: n.data ?? new Date(adesso).toISOString() };
+        const { _testo, ...resto } = n;
+        if (_testo && !testi.get(n.id)?.testo) testi.set(n.id, { testo: pulisciTesto(_testo), da: 'feed' });
+        const articolo = { ...resto, fonte: n.fonteNome ?? sito.nome, fonteId: sito.id, data: n.data ?? new Date(adesso).toISOString() };
         archivio.set(articolo.id, articolo);
         nuove++;
       }
@@ -219,10 +230,18 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   await trovaOriginaliGoogle(articoli, { fetchFn, adesso }).catch(() => null);
   await controllaFoto(articoli, { fetchFn, adesso }).catch(() => null);
   await trovaFotoMancanti(articoli, { fetchFn, adesso }).catch(() => null);
+  // lettura degli articoli: testo delle notizie recenti che non l'hanno ancora (poche pagine per giro, robots.txt rispettato)
+  await leggiTesti(articoli, testi, { fetchFn, adesso }).catch(() => null);
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - giorniInFeed * GIORNO);
+  potaTesti(testi, recenti); // solo i testi degli ultimi giorni (quelli che si raggruppano): il file resta piccolo
+  // giudice (Claude) sui casi dubbi del raggruppamento: solo con la chiave ANTHROPIC_API_KEY, risposte salvate per sempre
+  const testoDi = new Map([...testi].filter(([, v]) => v?.testo).map(([id, v]) => [id, v.testo]));
+  const giudice = giudiceDato !== undefined ? giudiceDato : await creaGiudice(ranking, { env, log: (m) => console.log(m) });
+  const domandeGiudice = await decidiDubbi(recenti, ranking, { testi: testoDi, giudizi, giudice, adesso }).catch((e) => { console.log(`giudice: ${e.message}`); return 0; });
+  stato.raggruppamento = { testiLetti: testoDi.size, giudice: giudice ? 'attivo' : 'spento (manca la chiave ANTHROPIC_API_KEY)', domandeGiudice };
   // prima della pubblicazione ogni storia passa dal controllo delle categorie (src/coerenza.mjs):
   // quelle con indizi troppo deboli vanno in Info utili e finiscono in stato.json → categorieDubbie
-  const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg, categorie);
+  const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg, categorie, { testi: testoDi, giudizi });
   stato.categorieDubbie = elencoDubbie(tutteLeStorie);
   // altri controlli da guardare (non cambiano niente): categorie quasi alla pari, sezioni dei siti sconosciute
   stato.controlloCategorie = controlliDaGuardare(recenti, categorie);
@@ -238,6 +257,11 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now() } = 
   await mkdir(cartellaDati, { recursive: true });
   await writeFile(archivioFile, JSON.stringify({ articoli }, null, 1));
   await writeFile(statoFile, JSON.stringify(stato, null, 2));
+  await mkdir(path.dirname(testiFile), { recursive: true });
+  await writeFile(testiFile, JSON.stringify({ _aiuto: 'Testo degli articoli (prime righe), letto dal feed o dalla pagina del giornale (raccoglitore/src/lettura.mjs). Serve solo al raggruppamento; non si salva nel repository.', testi: Object.fromEntries([...testi].sort(([x], [y]) => x.localeCompare(y))) }) + '\n');
+  // risposte del giudice: si tengono 30 giorni
+  for (const [k, g] of giudizi) if (Date.parse(g.quando ?? 0) < adesso - 30 * GIORNO) giudizi.delete(k);
+  await writeFile(giudiziFile, JSON.stringify({ _aiuto: 'Risposte del giudice (Claude) sui casi dubbi del raggruppamento: per ogni coppia di articoli, se sono lo stesso fatto. Si chiede una volta sola (raccoglitore/src/giudice.mjs). Si può correggere a mano: stesso true/false, sicurezza "alta" per unire.', giudizi: Object.fromEntries([...giudizi].sort(([x], [y]) => x.localeCompare(y))) }, null, 1) + '\n');
   // suggerimenti per migliorare le categorie (src/impara.mjs): non cambiano niente, vanno approvati.
   // Senza data dentro: il file cambia (e si salva) solo quando cambiano i suggerimenti.
   const luoghiCfg = [...(rilevanzaCfg?.luogo?.citta ?? []), ...(rilevanzaCfg?.luogo?.altriComuni ?? [])];
