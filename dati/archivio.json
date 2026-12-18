@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "bde227efa375",
+   "titolo": "Arbitro Atalanta Napoli: Mariani di Aprilia, al VAR Camplone. Domenica alle 20.45 su DAZN",
+   "sottotitolo": "L'arbitro Atalanta Napoli è Maurizio Mariani della sezione di Aprilia. Lo ha designato l'AIA per la sfida della 16ª giornata di Serie A, in programma domenica 20 dicembre alle…",
+   "link": "https://retenews24.net/arbitro-atalanta-napoli-mariani-di-aprilia-al-var-camplone-domenica-alle-20-45-su-dazn/",
+   "immagine": "https://retenews24.net/wp-content/uploads/2026/12/arbitro-atalanta-napoli-stadio-bergamo.jpg",
+   "data": "2026-12-18T08:43:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "retenews24.net",
+   "fonteUrl": "https://retenews24.net",
+   "fonte": "retenews24.net",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Napoli guida le statistiche con l'arbitro di Aprilia: 18 vit\"; indizi deboli: \"arbitr\" nel titolo (2 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQX2pwUHZxY0puYk1hN3lyUHBDYjRwQk1ReGxReTRLbmZVQ2Y1amotNDZqeDRJWVU5Z3dUX1ZXVlQ5NVdscEE4VXkwbEM5Sll3SGwzY2xLWmltZEdhcVhxOEwzaU43YzhZdFdKZ2tqSXIwQ0pSYTdUTmEyc1AtR1ItQjVDenFnZXZsaFR3T1JBQmViQVEzSk92U29XRHVUY256Z0hxTjRfMjFwUXN2Z2ww?oc=5",
+   "immagineVerificata": true
+  },
+  {
    "id": "835c1ce7049d",
    "titolo": "Aprilia – Gli studenti della Pascoli in un viaggio nella memoria alla scoperta delle proprie radici",
    "sottotitolo": "Aprilia – Il 15 e 16 dicembre, l’Aula Magna dell’Istituto Comprensivo Pascoli di Aprilia ha ospitato...",
@@ -33,7 +52,7 @@
    "categoria": "sport",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Atalanta-Napoli, designato l'arbitro: un fischietto di April\"",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "ae582be63316",
