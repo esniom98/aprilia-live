@@ -1,6 +1,57 @@
 {
  "articoli": [
   {
+   "id": "835c1ce7049d",
+   "titolo": "Aprilia – Gli studenti della Pascoli in un viaggio nella memoria alla scoperta delle proprie radici",
+   "sottotitolo": "Aprilia – Il 15 e 16 dicembre, l’Aula Magna dell’Istituto Comprensivo Pascoli di Aprilia ha ospitato...",
+   "link": "https://www.aprilianews.it/senza-categoria/aprilia-gli-studenti-della-pascoli-in-un-viaggio-nella-memoria-alla-scoperta-delle-proprie-radici/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/2-1.jpeg",
+   "data": "2026-12-18T08:21:19.000Z",
+   "sezioniSito": [
+    "senza categoria"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"studenti\" nel titolo, \"memoria\" nel titolo, \"istituto comprensivo\" nel sottotitolo (11 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "57f960aa1b17",
+   "titolo": "IL FISCHIETTO – Atalanta vs Napoli affidata a Mariani di Aprilia, al Var Camplone",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWFE0T1hfejZvalRZVnlDbFNaS1pkcWtrbkhKc3F3QzVqYUJLZkhsWjJnckJMa193bnNwOGJWdzdRaEY5Q0RwYkd3Zk4wZTUwZ2xYaGJOenBxS25JcEZVVS10X2JiaDZCck9TNU9mVU9NM0FkXzBFZWVnSWhzT1dQbERzOW42UzBOZEREdUg1T1BwUkgxY1RINjhCODZFdVRqUkp6LTIyTXZDOTRZOUcxN20wX25GYTFlWHkw?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T08:20:05.000Z",
+   "sezioniSito": [],
+   "fonteNome": "PianetAzzurro.it",
+   "fonteUrl": "https://www.pianetazzurro.it",
+   "fonte": "PianetAzzurro.it",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Atalanta-Napoli, designato l'arbitro: un fischietto di April\"",
+   "originaleTentativi": 1
+  },
+  {
+   "id": "ae582be63316",
+   "titolo": "Sinistre apriliane: “Acqua bene comune e pubblico”",
+   "sottotitolo": "Aprilia – “L’acqua come bene comune. Il ruolo del territorio e delle istituzioni” … così si...",
+   "link": "https://www.aprilianews.it/politica/sinistre-apriliane-acqua-bene-comune-e-pubblico/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261217-WA0017.jpg",
+   "data": "2026-12-18T08:12:07.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "939d605a524e",
    "titolo": "APRILIA: BASTONATE E PUGNI AI PASSANTI, PAURA A TOSCANINI",
    "sottotitolo": "APRILIA – Momenti di paura e caos ieri mattina in via Inghilterra, nel cuore del quartiere...",
@@ -15,7 +66,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "14ad350c0047",
