@@ -21,7 +21,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"festa\" nel titolo, \"musica\" nel titolo, \"evento\" nel sottotitolo, \"musica\" nel sottotitolo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "5c8ddef94690",
@@ -38,10 +39,11 @@
    "soloFonte": true,
    "categoria": "sport",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"eccellenza\" nel titolo (6 punti)",
+   "categoriaMotivo": "\"eccellenza\" nel titolo, \"eccellenza\" nel sottotitolo (9 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOT0FUbHBGVWNDYkdMZUY4aVpMVHA1SzVFZUJKZENXNGdFaHp4X203VzI5a0h4czI2VGg1ckVjTU5yYk9JUUlxaTlvaXIxUm93UkpFSm9uZUlZaGJ0SXJIOXhDUlFzc05LcHprdDRFSjlieGNIei1DZDI3X1JrUVlpWkdYTG9kVW9RN05Heks1VTAtOTNqbkJ4MzAtem9FTUpkN2I5cFdzOXgyc2N2WDZEbmhpUnRyU1J4SHI0?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "019114a51657",
@@ -76,7 +78,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "80e1c4a7ed6c",
@@ -93,7 +95,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"carabinieri\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "533513e63e6e",
