@@ -1,6 +1,46 @@
 {
  "articoli": [
   {
+   "id": "1438cb99f2c3",
+   "titolo": "AGGREDISCE LA MOGLIE: SCATTA IL DIVIETO DI AVVICINAMENTO E IL BRACCIALETTO",
+   "sottotitolo": "Nella giornata di ieri, ad Aprilia nella frazione di Campoverde, i Carabinieri della locale Stazione hanno eseguito la misura cautelare del divieto di avvicinamento con…",
+   "link": "https://latinatu.it/aggredisce-la-moglie-scatta-il-divieto-di-avvicinamento-e-il-braccialetto/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2023/12/La-Stazione-dei-Carabinieri-di-Campoverde-1024x461.jpeg",
+   "data": "2026-12-18T13:42:28.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aggressione",
+    "#aprilia"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"carabinieri\" nel sottotitolo (6 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "ec56786fd564",
+   "titolo": "Disabilità e matrimonio, Valentina Tartaglia chiede di superare il cumulo",
+   "sottotitolo": "Sposate, non dipendenti, quando il matrimonio mette a rischio l’autonomia economica delle donne con disabilità: l’attivista Valentina Tartaglia solleva la questione e propone una…",
+   "link": "https://www.sferamagazine.it/aprilia/sociale/disabilita-e-matrimonio-valentina-tartaglia-chiede-di-superare-il-cumulo/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/08/valentina-tartaglia-300x300.jpg",
+   "data": "2026-12-18T13:33:59.000Z",
+   "sezioniSito": [
+    "sociale",
+    "disabilit�",
+    "donne",
+    "matrimonio",
+    "valentina tartaglia"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"dipendenti\" nel sottotitolo (1 punti, nessuna parola forte)",
+   "immagineVerificata": true
+  },
+  {
    "id": "7405f7088371",
    "titolo": "Aprilia, trovati in possesso di 13 kg di hashish, arrestati due uomini",
    "sottotitolo": "APRILIA– Trasportavano 13 kg di hashish, una parte all’interno di boiler per l’acqua calda. Due uomini di nazionalità straniera sono stati intercettati dai militari della Guardia…",
@@ -34,7 +74,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"arrest\" nel titolo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "7417771fbc52",
