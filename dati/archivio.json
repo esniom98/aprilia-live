@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "60dd4df0301b",
+   "titolo": "Aprilia, camion sprofonda in via Scrivia: la strada cede sotto il peso dei mezzi diretti alla nuova discarica",
+   "sottotitolo": "Un camion è uscito fuori strada nel pomeriggio di oggi, intorno alle ore 16, in via Scrivia, nelle campagne di Aprilia, lungo la strada che conduce al sito dove è in costruzione…",
+   "link": "https://ilcaffe.tv/articolo/269284/aprilia-camion-sprofonda-in-via-scrivia-la-strada-cede-sotto-il-peso-dei-mezzi-diretti-alla-nuova-discarica",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Camion-VIa-Scrivia-Aprilia-3.jpg",
+   "data": "2026-12-18T19:42:35.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cronaca",
+    "ambiente"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "ambiente",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"discarica\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "61193f08005e",
    "titolo": "Aprilia, racconti, musica ed emozioni alla Festa della Luce",
    "sottotitolo": "L'evento organizzato dal Comitato di Quartiere Grattacielo di Aprilia, in collaborazione con Angela Marchini e l'Archetipo Trio L'articolo Aprilia, racconti, musica ed emozioni…",
@@ -249,9 +269,9 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "cronaca",
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "categoria": "ambiente",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, camion sprofonda in via Scrivia: la strada cede sot\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
    "immagineVerificata": true
   },
   {
