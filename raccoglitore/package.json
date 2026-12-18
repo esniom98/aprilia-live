@@ -8,5 +8,10 @@
     "raccogli": "node src/raccogli.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
 }

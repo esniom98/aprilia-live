@@ -20,6 +20,8 @@
 // Quanto è giusto si misura sul banco di prova: node strumenti/misura-raggruppamento.mjs
 import { parole, similarita, normalizza, trova, creaDizionario, nomiPropri, frasiTesto, pulisciSottotitolo, pesiParole, similaritaPesata, dettagli } from './testo.mjs';
 import { nomiRari } from './categorie.mjs';
+import { schede, confronta, verdetto, rappresentante, improntaDi, VALORI_COLLEGAMENTI } from './collegamenti.mjs';
+import { chiaveCoppia } from './giudice.mjs';
 
 // ---- Numeri scritti in modi diversi ----
 // "46 anni" = "46enne", "undicimila" = "11mila", "ventenne" = "20enne": due giornali che scrivono la stessa età
@@ -63,13 +65,15 @@ const VALORI = {
   luoghi: [],
   protagonista: { categorie: ['eventi'], nonPer: [], massimoTitoli: 3 },
   alias: [],
-  indizi: { minimo: 2, minimoTesto: 3, ore: 24, massimoStorieSettimana: 4, paroleGeneriche: [], luoghiValgonoMezzo: true }
+  indizi: { minimo: 2, minimoTesto: 3, ore: 24, massimoStorieSettimana: 4, paroleGeneriche: [], luoghiValgonoMezzo: true },
+  collegamenti: VALORI_COLLEGAMENTI
 };
 
 /** Le regole del raggruppamento, da ranking.json → raggruppamento (con i valori normali per quelle che mancano). */
 export function regole(cfg = {}) {
   const r = cfg.raggruppamento ?? {};
-  return { ...VALORI, ...r, protagonista: { ...VALORI.protagonista, ...(r.protagonista ?? {}) }, indizi: { ...VALORI.indizi, ...(r.indizi ?? {}) } };
+  return { ...VALORI, ...r, protagonista: { ...VALORI.protagonista, ...(r.protagonista ?? {}) }, indizi: { ...VALORI.indizi, ...(r.indizi ?? {}) },
+    collegamenti: { ...VALORI.collegamenti, ...(r.collegamenti ?? {}) } };
 }
 
 // ---- Nomi diversi della stessa cosa (alias) ----
@@ -97,7 +101,7 @@ const jaccard = (x, y) => {
 };
 
 // Prepara gli articoli e le prove tra due articoli.
-function confrontatore(articoli, cfg) {
+function confrontatore(articoli, cfg, impronte = new Map()) {
   const R = regole(cfg);
   const dizionario = creaDizionario(articoli);
   // quartieri e posti: non sono protagonisti (il presepe e la panchina rossa di Carroceto sono due notizie diverse)
@@ -134,6 +138,9 @@ function confrontatore(articoli, cfg) {
       _dettagli: dettagli(`${a.titolo ?? ''}. ${sotto}`, dizionario),
       _dettagliTitolo: dettagli(a.titolo, dizionario),
       _testo: new Set(normalizza(tutto).replace(/\b(\d+)([a-z]+)\b/g, '$1 $1$2').split(' ')),
+      // con il testo dell'articolo (terza fase, collegamenti): un nome scritto nel testo non è un "nome in conflitto"
+      _testoPieno: new Set([...normalizza(tutto).replace(/\b(\d+)([a-z]+)\b/g, '$1 $1$2').split(' '),
+        ...(impronte.get(a.id)?.minuscole ?? []), ...(impronte.get(a.id)?.maiuscole ?? []), ...(impronte.get(a.id)?.numeri ?? []).map((x) => x.slice(1))]),
       _haSotto: normalizza(sotto).split(' ').length >= 5,
       _noNome: nonPerNome.some((f) => trova(` ${normalizza(tutto)} `, f)),
       _eta: eta(tutto),
@@ -187,7 +194,7 @@ function confrontatore(articoli, cfg) {
    * Blocchi tra due storie (gruppi di articoli già preparati): motivo (testo) se non possono stare insieme, altrimenti null.
    * forza = la prova che le vuole unire: con titoli quasi uguali ('quasiUguali') i nomi non bloccano.
    */
-  const bloccoStorie = (X, Y, forza = 0, { conLegati = false } = {}) => {
+  const bloccoStorie = (X, Y, forza = 0, { conLegati = false, conTesto = false } = {}) => {
     const unione = (S, campo) => new Set(S.flatMap((a) => [...a[campo]]));
     const etaX = unione(X, '_eta'), etaY = unione(Y, '_eta');
     if (etaX.size && etaY.size && ![...etaX].some((e) => etaY.has(e))) return 'età diverse';
@@ -203,7 +210,7 @@ function confrontatore(articoli, cfg) {
       for (const a of S) for (const n of a._nomi) conta.set(n, (conta.get(n) ?? 0) + 1);
       return [...conta].filter(([, c]) => c * 2 > S.length).map(([n]) => n);
     };
-    const testo = (S) => new Set(S.flatMap((a) => [...a._testo]));
+    const testo = (S) => new Set(S.flatMap((a) => [...a[conTesto ? '_testoPieno' : '_testo']]));
     const nX = principali(X), nY = principali(Y), tX = testo(X), tY = testo(Y);
     const inComune = nX.some((n) => tY.has(n)) || nY.some((n) => tX.has(n))
       || (conLegati && nX.some((n) => nY.some((m) => legati.get(n)?.has(m))));
@@ -242,9 +249,31 @@ class Storie {
   }
 }
 
-export function raggruppa(articoliVeri, cfg) {
+/**
+ * opzioni (tutte facoltative):
+ *  - testi: Map (o oggetto) id → testo dell'articolo (src/lettura.mjs). Senza testi la terza fase usa titolo e sottotitolo.
+ *  - impronte: Map (o oggetto) id → impronta del testo (collegamenti.mjs, improntaDi), al posto dei testi (banco di prova).
+ *  - giudizi: Map chiave coppia → { stesso, sicurezza } con le risposte del giudice (src/giudice.mjs, dati/giudizi.json).
+ *  - dubbi: un array dove si aggiungono i casi dubbi senza risposta del giudice (da chiedere: vedi decidiDubbi).
+ */
+const comeMap = (x) => (x instanceof Map ? x : new Map(Object.entries(x ?? {})));
+// impronte dei testi (si calcolano una volta per testo)
+const cacheImpronte = new Map();
+function impronteDa({ testi, impronte }) {
+  const out = new Map(comeMap(impronte));
+  for (const [id, t] of comeMap(testi)) {
+    if (!t || out.has(id)) continue;
+    const k = `${id}\u0000${t.length}`;
+    if (!cacheImpronte.has(k)) { if (cacheImpronte.size > 5000) cacheImpronte.clear(); cacheImpronte.set(k, improntaDi(t)); }
+    out.set(id, cacheImpronte.get(k));
+  }
+  return out;
+}
+
+export function raggruppa(articoliVeri, cfg, opzioni = {}) {
+  const impronte = impronteDa(opzioni);
   const articoli = conAlias(articoliVeri, regole(cfg).alias);
-  const { prepara, prova, bloccoStorie, R } = confrontatore(articoli, cfg);
+  const { prepara, prova, bloccoStorie, R } = confrontatore(articoli, cfg, impronte);
   // ordine fisso (data, poi indirizzo): lo stesso elenco dà sempre le stesse storie
   const pronti = articoli.map(prepara).sort((a, b) => a._ms - b._ms || String(a.link).localeCompare(String(b.link)));
   const finestra = R.finestraOre * 3600e3;
@@ -264,6 +293,8 @@ export function raggruppa(articoliVeri, cfg) {
   for (const [forza, i, j] of coppie) storie.unisci(i, j, forza);
   // fase 2: indizi tra storie
   unisciPerIndizi(storie, R);
+  // fase 3: collegamenti letti nel testo degli articoli (e giudice per i casi dubbi)
+  unisciPerLettura(storie, R, impronte, opzioni);
   return storie.gruppi()
     .map((g) => ({ articoli: g.map((a) => toglidati(a)), ultimaData: Math.max(...g.map((a) => a._ms)) }));
 }
@@ -340,6 +371,83 @@ function unisciPerIndizi(storie, R) {
     }
     if (!unite) return;
   }
+}
+
+/**
+ * Terza fase: collegamenti tra storie letti nel TESTO degli articoli (src/collegamenti.mjs).
+ * Collegamento sicuro → si uniscono; caso dubbio → decide il giudice (risposte già salvate in 'giudizi'),
+ * altrimenti restano separate e il caso finisce in 'dubbi' (si chiede al giudice prima del giro successivo).
+ * Si uniscono solo storie della stessa categoria (per i collegamenti sicuri) e senza blocchi (età, date, nomi in conflitto).
+ */
+function unisciPerLettura(storie, R, impronte, { giudizi = new Map(), dubbi = null } = {}) {
+  const C = R.collegamenti;
+  if (!C?.attivo) return;
+  const finestra = (C.ore ?? 48) * 3600e3;
+  const giaChiesti = new Set();
+  for (let giro = 0; giro < 4; giro++) {
+    const radici = storie.articoli.map((_, i) => i).filter((i) => storie.padre[i] === i);
+    const gruppi = radici.map((r) => storie.membri[r].map((k) => storie.articoli[k]));
+    const S = schede(gruppi, impronte, C);
+    const candidate = [];
+    for (let i = 0; i < S.schede.length; i++) for (let j = i + 1; j < S.schede.length; j++) {
+      const x = S.schede[i], y = S.schede[j];
+      if (x.da - y.a > finestra || y.da - x.a > finestra) continue;
+      const c = confronta(x, y, S);
+      const v = verdetto(c, C);
+      if (!v) continue;
+      const stessaCategoria = [...x.categorie].some((k) => y.categorie.has(k));
+      let unire = v === 'unisci' && stessaCategoria;
+      if (!unire) {
+        const ra = rappresentante(x.arts, impronte), rb = rappresentante(y.arts, impronte);
+        const chiave = chiaveCoppia(ra, rb);
+        const g = giudizi.get(chiave);
+        if (g) unire = g.stesso === true && g.sicurezza === 'alta';
+        else if (dubbi && !giaChiesti.has(chiave)) {
+          giaChiesti.add(chiave);
+          dubbi.push({ chiave, a: ra._originale ?? ra, b: rb._originale ?? rb, somiglianza: +c.somiglianza.toFixed(3), ancore: c.ancore });
+        }
+      }
+      if (unire) candidate.push([c.somiglianza, radici[i], radici[j]]);
+    }
+    candidate.sort((p, q) => q[0] - p[0] || p[1] - q[1] || p[2] - q[2]);
+    let unite = 0;
+    const toccate = new Set();
+    for (const [, p, q] of candidate) {
+      if (toccate.has(p) || toccate.has(q) || storie.radice(p) === storie.radice(q)) continue;
+      if (storie.unisci(p, q, 0, { conLegati: true, conTesto: true })) { unite++; toccate.add(p); toccate.add(q); }
+    }
+    if (!unite) return;
+  }
+}
+
+/**
+ * Prima di raggruppare: chiede al giudice (Claude) i casi dubbi che non ha ancora deciso e salva le risposte in 'giudizi'.
+ * Ripete finché trova casi nuovi (le unioni decise possono crearne altri), al massimo 3 volte.
+ * Restituisce quante domande ha fatto. Senza giudice non fa niente.
+ */
+export async function decidiDubbi(articoli, cfg, { testi = new Map(), impronte = new Map(), giudizi = new Map(), giudice = null, adesso = Date.now() } = {}) {
+  if (!giudice) return 0;
+  const t = comeMap(testi);
+  // tetto giornaliero: le domande delle ultime 24 ore sono già in 'giudizi'
+  const massimo = giudice.regole?.massimoAlGiorno ?? Infinity;
+  let fatteOggi = [...giudizi.values()].filter((g) => Date.parse(g.quando ?? 0) > adesso - 24 * 3600e3).length;
+  let chieste = 0;
+  for (let giro = 0; giro < 3; giro++) {
+    const dubbi = [];
+    raggruppa(articoli, cfg, { testi: t, impronte, giudizi, dubbi });
+    const nuovi = dubbi.filter((d) => !giudizi.has(d.chiave));
+    if (!nuovi.length) break;
+    let risposte = 0;
+    for (const d of nuovi) {
+      if (fatteOggi >= massimo) return chieste;
+      const r = await giudice.chiedi(d.a, d.b, t.get(d.a.id), t.get(d.b.id));
+      if (!r) continue;
+      chieste++; risposte++; fatteOggi++;
+      giudizi.set(d.chiave, { ...r, quando: new Date(adesso).toISOString(), titoli: [d.a.titolo, d.b.titolo] });
+    }
+    if (!risposte) break;
+  }
+  return chieste;
 }
 
 /**

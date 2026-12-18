@@ -152,7 +152,9 @@ export function leggiFeed(xml, { togli = [] } = {}) {
       link,
       immagine: trovaImmagine(b, contenuto + descrizione, link),
       data: Number.isNaN(data.getTime()) ? null : data.toISOString(),
-      sezioniSito: categorie
+      sezioniSito: categorie,
+      // testo intero dal feed (content:encoded di WordPress), se c'è: serve al raggruppamento e va in dati/testi.json
+      ...(contenuto && senzaHtml(contenuto).length >= 300 ? { _testo: senzaHtml(contenuto) } : {})
     });
   }
   return notizie;

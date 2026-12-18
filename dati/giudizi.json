@@ -1,0 +1,4 @@
+{
+ "_aiuto": "Risposte del giudice (Claude) sui casi dubbi del raggruppamento: per ogni coppia di articoli, se sono lo stesso fatto. Si chiede una volta sola (raccoglitore/src/giudice.mjs). Si può correggere a mano: stesso true/false, sicurezza \"alta\" per unire.",
+ "giudizi": {}
+}

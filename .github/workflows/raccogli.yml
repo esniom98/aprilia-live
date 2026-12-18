@@ -35,11 +35,26 @@ jobs:
           if [ "$ora" -lt 6 ]; then minimo=50; else minimo=10; fi
           echo "Ultimo giro: $eta minuti fa (ora italiana $ora, minimo $minimo)"
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$eta" -lt "$minimo" ]; then echo "fare=no" >> "$GITHUB_OUTPUT"; else echo "fare=si" >> "$GITHUB_OUTPUT"; fi
+      # testo degli articoli già letti (raccoglitore/src/lettura.mjs): resta nella cache di GitHub tra un giro e l'altro,
+      # NON nel repository (è dei giornali e il repository è pubblico). Se la cache si perde, i testi si rileggono.
+      - name: Testi degli articoli già letti
+        if: steps.serve.outputs.fare == 'si'
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: testi-articoli-${{ github.run_id }}
+          restore-keys: testi-articoli-
+      - name: Installa il pacchetto di Claude (giudice dei casi dubbi)
+        if: steps.serve.outputs.fare == 'si'
+        run: npm ci --prefix raccoglitore --no-audit --no-fund
       - name: Prova rapida del raccoglitore
         if: steps.serve.outputs.fare == 'si'
         run: npm test --prefix raccoglitore
       - name: Leggi i siti
         if: steps.serve.outputs.fare == 'si'
+        # chiave di Claude per il giudice dei casi dubbi (Settings → Secrets → Actions). Se manca, il giudice resta spento.
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node raccoglitore/src/raccogli.mjs
       - name: Leggi il meteo di Aprilia
         if: steps.serve.outputs.fare == 'si'
@@ -54,7 +69,7 @@ jobs:
         run: |
           git config user.name "aprilia-live-bot"
           git config user.email "aprilia-live-bot@users.noreply.github.com"
-          git add dati/archivio.json dati/notizie.json dati/stato.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json
+          git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json
           if git diff --cached --quiet; then
             echo "Nessuna novità."
           else

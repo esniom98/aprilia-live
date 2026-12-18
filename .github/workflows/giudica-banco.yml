@@ -1,0 +1,33 @@
+name: Giudice sul banco di prova
+
+# A mano (Actions → Giudice sul banco di prova → Run workflow): chiede a Claude i casi dubbi del banco di prova del
+# raggruppamento e salva le risposte nel ramo scelto (raccoglitore/test/fixture/raggruppa-banco-giudizi.json),
+# con i numeri prima/dopo nel riepilogo del giro. Serve il segreto ANTHROPIC_API_KEY. Costo: pochi centesimi.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  giudica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix raccoglitore --no-audit --no-fund
+      - name: Chiedi al giudice
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          node raccoglitore/strumenti/giudica-banco.mjs --senza-toppe | tee giudice.txt
+          { echo '```'; cat giudice.txt; echo; node raccoglitore/strumenti/misura-raggruppamento.mjs; echo; echo 'Senza le regole aggiunte a mano:'; node raccoglitore/strumenti/misura-raggruppamento.mjs --senza-toppe; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Salva le risposte nel ramo
+        run: |
+          git config user.name "aprilia-live-bot"
+          git config user.email "aprilia-live-bot@users.noreply.github.com"
+          git add raccoglitore/test/fixture/raggruppa-banco-giudizi.json
+          if git diff --cached --quiet; then echo "Niente di nuovo."; else git commit -m "banco di prova: risposte del giudice" && git push; fi

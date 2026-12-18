@@ -1,4 +1,6 @@
 node_modules/
+# testo degli articoli dei giornali (raccoglitore): resta nella cache di GitHub Actions, mai nel repository
+.cache/
 .DS_Store
 *.log
 # Chiave per firmare l'APK: MAI nel repository (va nei Secrets di GitHub)

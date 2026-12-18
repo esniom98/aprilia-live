@@ -10,7 +10,13 @@
     "paroleDiFila": 8,
     "sogliaContenuto": 0.4,
     "alias": [
-      ["Asam", "Aprilia Multiservizi", "Multiservizi", "ASAM", "A.S.A.M."]
+      [
+        "Asam",
+        "Aprilia Multiservizi",
+        "Multiservizi",
+        "ASAM",
+        "A.S.A.M."
+      ]
     ],
     "luoghi": [
       "campoverde",
@@ -170,7 +176,26 @@
         "punti"
       ]
     },
-    "_aiuto": "Come si mettono insieme gli articoli sullo stesso fatto (raccoglitore/src/raggruppa.mjs). PROVE tra due articoli usciti a meno di 'finestraOre' ore: titoli simili almeno 'sogliaTitoli' (parole in comune; per due articoli della stessa testata servono anche parole in comune su tutte le parole dei due titoli almeno 'sogliaStessaTestata', es. due avvisi diversi del Comune); stesso comunicato (sottotitoli con 'paroleDiFila' parole di fila identiche, 0 = regola spenta, e almeno una parola in comune nei titoli); stesso contenuto (titolo + sottotitolo con parole rare in comune almeno 'sogliaContenuto', 0 = regola spenta, stessa categoria e un dettaglio in comune come nome, via o numero); stesso protagonista raro per le categorie di 'protagonista.categorie' (nome che non è un quartiere di 'luoghi' e compare in al massimo 'protagonista.massimoTitoli' titoli, non per le notizie con parole di 'protagonista.nonPer', es. le scuole). INDIZI tra due storie: parole dei titoli che in 'indizi.ore' ore usano solo quelle due storie; servono 'indizi.minimo' indizi nei titoli, oppure 1 nei titoli e 'indizi.minimoTesto' con i sottotitoli (0 = regola spenta); i nomi dei quartieri di 'luoghi' valgono mezzo indizio se 'indizi.luoghiValgonoMezzo'; le parole di 'indizi.paroleGeneriche' non valgono mai (aggiungerne una se unisce notizie diverse), e nemmeno quelle nei titoli di più di 'indizi.massimoStorieSettimana' storie di tutto l'archivio (rete di sicurezza per le parole comuni che mancano dall'elenco; 0 = spenta). BLOCCHI (valgono su tutti gli articoli delle due storie, salvo titoli quasi uguali, almeno 'quasiUguali'): età diverse, date diverse nei titoli, nomi diversi nei titoli (per gli indizi non contano i nomi LEGATI, cioè scritti insieme nello stesso articolo di questi giorni, es. Multiservizi, Asam e Sirleo), per gli indizi anche numeri tutti diversi nei titoli. ALIAS: gruppi di nomi diversi della stessa cosa ('alias', es. [\"Asam\", \"Aprilia Multiservizi\", \"Multiservizi\"]): prima di confrontare, gli altri nomi diventano il primo (solo per il raggruppamento, i titoli nell'app non cambiano); aggiungerne un gruppo quando un ente ha due nomi. Prima di cambiare un numero: node strumenti/misura-raggruppamento.mjs (banco di prova con le storie giuste) prima e dopo."
+    "_aiuto": "Come si mettono insieme gli articoli sullo stesso fatto (raccoglitore/src/raggruppa.mjs). PROVE tra due articoli usciti a meno di 'finestraOre' ore: titoli simili almeno 'sogliaTitoli' (parole in comune; per due articoli della stessa testata servono anche parole in comune su tutte le parole dei due titoli almeno 'sogliaStessaTestata', es. due avvisi diversi del Comune); stesso comunicato (sottotitoli con 'paroleDiFila' parole di fila identiche, 0 = regola spenta, e almeno una parola in comune nei titoli); stesso contenuto (titolo + sottotitolo con parole rare in comune almeno 'sogliaContenuto', 0 = regola spenta, stessa categoria e un dettaglio in comune come nome, via o numero); stesso protagonista raro per le categorie di 'protagonista.categorie' (nome che non è un quartiere di 'luoghi' e compare in al massimo 'protagonista.massimoTitoli' titoli, non per le notizie con parole di 'protagonista.nonPer', es. le scuole). INDIZI tra due storie: parole dei titoli che in 'indizi.ore' ore usano solo quelle due storie; servono 'indizi.minimo' indizi nei titoli, oppure 1 nei titoli e 'indizi.minimoTesto' con i sottotitoli (0 = regola spenta); i nomi dei quartieri di 'luoghi' valgono mezzo indizio se 'indizi.luoghiValgonoMezzo'; le parole di 'indizi.paroleGeneriche' non valgono mai (aggiungerne una se unisce notizie diverse), e nemmeno quelle nei titoli di più di 'indizi.massimoStorieSettimana' storie di tutto l'archivio (rete di sicurezza per le parole comuni che mancano dall'elenco; 0 = spenta). BLOCCHI (valgono su tutti gli articoli delle due storie, salvo titoli quasi uguali, almeno 'quasiUguali'): età diverse, date diverse nei titoli, nomi diversi nei titoli (per gli indizi non contano i nomi LEGATI, cioè scritti insieme nello stesso articolo di questi giorni, es. Multiservizi, Asam e Sirleo), per gli indizi anche numeri tutti diversi nei titoli. ALIAS: gruppi di nomi diversi della stessa cosa ('alias', es. [\"Asam\", \"Aprilia Multiservizi\", \"Multiservizi\"]): prima di confrontare, gli altri nomi diventano il primo (solo per il raggruppamento, i titoli nell'app non cambiano); aggiungerne un gruppo quando un ente ha due nomi. Prima di cambiare un numero: node strumenti/misura-raggruppamento.mjs (banco di prova con le storie giuste) prima e dopo.",
+    "collegamenti": {
+      "attivo": true,
+      "ore": 48,
+      "sogliaSicura": 0.3,
+      "ancoreSicure": 3,
+      "sogliaDubbio": 0.12,
+      "ancoreDubbio": 1,
+      "massimoStorieAncora": 2,
+      "nonAncore": []
+    },
+    "giudice": {
+      "attivo": true,
+      "modello": "claude-opus-5-5",
+      "sforzo": "low",
+      "massimoPerGiro": 10,
+      "massimoAlGiorno": 40,
+      "caratteriTesto": 1500
+    },
+    "_aiuto_lettura": "TERZA FASE (dal 18/12, raccoglitore/src/collegamenti.mjs): si legge il testo degli articoli (dati/testi.json) e si confrontano le storie uscite a meno di collegamenti.ore ore. Somiglianza del testo (parole rare in comune) e ANCORE (nomi propri e numeri che compaiono solo in quelle storie, al massimo in massimoStorieAncora storie). Collegamento sicuro: somiglianza almeno sogliaSicura, almeno ancoreSicure ancore (almeno un nome) e stessa categoria: si uniscono. Caso dubbio: somiglianza almeno sogliaDubbio e almeno ancoreDubbio ancore: decide il GIUDICE (Claude, raccoglitore/src/giudice.mjs), solo se c'è il segreto ANTHROPIC_API_KEY; si unisce solo con stesso fatto e sicurezza alta; risposte salvate in dati/giudizi.json (una domanda per coppia, per sempre). giudice.modello: il modello di Claude; giudice.massimoPerGiro e massimoAlGiorno: tetto alle domande (spesa); giudice.attivo false lo spegne; collegamenti.attivo false spegne la terza fase. nonAncore: parole con la maiuscola da non usare come ancore. Restano validi i blocchi di sempre (età, date, nomi in conflitto)."
   },
   "giorniArchivio": 30,
   "giorniInFeed": 7,

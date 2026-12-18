@@ -61,11 +61,12 @@ export function vociDiverse(articoli) {
 
 // categorieCfg (dati/config/categorie.json): se c'è, la categoria di ogni storia passa dal controllo di coerenza
 // (src/coerenza.mjs) prima della pubblicazione. Le correzioni a mano dell'admin non vengono toccate.
-export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg = null, categorieCfg = null) {
+// lettura: { testi, giudizi } per la terza fase del raggruppamento (testo degli articoli e risposte del giudice, vedi raggruppa.mjs)
+export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanzaCfg = null, categorieCfg = null, lettura = {}) {
   const visibili = articoli.filter((a) => !correzioni.notizie?.[a.id]?.nascondi);
   // gli articoli "soloFonte" (titolo che inizia con un altro comune ma cita Aprilia, vedi omonimie.mjs) entrano nel
   // raggruppamento, ma una storia fatta solo di loro non si pubblica e non possono essere la notizia principale
-  const gruppi = raggruppa(visibili, ranking).filter((g) => g.articoli.some((a) => !a.soloFonte));
+  const gruppi = raggruppa(visibili, ranking, lettura).filter((g) => g.articoli.some((a) => !a.soloFonte));
   const storie = gruppi.map(({ articoli: tutti }) => {
     const arts = unoPerFonte(tutti);
     const principale = scegliPrincipale(arts.filter((a) => !a.soloFonte));
