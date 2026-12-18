@@ -12,9 +12,9 @@
    "fonteUrl": "https://www.lanazione.it",
    "fonte": "La Nazione",
    "fonteId": "googlenews",
-   "categoria": "sport",
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"torneo\" nel titolo (2 punti)",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione nell'indirizzo (6 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSUhsTWlsR2VkcE1wb1o5dWNFbWtuamp4S19SenpKM1pDRGxOcjlfYnVFTGNlVEFZbTNqVFEwcmpIRm54N3laZXI4MGdwWElXQUFHTnhlVE5iejRwNENJY2cwUExNQzFHOVJMR2JDNW5sWm9nQ3diUWV6Rm50Z0NycUxVUXhBR2tYY3c?oc=5",
    "immagineVerificata": true
