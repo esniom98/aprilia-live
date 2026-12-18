@@ -919,6 +919,23 @@
    "originaleTentativi": 3
   },
   {
+   "id": "de103ef1cae3",
+   "titolo": "Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQMGpwNi1tVW55V3lMVmJHZVZfcmpiMVNHUlBJcTM0ekxLVlo3VTBsWGNmUDZ4RlBJOUlBUXpCM1lMMHMyUU1zZjVRZUl1cEhNc01ObVNHMGE4SzNSYXVSZE1WSG9HLUVXQjRtWDZrUkNENVVrMmRhV3BIa2JWR2lnWFBrWnZzR3N6YmdxQWZZdEtKVW5Pc0p0ekFVdDZPM0s1a2JOSkY1Y043ZkNuclgxdVVfZG9oeUg3R05NUzVyeGp4QjBkck02Z1dGZ2I0Q1pBNmtRYzdLZEtlUlRn?oc=5",
+   "immagine": null,
+   "data": "2026-12-16T15:48:06.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Gazzetta di Parma",
+   "fonteUrl": "https://www.gazzettadiparma.it",
+   "fonte": "Gazzetta di Parma",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo (10 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "bd9934ea90c5",
    "titolo": "Dissequestrato kartodromo di Ferrara in inchiesta Dda anche Acerra e Aprilia",
    "sottotitolo": "",
