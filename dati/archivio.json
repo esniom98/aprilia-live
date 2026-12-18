@@ -1,11 +1,51 @@
 {
  "articoli": [
   {
+   "id": "3b336f15dab0",
+   "titolo": "Niente bancarelle ad Aprilia a Santo Stefano: stop al mercato settimanale.",
+   "sottotitolo": "Per carenza di organico, niente banchi in Via Donato Bardi, Via Ugo La Malfa e Via Scarlatti.",
+   "link": "https://www.studio93.it/niente-bancarelle-ad-aprilia-a-santo-stefano-stop-al-mercato-settimanale",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/TI8tgypmfqTTVTtXzjp4fVXiSM2aHarYFHD7X2YO.jpg",
+   "data": "2026-12-18T11:06:18.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano",
+    "ordinanza",
+    "mercato settimanale"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineVerificata": true
+  },
+  {
+   "id": "c55aad4b1e91",
+   "titolo": "Maxi retata antidroga ad Aprilia: in manette due spacciatori, sequestrati oltre 13 chili di hashish",
+   "sottotitolo": "Colpo delle Fiamme Gialle ai traffici sul territorio: scovati 133 panetti nascosti in elettrodomestici e plichi postali, sigilli a due auto e contanti Un carico di oltre tredici……",
+   "link": "https://lacittanews.it/maxi-retata-antidroga-ad-aprilia-manette-due-spacciatori/",
+   "immagine": "https://lacittanews.it/wp-content/uploads/2026/12/18122026_111421_IMG_9810-e1797591567592.jpg",
+   "data": "2026-12-18T10:59:55.000Z",
+   "sezioniSito": [],
+   "fonteNome": "La Città News",
+   "fonteUrl": "https://lacittanews.it",
+   "fonte": "La Città News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, maxi sequestro di droga: oltre 13 chili di hashish \"; indizi deboli: \"sequestr\" nel titolo (2 punti, nessuna parola forte)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPb1lFNW5MLTNXZF9tbjNLYk1tVmR5WERqa1hpTUpEejRZZUZmOHJhLWdxOUk3UHkzZXZOT0hQaU5CdEhVVlVHc2hHTzBiM0dtVXdkUmo5Ni12Ql9GSW9RR25FM2IwT3VzdDRfbnE4Ukh3M3pxRHMxQkxZUllYTUZkbGhabE9zOTg?oc=5",
+   "immagineProvata": true
+  },
+  {
    "id": "33c140873d60",
    "titolo": "Aprilia, maxi sequestro di droga: oltre 13 chili di hashish e due arresti",
-   "sottotitolo": "",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ya1ZBN0gtQ1pDVXpLVVNiWXdIMmR4Y3h1Q3JVc2tpY3NnTzhkSXRRR2VVajRaQzRKdDJkWnQ3Sk10R3FkdGx3QWJDbEFxeTFhWHFzRktSZU5yMnVmV1MzYU5DYlR1NnhCVUU1N1RIblA?oc=5",
-   "immagine": null,
+   "sottotitolo": "Maxi operazione antidroga ad Aprilia: la Guardia di Finanza sequestra oltre 13 chili di hashish e 60 grammi di cocaina. Due arresti L'articolo Aprilia, maxi sequestro di droga:…",
+   "link": "https://www.dayitalianews.com/maxi-sequestro-droga-due-arresti/",
+   "immagine": "https://www.dayitalianews.com/wp-content/uploads/2026/12/finanza-sequestro-marijana-e1797591127969.jpg",
    "data": "2026-12-18T10:59:01.000Z",
    "sezioniSito": [],
    "fonteNome": "Dayitalianews",
@@ -15,7 +55,9 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo, \"sequestr\" nel titolo, \"droga\" nel titolo (10 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ya1ZBN0gtQ1pDVXpLVVNiWXdIMmR4Y3h1Q3JVc2tpY3NnTzhkSXRRR2VVajRaQzRKdDJkWnQ3Sk10R3FkdGx3QWJDbEFxeTFhWHFzRktSZU5yMnVmV1MzYU5DYlR1NnhCVUU1N1RIblA?oc=5",
+   "immagineVerificata": true
   },
   {
    "id": "7c00c812e8da",
@@ -40,6 +82,41 @@
    "immagineVerificata": true
   },
   {
+   "id": "aef13a739792",
+   "titolo": "APRILIA: A Santo Stefano salta il mercato settimanale",
+   "sottotitolo": "APRILIA – Salta il mercato settimanale a Santo Stefano. Lo comunica l’ente di piazza Roma. “Si...",
+   "link": "https://www.aprilianews.it/info/aprilia-a-santo-stefano-salta-il-mercato-settimanale/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2020/05/48A317C6-9FA9-4DC5-A982-3D4C1E225432.jpeg",
+   "data": "2026-12-18T10:50:01.000Z",
+   "sezioniSito": [
+    "info"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineProvata": true
+  },
+  {
+   "id": "355a5a59ad1d",
+   "titolo": "Aprilia, Hashish nascosto in pacchi postali e boiler, due arresti e oltre 13 chili di droga sequestrati",
+   "sottotitolo": "Oltre 13 chilogrammi di hashish e 60 grammi di cocaina sequestrati, due persone arrestate e veicoli sottoposti a sequestro. È il bilancio dell’operazione condotta dai finanzieri…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-hashish-nascosto-in-pacchi-postali-e-boiler-due-arresti-e-oltre-13-chili-di-droga-sequestrati/",
+   "immagine": "https://www.mondoreale.it/wp-content/uploads/2026/12/IMG_0351-8b90631f7d-1024x576.jpg",
+   "data": "2026-12-18T10:48:58.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "importante"
+   ],
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"sequestr\" nel titolo, \"droga\" nel titolo, \"arrest\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"finanzieri\" nel sottotitolo (18 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "5c4c197d4c7f",
    "titolo": "Spaccio ad Aprilia, due arresti della Finanza: sequestrati oltre 13 chili di hashish",
    "sottotitolo": "",
@@ -54,7 +131,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo, \"spaccio\" nel titolo, \"sequestr\" nel titolo (14 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "2fe2d9d7ed8e",
@@ -93,7 +170,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"sequestr\" nel titolo (8 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"sequestr\" nel titolo, \"arrest\" nel sottotitolo, \"guardia di finanza\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"controlli\" nel sottotitolo (16 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBGVFhwZDlhdjN3OXpLOXQyRlJiMUZXOGRTWUEzOU80ZGc4MjlKeVkxaGdXRV90cmY5NU9wTDJsWG1ORk50OVlONkVrSi14d0FFSTJIRG1Uak1uS2R2MHRZNWQzOXRfV3NKVnFFUmpGajN4Q2M?oc=5",
    "immagineVerificata": true
