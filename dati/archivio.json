@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "7405f7088371",
+   "titolo": "Aprilia, trovati in possesso di 13 kg di hashish, arrestati due uomini",
+   "sottotitolo": "APRILIA– Trasportavano 13 kg di hashish, una parte all’interno di boiler per l’acqua calda. Due uomini di nazionalità straniera sono stati intercettati dai militari della Guardia…",
+   "link": "https://www.radioluna.it/news/2026/12/aprilia-trovati-in-possesso-di-13-kg-di-hashish-arrestati-due-uomini/",
+   "immagine": "https://www.radioluna.it/news/wp-content/uploads/2026/09/Bodema-1200x600-banner-Suzuki-Latina-Aprilia_AX.jpg",
+   "data": "2026-12-18T13:26:29.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Luna Notizie",
+   "fonteUrl": "https://www.radioluna.it",
+   "fonte": "Luna Notizie",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeVNlU0FNQUx5ZmdMZi1RLWJITjRNTElpZ1ZaUWNsWS1pY1BIYWkxUm5Jb2Y4cy1KQzZJQ1NCaUxrWW1RNnozR0xBeVRXZ042RFZEMERIVEYwczFuQXNRdTRTQmJ0aVpkUnprb2tWdllUMnA3dzhGUE15eHowZ3lWbHExdThXZks2MTZpUGh0VFlSb0owQ0RVLU10ZmhlVlYyTlM3VU9zUGd3T28?oc=5",
+   "immagineVerificata": true
+  },
+  {
+   "id": "d3ef34f72c5c",
+   "titolo": "APRILIA: Nascondevano 13 chili di hashish, due arresti",
+   "sottotitolo": "APRILIA – Nell’ambito dell’intensificazione dei servizi di controllo economico del territorio disposti dal Comando Provinciale di Latina,...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-nascondevano-13-chili-di-hashish-due-arresti/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261218_142115.jpg",
+   "data": "2026-12-18T13:23:20.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"arrest\" nel titolo (12 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "7417771fbc52",
    "titolo": "Aprilia, oltre 13 chili di hashish nascosti in un'idropulitrice e nei boiler: due arresti",
    "sottotitolo": "",
@@ -15,7 +51,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "215208007d90",
