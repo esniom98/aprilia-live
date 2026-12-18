@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "bd27eadd534f",
+   "titolo": "Aprilia - La Chiesa di San Michele accoglie la XXV edizione del \"Candlelight\"",
+   "sottotitolo": "Domani, sabato 19 dicembre 2026, alle ore 19.30, la Chiesa di San Michele Arcangelo (in Piazza Roma) ospiterà la XXV Edizione di \"Candlelight – Concerto a lume di candela\".",
+   "link": "https://www.studio93.it/aprilia-la-chiesa-di-san-michele-accoglie-la-xxv-edizione-del-candlelight",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/tlEDRAKyb0HPYFrVvRyvYUlnh2LQYn6wCusoqBrk.jpg",
+   "data": "2026-12-18T15:21:11.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "17f7762d0282",
    "titolo": "Aprilia - Banda di 8 ladri prende di mira le sedi della Cb Rondine e del Banco Alimentare",
    "sottotitolo": "I malviventi hanno agito in fretta, mettendo tutto a soqquadro, cercando qualcosa da portare via. Un tentativo di furto avvenuto attorno alle 2.50 della notte tra giovedì e…",
