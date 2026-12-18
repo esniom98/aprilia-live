@@ -1,5 +1,5 @@
 {
- "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 17/12/2026 (fino al giro delle 17:45 del 17/12, con il Comune Riciclone segnalato da Simone) (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
+ "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 17/12/2026 (fino al giro delle 10:40 del 18/12, con il Comune Riciclone e il liquidatore di Asam/Multiservizi segnalati da Simone) (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
  "dubbi": [
   [
    "eb2254fd3d7d",
@@ -12,6 +12,14 @@
   [
    "0c03156ba41a",
    "52549c9675a4"
+  ],
+  [
+   "fdf7615940e9",
+   "bd45ea67ca11"
+  ],
+  [
+   "ae582be63316",
+   "6e1232083dcb"
   ]
  ],
  "articoli": [
@@ -2588,6 +2596,160 @@
    "fonte": "In Libera Uscita",
    "fonteId": "inliberauscita",
    "categoria": "cronaca"
+  },
+  {
+   "id": "de103ef1cae3",
+   "storia": "dissequestrato-kartodromo-ferrara-inchiesta",
+   "titolo": "Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQMGpwNi1tVW55V3lMVmJHZVZfcmpiMVNHUlBJcTM0ekxLVlo3VTBsWGNmUDZ4RlBJOUlBUXpCM1lMMHMyUU1zZjVRZUl1cEhNc01ObVNHMGE4SzNSYXVSZE1WSG9HLUVXQjRtWDZrUkNENVVrMmRhV3BIa2JWR2lnWFBrWnZzR3N6YmdxQWZZdEtKVW5Pc0p0ekFVdDZPM0s1a2JOSkY1Y043ZkNuclgxdVVfZG9oeUg3R05NUzVyeGp4QjBkck02Z1dGZ2I0Q1pBNmtRYzdLZEtlUlRn?oc=5",
+   "data": "2026-12-16T15:48:06.000Z",
+   "fonte": "Gazzetta di Parma",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "14af9e3c57cd",
+   "storia": "gratta-vinci-600mila",
+   "titolo": "Gratta e Vinci, 600mila euro vinti in provincia di Latina: 500mila a Fondi e 100mila ad Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVHhTeTMyV0g1UmpZeTZCWTBwNldMUnlWaXRfU2gyUTcxRkV6YV9TWlFKaC1FNXNwbDF2MmF6cnN2X0ZkUTg4QVd0cUNXQnI3ajhkS0ExZHBRX3Bfc0VBbld5bkhIOUlYamNPbjJqc1hQTVBJUFExQjVMWmUtME1VTFFZRThjX1hfaTBGdGRIWVF0WFB6UWxyWk9oclYzYmN6QUFQaGV5RWJhcmpvSzhuOTBkU3o5T1hB?oc=5",
+   "data": "2026-12-17T17:55:00.000Z",
+   "fonte": "Eventi e News",
+   "fonteId": "googlenews",
+   "categoria": "annunci"
+  },
+  {
+   "id": "7ca681da6740",
+   "storia": "comune-riciclone-legambiente",
+   "titolo": "Aprilia Comune Riciclone: Legambiente premia la città tra i sei grandi comuni più virtuosi del Lazio",
+   "sottotitolo": "Aprilja – Con il 70,3% di raccolta differenziata certificata, Aprilia è l’unico comune sopra i 50...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-comune-riciclone-legambiente-premia-la-citta-tra-i-sei-grandi-comuni-piu-virtuosi-del-lazio/",
+   "data": "2026-12-17T18:32:59.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "ambiente"
+  },
+  {
+   "id": "fdf7615940e9",
+   "storia": "allerta-meteo-pioggia-temporali",
+   "titolo": "PIOGGIA E TEMPORALI, ALLERTA METEO",
+   "sottotitolo": "Dalla tarda mattinata di venerdì 18 dicembre e per le successive 24-36 ore, si prevedono precipitazioni...",
+   "link": "https://www.aprilianews.it/info/pioggia-e-temporali-allerta-meteo/",
+   "data": "2026-12-17T20:22:34.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci"
+  },
+  {
+   "id": "991fde03d49d",
+   "storia": "studenti-pascoli-storia-citta",
+   "titolo": "Aprilia, gli studenti del Pascoli alla scoperta della storia della città con il libro di Carmen Porcelli",
+   "sottotitolo": "APRILIA – La storia di Aprilia raccontata alle nuove generazioni attraverso le pagine di un libro e il dialogo diretto con chi ne ha ricostruito la memoria. Gli studenti…",
+   "link": "https://www.laspunta.it/latina/aprilia/aprilia-storia-citta-studenti-pascoli-carmen-porcelli/",
+   "data": "2026-12-18T06:11:00.000Z",
+   "fonte": "La Spunta",
+   "fonteId": "laspunta",
+   "categoria": "eventi"
+  },
+  {
+   "id": "d978ed0c06bf",
+   "storia": "multiservizi-ecco-profilo-nuovo",
+   "titolo": "Aprilia, nominato il liquidatore unico dell’Asam: incarico a Sirleo",
+   "sottotitolo": "Il Collegio dei liquidatori attualmente in carica concluderà quindi il proprio mandato il 31 dicembre 2026 L'articolo Aprilia, nominato il liquidatore unico dell’Asam: incarico a…",
+   "link": "https://www.latinanews.eu/aprilia-nominato-il-liquidatore-unico-dellasam-incarico-a-sirleo/",
+   "data": "2026-12-18T06:14:15.000Z",
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica"
+  },
+  {
+   "id": "fe3e87dc5c5f",
+   "storia": "torneo-citta-aprilia-argento",
+   "titolo": "Torneo Città di Aprilia. Argento per D’Amico",
+   "sottotitolo": "↪Un saluto sul podio, nel segno delle emozioni e dei risultati. Nadia D’Amico chiude nel migliore dei modi la sua...",
+   "link": "https://www.lanazione.it/grosseto/cronaca/torneo-citta-di-aprilia-argento-f035fc46",
+   "data": "2026-12-18T07:05:55.000Z",
+   "fonte": "La Nazione",
+   "fonteId": "googlenews",
+   "categoria": "sport"
+  },
+  {
+   "id": "14ad350c0047",
+   "storia": "fermata-sulla-pontina-hashish",
+   "titolo": "Aprilia, fermata alla guida con hashish e 8mila euro: arrestata una 46enne",
+   "sottotitolo": "Un controllo stradale lungo la Pontina si è trasformato in un’operazione antidroga, culminata con l’arresto di una donna di 46 L'articolo Aprilia, fermata alla guida con hashish e…",
+   "link": "https://laprovincialatina.it/2026/12/18/aprilia-fermata-alla-guida-con-hashish-e-8mila-euro-arrestata-una-46enne/",
+   "data": "2026-12-18T07:40:02.000Z",
+   "fonte": "La Provincia di Latina",
+   "fonteId": "laprovincialatina",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "939d605a524e",
+   "storia": "bastonate-pugni-toscanini",
+   "titolo": "APRILIA: BASTONATE E PUGNI AI PASSANTI, PAURA A TOSCANINI",
+   "sottotitolo": "APRILIA – Momenti di paura e caos ieri mattina in via Inghilterra, nel cuore del quartiere...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-bastonate-e-pugni-ai-passanti-paura-a-toscanini/",
+   "data": "2026-12-18T08:06:01.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "ae582be63316",
+   "storia": "sinistre-acqua-bene-comune",
+   "titolo": "Sinistre apriliane: “Acqua bene comune e pubblico”",
+   "sottotitolo": "Aprilia – “L’acqua come bene comune. Il ruolo del territorio e delle istituzioni” … così si...",
+   "link": "https://www.aprilianews.it/politica/sinistre-apriliane-acqua-bene-comune-e-pubblico/",
+   "data": "2026-12-18T08:12:07.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica"
+  },
+  {
+   "id": "57f960aa1b17",
+   "storia": "serie-atalanta-napoli-arbitra",
+   "titolo": "IL FISCHIETTO – Atalanta vs Napoli affidata a Mariani di Aprilia, al Var Camplone",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWFE0T1hfejZvalRZVnlDbFNaS1pkcWtrbkhKc3F3QzVqYUJLZkhsWjJnckJMa193bnNwOGJWdzdRaEY5Q0RwYkd3Zk4wZTUwZ2xYaGJOenBxS25JcEZVVS10X2JiaDZCck9TNU9mVU9NM0FkXzBFZWVnSWhzT1dQbERzOW42UzBOZEREdUg1T1BwUkgxY1RINjhCODZFdVRqUkp6LTIyTXZDOTRZOUcxN20wX25GYTFlWHkw?oc=5",
+   "data": "2026-12-18T08:20:05.000Z",
+   "fonte": "PianetAzzurro.it",
+   "fonteId": "googlenews",
+   "categoria": "sport"
+  },
+  {
+   "id": "835c1ce7049d",
+   "storia": "studenti-pascoli-storia-citta",
+   "titolo": "Aprilia – Gli studenti della Pascoli in un viaggio nella memoria alla scoperta delle proprie radici",
+   "sottotitolo": "Aprilia – Il 15 e 16 dicembre, l’Aula Magna dell’Istituto Comprensivo Pascoli di Aprilia ha ospitato...",
+   "link": "https://www.aprilianews.it/senza-categoria/aprilia-gli-studenti-della-pascoli-in-un-viaggio-nella-memoria-alla-scoperta-delle-proprie-radici/",
+   "data": "2026-12-18T08:21:19.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi"
+  },
+  {
+   "id": "bde227efa375",
+   "storia": "serie-atalanta-napoli-arbitra",
+   "titolo": "Arbitro Atalanta Napoli: Mariani di Aprilia, al VAR Camplone. Domenica alle 20.45 su DAZN",
+   "sottotitolo": "L'arbitro Atalanta Napoli è Maurizio Mariani della sezione di Aprilia. Lo ha designato l'AIA per la sfida della 16ª giornata di Serie A, in programma domenica 20 dicembre alle…",
+   "link": "https://retenews24.net/arbitro-atalanta-napoli-mariani-di-aprilia-al-var-camplone-domenica-alle-20-45-su-dazn/",
+   "data": "2026-12-18T08:43:00.000Z",
+   "fonte": "retenews24.net",
+   "fonteId": "googlenews",
+   "categoria": "sport"
+  },
+  {
+   "id": "dc2d8910cc52",
+   "storia": "multiservizi-ecco-profilo-nuovo",
+   "titolo": "Aprilia, nominato il liquidatore che dovrà chiudere la Multiservizi in 18 mesi. Chi spinge per la sua chiusura?",
+   "sottotitolo": "Dopo anni di attesa, passaggi amministrativi e una liquidazione che si trascina dal 2017, per Aprilia Multiservizi si apre la fase che porterà l’azienda verso la chiusura. La…",
+   "link": "https://ilcaffe.tv/articolo/269236/aprilia-nominato-il-liquidatore-che-dovra-chiudere-la-multiservizi-in-18-mesi-chi-spinge-per-la-sua-chiusura",
+   "data": "2026-12-18T09:21:16.000Z",
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica"
   }
  ]
 }

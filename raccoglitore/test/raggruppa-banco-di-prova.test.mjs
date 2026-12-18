@@ -1,4 +1,4 @@
-// Prove del raggruppamento sul BANCO DI PROVA: 222 articoli veri dal 10 al 17/12/2026 con la storia giusta decisa a mano
+// Prove del raggruppamento sul BANCO DI PROVA: 248 articoli veri dal 10 al 18/12/2026 con la storia giusta decisa a mano
 // (fixture/raggruppa-banco-di-prova.json). Misura gli errori nelle due direzioni: fatti diversi uniti e stesso fatto spezzato.
 // Per vedere gli errori uno per uno: node strumenti/misura-raggruppamento.mjs
 import test from 'node:test';

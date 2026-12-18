@@ -62,6 +62,7 @@ const VALORI = {
   sogliaContenuto: 0.4,
   luoghi: [],
   protagonista: { categorie: ['eventi'], nonPer: [], massimoTitoli: 3 },
+  alias: [],
   indizi: { minimo: 2, minimoTesto: 3, ore: 24, massimoStorieSettimana: 4, paroleGeneriche: [], luoghiValgonoMezzo: true }
 };
 
@@ -69,6 +70,23 @@ const VALORI = {
 export function regole(cfg = {}) {
   const r = cfg.raggruppamento ?? {};
   return { ...VALORI, ...r, protagonista: { ...VALORI.protagonista, ...(r.protagonista ?? {}) }, indizi: { ...VALORI.indizi, ...(r.indizi ?? {}) } };
+}
+
+// ---- Nomi diversi della stessa cosa (alias) ----
+// ranking.json → raggruppamento.alias: [["Asam", "Aprilia Multiservizi", "Multiservizi", "ASAM"], ...]: il primo nome è quello
+// che si usa per confrontare, gli altri sono modi diversi di chiamare lo stesso ente. Prima di confrontare gli articoli si
+// riscrivono titolo e sottotitolo con il primo nome (solo per il raggruppamento: nell'app i titoli restano come sono).
+const SPAZIO_PAROLA = '(?<![\\p{L}\\p{N}])';
+const FINE_PAROLA = '(?![\\p{L}\\p{N}])';
+const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function conAlias(articoli, alias = []) {
+  const regole = alias.filter((g) => Array.isArray(g) && g.length > 1).map(([nome, ...altri]) => ({
+    nome,
+    re: new RegExp(`${SPAZIO_PAROLA}(${[...altri].sort((x, y) => y.length - x.length).map(escape).join('|')})${FINE_PAROLA}`, 'giu')
+  }));
+  if (!regole.length) return articoli;
+  const riscrivi = (t) => (t == null ? t : regole.reduce((x, r) => x.replace(r.re, r.nome), String(t)));
+  return articoli.map((a) => ({ ...a, titolo: riscrivi(a.titolo), sottotitolo: riscrivi(a.sottotitolo), _originale: a._originale ?? a }));
 }
 
 const jaccard = (x, y) => {
@@ -104,7 +122,7 @@ function confrontatore(articoli, cfg) {
     const tutto = `${a.titolo ?? ''} ${sotto}`;
     return {
       ...a,
-      _originale: a,
+      _originale: a._originale ?? a,
       _ms: new Date(a.data).getTime(),
       _fonte: normalizza(a.fonte ?? a.fonteId ?? ''),
       _parole: parole(a.titolo),
@@ -129,6 +147,15 @@ function confrontatore(articoli, cfg) {
   const dettagliCompatibili = (a, b) => [...a._dettagli].some((d) => b._testo.has(d))
     && [...a._dettagliTitolo].every((d) => b._testo.has(d)) && [...b._dettagliTitolo].every((d) => a._testo.has(d))
     && (!numeriDettagli(a).length || !numeriDettagli(b).length || numeriDettagli(a).some((d) => numeriDettagli(b).includes(d)));
+  // nomi LEGATI: due nomi scritti insieme nello stesso articolo (titolo o sottotitolo) di questi giorni.
+  // Es. Studio 93: "Aprilia Multiservizi, ... nuovo liquidatore unico" / "Sarà Giampiero Sirleo ad occuparsi della chiusura dell'Asam":
+  // Multiservizi, Sirleo e Asam sono legati, quindi "chiudere la Multiservizi" e "liquidatore dell'Asam: incarico a Sirleo"
+  // non sono "nomi diversi". Vale solo per gli indizi (seconda fase), che chiedono già parole rare in comune nei titoli.
+  const legati = new Map();
+  for (const a of articoli) {
+    const nomi = [...dettagli(`${a.titolo ?? ''}. ${pulisciSottotitolo(a.sottotitolo)}`, dizionario)].filter((d) => !/^\d/.test(d));
+    for (const n of nomi) { if (!legati.has(n)) legati.set(n, new Set()); for (const m of nomi) if (m !== n) legati.get(n).add(m); }
+  }
   const nomiComuni = (a, b) => [...new Set([...a._nomi, ...b._nomi])].filter((n) => a._tutte.has(n) && b._tutte.has(n));
   const frasiComuni = (a, b) => [...a._frasi].some((f) => b._frasi.has(f));
   const somiglianzaContenuto = (a, b) => similaritaPesata(a._contenuto, b._contenuto, pesi);
@@ -160,7 +187,7 @@ function confrontatore(articoli, cfg) {
    * Blocchi tra due storie (gruppi di articoli già preparati): motivo (testo) se non possono stare insieme, altrimenti null.
    * forza = la prova che le vuole unire: con titoli quasi uguali ('quasiUguali') i nomi non bloccano.
    */
-  const bloccoStorie = (X, Y, forza = 0) => {
+  const bloccoStorie = (X, Y, forza = 0, { conLegati = false } = {}) => {
     const unione = (S, campo) => new Set(S.flatMap((a) => [...a[campo]]));
     const etaX = unione(X, '_eta'), etaY = unione(Y, '_eta');
     if (etaX.size && etaY.size && ![...etaX].some((e) => etaY.has(e))) return 'età diverse';
@@ -178,7 +205,8 @@ function confrontatore(articoli, cfg) {
     };
     const testo = (S) => new Set(S.flatMap((a) => [...a._testo]));
     const nX = principali(X), nY = principali(Y), tX = testo(X), tY = testo(Y);
-    const inComune = nX.some((n) => tY.has(n)) || nY.some((n) => tX.has(n));
+    const inComune = nX.some((n) => tY.has(n)) || nY.some((n) => tX.has(n))
+      || (conLegati && nX.some((n) => nY.some((m) => legati.get(n)?.has(m))));
     if (!inComune && nX.some((n) => !tY.has(n)) && nY.some((n) => !tX.has(n))) return 'nomi in conflitto';
     return null;
   };
@@ -196,11 +224,11 @@ class Storie {
   }
   radice(i) { while (this.padre[i] !== i) { this.padre[i] = this.padre[this.padre[i]]; i = this.padre[i]; } return i; }
   /** Unisce le storie di i e j se non si bloccano (forza = la prova che le vuole unire). true se unite (o già insieme). */
-  unisci(i, j, forza = 0) {
+  unisci(i, j, forza = 0, opzioni = {}) {
     const x = this.radice(i), y = this.radice(j);
     if (x === y) return true;
     const arts = (r) => this.membri[r].map((k) => this.articoli[k]);
-    if (forza < 2 && this.bloccoStorie(arts(x), arts(y), forza)) return false;
+    if (forza < 2 && this.bloccoStorie(arts(x), arts(y), forza, opzioni)) return false;
     const [grande, piccola] = this.membri[x].length >= this.membri[y].length ? [x, y] : [y, x];
     this.padre[piccola] = grande;
     this.membri[grande].push(...this.membri[piccola]);
@@ -214,7 +242,8 @@ class Storie {
   }
 }
 
-export function raggruppa(articoli, cfg) {
+export function raggruppa(articoliVeri, cfg) {
+  const articoli = conAlias(articoliVeri, regole(cfg).alias);
   const { prepara, prova, bloccoStorie, R } = confrontatore(articoli, cfg);
   // ordine fisso (data, poi indirizzo): lo stesso elenco dà sempre le stesse storie
   const pronti = articoli.map(prepara).sort((a, b) => a._ms - b._ms || String(a.link).localeCompare(String(b.link)));
@@ -307,7 +336,7 @@ function unisciPerIndizi(storie, R) {
       // una unione per storia a ogni giro: dopo, le parole si ricontano (la storia unita conta una volta sola)
       if (toccate.has(p) || toccate.has(q)) continue;
       if (storie.radice(p) === storie.radice(q)) continue;
-      if (storie.unisci(p, q)) { unite++; toccate.add(p); toccate.add(q); }
+      if (storie.unisci(p, q, 0, { conLegati: true })) { unite++; toccate.add(p); toccate.add(q); }
     }
     if (!unite) return;
   }
@@ -320,10 +349,11 @@ function unisciPerIndizi(storie, R) {
  */
 export function possibiliDoppioni(articoli, cfg, { soglia = 0.25, massimo = 20 } = {}) {
   const storie = raggruppa(articoli, cfg);
-  const { prepara, blocco, somiglianzaContenuto, R } = confrontatore(articoli, cfg);
+  const lavoro = conAlias(articoli, regole(cfg).alias);
+  const { prepara, blocco, somiglianzaContenuto, R } = confrontatore(lavoro, cfg);
   const storiaDi = new Map();
   storie.forEach((s, i) => s.articoli.forEach((a) => storiaDi.set(a.link, i)));
-  const pronti = articoli.map(prepara);
+  const pronti = lavoro.map(prepara);
   const finestra = R.finestraOre * 3600e3;
   const out = [];
   for (let i = 0; i < pronti.length; i++) for (let j = i + 1; j < pronti.length; j++) {
