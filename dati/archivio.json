@@ -1,6 +1,29 @@
 {
  "articoli": [
   {
+   "id": "4fa7f9177dfe",
+   "titolo": "Aprilia, il mercato si ferma a Santo Stefano: niente bancarelle",
+   "sottotitolo": "Alla base della decisione ci sono le segnalazioni della Polizia Locale e di Progetto Ambiente, che hanno evidenziato difficoltà organizzative L'articolo Aprilia, il mercato si…",
+   "link": "https://www.latinanews.eu/aprilia-il-mercato-si-ferma-a-santo-stefano-niente-bancarelle/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/APRILIA_MERCATO-GENERALE-DEL-SABATO_1-scaled.jpg",
+   "data": "2026-12-18T15:04:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "sabato",
+    "santo",
+    "settimanale",
+    "sospensione",
+    "stefano"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"polizia\" nel sottotitolo (3 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "01113c7bc79c",
    "titolo": "Aprilia, picchia la moglie davanti ai Carabinieri: 47enne allontanato da casa",
    "sottotitolo": "",
@@ -15,7 +38,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"carabinieri\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "7179bba0ff1b",
@@ -344,9 +367,9 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "annunci",
-   "categoriaCertezza": "predefinita",
-   "categoriaMotivo": "nessun indizio",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, il mercato si ferma a Santo Stefano: niente bancare\"",
    "immagineVerificata": true
   },
   {
@@ -422,9 +445,9 @@
    ],
    "fonte": "Aprilia News",
    "fonteId": "aprilianews",
-   "categoria": "annunci",
-   "categoriaCertezza": "predefinita",
-   "categoriaMotivo": "nessun indizio",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, il mercato si ferma a Santo Stefano: niente bancare\"",
    "immagineProvata": true,
    "immagineVerificata": true
   },
