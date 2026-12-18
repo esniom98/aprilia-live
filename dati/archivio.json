@@ -15,7 +15,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"studenti\" nel titolo, \"memoria\" nel titolo, \"istituto comprensivo\" nel sottotitolo (11 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "57f960aa1b17",
@@ -32,7 +33,7 @@
    "categoria": "sport",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Atalanta-Napoli, designato l'arbitro: un fischietto di April\"",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "ae582be63316",
@@ -49,7 +50,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "939d605a524e",
