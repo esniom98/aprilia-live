@@ -15,7 +15,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"ladri\" nel titolo, \"ladri\" nel sottotitolo, \"vandali\" nel sottotitolo (16 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "c51f2e75d4be",
@@ -208,6 +209,23 @@
    "categoriaMotivo": "\"polizia\" nel sottotitolo (3 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
+  },
+  {
+   "id": "f2ef7f315370",
+   "titolo": "Aprilia, fermata sulla Pontina con droga e contanti: arrestata una 46enne",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOdmVkbzRkMzd2T2pvNW1pWk9jc0tnWTA3LUxMU2xZWEpJM2dLbS1LSWc0aWdxa2NhUUJrZlBWVEtBVUFEcDc2UWdndm9qRHN3bUczUTJaZ3I5ZUNfTUFjOHJZRlVWRzdLbHF6b19BcVFTdGtyMDdSODVsc2xBU3hOZEF5ZUlQVEk?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T14:55:55.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Quotidiano",
+   "fonteUrl": "https://www.latinaquotidiano.it",
+   "fonte": "Latina Quotidiano",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"droga\" nel titolo (8 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "01113c7bc79c",
