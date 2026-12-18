@@ -1,6 +1,93 @@
 {
  "articoli": [
   {
+   "id": "6b9168f21a18",
+   "titolo": "Aprilia, domani sera la XXV Edizione di “Candlelight”",
+   "sottotitolo": "APRILIA (LT), 18 dicembre 2026 – Tutto pronto ad Aprilia per uno degli appuntamenti musicali più...",
+   "link": "https://www.aprilianews.it/eventi/aprilia-domani-sera-la-xxv-edizione-di-candlelight/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/concertoCandlelight2023_1.jpg",
+   "data": "2026-12-18T15:57:21.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"musical\" nel sottotitolo, \"musica\" nel sottotitolo (16 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "64f365972d77",
+   "titolo": "Parco canile, il PD Aprilia: “Subito un confronto tra Comune e associazioni sul bando regionale”",
+   "sottotitolo": "Aprilia – Il Partito Democratico di Aprilia chiede alla Commissione straordinaria di convocare un incontro urgente...",
+   "link": "https://www.aprilianews.it/politica/parco-canile-il-pd-aprilia-subito-un-confronto-tra-comune-e-associazioni-sul-bando-regionale/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/02/IMG-20260119-WA0023-scaled.jpg",
+   "data": "2026-12-18T15:55:06.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"pd\" nel titolo, \"partito\" nel sottotitolo (21 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "11f432dec7ba",
+   "titolo": "\"Ad Aprilia serve un parco canile\", l'appello del Pd alle Commissarie",
+   "sottotitolo": "C'è la possibilità di partecipare al bando regionale per la realizzazione dei parchi canili, ma l'avviso scade il 25 dicembre",
+   "link": "https://www.studio93.it/ad-aprilia-serve-un-parco-canile-lappello-del-pd-alle-commissarie",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/UfiQcLvSbHWYj763XBerF1kFe52V3UY4MMqAprb5.jpg",
+   "data": "2026-12-18T15:52:08.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "politica"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"pd\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "dede90a74ce1",
+   "titolo": "Concerto di Natale al Café Vintage – 24 dicembre dalle ore 11",
+   "sottotitolo": "Aprilia – Christmas Concert alla vigilia di Natale al Café Vintage di via Di Vittorio. Dopo il...",
+   "link": "https://www.aprilianews.it/eventi/concerto-di-natale-al-cafe-vintage-24-dicembre-dalle-ore-11-3/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261216_145922_Instagram-1-scaled.jpg",
+   "data": "2026-12-18T15:51:03.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"concert\" nel titolo, \"natale\" nel titolo, \"concert\" nel sottotitolo, \"christmas\" nel sottotitolo, \"natale\" nel sottotitolo (25 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "bfb33dfbe941",
+   "titolo": "Aprilia, Parco canile, il PD chiede un confronto urgente tra Comune e associazioni",
+   "sottotitolo": "Il Partito Democratico di Aprilia chiede alla Commissione straordinaria di convocare un incontro urgente con le associazioni animaliste del territorio e di avviare, attraverso gli…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-parco-canile-il-pd-chiede-un-confronto-urgente-tra-comune-e-associazioni/",
+   "immagine": "https://www.mondoreale.it/wp-content/uploads/2026/08/Comune-di-Aprilia_Piazza-Dei-Bersaglieri-e1776063626161-crop-16x9-1-e1790922074245.jpg",
+   "data": "2026-12-18T15:45:32.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"pd\" nel titolo, \"partito\" nel sottotitolo (15 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "bd27eadd534f",
    "titolo": "Aprilia - La Chiesa di San Michele accoglie la XXV edizione del \"Candlelight\"",
    "sottotitolo": "Domani, sabato 19 dicembre 2026, alle ore 19.30, la Chiesa di San Michele Arcangelo (in Piazza Roma) ospiterà la XXV Edizione di \"Candlelight – Concerto a lume di candela\".",
@@ -253,7 +340,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"diario\" nel sottotitolo (1 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "7405f7088371",
