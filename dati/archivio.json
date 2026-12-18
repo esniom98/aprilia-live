@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "481e0873e91b",
+   "titolo": "MMA, il Team Warriors conquista 4 medaglie alla coppa del presidente",
+   "sottotitolo": "Team Warriors protagonista alla Coppa del Presidente: conquistate 4 medaglie, di cui 2 d’oro. Grande soddisfazione...",
+   "link": "https://www.aprilianews.it/sport/mma-il-team-warriors-conquista-4-medaglie-alla-coppa-del-presidente/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261218_105928.jpg",
+   "data": "2026-12-18T10:02:04.000Z",
+   "sezioniSito": [
+    "sport"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"medagli\" nel titolo, \"medagli\" nel sottotitolo (15 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "30477c7fb358",
    "titolo": "“Natale Apriliano”, ultimo fine settimana di eventi in centro per questo mese di Dicembre.",
    "sottotitolo": "Tra il 19 e il 20 dicembre spazio all'artigianato, al coro Liberi Cantores e all'iniziativa \"Scambialo\".",
