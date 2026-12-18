@@ -1,6 +1,57 @@
 {
  "articoli": [
   {
+   "id": "d978ed0c06bf",
+   "titolo": "Aprilia, nominato il liquidatore unico dell’Asam: incarico a Sirleo",
+   "sottotitolo": "Il Collegio dei liquidatori attualmente in carica concluderà quindi il proprio mandato il 31 dicembre 2026 L'articolo Aprilia, nominato il liquidatore unico dell’Asam: incarico a…",
+   "link": "https://www.latinanews.eu/aprilia-nominato-il-liquidatore-unico-dellasam-incarico-a-sirleo/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-11-at-15.41.41-e1728654419589.jpeg",
+   "data": "2026-12-18T06:14:15.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "asam",
+    "liquidatore",
+    "multiservizi",
+    "sirleo",
+    "unico"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"asam\" nel titolo, \"liquidator\" nel titolo, \"asam\" nel sottotitolo, \"liquidator\" nel sottotitolo (18 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "991fde03d49d",
+   "titolo": "Aprilia, gli studenti del Pascoli alla scoperta della storia della città con il libro di Carmen Porcelli",
+   "sottotitolo": "APRILIA – La storia di Aprilia raccontata alle nuove generazioni attraverso le pagine di un libro e il dialogo diretto con chi ne ha ricostruito la memoria. Gli studenti…",
+   "link": "https://www.laspunta.it/latina/aprilia/aprilia-storia-citta-studenti-pascoli-carmen-porcelli/",
+   "immagine": "https://www.laspunta.it/wp-content/uploads/2026/12/4-1024x768.jpeg",
+   "data": "2026-12-18T06:11:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "carmen porcelli",
+    "cultura",
+    "istituto comprensivo pascoli",
+    "la città degli operai",
+    "memoria storica",
+    "novantesimo anniversario aprilia",
+    "scuola",
+    "storia di aprilia",
+    "storia locale",
+    "studenti aprilia"
+   ],
+   "fonte": "La Spunta",
+   "fonteId": "laspunta",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"studenti\" nel titolo, \"libro\" nel titolo, \"storia\" nel titolo, \"studenti\" nel sottotitolo, \"libro\" nel sottotitolo, \"storia\" nel sottotitolo, \"memoria\" nel sottotitolo (28 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "fdf7615940e9",
    "titolo": "PIOGGIA E TEMPORALI, ALLERTA METEO",
    "sottotitolo": "Dalla tarda mattinata di venerdì 18 dicembre e per le successive 24-36 ore, si prevedono precipitazioni...",
