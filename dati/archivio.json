@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "fe3e87dc5c5f",
+   "titolo": "Torneo Città di Aprilia. Argento per D’Amico",
+   "sottotitolo": "↪Un saluto sul podio, nel segno delle emozioni e dei risultati. Nadia D’Amico chiude nel migliore dei modi la sua...",
+   "link": "https://www.lanazione.it/grosseto/cronaca/torneo-citta-di-aprilia-argento-f035fc46",
+   "immagine": "https://www.lanazione.it/image-service/view/acePublic/alias/contentid/ZWNhMTBlYjAtZGQ2Zi00/0/torneo-citta-di-aprilia-argento-per-damico.jpg",
+   "data": "2026-12-18T07:05:55.000Z",
+   "sezioniSito": [],
+   "fonteNome": "La Nazione",
+   "fonteUrl": "https://www.lanazione.it",
+   "fonte": "La Nazione",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"torneo\" nel titolo (2 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSUhsTWlsR2VkcE1wb1o5dWNFbWtuamp4S19SenpKM1pDRGxOcjlfYnVFTGNlVEFZbTNqVFEwcmpIRm54N3laZXI4MGdwWElXQUFHTnhlVE5iejRwNENJY2cwUExNQzFHOVJMR2JDNW5sWm9nQ3diUWV6Rm50Z0NycUxVUXhBR2tYY3c?oc=5",
+   "immagineVerificata": true
+  },
+  {
    "id": "d978ed0c06bf",
    "titolo": "Aprilia, nominato il liquidatore unico dell’Asam: incarico a Sirleo",
    "sottotitolo": "Il Collegio dei liquidatori attualmente in carica concluderà quindi il proprio mandato il 31 dicembre 2026 L'articolo Aprilia, nominato il liquidatore unico dell’Asam: incarico a…",
