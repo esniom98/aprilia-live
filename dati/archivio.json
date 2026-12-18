@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "939d605a524e",
+   "titolo": "APRILIA: BASTONATE E PUGNI AI PASSANTI, PAURA A TOSCANINI",
+   "sottotitolo": "APRILIA – Momenti di paura e caos ieri mattina in via Inghilterra, nel cuore del quartiere...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-bastonate-e-pugni-ai-passanti-paura-a-toscanini/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261217-WA0054.jpg",
+   "data": "2026-12-18T08:06:01.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "14ad350c0047",
    "titolo": "Aprilia, fermata alla guida con hashish e 8mila euro: arrestata una 46enne",
    "sottotitolo": "Un controllo stradale lungo la Pontina si è trasformato in un’operazione antidroga, culminata con l’arresto di una donna di 46 L'articolo Aprilia, fermata alla guida con hashish e…",
@@ -20,7 +37,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"arrest\" nel sottotitolo (15 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "fe3e87dc5c5f",
