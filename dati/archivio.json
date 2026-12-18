@@ -13,8 +13,8 @@
    "fonte": "retenews24.net",
    "fonteId": "googlenews",
    "categoria": "sport",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Napoli guida le statistiche con l'arbitro di Aprilia: 18 vit\"; indizi deboli: \"arbitr\" nel titolo (2 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arbitr\" nel titolo, \"serie a\" nel sottotitolo, \"arbitr\" nel sottotitolo (6 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQX2pwUHZxY0puYk1hN3lyUHBDYjRwQk1ReGxReTRLbmZVQ2Y1amotNDZqeDRJWVU5Z3dUX1ZXVlQ5NVdscEE4VXkwbEM5Sll3SGwzY2xLWmltZEdhcVhxOEwzaU43YzhZdFdKZ2tqSXIwQ0pSYTdUTmEyc1AtR1ItQjVDenFnZXZsaFR3T1JBQmViQVEzSk92U29XRHVUY256Z0hxTjRfMjFwUXN2Z2ww?oc=5",
    "immagineVerificata": true
@@ -51,7 +51,7 @@
    "fonteId": "googlenews",
    "categoria": "sport",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Atalanta-Napoli, designato l'arbitro: un fischietto di April\"",
+   "categoriaMotivo": "contesto: titolo simile con \"Arbitro Atalanta Napoli: Mariani di Aprilia, al VAR Camplone\"",
    "originaleTentativi": 3
   },
   {
