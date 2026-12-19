@@ -15,7 +15,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"carabinieri\" nel titolo, \"carabinieri\" nel sottotitolo (15 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "8a74df24b677",
@@ -134,7 +135,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"carabinieri\" nel titolo, \"braccialetto elettronico\" nel titolo (12 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "f7946fdef426",
