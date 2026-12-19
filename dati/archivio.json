@@ -17,7 +17,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"denunc\" nel titolo (5 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "60dd4df0301b",
@@ -201,6 +202,23 @@
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"ladri\" nel titolo, \"ladri\" nel sottotitolo (12 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
+  },
+  {
+   "id": "f897c1683eb5",
+   "titolo": "Aprilia | Uno nessuno centomila",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5xYl80OWF6V1RfdlA0ZWd5N1doNEdncTlKemZIZEpRYzZSQkxqYUFrVTlxVElwRlgycEdmN3RNQmktX0M2WmRQbU9hWVBuQ1hGM3ZEdG5IbkpBc1FydnNXM2RUSQ?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T17:30:39.000Z",
+   "sezioniSito": [],
+   "fonteNome": "il Tacco di Bacco",
+   "fonteUrl": "https://iltaccodibacco.it",
+   "fonte": "il Tacco di Bacco",
+   "fonteId": "googlenews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "originaleTentativi": 1
   },
   {
    "id": "3926acdef734",
