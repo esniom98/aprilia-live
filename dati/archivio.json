@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "6949de665602",
+   "titolo": "Aprilia - Furto al Banco Alimentare: “Portati via i pacchi per i poveri e le offerte”",
+   "sottotitolo": "A pochi giorni dal Natale, i ladri hanno preso di mira le persone fragili e chi si adopera per aiutare gli altri",
+   "link": "https://www.studio93.it/aprilia-furto-al-banco-alimentare-portati-via-i-pacchi-per-i-poveri-e-le-offerte",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/ex1FSg3wPXKEgrdrjS5F2UWVgEBl5H7xWiJdasTz.jpg",
+   "data": "2026-12-19T13:47:58.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"furto\" nel titolo, \"ladri\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "ac702b683d01",
    "titolo": "Furto al magazzino del Banco Alimentare ad Aprilia",
    "sottotitolo": "rubate diverse migliaia di euro e generi alimentari destinati ai bisognosi, parte la raccolta fondi Brutta sorpresa per…",
