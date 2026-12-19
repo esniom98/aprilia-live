@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "bd144b0b9f3a",
+   "titolo": "Acqua, ad Aprilia confronto PD su ruolo dei Comuni e su ritorno a gestione pubblica",
+   "sottotitolo": "Aprilia – Il Partito Democratico di Aprilia ha riunito ieri amministratori e rappresentanti del partito a...",
+   "link": "https://www.aprilianews.it/politica/acqua-ad-aprilia-confronto-pd-su-ruolo-dei-comuni-e-su-ritorno-a-gestione-pubblica/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_7443-scaled.jpeg",
+   "data": "2026-12-19T16:21:13.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"pd\" nel titolo, \"partito\" nel sottotitolo (21 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "50a25a2e08a7",
    "titolo": "La memoria di Aprilia va in scena, il Teatro Finestra presenta “Pionieri”",
    "sottotitolo": "APRILIA – Un viaggio intenso nella storia locale e nella memoria collettiva. Teatro Finestra porta sul...",
