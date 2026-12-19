@@ -24,7 +24,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"pd\" nel titolo, \"pd\" nel sottotitolo (15 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "741999540bb5",
