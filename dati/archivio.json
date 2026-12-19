@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "f96680628553",
+   "titolo": "ACQUA, AD APRILIA UN CONFRONTO PD SU RUOLO COMUNI E RITORNO A GESTIONE PUBBLICA",
+   "sottotitolo": "Zingaretti propone di rafforzare il coordinamento tra i sindaci e di incontrare nuovamente cittadini e comitati prima dell’estate per verificare i risultati degli interventi sulla…",
+   "link": "https://latinatu.it/acqua-ad-aprilia-un-confronto-pd-su-ruolo-comuni-e-ritorno-a-gestione-pubblica/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/IMG_7443-819x1024.jpeg",
+   "data": "2026-12-19T12:45:09.000Z",
+   "sezioniSito": [
+    "politica",
+    "#acqua",
+    "#aprilia"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"pd\" nel titolo (12 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "aa7a41cee2e5",
+   "titolo": "Carlotta Paolini e Laura Breccia allo Youth America Grand Prix",
+   "sottotitolo": "APRILIA – Carlotta Paolini e Laura Breccia, allieve della P Arts Academy di Aprilia diretta da...",
+   "link": "https://www.aprilianews.it/sport/carlotta-paolini-e-laura-breccia-allo-youth-america-grand-prix/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/16faf674-12f8-4454-a7aa-f2ca9cd24a1e.jpeg",
+   "data": "2026-12-19T12:42:16.000Z",
+   "sezioniSito": [
+    "sport"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "115cabbc2e8c",
    "titolo": "Acqua sprecata ad Aprilia: perdita in Piazza Aldo Moro ignorata da giorni.",
    "sottotitolo": "La segnalazione di un cittadino: “Doppio avviso ad Acqualatina, ma l'acqua continua a disperdersi”.",
@@ -35,10 +71,11 @@
    "fonteId": "googlenews",
    "categoria": "politica",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"pd\" nel titolo (6 punti)",
+   "categoriaMotivo": "\"pd\" nel titolo, \"investiment\" nel sottotitolo (7 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMS1qa2JTalNwcFlQM0dfeFF1amlJM1Q2YlpKVjBJUTFCeGVkN2hpeVg0SWl6V2k4NF9ldVEyMkpUYWxWbEV4NVhLaUNCaWkxb3k1Vko2a3N3WjNYZ2hYci1VTDQ3bkt3MXV6b3RlZFhaLVdLYXdKTHN3ZDM0ajJEU1RkSWZJN29UX2lTZHVzTkUyQ0FrUGRvUjhtcFlpOVkwSGRvUDZQaUVqcEZ0eVk5Rk1PTlE2VFNkT2RF?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "6dfaaefa6cef",
