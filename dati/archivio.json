@@ -1,6 +1,46 @@
 {
  "articoli": [
   {
+   "id": "115cabbc2e8c",
+   "titolo": "Acqua sprecata ad Aprilia: perdita in Piazza Aldo Moro ignorata da giorni.",
+   "sottotitolo": "La segnalazione di un cittadino: “Doppio avviso ad Acqualatina, ma l'acqua continua a disperdersi”.",
+   "link": "https://www.studio93.it/acqua-sprecata-ad-aprilia-perdita-in-piazza-aldo-moro-ignorata-da-giorni",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/3BhOBOzamt0aKTBBiCHBRBhzy08X3olhCSQMONmk.jpg",
+   "data": "2026-12-19T12:36:21.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano",
+    "acqua",
+    "acqualatina"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"acqua\" nel titolo, \"acqua\" nel sottotitolo (3 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "f4d36d8e3ae3",
+   "titolo": "Acqua ad Aprilia, il PD fa rete: “Più peso ai Comuni su Acqualatina e ritorno al pubblico nel 2032”",
+   "sottotitolo": "Accelerare gli investimenti sulla rete idrica, dare maggiore forza ai sindaci nei confronti di Acqualatina e preparare la strada per il ritorno alla gestione pubblica dell’acqua…",
+   "link": "https://www.news-24.it/acqua-ad-aprilia-il-pd-fa-rete-piu-peso-ai-comuni-su-acqualatina-e-ritorno-al-pubblico-nel-2032/",
+   "immagine": "https://www.news-24.it/wp-content/uploads/2026/12/unnamed-1.jpg",
+   "data": "2026-12-19T12:35:56.000Z",
+   "sezioniSito": [],
+   "fonteNome": "news-24.it",
+   "fonteUrl": "https://www.news-24.it",
+   "fonte": "news-24.it",
+   "fonteId": "googlenews",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"pd\" nel titolo (6 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMS1qa2JTalNwcFlQM0dfeFF1amlJM1Q2YlpKVjBJUTFCeGVkN2hpeVg0SWl6V2k4NF9ldVEyMkpUYWxWbEV4NVhLaUNCaWkxb3k1Vko2a3N3WjNYZ2hYci1VTDQ3bkt3MXV6b3RlZFhaLVdLYXdKTHN3ZDM0ajJEU1RkSWZJN29UX2lTZHVzTkUyQ0FrUGRvUjhtcFlpOVkwSGRvUDZQaUVqcEZ0eVk5Rk1PTlE2VFNkT2RF?oc=5",
+   "immagineProvata": true
+  },
+  {
    "id": "6dfaaefa6cef",
    "titolo": "Aprilia, Acqua, confronto del PD sul ruolo dei Comuni e sul ritorno alla gestione pubblica",
    "sottotitolo": "Rafforzare il ruolo dei Comuni nelle decisioni di Acqualatina, accelerare gli investimenti sulla rete idrica e lavorare alla prospettiva di un ritorno alla gestione pubblica…",
