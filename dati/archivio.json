@@ -1,6 +1,43 @@
 {
  "articoli": [
   {
+   "id": "3d16f9391acd",
+   "titolo": "Aprilia, Camion fuori strada in via Scrivia, il Comitato dei residenti chiede interventi urgenti",
+   "sottotitolo": "Un camion a pieno carico è uscito di strada oggi in via Scrivia, ad Aprilia, finendo contro la vegetazione a bordo della carreggiata. Secondo quanto riferito dal Comitato…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-camion-fuori-strada-in-via-scrivia-il-comitato-dei-residenti-chiede-interventi-urgenti/",
+   "immagine": "https://www.mondoreale.it/wp-content/uploads/2026/12/249166-1024x576.jpg",
+   "data": "2026-12-19T08:09:36.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "importante"
+   ],
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "7eff7fcf69a9",
+   "titolo": "Incidente in via Scrivia ad Aprilia: camion fuori strada e ambulanza bloccata, la rabbia del Comitato.",
+   "sottotitolo": "La referente Tintori ricorda la relazione della Polizia Locale: \"La strada è inidonea al traffico industriale\".",
+   "link": "https://www.studio93.it/incidente-in-via-scrivia-ad-aprilia-camion-fuori-strada-e-ambulanza-bloccata-la-rabbia-del-comitato",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/ZNAITY0KKuBxEZzqSc7aAAb4gvlURjlgVprJzTeD.jpg",
+   "data": "2026-12-19T08:05:42.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"incidente\" nel titolo, \"polizia\" nel sottotitolo, \"industria\" nel sottotitolo, \"industrial\" nel sottotitolo (7 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "333637ed7a58",
    "titolo": "Parco canile ad Aprilia, il PD chiede un tavolo sul bando regionale",
    "sottotitolo": "La richiesta alla Commissione straordinaria: verificare aree e progetti entro la scadenza del 25 dicembre L'articolo Parco canile ad Aprilia, il PD chiede un tavolo sul bando…",
@@ -395,7 +432,7 @@
    "fonteId": "studio93",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, camion fuori strada in via Scrivia: il mezzo resta \"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, Camion fuori strada in via Scrivia, il Comitato dei\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
    "immagineVerificata": true
   },
   {
