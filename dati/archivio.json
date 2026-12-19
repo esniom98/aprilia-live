@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "1d32f0c30def",
+   "titolo": "Aprilia, hashish nascosto nei pacchi postali: sequestrati oltre 13 chili, due arresti",
+   "sottotitolo": "La Guardia di Finanza ha sequestrato ad Aprilia oltre 13 chilogrammi di hashish e 60 grammi di cocaina. Due uomini sono stati arrestati con l’accusa di detenzione ai fini di…",
+   "link": "https://www.telegolfo.com/aprilia-hashish-pacchi-postali-sequestro-due-arresti/",
+   "immagine": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-hashish-nascosto-nei-pacchi-postali-sequestrati-oltre-13-chili-due-arresti-001.webp",
+   "data": "2026-12-19T22:40:12.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "guardia di finanza",
+    "hashish",
+    "latina",
+    "pacchi postali"
+   ],
+   "fonte": "Telegolfo",
+   "fonteId": "telegolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"sequestr\" nel titolo, \"arrest\" nel sottotitolo, \"guardia di finanza\" nel sottotitolo, \"sequestr\" nel sottotitolo (15 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "b636d34225eb",
    "titolo": "Aprilia, camion carico esce di strada in via Scrivia e resta in bilico sulla scarpata: «Salvo solo grazie agli alberi»",
    "sottotitolo": "",
@@ -1590,7 +1611,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, oltre 13 chili di hashish nascosti in un'idropulitr\"",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, hashish nascosto nei pacchi postali: sequestrati ol\"",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYVJ1RHFwLW9ocFFMTlduZHZPVlF5UXRtbWNYemtkWF9BamZfdEtOb0lMQVpNVmY2Smk5OWNQeThoZl9fNi13VnNMak54MUlKeUYxM1ZQb25zQzdIMThGeXV2ZUYtX0pvdEE4SHFidXlWeDVIZGdBUENZaV9yOHpoWEhSMUlnSmNXOXNXbGFUaHRWc1BpQmtJZTFvLUN5aklpMWZRbWtmR0EzQV9leFBWY2pB?oc=5",
    "immagineProvata": true,

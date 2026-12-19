@@ -2,6 +2,17 @@
   "_aiuto": "Suggerimenti per migliorare le categorie, rifatti a ogni giro (raccoglitore/src/impara.mjs). Nessuno è già attivo: per approvarne uno basta dirlo a Claude. 'sezioni': sezioni dei siti non ancora conosciute che un sito usa per notizie sempre della stessa categoria (si aggiungono a traduzioneSezioniSito in dati/config/categorie.json). 'casiDaImparare': notizie corrette a mano dall'admin che le regole mettono ancora nella categoria sbagliata, con le parole che potrebbero diventare indizi; una volta sistemate le regole il caso entra nel banco di prova (raccoglitore/test/fixture/categorie-banco-di-prova.json), così l'errore non torna.",
   "sezioni": [
     {
+      "sezione": "hashish",
+      "categoria": "cronaca",
+      "notizie": 5,
+      "concordi": 5,
+      "esempi": [
+        "Aprilia, hashish nascosto nei pacchi postali: sequestrati oltre 13 chili, due arresti",
+        "Aprilia, maxi sequestro di droga: oltre 13 chili di hashish nascosti tra pacchi postali e boiler",
+        "Aprilia, due arresti per spaccio: sequestrati oltre 13 chili di hashish"
+      ]
+    },
+    {
       "sezione": "droga",
       "categoria": "cronaca",
       "notizie": 5,
@@ -9,17 +20,6 @@
       "esempi": [
         "Aprilia, maxi sequestro di droga: oltre 13 chili di hashish nascosti tra pacchi postali e boiler",
         "Aprilia, oltre 13 Kg di droga nascosta in boiler e idropulitrici: due arresti.",
-        "Aprilia, arrestata 46enne per spaccio: trovata droga e oltre 11mila euro"
-      ]
-    },
-    {
-      "sezione": "hashish",
-      "categoria": "cronaca",
-      "notizie": 4,
-      "concordi": 4,
-      "esempi": [
-        "Aprilia, maxi sequestro di droga: oltre 13 chili di hashish nascosti tra pacchi postali e boiler",
-        "Aprilia, due arresti per spaccio: sequestrati oltre 13 chili di hashish",
         "Aprilia, arrestata 46enne per spaccio: trovata droga e oltre 11mila euro"
       ]
     },
@@ -32,6 +32,17 @@
         "Aprilia, fermata alla guida con hashish e 8mila euro: arrestata una 46enne",
         "Aprilia, arrestata 46enne per spaccio: trovata droga e oltre 11mila euro",
         "Aprilia, aveva droga e oltre 11mila euro: arrestata una 46enne"
+      ]
+    },
+    {
+      "sezione": "guardia di finanza",
+      "categoria": "cronaca",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Aprilia, hashish nascosto nei pacchi postali: sequestrati oltre 13 chili, due arresti",
+        "Aprilia, oltre 13 Kg di droga nascosta in boiler e idropulitrici: due arresti.",
+        "Aprilia, due arresti per spaccio: sequestrati oltre 13 chili di hashish"
       ]
     },
     {
