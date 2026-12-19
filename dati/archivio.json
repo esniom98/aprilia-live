@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "ac702b683d01",
+   "titolo": "Furto al magazzino del Banco Alimentare ad Aprilia",
+   "sottotitolo": "Furto al magazzino del Banco Alimentare ad Aprilia: rubate diverse migliaia di euro e generi alimentari destinati ai bisognosi, parte la raccolta fondi Brutta sorpresa per…",
+   "link": "https://www.sferamagazine.it/aprilia/furto-al-magazzino-del-banco-alimentare-ad-aprilia/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-19-at-12.02.41-150x150.jpeg",
+   "data": "2026-12-19T13:00:10.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "banco alimentare",
+    "furto"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo, \"furto\" nel sottotitolo, \"rubat\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "6224badf7161",
+   "titolo": "Aprilia, aggredisce con un bastone due uomini, arrestato dalla Polizia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQYVdnUGRxSTBBckdRT3YwZzBnajVsRm1OUEJwVzJhWVk3Y0ZnQWw3bHYtbzhjYXctZ3pWb2E1eWpfdXUzMldwVHpIYWthWXphd2V1Z1d5d3hrUzlCU3cxVEV1UHJzRWFtZ19SUF9oQ2Nsb01sUkF5RGRUOXhvMDBLbnFjX0MzT2ZvWGY1Qm1WS0R5LUNnZ3lBWHN6Q0dRT2hxSlMzbzFtVlA3eGlTOTVvRzhVaUt5YzRFU0tv?oc=5",
+   "immagine": null,
+   "data": "2026-12-19T13:00:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"polizia\" nel titolo, \"arrest\" nel titolo (12 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "f96680628553",
    "titolo": "ACQUA, AD APRILIA UN CONFRONTO PD SU RUOLO COMUNI E RITORNO A GESTIONE PUBBLICA",
    "sottotitolo": "Zingaretti propone di rafforzare il coordinamento tra i sindaci e di incontrare nuovamente cittadini e comitati prima dell’estate per verificare i risultati degli interventi sulla…",
@@ -17,7 +53,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"pd\" nel titolo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "aa7a41cee2e5",
@@ -34,7 +71,8 @@
    "categoria": "sport",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "115cabbc2e8c",
