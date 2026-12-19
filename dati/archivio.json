@@ -1,6 +1,91 @@
 {
  "articoli": [
   {
+   "id": "f596a7c84408",
+   "titolo": "Parco canile, il PD Aprilia chiede un incontro urgente",
+   "sottotitolo": "Parco canile ad Aprilia, scade il 25 dicembre il bando regionale: il PD chiede un confronto urgente tra Comune e associazioni Il Partito Democratico di Aprilia chiede alla…",
+   "link": "https://www.sferamagazine.it/aprilia/parco-canile-il-pd-aprilia-chiede-un-incontro-urgente/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/10/1-7-282x300.jpg",
+   "data": "2026-12-19T10:30:23.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "bando",
+    "canile",
+    "comune",
+    "confronto",
+    "pd"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "politica",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Parco canile ad Aprilia, il PD chiede un tavolo sul bando re\"; indizi deboli: \"pd\" nel titolo, \"partito\" nel sottotitolo, \"pd\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "ed3402fe98a4",
+   "titolo": "Successo per i concerti natalizi dell’I.C. “G. Matteotti” di Aprilia",
+   "sottotitolo": "Aprilia – Il natale che unisce: grande successo per i concerti natalizi dell’I.C. “G. Matteotti” di...",
+   "link": "https://www.aprilianews.it/scuola/successo-per-i-concerti-natalizi-delli-c-g-matteotti-di-aprilia/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Natale6.jpeg",
+   "data": "2026-12-19T10:26:52.000Z",
+   "sezioniSito": [
+    "scuola"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"concert\" nel titolo, \"natalizi\" nel titolo, \"concert\" nel sottotitolo, \"natale\" nel sottotitolo, \"natalizi\" nel sottotitolo (25 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "9b89fd2f3d9f",
+   "titolo": "Aprilia, Scognamiglio presenta il suo romanzo su Maria d’Avalos",
+   "sottotitolo": "Un viaggio tra storia, mistero e passioni che, in occasione della presentazione del volume, si è trasformato in un'esperienza artistica L'articolo Aprilia, Scognamiglio presenta…",
+   "link": "https://www.latinanews.eu/aprilia-scognamiglio-presenta-il-suo-romanzo-su-maria-davalos/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/APRILIA_SCOGNAMIGLIO_LIBRO-e1797625604294.jpg",
+   "data": "2026-12-19T10:22:00.000Z",
+   "sezioniSito": [
+    "spettacoli e cultura",
+    "aprilia",
+    "avalos",
+    "maria",
+    "ombra",
+    "pascoli",
+    "pidocchietto",
+    "scognamiglio"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "parte della sezione \"spettacoli e cultura\", \"romanzo\" nel titolo, \"artisti\" nel sottotitolo, \"storia\" nel sottotitolo, \"presentazione\" nel sottotitolo (13 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "b5ea42191145",
+   "titolo": "Raccolta differenziata al 70,3%: Aprilia tra i primi comuni del Lazio",
+   "sottotitolo": "La città è l'unico centro della provincia di Latina con oltre 50mila abitanti a raggiungere gli obiettivi all'Ecoforum 2026 L'articolo Raccolta differenziata al 70,3%: Aprilia tra…",
+   "link": "https://www.latinanews.eu/raccolta-differenziata-al-703-aprilia-tra-i-primi-comuni-del-lazio/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/premiazione-e1797520408600.png",
+   "data": "2026-12-19T10:09:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "ambiente",
+    "aprilia",
+    "progetto",
+    "riciclo",
+    "rifiuti"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"differenziata\" nel titolo, \"differenziata\" nel sottotitolo (15 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "77e947a8d7b6",
    "titolo": "Aprilia, incidente in via Scrivia: Zingaretti (Pd): “Confermate le criticità, fermare l'impianto”.",
    "sottotitolo": "Il segretario dem e il Comitato di quartiere invocano l'azione congiunta di cittadini, politica, Prefettura e Amministrazione commissariale.",
@@ -1520,7 +1605,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo (12 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "fdf7615940e9",
