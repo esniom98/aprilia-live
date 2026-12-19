@@ -218,7 +218,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "3926acdef734",
@@ -514,6 +514,23 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"carabinieri\" nel titolo (6 punti)",
    "originaleTentativi": 3
+  },
+  {
+   "id": "6138cfaead05",
+   "titolo": "Atletico Collepardo contro Real Aprilia risultati in diretta, testa a testa e formazioni",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQb085NWFxdnBVdFZWOGRNQllGZFk1QS1PUlp5RTJzU1QwQnNuVzNuU0xxWkJGOG9mN0YySy1UcGlhQks0TDNTQ3owa3MxRGMyRFRFOVZ0bUU5bjhVbG5iOE1FREFFQWtRZTVaUzNBWU1DUXFRcXhxQkVqaUg4OVVVMGVoNkRzSDNBeVVlZnM3NA?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T14:24:20.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Sofascore",
+   "fonteUrl": "https://www.sofascore.com",
+   "fonte": "Sofascore",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"atleti\" nel titolo (2 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "7179bba0ff1b",
