@@ -17,7 +17,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"polizia\" nel sottotitolo, \"arrest\" nel sottotitolo (15 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "bd144b0b9f3a",
@@ -35,7 +36,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"pd\" nel titolo, \"partito\" nel sottotitolo (21 punti)",
    "immagineProvata": true,
-   "immagineControlli": 1
+   "immagineControlli": 1,
+   "immagineVerificata": true
   },
   {
    "id": "50a25a2e08a7",
