@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "ea17caa9fe2b",
+   "titolo": "Aprilia, via Scrivia: camion in bilico sulla scarpata, tragedia sfiorata",
+   "sottotitolo": "Il mezzo pesante, carico, è stato trattenuto dalle radici degli alberi che costeggiano la strada, teatro di numerosi incidenti L'articolo Aprilia, via Scrivia: camion in bilico…",
+   "link": "https://www.latinanews.eu/aprilia-via-scrivia-camion-in-bilico-sulla-scarpata-tragedia-sfiorata/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/Screenshot_20261219-065906_WhatsApp.jpg",
+   "data": "2026-12-19T11:31:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "pericolosità",
+    "scarpata",
+    "topnews"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "182c09c0ddfa",
    "titolo": "APRILIA: FURTO AL BANCO ALIMENTARE, DANNI PER MIGLIAIA DI EURO",
    "sottotitolo": "APRILIA – Brutta sorpresa per dipendenti e volontari del Banco Alimentare di Aprilia l’associazione che si...",
@@ -15,7 +36,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"furto\" nel titolo, \"dipendenti\" nel sottotitolo (13 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "f2689e21ee27",
@@ -657,7 +679,7 @@
    "fonteId": "studio93",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, Camion fuori strada in via Scrivia, il Comitato dei\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, via Scrivia: camion in bilico sulla scarpata, trage\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
    "immagineVerificata": true
   },
   {
