@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "77e947a8d7b6",
+   "titolo": "Aprilia, incidente in via Scrivia: Zingaretti (Pd): “Confermate le criticità, fermare l'impianto”.",
+   "sottotitolo": "Il segretario dem e il Comitato di quartiere invocano l'azione congiunta di cittadini, politica, Prefettura e Amministrazione commissariale.",
+   "link": "https://www.studio93.it/aprilia-incidente-in-via-scrivia-zingaretti-pd-confermate-le-criticita-fermare-limpianto",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/ZJggQVj0uHclUSrjyIWHLdBB1aUJz5w14G01BfEF.jpg",
+   "data": "2026-12-19T09:51:42.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "politica",
+    "partito democratico",
+    "davide zingaretti",
+    "aprilia coraggiosa"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, parole deboli escluse da \"comitato di quartiere\", \"pd\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "065d2a69495e",
    "titolo": "Aprilia: Colpisce la moglie al volto davanti ai carabinieri, marito violento nei guai",
    "sottotitolo": "APRILIA – Nella giornata di ieri, ad Aprilia nella frazione di Campoverde, i Carabinieri della locale...",
@@ -135,7 +157,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"carabinieri\" nel titolo, \"braccialetto elettronico\" nel titolo (12 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "f7946fdef426",
@@ -1482,6 +1504,23 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"studenti\" nel titolo, \"libro\" nel titolo, \"storia\" nel titolo, \"studenti\" nel sottotitolo, \"libro\" nel sottotitolo, \"storia\" nel sottotitolo, \"memoria\" nel sottotitolo (28 punti)",
    "immagineVerificata": true
+  },
+  {
+   "id": "59867d99bd5a",
+   "titolo": "Tabellino partita Real Aprilia vs Football Club Next Gen",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObmtEMmZ6enpmWWNBN0Y5M1ZoTUpoZG0ySlZRX3hkS2E0YWNPX3dsVFdMY2RWakRsMHYwcmhZSGJrVElUMnk2bWtxNUlfdUsyMk5RNlpqb1pQalRfd0t1aTZ2RE5YS2NDdHduc0NlaUJDZ3NnWHdleFltaU9ka3NDek01ZW1yd2pILXA4RFhmNWZGdkdfek9obEp3d1ZUUWpBUTAwVUcza2FIdlQxZ01MajdXeHR6ODZmY2NUbw?oc=5",
+   "immagine": null,
+   "data": "2026-12-18T05:36:44.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Tuttocampo",
+   "fonteUrl": "https://www.tuttocampo.it",
+   "fonte": "Tuttocampo",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo (12 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "fdf7615940e9",
