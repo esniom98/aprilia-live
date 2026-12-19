@@ -1,26 +1,21 @@
 {
  "articoli": [
   {
-   "id": "8449365125a3",
-   "titolo": "Se Gesù nascesse oggi in Italia, avrebbe diritto all’assegno unico?",
-   "sottotitolo": "Le regole per genitori non sposati e cittadini stranieri spiegate con un esempio natalizio Diritti sociali,…",
-   "link": "https://www.sferamagazine.it/aprilia/sociale/se-gesu-nascesse-oggi-in-italia-avrebbe-diritto-allassegno-unico/",
-   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/Screenshot-2026-12-19-alle-10.03.30-300x199.png",
-   "data": "2026-12-19T09:04:53.000Z",
+   "id": "065d2a69495e",
+   "titolo": "Aprilia: Colpisce la moglie al volto davanti ai carabinieri, marito violento nei guai",
+   "sottotitolo": "APRILIA – Nella giornata di ieri, ad Aprilia nella frazione di Campoverde, i Carabinieri della locale...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-colpisce-la-moglie-al-volto-davanti-ai-carabinieri-marito-violento-nei-guai/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2019/01/VIOLENZA-1-678x381.jpg",
+   "data": "2026-12-19T09:23:25.000Z",
    "sezioniSito": [
-    "sociale",
-    "assegno unico",
-    "genitori",
-    "matrimonio",
-    "monica tomassetti",
-    "regole"
+    "cronaca"
    ],
-   "fonte": "Sfera Magazine",
-   "fonteId": "sferamagazine",
-   "categoria": "eventi",
-   "categoriaCertezza": "debole",
-   "categoriaMotivo": "\"natalizi\" nel sottotitolo, \"genitori\" nel sottotitolo (2 punti)",
-   "immagineVerificata": true
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"carabinieri\" nel titolo, \"carabinieri\" nel sottotitolo (15 punti)",
+   "immagineProvata": true
   },
   {
    "id": "8a74df24b677",
@@ -123,6 +118,23 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "parte della sezione \"cultura & eventi\", \"romanzo\" nel titolo, \"dirigente scolastic\" nel titolo, \"romanzo\" nel sottotitolo, \"letteratura\" nel sottotitolo, \"musica\" nel sottotitolo, \"serata\" nel sottotitolo, \"teatro\" nel sottotitolo, \"storia\" nel sottotitolo, \"presentazione\" nel sottotitolo (23 punti)",
    "immagineVerificata": true
+  },
+  {
+   "id": "6f776f38af6e",
+   "titolo": "Aprilia, aggredisce la moglie davanti ai Carabinieri: braccialetto elettronico per un 47enne",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWjA4VjhNTzVRVE95RmtobnY3dUpHZWhWZWVRZnBnNmVtRFpmdHF6TUYtZTVXeVQ5LXMzVW9KMEZrdWlDOXBXdzEyYTFGX1FwUU16M0MwUzhhc3BoVlVaMlR5RlRldWItMGNMdHJIZzRzUUxlaGt6TnkxeDQ3RFVNNFNoREU2cUdGWEF0Ylc4N2xRLURZU21vRTZ3dw?oc=5",
+   "immagine": null,
+   "data": "2026-12-19T07:40:09.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Quotidiano",
+   "fonteUrl": "https://www.latinaquotidiano.it",
+   "fonte": "Latina Quotidiano",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"carabinieri\" nel titolo, \"braccialetto elettronico\" nel titolo (12 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "f7946fdef426",
@@ -453,10 +465,11 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo (6 punti)",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"arrest\" nel sottotitolo, \"guardia di finanza\" nel sottotitolo, \"sequestr\" nel sottotitolo (13 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQWDlCS3EtWWdLakRoT2plTDZrOVpKR3V1bjE2S1BJTTdvRjlaTkRZZjRsZVBBYkpWMlFHVEgxaWp6NFFZLU92QjZzMS1vLUUxeFlFWk9vUThScTJHNnlJeV9rbmVfV0lHcHJuZ09raV8zVEFpUDVzX0lFWXgyaEg4M2o5SDJxZGVfTG5ORTR1WDZhb0lkWkVhdHNyYnZuZXltSlE?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "c51f2e75d4be",
