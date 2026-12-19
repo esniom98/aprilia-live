@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "6dfaaefa6cef",
+   "titolo": "Aprilia, Acqua, confronto del PD sul ruolo dei Comuni e sul ritorno alla gestione pubblica",
+   "sottotitolo": "Rafforzare il ruolo dei Comuni nelle decisioni di Acqualatina, accelerare gli investimenti sulla rete idrica e lavorare alla prospettiva di un ritorno alla gestione pubblica…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-acqua-confronto-del-pd-sul-ruolo-dei-comuni-e-sul-ritorno-alla-gestione-pubblica/",
+   "immagine": "https://www.mondoreale.it/wp-content/uploads/2026/12/IMG_7446-65f43bf45d-1024x576.jpg",
+   "data": "2026-12-19T12:17:26.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"pd\" nel titolo, \"investiment\" nel sottotitolo (13 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "d1588ef9f364",
    "titolo": "Acqua, ad Aprilia confronto Pd su ruolo dei Comuni e sul ritorno ad una gestione pubblica.",
    "sottotitolo": "Zingaretti propone di rafforzare il coordinamento tra i sindaci e di incontrare nuovamente cittadini e comitati prima dell’estate per verificare i risultati degli interventi sulla…",
