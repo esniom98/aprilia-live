@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "7b7ff94b79bc",
+   "titolo": "Aprilia, il dirigente scolastico Ciro Scognamiglio presenta il suo romanzo “L’ombra di Maria d’Avalos”.",
+   "sottotitolo": "Lo scorso mercoledì 16 dicembre una serata tra storia, musica, teatro e letteratura.",
+   "link": "https://www.studio93.it/aprilia-il-dirigente-scolastico-ciro-scognamiglio-presenta-il-suo-romanzo-lombra-di-maria-davalos",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/InLbfr5g3AJITUKSbo2CZkzbCX56PnUQ3JVahUE8.jpg",
+   "data": "2026-12-19T14:30:00.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"romanzo\" nel titolo, \"dirigente scolastic\" nel titolo, \"letteratura\" nel sottotitolo, \"musica\" nel sottotitolo, \"serata\" nel sottotitolo, \"teatro\" nel sottotitolo, \"storia\" nel sottotitolo (21 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "534459a1d96a",
    "titolo": "Aprilia, sei nuovi varchi per potenziare la videosorveglianza",
    "sottotitolo": "L'intervento finanziato attraverso risorse del Fondo destinato al potenziamento delle iniziative in materia di sicurezza urbana L'articolo Aprilia, sei nuovi varchi per potenziare…",
