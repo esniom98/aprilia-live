@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "d3bf85f2d0b7",
+   "titolo": "PRENDE A BASTONATE DUE UOMINI, POI AGGREDISCE UN POLIZIOTTO: ARRESTATO 19ENNE AD APRILIA",
+   "sottotitolo": "Prende a bastonate due uomini ad Aprilia, dopo si scaglia anche contro gli agenti di Polizia intervenuti: arrestato giovane di 19 anni È stato arrestato in flagranza di reato il…",
+   "link": "https://latinatu.it/prende-a-bastonate-due-uomini-poi-aggredisce-un-poliziotto-arrestato-19enne-ad-aprilia/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/polizia-di-stato-805x1024.jpg",
+   "data": "2026-12-19T16:32:42.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#violenza"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"polizia\" nel sottotitolo, \"arrest\" nel sottotitolo (15 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "bd144b0b9f3a",
    "titolo": "Acqua, ad Aprilia confronto PD su ruolo dei Comuni e su ritorno a gestione pubblica",
    "sottotitolo": "Aprilia – Il Partito Democratico di Aprilia ha riunito ieri amministratori e rappresentanti del partito a...",
@@ -15,7 +34,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"pd\" nel titolo, \"partito\" nel sottotitolo (21 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineControlli": 1
   },
   {
    "id": "50a25a2e08a7",
