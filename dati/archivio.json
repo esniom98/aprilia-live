@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "8a74df24b677",
+   "titolo": "Campoverde, una telefonata muta ai Carabinieri di Aprilia sventa l'aggressione.",
+   "sottotitolo": "Intervento notturno della Radiomobile ad Aprilia: l'uomo, in stato di agitazione per l'alcol, ha colpito la moglie al volto con un oggetto davanti ai militari.",
+   "link": "https://www.studio93.it/campoverde-una-telefonata-muta-ai-carabinieri-di-aprilia-sventa-laggressione",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/YZqipsgAOvwUIZLPXteDJZdIe0GqtrqupRcOSvtu.jpg",
+   "data": "2026-12-19T08:28:06.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano",
+    "carabinieri",
+    "codice rosso"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"carabinieri\" nel titolo, \"aggressione\" nel titolo (18 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "3d16f9391acd",
    "titolo": "Aprilia, Camion fuori strada in via Scrivia, il Comitato dei residenti chiede interventi urgenti",
    "sottotitolo": "Un camion a pieno carico è uscito di strada oggi in via Scrivia, ad Aprilia, finendo contro la vegetazione a bordo della carreggiata. Secondo quanto riferito dal Comitato…",
