@@ -41,7 +41,7 @@ cd app && npm test       # prove della logica
 
 - `dati/config/siti.json`: siti letti, con `feed` e `soloAprilia` (per i giornali di provincia)
 - `dati/config/categorie.json`: categorie, parole chiave (forti e deboli), sezioni dei siti e pesi degli indizi
-- `dati/config/filtro-aprilia.json`: parole e testate (`fontiMoto`) per scartare l'Aprilia moto e le omonimie
+- `dati/config/filtro-aprilia.json`: parole e testate (`fontiMoto`) per scartare l'Aprilia moto e le omonimie, e le notizie fuori tema senza legame con la città (`fuoriTema`: temi religiosi o generici, notizie nazionali)
 - `dati/config/rilevanza.json`: parole, frasi e pesi per capire quali notizie sono importanti (e quali futili)
 - `dati/config/siti-ignorati.json`: siti scartati dai suggerimenti mensili
 - `dati/config/ranking.json`: pesi del punteggio, raggruppamento delle notizie (sezione `raggruppamento`: prima di cambiare un numero, misurare con `strumenti/misura-raggruppamento.mjs`), regole dell'ultim'ora e varietà della Top (sezione `top`)
