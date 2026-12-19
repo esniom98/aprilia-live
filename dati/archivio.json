@@ -16,7 +16,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"tornei\" nel titolo, \"scacchi\" nel titolo, \"sport\" nel sottotitolo (21 punti)",
    "immagineProvata": true,
-   "immagineControlli": 1
+   "immagineControlli": 1,
+   "immagineVerificata": true
   },
   {
    "id": "98a8fd1e2621",
@@ -36,7 +37,8 @@
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"dipendenti\" nel sottotitolo (1 punti, nessuna parola forte)",
    "immagineProvata": true,
-   "immagineControlli": 1
+   "immagineControlli": 1,
+   "immagineVerificata": true
   },
   {
    "id": "d3bf85f2d0b7",
