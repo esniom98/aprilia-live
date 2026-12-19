@@ -1,6 +1,75 @@
 {
  "articoli": [
   {
+   "id": "333637ed7a58",
+   "titolo": "Parco canile ad Aprilia, il PD chiede un tavolo sul bando regionale",
+   "sottotitolo": "La richiesta alla Commissione straordinaria: verificare aree e progetti entro la scadenza del 25 dicembre L'articolo Parco canile ad Aprilia, il PD chiede un tavolo sul bando…",
+   "link": "https://www.laspunta.it/latina/aprilia/parco-canile-ad-aprilia-il-pd-chiede-un-tavolo-sul-bando-regionale/",
+   "immagine": "https://www.laspunta.it/wp-content/uploads/2026/11/segreteria-pd-aprilia-1024x596.jpeg",
+   "data": "2026-12-19T07:46:14.000Z",
+   "sezioniSito": [
+    "politica",
+    "aprilia",
+    "bando",
+    "bando camnile",
+    "cani",
+    "canili",
+    "commissione straordinaria",
+    "comune",
+    "pd",
+    "richiesta"
+   ],
+   "fonte": "La Spunta",
+   "fonteId": "laspunta",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"pd\" nel titolo, \"pd\" nel sottotitolo (15 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "741999540bb5",
+   "titolo": "Aprilia, Il dirigente scolastico Ciro Scognamiglio presenta il romanzo “L’ombra di Maria d’Avalos”",
+   "sottotitolo": "Letteratura, storia, musica e teatro si sono incontrati nella serata del 16 dicembre ad Aprilia, in occasione della presentazione de “L’ombra di Maria d’Avalos”, il romanzo di…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-il-dirigente-scolastico-ciro-scognamiglio-presenta-il-romanzo-lombra-di-maria-davalos/",
+   "immagine": "https://www.mondoreale.it/wp-content/uploads/2026/12/939743095_10249775901357805_5054296014856036552_n.jpg",
+   "data": "2026-12-19T07:41:54.000Z",
+   "sezioniSito": [
+    "cultura & eventi"
+   ],
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "parte della sezione \"cultura & eventi\", \"romanzo\" nel titolo, \"dirigente scolastic\" nel titolo, \"romanzo\" nel sottotitolo, \"letteratura\" nel sottotitolo, \"musica\" nel sottotitolo, \"serata\" nel sottotitolo, \"teatro\" nel sottotitolo, \"storia\" nel sottotitolo, \"presentazione\" nel sottotitolo (23 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "f7946fdef426",
+   "titolo": "Aprilia, camion fuori strada in via Scrivia: il mezzo resta in bilico sulla scarpata, residenti sul piede di guerra",
+   "sottotitolo": "APRILIA – Tragedia sfiorata in via Scrivia, ad Aprilia, dove oggi un camion carico è uscito fuori strada, finendo contro la vegetazione a bordo carreggiata e rimanendo in bilico…",
+   "link": "https://www.laspunta.it/latina/aprilia/aprilia-camion-fuori-strada-via-scrivia/",
+   "immagine": "https://www.laspunta.it/wp-content/uploads/2026/12/via-scrivia-2-scaled.jpg",
+   "data": "2026-12-19T07:39:08.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "camion fuori strada",
+    "comitato via scrivia",
+    "cronaca aprilia",
+    "incidente aprilia",
+    "latina",
+    "mezzi pesanti",
+    "sicurezza stradale",
+    "via scrivia"
+   ],
+   "fonte": "La Spunta",
+   "fonteId": "laspunta",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "433617256da3",
    "titolo": "“TRAGEDIA SFIORATA, CAMION ESCE FUORI STRADA E RESTA IN BILICO”, LA DENUNCIA DEL COMITATO DI VIA SCRIVIA",
    "sottotitolo": "Aprilia, Via Scrivia: “Tragedia sfiorata, camion carico esce fuori strada e resta in bilico sulla scarpata”. Il Comitato dei residenti: «Istituzioni assenti nonostante le nostre…",
@@ -325,7 +394,7 @@
    "fonteId": "studio93",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"“TRAGEDIA SFIORATA, CAMION ESCE FUORI STRADA E RESTA IN BILI\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, camion fuori strada in via Scrivia: il mezzo resta \"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
    "immagineVerificata": true
   },
   {
