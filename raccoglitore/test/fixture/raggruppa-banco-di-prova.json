@@ -1,5 +1,5 @@
 {
- "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 17/12/2026 (fino al giro delle 11:00 del 18/12, con il Comune Riciclone e il liquidatore di Asam/Multiservizi segnalati da Simone e i 13 chili di hashish della Finanza, unito per errore alla 46enne della Pontina) (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
+ "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 17/12/2026 (fino al giro delle 9:36 del 19/12, con le tre storie separate della moglie aggredita a Campoverde segnalate da Simone il 19/12; con il Comune Riciclone e il liquidatore di Asam/Multiservizi segnalati da Simone e i 13 chili di hashish della Finanza, unito per errore alla 46enne della Pontina) (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
  "dubbi": [
   [
    "eb2254fd3d7d",
@@ -20,6 +20,10 @@
   [
    "ae582be63316",
    "6e1232083dcb"
+  ],
+  [
+   "bd27eadd534f",
+   "0c9c4cbe5307"
   ]
  ],
  "articoli": [
@@ -2827,6 +2831,622 @@
    "fonte": "Studio 93",
    "fonteId": "studio93",
    "categoria": "eventi"
+  },
+  {
+   "id": "8a74df24b677",
+   "storia": "campoverde-moglie-telefonata-muta",
+   "titolo": "Campoverde, una telefonata muta ai Carabinieri di Aprilia sventa l'aggressione.",
+   "sottotitolo": "Intervento notturno della Radiomobile ad Aprilia: l'uomo, in stato di agitazione per l'alcol, ha colpito la moglie al volto con un oggetto davanti ai militari.",
+   "link": "https://www.studio93.it/campoverde-una-telefonata-muta-ai-carabinieri-di-aprilia-sventa-laggressione",
+   "data": "2026-12-19T08:28:06.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "3d16f9391acd",
+   "storia": "camion-via-scrivia",
+   "titolo": "Aprilia, Camion fuori strada in via Scrivia, il Comitato dei residenti chiede interventi urgenti",
+   "sottotitolo": "Un camion a pieno carico è uscito di strada oggi in via Scrivia, ad Aprilia, finendo contro la vegetazione a bordo della carreggiata. Secondo quanto riferito dal Comitato…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-camion-fuori-strada-in-via-scrivia-il-comitato-dei-residenti-chiede-interventi-urgenti/",
+   "data": "2026-12-19T08:09:36.000Z",
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "7eff7fcf69a9",
+   "storia": "camion-via-scrivia",
+   "titolo": "Incidente in via Scrivia ad Aprilia: camion fuori strada e ambulanza bloccata, la rabbia del Comitato.",
+   "sottotitolo": "La referente Tintori ricorda la relazione della Polizia Locale: \"La strada è inidonea al traffico industriale\".",
+   "link": "https://www.studio93.it/incidente-in-via-scrivia-ad-aprilia-camion-fuori-strada-e-ambulanza-bloccata-la-rabbia-del-comitato",
+   "data": "2026-12-19T08:05:42.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "333637ed7a58",
+   "storia": "parco-canile-pd",
+   "titolo": "Parco canile ad Aprilia, il PD chiede un tavolo sul bando regionale",
+   "sottotitolo": "La richiesta alla Commissione straordinaria: verificare aree e progetti entro la scadenza del 25 dicembre L'articolo Parco canile ad Aprilia, il PD chiede un tavolo sul bando…",
+   "link": "https://www.laspunta.it/latina/aprilia/parco-canile-ad-aprilia-il-pd-chiede-un-tavolo-sul-bando-regionale/",
+   "data": "2026-12-19T07:46:14.000Z",
+   "fonte": "La Spunta",
+   "fonteId": "laspunta",
+   "categoria": "politica"
+  },
+  {
+   "id": "741999540bb5",
+   "storia": "aprilia-il-dirigente-scolastico-ciro",
+   "titolo": "Aprilia, Il dirigente scolastico Ciro Scognamiglio presenta il romanzo “L’ombra di Maria d’Avalos”",
+   "sottotitolo": "Letteratura, storia, musica e teatro si sono incontrati nella serata del 16 dicembre ad Aprilia, in occasione della presentazione de “L’ombra di Maria d’Avalos”, il romanzo di…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-il-dirigente-scolastico-ciro-scognamiglio-presenta-il-romanzo-lombra-di-maria-davalos/",
+   "data": "2026-12-19T07:41:54.000Z",
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "eventi"
+  },
+  {
+   "id": "f7946fdef426",
+   "storia": "camion-via-scrivia",
+   "titolo": "Aprilia, camion fuori strada in via Scrivia: il mezzo resta in bilico sulla scarpata, residenti sul piede di guerra",
+   "sottotitolo": "APRILIA – Tragedia sfiorata in via Scrivia, ad Aprilia, dove oggi un camion carico è uscito fuori strada, finendo contro la vegetazione a bordo carreggiata e rimanendo in bilico…",
+   "link": "https://www.laspunta.it/latina/aprilia/aprilia-camion-fuori-strada-via-scrivia/",
+   "data": "2026-12-19T07:39:08.000Z",
+   "fonte": "La Spunta",
+   "fonteId": "laspunta",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "433617256da3",
+   "storia": "camion-via-scrivia",
+   "titolo": "“TRAGEDIA SFIORATA, CAMION ESCE FUORI STRADA E RESTA IN BILICO”, LA DENUNCIA DEL COMITATO DI VIA SCRIVIA",
+   "sottotitolo": "Aprilia, Via Scrivia: “Tragedia sfiorata, camion carico esce fuori strada e resta in bilico sulla scarpata”. Il Comitato dei residenti: «Istituzioni assenti nonostante le nostre…",
+   "link": "https://latinatu.it/tragedia-sfiorata-camion-esce-fuori-strada-e-resta-in-bilico-la-denuncia-del-comitato-di-via-scrivia/",
+   "data": "2026-12-19T04:54:00.000Z",
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "60dd4df0301b",
+   "storia": "camion-via-scrivia",
+   "titolo": "Aprilia, camion sprofonda in via Scrivia: la strada cede sotto il peso dei mezzi diretti alla nuova discarica",
+   "sottotitolo": "Un camion è uscito fuori strada nel pomeriggio di oggi, intorno alle ore 16, in via Scrivia, nelle campagne di Aprilia, lungo la strada che conduce al sito dove è in costruzione…",
+   "link": "https://ilcaffe.tv/articolo/269284/aprilia-camion-sprofonda-in-via-scrivia-la-strada-cede-sotto-il-peso-dei-mezzi-diretti-alla-nuova-discarica",
+   "data": "2026-12-18T19:42:35.000Z",
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "ambiente"
+  },
+  {
+   "id": "1a5b014102e5",
+   "storia": "futsalmercato-un-nuovo-laterale-per",
+   "titolo": "#futsalmercato, un nuovo laterale per il Campus Aprilia: è Davide Mazzaroppi",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9EUjRpdm9PejRrUmRzZV9BMGRBTnROcjlNV3J0am9QZG5RcWJIdjFPVFZEZklzLVV5VjlqcW5kdlZTUHhLR0s2bXE1RWVPNTJ3ckJXXzVKYWpoRHJDdUtiUm1B?oc=5",
+   "data": "2026-12-18T19:27:51.000Z",
+   "fonte": "Calcio a 5 Live",
+   "fonteId": "googlenews",
+   "categoria": "sport"
+  },
+  {
+   "id": "61193f08005e",
+   "storia": "aprilia-racconti-musica-ed-emozioni",
+   "titolo": "Aprilia, racconti, musica ed emozioni alla Festa della Luce",
+   "sottotitolo": "L'evento organizzato dal Comitato di Quartiere Grattacielo di Aprilia, in collaborazione con Angela Marchini e l'Archetipo Trio L'articolo Aprilia, racconti, musica ed emozioni…",
+   "link": "https://www.latinanews.eu/aprilia-racconti-musica-ed-emozioni-alla-festa-della-luce/",
+   "data": "2026-12-18T19:13:00.000Z",
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "eventi"
+  },
+  {
+   "id": "5c8ddef94690",
+   "storia": "velletri-l-eccellenza-di-superceramiche",
+   "titolo": "Velletri, l’eccellenza di Superceramiche Mariani tra la nostra città e il lo showroom di Aprilia",
+   "sottotitolo": "Superceramiche Mariani a Velletri è sinonimo di eccellenza, serietà e innovazione nel proprio settore. Una storia lunga e solida che affonda le radici nel 1967 e che continua a…",
+   "link": "https://velletrilife.it/velletri-leccellenza-di-superceramiche-mariani-tra-la-nostra-citta-e-il-lo-showroom-di-aprilia/",
+   "data": "2026-12-18T19:11:11.000Z",
+   "fonte": "Velletri Life",
+   "fonteId": "googlenews",
+   "categoria": "sport"
+  },
+  {
+   "id": "019114a51657",
+   "storia": "experience-barber-shop-a-natale",
+   "titolo": "Experience Barber Shop! A Natale regala un’emozione",
+   "sottotitolo": "Il Natale è il momento perfetto per dedicare un pensiero speciale alle persone a cui vogliamo...",
+   "link": "https://www.aprilianews.it/attualita/experience-barber-shop-a-natale-regala-unemozione-2/",
+   "data": "2026-12-18T18:48:54.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci"
+  },
+  {
+   "id": "4bd88e51625f",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Aprilia, oltre 13 chili di hashish nascosti in un'idropulitrice e nei boiler: due arresti",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOeEFmMVdZdWpGd19ZUjNQWEwtejVkMDVhNE1ENmhudEdPV0tZems0RkZ0WldaTzRqU3FZTXNrZWtacDdZSm9INGZYall2bXF1Ml9weFRRSnB2cVBndXJuOTQwZHZXRWx4T1RtRXpuTV9HX3pfQ3JmNzYwRWNmbUROOWUtNUhWSFk4alAydkIxZ2c2cUF4cXN6dS1WWFlFckQzNmRtNWdWQUg0V3ozTkxV?oc=5",
+   "data": "2026-12-18T18:45:00.000Z",
+   "fonte": "Eventi e News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "80e1c4a7ed6c",
+   "storia": "campoverde-moglie-telefonata-muta",
+   "titolo": "Aprilia, picchia la moglie davanti ai Carabinieri: 47enne allontanato da casa",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQS01QZjBPZEE3MEdLakIzLWw4cU1uS0xwY1ZTMWl1YlNPUnYzYm8yZ3BZakkxUmxZWTJJSWczNTFRZkw4U0lMOUJPbWxmYVlrRVUyTkhCUHJSWXVJeWN4cGotNWR0azZ2bWMwMHZ6N3VhdWhWNHpuUkhHaVV5b0pnWGU3aFNJZTFBcWUxS0lhUXZTb3ZIVHFiZEhZTlhQazJr?oc=5",
+   "data": "2026-12-18T18:45:00.000Z",
+   "fonte": "Eventi e News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "533513e63e6e",
+   "storia": "campoverde-moglie-telefonata-muta",
+   "titolo": "Aprilia, chiama in centrale senza parlare: salvata dal marito violento",
+   "sottotitolo": "L'operatore dell'Arma si insospettisce e chiede l'invio di una pattuglia. A Campoverde i carabinieri assistono all'aggressione. Codice Rosso L'articolo Aprilia, chiama in centrale…",
+   "link": "https://www.latinanews.eu/aprilia-chiama-in-centrale-senza-parlare-salvata-dal-marito-violento/",
+   "data": "2026-12-18T18:33:00.000Z",
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "5aa4a1e6a099",
+   "storia": "ladri-cb-rondine",
+   "titolo": "I LADRI ASSALTANO LE SEDI DI CB RONDINE E BANCO ALIMENTARE",
+   "sottotitolo": "Effrazione notturna dei ladri ad Aprilia: assaltate le sedi della Protezione Civile Cb Rondine e del Banco Alimentare. Sono almento 8 le persone vestiti con tute e con dei…",
+   "link": "https://latinatu.it/i-ladri-assaltano-le-sedi-di-cb-rondine-e-banco-alimentare/",
+   "data": "2026-12-18T18:09:26.000Z",
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "f897c1683eb5",
+   "storia": "aprilia-uno-nessuno-centomila",
+   "titolo": "Aprilia | Uno nessuno centomila",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5xYl80OWF6V1RfdlA0ZWd5N1doNEdncTlKemZIZEpRYzZSQkxqYUFrVTlxVElwRlgycEdmN3RNQmktX0M2WmRQbU9hWVBuQ1hGM3ZEdG5IbkpBc1FydnNXM2RUSQ?oc=5",
+   "data": "2026-12-18T17:30:39.000Z",
+   "fonte": "il Tacco di Bacco",
+   "fonteId": "googlenews",
+   "categoria": "annunci"
+  },
+  {
+   "id": "3926acdef734",
+   "storia": "campoverde-moglie-telefonata-muta",
+   "titolo": "Il marito la aggredisce, lei chiama il 112 in silenzio: una pattuglia arriva a casa e la mette in salvo",
+   "sottotitolo": "L'intervento dei carabinieri in un'abitazione di Campoverde. Per il marito violento scatta il divieto di avvicinamento con braccialetto elettronico",
+   "link": "https://www.latinatoday.it/cronaca/aggressione-aprilia-allontanamento-marito-violento.html",
+   "data": "2026-12-18T17:17:00.000Z",
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "e9b8d9c3e6f4",
+   "storia": "ladri-cb-rondine",
+   "titolo": "Aprilia, furto alla C.B. Rondine: banda di ladri devasta la sede al polo Culturaprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWkpsMU9tOWxseGE4T3VQN1l1c0ZmWUQ3SnhuUFMxUlpfLWYxcmJ5cDZseUVlLU1vZk1xOVRjN01rMjJjeExIdHg5OV9QbHdFYzV5czJ4OFl0ZWRxUlNLWDg2ZVVlTS1NQ3EwTDVzcVV1WWlDSk5XV2FmMDhyNkRBU1o1WktoMUduTnpsRl9wRENnWlBQNlpJU3RVT2pXUEVDaEJVb1J3bHFfcEI2V0c3RWtZeHVMVjAtMy1sbFAwX2tUNFdFMGxrenl0bm43ZmM?oc=5",
+   "data": "2026-12-18T17:00:00.000Z",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "88e93cc9f780",
+   "storia": "fossignano-domenica-benedice-presepe",
+   "titolo": "Aprilia, benedizione del Presepe 2026 a Fossignano: domenica 20 dicembre al via anche il tesseramento 2027",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOdjNMRnlWeUxMWVZkNEFNNVVDSzRTS1B2WWpPOVFFblpobE1SbU1zOWRrNHYxVjA4VDdIdjFuU25UVElOQTBXWTAzMVRzMG1fLU55YUFDN3I2TUtkLUpEcXFYcXRubkkxR3dfQzhEVGlJSVFUX2t3Vkw0a2lCNVNDNEZ5V0d5dmR5RzQzd0QwZ1Y4Y0VoeEdEb3MwWEZuVDIzVDU5QlNMX2cxNFhlNmpadnVIT0N3TG1rX3hxbTU4XzJ0dUNTYWowWkJYeEVhcTBZbWV5SlJZSUlleDZ5dFdBYw?oc=5",
+   "data": "2026-12-18T16:43:36.000Z",
+   "fonte": "Il Giornale dei Castelli Romani",
+   "fonteId": "googlenews",
+   "categoria": "eventi"
+  },
+  {
+   "id": "fcc871fcadf1",
+   "storia": "ladri-cb-rondine",
+   "titolo": "APRILIA: Ladri nella sede della protezione civile Cb Rondine",
+   "sottotitolo": "APRILIA – Vandali e ladri nella sede della associazione di protezione civile Cb Rondine di Aprilia....",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-ladri-nella-sede-della-protezione-civile-cb-rondine/",
+   "data": "2026-12-18T16:31:02.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "c51f2e75d4be",
+   "storia": "parco-canile-pd",
+   "titolo": "PARCO CANILE AD APRILIA, PD: “SUBITO UN CONFRONTO TRA COMUNE E ASSOCIAZIONI”",
+   "sottotitolo": "Parco canile, il Partito Democratico di Aprilia: “Subito un confronto tra Comune e associazioni sul bando regionale” Il Partito Democratico di Aprilia chiede alla Commissione…",
+   "link": "https://latinatu.it/parco-canile-ad-aprilia-pd-subito-un-confronto-tra-comune-e-associazioni/",
+   "data": "2026-12-18T16:14:41.000Z",
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "politica"
+  },
+  {
+   "id": "52238ea3b28b",
+   "storia": "camion-via-scrivia",
+   "titolo": "APRILIA - Camion fuori strada su via Scrivia, \"E' un pericolo\"",
+   "sottotitolo": "I residenti della via: \"Da tempo chiediamo la messa in sicurezza e il divieto di transito, la strada non è sicura\"",
+   "link": "https://www.studio93.it/aprilia-camion-fuori-strada-su-via-scrivia-e-un-pericolo",
+   "data": "2026-12-18T16:04:07.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "6b9168f21a18",
+   "storia": "candlelight-xxv-san-michele",
+   "titolo": "Aprilia, domani sera la XXV Edizione di “Candlelight”",
+   "sottotitolo": "APRILIA (LT), 18 dicembre 2026 – Tutto pronto ad Aprilia per uno degli appuntamenti musicali più...",
+   "link": "https://www.aprilianews.it/eventi/aprilia-domani-sera-la-xxv-edizione-di-candlelight/",
+   "data": "2026-12-18T15:57:21.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi"
+  },
+  {
+   "id": "64f365972d77",
+   "storia": "parco-canile-pd",
+   "titolo": "Parco canile, il PD Aprilia: “Subito un confronto tra Comune e associazioni sul bando regionale”",
+   "sottotitolo": "Aprilia – Il Partito Democratico di Aprilia chiede alla Commissione straordinaria di convocare un incontro urgente...",
+   "link": "https://www.aprilianews.it/politica/parco-canile-il-pd-aprilia-subito-un-confronto-tra-comune-e-associazioni-sul-bando-regionale/",
+   "data": "2026-12-18T15:55:06.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica"
+  },
+  {
+   "id": "11f432dec7ba",
+   "storia": "parco-canile-pd",
+   "titolo": "\"Ad Aprilia serve un parco canile\", l'appello del Pd alle Commissarie",
+   "sottotitolo": "C'è la possibilità di partecipare al bando regionale per la realizzazione dei parchi canili, ma l'avviso scade il 25 dicembre",
+   "link": "https://www.studio93.it/ad-aprilia-serve-un-parco-canile-lappello-del-pd-alle-commissarie",
+   "data": "2026-12-18T15:52:08.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "politica"
+  },
+  {
+   "id": "dede90a74ce1",
+   "storia": "concerto-di-natale-al-cafe",
+   "titolo": "Concerto di Natale al Café Vintage – 24 dicembre dalle ore 11",
+   "sottotitolo": "Aprilia – Christmas Concert alla vigilia di Natale al Café Vintage di via Di Vittorio. Dopo il...",
+   "link": "https://www.aprilianews.it/eventi/concerto-di-natale-al-cafe-vintage-24-dicembre-dalle-ore-11-3/",
+   "data": "2026-12-18T15:51:03.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi"
+  },
+  {
+   "id": "bfb33dfbe941",
+   "storia": "parco-canile-pd",
+   "titolo": "Aprilia, Parco canile, il PD chiede un confronto urgente tra Comune e associazioni",
+   "sottotitolo": "Il Partito Democratico di Aprilia chiede alla Commissione straordinaria di convocare un incontro urgente con le associazioni animaliste del territorio e di avviare, attraverso gli…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-parco-canile-il-pd-chiede-un-confronto-urgente-tra-comune-e-associazioni/",
+   "data": "2026-12-18T15:45:32.000Z",
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "politica"
+  },
+  {
+   "id": "bd27eadd534f",
+   "storia": "candlelight-xxv-san-michele",
+   "titolo": "Aprilia - La Chiesa di San Michele accoglie la XXV edizione del \"Candlelight\"",
+   "sottotitolo": "Domani, sabato 19 dicembre 2026, alle ore 19.30, la Chiesa di San Michele Arcangelo (in Piazza Roma) ospiterà la XXV Edizione di \"Candlelight – Concerto a lume di candela\".",
+   "link": "https://www.studio93.it/aprilia-la-chiesa-di-san-michele-accoglie-la-xxv-edizione-del-candlelight",
+   "data": "2026-12-18T15:21:11.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi"
+  },
+  {
+   "id": "17f7762d0282",
+   "storia": "ladri-cb-rondine",
+   "titolo": "Aprilia - Banda di 8 ladri prende di mira le sedi della Cb Rondine e del Banco Alimentare",
+   "sottotitolo": "I malviventi hanno agito in fretta, mettendo tutto a soqquadro, cercando qualcosa da portare via. Un tentativo di furto avvenuto attorno alle 2.50 della notte tra giovedì e…",
+   "link": "https://www.studio93.it/aprilia-banda-di-8-ladri-prende-di-mira-le-sedi-della-cb-rondine-e-del-banco-alimentare",
+   "data": "2026-12-18T15:04:58.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "4fa7f9177dfe",
+   "storia": "mercato-santo-stefano",
+   "titolo": "Aprilia, il mercato si ferma a Santo Stefano: niente bancarelle",
+   "sottotitolo": "Alla base della decisione ci sono le segnalazioni della Polizia Locale e di Progetto Ambiente, che hanno evidenziato difficoltà organizzative L'articolo Aprilia, il mercato si…",
+   "link": "https://www.latinanews.eu/aprilia-il-mercato-si-ferma-a-santo-stefano-niente-bancarelle/",
+   "data": "2026-12-18T15:04:00.000Z",
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "f2ef7f315370",
+   "storia": "fermata-sulla-pontina-hashish",
+   "titolo": "Aprilia, fermata sulla Pontina con droga e contanti: arrestata una 46enne",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOdmVkbzRkMzd2T2pvNW1pWk9jc0tnWTA3LUxMU2xZWEpJM2dLbS1LSWc0aWdxa2NhUUJrZlBWVEtBVUFEcDc2UWdndm9qRHN3bUczUTJaZ3I5ZUNfTUFjOHJZRlVWRzdLbHF6b19BcVFTdGtyMDdSODVsc2xBU3hOZEF5ZUlQVEk?oc=5",
+   "data": "2026-12-18T14:55:55.000Z",
+   "fonte": "Latina Quotidiano",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "01113c7bc79c",
+   "storia": "campoverde-moglie-telefonata-muta",
+   "titolo": "Aprilia, picchia la moglie davanti ai Carabinieri: 47enne allontanato da casa",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbENCNnRkNzQ3R2h1ekpURlVLUmhHaVJUMWdEQWxsR1czbW1hcVVXd21QVzh4RjFacGxHSEdQVFBpNmswdUVuVnZHYldCOEdZem1IYmpyWmpGbHVmUXp5N1M1ZnU2eXF3TjAzaV9haS0xdW5nN2pUX0dSMDExaDlhZk8zN1RBdlVUWExPMzBEXzVycmhWYV9TenRDeTM0MmVRQURLRU1OV3I4MkJEU001V2phcWIyRlBmWWptZktvdWJ1Z0s4?oc=5",
+   "data": "2026-12-18T14:30:00.000Z",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "6138cfaead05",
+   "storia": "atletico-collepardo-contro-real-aprilia",
+   "titolo": "Atletico Collepardo contro Real Aprilia risultati in diretta, testa a testa e formazioni",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQb085NWFxdnBVdFZWOGRNQllGZFk1QS1PUlp5RTJzU1QwQnNuVzNuU0xxWkJGOG9mN0YySy1UcGlhQks0TDNTQ3owa3MxRGMyRFRFOVZ0bUU5bjhVbG5iOE1FREFFQWtRZTVaUzNBWU1DUXFRcXhxQkVqaUg4OVVVMGVoNkRzSDNBeVVlZnM3NA?oc=5",
+   "data": "2026-12-18T14:24:20.000Z",
+   "fonte": "Sofascore",
+   "fonteId": "googlenews",
+   "categoria": "sport"
+  },
+  {
+   "id": "7179bba0ff1b",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Aprilia (LT) – GdF di Latina, sequestrati 13 kg di hashish. In manette due persone",
+   "sottotitolo": "I Finanzieri del Gruppo di Latina e della Tenenza di Aprilia hanno arrestato in flagranza di reato due soggetti di nazionalità albanese e rumena per detenzione ai fini di spaccio…",
+   "link": "https://radiocassino.it/aprilia-lt-gdf-di-latina-sequestrati-13-kg-di-hashish-in-manette-due-persone/",
+   "data": "2026-12-18T14:15:37.000Z",
+   "fonte": "Radio Cassino",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "47293ca25ce5",
+   "storia": "campoverde-moglie-telefonata-muta",
+   "titolo": "Campoverde, accusato di violenze sulla moglie: divieto di avvicinamento e braccialetto per un 47enne",
+   "sottotitolo": "Un 47enne accusato di violenze sulla moglie è stato sottoposto al divieto di avvicinamento con braccialetto elettronico a Campoverde, frazione di Aprilia. [Leggi Tutto] L'articolo…",
+   "link": "https://www.telegolfo.com/campoverde-47enne-divieto-avvicinamento-braccialetto-elettronico/",
+   "data": "2026-12-18T14:01:27.000Z",
+   "fonte": "Telegolfo",
+   "fonteId": "telegolfo",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "50773f659118",
+   "storia": "meteo-aprilia-19-dicembre-2026",
+   "titolo": "Meteo Aprilia, 19 dicembre 2026: piogge e possibili schiarite nella giornata",
+   "sottotitolo": "Ad Aprilia il 19 dicembre 2026 il tempo sarà variabile: scopri quando sono previste le piogge più consistenti e una possibile pausa.",
+   "link": "https://www.studio93.it/meteo-aprilia-19-dicembre-2026-piogge-e-possibili-schiarite-nella-giornata",
+   "data": "2026-12-18T14:00:11.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci"
+  },
+  {
+   "id": "aa7497f62cc0",
+   "storia": "campoverde-moglie-telefonata-muta",
+   "titolo": "Aprilia, maltrattamenti alla moglie: divieto di avvicinamento e braccialetto elettronico",
+   "sottotitolo": "Nella giornata di giovedì, ad Aprilia, nella frazione di Campoverde, i carabinieri della Stazione locale hanno eseguito la misura cautelare del divieto di avvicinamento con…",
+   "link": "https://www.h24notizie.com/2026/12/18/aprilia-maltrattamenti-alla-moglie-divieto-di-avvicinamento-e-braccialetto-elettronico/",
+   "data": "2026-12-18T13:51:56.000Z",
+   "fonte": "h24 notizie",
+   "fonteId": "h24notizie",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "46dfbe39f1b6",
+   "storia": "violenza-sulle-donne-ad-aprilia",
+   "titolo": "Violenza sulle donne, ad Aprilia una panchina rossa nel Parco Carroceto",
+   "sottotitolo": "Inaugurato un simbolo contro la violenza di genere davanti all'ospedale, con un cartello che indica come chiedere aiuto. L'iniziativa della struttura sanitaria e della fondazione…",
+   "link": "https://www.latinatoday.it/attualita/violenza-donne-panchina-rossa-parco-carroceto-ospedale-citta-aprilia.html",
+   "data": "2026-12-18T13:46:00.000Z",
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "eventi"
+  },
+  {
+   "id": "273a7d51a795",
+   "storia": "campoverde-moglie-telefonata-muta",
+   "titolo": "Aprilia, Aggredisce la moglie a Campoverde, scatta il divieto di avvicinamento per un 47enne",
+   "sottotitolo": "Una telefonata rimasta senza risposta ha fatto scattare l’intervento dei Carabinieri, permettendo di portare alla luce una presunta situazione di violenza domestica. Nella…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-aggredisce-la-moglie-a-campoverde-scatta-il-divieto-di-avvicinamento-per-un-47enne/",
+   "data": "2026-12-18T13:42:32.000Z",
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "1438cb99f2c3",
+   "storia": "campoverde-moglie-telefonata-muta",
+   "titolo": "AGGREDISCE LA MOGLIE: SCATTA IL DIVIETO DI AVVICINAMENTO E IL BRACCIALETTO",
+   "sottotitolo": "Nella giornata di ieri, ad Aprilia nella frazione di Campoverde, i Carabinieri della locale Stazione hanno eseguito la misura cautelare del divieto di avvicinamento con…",
+   "link": "https://latinatu.it/aggredisce-la-moglie-scatta-il-divieto-di-avvicinamento-e-il-braccialetto/",
+   "data": "2026-12-18T13:42:28.000Z",
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "ec56786fd564",
+   "storia": "disabilita-e-matrimonio-valentina-tartaglia",
+   "titolo": "Disabilità e matrimonio, Valentina Tartaglia chiede di superare il cumulo",
+   "sottotitolo": "Sposate, non dipendenti, quando il matrimonio mette a rischio l’autonomia economica delle donne con disabilità: l’attivista Valentina Tartaglia solleva la questione e propone una…",
+   "link": "https://www.sferamagazine.it/aprilia/sociale/disabilita-e-matrimonio-valentina-tartaglia-chiede-di-superare-il-cumulo/",
+   "data": "2026-12-18T13:33:59.000Z",
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "2b6928aa2da1",
+   "storia": "da-aprilia-una-nuova-sfida",
+   "titolo": "Da Aprilia una nuova sfida al digitale internazionale: nasce l'app Diascroll",
+   "sottotitolo": "Sviluppata dalla società pontina LiMi Technologies S.r.l., l'applicazione raccoglie diario, impegni e attività in un'unica linea del tempo. I dati restano cifrati e custoditi…",
+   "link": "https://www.latinatoday.it/attualita/aprilia-applicazione-diascroll.html",
+   "data": "2026-12-18T13:32:31.000Z",
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "eventi"
+  },
+  {
+   "id": "7405f7088371",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Aprilia, trovati in possesso di 13 kg di hashish, arrestati due uomini",
+   "sottotitolo": "APRILIA– Trasportavano 13 kg di hashish, una parte all’interno di boiler per l’acqua calda. Due uomini di nazionalità straniera sono stati intercettati dai militari della Guardia…",
+   "link": "https://www.radioluna.it/news/2026/12/aprilia-trovati-in-possesso-di-13-kg-di-hashish-arrestati-due-uomini/",
+   "data": "2026-12-18T13:26:29.000Z",
+   "fonte": "Luna Notizie",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "d3ef34f72c5c",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "APRILIA: Nascondevano 13 chili di hashish, due arresti",
+   "sottotitolo": "APRILIA – Nell’ambito dell’intensificazione dei servizi di controllo economico del territorio disposti dal Comando Provinciale di Latina,...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-nascondevano-13-chili-di-hashish-due-arresti/",
+   "data": "2026-12-18T13:23:20.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "7417771fbc52",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Aprilia, oltre 13 chili di hashish nascosti in un'idropulitrice e nei boiler: due arresti",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZmd2RUVhZmFnZ1ZPYnR4NDBSUkxPelBfUkdaWkcwYkdkU2g2bmljZE1vbTZxWXZueDRyYnlFZjlGWWZpVmIzZ0NTeURMMWtYa3VwRUZ0OGpGcVotWEtJblkxY1pXVWdhV21oQWZIUldhaUp0dUFCVG5oSDkwMFRjS1NrS2NiYkg2c1hWMktfSFhnV0JOb0dPUzRBeURqS3NHRmpwRkFJZjB6U0wwTktnWmpTODZVUHJfRDdmd3Q4dVJlWlNFdGh2WHllSzBGbXcyMG9aY0VKSkM?oc=5",
+   "data": "2026-12-18T13:00:00.000Z",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "215208007d90",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Aprilia – Tredici chili di hascisc nascosti in scaldabagni e idropulitrice, due arrets",
+   "sottotitolo": "Oltre tredici chili di hashish e sessanta grammi di cocaina nascosti all’interno di scatoloni ed elettrodomestici: si trovavano di un L'articolo Aprilia – Tredici chili di hascisc…",
+   "link": "https://www.teleuniverso.it/aprilia-tredici-chili-di-hascisc-nascosti-in-scaldabagni-e-idropulitrice-due-arrets/",
+   "data": "2026-12-18T12:25:20.000Z",
+   "fonte": "Teleuniverso",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "d7fc55316c55",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Aprilia, maxi sequestro di droga: oltre 13 chili di hashish nascosti tra pacchi postali e boiler",
+   "sottotitolo": "Operazione della Guardia di Finanza tra controlli stradali e perquisizioni domiciliari. Scoperti 133 panetti di hashish per 13,35 chilogrammi L'articolo Aprilia, maxi sequestro di…",
+   "link": "https://www.latinanews.eu/aprilia-maxi-sequestro-di-droga-oltre-13-chili-di-hashish-nascosti-tra-pacchi-postali-e-boiler/",
+   "data": "2026-12-18T12:00:00.000Z",
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "5d8c806387fa",
+   "storia": "aprilia-via-degli-oleandri-verso",
+   "titolo": "Aprilia, via degli Oleandri verso la riapertura: partiti i lavori di puntellamento della palazzina crollata.",
+   "sottotitolo": "Con il consolidamento dell’edificio crollato, ora, si punta a ripristinare al più presto il transito.",
+   "link": "https://www.studio93.it/aprilia-via-degli-oleandri-verso-la-riapertura-partiti-i-lavori-di-puntellamento-della-palazzina-crollata",
+   "data": "2026-12-18T11:51:17.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci"
+  },
+  {
+   "id": "3f46cd23c72b",
+   "storia": "convegno-gratuito-fibromialgia-ascolto-cura",
+   "titolo": "Convegno gratuito “Fibromialgia: ascolto, cura e movimento” a cura dell'Aisf Aprilia. Appuntamento a Sonnino.",
+   "sottotitolo": "L'evento è cura di Gabriella Lecce (Referente Pazienti AISF ODV Aprilia Lazio) con il patrocinio del Comune di Sonnino.",
+   "link": "https://www.studio93.it/convegno-gratuito-fibromialgia-ascolto-cura-e-movimento-a-cura-dellaisf-aprilia-appuntamento-a-sonnino",
+   "data": "2026-12-18T11:34:24.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi"
+  },
+  {
+   "id": "136b60ac18b3",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Blitz antidroga ad Aprilia: 13 chili di hashish nei boiler, due arresti",
+   "sottotitolo": "Droga nascosta nei pacchi e in casa: scatta il carcere per due.",
+   "link": "https://www.latinacorriere.it/blitz-antidroga-ad-aprilia-13-chili-di-hashish-nei-boiler-due-arresti/",
+   "data": "2026-12-18T11:23:18.000Z",
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "4aa8c83bbf56",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Hashish dentro gli elettrodomestici e nei pacchi postali: due arresti ad Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPbkFTT0s4ZmJib3l3NWxjempjVVdTTUN2cjhROG9wbGJPUmpEVnhxTUlDeFZQc3VBb0FPdVBlS0J5QUtxSXRZcDNqU2NSc1duV18zWGtpNVlvNmVjMnRrdUFUdlJOUmxGN1p0anpDajJ0akZ5VnlmdThGT1hNUzVuSW9vQ2pPQQ?oc=5",
+   "data": "2026-12-18T11:18:33.000Z",
+   "fonte": "Latina Quotidiano",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "3b336f15dab0",
+   "storia": "mercato-santo-stefano",
+   "titolo": "Niente bancarelle ad Aprilia a Santo Stefano: stop al mercato settimanale.",
+   "sottotitolo": "Per carenza di organico, niente banchi in Via Donato Bardi, Via Ugo La Malfa e Via Scarlatti.",
+   "link": "https://www.studio93.it/niente-bancarelle-ad-aprilia-a-santo-stefano-stop-al-mercato-settimanale",
+   "data": "2026-12-18T11:06:18.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "c55aad4b1e91",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Maxi retata antidroga ad Aprilia: in manette due spacciatori, sequestrati oltre 13 chili di hashish",
+   "sottotitolo": "Colpo delle Fiamme Gialle ai traffici sul territorio: scovati 133 panetti nascosti in elettrodomestici e plichi postali, sigilli a due auto e contanti Un carico di oltre tredici……",
+   "link": "https://lacittanews.it/maxi-retata-antidroga-ad-aprilia-manette-due-spacciatori/",
+   "data": "2026-12-18T10:59:55.000Z",
+   "fonte": "La Città News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "aef13a739792",
+   "storia": "mercato-santo-stefano",
+   "titolo": "APRILIA: A Santo Stefano salta il mercato settimanale",
+   "sottotitolo": "APRILIA – Salta il mercato settimanale a Santo Stefano. Lo comunica l’ente di piazza Roma. “Si...",
+   "link": "https://www.aprilianews.it/info/aprilia-a-santo-stefano-salta-il-mercato-settimanale/",
+   "data": "2026-12-18T10:50:01.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "355a5a59ad1d",
+   "storia": "sequestro-13-chili-finanza",
+   "titolo": "Aprilia, Hashish nascosto in pacchi postali e boiler, due arresti e oltre 13 chili di droga sequestrati",
+   "sottotitolo": "Oltre 13 chilogrammi di hashish e 60 grammi di cocaina sequestrati, due persone arrestate e veicoli sottoposti a sequestro. È il bilancio dell’operazione condotta dai finanzieri…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-hashish-nascosto-in-pacchi-postali-e-boiler-due-arresti-e-oltre-13-chili-di-droga-sequestrati/",
+   "data": "2026-12-18T10:48:58.000Z",
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "cronaca"
   }
  ]
 }

@@ -1,4 +1,4 @@
-// Prove del raggruppamento sul BANCO DI PROVA: 255 articoli veri dal 10 al 18/12/2026 con la storia giusta decisa a mano
+// Prove del raggruppamento sul BANCO DI PROVA: 311 articoli veri dal 10 al 19/12/2026 con la storia giusta decisa a mano
 // (fixture/raggruppa-banco-di-prova.json). Misura gli errori nelle due direzioni: fatti diversi uniti e stesso fatto spezzato.
 // Per vedere gli errori uno per uno: node strumenti/misura-raggruppamento.mjs
 import test from 'node:test';
@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { raggruppa } from '../src/raggruppa.mjs';
 import { misura } from '../src/misura-raggruppamento.mjs';
+import { impronteSalvate } from '../src/collegamenti.mjs';
 
 const ranking = JSON.parse(await readFile(new URL('../../dati/config/ranking.json', import.meta.url), 'utf8'));
 const banco = JSON.parse(await readFile(new URL('./fixture/raggruppa-banco-di-prova.json', import.meta.url), 'utf8'));
@@ -18,8 +19,10 @@ test('banco di prova: nessuna storia unisce fatti diversi', () => {
 
 // dal 18/12 i numeri tutti diversi nei titoli bloccano le unioni per soli "titoli simili" (13 chili della Finanza e 46enne
 // della Pontina): resta separato anche il pezzo statistico sull'arbitro Mariani ("18 vittorie in 28 incontri")
-test('banco di prova: al massimo 2 fatti spezzati (i 4 arresti ai Castelli e "il sistema di Demce"; le statistiche di Mariani)', () => {
-  const m = misura(raggruppa(banco.articoli, ranking), banco.articoli, banco.dubbi);
+// con il testo letto degli articoli (come fa il raccoglitore): senza testo la moglie aggredita a Campoverde resterebbe in 3 storie
+test('banco di prova: al massimo 2 fatti spezzati (i 4 arresti ai Castelli e "il sistema di Demce"; le statistiche di Mariani)', async () => {
+  const impronte = impronteSalvate(JSON.parse(await readFile(new URL('./fixture/raggruppa-banco-impronte.json', import.meta.url), 'utf8')).impronte);
+  const m = misura(raggruppa(banco.articoli, ranking, { impronte }), banco.articoli, banco.dubbi);
   assert.ok(m.fattiSpezzati.length <= 2, elenco(m));
   assert.ok(m.coppieMancate <= 14, `${m.coppieMancate} coppie mancanti`);
 });
