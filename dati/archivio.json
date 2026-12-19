@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "1d2aab31f590",
+   "titolo": "Scacchi e comunità: successo ad Aprilia Nord per i Tornei di Natale e il Memorial “Elio Troia”",
+   "sottotitolo": "Sport – Una giornata all’insegna del gioco, della socialità e del ricordo ha trasformato la sede del...",
+   "link": "https://www.aprilianews.it/sport/scacchi-e-comunita-successo-ad-aprilia-nord-per-i-tornei-di-natale-e-il-memorial-elio-troia/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261219_180600_Gmail-scaled.jpg",
+   "data": "2026-12-19T17:10:44.000Z",
+   "sezioniSito": [
+    "sport"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"tornei\" nel titolo, \"scacchi\" nel titolo, \"sport\" nel sottotitolo (21 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "98a8fd1e2621",
+   "titolo": "Aprilia, 23mila euro al personale comunale per il progetto CIE",
+   "sottotitolo": "Riconosciuto l'impegno dei dipendenti coinvolti nel piano per il passaggio dalle carte d’identità cartacee a quelle elettroniche L'articolo Aprilia, 23mila euro al personale…",
+   "link": "https://www.latinanews.eu/aprilia-23mila-euro-al-personale-comunale-per-il-progetto-cie/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/07/ComuneAprilia_PiazzaDeiBersaglieriNuova.jpg",
+   "data": "2026-12-19T17:02:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "cie"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"dipendenti\" nel sottotitolo (1 punti, nessuna parola forte)",
+   "immagineProvata": true
+  },
+  {
    "id": "d3bf85f2d0b7",
    "titolo": "PRENDE A BASTONATE DUE UOMINI, POI AGGREDISCE UN POLIZIOTTO: ARRESTATO 19ENNE AD APRILIA",
    "sottotitolo": "Prende a bastonate due uomini ad Aprilia, dopo si scaglia anche contro gli agenti di Polizia intervenuti: arrestato giovane di 19 anni È stato arrestato in flagranza di reato il…",
