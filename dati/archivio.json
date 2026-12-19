@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "fc0e686d1cb8",
+   "titolo": "Aprilia, bande musicali: un patrimonio di cultura, tradizione e unità",
+   "sottotitolo": "Un contributo economico alle due associazioni per l’attività svolta nel 2026. Un auspicio per la ripresa culturale e sociale della città. L'articolo Aprilia, bande musicali: un…",
+   "link": "https://www.latinanews.eu/aprilia-bande-musicali-un-patrimonio-di-cultura-tradizione-e-unita/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/Screenshot_20261219-073428_Facebook.jpg",
+   "data": "2026-12-19T19:03:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "bande",
+    "bersaglieri",
+    "contributo",
+    "cultura"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"musical\" nel titolo, \"musica\" nel titolo, \"cultura\" nel titolo, \"musical\" nel sottotitolo, \"musica\" nel sottotitolo, \"cultura\" nel sottotitolo, \"cultural\" nel sottotitolo (22 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "d643d223d58e",
    "titolo": "Aprilia, a Fossignano si benedice il presepe del quartiere",
    "sottotitolo": "Domenica 20 dicembre, alle 16, presso la sede Frangipane, Don Luis celebrerà il rito in un pomeriggio di tradizione e condivisione L'articolo Aprilia, a Fossignano si benedice il…",
@@ -56,7 +78,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"furto\" nel titolo, \"rubat\" nel titolo (12 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "98a8fd1e2621",
