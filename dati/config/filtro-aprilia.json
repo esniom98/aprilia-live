@@ -155,5 +155,32 @@
     "(lt)",
     "aprilia (lt)",
     "aprilia, lt"
-  ]
+  ],
+  "fuoriTema": {
+    "_aiuto": "Notizie senza legame con la città anche se arrivano da un giornale locale (19/12: 'Se Gesù nascesse oggi in Italia, avrebbe diritto all'assegno unico?' di Sfera Magazine, entrata solo perché il sito mette tutto sotto /aprilia/). Valgono SOLO se Aprilia o un suo quartiere NON è nel titolo né nel sottotitolo: le notizie che nominano la città restano sempre. 'temiGenerali': argomenti religiosi o generici (Gesù, Vangelo, Papa, oroscopo...): la notizia si scarta. 'portataNazionale': frasi che dicono che si parla di tutta l'Italia: la notizia si scarta solo se Aprilia sta soltanto nell'indirizzo dell'articolo. Una frase vale se una parola del testo inizia così; con '$' in fondo deve essere la parola intera ('papa$' non trova 'papavero'). Codice: raccoglitore/src/omonimie.mjs → fuoriTema.",
+    "temiGenerali": [
+      "gesu$",
+      "gesu cristo",
+      "vangelo",
+      "papa$",
+      "pontefice",
+      "vaticano",
+      "santo del giorno",
+      "liturgia",
+      "omelia",
+      "oroscopo",
+      "segno zodiacale",
+      "segni zodiacali"
+    ],
+    "portataNazionale": [
+      "in italia$",
+      "gli italiani$",
+      "agli italiani$",
+      "degli italiani$",
+      "per gli italiani$",
+      "in tutta italia",
+      "tutta la penisola",
+      "nel nostro paese"
+    ]
+  }
 }

@@ -56,6 +56,29 @@ export function eAprilia(notizia, filtro, modo = 'provincia') {
   return true;
 }
 
+// Una frase vale se una parola del testo inizia così; con '$' in fondo deve essere la parola intera.
+const haFrase = (testo, lista) => lista.some((p) => {
+  const intera = p.endsWith('$');
+  const f = normalizza(intera ? p.slice(0, -1) : p);
+  return f && testo.includes(intera ? ` ${f} ` : ` ${f}`);
+});
+
+/**
+ * Notizia senza legame con la città, anche se arriva da un giornale locale (19/12: "Se Gesù nascesse oggi in Italia,
+ * avrebbe diritto all'assegno unico?" di Sfera Magazine, che mette tutti gli articoli sotto /aprilia/).
+ * Vale solo se Aprilia (o un suo quartiere) NON è nel titolo né nel sottotitolo ('dove' di luogoPrincipale):
+ *  - argomenti religiosi o generici (filtro.fuoriTema.temiGenerali): scartata;
+ *  - frasi da notizia nazionale, "in Italia", "gli italiani" (filtro.fuoriTema.portataNazionale): scartata solo se
+ *    Aprilia sta soltanto nell'indirizzo dell'articolo.
+ */
+export function fuoriTema(articolo, filtro, dove) {
+  if (dove === 'titolo' || dove === 'sottotitolo') return false;
+  const cfg = filtro.fuoriTema ?? {};
+  const testo = ` ${normalizza(`${articolo.titolo ?? ''} ${articolo.sottotitolo ?? ''}`)} `;
+  if (haFrase(testo, cfg.temiGenerali ?? [])) return true;
+  return dove === 'indirizzo' && haFrase(testo, cfg.portataNazionale ?? []);
+}
+
 /**
  * Una notizia entra solo se il luogo principale è la città di Aprilia.
  *  - ambito "aprilia" (giornali dedicati alla città): basta che non sia moto/omonimia né chiaramente di un altro comune
@@ -72,8 +95,9 @@ export function ammessa(articolo, ambito, filtro, luogoCfg, luogoPrincipale) {
     const cittaNelTitolo = /\b(ad|a|di|in|comune di|sindaco di|citta di)\s+aprilia\b/.test(titolo) || /^ aprilia /.test(titolo);
     if (motoNelTitolo || !cittaNelTitolo) return false;
   }
-  const { luogo } = luogoPrincipale(articolo, luogoCfg);
+  const { luogo, dove } = luogoPrincipale(articolo, luogoCfg);
   if (luogo === 'altro') return false;
+  if (fuoriTema(articolo, filtro, dove)) return false;
   if (ambito === 'aprilia') return true;
   return luogo === 'aprilia';
 }

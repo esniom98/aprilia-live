@@ -423,3 +423,24 @@ test('panchina rossa contro la violenza: iniziativa, non la massima importanza',
   assert.ok(!m('Violenza sulle donne, ad Aprilia una panchina rossa nel parco Carroceto').includes('violenza'));
   assert.ok(m('Aprilia, violenza sulla compagna: arrestato').includes('violenza'));
 });
+
+test('filtro luogo: temi religiosi o nazionali senza legame con Aprilia NON entrano (caso Sfera Magazine 19/12)', () => {
+  const sfera = 'https://www.sferamagazine.it/aprilia/sociale/se-gesu-nascesse-oggi-in-italia-avrebbe-diritto-allassegno-unico/';
+  const gesu = caso('Se Gesù nascesse oggi in Italia, avrebbe diritto all’assegno unico?', 'Le regole per genitori non sposati e cittadini stranieri spiegate con un esempio natalizio', sfera);
+  assert.equal(entra(gesu), false);
+  assert.equal(entra(gesu, 'aprilia'), false);
+  // solo "in Italia" con Aprilia nell'indirizzo: fuori
+  assert.equal(entra(caso('Assegno unico, cosa cambia in Italia dal 2027', '', 'https://www.sferamagazine.it/aprilia/sociale/assegno-unico')), false);
+  // un tema religioso su un giornale della città, senza Aprilia nel titolo: fuori
+  assert.equal(entra(caso('Il Vangelo della domenica', 'Il commento alle letture'), 'aprilia'), false);
+  // "papa$" è la parola intera: "papavero" non conta
+  assert.equal(entra(caso('Il papavero rosso torna nei campi di Campoverde')), true);
+  // con Aprilia o un quartiere nel titolo o nel sottotitolo restano sempre
+  assert.equal(entra(caso('Aprilia, il presepe vivente racconta la nascita di Gesù')), true);
+  assert.equal(entra(caso('Presepe vivente con Gesù bambino', 'In piazza a Campoverde la rappresentazione', sfera)), true);
+  assert.equal(entra(caso('La Gramsci di Aprilia tra le migliori scuole in Italia')), true);
+  // notizie locali di Sfera con Aprilia solo nell'indirizzo restano
+  assert.equal(entra(caso('L’I.C. “Antonio Gramsci” apre le porte della nuova sede di Piazza dei Bersaglieri', 'Gli Open Day dal 16 al 18 dicembre', 'https://www.sferamagazine.it/aprilia/la-scuola-gramsci-apre-le-porte/')), true);
+  // "prima in Italia" senza Aprilia nell'indirizzo: la regola nazionale non vale (decide il resto del filtro)
+  assert.equal(entra(caso('Parità di genere nella PA: la Asl prima in Italia'), 'aprilia'), true);
+});
