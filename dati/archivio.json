@@ -1,6 +1,47 @@
 {
  "articoli": [
   {
+   "id": "534459a1d96a",
+   "titolo": "Aprilia, sei nuovi varchi per potenziare la videosorveglianza",
+   "sottotitolo": "L'intervento finanziato attraverso risorse del Fondo destinato al potenziamento delle iniziative in materia di sicurezza urbana L'articolo Aprilia, sei nuovi varchi per potenziare…",
+   "link": "https://www.latinanews.eu/aprilia-sei-nuovi-varchi-per-potenziare-la-videosorveglianza/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2024/10/videosorveglianza-e1730204558566.jpg",
+   "data": "2026-12-19T14:01:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "fondo",
+    "lettura",
+    "sicurezza",
+    "targhe",
+    "varchi",
+    "videosorveglianza"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineProvata": true
+  },
+  {
+   "id": "221fe895dc35",
+   "titolo": "Meteo Aprilia, 20 dicembre 2026: domenica di pioggia e venti meridionali",
+   "sottotitolo": "Aprilia, 20 dicembre 2026: cielo coperto e pioggia in diverse fasce della giornata. Ecco quando sono previsti i fenomeni più consistenti.",
+   "link": "https://www.studio93.it/meteo-aprilia-20-dicembre-2026-domenica-di-pioggia-e-venti-meridionali",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/0UaG0Dby81Xd4jqHlJNp99HnnFIMei1jVz7mszCL.jpg",
+   "data": "2026-12-19T14:00:07.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "6949de665602",
    "titolo": "Aprilia - Furto al Banco Alimentare: “Portati via i pacchi per i poveri e le offerte”",
    "sottotitolo": "A pochi giorni dal Natale, i ladri hanno preso di mira le persone fragili e chi si adopera per aiutare gli altri",
