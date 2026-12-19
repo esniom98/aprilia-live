@@ -1,9 +1,26 @@
 {
  "articoli": [
   {
+   "id": "182c09c0ddfa",
+   "titolo": "APRILIA: FURTO AL BANCO ALIMENTARE, DANNI PER MIGLIAIA DI EURO",
+   "sottotitolo": "APRILIA – Brutta sorpresa per dipendenti e volontari del Banco Alimentare di Aprilia l’associazione che si...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-furto-al-banco-alimentare-danni-per-migliaia-di-euro/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261219-WA0012.jpg",
+   "data": "2026-12-19T11:14:03.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"furto\" nel titolo, \"dipendenti\" nel sottotitolo (13 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "f2689e21ee27",
    "titolo": "Aprilia, questa sera la XXV Edizione di “Candlelight”",
-   "sottotitolo": "Aprilia, questa sera la XXV Edizione di “Candlelight”: il concerto a lume di candela dei Liberi Cantores nella Chiesa di San Michele Arcangelo Tutto pronto ad Aprilia per uno…",
+   "sottotitolo": "il concerto a lume di candela dei Liberi Cantores nella Chiesa di San Michele Arcangelo Tutto pronto ad Aprilia per uno…",
    "link": "https://www.sferamagazine.it/aprilia/eventi/aprilia-questa-sera-la-xxv-edizione-di-candlelight/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/concertoCandlelight2023_1-150x150.jpg",
    "data": "2026-12-19T11:00:48.000Z",
