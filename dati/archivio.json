@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "f2689e21ee27",
+   "titolo": "Aprilia, questa sera la XXV Edizione di “Candlelight”",
+   "sottotitolo": "Aprilia, questa sera la XXV Edizione di “Candlelight”: il concerto a lume di candela dei Liberi Cantores nella Chiesa di San Michele Arcangelo Tutto pronto ad Aprilia per uno…",
+   "link": "https://www.sferamagazine.it/aprilia/eventi/aprilia-questa-sera-la-xxv-edizione-di-candlelight/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/concertoCandlelight2023_1-150x150.jpg",
+   "data": "2026-12-19T11:00:48.000Z",
+   "sezioniSito": [
+    "eventi",
+    "aprilia",
+    "candlelight",
+    "coro",
+    "liberi cantores",
+    "natale"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"concert\" nel sottotitolo (15 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "f596a7c84408",
    "titolo": "Parco canile, il PD Aprilia chiede un incontro urgente",
    "sottotitolo": "Parco canile ad Aprilia, scade il 25 dicembre il bando regionale: il PD chiede un confronto urgente tra Comune e associazioni Il Partito Democratico di Aprilia chiede alla…",
