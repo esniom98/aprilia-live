@@ -9,6 +9,7 @@
 //  - COLLEGAMENTO SICURO (si uniscono da sole): testo molto simile E almeno 'ancoreSicure' ancore, di cui almeno un nome;
 //  - CASO DUBBIO: testo abbastanza simile e almeno un'ancora. Lo decide il giudice (Claude, src/giudice.mjs), se c'è;
 //    senza giudice resta separato (meglio una notizia doppia che due notizie diverse unite).
+//  - TESTO MOLTO SIMILE (dal 19/12): somiglianza almeno 'sogliaTestoSolo' con il testo vero letto di tutte e due le storie: si uniscono anche senza ancore (cronaca senza nomi, es. violenza in famiglia).
 // I blocchi di sempre (età diverse, date diverse, nomi in conflitto) valgono anche qui, controllati su tutta la storia.
 import { normalizza, parole } from './testo.mjs';
 
@@ -17,6 +18,8 @@ export const VALORI_COLLEGAMENTI = {
   ore: 48,
   sogliaSicura: 0.3,
   ancoreSicure: 3,
+  sogliaTestoSolo: 0.4,
+  paroleTestoLetto: 60,
   sogliaDubbio: 0.12,
   ancoreDubbio: 1,
   massimoStorieAncora: 2,
@@ -100,7 +103,9 @@ export function schede(storie, impronte, regole = {}) {
     a: Math.max(...arts.map((a) => Date.parse(a.data))),
     parole: new Set(arts.flatMap((a) => [...paroleDi(tutte.get(a))])),
     ancore: new Set(arts.flatMap((a) => [...ancoreDi(tutte.get(a), dizionario, extra)])),
-    categorie: new Set(arts.map((a) => a.categoria).filter(Boolean))
+    categorie: new Set(arts.map((a) => a.categoria).filter(Boolean)),
+    // la storia ha almeno un articolo di cui si è letto il testo vero (non solo titolo e sottotitolo)
+    letta: arts.some((a) => (impronte.get(a.id)?.minuscole?.length ?? 0) >= C.paroleTestoLetto)
   }));
   // rarità calcolata sulle STORIE (una notizia ripresa da 10 giornali conta una volta)
   const df = new Map(), dfAncore = new Map();
@@ -121,13 +126,18 @@ export function confronta(x, y, { peso, dfAncore, C }) {
   for (const w of piccolo.parole) if (grande.parole.has(w)) comune += peso(w);
   const somiglianza = comune / (x.norma * y.norma);
   const ancore = [...x.ancore].filter((w) => y.ancore.has(w) && (dfAncore.get(w) ?? 0) <= C.massimoStorieAncora);
-  return { somiglianza, ancore };
+  return { somiglianza, ancore, lette: Boolean(x.letta && y.letta) };
 }
 
-/** Che cosa fare con due storie: 'unisci', 'dubbio' o null. */
-export function verdetto({ somiglianza, ancore }, C) {
+/** Che cosa fare con due storie: 'unisci', 'testo' (unisci, solo per il testo molto simile), 'dubbio' o null. */
+export function verdetto({ somiglianza, ancore, lette = false }, C) {
   const nomi = ancore.filter((w) => !w.startsWith('#'));
   if (somiglianza >= C.sogliaSicura && ancore.length >= C.ancoreSicure && nomi.length >= 1) return 'unisci';
+  // Notizie di cronaca senza nomi (violenza in famiglia, incidenti): non ci sono ancore, ma il testo racconta le stesse cose
+  // (stessi dettagli rari). Serve un testo MOLTO simile; restano i blocchi (età, date, numeri tutti diversi, nomi in conflitto).
+  // Solo se di tutte e due le storie si è letto il testo vero: con titolo e sottotitolo le parole di servizio
+  // ("i biancocelesti vincono 2 a 1 in casa...") fanno sembrare uguali due partite diverse.
+  if (C.sogliaTestoSolo > 0 && lette && somiglianza >= C.sogliaTestoSolo) return 'testo';
   if (somiglianza >= C.sogliaDubbio && ancore.length >= C.ancoreDubbio) return 'dubbio';
   return null;
 }

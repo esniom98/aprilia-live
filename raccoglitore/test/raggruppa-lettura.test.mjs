@@ -168,3 +168,27 @@ test('giudice: la domanda contiene titoli, sottotitoli e testo; la chiave non di
   assert.match(d, /NOTIZIA 1[\s\S]*Sirleo[\s\S]*NOTIZIA 2[\s\S]*Multiservizi/);
   assert.equal(chiaveCoppia(a, b), chiaveCoppia(b, a));
 });
+
+// ---- Caso vero del 19/12 (Simone: "la notizia 1, 4 e 5 della cronaca sono della stessa vicenda") ----
+// Una donna di Campoverde chiama il 112 senza parlare, i Carabinieri arrivano e assistono all'aggressione del marito (47enne):
+// divieto di avvicinamento e braccialetto. Tre storie separate: Studio 93 (telefonata muta), LatinaToday + LatinaNews (112 in
+// silenzio), 6 giornali (divieto di avvicinamento). Nessun nome di persona (si tace), titoli con parole tutte diverse:
+// le uniscono solo il testo letto e la regola "112 non è una quantità".
+test('caso vero del 19/12: la moglie aggredita a Campoverde (telefonata muta, 112 in silenzio, divieto) è una storia sola', () => {
+  const storie = raggruppa(banco.articoli, ranking, { impronte });
+  const dove = storie.map((s) => s.articoli.map((a) => a.id));
+  const id = (pezzo) => banco.articoli.find((a) => a.titolo.includes(pezzo)).id;
+  const storia = (pezzo) => dove.findIndex((ids) => ids.includes(id(pezzo)));
+  assert.equal(storia('una telefonata muta ai Carabinieri'), storia('AGGREDISCE LA MOGLIE'));
+  assert.equal(storia('lei chiama il 112 in silenzio'), storia('AGGREDISCE LA MOGLIE'));
+  assert.equal(storia('chiama in centrale senza parlare'), storia('AGGREDISCE LA MOGLIE'));
+  // e non si porta dietro altre notizie: la storia ha solo i 9 articoli della vicenda
+  assert.equal(dove[storia('AGGREDISCE LA MOGLIE')].length, 9);
+});
+
+test('testo molto simile ma letto solo in parte: senza il testo vero due storie non si uniscono', () => {
+  const senza = raggruppa(banco.articoli, ranking);
+  const id = (pezzo) => banco.articoli.find((a) => a.titolo.includes(pezzo)).id;
+  const insieme = (x, y) => senza.some((s) => s.articoli.some((a) => a.id === id(x)) && s.articoli.some((a) => a.id === id(y)));
+  assert.ok(!insieme('una telefonata muta ai Carabinieri', 'AGGREDISCE LA MOGLIE'));
+});

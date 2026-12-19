@@ -46,9 +46,11 @@ export function uniformaNumeri(testo = '') {
 const eta = (t) => new Set([...uniformaNumeri(t).matchAll(/\b(\d{1,3})enne\b/g)].map((m) => m[1]));
 // numeri dei titoli ("107", "24", "8mila", "46enne"); non contano anni (2026) e date ("15 dicembre")
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+// "112" e gli altri numeri di emergenza non sono quantità: "chiama il 112" (LatinaToday) e "47enne" (Mondoreale) sono lo stesso fatto
+const EMERGENZA = /^(112|113|115|117|118|1515|1522|1530)$/;
 const numeri = (t) => {
   const p = uniformaNumeri(t).split(' ');
-  return p.filter((w, i) => /\d/.test(w) && !/^(19|20)\d\d$/.test(w) && !MESI.includes(p[i + 1]));
+  return p.filter((w, i) => /\d/.test(w) && !/^(19|20)\d\d$/.test(w) && !EMERGENZA.test(w) && !MESI.includes(p[i + 1]));
 };
 // date nei titoli: "15 dicembre", "1° gennaio" → "15-12". Due titoli con date tutte diverse parlano di giorni diversi
 // (es. "Meteo Aprilia, 15 dicembre" e "Meteo Aprilia, 16 dicembre").
@@ -405,7 +407,7 @@ function unisciPerLettura(storie, R, impronte, { giudizi = new Map(), dubbi = nu
       const v = verdetto(c, C);
       if (!v) continue;
       const stessaCategoria = [...x.categorie].some((k) => y.categorie.has(k));
-      let unire = v === 'unisci' && stessaCategoria;
+      let unire = (v === 'unisci' || v === 'testo') && stessaCategoria;
       if (!unire) {
         const ra = rappresentante(x.arts, impronte), rb = rappresentante(y.arts, impronte);
         const chiave = chiaveCoppia(ra, rb);
@@ -416,14 +418,15 @@ function unisciPerLettura(storie, R, impronte, { giudizi = new Map(), dubbi = nu
           dubbi.push({ chiave, a: ra._originale ?? ra, b: rb._originale ?? rb, somiglianza: +c.somiglianza.toFixed(3), ancore: c.ancore });
         }
       }
-      if (unire) candidate.push([c.somiglianza, radici[i], radici[j]]);
+      if (unire) candidate.push([c.somiglianza, radici[i], radici[j], v === 'testo']);
     }
     candidate.sort((p, q) => q[0] - p[0] || p[1] - q[1] || p[2] - q[2]);
     let unite = 0;
     const toccate = new Set();
-    for (const [, p, q] of candidate) {
+    for (const [, p, q, soloTesto] of candidate) {
       if (toccate.has(p) || toccate.has(q) || storie.radice(p) === storie.radice(q)) continue;
-      if (storie.unisci(p, q, 0, { conLegati: true, conTesto: true })) { unite++; toccate.add(p); toccate.add(q); }
+      // con il solo testo simile (senza nomi né numeri in comune) contano anche i numeri tutti diversi (13 chili contro 46enne)
+      if (storie.unisci(p, q, 0, { conLegati: true, conTesto: true, conNumeri: soloTesto })) { unite++; toccate.add(p); toccate.add(q); }
     }
     if (!unite) return;
   }
