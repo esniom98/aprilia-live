@@ -20,7 +20,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"musical\" nel titolo, \"musica\" nel titolo, \"cultura\" nel titolo, \"musical\" nel sottotitolo, \"musica\" nel sottotitolo, \"cultura\" nel sottotitolo, \"cultural\" nel sottotitolo (22 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d643d223d58e",
