@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "433617256da3",
+   "titolo": "“TRAGEDIA SFIORATA, CAMION ESCE FUORI STRADA E RESTA IN BILICO”, LA DENUNCIA DEL COMITATO DI VIA SCRIVIA",
+   "sottotitolo": "Aprilia, Via Scrivia: “Tragedia sfiorata, camion carico esce fuori strada e resta in bilico sulla scarpata”. Il Comitato dei residenti: «Istituzioni assenti nonostante le nostre…",
+   "link": "https://latinatu.it/tragedia-sfiorata-camion-esce-fuori-strada-e-resta-in-bilico-la-denuncia-del-comitato-di-via-scrivia/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/f177dfcd-4a5e-4ea2-8d0e-30a944b3d882-1024x576.jpg",
+   "data": "2026-12-19T04:54:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#viabilità"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"denunc\" nel titolo (5 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "60dd4df0301b",
    "titolo": "Aprilia, camion sprofonda in via Scrivia: la strada cede sotto il peso dei mezzi diretti alla nuova discarica",
    "sottotitolo": "Un camion è uscito fuori strada nel pomeriggio di oggi, intorno alle ore 16, in via Scrivia, nelle campagne di Aprilia, lungo la strada che conduce al sito dove è in costruzione…",
@@ -286,9 +305,9 @@
    ],
    "fonte": "Studio 93",
    "fonteId": "studio93",
-   "categoria": "ambiente",
+   "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, camion sprofonda in via Scrivia: la strada cede sot\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"“TRAGEDIA SFIORATA, CAMION ESCE FUORI STRADA E RESTA IN BILI\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
    "immagineVerificata": true
   },
   {
