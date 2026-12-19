@@ -15,7 +15,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Aprilia, via Scrivia: camion in bilico sulla scarpata, trage\"; indizi deboli: \"alberi\" nel titolo (2 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "7b7ff94b79bc",
@@ -349,6 +349,23 @@
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"concert\" nel titolo, \"natalizi\" nel titolo, \"concert\" nel sottotitolo, \"natale\" nel sottotitolo, \"natalizi\" nel sottotitolo (25 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
+  },
+  {
+   "id": "028d705afeba",
+   "titolo": "Virtus Basket Aprilia - Basket Itri: risultati e pronostici",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOcV9CTUVOcFZ4M0tGLWV6cThIdW8tMmN4TEV5YnZIR2diSXczdm9naWo0c1g3WG1PVy1zS2lJY2FwanA4Y2hEZG43MlA0TVU1amdCc1NhSEF2bVhNeXBXSTJnS1dDWEFxOGR1bkJNYWJkX3lzZGJNamN3cmhoSDB2dEstV2F1T3pBTnJhMFpzZ2NuWXM?oc=5",
+   "immagine": null,
+   "data": "2026-12-19T10:22:50.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Sofascore",
+   "fonteUrl": "https://www.sofascore.com",
+   "fonte": "Sofascore",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"basket\" nel titolo (6 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "9b89fd2f3d9f",
