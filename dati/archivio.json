@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "d643d223d58e",
+   "titolo": "Aprilia, a Fossignano si benedice il presepe del quartiere",
+   "sottotitolo": "Domenica 20 dicembre, alle 16, presso la sede Frangipane, Don Luis celebrerà il rito in un pomeriggio di tradizione e condivisione L'articolo Aprilia, a Fossignano si benedice il…",
+   "link": "https://www.latinanews.eu/aprilia-a-fossignano-si-benedice-il-presepe-del-quartiere/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-19-at-10.36.43-e1797683483261.jpeg",
+   "data": "2026-12-19T18:02:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "don",
+    "fossignano",
+    "presepe"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"presepe\" nel titolo (8 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "1d2aab31f590",
    "titolo": "Scacchi e comunità: successo ad Aprilia Nord per i Tornei di Natale e il Memorial “Elio Troia”",
    "sottotitolo": "Sport – Una giornata all’insegna del gioco, della socialità e del ricordo ha trasformato la sede del...",
@@ -965,7 +986,7 @@
    "fonteId": "googlenews",
    "categoria": "eventi",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Il Comitato di Quartiere Fossignano invita la cittadinanza a\"; indizi deboli: \"presepe\" nel titolo (2 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, a Fossignano si benedice il presepe del quartiere\"; indizi deboli: \"presepe\" nel titolo (2 punti)",
    "originaleTentativi": 3
   },
   {
