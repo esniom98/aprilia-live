@@ -3,7 +3,7 @@
   {
    "id": "ac702b683d01",
    "titolo": "Furto al magazzino del Banco Alimentare ad Aprilia",
-   "sottotitolo": "Furto al magazzino del Banco Alimentare ad Aprilia: rubate diverse migliaia di euro e generi alimentari destinati ai bisognosi, parte la raccolta fondi Brutta sorpresa per…",
+   "sottotitolo": "rubate diverse migliaia di euro e generi alimentari destinati ai bisognosi, parte la raccolta fondi Brutta sorpresa per…",
    "link": "https://www.sferamagazine.it/aprilia/furto-al-magazzino-del-banco-alimentare-ad-aprilia/",
    "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-19-at-12.02.41-150x150.jpeg",
    "data": "2026-12-19T13:00:10.000Z",
@@ -16,7 +16,7 @@
    "fonteId": "sferamagazine",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"furto\" nel titolo, \"furto\" nel sottotitolo, \"rubat\" nel sottotitolo (12 punti)",
+   "categoriaMotivo": "\"furto\" nel titolo, \"rubat\" nel sottotitolo (9 punti)",
    "immagineVerificata": true
   },
   {
@@ -34,7 +34,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"polizia\" nel titolo, \"arrest\" nel titolo (12 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "f96680628553",
