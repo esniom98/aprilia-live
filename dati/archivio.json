@@ -37,7 +37,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"concert\" nel titolo, \"natalizi\" nel titolo, \"concert\" nel sottotitolo, \"natale\" nel sottotitolo, \"natalizi\" nel sottotitolo (25 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "9b89fd2f3d9f",
@@ -61,7 +62,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "parte della sezione \"spettacoli e cultura\", \"romanzo\" nel titolo, \"artisti\" nel sottotitolo, \"storia\" nel sottotitolo, \"presentazione\" nel sottotitolo (13 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "b5ea42191145",
@@ -83,7 +85,8 @@
    "categoria": "ambiente",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"differenziata\" nel titolo, \"differenziata\" nel sottotitolo (15 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "77e947a8d7b6",
