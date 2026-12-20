@@ -21,7 +21,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"pd\" nel titolo, \"acqua pubblica\" nel titolo, \"pd\" nel sottotitolo, \"acqua pubblica\" nel sottotitolo (18 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d75ddfa4a3b7",
@@ -655,6 +656,23 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"concert\" nel sottotitolo (15 punti)",
    "immagineVerificata": true
+  },
+  {
+   "id": "906dab4d860c",
+   "titolo": "Scheda squadra Akkademy Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMUNfRm1xdl9OWThMc25BUVB4UzVTZHFEeVpYZWR0TDl0NTNLU29TbGRmM2FWbUlyOWUtMll0UXRxLUFQV3V4WElTNmNmZGRSNmFJM3hDakJIckhiZnp6SUJzcHZXcTNzVGlCWW5La1JXR0N2ZXBFQW9HZjlNX3pCWFhSNVBTQ0dDZkMwQnlLaVByc2cyQ2hB?oc=5",
+   "immagine": null,
+   "data": "2026-12-19T10:48:50.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Tuttocampo",
+   "fonteUrl": "https://www.tuttocampo.it",
+   "fonte": "Tuttocampo",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"squadra\" nel titolo (2 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "f596a7c84408",
