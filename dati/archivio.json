@@ -1,6 +1,40 @@
 {
  "articoli": [
   {
+   "id": "4bb5a8b7530f",
+   "titolo": "OFFICINA DEM, ad Aprilia prima tappa della Scuola di Alta Formazione Politica e Amministrativa",
+   "sottotitolo": "Aprilia – Restituire alla formazione politica un ruolo centrale nella costruzione della futura classe dirigente e...",
+   "link": "https://www.aprilianews.it/politica/officina-dem-ad-aprilia-prima-tappa-della-scuola-di-alta-formazione-politica-e-amministrativa/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/63c9f416-cffc-4017-8e71-1d238870adb4.jpeg",
+   "data": "2026-12-20T16:20:44.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "8d392c860d51",
+   "titolo": "Candlelight, i liberi cantores protagonisti di una grande festa di musica, teatro e condivisione",
+   "sottotitolo": "CANDLELIGHT, XXV EDIZIONE: I LIBERI CANTORES PROTAGONISTI DI UNA GRANDE FESTA DI MUSICA, TEATRO E CONDIVISIONE. ...",
+   "link": "https://www.aprilianews.it/eventi/candlelight-i-liberi-cantores-protagonisti-di-una-grande-festa-di-musica-teatro-e-condivisione/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/gruppo.jpeg",
+   "data": "2026-12-20T16:12:18.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"festa\" nel titolo, \"musica\" nel titolo, \"teatro\" nel titolo, \"festa\" nel sottotitolo, \"musica\" nel sottotitolo, \"teatro\" nel sottotitolo (21 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "42668588473e",
    "titolo": "Acqua pubblica: ad Aprilia il PD rilancia il ruolo dei Comuni",
    "sottotitolo": "Confronto tra amministratori ed esponenti dem sulla rete idrica e il futuro di Acqualatina. Zingaretti propone un nuovo appuntamento L'articolo Acqua pubblica: ad Aprilia il PD…",
