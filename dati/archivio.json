@@ -1,6 +1,30 @@
 {
  "articoli": [
   {
+   "id": "cb99ebd91fb7",
+   "titolo": "Doppio furto ad Aprilia, IV: «Ora una grande mobilitazione»",
+   "sottotitolo": "Dopo gli episodi ai danni della CB Rondine e del Banco Alimentare, Giovannini e Tiddei invitano cittadini, imprese e istituzioni a donare L'articolo Doppio furto ad Aprilia, IV:…",
+   "link": "https://www.latinanews.eu/doppio-furto-ad-aprilia-iv-ora-una-grande-mobilitazione/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-20-at-12.20.33.jpeg",
+   "data": "2026-12-20T19:02:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "alimentare",
+    "aprilia",
+    "banco",
+    "cb",
+    "donazioni",
+    "giovannini",
+    "rondine"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"furto\" nel titolo, \"furto\" nel sottotitolo, \"imprese\" nel sottotitolo (13 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "e7e48177b27d",
    "titolo": "OFFICINA DEM AD APRILIA: “SUCCESSO PER LA PRIMA TAPPA DELLA SCUOLA DI ALTA FORMAZIONE”",
    "sottotitolo": "Successo ad Aprilia per la prima tappa della Scuola di Alta Formazione Politica e AmministrativaCoordinata da Federico Ogbonna, l’iniziativa dei Giovani Democratici della…",
@@ -17,7 +41,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"scuola\" nel titolo, \"scuola\" nel sottotitolo, \"iniziativa\" nel sottotitolo (10 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "3d342bf113bc",
