@@ -1,6 +1,33 @@
 {
  "articoli": [
   {
+   "id": "94b362464fc5",
+   "titolo": "Aprilia, furto al Banco Alimentare e alla Protezione Civile: il Comitato Rete Terzo Settore lancia un appello alla solidarietà",
+   "sottotitolo": "APRILIA – Furto al Banco Alimentare e alla Protezione Civile CB Rondine, il Comitato Rete di Aprilia esprime solidarietà alle due organizzazioni di volontariato colpite e invita…",
+   "link": "https://www.laspunta.it/latina/aprilia/furto-banco-alimentare-aprilia-raccolta-fondi/",
+   "immagine": "https://www.laspunta.it/wp-content/uploads/2025/11/scuot-colletta-alimentare-1024x576.jpeg",
+   "data": "2026-12-20T06:17:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "banco alimentare aprilia",
+    "banco alimentare lazio",
+    "comitato rete aprilia",
+    "culturaprilia",
+    "furto banco alimentare",
+    "protezione civile cb rondine",
+    "raccolta fondi",
+    "solidarietà",
+    "volontariato"
+   ],
+   "fonte": "La Spunta",
+   "fonteId": "laspunta",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo, \"furto\" nel sottotitolo (9 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "1d32f0c30def",
    "titolo": "Aprilia, hashish nascosto nei pacchi postali: sequestrati oltre 13 chili, due arresti",
    "sottotitolo": "La Guardia di Finanza ha sequestrato ad Aprilia oltre 13 chilogrammi di hashish e 60 grammi di cocaina. Due uomini sono stati arrestati con l’accusa di detenzione ai fini di…",
