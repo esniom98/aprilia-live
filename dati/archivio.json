@@ -22,7 +22,8 @@
    "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"imu\" nel titolo, \"imu\" nel sottotitolo (9 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "4bb5a8b7530f",
