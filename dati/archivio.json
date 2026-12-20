@@ -1,6 +1,29 @@
 {
  "articoli": [
   {
+   "id": "4525e1a1927f",
+   "titolo": "Aprilia, doppio furto ai volontari stessa notte, la condanna di Tiligna",
+   "sottotitolo": "Nel mirino dei ladri sono finite l’Associazione CB Rondine e il Banco Alimentare, situati in due capannoni adiacenti L'articolo Aprilia, doppio furto ai volontari stessa notte, la…",
+   "link": "https://www.latinanews.eu/aprilia-doppio-furto-ai-volontari-stessa-notte-la-condanna-di-tiligna/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-20-at-11.12.29.jpeg",
+   "data": "2026-12-20T13:13:00.000Z",
+   "sezioniSito": [
+    "politica",
+    "alimentare",
+    "aprilia",
+    "banco",
+    "cb",
+    "rondine",
+    "tiligna"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo, \"furto\" nel sottotitolo, \"ladri\" nel sottotitolo (12 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "256771b7b5a3",
    "titolo": "Aprilia, concerti di Natale della “Matteotti”: doppio appuntamento questo lunedì 21 dicembre.",
    "sottotitolo": "Dopo il successo di “Natale che ci unisce” e dell’evento a Fossignano, le iniziative natalizie dell’istituto proseguono.",
