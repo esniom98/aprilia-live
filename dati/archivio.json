@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "d75ddfa4a3b7",
+   "titolo": "Meteo Aprilia, 21 dicembre 2026: piogge e temperature in calo",
+   "sottotitolo": "Ad Aprilia il 21 dicembre 2026 sarà una giornata umida e variabile: ecco quando la pioggia potrebbe essere più presente.",
+   "link": "https://www.studio93.it/meteo-aprilia-21-dicembre-2026-piogge-e-temperature-in-calo",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/ZqwFb9mzbHw3tizHJAqlAFojCglRa4ZViYbi63V8.jpg",
+   "data": "2026-12-20T14:00:08.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "4525e1a1927f",
    "titolo": "Aprilia, doppio furto ai volontari stessa notte, la condanna di Tiligna",
    "sottotitolo": "Nel mirino dei ladri sono finite l’Associazione CB Rondine e il Banco Alimentare, situati in due capannoni adiacenti L'articolo Aprilia, doppio furto ai volontari stessa notte, la…",
