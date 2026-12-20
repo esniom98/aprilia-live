@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "38aec2dbd213",
+   "titolo": "Mamasharks vincono torneo di Natale Catch’n Serve",
+   "sottotitolo": "Sport – Si chiude nel migliore dei modi l’anno sportivo delle Mamasharks di Pianeta Volley Aprilia,...",
+   "link": "https://www.aprilianews.it/sport/mamasharks-vincono-torneo-di-natale-catchn-serve/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Torneo-Christmas-di-Catchn-Serve-Ball.jpeg",
+   "data": "2026-12-20T08:38:38.000Z",
+   "sezioniSito": [
+    "sport"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"torneo\" nel titolo, \"volley\" nel sottotitolo, \"sport\" nel sottotitolo, \"sportiv\" nel sottotitolo (23 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "94b362464fc5",
    "titolo": "Aprilia, furto al Banco Alimentare e alla Protezione Civile: il Comitato Rete Terzo Settore lancia un appello alla solidarietà",
    "sottotitolo": "APRILIA – Furto al Banco Alimentare e alla Protezione Civile CB Rondine, il Comitato Rete di Aprilia esprime solidarietà alle due organizzazioni di volontariato colpite e invita…",
