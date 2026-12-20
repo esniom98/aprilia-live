@@ -1,6 +1,29 @@
 {
  "articoli": [
   {
+   "id": "42668588473e",
+   "titolo": "Acqua pubblica: ad Aprilia il PD rilancia il ruolo dei Comuni",
+   "sottotitolo": "Confronto tra amministratori ed esponenti dem sulla rete idrica e il futuro di Acqualatina. Zingaretti propone un nuovo appuntamento L'articolo Acqua pubblica: ad Aprilia il PD…",
+   "link": "https://www.latinanews.eu/acqua-pubblica-ad-aprilia-il-pd-rilancia-il-ruolo-dei-comuni/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/APRILIA_PD_ACQUAPUBBLICA-scaled-e1797688839116.jpeg",
+   "data": "2026-12-20T15:11:00.000Z",
+   "sezioniSito": [
+    "politica",
+    "acqua",
+    "acqualatina",
+    "aprilia",
+    "comuni",
+    "pd",
+    "pubblica"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"pd\" nel titolo, \"acqua pubblica\" nel titolo, \"pd\" nel sottotitolo, \"acqua pubblica\" nel sottotitolo (18 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "d75ddfa4a3b7",
    "titolo": "Meteo Aprilia, 21 dicembre 2026: piogge e temperature in calo",
    "sottotitolo": "Ad Aprilia il 21 dicembre 2026 sarà una giornata umida e variabile: ecco quando la pioggia potrebbe essere più presente.",
