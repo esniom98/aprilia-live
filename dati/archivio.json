@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "256771b7b5a3",
+   "titolo": "Aprilia, concerti di Natale della “Matteotti”: doppio appuntamento questo lunedì 21 dicembre.",
+   "sottotitolo": "Dopo il successo di “Natale che ci unisce” e dell’evento a Fossignano, le iniziative natalizie dell’istituto proseguono.",
+   "link": "https://www.studio93.it/aprilia-concerti-di-natale-della-matteotti-doppio-appuntamento-questo-lunedi-21-dicembre",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/ihJMHsWyDSU0YRCm5QjPJvab425m1OjP04SQbw73.jpg",
+   "data": "2026-12-20T11:00:00.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura",
+    "natale"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"natale\" nel titolo, \"appuntamento\" nel titolo, \"evento\" nel sottotitolo, \"natale\" nel sottotitolo, \"natalizi\" nel sottotitolo, \"istituto\" nel sottotitolo (20 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "d087da58198e",
    "titolo": "TIDEI E GIOVANNINI (IV): «FURTO AL BANCO ALIMENTARE, UN GESTO VILE. ORA UNA GRANDE MOBILITAZIONE DI SOLIDARIETÀ»",
    "sottotitolo": "APRILIA, TIDEI E GIOVANNINI (IV): «FURTO AL BANCO ALIMENTARE, UN GESTO VILE. ORA UNA GRANDE MOBILITAZIONE...",
@@ -15,7 +35,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "38aec2dbd213",
