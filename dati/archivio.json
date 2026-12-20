@@ -15,7 +15,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "8d392c860d51",
@@ -32,7 +33,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"festa\" nel titolo, \"musica\" nel titolo, \"teatro\" nel titolo, \"festa\" nel sottotitolo, \"musica\" nel sottotitolo, \"teatro\" nel sottotitolo (21 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "42668588473e",
