@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "fb8bee20c973",
+   "titolo": "Aprilia, \"Una serata per dare luce alla nostra Casa\": arte e solidarietà per sostenere l'AGPHA",
+   "sottotitolo": "L'evento si aprirà con un brindisi di benvenuto curato dal sommelier Luciano Pignatiello, accompagnato da un servizio a buffet per tutti gli ospiti.",
+   "link": "https://www.studio93.it/aprilia-una-serata-per-dare-luce-alla-nostra-casa-arte-e-solidarieta-per-sostenere-lagpha",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/5YurmXJfHiva6PgSWruaRJRJry576eGn0npOpqkk.jpg",
+   "data": "2026-12-21T15:08:07.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "lazio",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"serata\" nel titolo, \"arte\" nel titolo, \"evento\" nel sottotitolo, \"ospiti\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "a45e859f3150",
    "titolo": "Aprilia, furto al magazzino del Banco Alimentare. Sambucci (FdI): \"Atto inaccettabile, vicino ai volontari \"",
    "sottotitolo": "Dura condanna dell'esponente di Fratelli d'Italia dopo il raid prima di Natale: \"Ora sostegno concreto per far ripartire subito queste realtà\".",
@@ -52,7 +72,8 @@
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"APRILIA CORAGGIOSA CHIEDE DEFINIZIONE AGEVOLATA PER IMU, TAR\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
    "immagineTentativi": 1,
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d70801136f8e",
