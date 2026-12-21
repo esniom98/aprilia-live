@@ -17,7 +17,14 @@ export const BIDONE = GLIFI.SR;
 export const tessera = (tipo, classe = '') => h('span', { class: `rif-tessera rif-${tipo === '-' ? 'N' : tipo} ${classe}`.trim(), 'aria-hidden': 'true' }, icona(GLIFI[tipo] ?? GLIFI['-']));
 
 const testaRifiuti = (ctx) => ctx.testaFarmacie([h('span', { class: 'farmacie-titolo' }, h('span', { class: 'titolo-simbolo rif-titolo-icona', 'aria-hidden': 'true' }, icona(BIDONE)), 'Rifiuti')]);
-const linkSito = (ctx, testo, link = PAGINA_UFFICIALE) => h('button', { type: 'button', class: 'pulsante secondario', onclick: () => ctx.apri({ link }) }, testo);
+// Riga che si capisce subito che si tocca: simbolo, testo e freccia che esce dall'app (↗ = apre un sito)
+const ICONA_PDF = 'M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h5M9.5 15.5h5';
+const ICONA_SITO = 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3.5 12h17M12 3c2.6 2.6 3.6 5.6 3.6 9s-1 6.4-3.6 9c-2.6-2.6-3.6-5.6-3.6-9s1-6.4 3.6-9z';
+const rigaLink = (ctx, testo, sotto, link, icona_ = ICONA_SITO) => h('button', { type: 'button', class: 'rif-link', onclick: () => ctx.apri({ link }) },
+  h('span', { class: 'rif-link-icona', 'aria-hidden': 'true' }, icona(icona_)),
+  h('span', { class: 'rif-link-testi' }, h('strong', {}, testo), sotto && h('small', {}, sotto)),
+  h('span', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗'));
+const linkSito = (ctx, testo, link = PAGINA_UFFICIALE) => rigaLink(ctx, testo, 'Apre il sito ufficiale', link);
 
 function sceltaZona(ctx, haZona) {
   const attuale = ctx.impostazioni.zonaRifiuti;
@@ -54,7 +61,7 @@ export function vistaRifiuti(ctx) {
   const dati = ctx.rifiuti;
   if (!rifiutiValidi(dati) || !giorniZona(dati, zona)) return nonDisponibile(ctx, 'I giorni di raccolta non sono disponibili in questo momento. Riprova tra poco o guarda il calendario sul sito ufficiale.');
   const oggi = oggiIso();
-  const giorni = prossimiGiorni(dati, zona, oggi, 14);
+  const giorni = prossimiGiorni(dati, zona, oggi, 8);
   if (!giorni.length) {
     const fine = ultimoGiorno(dati, zona);
     return nonDisponibile(ctx, `Il calendario${fine ? ` arriva fino al ${giornoEMese(fine)}` : ''} e per oggi non c'è nulla di sicuro. Guarda il calendario nuovo sul sito ufficiale.`);
@@ -66,17 +73,16 @@ export function vistaRifiuti(ctx) {
   const fine = ultimoGiorno(dati, zona);
   const filtro = ctx.rifFiltro && TIPI.includes(ctx.rifFiltro) ? ctx.rifFiltro : null;
   const tra = (n) => (n === 0 ? 'Oggi' : n === 1 ? 'Domani' : `tra ${n} giorni`);
-  const rigaData = (d) => h('li', { class: `rif-riga${d.giorni === 0 ? ' oggi' : ''}`, role: 'group', 'aria-label': `${NOMI[filtro]}: ${d.giorni === 0 ? 'oggi' : d.giorni === 1 ? 'domani' : dataEstesa(d.data)}` },
+  const rigaData = (d) => h('li', { class: 'rif-riga', role: 'group', 'aria-label': `${NOMI[filtro]}: ${d.giorni === 0 ? 'oggi' : d.giorni === 1 ? 'domani' : dataEstesa(d.data)}` },
     h('span', { class: 'rif-giorno', 'aria-hidden': 'true' }, h('b', {}, nomeGiornoBreve(d.data)), ` ${numeroGiorno(d.data)}`),
     tessera(filtro),
     h('span', { class: 'rif-nome', 'aria-hidden': 'true' }, giornoEMese(d.data), h('small', { class: 'rif-tra' }, tra(d.giorni))));
   // un solo filtro in una riga: "Tutti" e un simbolo colorato per ogni rifiuto (il nome si legge nel titolo della lista)
   const chip = (t) => h('button', { type: 'button', class: `rif-filtro${t ? '' : ' testo'}`, 'aria-pressed': String(filtro === t), 'aria-label': t ? `Solo ${NOMI[t].toLowerCase()}` : 'Tutti i rifiuti', onclick: () => { ctx.rifFiltro = t; ctx.ridisegna(); } }, t ? tessera(t, 'mini') : 'Tutti');
-  const riga = (g, i) => h('li', { class: `rif-riga${i === 0 ? ' oggi' : ''}${g.tipo === '-' ? ' nessuna' : ''}`, role: 'group', 'aria-label': `${dataEstesa(g.data)}${i === 0 ? ' (oggi)' : ''}: ${NOMI[g.tipo]}${g.feste ? ', cambiato per le feste' : ''}` },
+  const riga = (g, i) => h('li', { class: `rif-riga${g.tipo === '-' ? ' nessuna' : ''}`, role: 'group', 'aria-label': `${dataEstesa(g.data)}: ${NOMI[g.tipo]}${g.feste ? ', cambiato per le feste' : ''}` },
     h('span', { class: 'rif-giorno', 'aria-hidden': 'true' }, h('b', {}, nomeGiornoBreve(g.data)), ` ${numeroGiorno(g.data)}`),
     tessera(g.tipo),
     h('span', { class: 'rif-nome', 'aria-hidden': 'true' }, NOMI[g.tipo]),
-    i === 0 && h('span', { class: 'rif-oggi-et', 'aria-hidden': 'true' }, 'OGGI'),
     g.feste && h('span', { class: 'rif-feste', 'aria-hidden': 'true' }, 'FESTE'));
   return [
     h('div', { class: 'rif-zonabar' },
@@ -88,15 +94,15 @@ export function vistaRifiuti(ctx) {
     h('div', { class: 'rif-filtri', role: 'group', 'aria-label': 'Mostra un solo rifiuto' }, chip(null), ...TIPI.map(chip)),
     h('ul', { class: 'rif-giorni scheda-oggi' }, ...(filtro ? dateDelTipo(dati, zona, oggi, filtro).map(rigaData) : giorni.map(riga))),
     (avviso || cambiati) && h('p', { class: 'avviso-rif' }, h('span', { 'aria-hidden': 'true' }, '⚠'), h('span', {}, avviso && [h('strong', {}, 'Feste: '), avviso, ' '], cambiati && 'Alcuni giorni cambiano: guarda i segni FESTE.')),
-    h('h2', { class: 'rif-sezione' }, 'Cosa significano i colori'),
+    h('h2', { class: 'rif-sezione' }, 'Legenda dei colori'),
     h('div', { class: 'scheda-oggi rif-legenda' }, ...TIPI.map((t) => h('div', { class: 'rif-leg' }, tessera(t), h('span', {}, NOMI[t])))),
     h('section', { class: 'scheda-oggi rif-eco', 'aria-label': 'Eco sportello' },
       h('strong', {}, 'Eco sportello'),
       h('span', { class: 'nota' }, ECO_SPORTELLO.indirizzo),
       h('span', { class: 'nota' }, ECO_SPORTELLO.orari),
       h('span', { class: 'nota' }, ECO_SPORTELLO.nota)),
-    pdf && h('button', { type: 'button', class: 'pulsante secondario', onclick: () => ctx.apri({ link: pdf }) }, `Calendario ufficiale (PDF) · Zona ${zona}`),
-    linkSito(ctx, 'Avvisi e novità sul sito ufficiale'),
+    pdf && rigaLink(ctx, `Calendario ufficiale · Zona ${zona}`, 'Apre il PDF del Comune', pdf, ICONA_PDF),
+    linkSito(ctx, 'Avvisi e novità'),
     h('p', { class: 'nota' }, `Giorni di raccolta dal calendario di Progetto Ambiente${fine ? `, validi fino al ${giornoEMese(fine)}` : ''}. Gli avvisi dell'ultimo momento (scioperi, maltempo) sono sul sito ufficiale.`)
   ].filter(Boolean);
 }
