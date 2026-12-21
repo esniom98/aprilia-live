@@ -1,8 +1,8 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
-const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', necrologi: 'al_necrologi', numeri: 'al_numeri' };
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', necrologi: 'al_necrologi', numeri: 'al_numeri', bus: 'al_bus' };
 // apriSu: 'menu' | 'notizie'; zonaRifiuti: numero 1-6 scelto dall'utente; barra: le tre sezioni nella barra in basso (Impostazioni > Barra in basso)
 // testo: 'normale' | 'grande' | 'molto-grande'; contrastoAlto e tastiGrandi: Impostazioni > Testo e tasti
-const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null, barra: ['notizie', 'meteo', 'rifiuti'] };
+const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null, barra: ['notizie', 'meteo', 'rifiuti'], fermateBus: [] };
 
 function leggi(chiave, predefinito) {
   try {
@@ -73,4 +73,10 @@ export const cacheNumeri = {
 export const cacheNecrologi = {
   leggi: () => leggi(CHIAVI.necrologi, null),
   scrivi: (v) => scrivi(CHIAVI.necrologi, v)
+};
+
+// Orari dei bus (dati/bus.json): l'ultima copia buona, per aprire la scheda anche senza rete
+export const cacheBus = {
+  leggi: () => leggi(CHIAVI.bus, null),
+  scrivi: (v) => scrivi(CHIAVI.bus, v)
 };

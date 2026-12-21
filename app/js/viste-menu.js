@@ -9,13 +9,16 @@ import { BIDONE, tessera } from './viste-rifiuti.js';
 import { tempoFa } from './logica.js';
 import { CANDELA } from './viste-necrologi.js';
 import { CORNETTA } from './viste-numeri.js';
+import { AUTOBUS, riassuntoBus, sigla } from './viste-bus.js';
+import { tra } from './bus.js';
 import { necrologiValidi, riassuntoNecrologi } from './necrologi.js';
 
 const ICONE_MENU = {
   notizie: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4',
   rifiuti: BIDONE,
   necrologi: CANDELA,
-  numeri: CORNETTA
+  numeri: CORNETTA,
+  bus: AUTOBUS
 };
 
 // Il simbolo di ogni sezione: colore proprio (--c-<id> in stile.css). Farmacie ha la croce con il bastone, Meteo il tempo di adesso.
@@ -94,7 +97,7 @@ function carosello(ctx, voci) {
     finestra, h('div', { class: 'menu-pallini' }, ...pallini));
 }
 
-/** Le sei schede: { id, nome, vista, simbolo, righe: [nodi], voce (per il lettore di schermo), azioni: [nodi] }. */
+/** Le sette schede: { id, nome, vista, simbolo, righe: [nodi], voce (per il lettore di schermo), azioni: [nodi] }. */
 export function schedeMenu(ctx, quando = new Date()) {
   const riga = (testo, classe = '') => h('span', { class: classe }, testo);
 
@@ -166,6 +169,21 @@ export function schedeMenu(ctx, quando = new Date()) {
   if (!rifiuti.righe.length) rifiuti.righe.push(h('strong', {}, zona ? 'Giorni di raccolta' : 'Scegli la tua zona'));
   rifiuti.voce = voci.length ? `Rifiuti, zona ${zona}: ${voci.join(', ')}` : zona ? 'Rifiuti: giorni di raccolta' : 'Rifiuti: scegli la tua zona';
 
+  // Bus: il prossimo bus dalla fermata scelta (orari programmati); senza fermata un invito a sceglierla
+  const rb = riassuntoBus(ctx, quando);
+  const bus = { id: 'bus', nome: rb?.fermata ? `Bus · ${rb.fermata.nome}` : 'Bus', vista: 'bus', righe: [], azioni: [] };
+  if (rb?.prossimo) {
+    const p = rb.prossimo, attesa = tra(p.attesa);
+    bus.righe.push(h('span', { class: 'menu-bus' }, sigla(p.linea, p.colore), h('strong', { class: 'clamp1' }, p.verso), h('span', { class: 'menu-bus-ora' }, h('b', {}, p.ora), !p.domani && attesa && h('small', {}, attesa))));
+    bus.voce = `Bus dalla fermata ${rb.fermata.nome}: ${p.linea} verso ${p.verso} alle ${p.ora}${!p.domani && attesa ? `, ${attesa}` : ''}`;
+  } else if (rb?.fermata) {
+    bus.righe.push(h('strong', {}, 'Oggi non passano più bus da qui'));
+    bus.voce = `Bus dalla fermata ${rb.fermata.nome}: oggi non passano più bus`;
+  } else {
+    bus.righe.push(h('strong', {}, rb ? 'Scegli la tua fermata' : 'Linee e orari dei bus'));
+    bus.voce = rb ? 'Bus: scegli la tua fermata' : 'Bus: linee e orari';
+  }
+
   // Necrologi: solo quante esequie ci sono (niente nomi nel menù); senza dati, un invito semplice
   const necrologi = { id: 'necrologi', nome: 'Necrologi', vista: 'necrologi', righe: [], azioni: [] };
   const r = necrologiValidi(ctx.necrologi) ? riassuntoNecrologi(ctx.necrologi, oggi, adessoAprilia(quando).minuti) : null;
@@ -181,7 +199,7 @@ export function schedeMenu(ctx, quando = new Date()) {
   // Numeri utili: sempre uguali (il 112 e la guardia medica), niente dati da aspettare
   const numeri = { id: 'numeri', nome: 'Numeri utili', vista: 'numeri', righe: [h('strong', {}, '112 · Guardia medica')], azioni: [], voce: 'Numeri utili: 112 e guardia medica' };
 
-  return [notizie, meteo, farmacie, rifiuti, necrologi, numeri];
+  return [notizie, meteo, farmacie, rifiuti, bus, necrologi, numeri];
 }
 
 export function vistaMenu(ctx) {

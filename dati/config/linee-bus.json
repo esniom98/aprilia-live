@@ -1,0 +1,13 @@
+{
+  "nota": "Linee dei bus urbani di Aprilia (AP) mostrate nella scheda Bus. Orari e fermate arrivano da soli dal GTFS di Astral (raccoglitore/src/bus.mjs); qui solo colore, nome breve e percorso in parole, scritti a mano. Una linea nuova che non è qui compare lo stesso, grigia.",
+  "ordine": ["AP1", "AP2", "AP3", "AP4", "AP6", "AP7A", "AP7B"],
+  "linee": {
+    "AP1": { "colore": "#D9434E", "nome": "Circolare Stazione FS", "descrizione": "Cimitero, Montarelli" },
+    "AP2": { "colore": "#D06A0C", "nome": "Cimitero ⇄ Campoleone", "descrizione": "Centro, stazione di Campoleone" },
+    "AP3": { "colore": "#8A55D6", "nome": "Circolare delle frazioni", "descrizione": "Carano, Campoverde, Campo di Carne" },
+    "AP4": { "colore": "#1E7FE0", "nome": "Villa Silvana ⇄ Stazione FS", "descrizione": "Via Inghilterra, via Toscanini, centro" },
+    "AP6": { "colore": "#2A9A45", "nome": "Grattacieli ⇄ Tor San Lorenzo", "descrizione": "Campo di Carne, La Cogna" },
+    "AP7A": { "colore": "#C2185B", "nome": "Cimitero ⇄ Nuova Florida", "descrizione": "Vallelata, Fossignano" },
+    "AP7B": { "colore": "#00838F", "nome": "Villa Silvana ⇄ Campoleone", "descrizione": "Centro, stazione di Campoleone" }
+  }
+}

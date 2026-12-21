@@ -1,7 +1,7 @@
 // Fa funzionare l'app anche senza rete. Regola importante: con la rete si prende SEMPRE la versione
 // aggiornata dei file (mai una copia vecchia mischiata con file nuovi); la copia serve solo offline.
-const VERSIONE = 'aprilia-live-0.9.3';
-const FILE = ['./', 'index.html', 'css/stile.css', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-menu.js', 'js/barra.js', 'js/viste-barra.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/config.js', 'manifest.webmanifest', 'icone/icona.svg', 'icone/icona-192.png'];
+const VERSIONE = 'aprilia-live-0.10.0';
+const FILE = ['./', 'index.html', 'css/stile.css', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-menu.js', 'js/barra.js', 'js/viste-barra.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/bus.js', 'js/viste-bus.js', 'js/config.js', 'manifest.webmanifest', 'icone/icona.svg', 'icone/icona-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSIONE).then((c) => Promise.all(FILE.map((f) => c.add(new Request(f, { cache: 'reload' }))))).then(() => self.skipWaiting()));
@@ -16,7 +16,7 @@ self.addEventListener('fetch', (e) => {
   if (richiesta.method !== 'GET') return;
   const url = new URL(richiesta.url);
   if (url.origin !== location.origin) return; // immagini e siti esterni: li gestisce il browser
-  if (/\/dati\/(notizie|versione|meteo|farmacie|turno|rifiuti|necrologi|numeri)\.json$/.test(url.pathname)) return; // notizie, meteo e versione: dalla rete (la copia la tiene l'app)
+  if (/\/dati\/(notizie|versione|meteo|farmacie|turno|rifiuti|necrologi|numeri|bus)\.json$/.test(url.pathname)) return; // notizie, meteo e versione: dalla rete (la copia la tiene l'app)
   e.respondWith(
     fetch(richiesta, { cache: 'no-cache' }) // chiede al sito se il file è cambiato (rapido se non lo è)
       .then((r) => { if (r.ok) { const copia = r.clone(); caches.open(VERSIONE).then((c) => c.put(richiesta, copia)); } return r; })
