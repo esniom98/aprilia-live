@@ -1,5 +1,6 @@
 // Schermata "Necrologi": prossime esequie e annunci recenti, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
 import { h, icona } from './dom.js';
+import { lente } from './viste-farmacie.js';
 import { annunciDi, annunciPerDecesso, necrologiValidi, testoEsequie, rigaDecesso, quandoEsequie, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { oggiIso } from './rifiuti.js';
 
@@ -31,30 +32,44 @@ function scheda(ctx, a, oggi) {
     h('button', { type: 'button', class: 'nec-annuncio', onclick: () => ctx.apri({ link: a.link }) }, 'Leggi l\u2019annuncio', h('span', { 'aria-hidden': 'true' }, ' ↗')));
 }
 
-// Due modi di ordinare, sempre scritti: per esequie (le più vicine per prime) o per decesso (il più recente per primo)
-const ordine = (ctx) => h('div', { class: 'nec-ordine', role: 'group', 'aria-label': 'Ordina gli annunci' },
-  h('span', { class: 'nec-ordine-titolo' }, 'Ordina per'),
-  ...[['esequie', 'Esequie'], ['decesso', 'Decesso']].map(([k, nome]) => h('button', { type: 'button', 'aria-pressed': String((ctx.necOrdine ?? 'esequie') === k), onclick: () => { ctx.necOrdine = k; ctx.ridisegna(); } }, nome)));
+// Cerca per nome, senza badare a maiuscole e accenti
+const semplice = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export function vistaNecrologi(ctx) {
   testaNecrologi(ctx);
   const oggi = oggiIso();
-  const { prossime, altri } = annunciDi(ctx.necrologi, oggi);
   const nota = h('p', { class: 'nota' }, `Annunci pubblicati dalle agenzie funebri su Aprilia News. Qui restano ${GIORNI_TENUTI} giorni. L'app non copia testi né foto: per ogni annuncio si apre la pagina originale.`);
+  const { prossime, altri } = annunciDi(ctx.necrologi, oggi);
   if (!necrologiValidi(ctx.necrologi) || (!prossime.length && !altri.length)) {
     return [h('p', { class: 'vuoto' }, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.'), linkFonte(ctx), linkFuner24(ctx), nota];
   }
-  if (ctx.necOrdine === 'decesso') {
-    return [ordine(ctx), h('h2', { class: 'rif-sezione' }, 'Dal decesso più recente'), ...annunciPerDecesso(ctx.necrologi, oggi).map((a) => scheda(ctx, a, oggi)), linkFonte(ctx), linkFuner24(ctx), nota];
-  }
-  return [
-    ordine(ctx),
-    prossime.length > 0 && h('h2', { class: 'rif-sezione' }, 'Prossime esequie'),
-    ...prossime.map((a) => scheda(ctx, a, oggi)),
-    altri.length > 0 && h('h2', { class: 'rif-sezione' }, prossime.length ? 'Altri annunci (esequie già svolte o non indicate)' : 'Annunci recenti'),
-    ...altri.map((a) => scheda(ctx, a, oggi)),
-    linkFonte(ctx),
-    linkFuner24(ctx),
-    nota
-  ].filter(Boolean);
+  ctx.necCerca ??= '';
+  const perDecesso = ctx.necOrdine === 'decesso';
+  const lista = h('div', { class: 'nec-lista' });
+  const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca', onclick: () => { ctx.necCerca = ''; campo.value = ''; mostra(); campo.focus(); } }, '✕');
+  const campo = h('input', { type: 'search', class: 'cerca-farmacie', placeholder: 'Cerca nome', 'aria-label': 'Cerca un annuncio per nome', autocomplete: 'off', value: ctx.necCerca,
+    oninput: (e) => { ctx.necCerca = e.target.value; mostra(); } });
+  // un solo riga: ricerca e, accanto, i due modi di ordinare (a capo solo con il testo molto grande)
+  const barra = h('div', { class: 'nec-barra' },
+    h('div', { class: 'cerca-box' }, lente(), campo, x),
+    h('div', { class: 'nec-ordine', role: 'group', 'aria-label': 'Ordina gli annunci per' },
+      ...[['esequie', 'Esequie'], ['decesso', 'Decesso']].map(([k, nome]) => h('button', { type: 'button', 'aria-pressed': String(perDecesso === (k === 'decesso')), onclick: () => { ctx.necOrdine = k; ctx.ridisegna(); } }, nome))));
+  const mostra = () => {
+    x.hidden = !ctx.necCerca;
+    const q = semplice(ctx.necCerca).trim();
+    const dentro = (a) => !q || semplice(a.nome).includes(q);
+    const pezzi = [];
+    if (perDecesso) {
+      const l = annunciPerDecesso(ctx.necrologi, oggi).filter(dentro);
+      if (l.length) pezzi.push(h('h2', { class: 'rif-sezione' }, 'Dal decesso più recente'), ...l.map((a) => scheda(ctx, a, oggi)));
+    } else {
+      const p = prossime.filter(dentro), r = altri.filter(dentro);
+      if (p.length) pezzi.push(h('h2', { class: 'rif-sezione' }, 'Prossime esequie'), ...p.map((a) => scheda(ctx, a, oggi)));
+      if (r.length) pezzi.push(h('h2', { class: 'rif-sezione' }, p.length ? 'Altri annunci (esequie già svolte o non indicate)' : 'Annunci recenti'), ...r.map((a) => scheda(ctx, a, oggi)));
+    }
+    if (!pezzi.length) pezzi.push(h('p', { class: 'vuoto' }, 'Nessun annuncio con questo nome.'));
+    lista.replaceChildren(...pezzi);
+  };
+  mostra();
+  return [barra, lista, linkFonte(ctx), linkFuner24(ctx), nota];
 }
