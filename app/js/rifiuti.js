@@ -105,7 +105,7 @@ export function riassuntoMenu(dati, zona, oggi) {
   const a = tipoDelGiorno(dati, zona, oggi);
   if (a == null) return null;
   const b = tipoDelGiorno(dati, zona, piuGiorni(oggi, 1));
-  const parte = (quando, t) => (t === '-' ? `${quando} niente` : `${quando} ${NOMI[t]}`);
+  const parte = (quando, t) => (t === '-' ? `${quando} nessuna raccolta` : `${quando} ${NOMI[t]}`);
   const testo = [parte('Oggi', a), b != null && parte('domani', b)].filter(Boolean).join(' · ');
   const voce = [a === '-' ? 'Oggi nessuna raccolta' : `Oggi si ritira: ${NOMI[a].toLowerCase()}`, b != null && (b === '-' ? 'domani nessuna raccolta' : `domani: ${NOMI[b].toLowerCase()}`)].filter(Boolean).join(', ');
   return { testo, voce, oggi: a, domani: b };
