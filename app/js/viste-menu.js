@@ -8,12 +8,14 @@ import { rifiutiValidi, oggiIso, piuGiorni, tipoDelGiorno, NOMI, dataEstesa } fr
 import { BIDONE, tessera } from './viste-rifiuti.js';
 import { tempoFa } from './logica.js';
 import { CANDELA } from './viste-necrologi.js';
+import { CORNETTA } from './viste-numeri.js';
 import { necrologiValidi, riassuntoNecrologi } from './necrologi.js';
 
 const ICONE_MENU = {
   notizie: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4',
   rifiuti: BIDONE,
-  necrologi: CANDELA
+  necrologi: CANDELA,
+  numeri: CORNETTA
 };
 
 // Il simbolo di ogni sezione: colore proprio (--c-<id> in stile.css). Farmacie ha la croce con il bastone, Meteo il tempo di adesso.
@@ -92,7 +94,7 @@ function carosello(ctx, voci) {
     finestra, h('div', { class: 'menu-pallini' }, ...pallini));
 }
 
-/** Le cinque schede: { id, nome, vista, simbolo, righe: [nodi], voce (per il lettore di schermo), azioni: [nodi] }. */
+/** Le sei schede: { id, nome, vista, simbolo, righe: [nodi], voce (per il lettore di schermo), azioni: [nodi] }. */
 export function schedeMenu(ctx, quando = new Date()) {
   const riga = (testo, classe = '') => h('span', { class: classe }, testo);
 
@@ -118,8 +120,8 @@ export function schedeMenu(ctx, quando = new Date()) {
     const d = descrizioneMeteo(m.adesso.codice, m.adesso.giorno);
     const g = m.giorni?.find((x) => x.data === oggi);
     meteo.simbolo = d.simbolo;
-    meteo.righe.push(h('strong', {}, `${m.adesso.temp}° · ${d.testo}`));
-    if (g) meteo.righe.push(riga(`max ${g.max}° · min ${g.min}°`));
+    // massima e minima nella stessa riga dei gradi (una riga in meno: il menù entra nello schermo)
+    meteo.righe.push(h('strong', {}, `${m.adesso.temp}° · ${d.testo}`, g && h('small', { class: 'menu-minmax' }, ` ↑${g.max}° ↓${g.min}°`)));
     const dettagli = [];
     if (g && typeof g.pioggia === 'number') dettagli.push(['Pioggia', `${g.pioggia}%`]);
     if (typeof m.adesso.vento === 'number') dettagli.push(['Vento', `${m.adesso.vento} km/h`]);
@@ -143,7 +145,6 @@ export function schedeMenu(ctx, quando = new Date()) {
     const orario = orarioTurno(f0.turno);
     const dettagli = [t.ora.length === 1 ? f0.f?.indirizzo : null, orario && t.ora.length === 1 ? orario.charAt(0).toUpperCase() + orario.slice(1) : null].filter(Boolean);
     if (dettagli.length) farmacie.righe.push(riga(dettagli.join(' · '), 'clamp1'));
-    if (t.domani[0]) farmacie.righe.push(riga(`${t.etichettaDomani === 'Oggi' ? 'Oggi' : 'Domani'} di turno: ${t.domani.map((x) => x.f?.nome ?? x.nome).join(' · ')}`, 'clamp1'));
     if (t.ora.length === 1 && f0.f) {
       const tel = linkChiama(f0.f);
       if (tel) farmacie.azioni.push(h('a', { class: 'menu-az', href: tel, 'aria-label': `Chiama ${nome}` }, 'Chiama'));
@@ -182,17 +183,23 @@ export function schedeMenu(ctx, quando = new Date()) {
     necrologi.voce = 'Necrologi: annunci e esequie';
   }
 
-  return [notizie, meteo, farmacie, rifiuti, necrologi];
+  // Numeri utili: sempre uguali (il 112 e la guardia medica), niente dati da aspettare
+  const numeri = { id: 'numeri', nome: 'Numeri utili', vista: 'numeri', righe: [h('strong', {}, '112 · Guardia medica')], azioni: [], voce: 'Numeri utili: 112 e guardia medica' };
+
+  return [notizie, meteo, farmacie, rifiuti, necrologi, numeri];
 }
 
 export function vistaMenu(ctx) {
   ctx.testaFarmacie([h('span', { class: 'menu-data' }, dataDiOggi(new Date()))]);
   const testa = (s) => h('span', { class: 'menu-testa', 'aria-hidden': 'true' }, simbolo(s.id, s.simbolo), h('b', {}, s.nome), h('span', { class: 'rif-vai' }, '›'));
-  return [h('div', { class: 'menu-schede' }, ...schedeMenu(ctx).map((s) => h('div', { class: 'menu-scheda', style: `--colore: var(--c-${s.id})` },
+  const scheda = (s) => h('div', { class: 'menu-scheda', style: `--colore: var(--c-${s.id})` },
     s.corpo
       // scheda con contenuto da toccare (notizie a scorrimento): il tasto è solo la testata, le notizie e i pallini hanno i loro tasti
       ? [h('button', { type: 'button', class: 'menu-scheda-main', 'data-vista': s.vista, 'aria-label': `${s.nome}: apri la sezione`, onclick: () => ctx.vai(s.vista) }, testa(s)), s.corpo]
       : h('button', { type: 'button', class: 'menu-scheda-main', 'data-vista': s.vista, 'aria-label': `${s.nome}. ${s.voce}`, onclick: () => ctx.vai(s.vista) },
-        testa(s), h('span', { class: 'menu-corpo', 'aria-hidden': 'true' }, ...s.righe)),
-    s.azioni.length > 0 && h('div', { class: 'menu-azioni' }, ...s.azioni))))];
+        testa(s), h('span', { class: `menu-corpo menu-corpo-${s.id}`, 'aria-hidden': 'true' }, ...s.righe)),
+    s.azioni.length > 0 && h('div', { class: 'menu-azioni' }, ...s.azioni));
+  const tutte = schedeMenu(ctx).map(scheda);
+  // Necrologi e Numeri utili stanno affiancati nell'ultima riga: il menù entra intero nello schermo del telefono
+  return [h('div', { class: 'menu-schede' }, ...tutte.slice(0, -2), h('div', { class: 'menu-coppia' }, ...tutte.slice(-2)))];
 }
