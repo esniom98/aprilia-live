@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "4e0712258a1d",
+   "titolo": "Musica e festa ad Aprilia: i concerti di Natale dell’I.C. “G. Matteotti”",
+   "sottotitolo": "Il Natale che unisce: grande successo per i concerti natalizi dell’I.C. “G. Matteotti” di Aprilia e attesa per gli ultimi appuntamenti Una settimana di emozioni, condivisione e…",
+   "link": "https://www.sferamagazine.it/aprilia/musica-e-festa-ad-aprilia-i-concerti-di-natale-delli-c-g-matteotti/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/Natale3-150x150.jpeg",
+   "data": "2026-12-21T10:00:37.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "chiesa santi pietro e paolo",
+    "concerto",
+    "matteotti",
+    "musica",
+    "natale"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"festa\" nel titolo, \"musica\" nel titolo, \"natale\" nel titolo, \"concert\" nel sottotitolo, \"natale\" nel sottotitolo, \"natalizi\" nel sottotitolo (23 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "b174ce021eaf",
    "titolo": "Aprilia, corrente staccata ma Nicolas respira grazie a un macchinario: i volontari salvano il piccolo di 8 anni",
    "sottotitolo": "A raccontare l’accaduto sono i genitori, Federica e Giuseppe, attraverso una lettera aperta in cui denunciano le difficoltà legate alla mancata assistenza da parte del gestore…",
