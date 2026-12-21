@@ -1,6 +1,61 @@
 {
  "articoli": [
   {
+   "id": "42da66a883fe",
+   "titolo": "Natale Apriliano - XXV Candlelight, una serata di emozioni e musica: \"Una festa della comunità\"",
+   "sottotitolo": "Ancora una volta, i Liberi Cantores si sono confermati protagonisti e artefici di una manifestazione capace di trasformare il tradizionale concerto natalizio in una vera festa…",
+   "link": "https://www.studio93.it/natale-apriliano-xxv-candlelight-una-serata-di-emozioni-e-musica-una-festa-della-comunita",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/vLTAnon3PRWXKJpoomqOcLmD2HMh0KywpCmiiuhZ.jpg",
+   "data": "2026-12-21T07:42:05.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"festa\" nel titolo, \"musica\" nel titolo, \"natale\" nel titolo, \"serata\" nel titolo, \"concert\" nel sottotitolo, \"festa\" nel sottotitolo, \"natalizi\" nel sottotitolo (19 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "944ec7f4640e",
+   "titolo": "Aprilia - Incidente su via Toscanini, all'altezza del solito incrocio",
+   "sottotitolo": "Le auto si sono scontrate, ingenti i danni. Lievi ferite per uno dei conducenti. Il traffico al momento sta subendo disagi.",
+   "link": "https://www.studio93.it/aprilia-incidente-su-via-toscanini-allaltezza-del-solito-incrocio",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/fuFz4M28vYhjoodhODi3MzEOqArWoskP6t9Q3Jvt.jpg",
+   "data": "2026-12-21T07:35:13.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"incidente\" nel titolo (5 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "b222a2ed0fa2",
+   "titolo": "Lazio - Allievi Provinciali U17 Latina A G10 - Citta di Pomezia vs Akkademy Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBYZmhDU2F5REtKci1QNHlJakV2V2RFaTA4Nl9hb05Ib1lqSFYwbG5HODB2c2dmdHBJSkJHNzZXLTBTU0xVVEw4VHVDS1VxNFZsSUw3ZUhyaGsxTXlQMEE?oc=5",
+   "immagine": null,
+   "data": "2026-12-21T07:27:36.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Tuttocampo",
+   "fonteUrl": "https://www.tuttocampo.it",
+   "fonte": "Tuttocampo",
+   "fonteId": "googlenews",
+   "soloFonte": true,
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "originaleTentativi": 1
+  },
+  {
    "id": "838e4bb87b2f",
    "titolo": "Comuni Ricicloni, Aprilia ancora città virtuosa per la raccolta rifiuti. Ma le nuove politiche portano un peggioramento",
    "sottotitolo": "La fotografia scattata dal Dossier 2026 di Legambiente Lazio, presentato all’11° Ecoforum del 16 dicembre 2026, restituisce una regione che avanza ma non abbastanza per colmare i…",
