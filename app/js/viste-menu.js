@@ -30,23 +30,86 @@ function dataDiOggi(quando) {
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
+// Le ultime notizie a scorrimento: cambiano da sole ogni 6 secondi spostandosi verso sinistra; i pallini permettono di sceglierle.
+const SECONDI_NOTIZIA = 6;
+let notiziaCorrente = 0;
+let timerNotizie = null;
+function carosello(ctx, voci) {
+  const n = voci.length;
+  const riduci = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slide = (x, copia) => h('button', { type: 'button', class: 'menu-notizia', tabindex: '-1', 'aria-hidden': copia ? 'true' : null, onclick: () => ctx.apri({ link: x.link }) },
+    x.meta && h('span', { class: 'meta' }, x.meta), h('span', { class: 'titolo' }, x.titolo));
+  const track = h('div', { class: 'menu-track' }, ...voci.map((x) => slide(x, false)), slide(voci[0], true)); // la copia della prima chiude il giro senza salti
+  const pallini = voci.map((_, i) => h('button', { type: 'button', class: 'menu-pallino', 'aria-label': `Notizia ${i + 1} di ${n}`, onclick: () => { mostra(i); riparti(); } }));
+  const mostra = (i, anima = true) => {
+    track.style.transition = anima && !riduci ? '' : 'none';
+    track.style.transform = `translateX(${-100 * i}%)`;
+    notiziaCorrente = i % n;
+    pallini.forEach((p, k) => { p.classList.toggle('attivo', k === notiziaCorrente); if (k === notiziaCorrente) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
+    [...track.children].forEach((el, k) => { el.tabIndex = k === notiziaCorrente ? 0 : -1; });
+  };
+  track.addEventListener('transitionend', () => { if (track.style.transform === `translateX(${-100 * n}%)`) { mostra(0, false); } });
+  const riparti = () => {
+    clearInterval(timerNotizie);
+    if (riduci) return;
+    timerNotizie = setInterval(() => {
+      if (!track.isConnected) { clearInterval(timerNotizie); return; } // il menù non c'è più
+      if (document.hidden) return;
+      mostra(notiziaCorrente + 1);
+    }, SECONDI_NOTIZIA * 1000);
+  };
+  // scorrimento con il dito: a sinistra = notizia dopo, a destra = notizia prima (il giro è continuo nei due sensi)
+  const vaiA = (i) => {
+    if (i < 0) { mostra(n, false); void track.offsetWidth; mostra(n - 1); } // da prima a ultima: si parte dalla copia e si scorre indietro
+    else mostra(i);
+  };
+  const finestra = h('div', { class: 'menu-finestra' }, track);
+  let inizio = null, trascinato = false;
+  finestra.addEventListener('pointerdown', (e) => { inizio = { x: e.clientX, y: e.clientY, i: notiziaCorrente, largo: finestra.clientWidth || 1 }; trascinato = false; });
+  finestra.addEventListener('pointermove', (e) => {
+    if (!inizio) return;
+    const dx = e.clientX - inizio.x;
+    if (!trascinato && (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(e.clientY - inizio.y))) return; // un gesto verticale lascia scorrere la pagina
+    if (!trascinato) { trascinato = true; clearInterval(timerNotizie); try { finestra.setPointerCapture(e.pointerId); } catch { /* ok */ } }
+    track.style.transition = 'none';
+    track.style.transform = `translateX(calc(${-100 * inizio.i}% + ${dx}px))`;
+  });
+  const fine = (e) => {
+    if (!inizio) return;
+    const dx = e.clientX - inizio.x, { i, largo } = inizio;
+    inizio = null;
+    if (!trascinato) return;
+    void track.offsetWidth;
+    if (dx < -largo * 0.2) vaiA(i + 1); else if (dx > largo * 0.2) vaiA(i - 1); else vaiA(i);
+    riparti();
+  };
+  finestra.addEventListener('pointerup', fine);
+  finestra.addEventListener('pointercancel', fine);
+  finestra.addEventListener('click', (e) => { if (trascinato) { e.stopPropagation(); e.preventDefault(); trascinato = false; } }, true); // dopo un trascinamento non si apre l'articolo
+  mostra(notiziaCorrente < n ? notiziaCorrente : 0, false);
+  riparti();
+  return h('div', { class: 'menu-notizie', role: 'group', 'aria-roledescription': 'carosello', 'aria-label': 'Ultime notizie' },
+    finestra, h('div', { class: 'menu-pallini' }, ...pallini));
+}
+
 /** Le cinque schede: { id, nome, vista, simbolo, righe: [nodi], voce (per il lettore di schermo), azioni: [nodi] }. */
 export function schedeMenu(ctx, quando = new Date()) {
   const riga = (testo, classe = '') => h('span', { class: classe }, testo);
 
-  // Notizie: quante di oggi, la più importante e la fonte
-  const storie = (ctx.dati.storie ?? []).filter((s) => s.localita !== 'altro');
   const oggi = oggiIso(quando);
-  const n = storie.filter((s) => s.data && oggiIso(new Date(s.data)) === oggi).length;
-  const top = storie[0];
+  // Notizie: le ultime sei (quelle della striscia Ultim'ora) a scorrimento, con sei pallini per sceglierle
+  const storie = (ctx.dati.storie ?? []).filter((s) => s.localita !== 'altro');
+  const nomiCategorie = ctx.dati.categorie?.nomi ?? {};
+  const u = ctx.dati.ultimora;
+  const daUltimaOra = (u?.elenco?.length ? u.elenco : u?.titolo ? [u] : []).filter((x) => x.titolo && x.link);
+  const ultime = (daUltimaOra.length ? daUltimaOra : storie.filter((x) => x.titolo && x.link)).slice(0, 6).map((x) => ({
+    titolo: x.titolo.replace(/^Aprilia\s*[-–]\s*/i, ''), link: x.link,
+    meta: [nomiCategorie[x.categoria ?? storie.find((st) => st.id === x.storiaId)?.categoria], x.data && tempoFa(x.data, quando.getTime())].filter(Boolean).join(' · ')
+  }));
   const notizie = { id: 'notizie', nome: 'Notizie', vista: 'home', righe: [], azioni: [] };
-  const contaTesto = n === 0 ? 'Leggi le ultime notizie' : n === 1 ? '1 notizia di oggi' : `${n} notizie di oggi`;
-  notizie.righe.push(h('strong', {}, storie.length ? contaTesto : 'Le notizie di Aprilia'));
-  if (top?.titolo) {
-    notizie.righe.push(riga(top.titolo.replace(/^Aprilia\s*[-–]\s*/i, ''), 'evid clamp1'));
-    notizie.righe.push(riga([top.fonte, top.data && tempoFa(top.data, quando.getTime())].filter(Boolean).join(' · ')));
-  }
-  notizie.voce = storie.length ? `${contaTesto}.${top?.titolo ? ` La più importante: ${top.titolo}.` : ''}` : 'Le notizie di Aprilia';
+  if (ultime.length) notizie.corpo = carosello(ctx, ultime);
+  else notizie.righe.push(h('strong', {}, 'Le notizie di Aprilia'));
+  notizie.voce = ultime.length ? `Notizie: ultime ${ultime.length}, la prima: ${ultime[0].titolo}.` : 'Le notizie di Aprilia';
 
   // Meteo: gradi e tempo di adesso, massima e minima, pioggia, vento, tramonto
   const meteo = { id: 'meteo', nome: 'Meteo', vista: 'oggi', righe: [], azioni: [] };
@@ -124,9 +187,12 @@ export function schedeMenu(ctx, quando = new Date()) {
 
 export function vistaMenu(ctx) {
   ctx.testaFarmacie([h('span', { class: 'menu-data' }, dataDiOggi(new Date()))]);
+  const testa = (s) => h('span', { class: 'menu-testa', 'aria-hidden': 'true' }, simbolo(s.id, s.simbolo), h('b', {}, s.nome), h('span', { class: 'rif-vai' }, '›'));
   return [h('div', { class: 'menu-schede' }, ...schedeMenu(ctx).map((s) => h('div', { class: 'menu-scheda', style: `--colore: var(--c-${s.id})` },
-    h('button', { type: 'button', class: 'menu-scheda-main', 'data-vista': s.vista, 'aria-label': `${s.nome}. ${s.voce}`, onclick: () => ctx.vai(s.vista) },
-      h('span', { class: 'menu-testa', 'aria-hidden': 'true' }, simbolo(s.id, s.simbolo), h('b', {}, s.nome), h('span', { class: 'rif-vai' }, '›')),
-      h('span', { class: 'menu-corpo', 'aria-hidden': 'true' }, ...s.righe)),
+    s.corpo
+      // scheda con contenuto da toccare (notizie a scorrimento): il tasto è solo la testata, le notizie e i pallini hanno i loro tasti
+      ? [h('button', { type: 'button', class: 'menu-scheda-main', 'data-vista': s.vista, 'aria-label': `${s.nome}: apri la sezione`, onclick: () => ctx.vai(s.vista) }, testa(s)), s.corpo]
+      : h('button', { type: 'button', class: 'menu-scheda-main', 'data-vista': s.vista, 'aria-label': `${s.nome}. ${s.voce}`, onclick: () => ctx.vai(s.vista) },
+        testa(s), h('span', { class: 'menu-corpo', 'aria-hidden': 'true' }, ...s.righe)),
     s.azioni.length > 0 && h('div', { class: 'menu-azioni' }, ...s.azioni))))];
 }
