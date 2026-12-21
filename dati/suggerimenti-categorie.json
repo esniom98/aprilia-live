@@ -35,6 +35,17 @@
       ]
     },
     {
+      "sezione": "#droga",
+      "categoria": "cronaca",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "HOTEL TRASFORMATO IN PIAZZA DI SPACCIO AD APRILIA: CONDANNATO IL GIOVANE PUSHER",
+        "DROGA CON L’AUTO A NOLEGGIO: FURNO CONDANNATO A 5 ANNI E 4 MESI",
+        "FERMATA IN AUTO, AVEVA OLTRE TRE ETTI TRA HASHISH E MARIJUANA: ARRESTATA 46ENNE AD APRILIA"
+      ]
+    },
+    {
       "sezione": "guardia di finanza",
       "categoria": "cronaca",
       "notizie": 3,

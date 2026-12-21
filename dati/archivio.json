@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "e0db4533b489",
+   "titolo": "HOTEL TRASFORMATO IN PIAZZA DI SPACCIO AD APRILIA: CONDANNATO IL GIOVANE PUSHER",
+   "sottotitolo": "Dopo alcune segnalazioni, i Carabinieri del Reparto Territoriale di Aprilia erano intervenuti nell’hotel e avevano arrestato due soggetti 6 mesi di reclusione e riconosciuta…",
+   "link": "https://latinatu.it/hotel-trasformato-in-piazza-di-spaccio-ad-aprilia-condannato-il-giovane-pusher/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/APRILIA_-CHIUSO-PER-30-GIORNI-UN-HOTEL-DEL-CENTRO-CITTADINO.-SOSPESA-LA-LICENZA-PER-MOTIVI-DI-ORDINE-E-SICUREZZA-PUBBLICA3.jpg",
+   "data": "2026-12-21T18:31:31.000Z",
+   "sezioniSito": [
+    "giudiziaria",
+    "#aprilia",
+    "#droga"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"spaccio\" nel titolo, \"condannat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (20 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "0a540b485da8",
    "titolo": "Aprilia | Monica Calcagni",
    "sottotitolo": "",
@@ -15,7 +34,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "66616ae87c51",
