@@ -63,6 +63,12 @@ Simone sceglie **C1 · Elenco a righe**. **I bus urbani si tolgono per ora** (tr
 
 **Novità importante (controllo del 21/12 sul calendario della Zona 4).** Il PDF è **testo leggibile, giorno per giorno**: una riga per data con i codici (PM plastica e metalli, V vetro, O organico, C carta, SR secco residuo, P pannolini su richiesta, "- -" nessuna raccolta), con già dentro i cambi per le feste (es. Zona 4: mercoledì 23/12 secco al posto del vetro, 25/12 e 1/1 nessuna raccolta). Gli orari non ci sono. Settimana tipo della Zona 4: lun organico, mar plastica e metalli, mer vetro, gio secco, ven organico, sab carta, dom niente. Quindi un piccolo programma può **leggere i 6 PDF da solo** e scrivere `rifiuti.json`, con prove che controllano ogni data; quando escono i calendari nuovi (marzo 2027) basta rilanciarlo.
 
+**Scelta della zona (idea di Simone, 21/12: via con civico oppure zona diretta).** Tre modi, uno solo obbligatorio:
+1. **Scelgo la mia zona** (più semplice): elenco delle 6 zone con le località di ognuna ("Zona 4: Campoverde, Carano, Spaccasassi..."). Per le località di campagna basta questo.
+2. **Cerco la mia via e il civico**: l'utente scrive la via (suggerimenti mentre scrive), poi il civico, e l'app trova la zona. Serve per il centro, dove le zone 5 e 6 si dividono per via e a volte per tratti ("Via dei Larici da via Carducci a via Galilei"), quindi i civici contano.
+3. **Non so la mia zona**: porta al modo 2.
+La zona scelta si salva solo sul telefono. Il controllo "via e civico → zona" funziona solo se abbiamo l'elenco vie con zona e tratti: il sito di Progetto Ambiente lo mostra solo come menu "Seleziona la tua via" e non lo pubblica come file; da verificare come lo carica la pagina e, se serve, chiedere l'elenco a Progetto Ambiente. Se un tratto non è chiaro l'app fa scegliere la zona a mano, mai una zona indovinata.
+
 **Come si caricano i dati.** I calendari sono PDF: si leggono con il programma qui sopra **una volta a semestre** in `dati/config/rifiuti.json`, con una prova automatica che confronta giorni e zone; Simone li controlla prima di pubblicare. Prima conviene **scrivere a Progetto Ambiente / Comune** per avere il permesso e, se possibile, l'elenco delle vie in un file. Se i dati del semestre nuovo non ci sono ancora, la scheda manda solo al sito ufficiale (mai un giorno sbagliato).
 
 ### 3.2 Trasporto pubblico urbano (bus)
