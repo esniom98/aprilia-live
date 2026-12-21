@@ -1,6 +1,39 @@
 {
  "articoli": [
   {
+   "id": "a3caa345fcd7",
+   "titolo": "Concorsi in Polizia, soldi per superare le prove: nell’inchiesta anche una famiglia di Aprilia",
+   "sottotitolo": "Un 23enne e i suoi genitori coinvolti negli accertamenti della Procura di Santa Maria Capua Vetere. Al centro dell'indagine un presunto sistema di favori per l'accesso alle Forze…",
+   "link": "https://www.latinanews.eu/concorsi-in-polizia-soldi-per-superare-le-prove-nellinchiesta-anche-una-famiglia-di-aprilia/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/05/LATINA-generica-pattuglia-polizia-1.jpg",
+   "data": "2026-12-21T19:27:20.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "accesso forze di polizia",
+    "aeronautica militare",
+    "aprilia",
+    "caserta",
+    "concorsi forze armate",
+    "concorsi polizia",
+    "concorso 4400 agenti",
+    "concorso allievi carabinieri",
+    "cronaca aprilia",
+    "indagini",
+    "perquisizioni",
+    "polizia di stato",
+    "presunti favori",
+    "procura santa maria capua vetere",
+    "prove psicoattitudinali",
+    "topnews"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"polizia\" nel titolo, \"inchiesta\" nel titolo, \"indagin\" nel sottotitolo, \"procura\" nel sottotitolo (13 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "d01c7ca8dbfc",
    "titolo": "Aprilia, definizione agevolata: proposta del centrosinistra",
    "sottotitolo": "Aprilia Coraggiosa torna a chiedere alla Commissione straordinaria l’introduzione di un regolamento per i tributi comunali arretrati L'articolo Aprilia, definizione agevolata:…",
@@ -19,7 +52,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"centrosinistra\" nel titolo, \"comunali\" nel sottotitolo (13 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "e0db4533b489",

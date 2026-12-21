@@ -24,6 +24,17 @@
       ]
     },
     {
+      "sezione": "cronaca aprilia",
+      "categoria": "cronaca",
+      "notizie": 4,
+      "concordi": 4,
+      "esempi": [
+        "Concorsi in Polizia, soldi per superare le prove: nell’inchiesta anche una famiglia di Aprilia",
+        "Aprilia, fermata sulla Pontina con hashish e 8mila euro: altra droga trovata in casa, arrestata 46enne",
+        "Aprilia, controlli con l’elicottero dei Carabinieri: 24 multe e nove veicoli sequestrati"
+      ]
+    },
+    {
       "sezione": "arresto",
       "categoria": "cronaca",
       "notizie": 4,
@@ -65,17 +76,6 @@
         "Aprilia, Aggredisce la moglie a Campoverde, scatta il divieto di avvicinamento per un 47enne",
         "Aprilia, Hashish nascosto in pacchi postali e boiler, due arresti e oltre 13 chili di droga sequestrati",
         "Aprilia, Fermata sulla Pontina con hashish e 8mila euro, arrestata 46enne: droga anche in casa"
-      ]
-    },
-    {
-      "sezione": "cronaca aprilia",
-      "categoria": "cronaca",
-      "notizie": 3,
-      "concordi": 3,
-      "esempi": [
-        "Aprilia, fermata sulla Pontina con hashish e 8mila euro: altra droga trovata in casa, arrestata 46enne",
-        "Aprilia, controlli con l’elicottero dei Carabinieri: 24 multe e nove veicoli sequestrati",
-        "Tentato omicidio ad Halloween, arrestato ad Aprilia il quinto indagato: ha 20 anni"
       ]
     },
     {
