@@ -1,7 +1,7 @@
 # Aprilia Live diventa un'app multifunzione
 
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
-> Stato (21/12, ore 11): **menù iniziale (una scheda per sezione con le informazioni dentro) e scheda Rifiuti costruiti, versione 0.3.0** (schede Notizie, Meteo, Farmacie, Rifiuti; le altre si aggiungono quando esistono). Bus, Necrologi, Numeri utili e le altre idee restano da fare. Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
+> Stato (21/12, ore 13): **menù iniziale, scheda Rifiuti e scheda Necrologi costruiti, versione 0.4.0** (schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi; le altre si aggiungono quando esistono). Bus, Numeri utili e le altre idee restano da fare. Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
 > Collegato a: `docs/PROGETTO.md`, sezione 13. Bozze grafiche: `app-prove/menu-iniziale/` nella cartella del progetto.
 
 ## 1. Il menù iniziale a schede: come si inserisce nell'app di oggi
@@ -85,6 +85,8 @@ Simone sceglie **C1 · Elenco a righe**. **I bus urbani si tolgono per ora** (tr
 **Dati, in tre passi.** (1) Trascrivere gli orari urbani da Astral in `dati/config/bus.json` (sono poche linee), con le date di validità; quando scade il programma la sezione avvisa e manda al sito. (2) Chiedere ad Astral il file GTFS delle linee di Aprilia (così si aggiorna da solo). (3) Più avanti le corse Cotral da Aprilia con il loro GTFS, se la licenza lo permette, e il link ai treni dalla stazione di Aprilia e di Campoleone.
 
 ### 3.3 Necrologi
+
+**Costruito nella 0.4.0 (21/12).** Simone ha chiesto la lettura automatica. Fonte: l'elenco pubblico di **Aprilia News** (aprilianews.it/servizi/necrologi/): robots.txt permette la lettura, gli annunci li pubblicano le agenzie funebri (autorizzati dalle famiglie). Si prendono solo nome, età, data e luogo del decesso, le **Esequie** (giorno, ora, luogo, lette dalla frase dell'annuncio solo se tutto torna, altrimenti si mostra solo il link) e il link all'annuncio originale. Niente foto, niente testi copiati, niente Condividi, Mappa, filtri o ricerca (scelte di Simone); 30 giorni; il menù mostra solo quante esequie ci sono. Controllo delle agenzie (21/12): tutti gli annunci recenti di Aprilia News vengono dall'agenzia Fantini Zanettini; Funer24 ha una verifica anti-robot (non si legge, solo link); Necrologi Italia permette la lettura ed è una possibile seconda fonte. Da fare: tasto "Chiedi la rimozione" (serve l'email di Simone). Il testo qui sotto è l'analisi iniziale.
 
 **Cosa c'è.** Gli annunci li pubblicano le agenzie funebri, su siti come [Funer24 - Aprilia](https://www.funer24.com/necrologi/aprilia/) (oltre 2.200 annunci per Aprilia, "tutti i diritti riservati", nessun feed) o [Necrologi Italia](https://www.necrologi-italia.it/manifesti-funebri/5868/Aprilia), e con i manifesti in città. **Non si possono copiare** senza permesso.
 

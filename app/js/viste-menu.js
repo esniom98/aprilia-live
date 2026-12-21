@@ -7,10 +7,13 @@ import { croceFarmacia } from './viste-farmacie.js';
 import { rifiutiValidi, oggiIso, piuGiorni, tipoDelGiorno, NOMI, dataEstesa } from './rifiuti.js';
 import { BIDONE, tessera } from './viste-rifiuti.js';
 import { tempoFa } from './logica.js';
+import { CANDELA } from './viste-necrologi.js';
+import { necrologiValidi, riassuntoNecrologi } from './necrologi.js';
 
 const ICONE_MENU = {
   notizie: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4',
-  rifiuti: BIDONE
+  rifiuti: BIDONE,
+  necrologi: CANDELA
 };
 
 // Il simbolo di ogni sezione: colore proprio (--c-<id> in stile.css). Farmacie ha la croce con il bastone, Meteo il tempo di adesso.
@@ -27,7 +30,7 @@ function dataDiOggi(quando) {
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
-/** Le quattro schede: { id, nome, vista, simbolo, righe: [nodi], voce (per il lettore di schermo), azioni: [nodi] }. */
+/** Le cinque schede: { id, nome, vista, simbolo, righe: [nodi], voce (per il lettore di schermo), azioni: [nodi] }. */
 export function schedeMenu(ctx, quando = new Date()) {
   const riga = (testo, classe = '') => h('span', { class: classe }, testo);
 
@@ -104,7 +107,20 @@ export function schedeMenu(ctx, quando = new Date()) {
   if (!rifiuti.righe.length) rifiuti.righe.push(h('strong', {}, zona ? 'Giorni di raccolta' : 'Scegli la tua zona'));
   rifiuti.voce = voci.length ? `Rifiuti, zona ${zona}: ${voci.join(', ')}` : zona ? 'Rifiuti: giorni di raccolta' : 'Rifiuti: scegli la tua zona';
 
-  return [notizie, meteo, farmacie, rifiuti];
+  // Necrologi: solo quante esequie ci sono (niente nomi nel menù); senza dati, un invito semplice
+  const necrologi = { id: 'necrologi', nome: 'Necrologi', vista: 'necrologi', righe: [], azioni: [] };
+  const r = necrologiValidi(ctx.necrologi) ? riassuntoNecrologi(ctx.necrologi, oggi) : null;
+  if (r && r.totale > 0) {
+    const frase = r.oggi > 0 ? (r.oggi === 1 ? '1 esequie oggi' : `${r.oggi} esequie oggi`) : r.prossime > 0 ? (r.prossime === 1 ? '1 esequie nei prossimi giorni' : `${r.prossime} esequie nei prossimi giorni`) : 'Annunci degli ultimi giorni';
+    necrologi.righe.push(h('strong', {}, frase));
+    necrologi.righe.push(riga(r.oggi > 0 || r.prossime > 0 ? 'Vedi giorno, ora e luogo' : `${r.totale} ${r.totale === 1 ? 'annuncio recente' : 'annunci recenti'}`));
+    necrologi.voce = `Necrologi: ${frase}`;
+  } else {
+    necrologi.righe.push(h('strong', {}, 'Annunci e esequie'));
+    necrologi.voce = 'Necrologi: annunci e esequie';
+  }
+
+  return [notizie, meteo, farmacie, rifiuti, necrologi];
 }
 
 export function vistaMenu(ctx) {
