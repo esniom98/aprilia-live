@@ -1,11 +1,47 @@
 {
  "articoli": [
   {
+   "id": "a45e859f3150",
+   "titolo": "Aprilia, furto al magazzino del Banco Alimentare. Sambucci (FdI): \"Atto inaccettabile, vicino ai volontari \"",
+   "sottotitolo": "Dura condanna dell'esponente di Fratelli d'Italia dopo il raid prima di Natale: \"Ora sostegno concreto per far ripartire subito queste realtà\".",
+   "link": "https://www.latinacorriere.it/aprilia-furto-al-magazzino-del-banco-alimentare-sambucci-fdi-atto-inaccettabile-vicino-ai-volontari/",
+   "immagine": "https://www.latinacorriere.it/uploads/wp/2022/12/Vittorio-Sambucci--scaled.jpg",
+   "data": "2026-12-21T14:53:42.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"fratelli d italia\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "a3eb23f347a3",
+   "titolo": "Aprilia Coraggiosa chiede la definizione agevolata per IMU, TARI e gli altri tributi comunali",
+   "sottotitolo": "“Recuperare le somme dovute per risanare i conti del Comune e aiutare famiglie e imprese in difficoltà a mettersi in regola” Aprilia, 21 dicembre – In vista dell’approvazione del…",
+   "link": "https://www.sferamagazine.it/aprilia/politica/aprilia-coraggiosa-chiede-la-definizione-agevolata-per-imu-tari-e-gli-altri-tributi-comunali/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-15.05.27-300x200.jpeg",
+   "data": "2026-12-21T14:50:53.000Z",
+   "sezioniSito": [
+    "politica",
+    "aprilia coraggiosa",
+    "tasse"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"comunali\" nel titolo, \"conti del comune\" nel sottotitolo (17 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "74825f62f6fd",
    "titolo": "Aprilia Coraggiosa:”Serve un regolamento per la definizione agevolata dei tributi”",
    "sottotitolo": "APRILIA – Aprilia Coraggiosa chiede la definizione agevolata per IMU, TARI e gli altri tributi comunali:...",
    "link": "https://www.aprilianews.it/cronaca/aprilia-coraggiosaserve-un-regolamento-per-la-definizione-agevolata-dei-tributi/",
-   "immagine": null,
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-15.05.27-scaled.jpeg",
    "data": "2026-12-21T14:34:51.000Z",
    "sezioniSito": [
     "cronaca"
@@ -15,7 +51,8 @@
    "categoria": "annunci",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"APRILIA CORAGGIOSA CHIEDE DEFINIZIONE AGEVOLATA PER IMU, TAR\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 1,
+   "immagineProvata": true
   },
   {
    "id": "d70801136f8e",
