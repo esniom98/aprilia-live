@@ -168,7 +168,7 @@ function disegna(pezzi) {
   const posizione = contenuto.scrollTop;
   if (!['farmacie', 'oggi', 'rifiuti', 'necrologi', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
   if (ctx.vista !== 'rifiuti') { ctx.scegliZonaRifiuti = false; ctx.rifFiltro = null; } // uscendo dalla pagina, la scelta della zona si chiude
-  if (ctx.vista !== 'necrologi') { ctx.necOrdine = null; ctx.necCerca = ''; ctx.necTutti = false; ctx.necAperti = null; } // uscendo dalla pagina ricerca e ordine dei necrologi si azzerano
+  if (ctx.vista !== 'necrologi') { ctx.necOrdine = null; ctx.necCerca = ''; ctx.necTutti = false; } // uscendo dalla pagina ricerca e ordine dei necrologi si azzerano
   if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
   contenuto.scrollTop = posizione; // si resta dove si era (cambiando schermata ci pensa vai() a tornare in cima)

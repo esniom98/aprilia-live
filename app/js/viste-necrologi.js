@@ -1,7 +1,7 @@
 // Schermata "Necrologi": prossime esequie e annunci recenti, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
 import { h, icona } from './dom.js';
 import { lente } from './viste-farmacie.js';
-import { annunciDi, annunciPerDecesso, ricorrenzeDi, SPIEGA_RICORRENZA, necrologiValidi, testoEsequie, rigaDecesso, quandoEsequie, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
+import { annunciDi, annunciPerDecesso, necrologiValidi, testoEsequie, rigaDecesso, quandoEsequie, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { oggiIso } from './rifiuti.js';
 
 // Una candela accesa: sobria, adatta all'argomento
@@ -44,7 +44,6 @@ export function vistaNecrologi(ctx) {
     return [h('p', { class: 'vuoto' }, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.'), linkFonte(ctx), linkFuner24(ctx), nota];
   }
   ctx.necCerca ??= '';
-  ctx.necAperti ??= new Set();
   const perDecesso = ctx.necOrdine === 'decesso';
   const lista = h('div', { class: 'nec-lista' });
   const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca', onclick: () => { ctx.necCerca = ''; campo.value = ''; mostra(); campo.focus(); } }, '✕');
@@ -56,18 +55,6 @@ export function vistaNecrologi(ctx) {
     h('div', { class: 'nec-ordine', role: 'group', 'aria-label': 'Ordina gli annunci per' },
       ...[['esequie', 'Esequie'], ['decesso', 'Decesso']].map(([k, nome]) => h('button', { type: 'button', 'aria-pressed': String(perDecesso === (k === 'decesso')), onclick: () => { ctx.necOrdine = k; ctx.necTutti = false; ctx.ridisegna(); } }, nome))));
   const GRUPPO = 10; // la pagina non deve diventare lunghissima: si mostrano i primi 10 annunci, gli altri dietro "Mostra altri"
-  const gruppoRicorrenze = (g, cercando, q) => {
-    const voci = q ? g.voci.filter((r) => semplice(r.nome).includes(q)) : g.voci;
-    if (!voci.length) return null;
-    const aperto = cercando || ctx.necAperti.has(g.tipo);
-    return h('div', { class: 'nec-gruppo' },
-      h('button', { type: 'button', class: 'nec-gruppo-testa', 'aria-expanded': String(aperto), onclick: () => { if (ctx.necAperti.has(g.tipo)) ctx.necAperti.delete(g.tipo); else ctx.necAperti.add(g.tipo); mostra(); } },
-        h('span', {}, h('strong', {}, g.nome), h('small', {}, ` · ${voci.length} · ${SPIEGA_RICORRENZA[g.tipo]}`)),
-        h('span', { class: 'nec-freccia', 'aria-hidden': 'true' }, aperto ? '⌃' : '⌄')),
-      aperto && h('ul', { class: 'nec-ricorrenze' }, ...voci.map((r) => h('li', {},
-        h('span', {}, r.nome),
-        h('button', { type: 'button', class: 'nec-annuncio', 'aria-label': `Leggi l'annuncio di ${r.nome}`, onclick: () => ctx.apri({ link: r.link }) }, 'Annuncio', h('span', { 'aria-hidden': 'true' }, ' ↗'))))));
-  };
   const mostra = () => {
     x.hidden = !ctx.necCerca;
     const q = semplice(ctx.necCerca).trim();
@@ -85,9 +72,7 @@ export function vistaNecrologi(ctx) {
     }
     const resto = nascosti.reduce((a, b) => a + b, 0);
     if (resto > 0) pezzi.push(h('button', { type: 'button', class: 'pulsante secondario nec-altri', onclick: () => { ctx.necTutti = true; mostra(); } }, `Mostra altri ${resto} annunci`));
-    const gruppi = ricorrenzeDi(ctx.necrologi).map((g) => gruppoRicorrenze(g, !!q, q)).filter(Boolean);
-    if (!pezzi.length && !gruppi.length) pezzi.push(h('p', { class: 'vuoto' }, 'Nessun annuncio con questo nome.'));
-    if (gruppi.length) pezzi.push(h('h2', { class: 'rif-sezione' }, 'Ricorrenze'), ...gruppi);
+    if (!pezzi.length) pezzi.push(h('p', { class: 'vuoto' }, 'Nessun annuncio con questo nome.'));
     lista.replaceChildren(...pezzi);
   };
   mostra();

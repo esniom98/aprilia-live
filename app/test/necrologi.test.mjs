@@ -46,15 +46,3 @@ test('ordine per decesso: un solo elenco, il più recente per primo', async () =
   const { annunciPerDecesso } = await import('../js/necrologi.js');
   assert.deepEqual(annunciPerDecesso(dati, '2026-12-21').map((a) => a.id), ['a', 'b', 'c', 'f']);
 });
-
-test('ricorrenze: divise per tipo, voci non valide escluse, gruppi vuoti nascosti', async () => {
-  const { ricorrenzeDi } = await import('../js/necrologi.js');
-  const r = ricorrenzeDi({ ricorrenze: [
-    { id: 'm1', nome: 'Mensi Prova', tipo: 'mensile', link: L('m1') },
-    { id: 'o1', nome: 'Otta Prova', tipo: 'ottavario', link: L('o1') },
-    { id: 'x', nome: 'Strano', tipo: 'boh', link: L('x') },
-    { id: 'y', nome: 'Link Strano', tipo: 'annuale', link: 'https://altro.example/y/' }
-  ] });
-  assert.deepEqual(r.map((g) => [g.tipo, g.voci.length]), [['ottavario', 1], ['mensile', 1]]);
-  assert.deepEqual(ricorrenzeDi({}), []);
-});
