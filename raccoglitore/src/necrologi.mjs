@@ -9,13 +9,23 @@ import { vietato } from './robots.mjs';
 export const ORIGINE = 'https://www.aprilianews.it';
 export const ELENCO = `${ORIGINE}/servizi/necrologi/`;
 export const FONTE = { nome: 'Aprilia News', link: ELENCO };
-export const GIORNI = 30;
+export const ARCHIVIO = `${ORIGINE}/servizi/necrologi-archivio/`;
+export const GIORNI = 30; // dopo 30 giorni dal decesso l'annuncio sparisce
+export const MAX_ANNUNCI = 150; // e comunque non se ne tengono più di 150 (i più recenti)
+const MAX_SCARTATI = 80; // id già letti e troppo vecchi: serve solo a non rileggerli a ogni giro
 
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const GIORNI_SETT = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 
 const pulisci = (t) => String(t ?? '').replace(/&nbsp;/g, ' ').replace(/&#0?39;|&apos;|&rsquo;|&#8217;/g, "'").replace(/&amp;/g, '&').replace(/&quot;|&#8220;|&#8221;/g, '"').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 const iso = (g, m, a) => `${a}-${String(m).padStart(2, '0')}-${String(g).padStart(2, '0')}`;
+
+/** "Aprilia (LT) , 21/11/2026" -> { data: '2026-11-21', luogo: 'Aprilia (LT)' } oppure null. */
+function leggiDecesso(testo) {
+  const dm = /^(.*?),?\s*(\d{2})\/(\d{2})\/(\d{4})\s*$/.exec(pulisci(testo));
+  if (!dm) return null;
+  return { data: iso(dm[2], dm[3], dm[4]), luogo: pulisci(dm[1]).replace(/,$/, '').trim() || null };
+}
 
 /** Legge una pagina dell'elenco: [{ id, nome, eta, decesso: { data, luogo }, link }]. Una voce che non si legge bene viene saltata. */
 export function leggiElenco(html) {
@@ -25,16 +35,27 @@ export function leggiElenco(html) {
     const link = /href="(https:\/\/www\.aprilianews\.it\/servizi\/necrologi\/([a-z0-9-]+)\/)"/i.exec(blocco);
     const eta = /di anni:\s*(\d{1,3})/i.exec(blocco)?.[1];
     const dec = /cross\.png[\s\S]*?<p>([^<]*)<\/p>/i.exec(blocco)?.[1];
-    const dm = dec && /^(.*?),?\s*(\d{2})\/(\d{2})\/(\d{4})\s*$/.exec(pulisci(dec));
-    if (!nome || !link || !dm) continue;
-    const luogo = pulisci(dm[1]).replace(/,$/, '').trim();
-    out.push({
-      id: link[2], nome, eta: eta ? Number(eta) : null,
-      decesso: { data: iso(dm[2], dm[3], dm[4]), luogo: luogo || null },
-      link: link[1]
-    });
+    const decesso = dec && leggiDecesso(dec);
+    if (!nome || !link || !decesso) continue;
+    out.push({ id: link[2], nome, eta: eta ? Number(eta) : null, decesso, link: link[1] });
   }
   return out;
+}
+
+/** Pagina dell'archivio: solo nomi e link (senza date): [{ id, link }]. */
+export function leggiArchivio(html) {
+  return [...String(html ?? '').matchAll(/<a href="(https:\/\/www\.aprilianews\.it\/servizi\/necrologi\/([a-z0-9-]+)\/)"[^>]*>(?:(?!<\/a>)[\s\S])*?<h5[^>]*>/g)].map((m) => ({ id: m[2], link: m[1] }));
+}
+
+/** Pagina di un singolo annuncio: stessi dati della voce dell'elenco, più le esequie. Null se non si legge con certezza. */
+export function leggiDettaglio(html, { id, link }) {
+  const pagina = String(html ?? '');
+  const nome = pulisci(/<h1[^>]*entry-title[^>]*>([\s\S]*?)<\/h1>/.exec(pagina)?.[1]);
+  const eta = /di anni:\s*(\d{1,3})/i.exec(pagina)?.[1];
+  const dec = /cross\.png[\s\S]*?<p>([^<]*)<\/p>/i.exec(pagina)?.[1];
+  const decesso = dec && leggiDecesso(dec);
+  if (!nome || !decesso) return null;
+  return { id, nome, eta: eta ? Number(eta) : null, decesso, link, funerale: leggiEsequie(pagina, decesso.data) };
 }
 
 const giornoSettimana = (data) => GIORNI_SETT[new Date(`${data}T12:00:00Z`).getUTCDay()];
@@ -79,7 +100,7 @@ async function scarica(fetchFn, url) {
 }
 
 /** Costruisce dati/necrologi.json. attuale: il file di prima (per non rileggere gli annunci già letti). Se non riesce a leggere l'elenco: errore. */
-export async function costruisciNecrologi({ oggi, adesso = new Date(), attuale = null, fetchFn = fetch, attesa = 1500, maxPagine = 6, maxDettagli = 12 } = {}) {
+export async function costruisciNecrologi({ oggi, adesso = new Date(), attuale = null, fetchFn = fetch, attesa = 1500, maxPagine = 6, maxDettagli = 12, maxArchivio = 4, maxNuovi = 12 } = {}) {
   const robots = await scarica(fetchFn, `${ORIGINE}/robots.txt`).catch(() => '');
   if (vietato(robots, '/servizi/necrologi/')) throw new Error('robots.txt non permette la lettura');
   const noti = new Map((attuale?.annunci ?? []).map((a) => [a.id, a]));
@@ -95,10 +116,34 @@ export async function costruisciNecrologi({ oggi, adesso = new Date(), attuale =
     for (const v of voci) { visti.add(v.id); tutti.set(v.id, { ...tutti.get(v.id), ...v }); }
     if (!nuove.length || !recenti(voci, oggi).length) break; // pagina uguale alla precedente (il sito a volte la ripete) o tutta di annunci vecchi: basta
   }
-  const annunci = recenti([...tutti.values()], oggi);
+  // Archivio: dopo gli ultimi 8 annunci il sito dà solo nomi e link. Per ogni nome nuovo si legge la sua pagina (data, età, esequie).
+  // Gli annunci troppo vecchi si ricordano come "scartati" per non rileggerli. Poche pagine per giro (maxNuovi): il resto al giro dopo.
+  const scartati = new Set(attuale?.scartati ?? []);
+  const daDettaglio = new Set();
+  let nuovi = 0;
+  archivio: for (let p = 1; p <= maxArchivio; p++) {
+    await pausa(attesa);
+    let voci;
+    try { voci = leggiArchivio(await scarica(fetchFn, p === 1 ? ARCHIVIO : `${ARCHIVIO}page/${p}/`)); } catch { break; }
+    if (!voci.length) break;
+    let trovati = 0;
+    for (const v of voci) {
+      if (tutti.has(v.id) || scartati.has(v.id)) continue;
+      if (nuovi >= maxNuovi) break archivio;
+      await pausa(attesa);
+      nuovi++;
+      let a = null;
+      try { a = leggiDettaglio(await scarica(fetchFn, v.link), v); } catch { continue; }
+      if (!a) continue;
+      if (recenti([a], oggi).length) { tutti.set(a.id, a); daDettaglio.add(a.id); trovati++; } else scartati.add(a.id);
+    }
+    if (!trovati && !voci.some((v) => tutti.has(v.id) && recenti([tutti.get(v.id)], oggi).length)) break; // pagina tutta di annunci vecchi: basta
+  }
+  const annunci = recenti([...tutti.values()], oggi).slice(0, MAX_ANNUNCI);
   let letti = 0;
   const treGiorni = new Date(Date.parse(`${oggi}T12:00:00Z`) - 3 * 86400_000).toISOString().slice(0, 10);
   for (const a of annunci) {
+    if (daDettaglio.has(a.id)) continue; // appena letto dalla sua pagina
     const vecchio = noti.get(a.id);
     // già letto: lo teniamo. Se le esequie non c'erano, si riprova solo per i decessi degli ultimi 3 giorni (l'annuncio può completarsi).
     if (vecchio && (vecchio.funerale || (vecchio.funerale === null && a.decesso.data < treGiorni))) { a.funerale = vecchio.funerale; continue; }
@@ -107,13 +152,13 @@ export async function costruisciNecrologi({ oggi, adesso = new Date(), attuale =
     letti++;
     try { a.funerale = leggiEsequie(await scarica(fetchFn, a.link), a.decesso.data); } catch { if (vecchio) a.funerale = vecchio.funerale ?? null; }
   }
-  return { aggiornato: adesso.toISOString(), fonte: FONTE, annunci };
+  return { aggiornato: adesso.toISOString(), fonte: FONTE, annunci, scartati: [...scartati].filter((id) => !annunci.some((a) => a.id === id)).slice(-MAX_SCARTATI) };
 }
 
 export const dataItalia = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(d);
 
-/** Per non disturbare il sito: si rilegge se l'ultimo controllo ha più di 2 ore. */
+/** Per non disturbare il sito: si rilegge se l'ultimo controllo ha più di 1 ora. */
 export function serveAggiornare(attuale, adesso = Date.now()) {
   const t = Date.parse(attuale?.aggiornato ?? '');
-  return !Number.isFinite(t) || adesso - t > 2 * 3600_000 || t > adesso;
+  return !Number.isFinite(t) || adesso - t > 3600_000 || t > adesso;
 }
