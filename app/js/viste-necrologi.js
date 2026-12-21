@@ -23,13 +23,13 @@ const linkFuner24 = (ctx) => h('button', { type: 'button', class: 'rif-link nec-
 function scheda(ctx, a, oggi) {
   const f = a.funerale && a.funerale.data >= oggi ? a.funerale : null;
   return h('article', { class: 'nec-scheda', 'aria-label': `${a.nome}. ${rigaDecesso(a)}.${f ? ` Esequie: ${quandoEsequie(f.data, oggi).toLowerCase()} alle ${f.ora}${f.luogo ? `, ${f.luogo}` : ''}.` : ''}` },
-    h('h3', {}, a.nome),
+    h('div', { class: 'nec-riga' },
+      h('h3', {}, a.nome),
+      h('button', { type: 'button', class: 'nec-annuncio', 'aria-label': `Leggi l'annuncio di ${a.nome}`, onclick: () => ctx.apri({ link: a.link }) }, 'Annuncio', h('span', { 'aria-hidden': 'true' }, ' ↗'))),
     h('p', { class: 'nec-decesso' }, rigaDecesso(a)),
     f && h('div', { class: `nec-esequie${f.data === oggi ? ' oggi' : ''}` },
-      h('span', { class: 'nec-etichetta' }, 'ESEQUIE'),
-      h('strong', {}, testoEsequie(f, oggi)),
-      f.luogo && h('span', { class: 'nec-luogo' }, f.luogo)),
-    h('button', { type: 'button', class: 'nec-annuncio', onclick: () => ctx.apri({ link: a.link }) }, 'Leggi l\u2019annuncio', h('span', { 'aria-hidden': 'true' }, ' ↗')));
+      h('span', { class: 'nec-quando' }, h('span', { class: 'nec-etichetta' }, 'ESEQUIE'), h('strong', {}, testoEsequie(f, oggi))),
+      f.luogo && h('span', { class: 'nec-luogo' }, f.luogo)));
 }
 
 // Cerca per nome, senza badare a maiuscole e accenti
@@ -65,7 +65,7 @@ export function vistaNecrologi(ctx) {
     } else {
       const p = prossime.filter(dentro), r = altri.filter(dentro);
       if (p.length) pezzi.push(h('h2', { class: 'rif-sezione' }, 'Prossime esequie'), ...p.map((a) => scheda(ctx, a, oggi)));
-      if (r.length) pezzi.push(h('h2', { class: 'rif-sezione' }, p.length ? 'Altri annunci (esequie già svolte o non indicate)' : 'Annunci recenti'), ...r.map((a) => scheda(ctx, a, oggi)));
+      if (r.length) pezzi.push(h('h2', { class: 'rif-sezione' }, p.length ? 'Esequie già svolte o non indicate' : 'Annunci recenti'), ...r.map((a) => scheda(ctx, a, oggi)));
     }
     if (!pezzi.length) pezzi.push(h('p', { class: 'vuoto' }, 'Nessun annuncio con questo nome.'));
     lista.replaceChildren(...pezzi);
