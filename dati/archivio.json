@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "d01c7ca8dbfc",
+   "titolo": "Aprilia, definizione agevolata: proposta del centrosinistra",
+   "sottotitolo": "Aprilia Coraggiosa torna a chiedere alla Commissione straordinaria l’introduzione di un regolamento per i tributi comunali arretrati L'articolo Aprilia, definizione agevolata:…",
+   "link": "https://www.latinanews.eu/aprilia-definizione-agevolata-proposta-del-centrosinistra/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/10/ALLEATI-CENTROSINISTRA_CANDIDATURA-ZINGARETTI.jpeg",
+   "data": "2026-12-21T19:02:00.000Z",
+   "sezioniSito": [
+    "politica",
+    "aprilia",
+    "centrosinistra",
+    "definizione",
+    "proposta"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"centrosinistra\" nel titolo, \"comunali\" nel sottotitolo (13 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "e0db4533b489",
    "titolo": "HOTEL TRASFORMATO IN PIAZZA DI SPACCIO AD APRILIA: CONDANNATO IL GIOVANE PUSHER",
    "sottotitolo": "Dopo alcune segnalazioni, i Carabinieri del Reparto Territoriale di Aprilia erano intervenuti nell’hotel e avevano arrestato due soggetti 6 mesi di reclusione e riconosciuta…",
