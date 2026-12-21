@@ -31,7 +31,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"polizia\" nel titolo, \"inchiesta\" nel titolo, \"indagin\" nel sottotitolo, \"procura\" nel sottotitolo (13 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d01c7ca8dbfc",
