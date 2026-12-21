@@ -116,3 +116,26 @@ export function ultimoGiorno(dati, zona) {
   const g = giorniZona(dati, zona);
   return g ? Object.keys(g).sort().pop() : null;
 }
+
+/** Il lunedì della settimana di una data ('AAAA-MM-GG'). */
+export const lunediDi = (data) => piuGiorni(data, -((giornoSettimana(data) + 6) % 7));
+
+/** "Questa settimana", "Settimana prossima" o "Dal 4 gennaio": titolo del gruppo di giorni. */
+export function titoloSettimana(data, oggi) {
+  const diff = Math.round((Date.parse(`${lunediDi(data)}T12:00:00Z`) - Date.parse(`${lunediDi(oggi)}T12:00:00Z`)) / (7 * 86400_000));
+  return diff <= 0 ? 'Questa settimana' : diff === 1 ? 'Settimana prossima' : `Dal ${giornoEMese(lunediDi(data))}`;
+}
+
+/** Per ogni rifiuto, la prossima volta che passa: [{ tipo, data, giorni }] in ordine di data. Cerca nei giorni noti del calendario; chi non compare non è in lista. */
+export function prossimoPerTipo(dati, zona, oggi, entro = 21) {
+  const out = [];
+  for (const tipo of TIPI) {
+    for (let i = 0; i < entro; i++) {
+      const data = piuGiorni(oggi, i);
+      const t = tipoDelGiorno(dati, zona, data);
+      if (t == null) break;
+      if (t === tipo) { out.push({ tipo, data, giorni: i }); break; }
+    }
+  }
+  return out.sort((a, b) => a.data.localeCompare(b.data));
+}

@@ -12,7 +12,7 @@ import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni, vistaOggi, chiu
 import { vistaFarmacie } from './viste-farmacie.js';
 import { vistaMenu } from './viste-menu.js';
 import { vistaRifiuti } from './viste-rifiuti.js';
-import { rifiutiValidi } from './rifiuti.js';
+import { rifiutiValidi, oggiIso } from './rifiuti.js';
 import { farmacieValide } from './farmacie.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
@@ -319,8 +319,9 @@ if (ctx.dati.storie.length) chiudiAvvio(); // notizie già in memoria: si parte 
 caricaNotizie().finally(chiudiAvvio); // prima apertura: si aspetta la rete (o l'errore)
 setTimeout(chiudiAvvio, 4000); // mai più di 4 secondi
 controllaAggiornamento($('aggiornamento'));
-setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); } }, MINUTI_RICONTROLLO * 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaRifiuti(); controllaAggiornamento($('aggiornamento')); if (ctx.vista === 'menu') disegna(); } }); // riaprendo l'app il menù si ridisegna con la data e i giorni di oggi
+let giornoVisto = oggiIso();
+setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); if (oggiIso() !== giornoVisto) { giornoVisto = oggiIso(); if (ctx.vista === 'menu' || ctx.vista === 'rifiuti') disegna(); } } }, MINUTI_RICONTROLLO * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaRifiuti(); controllaAggiornamento($('aggiornamento')); if (ctx.vista === 'menu' || ctx.vista === 'rifiuti') disegna(); } }); // riaprendo l'app il menù si ridisegna con la data e i giorni di oggi
 
 // Indietro del telefono nella pagina Farmacie con la ricerca attiva: la azzera e mostra di nuovo tutte le farmacie
 function azzeraFarmacie() {

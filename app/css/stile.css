@@ -453,3 +453,10 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-testo="molto-grande"] .menu-icone { grid-template-columns: 1fr; }
 :root[data-testo="molto-grande"] .rif-legenda { grid-template-columns: 1fr; }
 :root[data-contrasto-alto] .rif-chip, :root[data-contrasto-alto] .avviso-rif { box-shadow: inset 0 0 0 2px var(--linea); }
+
+.rif-sezione-testa { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.rif-sezione-testa .rif-sezione { margin: 0 2px; }
+.rif-settimana { flex: none; margin: 4px 2px -4px; font-size: calc(14px * var(--scala-testo)); font-weight: 800; color: var(--testo); }
+.rif-quando { flex: none; font-size: calc(14px * var(--scala-testo)); font-weight: 700; color: var(--secondario); text-align: right; }
+.rif-riga.oggi .rif-quando { color: var(--testo); }
+:root[data-testo="molto-grande"] .rif-sezione-testa { flex-direction: column; align-items: flex-start; }
