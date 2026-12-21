@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "45aa4ca5aaa8",
+   "titolo": "Aprilia, furto al Banco Alimentare: rubati cibo e fondi per i più poveri",
+   "sottotitolo": "Danneggiato il magazzino pontino, sottratti anche gli incassi della raccolta solidale. L'organizzazione avvia una campagna per riparare i danni L'articolo Aprilia, furto al Banco…",
+   "link": "https://www.affaritaliani.it/roma/aprilia-furto-al-banco-alimentare-rubati-cibo-e-soldi-destinati-ai-poveri.html",
+   "immagine": "https://www.affaritaliani.it/wp-content/uploads/2026/12/banco-alimentare.jpg",
+   "data": "2026-12-21T08:00:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Affaritaliani",
+   "fonteUrl": "https://www.affaritaliani.it",
+   "fonte": "Affaritaliani",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo, \"rubat\" nel titolo (12 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbjhISmczNy0xdWo3R3gwYzBRS0RYMXJ6Q1FOZjFzN05xR3MtTmdMNXdHRy1pWTlkV204ZGZEc19GcmJUalJzdHQ3X0ZBYlk3V3RwM25FdDJzSVhndENfVF9zb0dsbGhZQmRjaTRXTlBVSEJYUXBNNDhwMTA0XzhFTUNkX1JBZl8xVmlncTh6d3lfczdCSUY1N0hEcC1TekJPcEVDZ3lfd0xfZXZYRWlENVNB?oc=5",
+   "immagineVerificata": true
+  },
+  {
    "id": "42da66a883fe",
    "titolo": "Natale Apriliano - XXV Candlelight, una serata di emozioni e musica: \"Una festa della comunità\"",
    "sottotitolo": "Ancora una volta, i Liberi Cantores si sono confermati protagonisti e artefici di una manifestazione capace di trasformare il tradizionale concerto natalizio in una vera festa…",
@@ -53,7 +72,7 @@
    "categoria": "annunci",
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "838e4bb87b2f",
