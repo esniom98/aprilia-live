@@ -1,19 +1,19 @@
 {
-  "aggiornato": "2026-12-21T11:28:59.386Z",
+  "aggiornato": "2026-12-21T11:50:10.692Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-21T11:13:57.103Z",
-      "errore": "https://www.aprilianews.it/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.aprilianews.it/rss/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.aprilianews.it/rss.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.aprilianews.it/index.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://aprilianews.it/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "feedUsato": null,
-      "lette": 0,
-      "nuove": 0
+      "ok": true,
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
+      "errore": null,
+      "feedUsato": "https://www.aprilianews.it/feed/",
+      "lette": 10,
+      "nuove": 4
     },
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,16 +31,16 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
       "lette": 9,
-      "nuove": 2
+      "nuove": 1
     },
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
@@ -67,11 +67,11 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 2,
-      "nuove": 1
+      "nuove": 0
     },
     "ilcorrieredilatina": {
       "nome": "Il Corriere di Latina",
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 0,
@@ -94,7 +94,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 5,
@@ -103,7 +103,7 @@
     "ansalazio": {
       "nome": "ANSA Lazio",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
       "lette": 0,
@@ -112,7 +112,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -129,26 +129,26 @@
     },
     "mondoreale": {
       "nome": "Mondoreale",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-21T11:13:57.103Z",
-      "errore": "https://www.mondoreale.it/feed/: fetch failed (ETIMEDOUT) | https://www.mondoreale.it/rss/: fetch failed (ETIMEDOUT) | https://www.mondoreale.it/rss.xml: fetch failed (ETIMEDOUT) | https://www.mondoreale.it/index.xml: fetch failed (ETIMEDOUT) | https://mondoreale.it/feed/: fetch failed (ETIMEDOUT)",
-      "feedUsato": null,
-      "lette": 0,
-      "nuove": 0
+      "ok": true,
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
+      "errore": null,
+      "feedUsato": "https://www.mondoreale.it/feed/",
+      "lette": 2,
+      "nuove": 1
     },
     "latinanews": {
       "nome": "LatinaNews",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-21T11:13:57.103Z",
-      "errore": "https://www.latinanews.eu/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.latinanews.eu/rss/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.latinanews.eu/rss.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.latinanews.eu/index.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://latinanews.eu/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "feedUsato": null,
+      "ok": true,
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
+      "errore": null,
+      "feedUsato": "https://www.latinanews.eu/feed/",
       "lette": 0,
       "nuove": 0
     },
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 0,
@@ -156,17 +156,17 @@
     },
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-21T11:13:57.103Z",
-      "errore": "https://laprovincialatina.it/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://laprovincialatina.it/rss/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://laprovincialatina.it/rss.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://laprovincialatina.it/index.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.laprovincialatina.it/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "feedUsato": null,
-      "lette": 0,
-      "nuove": 0
+      "ok": true,
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
+      "errore": null,
+      "feedUsato": "https://laprovincialatina.it/feed/",
+      "lette": 1,
+      "nuove": 1
     },
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 0,
@@ -174,17 +174,17 @@
     },
     "telegolfo": {
       "nome": "Telegolfo",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-21T11:13:57.103Z",
-      "errore": "https://www.telegolfo.com/feed/: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Ffeed%2F&y=ipc:3.41.210.132:1797852920.213\"></meta>) | https://www.telegolfo.com/rss/: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Frss%2F&y=ipc:3.41.210.132:1797852920.391\"></meta><) | https://www.telegolfo.com/rss.xml: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Frss.xml&y=ipc:3.41.210.132:1797852920.568\"></meta>) | https://www.telegolfo.com/index.xml: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Findex.xml&y=ipc:3.41.210.132:1797852920.745\"></met) | https://telegolfo.com/feed/: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Ffeed%2F&y=ipc:3.41.210.132:1797852921.304\"></meta>)",
-      "feedUsato": null,
+      "ok": true,
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
+      "errore": null,
+      "feedUsato": "https://www.telegolfo.com/feed/",
       "lette": 0,
       "nuove": 0
     },
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 0,
@@ -193,7 +193,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2026-12-21T11:28:59.386Z",
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 0,
@@ -201,16 +201,16 @@
     },
     "googlenews": {
       "nome": "Google Notizie",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-21T11:13:57.103Z",
-      "errore": "Aprilia Latina: risposta 503 | Aprilia carabinieri polizia: risposta 503 | Aprilia sindaco comune: risposta 503 | Aprilia Campoverde: risposta 503 | Aprilia scuola ospedale: risposta 503 | Aprilia: risposta 503 | notizie Aprilia: risposta 429",
-      "feedUsato": null,
-      "lette": 0,
-      "nuove": 0
+      "ok": true,
+      "ultimoSuccesso": "2026-12-21T11:50:10.692Z",
+      "errore": null,
+      "feedUsato": "Google Notizie",
+      "lette": 13,
+      "nuove": 1
     }
   },
   "raggruppamento": {
-    "testiLetti": 204,
+    "testiLetti": 206,
     "giudice": "spento (scelta dell'admin)",
     "domandeGiudice": 0
   },
@@ -234,15 +234,6 @@
       "motivo": "indizi troppo deboli (cronaca 1; cronaca senza parole forti)"
     },
     {
-      "id": "906dab4d860c",
-      "titolo": "Scheda squadra Akkademy Aprilia",
-      "fonte": "Tuttocampo",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMUNfRm1xdl9OWThMc25BUVB4UzVTZHFEeVpYZWR0TDl0NTNLU29TbGRmM2FWbUlyOWUtMll0UXRxLUFQV3V4WElTNmNmZGRSNmFJM3hDakJIckhiZnp6SUJzcHZXcTNzVGlCWW5La1JXR0N2ZXBFQW9HZjlNX3pCWFhSNVBTQ0dDZkMwQnlLaVByc2cyQ2hB?oc=5",
-      "messaIn": "annunci",
-      "scartata": "sport",
-      "motivo": "indizi troppo deboli (sport 2)"
-    },
-    {
       "id": "d5cb7289c520",
       "titolo": "Aprilia: Vince 100mila euro al gratta e vinci",
       "fonte": "Aprilia News",
@@ -250,6 +241,15 @@
       "messaIn": "annunci",
       "scartata": "cronaca",
       "motivo": "indizi troppo deboli (cronaca 6, annunci 6)"
+    },
+    {
+      "id": "906dab4d860c",
+      "titolo": "Scheda squadra Akkademy Aprilia",
+      "fonte": "Tuttocampo",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMUNfRm1xdl9OWThMc25BUVB4UzVTZHFEeVpYZWR0TDl0NTNLU29TbGRmM2FWbUlyOWUtMll0UXRxLUFQV3V4WElTNmNmZGRSNmFJM3hDakJIckhiZnp6SUJzcHZXcTNzVGlCWW5La1JXR0N2ZXBFQW9HZjlNX3pCWFhSNVBTQ0dDZkMwQnlLaVByc2cyQ2hB?oc=5",
+      "messaIn": "annunci",
+      "scartata": "sport",
+      "motivo": "indizi troppo deboli (sport 2)"
     },
     {
       "id": "2b6928aa2da1",
@@ -290,6 +290,12 @@
   ],
   "controlloCategorie": {
     "margineStretto": [
+      {
+        "titolo": "Aprilia, Officina Dem, successo per la prima tappa della Scuola di Alta Formazione Politica e Amministrativa",
+        "fonte": "Mondoreale",
+        "categoria": "eventi",
+        "punti": "eventi 7, politica 6"
+      },
       {
         "titolo": "BANCO ALIMENTARE E C.B. RONDINE COLPITE DAI LADRI: LA SOLIDARIETÀ DI SINISTRA ITALIANA",
         "fonte": "LatinaTu",

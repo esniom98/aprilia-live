@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "9537368688ff",
+   "titolo": "Aprilia, Officina Dem, successo per la prima tappa della Scuola di Alta Formazione Politica e Amministrativa",
+   "sottotitolo": "Restituire alla formazione politica un ruolo centrale nella costruzione della futura classe dirigente e nella preparazione delle nuove generazioni alle responsabilità di governo…",
+   "link": "https://www.mondoreale.it/2026/12/aprilia-officina-dem-successo-per-la-prima-tappa-della-scuola-di-alta-formazione-politica-e-amministrativa/",
+   "immagine": "https://www.mondoreale.it/wp-content/uploads/2026/12/IMG_7467-29204f22e9-1024x576.jpg",
+   "data": "2026-12-21T11:30:28.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"scuola\" nel titolo, \"classe\" nel sottotitolo (7 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "b0e455637c0f",
    "titolo": "Aprilia, colpiti Banco Alimentare e Protezione Civile: l’appello solidale del Comitato Rete",
    "sottotitolo": "Il Comitato Rete di Aprilia esprime solidarietà alle due organizzazioni di volontariato colpite e invita la cittadinanza a sostenere la raccolta fondi Il Comitato Rete di Aprilia…",
@@ -23,6 +40,23 @@
    "immagineVerificata": true
   },
   {
+   "id": "769e1d390d71",
+   "titolo": "Aprilia, vergogna prima di Natale: ladri nei magazzini della solidarietà, ora scatta la mobilitazione",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPclY3azBpaVRidUhVck1jZmtuTUh3Z2xEaWhDcUxQVmc2V0ZHRXppcF9BM041VE5mTHV0RWE2R3FSODJnaVEyRUhRUUpUU21vcm95YzIyUUFSSlV0cFQ0TkNPRGZtM1Nydzc4WU5jRGhUOHJpY3Rhc1UzRzNGMkpvRTdZZVlvU3phVEtkUjdRRjdKYlU0VU9rYnNDbHFNQVJoaTdaSFZwVlE5Q1lJVHU0dWxRMW5qOGpMejk0NGxpY09hbGRzbFNUWUJENkJRdw?oc=5",
+   "immagine": null,
+   "data": "2026-12-21T11:25:14.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Etruria News",
+   "fonteUrl": "https://etrurianews.it",
+   "fonte": "Etruria News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"ladri\" nel titolo (6 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "8c1b19d90c06",
    "titolo": "MAXI DEPOSITO DI SIGARETTE CONTRAFFATTE: L’ULTIMO DEI CONTRABBANDIERI IN SILENZIO DAL GIUDICE",
    "sottotitolo": "Interrogato l’ultimo dei 17 contrabbandieri arrestati lo scorso 10 dicembre ad Aprilia Si è avvalso della facoltà di non rispondere l’ultimo dei contrabbandieri arrestato insieme…",
@@ -40,6 +74,24 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immagineVerificata": true
+  },
+  {
+   "id": "22fc00a5b2ad",
+   "titolo": "Aprilia – WASH & GO Lavanderia self-service, Prezzi Shock e Assistenza Gratuita",
+   "sottotitolo": "Aprilia – WASH & GO Lavanderia self service con Prezzi Shock e Assistenza gratuita. Nel cuore...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-wash-go-lavanderia-self-service-prezzi-shock-e-assistenza-gratuita-2/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261205-WA0047.jpg",
+   "data": "2026-12-21T11:16:59.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
    "immagineProvata": true
   },
   {
