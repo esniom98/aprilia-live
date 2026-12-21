@@ -2,7 +2,7 @@
 
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
 > Stato (21/12, ore 18:30): **menù iniziale e schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi e Numeri utili costruite, versione 0.8.0** (le altre si aggiungono quando esistono). Bus e le altre idee restano da fare; Numeri utili costruiti (3.4). Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
-> Proposta del 21/12: **riquadro della farmacia di turno** nella pagina Farmacie, 3 bozze in `app-prove/farmacie/riquadro-turno/`, consigliata A (dettagli in `docs/PROGETTO.md`, sezione 5.11), da scegliere.
+> Proposta del 21/12: **riquadro della farmacia di turno** nella pagina Farmacie, 3 bozze in `app-prove/farmacie/riquadro-turno/`, **scelta A, costruita nella 0.9.3** (dettagli in `docs/PROGETTO.md`, sezione 5.11).
 > Proposta del 21/12: **barra in basso e menù**, 3 bozze in `app-prove/barra-navigazione/`, consigliata A (sezione 1 bis), da scegliere.
 > Collegato a: `docs/PROGETTO.md`, sezione 13. Bozze grafiche: `app-prove/menu-iniziale/` nella cartella del progetto.
 

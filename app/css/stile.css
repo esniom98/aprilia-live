@@ -361,17 +361,19 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-tasti-grandi] .cerca-azzera, :root[data-tasti-grandi] .indietro-testata { min-height: 50px; min-width: 50px; }
 .indietro-testata { flex: none; width: 36px; height: 40px; margin-left: -8px; border: 0; background: none; color: var(--testo); font-size: 34px; line-height: 1; font-weight: 400; padding: 0 0 4px; }
 .indietro-testata[hidden] { display: none; }
-.turno-oggi { flex: none; border-radius: 12px; background: #C6F432; color: #0A0F1E; padding: 5px 8px 5px 12px; display: flex; flex-direction: column; gap: 3px; }
+.turno-oggi { flex: none; border-radius: 14px; background: #C6F432; color: #0A0F1E; padding: 7px 8px 7px 12px; display: flex; flex-direction: column; gap: 5px; }
 .turno-riga { display: flex; align-items: center; gap: 8px; }
-.turno-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: calc(12px * var(--scala-testo)); line-height: 1.15; }
-.turno-titolo { font-size: calc(11px * var(--scala-testo)); font-weight: 800; letter-spacing: .3px; }
-.turno-testo strong { font-size: calc(16px * var(--scala-testo)); font-weight: 800; }
-.turno-dopo-gruppo { border-top: 1px solid rgba(10,15,30,.25); padding-top: 3px; display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: start; }
-.turno-dopo-gruppo > .turno-titolo { grid-row: 1 / span 3; padding-top: 1px; }
-.turno-dopo-gruppo > .turno-dopo { grid-column: 2; }
-.turno-dopo { font-size: calc(12.5px * var(--scala-testo)); line-height: 1.25; }
+.turno-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: calc(13px * var(--scala-testo)); line-height: 1.2; }
+.turno-titolo { display: flex; align-items: center; gap: 6px; font-size: calc(11px * var(--scala-testo)); font-weight: 800; letter-spacing: .4px; }
+.turno-titolo i { flex: none; width: calc(8px * var(--scala-testo)); height: calc(8px * var(--scala-testo)); border-radius: 50%; background: #128040; box-shadow: 0 0 0 3px rgba(18,128,64,.25); }
+.turno-testo strong { font-size: calc(17px * var(--scala-testo)); font-weight: 800; }
+.turno-quando { font-weight: 700; }
 .turno-azioni { flex: none; display: flex; gap: 6px; }
-.turno-oggi .tondo { width: max(40px, var(--tocco)); height: max(40px, var(--tocco)); }
+.turno-tasto { display: flex; flex-direction: column; align-items: center; gap: 1px; color: #0A0F1E; text-decoration: none; font-size: calc(11px * var(--scala-testo)); font-weight: 700; }
+.turno-oggi .tondo { width: max(42px, var(--tocco)); height: max(42px, var(--tocco)); }
+.turno-dopo-box { border-radius: 10px; background: rgba(10,15,30,.1); padding: 5px 9px; display: flex; flex-direction: column; gap: 2px; margin-right: 4px; }
+.turno-dopo { display: flex; align-items: baseline; gap: 7px; font-size: calc(12.5px * var(--scala-testo)); line-height: 1.25; }
+.turno-etichetta { flex: none; font-size: calc(11px * var(--scala-testo)); font-weight: 800; letter-spacing: .3px; text-transform: uppercase; }
 .nota-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; min-height: 32px; }
 .turno-link { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 2px solid var(--accento); border-radius: 14px; background: none; color: var(--testo); font-size: calc(14px * var(--scala-testo)); text-align: left; }
 .turno-link .croce { width: calc(22px * var(--scala-testo)); height: calc(22px * var(--scala-testo)); }

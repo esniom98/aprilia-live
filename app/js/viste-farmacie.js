@@ -1,6 +1,6 @@
 // Schermata "Farmacie": elenco con orari, aperta/chiusa adesso, chiama e mappe. Si apre dal tasto Farmacie della Home.
 import { h } from './dom.js';
-import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, turniAdesso, orarioTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia } from './farmacie.js';
+import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, turniAdesso, orarioTurno, quandoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia } from './farmacie.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 function disegno(viewBox, percorso, classe) {
@@ -42,29 +42,31 @@ function scheda(f, stato, quando) {
 
 const PAGINA_TURNO = 'https://www.farmaciediturno.org/comune.asp?cod=59001';
 
-// Striscia verde FISSA: la farmacia di turno resta sempre in vista sotto la ricerca; sotto c'è quella di domani (o, dopo la mezzanotte, di oggi).
+// Riquadro verde FISSO: la farmacia di turno resta sempre in vista sotto la ricerca.
+// Dentro: "Di turno adesso", nome, via, fino a che ora è aperta, tasti Chiama e Mappa con la scritta; sotto una riga con chi dà il cambio (domani).
 // Senza dati validi: un tasto con il link al sito.
+const pulisci = (nome) => nome.replace(/^Farmacia /i, '').replace(/\s*\(.*\)$/, '');
 function strisciaTurno(ctx, adesso, visibili) {
-  const riga = ({ nome, f, turno }) => {
-    const orario = /fino a domani/i.test(turno) ? '' : orarioTurno(turno); // "8:30 fino a domani" lo dice già il titolo del gruppo
-    return h('div', { class: 'turno-dopo' }, h('strong', {}, (f?.nome ?? nome).replace(/^Farmacia /i, '').replace(/\s*\(.*\)$/, '')), orario && ` · ${orario}`);
-  };
-  const gruppo = (etichetta, lista) => lista.length > 0 && h('div', { class: 'turno-dopo-gruppo' }, h('span', { class: 'turno-titolo' }, etichetta.toUpperCase()), ...lista.map(riga));
+  const dopo = (etichetta, lista) => lista.map(({ nome, f, turno }) => {
+    const orario = /fino a domani/i.test(turno) ? '' : orarioTurno(turno);
+    return h('div', { class: 'turno-dopo' }, h('span', { class: 'turno-etichetta' }, etichetta), h('span', { class: 'turno-dopo-testo' }, h('strong', {}, pulisci(f?.nome ?? nome)), orario && ` · ${orario}`));
+  });
   return h('section', { class: 'turno-oggi', 'aria-label': 'Farmacia di turno' },
-    ...visibili.map(({ nome, f }, i) => {
+    ...visibili.map(({ nome, f, turno }, i) => {
       const chiama = f && linkChiama(f);
       const mappa = f && linkMappa(f);
+      const quando = quandoTurno(adesso, { turno });
       return h('div', { class: 'turno-riga' },
         h('div', { class: 'turno-testo' },
-          h('span', { class: 'turno-titolo' }, i === 0 ? `✚ DI TURNO ${adesso.titolo}` : '✚ DI TURNO'),
+          h('span', { class: 'turno-titolo' }, h('i', { 'aria-hidden': 'true' }), i === 0 ? 'DI TURNO ADESSO' : 'DI TURNO'),
           h('strong', {}, f?.nome ?? nome),
-          f?.indirizzo && h('span', { class: 'turno-indirizzo' }, f.indirizzo)),
+          f?.indirizzo && h('span', { class: 'turno-indirizzo' }, f.indirizzo),
+          quando && h('span', { class: 'turno-quando' }, quando)),
         (chiama || mappa) && h('div', { class: 'turno-azioni' },
-          chiama && h('a', { class: 'tondo chiama', href: chiama, 'aria-label': `Chiama ${f.nome}` }, telefono()),
-          mappa && h('a', { class: 'tondo mappa', href: mappa, target: '_blank', rel: 'noopener', 'aria-label': `Indicazioni stradali per ${f.nome}` }, posizione())));
+          chiama && h('a', { class: 'turno-tasto', href: chiama, 'aria-label': `Chiama ${f.nome}` }, h('span', { class: 'tondo chiama' }, telefono()), h('span', {}, 'Chiama')),
+          mappa && h('a', { class: 'turno-tasto', href: mappa, target: '_blank', rel: 'noopener', 'aria-label': `Indicazioni stradali per ${f.nome}` }, h('span', { class: 'tondo mappa' }, posizione()), h('span', {}, 'Mappa'))));
     }),
-    gruppo(adesso.etichettaAnche, adesso.anche),
-    gruppo(adesso.etichettaDomani, adesso.domani));
+    ...(adesso.anche.length || adesso.domani.length ? [h('div', { class: 'turno-dopo-box' }, ...dopo(adesso.etichettaAnche, adesso.anche), ...dopo(adesso.etichettaDomani, adesso.domani))] : []));
 }
 
 const tastoLinkTurno = (ctx) => h('button', { type: 'button', class: 'turno-link', onclick: () => ctx.apri({ link: PAGINA_TURNO }) },
