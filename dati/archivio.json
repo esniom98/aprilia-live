@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "f8e0bc7606d3",
+   "titolo": "BANCO ALIMENTARE E C.B. RONDINE COLPITE DAI LADRI: LA SOLIDARIETÀ DI SINISTRA ITALIANA",
+   "sottotitolo": "“Colpire chi aiuta è ferire l’intera comunità. Piena vicinanza al Banco Alimentare e alla C.B. Rondine”. La solidarietà arrivata da Sinistra Italiana Aprilia. “È difficile trovare…",
+   "link": "https://latinatu.it/banco-alimentare-e-c-b-rondine-colpite-dai-ladri-la-solidarieta-di-sinistra-italiana/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/961465285_1613061597516255_8616585823681618002_n-1-1024x461.jpg",
+   "data": "2026-12-21T08:19:28.000Z",
+   "sezioniSito": [
+    "politica",
+    "#aprilia",
+    "#furto"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, furto al Banco Alimentare e alla Protezione Civile:\"; indizi deboli: \"ladri\" nel titolo (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "45aa4ca5aaa8",
    "titolo": "Aprilia, furto al Banco Alimentare: rubati cibo e fondi per i più poveri",
    "sottotitolo": "Danneggiato il magazzino pontino, sottratti anche gli incassi della raccolta solidale. L'organizzazione avvia una campagna per riparare i danni L'articolo Aprilia, furto al Banco…",
@@ -14,7 +33,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"furto\" nel titolo, \"rubat\" nel titolo (12 punti)",
+   "categoriaMotivo": "\"furto\" nel titolo, \"rubat\" nel titolo, \"furto\" nel sottotitolo (15 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbjhISmczNy0xdWo3R3gwYzBRS0RYMXJ6Q1FOZjFzN05xR3MtTmdMNXdHRy1pWTlkV204ZGZEc19GcmJUalJzdHQ3X0ZBYlk3V3RwM25FdDJzSVhndENfVF9zb0dsbGhZQmRjaTRXTlBVSEJYUXBNNDhwMTA0XzhFTUNkX1JBZl8xVmlncTh6d3lfczdCSUY1N0hEcC1TekJPcEVDZ3lfd0xfZXZYRWlENVNB?oc=5",
    "immagineVerificata": true
