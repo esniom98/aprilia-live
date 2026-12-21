@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "22d940bf57c4",
+   "titolo": "Furto al Banco Alimentare di Aprilia, la solidarietà di Sambucci",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVWIwOHZiWEllOUhLWm1wbVZkOEY0X2o5VHhYcnFVOVZLZ2U2U2hnVmVHOE1pMmlRYUdpTTVYVmoyZkloU0JQU1JnaU80TkNHb1NKYktud3luNU5lWGxFN0tXRkhjR2FVMUNDOG85eC1oa3RpWkIyWEJTSFQyQUkxWVJ0VWZYNGZxMlZFOXc3Z04?oc=5",
+   "immagine": null,
+   "data": "2026-12-21T21:10:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Eventi e News",
+   "fonteUrl": "https://www.eventi.news",
+   "fonte": "Eventi e News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo (6 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "21ade84674ce",
    "titolo": "Acqua pubblica e ATO unico: il paradosso che lascia soli i cittadini",
    "sottotitolo": "Alrilia – ​leggendo le cronache locali di questi giorni sull’acqua — dall’assemblea del PD sul ritorno...",
@@ -15,7 +32,8 @@
    "categoria": "politica",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"acqua pubblica\" nel titolo, \"pd\" nel sottotitolo, \"assemblea\" nel sottotitolo (6 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "a3caa345fcd7",
