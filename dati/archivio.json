@@ -527,7 +527,7 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"panchina rossa\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "4e0712258a1d",
@@ -1242,7 +1242,7 @@
    "categoria": "sport",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"squadra\" nel titolo (2 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "1d32f0c30def",
