@@ -1,6 +1,76 @@
 {
  "articoli": [
   {
+   "id": "906d74431e2e",
+   "titolo": "Coppa di Natale FIJLKAM, il Tomari-Te Aprilia conquista 19 medaglie a Velletri",
+   "sottotitolo": "Una giornata all’insegna dello sport, dell’amicizia e della passione per il karate. È questo il bilancio della tradizionale Coppa di Natale FIJLKAM, andata in scena a Velletri, in…",
+   "link": "https://www.mondoreale.it/2026/12/karate-coppa-di-natale-fijlkam-il-tomari-te-aprilia-conquista-19-medaglie-a-velletri/",
+   "immagine": "https://www.mondoreale.it/wp-content/uploads/2026/12/D1247E19-EB36-458B-BB10-5A2505DA62B6-da1db169f0-1024x576.jpg",
+   "data": "2026-12-21T08:58:49.000Z",
+   "sezioniSito": [
+    "sport"
+   ],
+   "fonte": "Mondoreale",
+   "fonteId": "mondoreale",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"medagli\" nel titolo, \"sport\" nel sottotitolo, \"karate\" nel sottotitolo (10 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "ff9b87210c32",
+   "titolo": "Aprilia - Si è spento ad 87 anni il ginecologo ed ex primario Felice Mascolo",
+   "sottotitolo": "La famiglia chiede di non regalare fiori, ma di effettuare donazioni all’Airc (associazione italiana per la ricerca sul cancro).",
+   "link": "https://www.studio93.it/aprilia-si-e-spento-ad-87-anni-il-ginecologo-ed-ex-primario-felice-mascolo",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/6qiX6AFzZaOjHxN3S3X5IFSB48Mc1z417BBwHLBQ.jpg",
+   "data": "2026-12-21T08:58:27.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"regala\" nel sottotitolo (1 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "3def0807b8b9",
+   "titolo": "Coppa di Natale FIJLKAM, grande festa del Karate a Velletri: il Tomari-Te Karate Aprilia protagonista con 19 atleti",
+   "sottotitolo": "SPORT – 1.165 atleti e 59 società sportive hanno animato il tatami di Velletri, regalando una...",
+   "link": "https://www.aprilianews.it/sport/coppa-di-natale-fijlkam-grande-festa-del-karate-a-velletri-il-tomari-te-karate-aprilia-protagonista-con-19-atleti/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/8C24EE5F-3D33-43DD-94E8-6CAFDE9D3999.jpeg",
+   "data": "2026-12-21T08:56:21.000Z",
+   "sezioniSito": [
+    "sport"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"atleti\" nel titolo, \"karate\" nel titolo, \"atleti\" nel sottotitolo, \"sport\" nel sottotitolo, \"sportiv\" nel sottotitolo (19 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "d1844b0399f4",
+   "titolo": "Sinistra Italiana Aprilia: Colpire chi aiuta è ferire l’intera comunità. Piena vicinanza al Banco Alimentare e alla C.B. Rondine",
+   "sottotitolo": "Aprilia – È difficile trovare le parole di fronte ai gravi episodi che hanno colpito in...",
+   "link": "https://www.aprilianews.it/politica/sinistra-italiana-aprilia-colpire-chi-aiuta-e-ferire-lintera-comunita-piena-vicinanza-al-banco-alimentare-e-alla-c-b-rondine/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/SIaprilia-11.jpg",
+   "data": "2026-12-21T08:45:53.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "fee79b96befc",
    "titolo": "Acqua, ad Aprilia confronto PD su ruolo Comuni e su ritorno a gestione pubblica",
    "sottotitolo": "Zingaretti propone di rafforzare coordinamento tra sindaci e incontrare cittadini e comitati prima dell’estate per verificare risultati interventi su rete Il Partito Democratico…",
