@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "52a2a62a35c8",
+   "titolo": "Tangenti per superare il concorso in Polizia, indagato un 23enne di Aprilia insieme ai genitori",
+   "sottotitolo": "Sono dieci le persone finite sotto indagine con l’accusa di corruzione. Tra loro anche un militare dell’Aeronautica e un’ispettrice della Polizia di Stato in servizio a Roma.…",
+   "link": "https://ilclandestinogiornale.radioroma.it/notizie-nazionali/aprilia/251516/tangenti-per-superare-il-concorso-in-polizia-indagato-un-23enne-di-aprilia-insieme-ai-genitori/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/05/10022026_022550_Foto2-e1797867759794.jpg",
+   "data": "2026-12-21T15:43:26.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "ultime notizie"
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"polizia\" nel titolo, \"indagato\" nel titolo, \"polizia\" nel sottotitolo, \"indagin\" nel sottotitolo (19 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "a7d83f46cce2",
    "titolo": "Furto al Banco Alimentare di Aprilia, la solidarietà di Sambucci",
    "sottotitolo": "",
@@ -15,7 +34,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"furto\" nel titolo (6 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "6728db36daa7",
@@ -59,6 +78,23 @@
    "titolo": "Aprilia, furto al magazzino del Banco Alimentare. Sambucci (FdI): \"Atto inaccettabile, vicino ai volontari \"",
    "sottotitolo": "Dura condanna dell'esponente di Fratelli d'Italia dopo il raid prima di Natale: \"Ora sostegno concreto per far ripartire subito queste realtà\".",
    "link": "https://www.latinacorriere.it/aprilia-furto-al-magazzino-del-banco-alimentare-sambucci-fdi-atto-inaccettabile-vicino-ai-volontari/",
+   "immagine": "https://www.latinacorriere.it/uploads/wp/2022/12/Vittorio-Sambucci--scaled.jpg",
+   "data": "2026-12-21T14:53:42.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"fratelli d italia\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "0fc13170a760",
+   "titolo": "Aprilia, furto al magazzino del Banco Alimentare. Sambucci (FdI): \"Atto inaccettabile, vicino ai volontari \"",
+   "sottotitolo": "Dura condanna dell'esponente di Fratelli d'Italia dopo il raid prima di Natale: \"Ora sostegno concreto per far ripartire subito queste realtà\".",
+   "link": "https://www.latinacorriere.it/aprilia-furto-al-magazzino-del-banco-alimentare-sambucci-fdi-atto-inaccettabile-vicino-ai-volontari1/",
    "immagine": "https://www.latinacorriere.it/uploads/wp/2022/12/Vittorio-Sambucci--scaled.jpg",
    "data": "2026-12-21T14:53:42.000Z",
    "sezioniSito": [
@@ -703,6 +739,25 @@
    "immagineVerificata": true
   },
   {
+   "id": "5d73bbe5f3f4",
+   "titolo": "Aprilia, furto al Banco Alimentare: rubati cibo e fondi per i più poveri",
+   "sottotitolo": "Danneggiato il magazzino pontino, sottratti anche gli incassi della raccolta solidale. L'organizzazione avvia una campagna per riparare i danni L'articolo Aprilia, furto al Banco…",
+   "link": "https://www.affaritaliani.it/roma/aprilia-furto-al-banco-alimentare-rubati-cibo-e-soldi-destinati-ai-poveri.html",
+   "immagine": "https://www.affaritaliani.it/wp-content/uploads/2026/12/banco-alimentare.jpg",
+   "data": "2026-12-21T08:00:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Affaritaliani",
+   "fonteUrl": "https://www.affaritaliani.it",
+   "fonte": "Affaritaliani",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo, \"rubat\" nel titolo (12 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNW5SVTRYODV4QVBEd2tkdmo0OXJlbDJ1QXp0SEdobjc2bzU2bXJfLWYxU3c0MmNYMlZoYi1xdUJUNE1OelZjRmtFUU50RmZhZFRIWnQwUHhPTy1FU2tKbnZaTXF3b1hLb0x2LW1aWHQyWnFYWEZ0amxBbTg2UW5PMzNkOWVWVDdZZFZ1WDExX2NjbTVPam9BdE4zRl9TSVp1RmFHR3pTdnRiMzhXWFVBRnctenpydw?oc=5",
+   "immagineVerificata": true
+  },
+  {
    "id": "42da66a883fe",
    "titolo": "Natale Apriliano - XXV Candlelight, una serata di emozioni e musica: \"Una festa della comunità\"",
    "sottotitolo": "Ancora una volta, i Liberi Cantores si sono confermati protagonisti e artefici di una manifestazione capace di trasformare il tradizionale concerto natalizio in una vera festa…",
@@ -941,11 +996,12 @@
    "fonte": "TusciaTimes.eu",
    "fonteId": "googlenews",
    "categoria": "cronaca",
-   "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Furto al Banco Alimentare di Aprilia, la solidarietà di Samb\"; indizi deboli: \"furto\" nel titolo (6 punti)",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo, \"furto\" nel sottotitolo (9 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNV2xZUHVRT1NoaUxRTGwwX2NWSDNRSFZESktJZnVaTWZfVGREZ0ZvZHJ1Sk90MlNrYkxycnZGcVgxN1otaWZROEFMdWROUDg5TkJwRWlfa3ZyUXR2MmJvMjUtbmZUd25KMHRKSGU3Z3dBWThwa0F3OGwtU3E0N1NPcnB6bkFhS2o2MWRUWnhvaTl0ekJQQXcxV0VDYjA0N1g0VzNWMzZRVll1NlNnNC1vWGVsSEZaYXQ4bWc?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "42668588473e",
