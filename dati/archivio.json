@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "0a540b485da8",
+   "titolo": "Aprilia | Monica Calcagni",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0wX3VvMUlaWTFYcEpXS0pnc2syeDNfV0V2WlVUcUhCVzRLSkRwU2t1RC1KYXBnQkhlV3plSWN5Vm1qZFJnazFMZHJIZGVzYlpHRmVMaU40RVplSGZTc3FV?oc=5",
+   "immagine": null,
+   "data": "2026-12-21T17:21:33.000Z",
+   "sezioniSito": [],
+   "fonteNome": "il Tacco di Bacco",
+   "fonteUrl": "https://iltaccodibacco.it",
+   "fonte": "il Tacco di Bacco",
+   "fonteId": "googlenews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "originaleTentativi": 1
+  },
+  {
    "id": "66616ae87c51",
    "titolo": "Mazzette per superare concorsi in forze armate e polizia: tra gli indagati un 23enne di Aprilia",
    "sottotitolo": "La Guardia di Finanza di Nola ha già eseguito perquisizioni alla ricerca di contanti, dispositivi informatici e documenti utili a ricostruire i passaggi di denaro.",
