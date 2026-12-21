@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "74825f62f6fd",
+   "titolo": "Aprilia Coraggiosa:”Serve un regolamento per la definizione agevolata dei tributi”",
+   "sottotitolo": "APRILIA – Aprilia Coraggiosa chiede la definizione agevolata per IMU, TARI e gli altri tributi comunali:...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-coraggiosaserve-un-regolamento-per-la-definizione-agevolata-dei-tributi/",
+   "immagine": null,
+   "data": "2026-12-21T14:34:51.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"APRILIA CORAGGIOSA CHIEDE DEFINIZIONE AGEVOLATA PER IMU, TAR\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
+   "immagineTentativi": 1
+  },
+  {
    "id": "d70801136f8e",
    "titolo": "APRILIA CORAGGIOSA CHIEDE DEFINIZIONE AGEVOLATA PER IMU, TARI E GLI ALTRI TRIBUTI",
    "sottotitolo": "Aprilia Coraggiosa chiede la definizione agevolata per IMU, TARI e gli altri tributi comunali: “Recuperare le somme dovute per risanare i conti del Comune e aiutare famiglie e…",
@@ -17,7 +34,8 @@
    "categoria": "annunci",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"tari\" nel titolo, \"imu\" nel titolo, \"tari\" nel sottotitolo, \"imu\" nel sottotitolo (18 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "821eed2e6b2d",
