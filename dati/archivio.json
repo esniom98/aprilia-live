@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "d5cb7289c520",
+   "titolo": "Aprilia: Vince 100mila euro al gratta e vinci",
+   "sottotitolo": "APRILIA – Festa ad Aprilia pochi giorni fa dove un tagliando Giochi di Natale Extra, dal...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-vince-100mila-euro-al-gratta-e-vinci/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261221_075259.jpg",
+   "data": "2026-12-21T06:53:46.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "1cd7bfb53d4f",
    "titolo": "Aprilia, successo per OFFICINA DEM: al via la Scuola di Alta Formazione Politica",
    "sottotitolo": "APRILIA– OFFICINA DEM ad Aprilia inaugura il percorso di formazione politica e amministrativa dei Giovani Democratici della provincia di Latina, con l’obiettivo di preparare una…",
