@@ -74,12 +74,12 @@ export function schedeMenu(ctx, quando = new Date()) {
   const f0 = t.ora[0];
   if (f0) {
     const nome = f0.f?.nome ?? f0.nome;
-    farmacie.righe.push(riga(t.titolo ? t.titolo.charAt(0) + t.titolo.slice(1).toLowerCase() : 'Di turno', 'et'));
+    farmacie.righe.push(riga(t.titolo ? `Di turno ${t.titolo.toLowerCase()}` : 'Di turno', 'et')); // "Di turno oggi e stanotte": si capisce subito cos'è la farmacia scritta sotto
     farmacie.righe.push(h('strong', {}, t.ora.map((x) => x.f?.nome ?? x.nome).join(' · ')));
     if (f0.f?.indirizzo && t.ora.length === 1) farmacie.righe.push(riga(f0.f.indirizzo));
     const orario = orarioTurno(f0.turno);
     if (orario && t.ora.length === 1) farmacie.righe.push(riga(orario.charAt(0).toUpperCase() + orario.slice(1)));
-    if (t.domani[0]) farmacie.righe.push(riga(`${t.etichettaDomani === 'Oggi' ? 'Oggi' : 'Domani'}: ${t.domani.map((x) => x.f?.nome ?? x.nome).join(' · ')}`));
+    if (t.domani[0]) farmacie.righe.push(riga(`${t.etichettaDomani === 'Oggi' ? 'Oggi' : 'Domani'} di turno: ${t.domani.map((x) => x.f?.nome ?? x.nome).join(' · ')}`));
     if (t.ora.length === 1 && f0.f) {
       const tel = linkChiama(f0.f);
       if (tel) farmacie.azioni.push(h('a', { class: 'menu-az', href: tel, 'aria-label': `Chiama ${nome}` }, 'Chiama'));
