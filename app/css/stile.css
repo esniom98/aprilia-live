@@ -449,31 +449,33 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-tasti-grandi] .rif-link { min-height: 72px; }
 
 /* ===== Menù iniziale: una scheda per sezione, con le informazioni dentro ===== */
-.menu-schede { flex: none; display: flex; flex-direction: column; gap: 10px; }
-.menu-scheda { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 20px; background: var(--scheda); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--colore) 35%, transparent); }
-.menu-scheda-main { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: var(--testo); font: inherit; text-align: left; min-height: var(--tocco); }
-.menu-testa { display: flex; align-items: center; gap: 12px; }
-.menu-testa b { flex: 1; font-size: calc(19px * var(--scala-testo)); }
-.menu-simbolo { flex: none; width: calc(46px * var(--scala-testo)); height: calc(46px * var(--scala-testo)); border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--colore); color: var(--sfondo); }
+.menu-schede { flex: none; display: flex; flex-direction: column; gap: 7px; }
+.menu-scheda { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-radius: 20px; background: var(--scheda); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--colore) 35%, transparent); }
+.menu-scheda-main { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 0; border: 0; background: none; color: var(--testo); font: inherit; text-align: left; min-height: var(--tocco); }
+.menu-testa { display: flex; align-items: center; gap: 10px; }
+.menu-testa b { flex: 1; font-size: calc(18px * var(--scala-testo)); }
+.menu-simbolo { flex: none; width: calc(36px * var(--scala-testo)); height: calc(36px * var(--scala-testo)); border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--colore); color: var(--sfondo); }
 .menu-simbolo svg { width: 60%; height: 60%; fill: none; stroke: var(--sfondo); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .menu-simbolo .croce { width: 66%; height: 66%; fill: var(--sfondo); stroke: none; }
 .menu-simbolo .croce path:nth-of-type(n+2) { stroke: var(--colore); }
 .menu-simbolo .croce circle { fill: var(--colore); }
-.menu-simbolo.emoji { font-size: calc(30px * var(--scala-testo)); line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; background: color-mix(in srgb, var(--colore) 22%, var(--scheda)); } /* il simbolo del meteo segue il tempo di adesso */
-.menu-corpo { display: flex; flex-direction: column; gap: 3px; }
+.menu-simbolo.emoji { font-size: calc(23px * var(--scala-testo)); line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; background: color-mix(in srgb, var(--colore) 22%, var(--scheda)); } /* il simbolo del meteo segue il tempo di adesso */
+.menu-corpo { display: flex; flex-direction: column; gap: 1px; }
 .menu-corpo strong { font-size: calc(16px * var(--scala-testo)); line-height: 1.25; }
 .menu-corpo > span { font-size: calc(14px * var(--scala-testo)); color: var(--secondario); line-height: 1.3; }
 .menu-corpo .evid { color: var(--testo); font-weight: 700; }
+.menu-corpo .clamp1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .menu-corpo .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .menu-dettagli { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .menu-dettagli b { color: var(--testo); }
 .menu-rif { display: flex !important; align-items: center; gap: 10px; color: var(--testo) !important; }
-.menu-rif .rif-tessera { width: calc(34px * var(--scala-testo)); height: calc(34px * var(--scala-testo)); border-radius: 10px; }
+.menu-rif .rif-tessera { width: calc(28px * var(--scala-testo)); height: calc(28px * var(--scala-testo)); border-radius: 8px; }
 .menu-rif .quando { min-width: 3.8em; font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }
 .menu-rif strong { font-size: calc(16px * var(--scala-testo)); }
 .menu-rif.niente strong { color: var(--ness); }
-.menu-azioni { display: flex; flex-wrap: wrap; gap: 8px; }
-.menu-az { display: inline-flex; align-items: center; justify-content: center; min-height: max(40px, var(--tocco)); padding: 0 16px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--colore) 20%, var(--sfondo)); color: var(--testo); font: inherit; font-size: calc(14px * var(--scala-testo)); font-weight: 800; text-decoration: none; }
+.menu-scheda { position: relative; }
+.menu-azioni { position: absolute; top: 6px; right: 40px; display: flex; gap: 8px; } /* il tasto Chiama sta nella riga del titolo: la scheda resta bassa */
+.menu-az { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--colore) 20%, var(--sfondo)); color: var(--testo); font: inherit; font-size: calc(14px * var(--scala-testo)); font-weight: 800; text-decoration: none; }
 
 /* Necrologi: tono sobrio (grigio azzurro), niente colori vivaci */
 .nec-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-necrologi); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }

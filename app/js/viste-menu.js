@@ -43,7 +43,7 @@ export function schedeMenu(ctx, quando = new Date()) {
   const contaTesto = n === 0 ? 'Leggi le ultime notizie' : n === 1 ? '1 notizia di oggi' : `${n} notizie di oggi`;
   notizie.righe.push(h('strong', {}, storie.length ? contaTesto : 'Le notizie di Aprilia'));
   if (top?.titolo) {
-    notizie.righe.push(riga(top.titolo.replace(/^Aprilia\s*[-–]\s*/i, ''), 'evid clamp'));
+    notizie.righe.push(riga(top.titolo.replace(/^Aprilia\s*[-–]\s*/i, ''), 'evid clamp1'));
     notizie.righe.push(riga([top.fonte, top.data && tempoFa(top.data, quando.getTime())].filter(Boolean).join(' · ')));
   }
   notizie.voce = storie.length ? `${contaTesto}.${top?.titolo ? ` La più importante: ${top.titolo}.` : ''}` : 'Le notizie di Aprilia';
@@ -74,12 +74,13 @@ export function schedeMenu(ctx, quando = new Date()) {
   const f0 = t.ora[0];
   if (f0) {
     const nome = f0.f?.nome ?? f0.nome;
-    farmacie.righe.push(riga(t.titolo ? t.titolo.charAt(0) + t.titolo.slice(1).toLowerCase() : 'Di turno', 'et'));
+    farmacie.righe.push(riga(t.titolo ? `Di turno ${t.titolo.toLowerCase()}` : 'Di turno', 'et')); // "Di turno oggi e stanotte": si capisce subito cos'è la farmacia scritta sotto
     farmacie.righe.push(h('strong', {}, t.ora.map((x) => x.f?.nome ?? x.nome).join(' · ')));
-    if (f0.f?.indirizzo && t.ora.length === 1) farmacie.righe.push(riga(f0.f.indirizzo));
+    // indirizzo e orario in una riga sola (la scheda resta bassa)
     const orario = orarioTurno(f0.turno);
-    if (orario && t.ora.length === 1) farmacie.righe.push(riga(orario.charAt(0).toUpperCase() + orario.slice(1)));
-    if (t.domani[0]) farmacie.righe.push(riga(`${t.etichettaDomani === 'Oggi' ? 'Oggi' : 'Domani'}: ${t.domani.map((x) => x.f?.nome ?? x.nome).join(' · ')}`));
+    const dettagli = [t.ora.length === 1 ? f0.f?.indirizzo : null, orario && t.ora.length === 1 ? orario.charAt(0).toUpperCase() + orario.slice(1) : null].filter(Boolean);
+    if (dettagli.length) farmacie.righe.push(riga(dettagli.join(' · '), 'clamp1'));
+    if (t.domani[0]) farmacie.righe.push(riga(`${t.etichettaDomani === 'Oggi' ? 'Oggi' : 'Domani'} di turno: ${t.domani.map((x) => x.f?.nome ?? x.nome).join(' · ')}`, 'clamp1'));
     if (t.ora.length === 1 && f0.f) {
       const tel = linkChiama(f0.f);
       if (tel) farmacie.azioni.push(h('a', { class: 'menu-az', href: tel, 'aria-label': `Chiama ${nome}` }, 'Chiama'));
@@ -112,7 +113,6 @@ export function schedeMenu(ctx, quando = new Date()) {
   if (r && r.totale > 0) {
     const frase = r.oggi > 0 ? (r.oggi === 1 ? '1 esequie oggi' : `${r.oggi} esequie oggi`) : r.prossime > 0 ? (r.prossime === 1 ? '1 esequie nei prossimi giorni' : `${r.prossime} esequie nei prossimi giorni`) : 'Annunci degli ultimi giorni';
     necrologi.righe.push(h('strong', {}, frase));
-    necrologi.righe.push(riga(r.oggi > 0 || r.prossime > 0 ? 'Vedi giorno, ora e luogo' : `${r.totale} ${r.totale === 1 ? 'annuncio recente' : 'annunci recenti'}`));
     necrologi.voce = `Necrologi: ${frase}`;
   } else {
     necrologi.righe.push(h('strong', {}, 'Annunci e esequie'));
