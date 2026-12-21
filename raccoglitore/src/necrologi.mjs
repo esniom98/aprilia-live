@@ -37,6 +37,28 @@ export function leggiElenco(html) {
   return out;
 }
 
+const TIPI_RICORRENZA = [[/ottavar/i, 'ottavario'], [/mensil/i, 'mensile'], [/annual|anniversar/i, 'annuale']];
+const tipoRicorrenza = (testo) => TIPI_RICORRENZA.find(([r]) => r.test(testo))?.[1] ?? null;
+
+/** Ricorrenze (ottavari, mensili, annuali) dalla pagina dell'elenco: sezione "Ricorrenze", dove ogni voce ha solo nome e link all'annuncio.
+ *  Il tipo si legge dal titolo del gruppo (o dal commento HTML "RICORRENZE ...") che precede le voci; una voce senza tipo chiaro si scarta. */
+export function leggiRicorrenze(html) {
+  const pagina = String(html ?? '');
+  const inizio = pagina.indexOf('<!-- RICORRENZE -->');
+  if (inizio < 0) return [];
+  const fine = pagina.indexOf('Visualizza Archivio', inizio);
+  const sezione = pagina.slice(inizio, fine > 0 ? fine : undefined);
+  const out = [];
+  let tipo = null;
+  const pezzi = /<!--\s*RICORRENZE\s+([A-Za-z]+)\s*-->|<h[1-4][^>]*>([^<]*)<\/h[1-4]>|<a href="(https:\/\/www\.aprilianews\.it\/servizi\/necrologi\/([a-z0-9-]+)\/)"[^>]*>(?:(?!<\/a>)[\s\S])*?<h5[^>]*>([^<]*)<\/h5>/g;
+  for (const m of sezione.matchAll(pezzi)) {
+    if (m[1] !== undefined || m[2] !== undefined) { tipo = tipoRicorrenza(m[1] ?? m[2]) ?? tipo; continue; }
+    const nome = pulisci(m[5]);
+    if (tipo && nome) out.push({ id: m[4], nome, tipo, link: m[3] });
+  }
+  return out;
+}
+
 const giornoSettimana = (data) => GIORNI_SETT[new Date(`${data}T12:00:00Z`).getUTCDay()];
 
 /** Esequie dalla pagina dell'annuncio: { data, ora, luogo } oppure null se non si legge con certezza.
@@ -86,11 +108,13 @@ export async function costruisciNecrologi({ oggi, adesso = new Date(), attuale =
   // gli annunci già salvati restano (l'elenco del sito mostra solo gli ultimi 8): così in 30 giorni si costruisce la lista completa
   const tutti = new Map((attuale?.annunci ?? []).filter((a) => a?.id && a?.decesso?.data && a?.link).map((a) => [a.id, { ...a }]));
   const visti = new Set();
+  let ricorrenze = [];
   for (let p = 1; p <= maxPagine; p++) {
     if (p > 1) await pausa(attesa);
     const html = await scarica(fetchFn, p === 1 ? ELENCO : `${ELENCO}page/${p}/`);
     const voci = leggiElenco(html);
     if (p === 1 && !voci.length) throw new Error('elenco non riconosciuto: la pagina è cambiata');
+    if (p === 1) ricorrenze = leggiRicorrenze(html);
     const nuove = voci.filter((v) => !visti.has(v.id));
     for (const v of voci) { visti.add(v.id); tutti.set(v.id, { ...tutti.get(v.id), ...v }); }
     if (!nuove.length || !recenti(voci, oggi).length) break; // pagina uguale alla precedente (il sito a volte la ripete) o tutta di annunci vecchi: basta
@@ -107,7 +131,7 @@ export async function costruisciNecrologi({ oggi, adesso = new Date(), attuale =
     letti++;
     try { a.funerale = leggiEsequie(await scarica(fetchFn, a.link), a.decesso.data); } catch { if (vecchio) a.funerale = vecchio.funerale ?? null; }
   }
-  return { aggiornato: adesso.toISOString(), fonte: FONTE, annunci };
+  return { aggiornato: adesso.toISOString(), fonte: FONTE, annunci, ricorrenze };
 }
 
 export const dataItalia = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(d);
@@ -115,5 +139,5 @@ export const dataItalia = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', {
 /** Per non disturbare il sito: si rilegge se l'ultimo controllo ha più di 2 ore. */
 export function serveAggiornare(attuale, adesso = Date.now()) {
   const t = Date.parse(attuale?.aggiornato ?? '');
-  return !Number.isFinite(t) || adesso - t > 2 * 3600_000 || t > adesso;
+  return !Number.isFinite(t) || adesso - t > 2 * 3600_000 || t > adesso || attuale.ricorrenze === undefined; // file del vecchio formato: una volta sola per aggiungere le ricorrenze
 }

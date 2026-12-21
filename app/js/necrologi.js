@@ -31,6 +31,15 @@ export function annunciPerDecesso(dati, oggi = oggiIso()) {
   return [...prossime, ...altri].sort((x, y) => y.decesso.data.localeCompare(x.decesso.data) || x.nome.localeCompare(y.nome));
 }
 
+export const TIPI_RICORRENZA = [['ottavario', 'Ottavari'], ['mensile', 'Mensili'], ['annuale', 'Annuali']];
+export const SPIEGA_RICORRENZA = { ottavario: '8 giorni dopo il decesso', mensile: 'un mese dopo il decesso', annuale: 'un anno dopo il decesso' };
+
+/** Ricorrenze valide (nome, link all'annuncio sul sito della fonte, tipo noto), divise per tipo; i gruppi vuoti non compaiono. */
+export function ricorrenzeDi(dati) {
+  const lista = Array.isArray(dati?.ricorrenze) ? dati.ricorrenze : [];
+  return TIPI_RICORRENZA.map(([tipo, nome]) => ({ tipo, nome, voci: lista.filter((r) => r?.tipo === tipo && typeof r.nome === 'string' && r.nome.trim() !== '' && LINK.test(r.link ?? '')) })).filter((g) => g.voci.length > 0);
+}
+
 const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 /** "Oggi", "Domani" oppure "Lunedì 21 dicembre". */

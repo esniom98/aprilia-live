@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { leggiElenco, leggiEsequie, recenti, costruisciNecrologi, serveAggiornare } from '../src/necrologi.mjs';
+import { leggiRicorrenze, leggiElenco, leggiEsequie, recenti, costruisciNecrologi, serveAggiornare } from '../src/necrologi.mjs';
 
 const elenco = readFileSync(new URL('./fixture/necrologi-elenco.html', import.meta.url), 'utf8');
 const dettaglio = readFileSync(new URL('./fixture/necrologi-dettaglio.html', import.meta.url), 'utf8');
@@ -62,8 +62,9 @@ test('robots.txt che vieta: errore, niente lettura', async () => {
 test('rilegge solo se l\'ultimo controllo ha più di 2 ore', () => {
   const ora = Date.parse('2026-12-21T12:00:00Z');
   assert.equal(serveAggiornare(null, ora), true);
-  assert.equal(serveAggiornare({ aggiornato: '2026-12-21T11:00:00Z' }, ora), false);
-  assert.equal(serveAggiornare({ aggiornato: '2026-12-21T09:00:00Z' }, ora), true);
+  assert.equal(serveAggiornare({ aggiornato: '2026-12-21T11:00:00Z', ricorrenze: [] }, ora), false);
+  assert.equal(serveAggiornare({ aggiornato: '2026-12-21T11:00:00Z' }, ora), true, 'file senza ricorrenze: una volta sola');
+  assert.equal(serveAggiornare({ aggiornato: '2026-12-21T09:00:00Z', ricorrenze: [] }, ora), true);
 });
 
 test('tiene gli annunci già salvati ancora validi e non insiste se la pagina 2 ripete la 1', async () => {
@@ -77,4 +78,15 @@ test('tiene gli annunci già salvati ancora validi e non insiste se la pagina 2 
   const r = await costruisciNecrologi({ oggi: '2026-12-21', attuale: { annunci: [salvato] }, fetchFn, attesa: 0 });
   assert.deepEqual(r.annunci.map((a) => a.id), ['mario-rossi-prova', 'gia-salvato', 'anna-bianchi-prova']);
   assert.equal(chiamate.filter((u) => u.includes('/page/')).length, 1, 'una sola pagina 2, poi si ferma');
+});
+
+test('legge ottavari, mensili e annuali dalla sezione Ricorrenze', () => {
+  const r = leggiRicorrenze(elenco);
+  assert.deepEqual(r.map((x) => [x.tipo, x.nome, x.id]), [['ottavario', 'Otta Prova', 'otta-prova'], ['mensile', 'Mensi Prova (Detto)', 'mensi-prova'], ['mensile', 'Mensa Finta', 'mensa-finta'], ['annuale', 'Anni Prova', 'anni-prova']]);
+  assert.equal(r[0].link, 'https://www.aprilianews.it/servizi/necrologi/otta-prova/');
+});
+
+test('senza sezione Ricorrenze o con titolo sconosciuto: nessuna ricorrenza', () => {
+  assert.deepEqual(leggiRicorrenze('<html>boh</html>'), []);
+  assert.deepEqual(leggiRicorrenze(elenco.replace(/Ottavari:|Mensili:|Annuali:/g, 'Altro:').replace(/RICORRENZE (OTTAVARI|MENSILI)/g, 'RICORRENZE X')), []);
 });
