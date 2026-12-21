@@ -1,7 +1,7 @@
 # Aprilia Live diventa un'app multifunzione
 
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
-> Stato (21/12, ore 13): **menù iniziale, scheda Rifiuti e scheda Necrologi costruiti, versione 0.4.0** (schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi; le altre si aggiungono quando esistono). Bus, Numeri utili e le altre idee restano da fare. Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
+> Stato (21/12, ore 13): **menù iniziale, scheda Rifiuti e scheda Necrologi costruiti, versione 0.4.0** (schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi; le altre si aggiungono quando esistono). Bus e le altre idee restano da fare; Numeri utili: 4 bozze pronte da scegliere (3.4). Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
 > Collegato a: `docs/PROGETTO.md`, sezione 13. Bozze grafiche: `app-prove/menu-iniziale/` nella cartella del progetto.
 
 ## 1. Il menù iniziale a schede: come si inserisce nell'app di oggi
@@ -102,9 +102,21 @@ Simone sceglie **C1 · Elenco a righe**. **I bus urbani si tolgono per ora** (tr
 
 **Come partire.** Fase 1: la scheda apre la pagina dei necrologi di Aprilia su un sito delle agenzie (solo un link, come per le farmacie all'inizio). Fase 2: accordo con 2-3 agenzie funebri di Aprilia, che mandano gli annunci con un modulo semplice (poi Simone approva) o con un loro feed. Bozza della lettera da preparare dopo la scelta.
 
-### 3.4 Numeri utili (controllo del 21/12)
+### 3.4 Numeri utili (controllo del 21/12, bozze da scegliere)
 
-Numeri certi: **112** emergenza, **118** sanitaria, **115** vigili del fuoco, **06 92018201** Comune (centralino, piazza Roma 1, [pagina del Comune](https://www.comune.aprilia.lt.it/homepage)). Il telefono dell'eco sportello (piazza dei Bersaglieri) non l'ho trovato: c'è solo l'indirizzo e gli orari, da verificare. **Attenzione, cambiano spesso:** il centralino della Polizia Locale (06 92018400) era fuori uso l'11/12 e si usava il 06 92018407 ([Studio 93](https://www.studio93.it/aprilia-centralino-della-polizia-locale-ko-ecco-il-numero-alternativo-per-le-emergenze)); la guardia medica ha cambiato numero più volte e sembra passata al **116117** ([Sfera Magazine](https://www.sferamagazine.it/aprilia/asl-latina-distretto-1-la-guardia-medica-passa-al-116117/), pagina non letta fino in fondo). Regola: ogni numero ha la data dell'ultimo controllo e il link alla fonte; i numeri non verificati restano fuori. Il numero dell'eco sportello e quello dell'ospedale vanno ancora controllati.
+**Numeri controllati il 21/12** (elenco completo con le fonti in `app-prove/numeri-utili/numeri-controllati.md` nella cartella del progetto). Sicuri: **112**, **118**, **115**, **113**, **1522** antiviolenza, **114** emergenza infanzia; **116117** guardia medica (attivo in tutto il Lazio dal 24/08/2026, [Regione Lazio](https://regione.lazio.it/notizie/salute-attivo-in-tutta-la-regione-il-numero-116117)); pronto soccorso dell'Ospedale Città di Aprilia (via delle Palme 25, 24 ore su 24, solo tasto Mappa); Comune **06 92018201**; Progetto Ambiente numero verde **800 066 006**, uffici **06 9272 7971**, Ecocentro di via Portogallo **06 9285 9041** ([sito di Progetto Ambiente](https://www.progettoambientespa.it/)); luce **803 500** (e-distribuzione); gas **800 900 999** (Italgas, che gestisce la rete di Aprilia). **Da confermare:** Polizia Locale 06 92018400 (guasto dall'11/12, numero provvisorio 06 92018407, [Studio 93](https://www.studio93.it/aprilia-centralino-della-polizia-locale-ko-ecco-il-numero-alternativo-per-le-emergenze)); acqua Acqualatina (800 626 083 o 800 085 850, fonti in contrasto); centralino dell'ospedale. L'eco sportello non ha un telefono pubblico. Regola: ogni numero ha la data dell'ultimo controllo e il link alla fonte; i numeri non verificati restano fuori.
+
+**Colore e simbolo:** corallo (`--c-numeri`, #FF7A66 scuro, #C8432E chiaro), diverso da blu, giallo, verde, viola e grigio azzurro delle altre 5 card; simbolo della cornetta del telefono. Il tasto Chiama resta verde come nelle Farmacie.
+
+**4 bozze della pagina** (schermate in `app-prove/numeri-utili/`, ognuna scura, chiara e con testo molto grande, più `confronto-A.png` ... `confronto-D.png`):
+- **A · Gruppi con i 4 tasti di emergenza**: in alto 112, 118, 115 e 113 in quattro riquadri grandi; sotto i gruppi Altri numeri di aiuto, Salute, Comune, Rifiuti, Guasti, una riga per numero con nome, numero grande, spiegazione e tasto Chiama tondo.
+- **B · Solo tasti grandi**: ogni numero è un tasto a tutta larghezza (numero e nome), un tocco chiama; le emergenze in corallo. La più semplice per chi vede poco.
+- **C · Ricerca, filtri e preferiti**: ricerca ("medico, gas, comune..."), filtri per gruppo, riga piccola 112/118/115/113 e "I tuoi numeri" con la stella in cima.
+- **D · Striscia SOS e gruppi a fisarmonica**: quattro tondi 112/118/115/113 in alto, poi i gruppi chiusi (con quanti numeri e i nomi), si apre quello che serve.
+
+**Card nel menù** (`confronto-menu-card.png`): sesta card "Numeri utili" in fondo, con la riga "Emergenze, guardia medica, Comune, guasti" e due tasti che chiamano subito: **112** e **Guardia medica**.
+
+**Consiglio:** A, con la card del menù. Le emergenze si vedono subito senza toccare niente, il resto è ordinato e leggibile anche col testo molto grande, e non servono ricerca o preferiti per una lista di 15 numeri. Dati in un file scritto a mano (`dati/numeri.json`, con data del controllo e fonte per ogni numero), controllato ogni 3 mesi.
 
 ## 4. Altre funzioni utili, in ordine
 
@@ -153,3 +165,4 @@ Il nome **Aprilia Live** va bene anche per un'app di servizi. Si toglie solo "Ne
 3. Il sottotitolo nuovo dell'app.
 4. ✅ Nessuna richiesta a nessuno (Simone, 21/12): zona scelta a mano.
 5. Necrologi: partire con il solo link o aspettare l'accordo con le agenzie.
+6. Numeri utili: quale bozza (A, B, C o D, consiglio A) e se tenere la card nel menù con i tasti 112 e Guardia medica (3.4).
