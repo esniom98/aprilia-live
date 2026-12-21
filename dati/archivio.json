@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "11791c3d9200",
+   "titolo": "Aprilia, il 10 gennaio al via alla rassegna “Spazio alla Musica”, con concerto di Daniele Querini e Roberto Berti",
+   "sottotitolo": "Pochi giorni al via ufficiale della rassegna musicale “Spazio alla Musica” Il 10 gennaio 2027 darà ufficialmente avvio a “SPAZIO alla Musica”, rassegna di Musica classica e Opera…",
+   "link": "https://www.sferamagazine.it/nutrimente-cultura/aprilia-il-10-gennaio-al-via-alla-rassegna-spazio-alla-musica-con-concerto-di-daniele-querini-e-roberto-berti/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/LOCANDINA-7-212x300.jpg",
+   "data": "2026-12-21T16:03:02.000Z",
+   "sezioniSito": [
+    "cultura",
+    "aprilia",
+    "musica",
+    "rassegna",
+    "spazio 47"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"rassegna\" nel titolo, \"musica\" nel titolo, \"musical\" nel sottotitolo, \"rassegna\" nel sottotitolo, \"musica\" nel sottotitolo (27 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "52a2a62a35c8",
    "titolo": "Tangenti per superare il concorso in Polizia, indagato un 23enne di Aprilia insieme ai genitori",
    "sottotitolo": "Sono dieci le persone finite sotto indagine con l’accusa di corruzione. Tra loro anche un militare dell’Aeronautica e un’ispettrice della Polizia di Stato in servizio a Roma.…",
@@ -17,7 +38,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"polizia\" nel titolo, \"indagato\" nel titolo, \"polizia\" nel sottotitolo, \"indagin\" nel sottotitolo (19 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "a7d83f46cce2",
@@ -34,7 +56,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"furto\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "6728db36daa7",
@@ -752,7 +774,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"furto\" nel titolo, \"rubat\" nel titolo (12 punti)",
+   "categoriaMotivo": "\"furto\" nel titolo, \"rubat\" nel titolo, \"furto\" nel sottotitolo (15 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNW5SVTRYODV4QVBEd2tkdmo0OXJlbDJ1QXp0SEdobjc2bzU2bXJfLWYxU3c0MmNYMlZoYi1xdUJUNE1OelZjRmtFUU50RmZhZFRIWnQwUHhPTy1FU2tKbnZaTXF3b1hLb0x2LW1aWHQyWnFYWEZ0amxBbTg2UW5PMzNkOWVWVDdZZFZ1WDExX2NjbTVPam9BdE4zRl9TSVp1RmFHR3pTdnRiMzhXWFVBRnctenpydw?oc=5",
    "immagineVerificata": true
