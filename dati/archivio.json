@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "e420d27e9739",
+   "titolo": "Aprilia - Furto al Banco Alimentare e alla Cb Rondine: \"Gesto vile\"",
+   "sottotitolo": "Furti e danni al Banco Alimentare di Aprilia e alle Cb Rondine. La politica locale si indigna. I primi ad intervenire sono Marietta Tidei e Vincenzo Giovannini di Italia Viva. Poi…",
+   "link": "https://www.studio93.it/aprilia-furto-al-banco-alimentare-e-alla-cb-rondine-gesto-vile",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/GlZnAV2KVut16BBFQa183RosGQznr7ZlhM1fPTqO.webp",
+   "data": "2026-12-21T09:41:15.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "politica"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo, \"furti\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "1725b313d68d",
    "titolo": "Aprilia – Festività natalizie, cambia il calendario raccolta differenziata",
    "sottotitolo": "Aprilia – In occasione delle festività natalizie, il calendario della raccolta differenziata subirà alcune variazioni nella...",
@@ -15,7 +34,8 @@
    "categoria": "ambiente",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"differenziata\" nel titolo, \"differenziata\" nel sottotitolo (9 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "7570a7cd093b",
@@ -163,7 +183,7 @@
    "fonteId": "latinatu",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, furto al Banco Alimentare e alla Protezione Civile:\"; indizi deboli: \"ladri\" nel titolo (6 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia - Furto al Banco Alimentare e alla Cb Rondine: \"Gest\"; indizi deboli: \"ladri\" nel titolo (6 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
