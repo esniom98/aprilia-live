@@ -1,7 +1,7 @@
 # Aprilia Live diventa un'app multifunzione
 
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
-> Stato: **solo proposta, nessun codice dell'app è cambiato**. Si parte dopo le scelte di Simone (in fondo).
+> Stato (21/12, ore 10): **menù iniziale e scheda Rifiuti costruiti, versione 0.2.0** (schede Notizie, Meteo, Farmacie, Rifiuti; le altre si aggiungono quando esistono). Bus, Necrologi, Numeri utili e le altre idee restano da fare. Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
 > Collegato a: `docs/PROGETTO.md`, sezione 13. Bozze grafiche: `app-prove/menu-iniziale/` nella cartella del progetto.
 
 ## 1. Il menù iniziale a schede: come si inserisce nell'app di oggi

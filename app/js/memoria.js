@@ -1,7 +1,8 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
-const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie' };
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti' };
+// apriSu: 'menu' | 'notizie'; zonaRifiuti: numero 1-6 scelto dall'utente
 // testo: 'normale' | 'grande' | 'molto-grande'; contrastoAlto e tastiGrandi: Impostazioni > Testo e tasti
-const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false };
+const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null };
 
 function leggi(chiave, predefinito) {
   try {
@@ -48,4 +49,10 @@ export const cacheMeteo = {
 export const cacheFarmacie = {
   leggi: () => leggi(CHIAVI.farmacie, null),
   scrivi: (v) => scrivi(CHIAVI.farmacie, v)
+};
+
+// Ultimo calendario dei rifiuti visto (per l'uso senza rete)
+export const cacheRifiuti = {
+  leggi: () => leggi(CHIAVI.rifiuti, null),
+  scrivi: (v) => scrivi(CHIAVI.rifiuti, v)
 };

@@ -1,6 +1,6 @@
 # Aprilia Live
 
-App gratuita per i cittadini di Aprilia (LT): notizie dai siti locali, meteo, farmacie e altri servizi utili (in arrivo: menù a schede, raccolta differenziata, bus urbani, necrologi).
+App gratuita per i cittadini di Aprilia (LT): notizie dai siti locali, meteo, farmacie e altri servizi utili con menù iniziale a schede e calendario della raccolta differenziata per zona (in arrivo: numeri utili, bus urbani, necrologi).
 Android (APK) e iPhone (app web installabile). Italiano, senza pubblicità.
 
 Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md). Piano dell'app multifunzione: [docs/APP-MULTIFUNZIONE.md](docs/APP-MULTIFUNZIONE.md)

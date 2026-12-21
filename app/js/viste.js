@@ -220,6 +220,12 @@ export function vistaImpostazioni(ctx) {
       interruttore('tastiGrandi', 'Tasti più grandi', 'Più facili da toccare')
     ),
     h('section', { class: 'gruppo' },
+      h('h3', {}, "All'apertura"),
+      h('div', { class: 'blocco' }, h('span', { id: 'etichetta-apri' }, 'L\'app si apre su'),
+        h('div', { class: 'segmenti larghi', role: 'group', 'aria-labelledby': 'etichetta-apri' },
+          ...[['menu', 'Menù'], ['notizie', 'Notizie']].map(([v, t]) => h('button', { type: 'button', 'data-fuoco': `apri-${v}`, 'aria-pressed': String((imp.apriSu ?? 'menu') === v), onclick: () => ctx.cambiaImpostazioni({ apriSu: v }) }, t))))
+    ),
+    h('section', { class: 'gruppo' },
       h('h3', {}, 'Categorie preferite'),
       h('p', { class: 'nota' }, 'Quelle che tocchi compaiono per prime nel menu in alto.'),
       h('div', { class: 'pillole' }, pillole)

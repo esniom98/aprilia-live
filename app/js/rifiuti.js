@@ -1,0 +1,118 @@
+// Raccolta differenziata: logica senza grafica, facile da provare con `node --test`.
+// I giorni arrivano da dati/rifiuti.json (letto dai PDF di Progetto Ambiente dal raccoglitore): per ogni zona e ogni data un codice
+// (O organico, C carta e cartone, PM plastica e metalli, V vetro, SR secco residuo, - nessuna raccolta).
+// Regola di sempre: un giorno che non c'è nel file è "sconosciuto" e non si mostra mai (meglio niente che un giorno sbagliato).
+import { adessoAprilia } from './farmacie.js';
+
+export const PAGINA_UFFICIALE = 'https://www.progettoambientespa.it/zone/';
+export const TIPI = ['O', 'C', 'PM', 'V', 'SR'];
+export const NOMI = { O: 'Organico', C: 'Carta e cartone', PM: 'Plastica e metalli', V: 'Vetro', SR: 'Secco residuo', '-': 'Nessuna raccolta' };
+
+// Le 6 zone e le loro località (dalla pagina delle zone di Progetto Ambiente). Il centro urbano è diviso tra le zone 5 e 6.
+export const ZONE = [
+  { n: 1, luoghi: 'Bellavista, Campoleone, Casalazzara, Colli del Sole, Poggio, Sassi Rossi, Torre Bruna, Tre Colli, Tufello, Vallelata, via Apriliana' },
+  { n: 2, luoghi: 'Acqua Solfa, Campo del Fico, Casello 45, Fossignano, La Cogna, Pontoni, Salzare, Valle Carniera, via Riserva Nuova' },
+  { n: 3, luoghi: 'Agip, Campo di Carne, Cinque Archi, Le Ferriere, Montarelli, Pantanelle, Selciatella, via dei Giardini' },
+  { n: 4, luoghi: 'Campoverde, Carano, Colli del Cavaliere, Frassineto, Gattone, Guardapasso, Isole, Spaccasassi, Torre del Padiglione' },
+  { n: 5, luoghi: 'Centro urbano (raccolta porta a porta)' },
+  { n: 6, luoghi: 'Centro urbano (raccolta porta a porta)' }
+];
+/** Località in breve, per il tasto "Zona 4 · Campoverde, Carano…". */
+export function luoghiBrevi(n, quante = 2) {
+  const z = ZONE.find((x) => x.n === n);
+  if (!z) return '';
+  if (n > 4) return 'Centro urbano';
+  const l = z.luoghi.split(', ');
+  return l.slice(0, quante).join(', ') + (l.length > quante ? '…' : '');
+}
+
+// Eco sportello (dalla pagina delle zone, controllata il 21/12/2026). Il telefono si aggiunge quando è confermato.
+export const ECO_SPORTELLO = {
+  indirizzo: 'Piazza dei Bersaglieri',
+  orari: 'Lun, mer, ven 8:30-13:30 · mar e gio 8:30-13:30 e 15:00-17:30',
+  nota: 'Porta la tessera sanitaria per ritirare sacchetti e calendari.'
+};
+
+const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+const GIORNI_BREVI = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+
+/** Data di oggi in Italia, 'AAAA-MM-GG'. */
+export function oggiIso(quando = new Date()) {
+  const a = adessoAprilia(quando);
+  return `${a.y}-${String(a.m).padStart(2, '0')}-${String(a.d).padStart(2, '0')}`;
+}
+export const piuGiorni = (data, n) => new Date(Date.parse(`${data}T12:00:00Z`) + n * 86400_000).toISOString().slice(0, 10);
+const giornoSettimana = (data) => new Date(`${data}T12:00:00Z`).getUTCDay();
+export const nomeGiorno = (data) => GIORNI[giornoSettimana(data)];
+export const nomeGiornoBreve = (data) => GIORNI_BREVI[giornoSettimana(data)];
+export const numeroGiorno = (data) => Number(data.slice(8, 10));
+/** "21 dicembre". */
+export const giornoEMese = (data) => `${numeroGiorno(data)} ${MESI[Number(data.slice(5, 7)) - 1]}`;
+/** "lunedì 21 dicembre". */
+export const dataEstesa = (data) => `${nomeGiorno(data)} ${giornoEMese(data)}`;
+const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** Il file è utilizzabile? Almeno una zona, con giorni e codici noti. */
+export function rifiutiValidi(dati) {
+  if (!dati?.zone || typeof dati.zone !== 'object') return false;
+  const zone = Object.values(dati.zone);
+  return zone.length > 0 && zone.every((z) => z?.giorni && Object.keys(z.giorni).length > 0 && Object.values(z.giorni).every((c) => c === '-' || TIPI.includes(c)));
+}
+export const giorniZona = (dati, zona) => (rifiutiValidi(dati) ? dati.zone[String(zona)]?.giorni ?? null : null);
+
+/** Cosa si ritira in un giorno: 'O' | 'C' | 'PM' | 'V' | 'SR' | '-' (nessuna raccolta), o null se il giorno non è nel calendario. */
+export function tipoDelGiorno(dati, zona, data) {
+  return giorniZona(dati, zona)?.[data] ?? null;
+}
+
+/** Cosa si ritira di solito in quel giorno della settimana nella zona (il più frequente nel calendario): serve a riconoscere i giorni cambiati per le feste. */
+export function tipoUsuale(dati, zona, data) {
+  const giorni = giorniZona(dati, zona);
+  if (!giorni) return null;
+  const conta = {};
+  for (const [d, c] of Object.entries(giorni)) if (giornoSettimana(d) === giornoSettimana(data)) conta[c] = (conta[c] ?? 0) + 1;
+  return Object.entries(conta).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
+
+/** I prossimi giorni a partire da oggi, [{ data, tipo, feste }]. Si ferma al primo giorno che il calendario non conosce. */
+export function prossimiGiorni(dati, zona, oggi, quanti = 8) {
+  const out = [];
+  for (let i = 0; i < quanti; i++) {
+    const data = piuGiorni(oggi, i);
+    const tipo = tipoDelGiorno(dati, zona, data);
+    if (tipo == null) break;
+    out.push({ data, tipo, feste: tipo !== tipoUsuale(dati, zona, data) });
+  }
+  return out;
+}
+
+/** "Venerdì 25 dicembre e venerdì 1 gennaio non c'è raccolta." (solo giorni feriali senza raccolta nei prossimi giorni); null se non ce ne sono. */
+export function avvisoFeste(dati, zona, oggi, giorni = 14) {
+  const senza = [];
+  for (let i = 0; i < giorni; i++) {
+    const data = piuGiorni(oggi, i);
+    if (tipoDelGiorno(dati, zona, data) === '-' && giornoSettimana(data) !== 0) senza.push(data);
+  }
+  if (!senza.length) return null;
+  const nomi = senza.map((d, i) => (i === 0 ? maiuscola(dataEstesa(d)) : dataEstesa(d)));
+  const elenco = nomi.length === 1 ? nomi[0] : `${nomi.slice(0, -1).join(', ')} e ${nomi[nomi.length - 1]}`;
+  return `${elenco} non c'è raccolta.`;
+}
+
+/** Per il menù: "Oggi Organico · domani Plastica e metalli". null se oggi non è nel calendario (niente da mostrare). */
+export function riassuntoMenu(dati, zona, oggi) {
+  const a = tipoDelGiorno(dati, zona, oggi);
+  if (a == null) return null;
+  const b = tipoDelGiorno(dati, zona, piuGiorni(oggi, 1));
+  const parte = (quando, t) => (t === '-' ? `${quando} niente` : `${quando} ${NOMI[t]}`);
+  const testo = [parte('Oggi', a), b != null && parte('domani', b)].filter(Boolean).join(' · ');
+  const voce = [a === '-' ? 'Oggi nessuna raccolta' : `Oggi si ritira: ${NOMI[a].toLowerCase()}`, b != null && (b === '-' ? 'domani nessuna raccolta' : `domani: ${NOMI[b].toLowerCase()}`)].filter(Boolean).join(', ');
+  return { testo, voce, oggi: a, domani: b };
+}
+
+/** Ultimo giorno del calendario della zona ('AAAA-MM-GG'), o null. */
+export function ultimoGiorno(dati, zona) {
+  const g = giorniZona(dati, zona);
+  return g ? Object.keys(g).sort().pop() : null;
+}
