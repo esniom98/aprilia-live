@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { rifiutiValidi, tipoDelGiorno, tipoUsuale, prossimiGiorni, avvisoFeste, riassuntoMenu, ultimoGiorno, giorniZona, prossimoPerTipo, titoloGruppo, lunediDi, oggiIso, dataEstesa, ZONE } from '../js/rifiuti.js';
+import { rifiutiValidi, tipoDelGiorno, tipoUsuale, prossimiGiorni, avvisoFeste, riassuntoMenu, ultimoGiorno, giorniZona, prossimoPerTipo, titoloGruppo, dateDelTipo, lunediDi, oggiIso, dataEstesa, ZONE } from '../js/rifiuti.js';
 
 const dati = JSON.parse(readFileSync(new URL('../../dati/rifiuti.json', import.meta.url), 'utf8')); // il file vero
 
@@ -63,4 +63,12 @@ test('per rifiuto: la prossima volta di ognuno, in ordine', () => {
   for (const x of p) assert.equal(dati.zone['4'].giorni[x.data], x.tipo);
   assert.deepEqual(p.map((x) => x.data), [...p.map((x) => x.data)].sort());
   assert.deepEqual(prossimoPerTipo(dati, 4, '2099-01-01'), []);
+});
+
+test('filtro per un solo rifiuto: solo quel rifiuto, in ordine, dentro il calendario', () => {
+  const d = dateDelTipo(dati, 4, '2026-12-21', 'O', 5);
+  assert.equal(d.length, 5);
+  assert.equal(d[0].data, '2026-12-21'); assert.equal(d[0].giorni, 0);
+  for (const x of d) assert.equal(dati.zone['4'].giorni[x.data], 'O');
+  assert.deepEqual(dateDelTipo(dati, 4, '2099-01-01', 'O'), []);
 });

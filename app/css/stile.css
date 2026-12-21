@@ -460,3 +460,9 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .rif-quando { flex: none; font-size: calc(14px * var(--scala-testo)); font-weight: 700; color: var(--secondario); text-align: right; }
 .rif-riga.oggi .rif-quando { color: var(--testo); }
 :root[data-testo="molto-grande"] .rif-sezione-testa { flex-direction: column; align-items: flex-start; }
+.rif-filtri { flex: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 4px; } /* vanno a capo: così si vede sempre quale è scelto */
+.rif-filtro { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 2px solid transparent; border-radius: 20px; background: var(--scheda); color: var(--testo); font: inherit; font-size: calc(14px * var(--scala-testo)); font-weight: 700; white-space: nowrap; }
+.rif-filtro[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); }
+.rif-tessera.mini { width: 22px; height: 22px; border-radius: 7px; }
+.rif-tra { display: block; font-size: calc(13px * var(--scala-testo)); font-weight: 600; color: var(--secondario); }
+.rif-riga.oggi .rif-tra { color: var(--testo); }
