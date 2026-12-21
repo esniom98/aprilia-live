@@ -1,6 +1,6 @@
 // Schermata "Rifiuti": scelta della zona (la prima volta) e poi oggi, domani e i prossimi giorni. Si apre dalla scheda Rifiuti del menù.
 import { h, icona } from './dom.js';
-import { TIPI, NOMI, ZONE, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, prossimiGiorni, prossimoPerTipo, dateDelTipo, titoloGruppo, lunediDi, avvisoFeste, dataEstesa, nomeGiorno, nomeGiornoBreve, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi } from './rifiuti.js';
+import { TIPI, NOMI, ZONE, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, prossimiGiorni, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno, nomeGiornoBreve, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi } from './rifiuti.js';
 
 // Un simbolo per rifiuto, scelto per riconoscerlo a colpo d'occhio (e il nome è sempre scritto accanto: il colore da solo non basta).
 export const GLIFI = {
@@ -47,20 +47,6 @@ function grande(tipo, etichetta, data) {
     h('div', { 'aria-hidden': 'true' }, h('span', { class: 'rif-etichetta' }, `${etichetta}, ${nomeGiorno(data)} ${numeroGiorno(data)}`), h('strong', {}, niente ? `${etichetta === 'OGGI' ? 'Oggi' : 'Domani'} non c'è raccolta` : NOMI[tipo]), niente && h('span', { class: 'rif-niente-sotto' }, 'Non esporre nulla')));
 }
 
-/** I giorni divisi per settimana (da lunedì a domenica); il primo gruppo parte da oggi. Ogni gruppo ha il titolo con le date. */
-function gruppi(giorni, oggi, riga) {
-  const per = new Map();
-  giorni.forEach((g, i) => { const k = lunediDi(g.data); if (!per.has(k)) per.set(k, []); per.get(k).push([g, i]); });
-  const out = [];
-  let primo = true;
-  for (const lista of per.values()) {
-    out.push(h('h3', { class: 'rif-settimana' }, titoloGruppo(lista[0][0].data, lista[lista.length - 1][0].data, primo)));
-    out.push(h('ul', { class: 'rif-giorni scheda-oggi' }, ...lista.map(([g, i]) => riga(g, i))));
-    primo = false;
-  }
-  return out;
-}
-
 export function vistaRifiuti(ctx) {
   testaRifiuti(ctx);
   const zona = ctx.impostazioni.zonaRifiuti;
@@ -84,15 +70,8 @@ export function vistaRifiuti(ctx) {
     h('span', { class: 'rif-giorno', 'aria-hidden': 'true' }, h('b', {}, nomeGiornoBreve(d.data)), ` ${numeroGiorno(d.data)}`),
     tessera(filtro),
     h('span', { class: 'rif-nome', 'aria-hidden': 'true' }, giornoEMese(d.data), h('small', { class: 'rif-tra' }, tra(d.giorni))));
-  const chip = (t, testo) => h('button', { type: 'button', class: 'rif-filtro', 'aria-pressed': String(filtro === t), onclick: () => { ctx.rifFiltro = t; ctx.ridisegna(); } }, t && tessera(t, 'mini'), testo);
-  const perRifiuto = (ctx.rifVista ?? 'giorni') === 'rifiuti';
-  const rigaTipo = (p) => {
-    const quando = p.giorni === 0 ? 'Oggi' : p.giorni === 1 ? 'Domani' : `${nomeGiorno(p.data)} ${giornoEMese(p.data)}`;
-    return h('li', { class: `rif-riga${p.giorni === 0 ? ' oggi' : ''}`, role: 'group', 'aria-label': `${NOMI[p.tipo]}: ${p.giorni === 0 ? 'oggi' : p.giorni === 1 ? 'domani' : dataEstesa(p.data)}` },
-      tessera(p.tipo),
-      h('span', { class: 'rif-nome', 'aria-hidden': 'true' }, NOMI[p.tipo]),
-      h('span', { class: 'rif-quando', 'aria-hidden': 'true' }, quando));
-  };
+  // un solo filtro in una riga: "Tutti" e un simbolo colorato per ogni rifiuto (il nome si legge nel titolo della lista)
+  const chip = (t) => h('button', { type: 'button', class: `rif-filtro${t ? '' : ' testo'}`, 'aria-pressed': String(filtro === t), 'aria-label': t ? `Solo ${NOMI[t].toLowerCase()}` : 'Tutti i rifiuti', onclick: () => { ctx.rifFiltro = t; ctx.ridisegna(); } }, t ? tessera(t, 'mini') : 'Tutti');
   const riga = (g, i) => h('li', { class: `rif-riga${i === 0 ? ' oggi' : ''}${g.tipo === '-' ? ' nessuna' : ''}`, role: 'group', 'aria-label': `${dataEstesa(g.data)}${i === 0 ? ' (oggi)' : ''}: ${NOMI[g.tipo]}${g.feste ? ', cambiato per le feste' : ''}` },
     h('span', { class: 'rif-giorno', 'aria-hidden': 'true' }, h('b', {}, nomeGiornoBreve(g.data)), ` ${numeroGiorno(g.data)}`),
     tessera(g.tipo),
@@ -105,12 +84,9 @@ export function vistaRifiuti(ctx) {
       h('button', { type: 'button', class: 'rif-cambia', onclick: () => { ctx.scegliZonaRifiuti = true; ctx.ridisegna(); }, 'aria-label': `Cambia zona: ora è la zona ${zona}` }, 'Cambia')),
     grande(giorni[0].tipo, 'OGGI', giorni[0].data),
     domani && grande(domani.tipo, 'DOMANI', domani.data),
-    h('div', { class: 'rif-sezione-testa' },
-      h('h2', { class: 'rif-sezione' }, perRifiuto ? 'Quando passa' : 'I prossimi giorni'),
-      h('div', { class: 'segmenti', role: 'group', 'aria-label': 'Come vedere il calendario' },
-        ...[['giorni', 'Per giorno'], ['rifiuti', 'Per rifiuto']].map(([v, t]) => h('button', { type: 'button', 'aria-pressed': String((ctx.rifVista ?? 'giorni') === v), onclick: () => { ctx.rifVista = v; ctx.ridisegna(); } }, t)))),
-    !perRifiuto && h('div', { class: 'rif-filtri', role: 'group', 'aria-label': 'Mostra un solo rifiuto' }, chip(null, 'Tutti'), ...TIPI.map((t) => chip(t, NOMI[t]))),
-    ...(perRifiuto ? [h('ul', { class: 'rif-giorni scheda-oggi' }, ...prossimoPerTipo(dati, zona, oggi).map(rigaTipo))] : filtro ? [h('ul', { class: 'rif-giorni scheda-oggi' }, ...dateDelTipo(dati, zona, oggi, filtro).map(rigaData))] : gruppi(giorni, oggi, riga)),
+    h('h2', { class: 'rif-sezione' }, filtro ? `${NOMI[filtro]}: prossime date` : 'I prossimi giorni'),
+    h('div', { class: 'rif-filtri', role: 'group', 'aria-label': 'Mostra un solo rifiuto' }, chip(null), ...TIPI.map(chip)),
+    h('ul', { class: 'rif-giorni scheda-oggi' }, ...(filtro ? dateDelTipo(dati, zona, oggi, filtro).map(rigaData) : giorni.map(riga))),
     (avviso || cambiati) && h('p', { class: 'avviso-rif' }, h('span', { 'aria-hidden': 'true' }, '⚠'), h('span', {}, avviso && [h('strong', {}, 'Feste: '), avviso, ' '], cambiati && 'Alcuni giorni cambiano: guarda i segni FESTE.')),
     h('h2', { class: 'rif-sezione' }, 'Cosa significano i colori'),
     h('div', { class: 'scheda-oggi rif-legenda' }, ...TIPI.map((t) => h('div', { class: 'rif-leg' }, tessera(t), h('span', {}, NOMI[t])))),

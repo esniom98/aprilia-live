@@ -454,15 +454,11 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-testo="molto-grande"] .rif-legenda { grid-template-columns: 1fr; }
 :root[data-contrasto-alto] .rif-chip, :root[data-contrasto-alto] .avviso-rif { box-shadow: inset 0 0 0 2px var(--linea); }
 
-.rif-sezione-testa { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
-.rif-sezione-testa .rif-sezione { margin: 0 2px; }
-.rif-settimana { flex: none; margin: 4px 2px -4px; font-size: calc(14px * var(--scala-testo)); font-weight: 800; color: var(--testo); }
-.rif-quando { flex: none; font-size: calc(14px * var(--scala-testo)); font-weight: 700; color: var(--secondario); text-align: right; }
-.rif-riga.oggi .rif-quando { color: var(--testo); }
-:root[data-testo="molto-grande"] .rif-sezione-testa { flex-direction: column; align-items: flex-start; }
-.rif-filtri { flex: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 4px; } /* vanno a capo: così si vede sempre quale è scelto */
-.rif-filtro { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 2px solid transparent; border-radius: 20px; background: var(--scheda); color: var(--testo); font: inherit; font-size: calc(14px * var(--scala-testo)); font-weight: 700; white-space: nowrap; }
+.rif-riga.oggi :root[data-testo="molto-grande"] .rif-filtri { flex: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.rif-filtro { flex: 1 1 0; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; border: 2px solid transparent; border-radius: 14px; background: var(--scheda); color: var(--testo); font: inherit; font-size: calc(14px * var(--scala-testo)); font-weight: 800; }
+.rif-filtro.testo { flex: 1.6 1 0; }
 .rif-filtro[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); }
-.rif-tessera.mini { width: 22px; height: 22px; border-radius: 7px; }
+.rif-filtro[aria-pressed="true"] .rif-tessera { box-shadow: 0 0 0 2px var(--su-accento); }
+.rif-tessera.mini { width: 30px; height: 30px; border-radius: 9px; }
 .rif-tra { display: block; font-size: calc(13px * var(--scala-testo)); font-weight: 600; color: var(--secondario); }
 .rif-riga.oggi .rif-tra { color: var(--testo); }

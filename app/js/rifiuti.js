@@ -117,29 +117,6 @@ export function ultimoGiorno(dati, zona) {
   return g ? Object.keys(g).sort().pop() : null;
 }
 
-/** Il lunedì della settimana di una data ('AAAA-MM-GG'). */
-export const lunediDi = (data) => piuGiorni(data, -((giornoSettimana(data) + 6) % 7));
-
-/** Titolo di un gruppo di giorni: il primo parte da oggi ("Da oggi a domenica 27 dicembre"), gli altri dicono le date ("Dal 28 dicembre al 3 gennaio"). Niente "questa settimana": se oggi è mercoledì confonde. */
-export function titoloGruppo(primo, ultimo, eIlPrimo) {
-  if (eIlPrimo) return `Da oggi ${giornoSettimana(ultimo) === 0 ? `a domenica ${giornoEMese(ultimo)}` : `al ${giornoEMese(ultimo)}`}`;
-  return primo === ultimo ? `Il ${giornoEMese(primo)}` : `Dal ${giornoEMese(primo)} al ${giornoEMese(ultimo)}`;
-}
-
-/** Per ogni rifiuto, la prossima volta che passa: [{ tipo, data, giorni }] in ordine di data. Cerca nei giorni noti del calendario; chi non compare non è in lista. */
-export function prossimoPerTipo(dati, zona, oggi, entro = 21) {
-  const out = [];
-  for (const tipo of TIPI) {
-    for (let i = 0; i < entro; i++) {
-      const data = piuGiorni(oggi, i);
-      const t = tipoDelGiorno(dati, zona, data);
-      if (t == null) break;
-      if (t === tipo) { out.push({ tipo, data, giorni: i }); break; }
-    }
-  }
-  return out.sort((a, b) => a.data.localeCompare(b.data));
-}
-
 /** Le prossime date di un solo rifiuto: [{ data, giorni }]. Si ferma dove finisce il calendario. */
 export function dateDelTipo(dati, zona, oggi, tipo, quante = 8, entro = 120) {
   const out = [];
