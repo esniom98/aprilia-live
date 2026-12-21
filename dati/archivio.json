@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "21ade84674ce",
+   "titolo": "Acqua pubblica e ATO unico: il paradosso che lascia soli i cittadini",
+   "sottotitolo": "Alrilia – ​leggendo le cronache locali di questi giorni sull’acqua — dall’assemblea del PD sul ritorno...",
+   "link": "https://www.aprilianews.it/diamo-voce/acqua-pubblica-e-ato-unico-il-paradosso-che-lascia-soli-i-cittadini/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2018/09/aprilia-news_acqua.jpg",
+   "data": "2026-12-21T20:47:36.000Z",
+   "sezioniSito": [
+    "diamo voce"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"acqua pubblica\" nel titolo, \"pd\" nel sottotitolo, \"assemblea\" nel sottotitolo (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "a3caa345fcd7",
    "titolo": "Concorsi in Polizia, soldi per superare le prove: nell’inchiesta anche una famiglia di Aprilia",
    "sottotitolo": "Un 23enne e i suoi genitori coinvolti negli accertamenti della Procura di Santa Maria Capua Vetere. Al centro dell'indagine un presunto sistema di favori per l'accesso alle Forze…",
