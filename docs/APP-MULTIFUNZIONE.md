@@ -2,6 +2,7 @@
 
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
 > Stato (21/12, ore 18:30): **menù iniziale e schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi e Numeri utili costruite, versione 0.8.0** (le altre si aggiungono quando esistono). Bus e le altre idee restano da fare; Numeri utili costruiti (3.4). Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
+> Proposta del 21/12: **barra in basso e menù**, 3 bozze in `app-prove/barra-navigazione/`, consigliata A (sezione 1 bis), da scegliere.
 > Collegato a: `docs/PROGETTO.md`, sezione 13. Bozze grafiche: `app-prove/menu-iniziale/` nella cartella del progetto.
 
 ## 1. Il menù iniziale a schede: come si inserisce nell'app di oggi
@@ -18,6 +19,27 @@
 7. **Una sezione nuova compare nel menù solo quando è pronta e controllata.** Per qualche settimana porta l'etichetta NUOVO.
 8. Testo grande, tasti grandi, contrasto alto e lettore di schermo valgono anche nel menù (frasi complete: "Farmacie. Di turno oggi: Farmacia Asole").
 9. Versione dell'app: **0.2.0** (cambio grande). Nessun cambio al raccoglitore delle notizie.
+
+## 1 bis. Barra in basso e menù: proposta (21/12, richiesta di Simone)
+
+Richiesta di Simone: "migliorare il menù in basso (quello della navigazione) mentre si è nelle varie schede, compreso il menù dell'app: attualmente non è molto funzionale". **Solo proposta, l'app non cambia finché Simone non sceglie.** Schermate in `app-prove/barra-navigazione/` (scuro, chiaro, testo molto grande; `confronto.png` mette la pagina Farmacie di oggi accanto alle 3 bozze).
+
+**Com'è oggi (`app-prove/barra-navigazione/com-e-ora/`).** La barra ha 4 tasti, Home, Cerca, Salvate, Impostazioni, uguali in tutte le pagine (`index.html`, `.barra`; accensione in `main.js`).
+1. **Cerca e Salvate valgono solo per le notizie**: da Farmacie, Rifiuti o Numeri utili il tasto Cerca porta a "Cerca nelle notizie", e ogni sezione ha già la sua casella di ricerca in alto. Due tasti su quattro non servono a chi non è nelle notizie.
+2. **Non si capisce dove si è**: in tutte le sezioni è acceso Home, anche nelle Notizie.
+3. **Per passare da una sezione all'altra** (es. da Farmacie a Rifiuti) bisogna tornare al menù: due tocchi e una pagina in mezzo.
+4. **Tre modi per la stessa cosa**: la freccia ‹, il logo e il tasto Home riportano tutti al menù.
+5. **Impostazioni** occupa un posto fisso anche se si usa di rado; i simboli sono piccoli e grigi e il tasto acceso si riconosce solo dal colore della scritta.
+6. Nel **menù** le Impostazioni si raggiungono solo dalla barra.
+
+**Bozza A, "Sezioni e Altro" (consigliata, `A-sezioni-e-altro/`).** Cinque tasti: **Home · Notizie · Meteo · Rifiuti · Altro**. Ogni tasto ha il simbolo e il colore della sua card del menù (blu, giallo, viola) e quello acceso ha una pastiglia colorata dietro il simbolo, così si vede subito dove si è. **Altro** apre un foglio dal basso con le 6 sezioni a tessere colorate (Notizie, Meteo, Farmacie, Rifiuti, Necrologi, Numeri utili) e tre righe: Cerca nelle notizie, Notizie salvate, Impostazioni. Quando si è in una sezione di "Altro" (es. Farmacie) il quinto tasto prende il nome e il simbolo di quella sezione. **Cerca e Salvate delle notizie passano nella testata delle Notizie** (lente e segnalibro in alto a destra); **Impostazioni** con il simbolo in alto a destra nel menù (con il testo molto grande al posto della data). I tre tasti in mezzo si potranno scegliere in Impostazioni ("Barra in basso"), di base Notizie, Meteo, Rifiuti, le sezioni che si guardano ogni giorno. Scritte dei tasti fino a 15 punti con il testo molto grande: tutte le parole entrano.
+- Pro: un tocco per le sezioni di ogni giorno, si vede dove si è, colori uguali al menù, tutte le sezioni a due tocchi, posto per le sezioni future (Bus, Eventi) dentro Altro. Contro: Farmacie e Numeri utili a due tocchi (a meno di sceglierle nella barra); Cerca e Salvate si spostano in alto nelle Notizie.
+
+**Bozza B, "Sezioni e Cerca ovunque" (`B-sezioni-e-cerca-ovunque/`).** Quattro tasti: **Home · Sezioni · Cerca · Salvate**. Sezioni apre lo stesso foglio di A (con Impostazioni in fondo). **Cerca diventa una ricerca in tutta l'app**: una parola trova numeri utili, farmacie, necrologi e notizie, divisi per gruppo con il colore della sezione e i filtri Tutto / Notizie / Farmacie / Numeri / Necrologi (nella bozza: "polizia" trova la Polizia Locale e una notizia, con i dati veri). Pro: barra quasi uguale a oggi, ricerca molto utile. Contro: ogni cambio di sezione costa due tocchi; il tasto Sezioni acceso non dice in quale sezione si è; la ricerca in tutta l'app è il lavoro più lungo.
+
+**Bozza C, "Barra della sezione" (`C-barra-della-sezione/`).** Home sempre a sinistra e, accanto, gli strumenti della pagina in cui si è: Notizie = In primo piano, Cerca, Salvate; Farmacie = Di turno, Vicino a me, Cerca; Rifiuti = Calendario, Zona, Cosa butto?; Meteo = Ore, Giorni, Allerte. Pro: tasti sempre utili per la pagina. Contro: la barra cambia a ogni pagina e confonde chi è meno pratico; per cambiare sezione si torna sempre al menù; alcuni tasti ripetono quelli già in alto nella pagina.
+
+**Consiglio: A.** Risolve tutti e sei i punti, è il modo più usato dalle app di servizi (tasti fissi con le sezioni principali + "Altro") e tiene insieme menù e barra con gli stessi colori. Dalla B si può aggiungere più avanti la **ricerca in tutta l'app**, come prima riga del foglio Altro. Cosa cambia quando Simone sceglie: `index.html` (tasti della barra), `main.js` (tasto acceso per sezione, foglio Altro che si chiude anche con Indietro), `viste.js` (lente e segnalibro nella testata delle Notizie, scelta dei tasti nelle Impostazioni), `stile.css` (pastiglia colorata con `--c-<sezione>`), `memoria.js` (tasti scelti). Le bozze sono disegnate sopra l'app vera (stessi dati e stili), quindi sono fedeli.
 
 ## 2. Tre bozze grafiche (cartella `app-prove/menu-iniziale/`)
 
@@ -180,3 +202,4 @@ Il nome **Aprilia Live** va bene anche per un'app di servizi. Si toglie solo "Ne
 4. ✅ Nessuna richiesta a nessuno (Simone, 21/12): zona scelta a mano.
 5. Necrologi: partire con il solo link o aspettare l'accordo con le agenzie.
 6. Numeri utili: quale bozza (A, B, C o D, consiglio A) e se tenere la card nel menù con i tasti 112 e Guardia medica (3.4).
+7. Barra in basso: quale bozza (A, B o C, consiglio A) e, con A, quali tre sezioni fisse nella barra (1 bis).
