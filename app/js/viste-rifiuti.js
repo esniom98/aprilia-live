@@ -41,9 +41,10 @@ function nonDisponibile(ctx, testo) {
 const cambiaZona = (ctx) => h('button', { type: 'button', class: 'nota-link', onclick: () => { ctx.scegliZonaRifiuti = true; ctx.ridisegna(); } }, 'Cambia zona');
 
 function grande(tipo, etichetta, data) {
-  return h('section', { class: `rif-grande rif-${tipo === '-' ? 'N' : tipo}`, 'aria-label': `${etichetta}, ${dataEstesa(data)}: ${NOMI[tipo]}` },
+  const niente = tipo === '-';
+  return h('section', { class: `rif-grande rif-${niente ? 'N rif-nessuna' : tipo}`, 'aria-label': `${etichetta}, ${dataEstesa(data)}: ${NOMI[tipo]}` },
     tessera(tipo, 'tess-grande'),
-    h('div', { 'aria-hidden': 'true' }, h('span', { class: 'rif-etichetta' }, `${etichetta}, ${nomeGiorno(data)} ${numeroGiorno(data)}`), h('strong', {}, NOMI[tipo])));
+    h('div', { 'aria-hidden': 'true' }, h('span', { class: 'rif-etichetta' }, `${etichetta}, ${nomeGiorno(data)} ${numeroGiorno(data)}`), h('strong', {}, niente ? `${etichetta === 'OGGI' ? 'Oggi' : 'Domani'} non c'è raccolta` : NOMI[tipo]), niente && h('span', { class: 'rif-niente-sotto' }, 'Non esporre nulla')));
 }
 
 export function vistaRifiuti(ctx) {
@@ -63,10 +64,11 @@ export function vistaRifiuti(ctx) {
   const cambiati = giorni.some((g) => g.feste);
   const pdf = dati.zone[String(zona)].pdf;
   const fine = ultimoGiorno(dati, zona);
-  const riga = (g, i) => h('li', { class: `rif-riga${i === 0 ? ' oggi' : ''}`, role: 'group', 'aria-label': `${dataEstesa(g.data)}${i === 0 ? ' (oggi)' : ''}: ${NOMI[g.tipo]}${g.feste ? ', cambiato per le feste' : ''}` },
+  const riga = (g, i) => h('li', { class: `rif-riga${i === 0 ? ' oggi' : ''}${g.tipo === '-' ? ' nessuna' : ''}`, role: 'group', 'aria-label': `${dataEstesa(g.data)}${i === 0 ? ' (oggi)' : ''}: ${NOMI[g.tipo]}${g.feste ? ', cambiato per le feste' : ''}` },
     h('span', { class: 'rif-giorno', 'aria-hidden': 'true' }, h('b', {}, nomeGiornoBreve(g.data)), ` ${numeroGiorno(g.data)}`),
     tessera(g.tipo),
     h('span', { class: 'rif-nome', 'aria-hidden': 'true' }, NOMI[g.tipo]),
+    i === 0 && h('span', { class: 'rif-oggi-et', 'aria-hidden': 'true' }, 'OGGI'),
     g.feste && h('span', { class: 'rif-feste', 'aria-hidden': 'true' }, 'FESTE'));
   return [
     h('div', { class: 'rif-zonabar' },
