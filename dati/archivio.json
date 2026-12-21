@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "66616ae87c51",
+   "titolo": "Mazzette per superare concorsi in forze armate e polizia: tra gli indagati un 23enne di Aprilia",
+   "sottotitolo": "La Guardia di Finanza di Nola ha già eseguito perquisizioni alla ricerca di contanti, dispositivi informatici e documenti utili a ricostruire i passaggi di denaro.",
+   "link": "https://www.studio93.it/mazzette-per-superare-concorsi-in-forze-armate-e-polizia-tra-gli-indagati-un-23enne-di-aprilia",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01KJYPNCMMNZNCDF4B8W3G6N3N.jpg",
+   "data": "2026-12-21T16:07:43.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"polizia\" nel titolo, \"indagati\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"perquisizion\" nel sottotitolo (21 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "11791c3d9200",
    "titolo": "Aprilia, il 10 gennaio al via alla rassegna “Spazio alla Musica”, con concerto di Daniele Querini e Roberto Berti",
    "sottotitolo": "Pochi giorni al via ufficiale della rassegna musicale “Spazio alla Musica” Il 10 gennaio 2027 darà ufficialmente avvio a “SPAZIO alla Musica”, rassegna di Musica classica e Opera…",
@@ -492,6 +511,23 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"natale\" nel titolo, \"appuntamento\" nel titolo, \"istituto\" nel titolo, \"musical\" nel sottotitolo, \"scuola\" nel sottotitolo, \"studenti\" nel sottotitolo, \"musica\" nel sottotitolo, \"serata\" nel sottotitolo, \"coro\" nel sottotitolo (30 punti)",
    "immagineVerificata": true
+  },
+  {
+   "id": "7259adf2e8c2",
+   "titolo": "Aprilia, una panchina rossa al Parco Carroceto contro la violenza sulle donne",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPTjFROHVJYnprU2lQOHZ4RHM2cW4zQTBLdnE4eWd0MkZETC13R2swTVlJWGFfVFpnd3hpTG5nelhGVEpFT2tianIwazdPb25EZEFzUGRnTDRIUjh6NzhDUU5oNGRrd2JxUzhKUUo1eVFUYVZDbUpzeWwya3pVb3F6cmEwMF9NQUdhY0w4MjAzV0U0QlZf?oc=5",
+   "immagine": null,
+   "data": "2026-12-21T10:11:11.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Quotidiano",
+   "fonteUrl": "https://www.latinaquotidiano.it",
+   "fonte": "Latina Quotidiano",
+   "fonteId": "googlenews",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"panchina rossa\" nel titolo (6 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "4e0712258a1d",
