@@ -25,9 +25,9 @@ export function gruppiDi(dati) {
   return dati.gruppi.map((g) => ({ ...g, voci: (g.voci ?? []).filter(voceValida) })).filter((g) => g.id && g.nome && g.voci.length > 0);
 }
 
-/** Collegamenti: chiama (solo con le cifre) e mappa (solo con indirizzo). */
+/** Collegamenti: chiama (solo con le cifre) e mappa (solo con indirizzo). La mappa cerca il posto per nome ('cercaMaps' o il nome) e indirizzo. */
 export const linkChiama = (telefono) => (CIFRE.test(telefono ?? '') ? `tel:${telefono}` : null);
-export const linkMappa = (indirizzo) => (indirizzo ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${indirizzo}, Aprilia LT`)}` : null);
+export const linkMappa = (v) => (v?.indirizzo ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${v.cercaMaps ?? v.nome}, ${v.indirizzo}, Aprilia LT`)}` : null);
 
 /**
  * Stato di una voce adesso: { tipo: 'aperto' | 'chiuso', testo } oppure null (niente da dire).

@@ -46,7 +46,7 @@ const tondoMappa = (nome, mappa) => h('a', { class: 'tondo mappa', href: mappa, 
 
 function riga(ctx, v, quando) {
   const stato = statoVoce(v, quando);
-  const tel = linkChiama(v.telefono), mappa = linkMappa(v.indirizzo);
+  const tel = linkChiama(v.telefono), mappa = linkMappa(v);
   const sotto = [v.descrizione, v.indirizzo].filter(Boolean).join(' · ');
   const alt = v.alternativo && linkChiama(v.alternativo.telefono);
   return h('article', { class: 'nu-riga', 'aria-label': `${v.nome}${v.numero ? `, ${v.numero}` : ''}${stato ? `, ${stato.testo}` : ''}` },

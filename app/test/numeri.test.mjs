@@ -39,7 +39,9 @@ test('collegamenti: chiama solo con le cifre, mappa solo con indirizzo', () => {
   assert.equal(linkChiama('06 920'), null);
   assert.equal(linkChiama(undefined), null);
   assert.equal(linkMappa(null), null);
-  assert.match(linkMappa('Viale Europa 7'), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Viale%20Europa%207%2C%20Aprilia%20LT$/);
+  assert.equal(linkMappa({ nome: 'Polizia Locale' }), null, 'senza indirizzo niente mappa');
+  assert.match(linkMappa({ nome: 'Polizia Locale', indirizzo: 'Viale Europa 7' }), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Polizia%20Locale%2C%20Viale%20Europa%207%2C%20Aprilia%20LT$/);
+  assert.match(linkMappa({ nome: 'Comune', cercaMaps: 'Comune di Aprilia', indirizzo: 'Piazza Roma 1' }), /query=Comune%20di%20Aprilia%2C%20Piazza%20Roma%201%2C%20Aprilia%20LT$/);
 });
 
 test('Polizia Locale: aperta, chiusa e prossima apertura (orari del sito del Comune)', () => {
