@@ -609,7 +609,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nu-stato.chiuso { color: var(--c-numeri); }
 :root[data-contrasto-alto] .nu-riga, :root[data-contrasto-alto] .menu-coppia .menu-scheda { box-shadow: inset 0 0 0 2px var(--linea); }
 
-/* ---------- Bus (0.10.0): La mia fermata e Linee e orari. Colore turchese --c-bus; ogni linea ha il suo colore (--lc) ---------- */
+/* ---------- Bus (0.11.0): Dove vai, Linee e orari, La mia fermata. Colore turchese --c-bus; ogni linea ha il suo colore (--lc) ---------- */
 .bus-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-bus); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
 .bus-pagina { display: flex; flex-direction: column; gap: 10px; }
 .bus-linea { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: calc(48px * var(--scala-testo)); padding: 4px 6px; border-radius: 9px; background: var(--lc); color: #fff; font-weight: 800; font-size: calc(15px * var(--scala-testo)); line-height: 1.15; letter-spacing: .2px; }
@@ -650,30 +650,61 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .bus-gruppo { display: flex; flex-direction: column; background: var(--scheda); border-radius: 18px; padding: 2px 14px; }
 .bus-voce { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--linea); background: none; color: var(--testo); font: inherit; text-align: left; width: 100%; }
 .bus-voce:last-child { border-bottom: 0; }
+.bus-voce-meta strong { flex: 1; min-width: 0; font-size: calc(16px * var(--scala-testo)); line-height: 1.2; }
+.bus-voce-meta small { flex: none; max-width: 45%; text-align: right; font-size: calc(14px * var(--scala-testo)); font-weight: 800; color: var(--c-bus); }
+.bus-voce-meta.spenta small { color: var(--secondario); font-weight: 600; }
 .bus-voce-testi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .bus-voce-testi strong { font-size: calc(16px * var(--scala-testo)); }
 .bus-voce-testi small { font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }
 .bus-indietro { align-self: flex-start; font-size: calc(15px * var(--scala-testo)); color: var(--testo); }
-.bus-quadro { padding: 6px 12px 4px; }
-.bus-pagine { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0 4px; }
 .bus-freccia { width: 44px; height: 40px; border-radius: 12px; border: 0; background: var(--sfondo); color: var(--testo); font-size: 24px; font-weight: 800; line-height: 1; }
 .bus-freccia:disabled { opacity: .3; }
-.bus-tabella { width: 100%; border-collapse: collapse; font-size: calc(15px * var(--scala-testo)); font-variant-numeric: tabular-nums; }
-.bus-tabella th, .bus-tabella td { padding: 7px 3px; border-bottom: 1px solid var(--linea); text-align: right; color: var(--testo); }
-.bus-tabella thead th { font-size: calc(12px * var(--scala-testo)); color: var(--secondario); font-weight: 700; }
-.bus-tabella thead th:first-child { text-align: left; }
-.bus-tabella tr:last-child th, .bus-tabella tr:last-child td { border-bottom: 0; }
-.bus-tabella td.prossima, .bus-tabella thead th.prossima { color: var(--c-bus); font-weight: 800; }
-.bus-tappa { text-align: left !important; position: relative; padding-left: 18px !important; font-weight: 600; }
-.bus-tappa::before { content: ''; position: absolute; left: 4px; top: 0; bottom: 0; width: 3px; background: var(--lc); }
-.bus-tappa::after { content: ''; position: absolute; left: 1px; top: 50%; margin-top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--scheda); box-shadow: inset 0 0 0 3px var(--lc); }
-.bus-tabella tbody tr:first-child .bus-tappa::before { top: 50%; }
-.bus-tabella tbody tr:last-child .bus-tappa::before { bottom: 50%; }
-.bus-tappa-btn { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; min-height: 32px; }
+.bus-da { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 16px; background: var(--scheda); }
+.bus-da-i svg { display: block; width: 24px; height: 24px; fill: none; stroke: var(--c-bus); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bus-da-testi { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }
+.bus-da-testi b { font-size: calc(17px * var(--scala-testo)); color: var(--testo); line-height: 1.2; }
+.bus-domanda { margin: 4px 2px 0; }
+.bus-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bus-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 14px 12px; border: 0; border-radius: 18px; background: var(--scheda); color: var(--testo); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c-bus) 35%, transparent); font: inherit; text-align: left; }
+.bus-meta-i svg { display: block; width: 32px; height: 32px; fill: none; stroke: var(--c-bus); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bus-meta b { font-size: calc(16px * var(--scala-testo)); line-height: 1.15; overflow-wrap: anywhere; }
+.bus-meta small { margin-top: auto; font-size: calc(14px * var(--scala-testo)); font-weight: 800; color: var(--c-bus); }
+.bus-meta.spenta small { color: var(--secondario); font-weight: 600; }
+.bus-altra { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border: 0; border-radius: 16px; background: none; box-shadow: inset 0 0 0 2px var(--linea); color: var(--secondario); font: inherit; font-size: calc(16px * var(--scala-testo)); font-weight: 700; text-align: left; }
+.bus-altra svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.bus-consiglio { margin: 0; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--c-bus) 16%, var(--scheda)); font-size: calc(15px * var(--scala-testo)); font-weight: 700; line-height: 1.35; }
+.bus-risposta { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 22px; background: var(--scheda); box-shadow: inset 0 0 0 3px var(--c-bus); }
+.bus-quando { margin: 0; font-size: calc(40px * var(--scala-testo)); font-weight: 800; line-height: 1.05; color: var(--c-bus); }
+.bus-quando small { display: block; margin-bottom: 4px; font-size: calc(15px * var(--scala-testo)); color: var(--secondario); }
+.bus-prendi { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font-size: calc(20px * var(--scala-testo)); font-weight: 800; }
+.bus-passo { display: flex; gap: 12px; }
+.bus-passo-ora { flex: none; min-width: calc(56px * var(--scala-testo)); font-size: calc(20px * var(--scala-testo)); font-weight: 800; font-variant-numeric: tabular-nums; }
+.bus-passo-filo { flex: none; width: 14px; position: relative; }
+.bus-passo-filo::before { content: ''; position: absolute; left: 2px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--testo); }
+.bus-passo.su .bus-passo-filo::after { content: ''; position: absolute; left: 6px; top: 19px; bottom: -16px; width: 2px; background: var(--secondario); }
+.bus-passo-testi { flex: 1; min-width: 0; font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }
+.bus-passo-testi b { display: block; font-size: calc(18px * var(--scala-testo)); color: var(--testo); line-height: 1.2; }
+.bus-dopo { margin: 0; padding: 12px 16px; border-radius: 16px; background: var(--scheda); font-size: calc(16px * var(--scala-testo)); line-height: 1.5; }
+.bus-dopo b { font-size: calc(19px * var(--scala-testo)); }
+.bus-orari { display: flex; gap: 6px; align-items: stretch; }
+.bus-orari .bus-freccia { flex: none; width: 40px; height: auto; min-height: 44px; }
+.bus-chip { flex: 1; min-width: 0; min-height: 44px; padding: 4px 2px; border: 0; border-radius: 12px; background: var(--sfondo); color: var(--testo); font: inherit; font-size: calc(16px * var(--scala-testo)); font-weight: 800; font-variant-numeric: tabular-nums; }
+.bus-chip[aria-pressed="true"] { background: var(--c-bus); color: var(--sfondo); }
+.bus-strada { list-style: none; margin: 0; padding: 6px 10px; border-radius: 18px; background: var(--scheda); }
+.bus-tappa { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0 6px 0 0; border: 0; border-radius: 10px; background: none; color: var(--testo); font: inherit; text-align: left; }
+.bus-tappa.mia { background: color-mix(in srgb, var(--c-bus) 18%, transparent); }
+.bus-filo { flex: none; align-self: stretch; width: 20px; position: relative; }
+.bus-filo::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 4px; background: var(--lc); }
+.bus-filo::after { content: ''; position: absolute; left: 3px; top: 50%; margin-top: -7px; width: 8px; height: 8px; border: 3px solid var(--lc); border-radius: 50%; background: var(--scheda); }
+.bus-strada li:first-child .bus-filo::before { top: 50%; }
+.bus-strada li:last-child .bus-filo::before { bottom: 50%; }
+.bus-tappa-nome { flex: 1; min-width: 0; padding: 6px 0; font-size: calc(15.5px * var(--scala-testo)); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.bus-tappa-nome small { display: block; font-size: calc(12.5px * var(--scala-testo)); color: var(--c-bus); }
+.bus-tappa-ora { flex: none; font-size: calc(18px * var(--scala-testo)); font-weight: 800; font-variant-numeric: tabular-nums; }
 .menu-bus { display: flex !important; align-items: center; gap: 10px; color: var(--testo) !important; }
 .menu-bus strong { flex: 1; min-width: 0; }
 .menu-bus .bus-linea { font-size: calc(14px * var(--scala-testo)); min-width: calc(44px * var(--scala-testo)); }
 .menu-bus-ora { flex: none; text-align: right; line-height: 1.05; }
 .menu-bus-ora b { font-size: calc(18px * var(--scala-testo)); font-variant-numeric: tabular-nums; }
 .menu-bus-ora small { display: block; font-size: calc(12.5px * var(--scala-testo)); font-weight: 700; color: var(--c-bus); }
-:root[data-contrasto-alto] .bus-fermata, :root[data-contrasto-alto] .bus-riquadro, :root[data-contrasto-alto] .bus-gruppo { box-shadow: inset 0 0 0 2px var(--linea); }
+:root[data-contrasto-alto] .bus-fermata, :root[data-contrasto-alto] .bus-riquadro, :root[data-contrasto-alto] .bus-gruppo, :root[data-contrasto-alto] .bus-da, :root[data-contrasto-alto] .bus-meta, :root[data-contrasto-alto] .bus-strada, :root[data-contrasto-alto] .bus-dopo { box-shadow: inset 0 0 0 2px var(--linea); }

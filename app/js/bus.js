@@ -123,6 +123,136 @@ export function scegliFermata(salvate, id) {
   return [id, ...(salvate ?? []).filter((x) => x !== id)].slice(0, MAX_FERMATE_SALVATE);
 }
 
+// ---------- dove vuoi andare ----------
+
+/** I gruppi di mete, nell'ordine in cui si mostrano (il primo a tasti grandi, gli altri a elenco). */
+export const GRUPPI_METE = [
+  { id: 'principali', nome: 'I posti più cercati' },
+  { id: 'scuole', nome: 'Scuole' },
+  { id: 'zone', nome: 'Quartieri e vie' },
+  { id: 'frazioni', nome: 'Frazioni e campagna' },
+  { id: 'ardea', nome: 'Mare e Ardea' },
+  { id: 'lavoro', nome: 'Zone di lavoro' }
+];
+
+/** I posti tra cui scegliere: ognuno vale per una o più fermate (id di dati/bus.json). Si mostrano solo quelli che l'orario del giorno conosce. */
+export const METE = [
+  // I posti più cercati
+  { gruppo: 'principali', id: 'stazione', nome: 'Stazione di Aprilia', simbolo: 'treno', fermate: ['stazione-fs'] },
+  { gruppo: 'principali', id: 'campoleone', nome: 'Stazione di Campoleone', simbolo: 'treno', fermate: ['stazione-fs-campoleone', 'campoleone', 'campoleone-lanuvio'] },
+  { gruppo: 'principali', id: 'centro', nome: 'Centro · Piazza Roma', simbolo: 'centro', fermate: ['piazza-roma'] },
+  { gruppo: 'principali', id: 'comune', nome: 'Uffici comunali', simbolo: 'comune', fermate: ['piazza-mostardas-uffici-comunali'] },
+  { gruppo: 'principali', id: 'villa-silvana', nome: 'Casa di cura Villa Silvana', simbolo: 'salute', fermate: ['casa-di-cura-villa-silvana'] },
+  { gruppo: 'principali', id: 'cimitero', nome: 'Cimitero', simbolo: 'cimitero', fermate: ['via-cattaneo-cimitero'] },
+  { gruppo: 'principali', id: 'campo-di-carne', nome: 'Campo di Carne', simbolo: 'casa', fermate: ['campo-di-carne-fs'] },
+  { gruppo: 'principali', id: 'tor-san-lorenzo', nome: 'Tor San Lorenzo', simbolo: 'mare', fermate: ['tor-san-lorenzo-ardea', 'lungomare-tor-san-lorenzo'] },
+  // Scuole
+  { gruppo: 'scuole', id: 'rosselli', nome: 'Istituto superiore Rosselli', fermate: ['ist-superiore-carlo-e-nello-rosselli'] },
+  { gruppo: 'scuole', id: 'meucci', nome: 'Liceo Meucci', fermate: ['via-carroceto-liceo-meucci'] },
+  { gruppo: 'scuole', id: 'pascoli', nome: 'Scuola media Pascoli', fermate: ['via-alcide-de-gasperi-scuola-media-pascoli'] },
+  { gruppo: 'scuole', id: 'primaria-vallelata', nome: 'Scuola primaria di via Vallelata', fermate: ['via-vallelata-17-scuola-primaria'] },
+  // Quartieri e vie
+  { gruppo: 'zone', id: 'aldo-moro', nome: 'Via Aldo Moro', fermate: ['via-aldo-moro', 'via-tiberio-via-aldo-moro'] },
+  { gruppo: 'zone', id: 'carroceto', nome: 'Via Carroceto', fermate: ['via-carroceto', 'via-carroceto-via-cattaneo'] },
+  { gruppo: 'zone', id: 'giovanni-xxiii', nome: 'Corso Giovanni XXIII', fermate: ['corso-giovanni-xxiii', 'corso-giovanni-xxiii-47'] },
+  { gruppo: 'zone', id: 'de-gasperi', nome: 'Via De Gasperi', fermate: ['via-de-gasperi'] },
+  { gruppo: 'zone', id: 'inghilterra', nome: 'Via Inghilterra', fermate: ['via-inghilterra', 'via-inghilterra-via-glasgow', 'via-inghilterra-via-lione'] },
+  { gruppo: 'zone', id: 'lauri', nome: 'Via dei Lauri', fermate: ['via-dei-lauri-110', 'via-dei-lauri-142', 'via-dei-lauri-202'] },
+  { gruppo: 'zone', id: 'margherite', nome: 'Via delle Margherite', fermate: ['via-delle-margherite', 'via-margherite-via-isonzo', 'via-margherite-via-fermi', 'via-margherite-via-umbria'] },
+  { gruppo: 'zone', id: 'mascagni', nome: 'Via Mascagni', fermate: ['via-p-mascagni', 'via-p-mascagni-via-a-toscanini', 'via-p-mascagni-via-mozart'] },
+  { gruppo: 'zone', id: 'parco-grattacielo', nome: 'Parco grattacielo', fermate: ['parco-grattacielo'] },
+  { gruppo: 'zone', id: 'repubblica', nome: 'Piazza Repubblica', fermate: ['piazza-repubblica'] },
+  { gruppo: 'zone', id: 'di-giacomo', nome: 'Via Salvatore Di Giacomo', fermate: ['via-salvatore-di-giacomo', 'via-salvatore-di-giacomo-via-tiberio'] },
+  { gruppo: 'zone', id: 'toscanini', nome: 'Via Toscanini', fermate: ['via-toscanini-8', 'via-toscanini-10', 'via-toscanini-37', 'via-toscanini-50', 'via-toscanini-58', 'via-toscanini-via-cagliari', 'via-toscanini-via-messina', 'via-toscanini-via-pizzetti'] },
+  { gruppo: 'zone', id: 'viale-europa', nome: 'Viale Europa', fermate: ['viale-europa'] },
+  // Frazioni e campagna
+  { gruppo: 'frazioni', id: 'camilleri', nome: 'Camilleri', fermate: ['camilleri'] },
+  { gruppo: 'frazioni', id: 'campoverde', nome: 'Campoverde', fermate: ['campoverde'] },
+  { gruppo: 'frazioni', id: 'carano', nome: 'Carano', fermate: ['via-carano-via-giannottola', 'via-carano-via-retarola'] },
+  { gruppo: 'frazioni', id: 'cogna', nome: 'La Cogna', fermate: ['via-della-cogna', 'via-cogna-via-nettunense', 'via-cogna-via-salici'] },
+  { gruppo: 'frazioni', id: 'fossignano', nome: 'Fossignano', fermate: ['fossignano', 'fossignano-via-acqua-solfa', 'fossignano-via-biferno', 'fossignano-via-boite', 'fossignano-via-del-nibbio', 'fossignano-via-delle-ghiandaie', 'fossignano-via-livenza', 'fossignano-via-sacco', 'fossignano-via-tresa'] },
+  { gruppo: 'frazioni', id: 'gattone', nome: 'Gattone', fermate: ['via-carroceto-gattone'] },
+  { gruppo: 'frazioni', id: 'genio-civile', nome: 'Via Genio Civile', fermate: ['via-genio-civile-298', 'via-genio-civile-via-albenga', 'via-genio-civile-via-arianna', 'via-genio-civile-via-callas', 'via-genio-civile-via-frassine', 'via-genio-civile-via-minerva'] },
+  { gruppo: 'frazioni', id: 'salzare', nome: 'Le Salzare', fermate: ['le-salzare'] },
+  { gruppo: 'frazioni', id: 'vallelata', nome: 'Vallelata', fermate: ['via-vallelata', 'via-vallelata-via-dei-prati', 'via-vallelata-via-monte-luco', 'via-vallelata-via-velino'] },
+  // Mare e Ardea
+  { gruppo: 'ardea', id: 'nuova-florida', nome: 'Nuova Florida', fermate: ['via-laurentina-via-nuova-florida-ardea'] },
+  { gruppo: 'ardea', id: 'taormina', nome: 'Via Taormina (Ardea)', fermate: ['via-taormina-ardea'] },
+  // Zone di lavoro
+  { gruppo: 'lavoro', id: 'chimica', nome: 'Via della Chimica', fermate: ['via-nettunense-via-chimica'] },
+  { gruppo: 'lavoro', id: 'commercio', nome: 'Via del Commercio', fermate: ['via-del-commercio', 'via-nettunense-via-commercio'] },
+  { gruppo: 'lavoro', id: 'meccanica', nome: 'Via della Meccanica', fermate: ['via-della-meccanica', 'via-nettunense-via-meccanica'] }
+];
+
+/** La meta con quell'id: uno dei posti di METE, oppure una fermata qualsiasi ("fermata:<id>"). null se l'orario non la conosce. */
+export function metaDi(o, id) {
+  if (!o || !id) return null;
+  if (id.startsWith('fermata:')) { const f = fermata(o, id.slice(8)); return f && { id, nome: f.nome, fermate: [f.id] }; }
+  const m = METE.find((x) => x.id === id);
+  return m && m.fermate.some((f) => fermata(o, f)) ? m : null;
+}
+
+/** I posti proposti partendo da una fermata (senza quello in cui si è già). */
+export const metePer = (o, da) => METE.filter((m) => !m.fermate.includes(da) && m.fermate.some((f) => fermata(o, f)));
+
+/**
+ * I prossimi bus diretti (senza cambi) da una fermata a una di queste, nelle prossime 36 ore:
+ * [{ linea, colore, verso, parte, arriva (minuti contati da mezzanotte di oggi), attesa, domani, da, a: { id, nome }, idPercorso, partenza }]
+ * Si toglie un bus se ce n'è uno che parte dopo e arriva prima (o insieme): conviene quello.
+ */
+export function viaggi(b, da, verso, quando = new Date(), quanti = 4) {
+  const a = adessoAprilia(quando);
+  const oggi = iso(a);
+  const tutti = [];
+  for (const [data, spost] of [[piuGiorni(oggi, -1), -1440], [oggi, 0], [piuGiorni(oggi, 1), 1440]]) {
+    const o = orarioDel(b, data);
+    const f = o && fermata(o, da);
+    if (!f) continue;
+    const arrivi = new Set(verso.map((id) => fermata(o, id)?.i).filter((i) => i != null));
+    for (const c of corseDel(o, data)) {
+      const p = c.percorso;
+      let su = null;
+      for (let k = 0; k < p.length; k += 2) {
+        if (p[k] === f.i) su = k;
+        else if (su != null && arrivi.has(p[k])) {
+          const parte = c.partenza + p[su + 1] + spost, arriva = c.partenza + p[k + 1] + spost;
+          if (parte >= a.minuti && parte <= a.minuti + 36 * 60) {
+            const l = lineaDi(o, c.linea);
+            tutti.push({ linea: c.linea, colore: l.colore, verso: c.verso, parte, arriva, attesa: parte - a.minuti, domani: parte >= 1440, da: { id: f.id, nome: f.nome }, a: { id: o.fermate[p[k]][0], nome: o.fermate[p[k]][1] }, partenza: c.partenza, data });
+          }
+          break;
+        }
+      }
+    }
+  }
+  tutti.sort((x, y) => x.parte - y.parte || x.arriva - y.arriva);
+  const utili = [];
+  let migliore = Infinity;
+  for (let i = tutti.length - 1; i >= 0; i--) if (tutti[i].arriva < migliore) { migliore = tutti[i].arriva; utili.unshift(tutti[i]); }
+  return utili.slice(0, quanti);
+}
+
+/** Se dalla propria fermata non c'è un bus diretto: la fermata più vicina (entro 700 m) da cui c'è. { fermata, metri, viaggi } o null. */
+export function altraPartenza(b, o, da, verso, quando = new Date()) {
+  const f = fermata(o, da);
+  if (!f) return null;
+  for (const v of fermateVicine(o, f, 12)) {
+    if (v.id === da || v.metri > 700 || verso.includes(v.id)) continue;
+    const cammino = Math.ceil((v.metri * 1.25) / 75); // il tempo di arrivarci: i bus che partono prima non servono
+    const r = viaggi(b, v.id, verso, quando).filter((x) => x.attesa >= cammino);
+    if (r.length) return { fermata: v, metri: v.metri, viaggi: r };
+  }
+  return null;
+}
+
+/** Quanto è lontana la meta in linea d'aria (metri) e i minuti a piedi, se è vicina (entro 700 m). */
+export function aPiedi(o, da, verso) {
+  const f = fermata(o, da);
+  if (!f) return null;
+  const d = Math.min(...verso.map((id) => fermata(o, id)).filter(Boolean).map((x) => metri(f, x)));
+  return d <= 700 ? { metri: d, minuti: Math.max(1, Math.round(d * 1.25 / 75)) } : null; // 1,25: le strade non vanno in linea retta
+}
+
 // ---------- linee e orari ----------
 
 /**
@@ -168,7 +298,7 @@ export function versiDella(b, data, linea) {
  * { fermate: [{ id, nome }], corse: [{ partenza, orari: [minuti | null] }], prossima: indice della prima corsa non ancora partita (oggi) }
  * Fermate principali: capolinea, nodi (fermate dove passano almeno 4 linee, a 2 minuti o più dalla precedente) e almeno una ogni 5 minuti di viaggio.
  */
-export function quadroOrario(b, data, linea, verso, { tutte = false, quando = new Date() } = {}) {
+export function quadroOrario(b, data, linea, verso, { tutte = false, quando = new Date(), includi = [] } = {}) {
   const o = orarioDel(b, data);
   if (!o) return null;
   const delVerso = (c) => c.linea === linea && c.verso === verso;
@@ -187,10 +317,10 @@ export function quadroOrario(b, data, linea, verso, { tutte = false, quando = ne
     const primo = k === 0, fine = k === p.length - 2;
     const nodo = (passaggi.get(p[k])?.size ?? 0) >= 4;
     // un nodo a meno di 2 minuti dalla fermata precedente non aggiunge niente (es. due fermate della stessa piazza)
-    if (tutte || primo || fine || (nodo && p[k + 1] - ultimo >= 2) || p[k + 1] - ultimo >= 5) { scelte.push(k); ultimo = p[k + 1]; }
+    if (tutte || primo || fine || includi.includes(o.fermate[p[k]][0]) || (nodo && p[k + 1] - ultimo >= 2) || p[k + 1] - ultimo >= 5) { scelte.push(k); ultimo = p[k + 1]; }
   }
   // una fermata principale troppo vicina al capolinea finale (meno di 2 minuti) si toglie: resta il capolinea
-  if (!tutte && scelte.length > 2 && p[scelte.at(-1) + 1] - p[scelte.at(-2) + 1] < 2 && !((passaggi.get(p[scelte.at(-2)])?.size ?? 0) >= 4)) scelte.splice(-2, 1);
+  if (!tutte && scelte.length > 2 && p[scelte.at(-1) + 1] - p[scelte.at(-2) + 1] < 2 && !((passaggi.get(p[scelte.at(-2)])?.size ?? 0) >= 4) && !includi.includes(o.fermate[p[scelte.at(-2)]][0])) scelte.splice(-2, 1);
   const fermate = scelte.map((k) => ({ id: o.fermate[p[k]][0], nome: o.fermate[p[k]][1], i: p[k] }));
   const righe = corse.map((c) => ({
     partenza: c.partenza,
