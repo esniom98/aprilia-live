@@ -139,6 +139,16 @@ export function orarioTurno(t) {
   return fasce.map(([, da, a], i) => (a === '24:00' ? `dalle ${da} a mezzanotte` : da === '0:00' ? `fino alle ${a}` : i ? `${da}–${a}` : `dalle ${da} alle ${a}`)).join(' e ');
 }
 
+/** Riga sotto il nome nel riquadro di turno: fino a che ora è aperta ("Aperta tutta la notte, fino alle 8:30"). */
+export function quandoTurno(adesso, voce) {
+  if (!voce) return '';
+  const fine = aOra(FINE_NOTTE);
+  if (/^STANOTTE/.test(adesso.titolo)) return `Aperta ora, fino alle ${fine}`;
+  if (eNotte(voce.turno)) return `Aperta tutta la notte, fino alle ${fine}`;
+  const o = orarioTurno(voce.turno);
+  return o ? `Oggi ${o}` : '';
+}
+
 const eNotte = (t) => /fino\s+a\s+domani/i.test(t ?? '');
 const daiTurni = (lista, elenco) => (Array.isArray(lista) ? lista : []).filter((t) => typeof t.nome === 'string' && t.nome)
   .map((t) => ({ nome: t.nome, turno: String(t.turno ?? ''), f: elenco.find((x) => x.id === t.id) ?? null }));
@@ -154,12 +164,14 @@ export function turniAdesso(turno, elenco, quando = new Date()) {
   const a = adessoAprilia(quando);
   const fmt = (d) => `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
   const oggi = fmt(a), ieri = fmt(piuGiorni(a, -1)), domani = fmt(piuGiorni(a, 1));
-  const successivo = (giorno) => (turno.domani?.data === giorno ? daiTurni(turno.domani.turni, elenco) : []);
+  // la farmacia di stanotte compare nel giorno dopo con orario "0:00-...": è la stessa di prima, non un turno nuovo
+  const successivo = (giorno, giaOra = []) => (turno.domani?.data === giorno ? daiTurni(turno.domani.turni, elenco) : [])
+    .filter((t) => !(/^0:00-/.test(t.turno) && giaOra.some((o) => o.nome === t.nome)));
   if (turno.data === oggi) {
     const tutti = daiTurni(turno.turni, elenco);
     const notturni = tutti.filter((t) => eNotte(t.turno)); // "8:30 fino a domani": la farmacia che copre anche la notte
     const diurni = tutti.filter((t) => !eNotte(t.turno)); // solo negli orari scritti (es. "0:00-13:00 15:00-19:30")
-    const resto = { domani: successivo(domani), etichettaDomani: 'Domani' };
+    const resto = { domani: successivo(domani, notturni), etichettaDomani: 'Domani' };
     if (notturni.length) {
       // fino alle 8:30 è ancora di turno la farmacia della notte appena passata: sul sito ha un orario che parte da 0:00
       const continua = a.minuti < FINE_NOTTE ? diurni.filter((t) => /^0:00-/.test(t.turno)) : [];
@@ -172,7 +184,7 @@ export function turniAdesso(turno, elenco, quando = new Date()) {
   if (turno.data === ieri && a.minuti < FINE_NOTTE) {
     const ora = daiTurni(turno.turni, elenco).filter((t) => eNotte(t.turno));
     if (!ora.length) return vuoto;
-    return { ora, titolo: `STANOTTE, FINO ALLE ${aOra(FINE_NOTTE)}`, anche: [], etichettaAnche: '', domani: successivo(oggi), etichettaDomani: 'Oggi' };
+    return { ora, titolo: `STANOTTE, FINO ALLE ${aOra(FINE_NOTTE)}`, anche: [], etichettaAnche: '', domani: successivo(oggi, ora), etichettaDomani: 'Oggi' };
   }
   return vuoto;
 }

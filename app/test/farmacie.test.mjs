@@ -133,8 +133,8 @@ test('farmacia di turno: oggi, stanotte e domani', async () => {
   assert.equal(sera.ora.length, 1);
   assert.equal(sera.ora[0].f.id, 'asole');
   assert.equal(sera.titolo, 'OGGI E STANOTTE');
-  assert.equal(sera.domani.length, 3);
-  assert.equal(sera.domani[2].f, null, 'una farmacia non in elenco si mostra solo con il nome');
+  assert.equal(sera.domani.length, 2, 'Asole è già di turno stanotte: il suo 0:00-13:00 di domani non è un turno nuovo');
+  assert.equal(sera.domani[1].f, null, 'una farmacia non in elenco si mostra solo con il nome');
   assert.equal(sera.etichettaDomani, 'Domani');
   // dopo la mezzanotte: resta la farmacia della notte, sotto c'è quella di oggi
   const notte = turniAdesso(turno, dati.farmacie, new Date('2026-12-16T23:30:00Z')); // 0:30 del 17
@@ -165,4 +165,8 @@ test('farmacia di turno: oggi, stanotte e domani', async () => {
   assert.equal(orarioTurno('0:00-13:00 15:00-19:30'), 'fino alle 13:00 e 15:00–19:30');
   assert.equal(orarioTurno('8:30 fino a domani'), 'dalle 8:30, tutta la notte');
   assert.equal(orarioTurno(''), '');
+  const { quandoTurno } = await import('../js/farmacie.js');
+  assert.equal(quandoTurno(sera, sera.ora[0]), 'Aperta tutta la notte, fino alle 8:30');
+  assert.equal(quandoTurno(notte, notte.ora[0]), 'Aperta ora, fino alle 8:30');
+  assert.equal(quandoTurno(sera, null), '');
 });
