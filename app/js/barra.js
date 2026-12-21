@@ -7,6 +7,7 @@ export const SEZIONI_BARRA = [
   { id: 'meteo', nome: 'Meteo', breve: 'Meteo', vista: 'oggi' },
   { id: 'farmacie', nome: 'Farmacie', breve: 'Farmacie', vista: 'farmacie' },
   { id: 'rifiuti', nome: 'Rifiuti', breve: 'Rifiuti', vista: 'rifiuti' },
+  { id: 'bus', nome: 'Bus', breve: 'Bus', vista: 'bus' },
   { id: 'necrologi', nome: 'Necrologi', breve: 'Necrologi', vista: 'necrologi' },
   { id: 'numeri', nome: 'Numeri utili', breve: 'Numeri', vista: 'numeri' }
 ];
@@ -44,13 +45,14 @@ export const STRUMENTI = {
   oggi: [{ id: 'ore', nome: 'Ore' }, { id: 'giorni', nome: 'Giorni' }, { id: 'aria', nome: 'Aria' }],
   rifiuti: [{ id: 'oggi', nome: 'Oggi' }, { id: 'calendario', nome: 'Calendario' }, { id: 'cosa', nome: 'Cosa butto?' }],
   necrologi: [{ id: 'esequie', nome: 'Esequie' }, { id: 'decesso', nome: 'Decesso' }, { id: 'cerca', nome: 'Cerca nome' }],
-  numeri: [{ id: '112', nome: '112' }, { id: 'salute', nome: 'Salute' }, { id: 'comune', nome: 'Comune' }]
+  numeri: [{ id: '112', nome: '112' }, { id: 'salute', nome: 'Salute' }, { id: 'comune', nome: 'Comune' }],
+  bus: [{ id: 'fermata', nome: 'Fermata' }, { id: 'linee', nome: 'Linee' }, { id: 'vicino', nome: 'Vicino a me' }]
 };
 
 /**
  * I cinque tasti, con quello acceso.
  * - In una scheda (Notizie, Meteo, Farmacie, Rifiuti, Necrologi, Numeri utili): Home · 3 strumenti della scheda · Sezioni.
- *   stato = { strumento: l'ultimo toccato, categoriaTop: si è in "Top", necOrdine: 'esequie' | 'decesso' }
+ *   stato = { strumento: l'ultimo toccato, categoriaTop: si è in "Top", necOrdine: 'esequie' | 'decesso', busStrumento: 'fermata' | 'linee' | 'vicino' }
  * - Nel menù e nelle pagine Cerca, Salvate, Impostazioni: Home · 3 sezioni scelte · Altro.
  */
 export function tastiBarra(vista, scelte, altroAperto = false, stato = {}) {
@@ -59,6 +61,7 @@ export function tastiBarra(vista, scelte, altroAperto = false, stato = {}) {
     let acceso = stato.strumento && strumenti.some((t) => t.id === stato.strumento) ? stato.strumento : strumenti[0].id;
     if (vista === 'home' && acceso !== 'cerca') acceso = stato.categoriaTop === false ? 'categorie' : 'top';
     if (vista === 'necrologi' && acceso !== 'cerca') acceso = stato.necOrdine === 'decesso' ? 'decesso' : 'esequie';
+    if (vista === 'bus') acceso = strumenti.some((t) => t.id === stato.busStrumento) ? stato.busStrumento : 'fermata';
     return [
       { id: 'menu', tipo: 'home', nome: 'Home', vista: 'menu', acceso: false },
       ...strumenti.map((t) => ({ id: t.id, tipo: 'strumento', nome: t.nome, acceso: !altroAperto && t.id === acceso })),

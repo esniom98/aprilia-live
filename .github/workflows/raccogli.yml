@@ -78,12 +78,20 @@ jobs:
         run: |
           command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
           node raccoglitore/src/aggiorna-rifiuti.mjs
+      # orari dei bus urbani (raccoglitore/src/bus.mjs): GTFS delle linee AP dal repository pubblico di Astral (astral-spa/UDR10),
+      # controllato una volta all'ora; si scaricano solo gli zip nuovi. Se qualcosa non torna restano gli orari di prima.
+      - name: Leggi gli orari dei bus
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node raccoglitore/src/aggiorna-bus.mjs
       - name: Salva i dati nuovi
         if: steps.serve.outputs.fare == 'si'
         run: |
           git config user.name "aprilia-live-bot"
           git config user.email "aprilia-live-bot@users.noreply.github.com"
-          git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/rifiuti.json dati/necrologi.json
+          git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/rifiuti.json dati/necrologi.json dati/bus.json
           if git diff --cached --quiet; then
             echo "Nessuna novità."
           else
