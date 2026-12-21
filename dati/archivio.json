@@ -17,7 +17,8 @@
    "categoria": "ambiente",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"rifiuti\" nel titolo, \"riciclo\" nel titolo (18 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d5cb7289c520",
