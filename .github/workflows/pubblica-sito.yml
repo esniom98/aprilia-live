@@ -33,7 +33,7 @@ jobs:
           cp -r app/. _sito/
           rm -rf _sito/test _sito/package.json
           mkdir _sito/dati
-          cp dati/notizie.json dati/versione.json dati/meteo.json dati/farmacie.json dati/turno.json _sito/dati/   # copia di riserva: l'app legge i dati aggiornati da GitHub
+          cp dati/notizie.json dati/versione.json dati/meteo.json dati/farmacie.json dati/turno.json dati/rifiuti.json _sito/dati/   # copia di riserva: l'app legge i dati aggiornati da GitHub
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

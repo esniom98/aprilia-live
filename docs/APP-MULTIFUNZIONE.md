@@ -1,0 +1,153 @@
+# Aprilia Live diventa un'app multifunzione
+
+> Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
+> Stato (21/12, ore 10): **menù iniziale e scheda Rifiuti costruiti, versione 0.2.0** (schede Notizie, Meteo, Farmacie, Rifiuti; le altre si aggiungono quando esistono). Bus, Necrologi, Numeri utili e le altre idee restano da fare. Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
+> Collegato a: `docs/PROGETTO.md`, sezione 13. Bozze grafiche: `app-prove/menu-iniziale/` nella cartella del progetto.
+
+## 1. Il menù iniziale a schede: come si inserisce nell'app di oggi
+
+**Com'è oggi.** L'app si apre sulle notizie (Top). Sotto il titolo c'è la riga con il tasto Meteo e il tasto Farmacie, che aprono le loro pagine (`vistaOggi` e `vistaFarmacie`). In basso la barra Home, Cerca, Salvate, Impostazioni. Le pagine si cambiano in `app/js/main.js` con `ctx.vista` (`home`, `cerca`, `salvate`, `impostazioni`, `oggi`, `farmacie`).
+
+**Come diventa.**
+1. **Nuova pagina `menu`** (`app/js/viste-menu.js`): è la prima pagina che si vede aprendo l'app e quella del tasto **Home** in basso. Mostra le schede delle sezioni.
+2. **Le notizie diventano una sezione** (`ctx.vista = 'notizie'`, la `vistaHome` di oggi con un altro nome). In alto la freccia ‹ per tornare al menù, come già nelle Farmacie e nel Meteo. Ultim'ora, schede delle categorie e "tira per aggiornare" restano solo qui.
+3. **La riga Meteo + Farmacie sotto il titolo sparisce**: il menù fa già quel lavoro.
+4. **Ogni scheda mostra un'informazione viva**, presa dai dati che l'app ha già: gradi e cielo (`meteo.json`), farmacia di turno (`turno.json`), quante notizie nuove (`notizie.json`). Le sezioni nuove avranno i loro file in `dati/` (`rifiuti.json`, `bus.json`, `necrologi.json`, `numeri.json`). Se un dato manca o è vecchio la scheda mostra solo il titolo (stessa regola del meteo: mai un dato sbagliato).
+5. **Tasto Indietro del telefono**: da una sezione torna al menù; dal menù esce dall'app (oggi esce dalle notizie). Collegamenti diretti: `#notizie`, `#meteo`, `#farmacie`, `#rifiuti`, `#bus`...
+6. **"Scegli e ordina le schede"** in fondo al menù e nelle Impostazioni: ognuno nasconde le schede che non usa e le mette in ordine (salvato sul telefono, `memoria.js`). Nelle Impostazioni anche **"Apri l'app su: Menù / Notizie"**, per chi vuole le notizie subito.
+7. **Una sezione nuova compare nel menù solo quando è pronta e controllata.** Per qualche settimana porta l'etichetta NUOVO.
+8. Testo grande, tasti grandi, contrasto alto e lettore di schermo valgono anche nel menù (frasi complete: "Farmacie. Di turno oggi: Farmacia Asole").
+9. Versione dell'app: **0.2.0** (cambio grande). Nessun cambio al raccoglitore delle notizie.
+
+## 2. Tre bozze grafiche (cartella `app-prove/menu-iniziale/`)
+
+`confronto.png` le mette affiancate, scure sopra e chiare sotto. Dati di esempio.
+
+| Bozza | Com'è | Pro | Contro |
+|---|---|---|---|
+| **A · Griglia di schede** (`A-griglia-*.png`) | Scheda larga Notizie in alto, poi riquadri 2 per riga con icona, nome e informazione viva | Molto chiara, tante informazioni a colpo d'occhio, stile vicino all'app di oggi | Con molte sezioni serve scorrere |
+| **B · Elenco grande** (`B-elenco-*.png`) | Meteo grande colorato in alto, poi una riga larga per sezione con freccia › | La più facile per chi vede poco o usa testo grande; si allunga bene con nuove sezioni | Meno "da app moderna", una sola informazione per riga |
+| **C · Icone + notizie** (`C-icone-e-notizie-*.png`) | 8 icone tonde come sul telefono, riquadro "Oggi ad Aprilia", sotto le 3 notizie in evidenza | Le notizie restano subito visibili; tutte le sezioni in un colpo | Più piena; le icone da sole dicono meno delle schede |
+
+## 2 bis. Scelta di Simone: bozza C, con "Oggi ad Aprilia" più ricco (21/12)
+
+Simone: "La C mi piace, senza le notizie in evidenza e mettendo più cose in Oggi ad Aprilia. Rimani fedele alla sobrietà dell'app", e "approfondisci di più ogni scheda". Cinque soluzioni in `app-prove/menu-iniziale/bozza-C-oggi/` (`confronto.png`, scure sopra e chiare sotto; dati di esempio). In tutte le icone sono **sobrie**: riquadro del colore delle schede e colore solo nel simbolo (prima erano quadrati pieni colorati).
+- **C1 · Elenco a righe**: 8 icone, sotto "Oggi ad Aprilia" con 7 righe (meteo, allerte, farmacia di turno, rifiuti di stasera, bus dalla tua fermata, oggi in città, notizie nuove), ognuna con freccia › verso la sezione. Anche con testo grande (`C1-elenco-testo-grande.png`).
+- **C2 · Riquadri**: le stesse informazioni in 6 riquadri, 2 per riga, con un valore grande ("Asole", "10:42").
+- **C3 · Adesso, stasera, domani**: le informazioni messe in ordine di tempo.
+- **C4 · Oggi in alto**: "Oggi ad Aprilia" per primo, le icone piccole in una riga sotto.
+- **C5 · Schede approfondite** (la più vicina a "approfondisci ogni scheda"): sotto le icone una scheda per servizio, da scorrere: meteo con le prossime ore, farmacia di turno con Chiama / Mappa / Tutte, rifiuti di stasera con i prossimi giorni e i cambi per le feste, prossime 4 corse del bus, appuntamenti di oggi, notizie nuove per sezione, numeri utili con tasto chiama. Anche con testo grande. Ogni scheda si può nascondere.
+
+## 2 ter. Scelta di Simone: C1, senza bus per ora (21/12, ore 9)
+
+Simone sceglie **C1 · Elenco a righe**. **I bus urbani si tolgono per ora** (troppo complessi, poche linee): niente riga Bus in "Oggi ad Aprilia", niente sezione Bus nel menù; la sezione 3.2 resta come idea per più avanti. Le righe di C1 per la prima versione sono quindi: Meteo, Allerte (solo con dati veri), Farmacia di turno, Rifiuti di stasera, Oggi in città (solo con dati veri), Notizie nuove. Risposte di Simone (21/12): allerte e "Oggi in città" nascoste finché non hanno dati veri; l'app si apre sul menù (cambiabile dalle Impostazioni); zona dei rifiuti: zona diretta oppure via (vedi 3.1); numeri utili da approfondire (3.4).
+
+## 3. Nuove sezioni
+
+### 3.1 Raccolta differenziata (rifiuti)
+
+**Cosa c'è (controllato il 21/12/2026 su [progettoambientespa.it/zone](https://www.progettoambientespa.it/zone/)).** Il servizio è di Progetto Ambiente. Aprilia ha **6 zone**:
+- Zona 1: Bellavista, Campoleone, Casalazzara, Colli del Sole, Poggio, Sassi Rossi, Torre Bruna, Tre Colli, Tufello, Vallelata, via Apriliana.
+- Zona 2: Acqua Solfa, Campo del Fico, Casello 45, Fossignano, La Cogna, Pontoni, Salzare, Valle Carniera, via Riserva Nuova.
+- Zona 3: Agip, Campo di Carne, Cinque Archi, Le Ferriere, Montarelli, Pantanelle, Selciatella, via dei Giardini.
+- Zona 4: Campoverde, Carano, Colli del Cavaliere, Frassineto, Gattone, Guardapasso, Isole, Spaccasassi, Torre del Padiglione.
+- Zone 5 e 6: centro urbano (porta a porta). L'elenco delle vie di ogni zona è nel menù "Seleziona la tua via" del sito.
+- Calendari: un PDF per zona, validi dal 1/9/2026 a fine febbraio 2027 (poi ne escono di nuovi), con cambi nei giorni di festa.
+- Eco sportello in piazza dei Bersaglieri (lun-ven 8:30-13:30, mar e gio anche 15:00-17:30; serve la tessera sanitaria), EcoGlossario "dove lo butto", app ufficiale Junker, raccolta in più per le persone stomizzate.
+
+**Dati che servono.** (1) Elenco vie → zona. (2) Per ogni zona e giorno: cosa si espone e in che fascia oraria. (3) Eccezioni dei giorni di festa. (4) Eco sportello e centri di raccolta.
+
+**Come si sceglie la zona.** La prima volta l'app chiede "Dove abiti?": si scrive la via (con suggerimenti mentre si scrive) oppure si tocca la propria località (Campoverde, Campoleone...). L'app ricorda la zona sul telefono e la si cambia quando si vuole. **Niente GPS obbligatorio** (la posizione non serve e non esce dal telefono).
+
+**Cosa mostra.** "Stasera esponi: Plastica e metalli" (e domani mattina), la settimana con i colori dei bidoni, l'eco sportello con orari e tasto chiama, sempre il link al PDF ufficiale e la scritta "Calendario valido fino al ...". Più avanti: promemoria la sera (serve l'APK per le notifiche) e la ricerca "Dove lo butto?".
+
+**Novità importante (controllo del 21/12 sul calendario della Zona 4).** Il PDF è **testo leggibile, giorno per giorno**: una riga per data con i codici (PM plastica e metalli, V vetro, O organico, C carta, SR secco residuo, P pannolini su richiesta, "- -" nessuna raccolta), con già dentro i cambi per le feste (es. Zona 4: mercoledì 23/12 secco al posto del vetro, 25/12 e 1/1 nessuna raccolta). Gli orari non ci sono. Settimana tipo della Zona 4: lun organico, mar plastica e metalli, mer vetro, gio secco, ven organico, sab carta, dom niente. Quindi un piccolo programma può **leggere i 6 PDF da solo** e scrivere `rifiuti.json`, con prove che controllano ogni data; quando escono i calendari nuovi (marzo 2027) basta rilanciarlo.
+
+**Scelta della zona (decisione di Simone, 21/12: niente richieste a nessuno, niente elenco vie).** L'utente **sceglie la sua zona a mano**, una volta sola; la zona resta solo sul telefono e si cambia con "Cambia". Due proposte grafiche (cartella `app-prove/rifiuti/`): **Z1** elenco delle 6 zone con le località di ognuna, **Z2** ricerca della località con la zona accanto e i tasti delle 6 zone. Le località vengono dalla pagina pubblica delle zone ([progettoambientespa.it/zone](https://www.progettoambientespa.it/zone/)); per il centro (zone 5 e 6) c'è solo "centro urbano". Non c'è la ricerca per via: nessun elenco di vie nell'app, e quello letto il 21/12 per capire se era possibile è stato cancellato. **Trovato nei calendari:** le zone 1 e 2, 3 e 4, 5 e 6 hanno **giorni identici** in tutto il semestre, quindi chi sbaglia nella coppia vede comunque i giorni giusti (la scheda lo dice a chi non è sicuro).
+
+**Scelta di Simone (21/12): calendario A (oggi, domani e la settimana) e zona Z1 (elenco delle 6 zone).** Versione con colori e simboli migliorati in `app-prove/rifiuti/confronto.png` (le altre proposte B mese, C per rifiuto e Z2 per località sono in `app-prove/rifiuti/proposte-1/`).
+- **Colori e simboli** (tessere piene, riconoscibili anche da lontano, con il nome sempre scritto accanto): **Organico** marrone con mela; **Carta e cartone** blu con foglio; **Plastica e metalli** giallo con bottiglia; **Vetro** verde con barattolo; **Secco residuo** grigio con bidone; **Nessuna raccolta** cerchio barrato, tenue. Sono i colori che gli italiani associano ai bidoni, così si capiscono senza leggere. Legenda "Cosa significano i colori" in fondo alla scheda.
+- **Testi più semplici** (non sappiamo l'orario di ritiro, quindi niente "esponi stasera"): due riquadri grandi **"OGGI, lunedì 21: Organico"** e **"DOMANI, martedì 22: Plastica e metalli"**, poi "I prossimi giorni" (8 giorni, il giorno cambiato per le feste ha il segno FESTE), un avviso per i giorni senza raccolta, eco sportello, link al PDF ufficiale. Nel menù la riga dice **"Rifiuti · Zona 4: Oggi Organico · domani Plastica e metalli"**. Quando sapremo come funziona l'esposizione (sera prima o mattina), si può aggiungere una riga di consiglio.
+
+**Come si caricano i dati (fatto il 21/12, nessuna manutenzione).** Un programma (`raccoglitore/src/rifiuti.mjs`) gira da solo dentro il giro delle notizie: ogni giorno guarda la pagina delle zone di Progetto Ambiente, ritrova i link ai 6 PDF (anche quelli nuovi, quando ne escono), li legge e controlla ogni riga. Se è tutto giusto scrive `dati/rifiuti.json`; se qualcosa non torna **non cambia nulla** per quella zona e scrive l'errore. L'app legge il file come il meteo. **Cosa succede nei casi strani:** il PDF cambia forma → restano i giorni vecchi finché durano, poi la scheda si nasconde e manda al sito; il sito è fuori uso → si riprova a ogni giro; calendario che sta per finire (meno di 30 giorni) → controllo ogni 3 ore, e appena esce il nuovo si aggiorna. **Non copre** gli avvisi dell'ultimo momento (sciopero, maltempo, giorno spostato) che il sito pubblica come notizie: per questo c'è sempre il link al sito. Simone non deve fare niente; se i calendari non si possono leggere per un po', gli errori si vedono in `dati/rifiuti.json` (e un domani nel pannello admin).
+
+### 3.2 Trasporto pubblico urbano (bus)
+
+**Cosa c'è (controllato il 21/12/2026).** I bus urbani di Aprilia fanno parte dell'**Unità di Rete 10 Litorale Sud**, coordinata da **Astral** per la Regione Lazio ([pagina del Comune](https://www.comune.aprilia.lt.it/trasporto-pubblico-locale), [avviso del servizio invernale](https://www.comune.aprilia.lt.it/novita/avviso-trasporto-pubblico-urbano-e-interurbano-unita-di-rete-10-litorale-sud-comunicazione)). Linee con sigla **AP** (es. AP4, che va anche alla stazione). Programma invernale **dal 14 settembre 2026 all'8 giugno 2027**. Orari e mappe sul portale [udr.astralspa.it](https://udr.astralspa.it/) ("Trova il tuo orario"), numero verde Astral 800 936 373. Le corse verso Roma, Latina e i paesi vicini sono **Cotral** ([programma per Comune](https://servizi.cotralspa.it/UDR2026)); Cotral pubblica anche i dati in formato GTFS (il formato standard degli orari) nella sua sezione open data.
+**Non abbiamo trovato** dati aperti (GTFS) per le linee urbane delle Unità di Rete, né il tempo reale. App come Moovit hanno gli orari ma non si possono copiare.
+
+**Come strutturarla.**
+- Elenco linee (AP1, AP2...) con colore, capolinea e percorso in parole.
+- Tocco su una linea: fermate in ordine e orari, divisi per **feriali / sabato / festivi**, con la prossima corsa evidenziata.
+- "Le mie fermate": si salva la fermata sotto casa, e la scheda del menù dice "AP4 per la stazione: 10:42".
+- In alto sempre "Orari validi fino all'8 giugno 2027 · fonte Astral", e il link alla fonte. Niente "tempo reale" finto.
+
+**Dati, in tre passi.** (1) Trascrivere gli orari urbani da Astral in `dati/config/bus.json` (sono poche linee), con le date di validità; quando scade il programma la sezione avvisa e manda al sito. (2) Chiedere ad Astral il file GTFS delle linee di Aprilia (così si aggiorna da solo). (3) Più avanti le corse Cotral da Aprilia con il loro GTFS, se la licenza lo permette, e il link ai treni dalla stazione di Aprilia e di Campoleone.
+
+### 3.3 Necrologi
+
+**Cosa c'è.** Gli annunci li pubblicano le agenzie funebri, su siti come [Funer24 - Aprilia](https://www.funer24.com/necrologi/aprilia/) (oltre 2.200 annunci per Aprilia, "tutti i diritti riservati", nessun feed) o [Necrologi Italia](https://www.necrologi-italia.it/manifesti-funebri/5868/Aprilia), e con i manifesti in città. **Non si possono copiare** senza permesso.
+
+**Sensibilità e privacy.** Sono notizie di dolore e di famiglie vere: le regole devono essere severe.
+- Solo annunci **mandati o autorizzati** da chi ne ha il diritto (agenzia funebre con il consenso della famiglia). Per la legge italiana i dati di una persona scomparsa li tutelano i familiari.
+- Si mostra solo: nome, età, data, luogo e ora del funerale, agenzia. Foto solo se la manda l'agenzia.
+- Nessun commento, nessuna notifica, niente classifiche, niente nella Top delle notizie. Grafica sobria (grigio).
+- L'annuncio sparisce da solo dopo **30 giorni**. Tasto "Chiedi la rimozione" sempre visibile: si toglie subito, senza domande.
+
+**Si possono prendere le foto e gli annunci che si trovano in giro? No, ed è meglio così.** Foto e manifesti sui siti delle agenzie (Funer24 e simili) sono "tutti i diritti riservati", e soprattutto le famiglie li hanno dati a quel sito, non alla nostra app: ripubblicarli senza chiedere rischia di ferire qualcuno e di ricevere contestazioni. Non c'è un feed né un permesso di riuso.
+
+**Cosa si può fare subito, senza problemi.** (1) Costruire tutta la **struttura** della sezione (elenco, scheda dell'annuncio, regole dei 30 giorni e della rimozione) e provarla con **annunci finti di esempio**, senza persone vere. (2) Nell'app, finché non c'è un accordo, la scheda Necrologi apre la pagina di Aprilia di un sito delle agenzie (solo un link, come all'inizio per le farmacie). (3) Preparare la lettera per le agenzie funebri di Aprilia: quando una accetta, gli annunci arrivano già con il consenso della famiglia e la struttura è pronta.
+
+**Come partire.** Fase 1: la scheda apre la pagina dei necrologi di Aprilia su un sito delle agenzie (solo un link, come per le farmacie all'inizio). Fase 2: accordo con 2-3 agenzie funebri di Aprilia, che mandano gli annunci con un modulo semplice (poi Simone approva) o con un loro feed. Bozza della lettera da preparare dopo la scelta.
+
+### 3.4 Numeri utili (controllo del 21/12)
+
+Numeri certi: **112** emergenza, **118** sanitaria, **115** vigili del fuoco, **06 92018201** Comune (centralino, piazza Roma 1, [pagina del Comune](https://www.comune.aprilia.lt.it/homepage)). Il telefono dell'eco sportello (piazza dei Bersaglieri) non l'ho trovato: c'è solo l'indirizzo e gli orari, da verificare. **Attenzione, cambiano spesso:** il centralino della Polizia Locale (06 92018400) era fuori uso l'11/12 e si usava il 06 92018407 ([Studio 93](https://www.studio93.it/aprilia-centralino-della-polizia-locale-ko-ecco-il-numero-alternativo-per-le-emergenze)); la guardia medica ha cambiato numero più volte e sembra passata al **116117** ([Sfera Magazine](https://www.sferamagazine.it/aprilia/asl-latina-distretto-1-la-guardia-medica-passa-al-116117/), pagina non letta fino in fondo). Regola: ogni numero ha la data dell'ultimo controllo e il link alla fonte; i numeri non verificati restano fuori. Il numero dell'eco sportello e quello dell'ospedale vanno ancora controllati.
+
+## 4. Altre funzioni utili, in ordine
+
+Utilità per i cittadini e fatica per farle (dati da verificare prima di ogni sezione).
+
+| # | Funzione | Utilità | Difficoltà | Note |
+|---|---|---|---|---|
+| 1 | **Numeri utili ed emergenze** | Molto alta | Facile | 112, guardia medica, Comune 06 92018201, Polizia locale, Asl, eco sportello; tasto chiama. Era già nei prossimi passi |
+| 2 | **Uffici comunali** | Alta | Facile | Indirizzi, orari, telefoni, link per prenotare (carta d'identità, anagrafe, tributi) |
+| 3 | **Avvisi del Comune** | Alta | Media | Ordinanze, chiusura scuole, strade chiuse, scadenze: dalle pagine "Novità" del Comune |
+| 4 | **Allerte meteo automatiche** | Alta | Media | Già in programma (5.11): striscia solo con allerta vera |
+| 5 | **Eventi del weekend** | Alta | Media | Agenda presa dalle notizie di "Eventi e cultura" e dal Comune, con data e luogo |
+| 6 | **Prezzi dei carburanti** | Media-alta | Media | Il Ministero (MIMIT) pubblica ogni giorno i prezzi di tutti i distributori come dati aperti: i più economici di Aprilia |
+| 7 | **Mercati e fiere** | Media | Facile | Giorni e luoghi dei mercati settimanali, scritti a mano |
+| 8 | **Scuole** | Media | Facile | Calendario scolastico del Lazio, vacanze, iscrizioni, link mensa |
+| 9 | **Treni** | Media | Media | Stazioni di Aprilia e Campoleone, link agli orari ufficiali e agli scioperi (dalla sezione Viabilità) |
+| 10 | **Cinema e teatro** | Media | Media | Programmazione delle sale vicine, solo con permesso |
+| 11 | **Defibrillatori (DAE)** | Media | Media | Mappa dei defibrillatori, se esiste un elenco ufficiale |
+| 12 | **Segnalazioni** (buche, lampioni, rifiuti abbandonati) | Media | Impegnativa | Serve qualcuno che le legga e le giri al Comune (guida 2.9) |
+| 13 | **Notifiche importanti** | Alta | Media | Solo allerte, chiusure scuole, rifiuti di domani; serve l'APK |
+
+**Consiglio di ordine dei lavori:** menù a schede → Numeri utili → Raccolta differenziata → Bus urbani → Uffici e avvisi del Comune → Eventi → Necrologi (dopo l'accordo con le agenzie) → il resto.
+
+## 5. Nome e descrizione
+
+Il nome **Aprilia Live** va bene anche per un'app di servizi. Si toglie solo "News" dal nome completo ("Aprilia Live News" → "Aprilia Live") e il sottotitolo diventa per esempio "La tua città in tasca" o "Notizie e servizi di Aprilia". Il nuovo nome e la nuova descrizione del progetto su Claude li cambia Simone (o la chat del progetto).
+
+## 5 bis. Da dove partire: prima i dati o prima le schermate? (21/12)
+
+**Consiglio: tutte e due insieme, a piccoli passi, partendo da quello che è già pronto.**
+1. **Menù C con le sezioni che hanno già i dati** (Notizie, Meteo, Farmacie) più **Numeri utili** (lista corta scritta a mano). Si vede e si usa subito, versione 0.2.0. Le schede Rifiuti, Bus, Eventi e Necrologi non compaiono finché i loro dati non sono pronti.
+2. **Intanto i dati dei rifiuti**: il programma che legge i 6 PDF, con le prove su ogni data e l'elenco delle località per zona. È il dato più utile ogni giorno e ora sappiamo che si legge bene. Poi la sezione Rifiuti e la riga "Stasera esponi" nel menù.
+3. **Dati dei bus**: orari delle linee AP da Astral (validi fino all'8 giugno 2027), poi la sezione Bus.
+4. Eventi (dalle notizie di Eventi e cultura) e Necrologi (dopo l'accordo con le agenzie).
+
+| Strada | Pro | Contro |
+|---|---|---|
+| **Prima tutti i dati, poi le schermate** | Quando esce, il menù è già completo e senza buchi | Per settimane non si vede niente di nuovo; i dati si controllano peggio senza vederli nell'app; i calendari dei rifiuti cambiano a marzo |
+| **Prima tutte le schermate, poi i dati** | Si vede subito com'è | Schede vuote o con dati finti: si rischia di mostrare informazioni sbagliate (regola del progetto: mai un dato sbagliato) |
+| **Insieme a piccoli passi (consigliata)** | Ogni passo si usa subito ed è controllato; i dati difficili si preparano mentre il menù è già in uso | Il menù si riempie un po' alla volta |
+
+## 6. Scelte per Simone
+
+1. ✅ Bozza C (21/12), senza notizie in evidenza. Ora: quale soluzione per "Oggi ad Aprilia" (C1-C5, o un misto).
+2. Quali sezioni subito e in che ordine (consiglio sopra).
+3. Il sottotitolo nuovo dell'app.
+4. ✅ Nessuna richiesta a nessuno (Simone, 21/12): zona scelta a mano.
+5. Necrologi: partire con il solo link o aspettare l'accordo con le agenzie.

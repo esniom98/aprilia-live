@@ -1,15 +1,18 @@
 // Avvio dell'app: carica le notizie, disegna le schermate, gestisce stile e tema, salvate e aggiornamenti.
 import { h } from './dom.js';
-import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, MINUTI_RICONTROLLO } from './config.js';
+import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
-import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie } from './memoria.js';
-import { descrizioneMeteo, meteoValido, frasePerLettore } from './meteo.js';
+import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti } from './memoria.js';
+import { meteoValido } from './meteo.js';
 import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
 import { attivaScorrimento } from './scorri.js';
 import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni, vistaOggi, chiudiFoglio } from './viste.js';
 import { vistaFarmacie } from './viste-farmacie.js';
+import { vistaMenu } from './viste-menu.js';
+import { vistaRifiuti } from './viste-rifiuti.js';
+import { rifiutiValidi } from './rifiuti.js';
 import { farmacieValide } from './farmacie.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
@@ -22,9 +25,11 @@ const contenuto = $('contenuto');
 const ctx = {
   dati: { storie: [], categorie: { ordine: [], nomi: {} }, ultimora: null, aggiornato: null },
   meteo: null,
+  rifiuti: null,
+  scegliZonaRifiuti: false,
   farmacie: null,
   farmacieErrore: false,
-  vista: 'home',
+  vista: 'menu', // si apre sul menù (o sulle notizie, se l'utente lo sceglie nelle Impostazioni)
   categoria: 'top',
   ricerca: '',
   impostazioni: memImp.leggi(),
@@ -46,9 +51,10 @@ const ctx = {
     if (fuoco) contenuto.querySelector(`[data-fuoco="${fuoco}"]`)?.focus({ preventScroll: true });
   },
   ridisegna: () => disegna(),
+  vai: (vista) => (vista === 'home' ? vaiAllaHomeTop() : vai(vista)),
   vaiAlleNotizie: () => vaiAllaHomeTop(),
   caricaFarmacie: () => caricaFarmacie(),
-  testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; $('indietro-farmacie').hidden = !nodi.length; }, // titolo e lente della pagina Farmacie stanno in alto, accanto ad Aprilia LIVE
+  testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; }, // titolo delle pagine (Farmacie, Meteo, Rifiuti) e data del menù stanno in alto, accanto ad Aprilia LIVE
   vaiAInstallazione() { vai('impostazioni'); document.getElementById('installa')?.scrollIntoView({ block: 'start' }); },
   chiudiBannerInstalla() { chiudiBanner(); disegna(); }
 };
@@ -109,23 +115,7 @@ function disegnaUltimaOra() {
   testo.style.animation = `entra ${entrata}s linear 1 both, scorri ${giro}s linear ${entrata}s infinite`;
 }
 
-// Striscia del meteo sotto il titolo (solo nella Home): simbolo, gradi, parole e minima/massima. Un tocco apre "Aprilia oggi".
-// Se il meteo manca o è vecchio la striscia non si vede: meglio niente che un meteo sbagliato.
-function disegnaMeteo() {
-  const box = $('meteo');
-  const m = ctx.meteo;
-  $('servizi').hidden = ctx.vista !== 'home'; // meteo e tasto Farmacie stanno insieme sotto il titolo, solo nella Home
-  if (ctx.vista !== 'home' || !meteoValido(m)) { box.hidden = true; return; }
-  const { simbolo, testo } = descrizioneMeteo(m.adesso.codice, m.adesso.giorno);
-  box.hidden = false;
-  box.setAttribute('aria-label', frasePerLettore(m));
-  box.replaceChildren(
-    h('span', { class: 'meteo-simbolo', 'aria-hidden': 'true' }, simbolo),
-    h('span', { class: 'meteo-testi', 'aria-hidden': 'true' }, [
-      h('strong', { class: 'meteo-gradi' }, 'Meteo'),
-      h('span', { class: 'meteo-sotto' }, `${m.adesso.temp}° · ${testo}`)]));
-}
-
+const SEZIONI = ['home', 'oggi', 'farmacie', 'rifiuti']; // le pagine che si aprono dal menù
 const schedeAttuali = () => ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);
 
 function disegnaSchede() {
@@ -171,25 +161,29 @@ function disegna(pezzi) {
   // la categoria aperta non ha più notizie (es. dopo un aggiornamento): si torna a Top PRIMA di disegnare la lista,
   // altrimenti si vedeva "Nessuna notizia per ora" con la scheda Top accesa
   if (ctx.vista === 'home' && !pezzi && !schedeAttuali().includes(ctx.categoria)) ctx.categoria = 'top';
-  const vista = { home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi, farmacie: vistaFarmacie }[ctx.vista];
+  const vista = { menu: vistaMenu, home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi, farmacie: vistaFarmacie, rifiuti: vistaRifiuti }[ctx.vista];
   const posizione = contenuto.scrollTop;
-  if (ctx.vista !== 'farmacie' && ctx.vista !== 'oggi') ctx.testaFarmacie([]);
+  if (!['farmacie', 'oggi', 'rifiuti', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
+  if (ctx.vista !== 'rifiuti') ctx.scegliZonaRifiuti = false; // uscendo dalla pagina, la scelta della zona si chiude
   if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
   contenuto.scrollTop = posizione; // si resta dove si era (cambiando schermata ci pensa vai() a tornare in cima)
   disegnaSchede();
-  disegnaMeteo();
   disegnaUltimaOra();
   aggiornaStato();
+  // la freccia ‹ torna al menù: c'è in tutte le sezioni (non nel menù e non nelle pagine della barra in basso)
+  $('indietro-farmacie').hidden = !SEZIONI.includes(ctx.vista);
   document.querySelectorAll('.barra button').forEach((b) => {
-    b.classList.toggle('attiva', b.dataset.vista === ctx.vista);
-    if (b.dataset.vista === ctx.vista) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); // il lettore di schermo dice dove si è
+    const attiva = b.dataset.vista === 'menu' ? ctx.vista === 'menu' || SEZIONI.includes(ctx.vista) : b.dataset.vista === ctx.vista; // il tasto Home è acceso nel menù e in tutte le sezioni
+    b.classList.toggle('attiva', attiva);
+    if (attiva) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); // il lettore di schermo dice dove si è
   });
 }
 
 function vai(vista) {
   chiudiFoglio();
   if (vista === 'farmacie') { if (!ctx.farmacie) { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; } caricaFarmacie(); }
+  if (vista === 'rifiuti') caricaRifiuti();
   if (vista !== 'cerca') ctx.ricerca = ''; // lasciando "Cerca" il testo e i risultati si svuotano
   ctx.vista = vista;
   disegna();
@@ -215,7 +209,7 @@ function mostraAvviso(testo, durataMs = 2200) {
 function aggiornaStato() {
   const box = $('stato-agg');
   const ora = ctx.dati.aggiornato ? oraAggiornamento(ctx.dati.aggiornato) : '';
-  box.hidden = !ora || ctx.vista === 'farmacie' || ctx.vista === 'oggi'; // nelle pagine Farmacie e Meteo l'orario di aggiornamento delle notizie non serve
+  box.hidden = !ora || ctx.vista !== 'home'; // l'orario di aggiornamento delle notizie serve solo nelle notizie
   $('ora-agg').textContent = ora;
   // se i dati sono vecchi (oltre 45 minuti) il pallino diventa grigio e lo dice
   const fermo = datiFermi(ctx.dati.aggiornato);
@@ -253,6 +247,18 @@ async function caricaMeteo() {
   } catch { /* senza rete resta l'ultimo meteo, finché non diventa troppo vecchio */ }
 }
 
+// Giorni della raccolta differenziata (dati/rifiuti.json). Un file non valido si ignora: la scheda mostra "non disponibile" e manda al sito.
+async function caricaRifiuti() {
+  try {
+    const dati = await scaricaJson(URL_RIFIUTI);
+    if (!rifiutiValidi(dati)) return;
+    if (ctx.rifiuti && Date.parse(dati.aggiornato) < Date.parse(ctx.rifiuti.aggiornato)) return; // copia di riserva più vecchia: si tiene la più nuova
+    ctx.rifiuti = dati;
+    cacheRifiuti.scrivi(dati);
+    if (['menu', 'rifiuti'].includes(ctx.vista) && !ctx.scegliZonaRifiuti) disegna();
+  } catch { /* senza rete restano gli ultimi giorni visti: il calendario vale finché copre la data */ }
+}
+
 // Elenco delle farmacie: si scarica quando si apre la schermata (poche volte, è un file piccolo e cambia di rado).
 async function caricaFarmacie() {
   ctx.farmacieErrore = false;
@@ -265,27 +271,29 @@ async function caricaFarmacie() {
     ctx.farmacieErrore = !ctx.farmacie; // se c'è già l'ultimo elenco buono si tiene quello
   }
   try { ctx.turno = await scaricaJson(URL_TURNO); } catch { /* senza il turno la pagina funziona lo stesso */ }
-  if (ctx.vista === 'farmacie') disegna();
+  if (ctx.vista === 'farmacie' || ctx.vista === 'menu') disegna();
 }
 
-// Il tasto Home in basso e il titolo portano alla scheda Top, in cima, da qualsiasi schermata.
+// Le notizie si aprono sempre dalla scheda Top, in cima.
 function vaiAllaHomeTop() {
   ctx.categoria = 'top';
   ctx.ricerca = '';
   vai('home');
   $('schede').scrollLeft = 0;
 }
-document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => (b.dataset.vista === 'home' ? vaiAllaHomeTop() : vai(b.dataset.vista))));
-// Toccando "Aprilia Live" si torna alla Home, scheda Top, in cima alla lista
-$('logo').addEventListener('click', vaiAllaHomeTop);
-$('indietro-farmacie').addEventListener('click', vaiAllaHomeTop);
-$('meteo').addEventListener('click', () => vai('oggi'));
-$('farmacie').addEventListener('click', () => vai('farmacie'));
+// Il tasto Home in basso, il titolo "Aprilia Live" e la freccia ‹ riportano al menù da qualsiasi schermata.
+function vaiAlMenu() { ctx.ricerca = ''; vai('menu'); }
+document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => (b.dataset.vista === 'menu' ? vaiAlMenu() : vai(b.dataset.vista))));
+$('logo').addEventListener('click', vaiAlMenu);
+$('indietro-farmacie').addEventListener('click', vaiAlMenu);
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applicaTema);
 document.addEventListener('al-installabile', () => { if (ctx.vista === 'impostazioni') disegna(); });
 
-const daIndirizzo = location.hash.slice(1);
-if (['cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie'].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
+// collegamenti diretti, es. #cerca, #rifiuti, #meteo; senza collegamento si apre il menù (o le notizie, se l'utente l'ha scelto)
+const NOMI_INDIRIZZO = { notizie: 'home', meteo: 'oggi', menu: 'menu' };
+const daIndirizzo = NOMI_INDIRIZZO[location.hash.slice(1)] ?? location.hash.slice(1);
+if (ctx.impostazioni.apriSu === 'notizie') ctx.vista = 'home';
+if (['menu', 'home', 'cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie', 'rifiuti'].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'rifiuti') caricaRifiuti(); if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
 
 // Schermata di avvio (in index.html): sparisce in dissolvenza, senza spostarsi, appena la Home è disegnata.
 function chiudiAvvio() {
@@ -300,14 +308,19 @@ function chiudiAvvio() {
 
 applicaTema();
 usaDati(cache.leggi()); // subito le ultime notizie viste, anche senza rete
-if (meteoValido(cacheMeteo.leggi())) { ctx.meteo = cacheMeteo.leggi(); disegna(); }
+if (meteoValido(cacheMeteo.leggi())) { ctx.meteo = cacheMeteo.leggi(); }
+if (rifiutiValidi(cacheRifiuti.leggi())) ctx.rifiuti = cacheRifiuti.leggi();
+if (farmacieValide(cacheFarmacie.leggi())) ctx.farmacie = cacheFarmacie.leggi();
+disegna();
 caricaMeteo();
+caricaRifiuti();
+caricaFarmacie(); // l'elenco e il turno servono anche al menù ("Farmacia di turno")
 if (ctx.dati.storie.length) chiudiAvvio(); // notizie già in memoria: si parte subito
 caricaNotizie().finally(chiudiAvvio); // prima apertura: si aspetta la rete (o l'errore)
 setTimeout(chiudiAvvio, 4000); // mai più di 4 secondi
 controllaAggiornamento($('aggiornamento'));
 setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); } }, MINUTI_RICONTROLLO * 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); controllaAggiornamento($('aggiornamento')); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaRifiuti(); controllaAggiornamento($('aggiornamento')); if (ctx.vista === 'menu') disegna(); } }); // riaprendo l'app il menù si ridisegna con la data e i giorni di oggi
 
 // Indietro del telefono nella pagina Farmacie con la ricerca attiva: la azzera e mostra di nuovo tutte le farmacie
 function azzeraFarmacie() {
@@ -316,10 +329,16 @@ function azzeraFarmacie() {
   st.cerca = ''; disegna(); contenuto.scrollTop = 0;
   return true;
 }
+// Indietro durante la scelta della zona dei rifiuti (se ne ha già una): torna alla scheda
+function chiudiSceltaZona() {
+  if (ctx.vista !== 'rifiuti' || !ctx.scegliZonaRifiuti || !ctx.impostazioni.zonaRifiuti) return false;
+  ctx.scegliZonaRifiuti = false; disegna(); contenuto.scrollTop = 0;
+  return true;
+}
 attivaIndietro({
-  chiudiSovrapposto: () => chiudiFoglio() || azzeraFarmacie(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
-  siTrovaInTop: () => ctx.vista === 'home' && ctx.categoria === 'top' && contenuto.scrollTop < 40,
-  vaiInTop: () => { ctx.categoria = 'top'; ctx.ricerca = ''; vai('home'); $('schede').scrollLeft = 0; },
+  chiudiSovrapposto: () => chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
+  siTrovaInTop: () => ctx.vista === 'menu' && contenuto.scrollTop < 40, // dal menù Indietro esce dall'app; da ogni altra schermata torna al menù
+  vaiInTop: () => { ctx.ricerca = ''; if (ctx.vista === 'home' && ctx.categoria !== 'top') { ctx.categoria = 'top'; vai('home'); $('schede').scrollLeft = 0; } else vai('menu'); },
   bloccato: () => !$('aggiornamento').hidden,
   avvisa: mostraAvviso
 });

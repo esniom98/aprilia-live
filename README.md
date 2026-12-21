@@ -1,16 +1,16 @@
 # Aprilia Live
 
-App gratuita con le notizie della città di Aprilia (LT), raccolte dai siti locali.
+App gratuita per i cittadini di Aprilia (LT): notizie dai siti locali, meteo, farmacie e altri servizi utili con menù iniziale a schede e calendario della raccolta differenziata per zona (in arrivo: numeri utili, bus urbani, necrologi).
 Android (APK) e iPhone (app web installabile). Italiano, senza pubblicità.
 
-Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
+Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md). Piano dell'app multifunzione: [docs/APP-MULTIFUNZIONE.md](docs/APP-MULTIFUNZIONE.md)
 
 ## Cartelle
 
 | Cartella | Contenuto |
 |---|---|
 | `raccoglitore/` | Programma che legge i siti ogni 15 minuti, toglie i doppioni, assegna categorie e punteggio, sceglie la Top (`strumenti/`: controlli a mano) |
-| `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`) e impostazioni modificabili (`config/`) |
+| `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`, `rifiuti.json`) e impostazioni modificabili (`config/`) |
 | `docs/` | Documenti del progetto |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
