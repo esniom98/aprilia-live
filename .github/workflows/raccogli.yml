@@ -64,6 +64,12 @@ jobs:
         if: steps.serve.outputs.fare == 'si'
         continue-on-error: true
         run: node raccoglitore/src/aggiorna-turno.mjs
+      # necrologi (raccoglitore/src/necrologi.mjs): annunci di Aprilia News degli ultimi 30 giorni, al massimo ogni 2 ore.
+      # Se il sito non risponde o cambia forma, il file resta com'è.
+      - name: Leggi i necrologi
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        run: node raccoglitore/src/aggiorna-necrologi.mjs
       # calendario della raccolta differenziata (raccoglitore/src/rifiuti.mjs): un controllo al giorno, ogni 3 ore se sta per finire.
       # Se i PDF cambiano forma o c'è un errore, i giorni già salvati restano e l'errore si legge in dati/rifiuti.json ("controllo").
       - name: Leggi il calendario dei rifiuti
@@ -77,7 +83,7 @@ jobs:
         run: |
           git config user.name "aprilia-live-bot"
           git config user.email "aprilia-live-bot@users.noreply.github.com"
-          git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/rifiuti.json
+          git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/rifiuti.json dati/necrologi.json
           if git diff --cached --quiet; then
             echo "Nessuna novità."
           else
