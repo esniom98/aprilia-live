@@ -1,6 +1,46 @@
 {
  "articoli": [
   {
+   "id": "646d47726368",
+   "titolo": "“Un posto chiamato Natale”: l’I.C. A. Gramsci in concerto ad Aprilia",
+   "sottotitolo": "L’Indirizzo Musicale e i cori della primaria Marconi e della secondaria Gramsci sul palco per una serata di musica e atmosfera natalizia L’Istituto Comprensivo A. Gramsci invita…",
+   "link": "https://www.sferamagazine.it/nutrimente-cultura/un-posto-chiamato-natale-li-c-a-gramsci-in-concerto-ad-aprilia/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-11.46.47-212x300.jpeg",
+   "data": "2026-12-21T11:00:01.000Z",
+   "sezioniSito": [
+    "cultura",
+    "aprilia",
+    "concerto",
+    "natale",
+    "scuola gramsci"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"natale\" nel titolo, \"sul palco\" nel sottotitolo, \"musical\" nel sottotitolo, \"istituto comprensivo\" nel sottotitolo, \"musica\" nel sottotitolo, \"natalizi\" nel sottotitolo, \"serata\" nel sottotitolo (26 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "333a93763dd5",
+   "titolo": "Aprilia, stasera il concerto di Natale dell’Istituto \"Gramsci”: appuntamento in Piazza Roma",
+   "sottotitolo": "Protagonisti della serata saranno gli studenti dell’Indirizzo Musicale, accompagnati dal Coro della scuola primaria Marconi e della secondaria Gramsci",
+   "link": "https://www.studio93.it/aprilia-stasera-il-concerto-di-natale-dellistituto-gramsci-appuntamento-in-piazza-roma",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/GPybdbl274XgM0IPgdTVakMrZPjBteTxMcojSKwQ.jpg",
+   "data": "2026-12-21T11:00:00.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"natale\" nel titolo, \"appuntamento\" nel titolo, \"istituto\" nel titolo, \"musical\" nel sottotitolo, \"scuola\" nel sottotitolo, \"studenti\" nel sottotitolo, \"musica\" nel sottotitolo, \"serata\" nel sottotitolo, \"coro\" nel sottotitolo (30 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "4e0712258a1d",
    "titolo": "Musica e festa ad Aprilia: i concerti di Natale dell’I.C. “G. Matteotti”",
    "sottotitolo": "Il Natale che unisce: grande successo per i concerti natalizi dell’I.C. “G. Matteotti” di Aprilia e attesa per gli ultimi appuntamenti Una settimana di emozioni, condivisione e…",
@@ -39,6 +79,26 @@
    "categoria": "cronaca",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"denunc\" nel sottotitolo (1 punti, nessuna parola forte)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "bcfe81aeb924",
+   "titolo": "Aprilia, le Mamasharks alzano la coppa di Natale del Catch’n Serve Ball",
+   "sottotitolo": "Le Mamasharks di Pianeta Volley Aprilia chiudono il 2026 alzando un trofeo. La squadra apriliana... L'articolo Aprilia, le Mamasharks alzano la coppa di Natale del Catch’n Serve…",
+   "link": "https://www.dallaplatea.it/2026/12/21/aprilia-le-mamasharks-alzano-la-coppa-di-natale-del-catchn-serve-ball/",
+   "immagine": "https://www.dallaplatea.it/wp-content/uploads/2026/12/Torneo-Christmas-di-Catchn-Serve-Ball-800x409.jpeg",
+   "data": "2026-12-21T09:52:36.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Dalla Platea",
+   "fonteUrl": "https://www.dallaplatea.it",
+   "fonte": "Dalla Platea",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"volley\" nel sottotitolo, \"squadra\" nel sottotitolo, \"trofeo\" nel sottotitolo (5 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNRENadmVzVjN4TlhYVzZFV2pLbjZNcHB4ZkhhVUlTMHdTOHo0S3hTSVNuX1o2cUlMTFYyNmh6ZXpyRnpDVDd1NTJtcGpWUGF1VGw3N2dWR2g2TDJZc0s1a3V4allrYzJoc1djemN3MW1KVHJfVE1DdDNzQTFiMWhvWERVUnduNnhZVkZTWUlXUGc0eElZRnlJdW1PMndVcDBhaXd4RGF4QTJCTk9G?oc=5",
+   "immagineProvata": true,
    "immagineVerificata": true
   },
   {
