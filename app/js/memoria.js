@@ -1,5 +1,5 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
-const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', necrologi: 'al_necrologi' };
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', necrologi: 'al_necrologi', numeri: 'al_numeri' };
 // apriSu: 'menu' | 'notizie'; zonaRifiuti: numero 1-6 scelto dall'utente
 // testo: 'normale' | 'grande' | 'molto-grande'; contrastoAlto e tastiGrandi: Impostazioni > Testo e tasti
 const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null };
@@ -61,6 +61,12 @@ export const cacheRifiuti = {
 export const cacheTurno = {
   leggi: () => leggi(CHIAVI.turno, null),
   scrivi: (v) => scrivi(CHIAVI.turno, v)
+};
+
+// Ultimi numeri utili visti (si usano anche senza rete)
+export const cacheNumeri = {
+  leggi: () => leggi(CHIAVI.numeri, null),
+  scrivi: (v) => scrivi(CHIAVI.numeri, v)
 };
 
 // Ultimi annunci dei necrologi visti (per l'uso senza rete; i più vecchi di 30 giorni non si mostrano comunque)

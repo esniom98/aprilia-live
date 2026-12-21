@@ -1,0 +1,69 @@
+// Numeri utili: logica senza grafica (si prova con `node --test`). Dati da dati/numeri.json, scritto a mano con fonte e data di ogni numero.
+// Regola del progetto: meglio dire meno che dire una cosa sbagliata. "Aperto" e "Chiuso" solo dove gli orari sono ufficiali e scritti nel file,
+// e mai nei giorni festivi (gli orari ordinari non valgono).
+import { adessoAprilia, eFestivo } from './farmacie.js';
+
+const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+const aMinuti = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+const aOra = (hhmm) => { const [h, m] = hhmm.split(':'); return `${Number(h)}:${m}`; };
+const piuGiorni = ({ y, m, d }, n) => { const t = new Date(Date.UTC(y, m - 1, d + n)); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
+const giornoSettimana = ({ y, m, d }) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+
+const CIFRE = /^\d{3,12}$/;
+
+/** Una voce è usabile se ha nome e almeno un modo per trovarla: numero (con solo cifre per chiamare) o indirizzo. */
+const voceValida = (v) => !!v && typeof v.nome === 'string' && v.nome.trim() !== ''
+  && (v.telefono == null || (CIFRE.test(v.telefono) && typeof v.numero === 'string'))
+  && (v.telefono != null || typeof v.indirizzo === 'string');
+
+export const numeriValidi = (dati) => Array.isArray(dati?.gruppi) && dati.gruppi.length > 0 && typeof dati.controllato === 'string'
+  && !!dati.emergenza && CIFRE.test(dati.emergenza.telefono ?? '');
+
+/** I gruppi con le sole voci valide (un gruppo senza voci sparisce). */
+export function gruppiDi(dati) {
+  if (!numeriValidi(dati)) return [];
+  return dati.gruppi.map((g) => ({ ...g, voci: (g.voci ?? []).filter(voceValida) })).filter((g) => g.id && g.nome && g.voci.length > 0);
+}
+
+/** Collegamenti: chiama (solo con le cifre) e mappa (solo con indirizzo). */
+export const linkChiama = (telefono) => (CIFRE.test(telefono ?? '') ? `tel:${telefono}` : null);
+export const linkMappa = (indirizzo) => (indirizzo ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${indirizzo}, Aprilia LT`)}` : null);
+
+/**
+ * Stato di una voce adesso: { tipo: 'aperto' | 'chiuso', testo } oppure null (niente da dire).
+ * - h24: sempre aperto (il testo lo scrive il file).
+ * - orari: fasce per giorno; niente stato nei festivi.
+ */
+export function statoVoce(voce, quando = new Date()) {
+  if (typeof voce?.h24 === 'string') return { tipo: 'aperto', testo: voce.h24 };
+  if (!voce?.orari) return null;
+  const adesso = adessoAprilia(quando);
+  if (eFestivo(adesso)) return null;
+  const fasce = (data) => (voce.orari[String(giornoSettimana(data))] ?? []);
+  const oggi = fasce(adesso);
+  for (const [da, a] of oggi) {
+    if (adesso.minuti >= aMinuti(da) && adesso.minuti < aMinuti(a)) return { tipo: 'aperto', testo: `Aperto adesso · fino alle ${aOra(a)}` };
+  }
+  const prossima = oggi.find(([da]) => adesso.minuti < aMinuti(da));
+  if (prossima) return { tipo: 'chiuso', testo: `Chiuso · riapre alle ${aOra(prossima[0])}` };
+  // nei prossimi giorni: i festivi si saltano (non si sa se aprono)
+  for (let n = 1; n <= 7; n++) {
+    const d = piuGiorni(adesso, n);
+    if (eFestivo(d)) continue;
+    const f = fasce(d);
+    if (f.length) return { tipo: 'chiuso', testo: `Chiuso · riapre ${n === 1 ? 'domani' : GIORNI[giornoSettimana(d)]} alle ${aOra(f[0][0])}` };
+  }
+  return { tipo: 'chiuso', testo: 'Chiuso' };
+}
+
+/** Senza maiuscole e accenti, per la ricerca. */
+export const semplice = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** Una voce corrisponde alla ricerca? Ogni parola scritta deve trovarsi nel nome, nella descrizione, nel numero, nell'indirizzo o nelle parole chiave. */
+export function corrisponde(voce, ricerca) {
+  const parole = semplice(ricerca).split(/\s+/).filter(Boolean);
+  if (!parole.length) return true;
+  const testo = semplice([voce.nome, voce.descrizione, voce.numero, voce.indirizzo, voce.parole, voce.alternativo?.numero].filter(Boolean).join(' '));
+  const cifre = testo.replace(/\s+/g, '');
+  return parole.every((p) => testo.includes(p) || (/^\d+$/.test(p) && cifre.includes(p)));
+}
