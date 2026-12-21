@@ -4,6 +4,7 @@ import { oggiIso, piuGiorni, dataEstesa, giornoEMese } from './rifiuti.js';
 
 export const GIORNI_TENUTI = 30;
 export const PAGINA_ANNUNCI = 'https://www.aprilianews.it/servizi/necrologi/';
+export const PAGINA_FUNER24 = 'https://www.funer24.com/necrologi/aprilia/';
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
 const LINK = /^https:\/\/www\.aprilianews\.it\/servizi\/necrologi\/[a-z0-9-]+\/$/;
 

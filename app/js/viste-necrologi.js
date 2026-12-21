@@ -1,6 +1,6 @@
 // Schermata "Necrologi": prossime esequie e annunci recenti, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
 import { h, icona } from './dom.js';
-import { annunciDi, necrologiValidi, testoEsequie, rigaDecesso, quandoEsequie, PAGINA_ANNUNCI, GIORNI_TENUTI } from './necrologi.js';
+import { annunciDi, necrologiValidi, testoEsequie, rigaDecesso, quandoEsequie, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { oggiIso } from './rifiuti.js';
 
 // Una candela accesa: sobria, adatta all'argomento
@@ -12,6 +12,11 @@ const ICONA_SITO = 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3.5 12h17M12 3c2.6 2.6 
 const linkFonte = (ctx) => h('button', { type: 'button', class: 'rif-link nec-fonte', onclick: () => ctx.apri({ link: PAGINA_ANNUNCI }) },
   h('span', { class: 'rif-link-icona', 'aria-hidden': 'true' }, icona(ICONA_SITO)),
   h('span', { class: 'rif-link-testi' }, h('strong', {}, 'Tutti gli annunci su Aprilia News'), h('small', {}, 'Apre il sito')),
+  h('span', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗'));
+
+const linkFuner24 = (ctx) => h('button', { type: 'button', class: 'rif-link nec-fonte', onclick: () => ctx.apri({ link: PAGINA_FUNER24 }) },
+  h('span', { class: 'rif-link-icona', 'aria-hidden': 'true' }, icona(ICONA_SITO)),
+  h('span', { class: 'rif-link-testi' }, h('strong', {}, 'Annunci su Funer24'), h('small', {}, 'Altri annunci di Aprilia, apre il sito')),
   h('span', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗'));
 
 function scheda(ctx, a, oggi) {
@@ -32,7 +37,7 @@ export function vistaNecrologi(ctx) {
   const { prossime, altri } = annunciDi(ctx.necrologi, oggi);
   const nota = h('p', { class: 'nota' }, `Annunci pubblicati dalle agenzie funebri su Aprilia News. Qui restano ${GIORNI_TENUTI} giorni. L'app non copia testi né foto: per ogni annuncio si apre la pagina originale.`);
   if (!necrologiValidi(ctx.necrologi) || (!prossime.length && !altri.length)) {
-    return [h('p', { class: 'vuoto' }, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.'), linkFonte(ctx), nota];
+    return [h('p', { class: 'vuoto' }, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.'), linkFonte(ctx), linkFuner24(ctx), nota];
   }
   return [
     prossime.length > 0 && h('h2', { class: 'rif-sezione' }, 'Prossime esequie'),
@@ -40,6 +45,7 @@ export function vistaNecrologi(ctx) {
     altri.length > 0 && h('h2', { class: 'rif-sezione' }, prossime.length ? 'Altri annunci recenti' : 'Annunci recenti'),
     ...altri.map((a) => scheda(ctx, a, oggi)),
     linkFonte(ctx),
+    linkFuner24(ctx),
     nota
   ].filter(Boolean);
 }
