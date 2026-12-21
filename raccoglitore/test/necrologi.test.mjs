@@ -62,8 +62,8 @@ test('robots.txt che vieta: errore, niente lettura', async () => {
 test('rilegge solo se l\'ultimo controllo ha più di 2 ore', () => {
   const ora = Date.parse('2026-12-21T12:00:00Z');
   assert.equal(serveAggiornare(null, ora), true);
-  assert.equal(serveAggiornare({ aggiornato: '2026-12-21T11:00:00Z' }, ora), false);
-  assert.equal(serveAggiornare({ aggiornato: '2026-12-21T09:00:00Z' }, ora), true);
+  assert.equal(serveAggiornare({ aggiornato: '2026-12-21T11:00:00Z'}, ora), false);
+  assert.equal(serveAggiornare({ aggiornato: '2026-12-21T09:00:00Z'}, ora), true);
 });
 
 test('tiene gli annunci già salvati ancora validi e non insiste se la pagina 2 ripete la 1', async () => {
