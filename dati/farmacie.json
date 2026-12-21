@@ -1,7 +1,7 @@
 {
   "_aiuto": "Elenco delle farmacie di Aprilia. L'app mostra il tasto chiama solo se c'è 'telefono' (dato confermato) e il tasto mappa solo se 'indirizzoSicuro' è true: Google Maps cerca il nome della farmacia (es. 'Farmacia Dr Max') insieme all'indirizzo; 'cercaMaps' (facoltativo) cambia il nome da cercare. 'telefonoDaConfermare' e 'note' NON si mostrano. Orari: dal PDF di Federfarma Latina e Asl Latina (2026). 'validoAnno': dopo quell'anno l'app non dice più aperta/chiusa. Dr Max via dei Lauri: telefono dal sito ufficiale.",
   "validoAnno": 2026,
-  "controllato": "2026-12-16",
+  "controllato": "2026-12-21",
   "fonti": [
     {
       "nome": "Federfarma Latina e Asl Latina, Aprilia 2026 (orari e chiusure)",
@@ -141,7 +141,8 @@
       "zona": "citta",
       "indirizzo": "Corso Giovanni XXIII 33",
       "indirizzoSicuro": true,
-      "telefono": null,
+      "telefono": "069276777",
+      "telefonoFonte": "farmaciediturno.org, controllato il 21/12 (una sola fonte)",
       "orari": {
         "inverno": [
           [
@@ -175,7 +176,8 @@
       "zona": "citta",
       "indirizzo": "Via Ponchielli 40/44",
       "indirizzoSicuro": true,
-      "telefono": null,
+      "telefono": "069281484",
+      "telefonoFonte": "farmaciediturno.org, controllato il 21/12 (una sola fonte)",
       "orari": {
         "inverno": [
           [
@@ -246,7 +248,8 @@
       "zona": "citta",
       "indirizzo": "Via Inghilterra 108",
       "indirizzoSicuro": true,
-      "telefono": null,
+      "telefono": "0692855651",
+      "telefonoFonte": "farmaciediturno.org, controllato il 21/12 (una sola fonte)",
       "orari": {
         "inverno": [
           [
@@ -281,7 +284,8 @@
       "zona": "citta",
       "indirizzo": "Via A. De Gasperi 68",
       "indirizzoSicuro": true,
-      "telefono": null,
+      "telefono": "0692062265",
+      "telefonoFonte": "farmaciediturno.org, controllato il 21/12 (una sola fonte)",
       "orari": {
         "inverno": [
           [
@@ -315,7 +319,8 @@
       "zona": "citta",
       "indirizzo": "Via delle Margherite 259",
       "indirizzoSicuro": true,
-      "telefono": null,
+      "telefono": "069200979",
+      "telefonoFonte": "farmaciediturno.org, controllato il 21/12 (una sola fonte)",
       "orari": {
         "inverno": [
           [
@@ -638,7 +643,8 @@
       "zona": "frazioni",
       "indirizzo": "Via della Cogna",
       "indirizzoSicuro": true,
-      "telefono": null,
+      "telefono": "069268598",
+      "telefonoFonte": "farmaciediturno.org, controllato il 21/12 (una sola fonte)",
       "orari": {
         "inverno": [
           [
@@ -683,7 +689,8 @@
       "zona": "frazioni",
       "indirizzo": "Via Pontina km 50,850",
       "indirizzoSicuro": true,
-      "telefono": null,
+      "telefono": "0692872137",
+      "telefonoFonte": "farmaciediturno.org, controllato il 21/12 (una sola fonte)",
       "orari": {
         "inverno": [
           [
