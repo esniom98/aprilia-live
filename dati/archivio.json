@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "4a6d63a0e05b",
+   "titolo": "Aprilia, furto al Banco Alimentare: avviata una raccolta fondi. Sambucci: «Atto inaccettabile»",
+   "sottotitolo": "Scatta la solidarietà dopo il furto ai danni del Banco Alimentare di Aprilia. L’organizzazione ha lanciato una raccolta fondi per rimediare ai danni subiti e garantire la…",
+   "link": "https://www.radioluna.it/news/2026/12/aprilia-furto-al-banco-alimentare-avviata-una-raccolta-fondi-sambucci-atto-inaccettabile/",
+   "immagine": "https://www.radioluna.it/news/wp-content/uploads/2026/09/Bodema-1200x600-banner-Suzuki-Latina-Aprilia_AX.jpg",
+   "data": "2026-12-21T14:03:39.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Luna Notizie",
+   "fonteUrl": "https://www.radioluna.it",
+   "fonte": "Luna Notizie",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo (6 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQ1FLTXhsV0ZWR0tjdllrU0E2dGxEQ3dRbGVFVFVDQUYtZWpPU2VvdHFPci15bkZsMDZ4Vy1tQmdjZVAwMUZyZFJKTWFCWUNwMjVNam1naEtVeDNtbmQySFZ4QmNsZUpSSTdTdU9TcE5UVm5JdVR1dEMxcDJSb3RTRVlpbVoyU3Y1MnFjcHU4QlpQdEd2eTd6NjJtcTY2X3FfMXE5NjgwS2docmlCVmdhV2xtS1E4LWU2bFJmcDNqa04zRklFaGc?oc=5",
+   "immagineVerificata": true
+  },
+  {
+   "id": "37acfc917cb2",
+   "titolo": "Meteo Aprilia, 22 dicembre 2026: dal cielo sereno alla possibilità di piogge",
+   "sottotitolo": "Aprilia, 22 dicembre 2026: una giornata tra schiarite e nuvole, con temperature fresche e possibili piogge leggere.",
+   "link": "https://www.studio93.it/meteo-aprilia-22-dicembre-2026-dal-cielo-sereno-alla-possibilita-di-piogge",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/g3BBoFW3ZW1mwjVnv4r8TL4hQPCFJr8KOdh7WU3U.jpg",
+   "data": "2026-12-21T14:00:10.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "2038feacbf05",
    "titolo": "Furto al banco alimentare di Aprilia, l’assessore Maselli: \"Gesto vile e codardo\"",
    "sottotitolo": "Lo dichiara Assessore ai Servizi sociali, alla Disabilità, al Terzo Settore e ai Servizi alla persona della Regione Lazio, Massimiliano Maselli. Sull'episodio è intervenuto anche…",
