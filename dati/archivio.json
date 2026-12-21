@@ -1,11 +1,101 @@
 {
  "articoli": [
   {
+   "id": "a7d83f46cce2",
+   "titolo": "Furto al Banco Alimentare di Aprilia, la solidarietà di Sambucci",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRHUybl9DeGJRSHpDcWZPWW9ObllubUpFSnNkOWlpQzFXMUNQQ2dpVGdycm5fWnZpQmpFLXczODhabmhKcWpLc0RnR2huUzdNTWUyOHhGYWItYkJ6a0JYdHRCLVMxaTVaZlprcGtRYkFzaGdvRlNEeF9Bcks4YlY5M1BjdGU2N3JrdnhSSTBHTmduV1hKc21EV3dGc212bmhkY1ZTMlFoYUtjbV9oSi1Sdg?oc=5",
+   "immagine": null,
+   "data": "2026-12-21T15:30:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo (6 punti)",
+   "originaleTentativi": 1
+  },
+  {
+   "id": "6728db36daa7",
+   "titolo": "Mazzette per entrare in Polizia, 23enne di Aprilia indagato insieme ai genitori",
+   "sottotitolo": "Dieci in tutto gli indagati per corruzione, tra cui un militare dell'Aeronautica e un'ispettrice della Polizia in servizio a Roma.",
+   "link": "https://www.latinacorriere.it/mazzette-per-entrare-in-polizia-23enne-di-aprilia-indagato-insieme-ai-genitori/",
+   "immagine": "https://www.latinacorriere.it/uploads/wp/2022/07/finanza-e1658226649850.jpeg",
+   "data": "2026-12-21T15:21:30.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"polizia\" nel titolo, \"indagato\" nel titolo, \"polizia\" nel sottotitolo, \"indagati\" nel sottotitolo (21 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "fb8bee20c973",
+   "titolo": "Aprilia, \"Una serata per dare luce alla nostra Casa\": arte e solidarietà per sostenere l'AGPHA",
+   "sottotitolo": "L'evento si aprirà con un brindisi di benvenuto curato dal sommelier Luciano Pignatiello, accompagnato da un servizio a buffet per tutti gli ospiti.",
+   "link": "https://www.studio93.it/aprilia-una-serata-per-dare-luce-alla-nostra-casa-arte-e-solidarieta-per-sostenere-lagpha",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/5YurmXJfHiva6PgSWruaRJRJry576eGn0npOpqkk.jpg",
+   "data": "2026-12-21T15:08:07.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "lazio",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"serata\" nel titolo, \"arte\" nel titolo, \"evento\" nel sottotitolo, \"ospiti\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "a45e859f3150",
+   "titolo": "Aprilia, furto al magazzino del Banco Alimentare. Sambucci (FdI): \"Atto inaccettabile, vicino ai volontari \"",
+   "sottotitolo": "Dura condanna dell'esponente di Fratelli d'Italia dopo il raid prima di Natale: \"Ora sostegno concreto per far ripartire subito queste realtà\".",
+   "link": "https://www.latinacorriere.it/aprilia-furto-al-magazzino-del-banco-alimentare-sambucci-fdi-atto-inaccettabile-vicino-ai-volontari/",
+   "immagine": "https://www.latinacorriere.it/uploads/wp/2022/12/Vittorio-Sambucci--scaled.jpg",
+   "data": "2026-12-21T14:53:42.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"fratelli d italia\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "a3eb23f347a3",
+   "titolo": "Aprilia Coraggiosa chiede la definizione agevolata per IMU, TARI e gli altri tributi comunali",
+   "sottotitolo": "“Recuperare le somme dovute per risanare i conti del Comune e aiutare famiglie e imprese in difficoltà a mettersi in regola” Aprilia, 21 dicembre – In vista dell’approvazione del…",
+   "link": "https://www.sferamagazine.it/aprilia/politica/aprilia-coraggiosa-chiede-la-definizione-agevolata-per-imu-tari-e-gli-altri-tributi-comunali/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-15.05.27-300x200.jpeg",
+   "data": "2026-12-21T14:50:53.000Z",
+   "sezioniSito": [
+    "politica",
+    "aprilia coraggiosa",
+    "tasse"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"comunali\" nel titolo, \"conti del comune\" nel sottotitolo (17 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "74825f62f6fd",
    "titolo": "Aprilia Coraggiosa:”Serve un regolamento per la definizione agevolata dei tributi”",
    "sottotitolo": "APRILIA – Aprilia Coraggiosa chiede la definizione agevolata per IMU, TARI e gli altri tributi comunali:...",
    "link": "https://www.aprilianews.it/cronaca/aprilia-coraggiosaserve-un-regolamento-per-la-definizione-agevolata-dei-tributi/",
-   "immagine": null,
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-15.05.27-scaled.jpeg",
    "data": "2026-12-21T14:34:51.000Z",
    "sezioniSito": [
     "cronaca"
@@ -15,7 +105,9 @@
    "categoria": "annunci",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"APRILIA CORAGGIOSA CHIEDE DEFINIZIONE AGEVOLATA PER IMU, TAR\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 1,
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d70801136f8e",
@@ -167,7 +259,7 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia - Furto al Banco Alimentare e alla Cb Rondine: \"Gest\"; indizi deboli: \"furto\" nel titolo (6 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Furto al Banco Alimentare di Aprilia, la solidarietà di Samb\"; indizi deboli: \"furto\" nel titolo (6 punti)",
    "originaleTentativi": 3
   },
   {
@@ -244,7 +336,7 @@
    "fonteId": "sferamagazine",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, furto al Banco Alimentare e alla Protezione Civile:\"; indizi deboli: \"raccolta fondi\" nel sottotitolo (1 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Furto al Banco Alimentare di Aprilia, la solidarietà di Samb\"; indizi deboli: \"raccolta fondi\" nel sottotitolo (1 punti)",
    "immagineVerificata": true
   },
   {
@@ -587,7 +679,7 @@
    "fonteId": "latinatu",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia - Furto al Banco Alimentare e alla Cb Rondine: \"Gest\"; indizi deboli: \"ladri\" nel titolo (6 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Furto al Banco Alimentare di Aprilia, la solidarietà di Samb\"; indizi deboli: \"ladri\" nel titolo (6 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -835,6 +927,25 @@
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"festa\" nel titolo, \"musica\" nel titolo, \"teatro\" nel titolo, \"festa\" nel sottotitolo, \"musica\" nel sottotitolo, \"teatro\" nel sottotitolo (21 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
+  },
+  {
+   "id": "40f22715d592",
+   "titolo": "Furto nel magazzino di banco alimentare di Aprilia, l’assessore Maselli: “Gesto bile e codardo”",
+   "sottotitolo": "ROMA – «Apprendo con tristezza la notizia del furto subito da Banco Alimentare presso il magazzino di Aprilia. Un gesto di violenza e codardia, perpetrato ai danni di una realtà",
+   "link": "https://www.tusciatimes.eu/furto-nel-magazzino-di-banco-alimentare-di-aprilia-lassessore-maselli-gesto-bile-e-codardo/",
+   "immagine": "https://www.tusciatimes.eu/wp-content/uploads/2024/12/Massimiliano-Maselli.jpg",
+   "data": "2026-12-20T15:31:31.000Z",
+   "sezioniSito": [],
+   "fonteNome": "TusciaTimes.eu",
+   "fonteUrl": "https://www.tusciatimes.eu",
+   "fonte": "TusciaTimes.eu",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Furto al Banco Alimentare di Aprilia, la solidarietà di Samb\"; indizi deboli: \"furto\" nel titolo (6 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNV2xZUHVRT1NoaUxRTGwwX2NWSDNRSFZESktJZnVaTWZfVGREZ0ZvZHJ1Sk90MlNrYkxycnZGcVgxN1otaWZROEFMdWROUDg5TkJwRWlfa3ZyUXR2MmJvMjUtbmZUd25KMHRKSGU3Z3dBWThwa0F3OGwtU3E0N1NPcnB6bkFhS2o2MWRUWnhvaTl0ekJQQXcxV0VDYjA0N1g0VzNWMzZRVll1NlNnNC1vWGVsSEZaYXQ4bWc?oc=5",
+   "immagineProvata": true
   },
   {
    "id": "42668588473e",
