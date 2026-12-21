@@ -1,6 +1,6 @@
 # Aprilia Live diventa un'app multifunzione
 
-> Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede").
+> Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
 > Stato: **solo proposta, nessun codice dell'app è cambiato**. Si parte dopo le scelte di Simone (in fondo).
 > Collegato a: `docs/PROGETTO.md`, sezione 13. Bozze grafiche: `app-prove/menu-iniziale/` nella cartella del progetto.
 
@@ -29,6 +29,15 @@
 | **B · Elenco grande** (`B-elenco-*.png`) | Meteo grande colorato in alto, poi una riga larga per sezione con freccia › | La più facile per chi vede poco o usa testo grande; si allunga bene con nuove sezioni | Meno "da app moderna", una sola informazione per riga |
 | **C · Icone + notizie** (`C-icone-e-notizie-*.png`) | 8 icone tonde come sul telefono, riquadro "Oggi ad Aprilia", sotto le 3 notizie in evidenza | Le notizie restano subito visibili; tutte le sezioni in un colpo | Più piena; le icone da sole dicono meno delle schede |
 
+## 2 bis. Scelta di Simone: bozza C, con "Oggi ad Aprilia" più ricco (21/12)
+
+Simone: "La C mi piace, senza le notizie in evidenza e mettendo più cose in Oggi ad Aprilia. Rimani fedele alla sobrietà dell'app", e "approfondisci di più ogni scheda". Cinque soluzioni in `app-prove/menu-iniziale/bozza-C-oggi/` (`confronto.png`, scure sopra e chiare sotto; dati di esempio). In tutte le icone sono **sobrie**: riquadro del colore delle schede e colore solo nel simbolo (prima erano quadrati pieni colorati).
+- **C1 · Elenco a righe**: 8 icone, sotto "Oggi ad Aprilia" con 7 righe (meteo, allerte, farmacia di turno, rifiuti di stasera, bus dalla tua fermata, oggi in città, notizie nuove), ognuna con freccia › verso la sezione. Anche con testo grande (`C1-elenco-testo-grande.png`).
+- **C2 · Riquadri**: le stesse informazioni in 6 riquadri, 2 per riga, con un valore grande ("Asole", "10:42").
+- **C3 · Adesso, stasera, domani**: le informazioni messe in ordine di tempo.
+- **C4 · Oggi in alto**: "Oggi ad Aprilia" per primo, le icone piccole in una riga sotto.
+- **C5 · Schede approfondite** (la più vicina a "approfondisci ogni scheda"): sotto le icone una scheda per servizio, da scorrere: meteo con le prossime ore, farmacia di turno con Chiama / Mappa / Tutte, rifiuti di stasera con i prossimi giorni e i cambi per le feste, prossime 4 corse del bus, appuntamenti di oggi, notizie nuove per sezione, numeri utili con tasto chiama. Anche con testo grande. Ogni scheda si può nascondere.
+
 ## 3. Nuove sezioni
 
 ### 3.1 Raccolta differenziata (rifiuti)
@@ -48,7 +57,9 @@
 
 **Cosa mostra.** "Stasera esponi: Plastica e metalli" (e domani mattina), la settimana con i colori dei bidoni, l'eco sportello con orari e tasto chiama, sempre il link al PDF ufficiale e la scritta "Calendario valido fino al ...". Più avanti: promemoria la sera (serve l'APK per le notifiche) e la ricerca "Dove lo butto?".
 
-**Come si caricano i dati.** I calendari sono PDF, quindi si trascrivono **una volta a semestre** in `dati/config/rifiuti.json`, con una prova automatica che confronta giorni e zone; Simone li controlla prima di pubblicare. Prima conviene **scrivere a Progetto Ambiente / Comune** per avere il permesso e, se possibile, l'elenco delle vie in un file. Se i dati del semestre nuovo non ci sono ancora, la scheda manda solo al sito ufficiale (mai un giorno sbagliato).
+**Novità importante (controllo del 21/12 sul calendario della Zona 4).** Il PDF è **testo leggibile, giorno per giorno**: una riga per data con i codici (PM plastica e metalli, V vetro, O organico, C carta, SR secco residuo, P pannolini su richiesta, "- -" nessuna raccolta), con già dentro i cambi per le feste (es. Zona 4: mercoledì 23/12 secco al posto del vetro, 25/12 e 1/1 nessuna raccolta). Gli orari non ci sono. Settimana tipo della Zona 4: lun organico, mar plastica e metalli, mer vetro, gio secco, ven organico, sab carta, dom niente. Quindi un piccolo programma può **leggere i 6 PDF da solo** e scrivere `rifiuti.json`, con prove che controllano ogni data; quando escono i calendari nuovi (marzo 2027) basta rilanciarlo.
+
+**Come si caricano i dati.** I calendari sono PDF: si leggono con il programma qui sopra **una volta a semestre** in `dati/config/rifiuti.json`, con una prova automatica che confronta giorni e zone; Simone li controlla prima di pubblicare. Prima conviene **scrivere a Progetto Ambiente / Comune** per avere il permesso e, se possibile, l'elenco delle vie in un file. Se i dati del semestre nuovo non ci sono ancora, la scheda manda solo al sito ufficiale (mai un giorno sbagliato).
 
 ### 3.2 Trasporto pubblico urbano (bus)
 
@@ -72,6 +83,10 @@
 - Si mostra solo: nome, età, data, luogo e ora del funerale, agenzia. Foto solo se la manda l'agenzia.
 - Nessun commento, nessuna notifica, niente classifiche, niente nella Top delle notizie. Grafica sobria (grigio).
 - L'annuncio sparisce da solo dopo **30 giorni**. Tasto "Chiedi la rimozione" sempre visibile: si toglie subito, senza domande.
+
+**Si possono prendere le foto e gli annunci che si trovano in giro? No, ed è meglio così.** Foto e manifesti sui siti delle agenzie (Funer24 e simili) sono "tutti i diritti riservati", e soprattutto le famiglie li hanno dati a quel sito, non alla nostra app: ripubblicarli senza chiedere rischia di ferire qualcuno e di ricevere contestazioni. Non c'è un feed né un permesso di riuso.
+
+**Cosa si può fare subito, senza problemi.** (1) Costruire tutta la **struttura** della sezione (elenco, scheda dell'annuncio, regole dei 30 giorni e della rimozione) e provarla con **annunci finti di esempio**, senza persone vere. (2) Nell'app, finché non c'è un accordo, la scheda Necrologi apre la pagina di Aprilia di un sito delle agenzie (solo un link, come all'inizio per le farmacie). (3) Preparare la lettera per le agenzie funebri di Aprilia: quando una accetta, gli annunci arrivano già con il consenso della famiglia e la struttura è pronta.
 
 **Come partire.** Fase 1: la scheda apre la pagina dei necrologi di Aprilia su un sito delle agenzie (solo un link, come per le farmacie all'inizio). Fase 2: accordo con 2-3 agenzie funebri di Aprilia, che mandano gli annunci con un modulo semplice (poi Simone approva) o con un loro feed. Bozza della lettera da preparare dopo la scelta.
 
@@ -101,9 +116,23 @@ Utilità per i cittadini e fatica per farle (dati da verificare prima di ogni se
 
 Il nome **Aprilia Live** va bene anche per un'app di servizi. Si toglie solo "News" dal nome completo ("Aprilia Live News" → "Aprilia Live") e il sottotitolo diventa per esempio "La tua città in tasca" o "Notizie e servizi di Aprilia". Il nuovo nome e la nuova descrizione del progetto su Claude li cambia Simone (o la chat del progetto).
 
+## 5 bis. Da dove partire: prima i dati o prima le schermate? (21/12)
+
+**Consiglio: tutte e due insieme, a piccoli passi, partendo da quello che è già pronto.**
+1. **Menù C con le sezioni che hanno già i dati** (Notizie, Meteo, Farmacie) più **Numeri utili** (lista corta scritta a mano). Si vede e si usa subito, versione 0.2.0. Le schede Rifiuti, Bus, Eventi e Necrologi non compaiono finché i loro dati non sono pronti.
+2. **Intanto i dati dei rifiuti**: il programma che legge i 6 PDF, con le prove su ogni data e l'elenco delle località per zona. È il dato più utile ogni giorno e ora sappiamo che si legge bene. Poi la sezione Rifiuti e la riga "Stasera esponi" nel menù.
+3. **Dati dei bus**: orari delle linee AP da Astral (validi fino all'8 giugno 2027), poi la sezione Bus.
+4. Eventi (dalle notizie di Eventi e cultura) e Necrologi (dopo l'accordo con le agenzie).
+
+| Strada | Pro | Contro |
+|---|---|---|
+| **Prima tutti i dati, poi le schermate** | Quando esce, il menù è già completo e senza buchi | Per settimane non si vede niente di nuovo; i dati si controllano peggio senza vederli nell'app; i calendari dei rifiuti cambiano a marzo |
+| **Prima tutte le schermate, poi i dati** | Si vede subito com'è | Schede vuote o con dati finti: si rischia di mostrare informazioni sbagliate (regola del progetto: mai un dato sbagliato) |
+| **Insieme a piccoli passi (consigliata)** | Ogni passo si usa subito ed è controllato; i dati difficili si preparano mentre il menù è già in uso | Il menù si riempie un po' alla volta |
+
 ## 6. Scelte per Simone
 
-1. Quale bozza del menù: A, B o C (o un misto).
+1. ✅ Bozza C (21/12), senza notizie in evidenza. Ora: quale soluzione per "Oggi ad Aprilia" (C1-C5, o un misto).
 2. Quali sezioni subito e in che ordine (consiglio sopra).
 3. Il sottotitolo nuovo dell'app.
 4. Se va bene scrivere a Progetto Ambiente, Astral e alle agenzie funebri per chiedere dati e permessi.
