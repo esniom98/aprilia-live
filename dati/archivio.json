@@ -17,7 +17,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"spaccio\" nel titolo, \"condannat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (20 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "0a540b485da8",
