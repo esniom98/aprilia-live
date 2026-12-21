@@ -449,8 +449,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-tasti-grandi] .rif-link { min-height: 72px; }
 
 /* ===== Menù iniziale: una scheda per sezione, con le informazioni dentro ===== */
-.menu-schede { flex: none; display: flex; flex-direction: column; gap: 7px; }
-.menu-scheda { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-radius: 20px; background: var(--scheda); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--colore) 35%, transparent); }
+.menu-schede { flex: 1 0 auto; display: flex; flex-direction: column; gap: 7px; } /* riempie l'altezza dello schermo: le schede si allargano se c'è spazio, se manca si scorre */
+.menu-scheda { flex: 1 0 auto; justify-content: center; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-radius: 20px; background: var(--scheda); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--colore) 35%, transparent); }
 .menu-scheda-main { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 0; border: 0; background: none; color: var(--testo); font: inherit; text-align: left; min-height: var(--tocco); }
 .menu-testa { display: flex; align-items: center; gap: 10px; }
 .menu-testa b { flex: 1; font-size: calc(18px * var(--scala-testo)); }
@@ -502,3 +502,21 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nec-luogo { font-size: calc(13px * var(--scala-testo)); }
 
 .nec-altri { flex: none; align-self: stretch; }
+
+/* più lo schermo è alto, più le schede respirano (simboli più grandi, notizia su due righe) */
+@media (min-height: 760px) {
+  .menu-schede { gap: 9px; }
+  .menu-scheda { padding: 10px 12px; gap: 8px; }
+  .menu-simbolo { width: calc(42px * var(--scala-testo)); height: calc(42px * var(--scala-testo)); border-radius: 13px; }
+  .menu-simbolo.emoji { font-size: calc(27px * var(--scala-testo)); }
+  .menu-corpo { gap: 2px; }
+  .menu-corpo .clamp1.evid { -webkit-line-clamp: 2; }
+  .menu-rif .rif-tessera { width: calc(32px * var(--scala-testo)); height: calc(32px * var(--scala-testo)); }
+}
+@media (min-height: 860px) {
+  .menu-schede { gap: 11px; }
+  .menu-scheda { padding: 12px 14px; gap: 10px; }
+  .menu-simbolo { width: calc(46px * var(--scala-testo)); height: calc(46px * var(--scala-testo)); }
+  .menu-simbolo.emoji { font-size: calc(30px * var(--scala-testo)); }
+  .menu-azioni { top: 10px; }
+}
