@@ -1,6 +1,33 @@
 {
  "articoli": [
   {
+   "id": "1cd7bfb53d4f",
+   "titolo": "Aprilia, successo per OFFICINA DEM: al via la Scuola di Alta Formazione Politica",
+   "sottotitolo": "APRILIA– OFFICINA DEM ad Aprilia inaugura il percorso di formazione politica e amministrativa dei Giovani Democratici della provincia di Latina, con l’obiettivo di preparare una…",
+   "link": "https://www.laspunta.it/latina/aprilia/officina-dem-aprilia-scuola-formazione-politica-2/",
+   "immagine": "https://www.laspunta.it/wp-content/uploads/2026/12/image-105-1024x768.png",
+   "data": "2026-12-21T06:15:00.000Z",
+   "sezioniSito": [
+    "politica",
+    "amministrative 2027",
+    "aprilia",
+    "federico ogbonna",
+    "formazione amministrativa.",
+    "formazione politica",
+    "giovani democratici",
+    "officina dem",
+    "partito democratico latina",
+    "politica latina",
+    "scuola politica"
+   ],
+   "fonte": "La Spunta",
+   "fonteId": "laspunta",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "parte della sezione \"scuola politica\", \"scuola\" nel titolo (10 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "cb99ebd91fb7",
    "titolo": "Doppio furto ad Aprilia, IV: «Ora una grande mobilitazione»",
    "sottotitolo": "Dopo gli episodi ai danni della CB Rondine e del Banco Alimentare, Giovannini e Tiddei invitano cittadini, imprese e istituzioni a donare L'articolo Doppio furto ad Aprilia, IV:…",
