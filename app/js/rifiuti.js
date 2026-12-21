@@ -116,3 +116,15 @@ export function ultimoGiorno(dati, zona) {
   const g = giorniZona(dati, zona);
   return g ? Object.keys(g).sort().pop() : null;
 }
+
+/** Le prossime date di un solo rifiuto: [{ data, giorni }]. Si ferma dove finisce il calendario. */
+export function dateDelTipo(dati, zona, oggi, tipo, quante = 8, entro = 120) {
+  const out = [];
+  for (let i = 0; i < entro && out.length < quante; i++) {
+    const data = piuGiorni(oggi, i);
+    const t = tipoDelGiorno(dati, zona, data);
+    if (t == null) break;
+    if (t === tipo) out.push({ data, giorni: i });
+  }
+  return out;
+}

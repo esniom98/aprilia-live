@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { rifiutiValidi, tipoDelGiorno, tipoUsuale, prossimiGiorni, avvisoFeste, riassuntoMenu, ultimoGiorno, giorniZona, oggiIso, dataEstesa, ZONE } from '../js/rifiuti.js';
+import { rifiutiValidi, tipoDelGiorno, tipoUsuale, prossimiGiorni, avvisoFeste, riassuntoMenu, ultimoGiorno, giorniZona, dateDelTipo, oggiIso, dataEstesa, ZONE } from '../js/rifiuti.js';
 
 const dati = JSON.parse(readFileSync(new URL('../../dati/rifiuti.json', import.meta.url), 'utf8')); // il file vero
 
@@ -47,4 +47,12 @@ test('riassunto per il menù', () => {
 test('date in italiano e giorno di oggi in ora italiana', () => {
   assert.equal(dataEstesa('2026-12-21'), 'lunedì 21 dicembre');
   assert.equal(oggiIso(new Date('2026-12-21T23:30:00Z')), '2026-12-22', 'dopo mezzanotte italiana è già domani');
+});
+
+test('filtro per un solo rifiuto: solo quel rifiuto, in ordine, dentro il calendario', () => {
+  const d = dateDelTipo(dati, 4, '2026-12-21', 'O', 5);
+  assert.equal(d.length, 5);
+  assert.equal(d[0].data, '2026-12-21'); assert.equal(d[0].giorni, 0);
+  for (const x of d) assert.equal(dati.zone['4'].giorni[x.data], 'O');
+  assert.deepEqual(dateDelTipo(dati, 4, '2099-01-01', 'O'), []);
 });
