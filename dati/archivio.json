@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "fee79b96befc",
+   "titolo": "Acqua, ad Aprilia confronto PD su ruolo Comuni e su ritorno a gestione pubblica",
+   "sottotitolo": "Zingaretti propone di rafforzare coordinamento tra sindaci e incontrare cittadini e comitati prima dell’estate per verificare risultati interventi su rete Il Partito Democratico…",
+   "link": "https://www.sferamagazine.it/aprilia/acqua-ad-aprilia-confronto-pd-su-ruolo-comuni-e-su-ritorno-a-gestione-pubblica/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/IMG_7443-150x150.jpeg",
+   "data": "2026-12-21T08:30:10.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "acqua",
+    "acqualatina",
+    "ato",
+    "convegno",
+    "pd"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"pd\" nel titolo, \"partito\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "f8e0bc7606d3",
    "titolo": "BANCO ALIMENTARE E C.B. RONDINE COLPITE DAI LADRI: LA SOLIDARIETÀ DI SINISTRA ITALIANA",
    "sottotitolo": "“Colpire chi aiuta è ferire l’intera comunità. Piena vicinanza al Banco Alimentare e alla C.B. Rondine”. La solidarietà arrivata da Sinistra Italiana Aprilia. “È difficile trovare…",
@@ -17,7 +39,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Aprilia, furto al Banco Alimentare e alla Protezione Civile:\"; indizi deboli: \"ladri\" nel titolo (6 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "45aa4ca5aaa8",
