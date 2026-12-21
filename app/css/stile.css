@@ -650,6 +650,9 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .bus-gruppo { display: flex; flex-direction: column; background: var(--scheda); border-radius: 18px; padding: 2px 14px; }
 .bus-voce { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--linea); background: none; color: var(--testo); font: inherit; text-align: left; width: 100%; }
 .bus-voce:last-child { border-bottom: 0; }
+.bus-voce-meta strong { flex: 1; min-width: 0; font-size: calc(16px * var(--scala-testo)); line-height: 1.2; }
+.bus-voce-meta small { flex: none; max-width: 45%; text-align: right; font-size: calc(14px * var(--scala-testo)); font-weight: 800; color: var(--c-bus); }
+.bus-voce-meta.spenta small { color: var(--secondario); font-weight: 600; }
 .bus-voce-testi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .bus-voce-testi strong { font-size: calc(16px * var(--scala-testo)); }
 .bus-voce-testi small { font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }

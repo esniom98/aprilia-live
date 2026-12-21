@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { busValidi, orarioDel, prossimiBus, cercaFermate, fermateVicine, scegliFermata, giorniLinee, lineeDel, versiDella, quadroOrario, tra, ora, distanza, avvisiBus, lineeDellaFermata, validiFino, viaggi, metaDi, metePer, altraPartenza, aPiedi } from '../js/bus.js';
+import { busValidi, orarioDel, prossimiBus, cercaFermate, fermateVicine, scegliFermata, giorniLinee, lineeDel, versiDella, quadroOrario, tra, ora, distanza, avvisiBus, lineeDellaFermata, validiFino, viaggi, metaDi, metePer, altraPartenza, aPiedi, METE, GRUPPI_METE } from '../js/bus.js';
 
 // Un orario piccolo come quello di dati/bus.json: fermate, percorsi (fermata, minuti dalla partenza), corse [linea, calendario, percorso, partenza, verso]
 const ORARIO = {
@@ -148,6 +149,16 @@ test('dove vuoi andare: solo bus diretti, nel verso giusto, con dove si sale e d
   // la sera si vedono i bus di domani
   const s = viaggi(BUS, 'via-giacomo-matteotti', ['stazione-fs'], alle('2026-12-21', '22:00'));
   assert.ok(s[0].domani);
+});
+
+test('mete: ogni gruppo esiste, id unici e tutte le fermate scritte ci sono in dati/bus.json', () => {
+  const b = JSON.parse(readFileSync(new URL('../../dati/bus.json', import.meta.url), 'utf8'));
+  const note = new Set(b.orari.flatMap((o) => o.fermate.map((f) => f[0])));
+  assert.equal(new Set(METE.map((m) => m.id)).size, METE.length);
+  for (const m of METE) {
+    assert.ok(GRUPPI_METE.some((g) => g.id === m.gruppo), m.id);
+    for (const f of m.fermate) assert.ok(note.has(f), `${m.id}: ${f}`);
+  }
 });
 
 test('mete: posti conosciuti, fermata qualsiasi, bus da una fermata vicina, a piedi', () => {

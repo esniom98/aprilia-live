@@ -6,14 +6,15 @@ import { h, icona } from './dom.js';
 import { lente } from './viste-farmacie.js';
 import { tempoFa } from './logica.js';
 import { oggiIso, giornoEMese } from './rifiuti.js';
-import { busValidi, orarioDel, validiFino, fermata, prossimiBus, lineeDellaFermata, cercaFermate, fermateVicine, distanza, scegliFermata, giorniLinee, lineeDel, versiDella, quadroOrario, tra, ora, avvisiBus, metaDi, metePer, viaggi, altraPartenza, aPiedi, SITO_ASTRAL } from './bus.js';
+import { busValidi, orarioDel, validiFino, fermata, prossimiBus, lineeDellaFermata, cercaFermate, fermateVicine, distanza, scegliFermata, giorniLinee, lineeDel, versiDella, quadroOrario, tra, ora, avvisiBus, GRUPPI_METE, metaDi, metePer, viaggi, altraPartenza, aPiedi, SITO_ASTRAL } from './bus.js';
 
 // Simbolo della sezione (un autobus visto davanti, a linee)
 export const AUTOBUS = 'M6 3h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 11h16M4 6.5h16M7.5 14.5h.01M16.5 14.5h.01M7 18v2.5M17 18v2.5';
 const PUNTINO = 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z';
 const LINEE = 'M6 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 16.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 7.5v4a4 4 0 0 0 4 4h6';
 const CERCA = 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5';
-const SIMBOLI = { // i disegni delle mete
+const SIMBOLI = { // i disegni delle mete a tasti grandi
+  salute: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
   treno: 'M7 3h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM5 10h14M9 13.5h.01M15 13.5h.01M8 21l2-4M16 21l-2-4',
   centro: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
   comune: 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',
@@ -127,26 +128,40 @@ const partenzaDa = (ctx, f) => h('div', { class: 'bus-da' }, h('span', { class: 
 const vaiMeta = (ctx, id) => { ctx.busMeta = id; ctx.busCercaMeta = false; ctx.busCerca = ''; ctx.ridisegna(); inCima(); };
 
 function grigliaMete(ctx, o, f, quando) {
-  const tessera = (m) => {
+  const stato = (m) => {
     const v = viaggi(ctx.bus, f.id, m.fermate, quando, 1)[0];
     const piedi = !v && aPiedi(o, f.id, m.fermate);
-    const testo = v ? quandoParte(v) : piedi ? `${piedi.minuti} min a piedi` : 'nessun bus diretto';
-    return h('button', { type: 'button', class: `bus-meta${v || piedi ? '' : ' spenta'}`, 'data-fuoco': `meta-${m.id}`, onclick: () => vaiMeta(ctx, m.id) },
-      h('span', { class: 'bus-meta-i', 'aria-hidden': 'true' }, icona(SIMBOLI[m.simbolo])), h('b', {}, m.nome), h('small', {}, testo));
+    return { classe: v || piedi ? '' : ' spenta', testo: v ? quandoParte(v) : piedi ? `${piedi.minuti} min a piedi` : 'nessun bus diretto' };
   };
+  const tessera = (m) => {
+    const s = stato(m);
+    return h('button', { type: 'button', class: `bus-meta${s.classe}`, 'data-fuoco': `meta-${m.id}`, onclick: () => vaiMeta(ctx, m.id) },
+      h('span', { class: 'bus-meta-i', 'aria-hidden': 'true' }, icona(SIMBOLI[m.simbolo])), h('b', {}, m.nome), h('small', {}, s.testo));
+  };
+  const riga = (m) => {
+    const s = stato(m);
+    return h('button', { type: 'button', class: `bus-voce bus-voce-meta${s.classe}`, 'data-fuoco': `meta-${m.id}`, onclick: () => vaiMeta(ctx, m.id) },
+      h('strong', {}, m.nome), h('small', {}, s.testo), h('span', { class: 'rif-vai', 'aria-hidden': 'true' }, '›'));
+  };
+  const mete = metePer(o, f.id);
   return [
     partenzaDa(ctx, f),
     ...avvisi(ctx, quando),
     h('h1', { class: 'titolo-vista bus-domanda' }, 'Dove vuoi andare?'),
-    h('div', { class: 'bus-griglia' }, ...metePer(o, f.id).map(tessera)),
-    h('button', { type: 'button', class: 'bus-altra', onclick: () => { ctx.busCercaMeta = true; ctx.busCerca = ''; ctx.ridisegna(); inCima(); } }, icona(CERCA), 'Un\'altra fermata…'),
+    h('button', { type: 'button', class: 'bus-altra', onclick: () => { ctx.busCercaMeta = true; ctx.busCerca = ''; ctx.ridisegna(); inCima(); } }, icona(CERCA), 'Cerca tra tutte le fermate'),
+    ...GRUPPI_METE.flatMap((g, k) => {
+      const sue = mete.filter((m) => m.gruppo === g.id);
+      if (!sue.length) return [];
+      return [h('h2', { class: 'rif-sezione' }, g.nome), k === 0 ? h('div', { class: 'bus-griglia' }, ...sue.map(tessera)) : h('div', { class: 'bus-gruppo' }, ...sue.map(riga))];
+    }),
     nota(ctx)
   ];
 }
 
 function cercaMeta(ctx, o, f) {
   const voce = voceFermata(o, (id) => vaiMeta(ctx, `fermata:${id}`));
-  const prima = () => [h('h2', { class: 'rif-sezione' }, 'Le fermate più servite'), h('div', { class: 'bus-gruppo' }, ...fermateUsate(o, 8).filter((x) => x.id !== f.id).map((x) => voce(x)))];
+  const tutte = o.fermate.map(([id, nome]) => ({ id, nome })).filter((x) => x.id !== f.id).sort((x, y) => x.nome.localeCompare(y.nome, 'it'));
+  const prima = () => [h('h2', { class: 'rif-sezione' }, `Tutte le fermate (${tutte.length})`), h('div', { class: 'bus-gruppo' }, ...tutte.map((x) => voce(x)))];
   return [
     h('button', { type: 'button', class: 'nota-link bus-indietro', onclick: () => { ctx.busCercaMeta = false; ctx.busCerca = ''; ctx.ridisegna(); } }, '‹ Indietro'),
     h('h1', { class: 'titolo-vista' }, 'Dove vuoi scendere?'),

@@ -125,16 +125,63 @@ export function scegliFermata(salvate, id) {
 
 // ---------- dove vuoi andare ----------
 
-/** I posti più cercati: ognuno vale per una o più fermate (id di dati/bus.json). Si mostrano solo quelli che l'orario del giorno conosce. */
+/** I gruppi di mete, nell'ordine in cui si mostrano (il primo a tasti grandi, gli altri a elenco). */
+export const GRUPPI_METE = [
+  { id: 'principali', nome: 'I posti più cercati' },
+  { id: 'scuole', nome: 'Scuole' },
+  { id: 'zone', nome: 'Quartieri e vie' },
+  { id: 'frazioni', nome: 'Frazioni e campagna' },
+  { id: 'ardea', nome: 'Mare e Ardea' },
+  { id: 'lavoro', nome: 'Zone di lavoro' }
+];
+
+/** I posti tra cui scegliere: ognuno vale per una o più fermate (id di dati/bus.json). Si mostrano solo quelli che l'orario del giorno conosce. */
 export const METE = [
-  { id: 'stazione', nome: 'Stazione di Aprilia', simbolo: 'treno', fermate: ['stazione-fs'] },
-  { id: 'campoleone', nome: 'Stazione di Campoleone', simbolo: 'treno', fermate: ['stazione-fs-campoleone', 'campoleone', 'campoleone-lanuvio'] },
-  { id: 'centro', nome: 'Centro · Piazza Roma', simbolo: 'centro', fermate: ['piazza-roma'] },
-  { id: 'comune', nome: 'Uffici comunali', simbolo: 'comune', fermate: ['piazza-mostardas-uffici-comunali'] },
-  { id: 'cimitero', nome: 'Cimitero', simbolo: 'cimitero', fermate: ['via-cattaneo-cimitero'] },
-  { id: 'campo-di-carne', nome: 'Campo di Carne', simbolo: 'casa', fermate: ['campo-di-carne-fs'] },
-  { id: 'campoverde', nome: 'Campoverde', simbolo: 'casa', fermate: ['campoverde'] },
-  { id: 'tor-san-lorenzo', nome: 'Tor San Lorenzo', simbolo: 'mare', fermate: ['tor-san-lorenzo-ardea', 'lungomare-tor-san-lorenzo'] }
+  // I posti più cercati
+  { gruppo: 'principali', id: 'stazione', nome: 'Stazione di Aprilia', simbolo: 'treno', fermate: ['stazione-fs'] },
+  { gruppo: 'principali', id: 'campoleone', nome: 'Stazione di Campoleone', simbolo: 'treno', fermate: ['stazione-fs-campoleone', 'campoleone', 'campoleone-lanuvio'] },
+  { gruppo: 'principali', id: 'centro', nome: 'Centro · Piazza Roma', simbolo: 'centro', fermate: ['piazza-roma'] },
+  { gruppo: 'principali', id: 'comune', nome: 'Uffici comunali', simbolo: 'comune', fermate: ['piazza-mostardas-uffici-comunali'] },
+  { gruppo: 'principali', id: 'villa-silvana', nome: 'Casa di cura Villa Silvana', simbolo: 'salute', fermate: ['casa-di-cura-villa-silvana'] },
+  { gruppo: 'principali', id: 'cimitero', nome: 'Cimitero', simbolo: 'cimitero', fermate: ['via-cattaneo-cimitero'] },
+  { gruppo: 'principali', id: 'campo-di-carne', nome: 'Campo di Carne', simbolo: 'casa', fermate: ['campo-di-carne-fs'] },
+  { gruppo: 'principali', id: 'tor-san-lorenzo', nome: 'Tor San Lorenzo', simbolo: 'mare', fermate: ['tor-san-lorenzo-ardea', 'lungomare-tor-san-lorenzo'] },
+  // Scuole
+  { gruppo: 'scuole', id: 'rosselli', nome: 'Istituto superiore Rosselli', fermate: ['ist-superiore-carlo-e-nello-rosselli'] },
+  { gruppo: 'scuole', id: 'meucci', nome: 'Liceo Meucci', fermate: ['via-carroceto-liceo-meucci'] },
+  { gruppo: 'scuole', id: 'pascoli', nome: 'Scuola media Pascoli', fermate: ['via-alcide-de-gasperi-scuola-media-pascoli'] },
+  { gruppo: 'scuole', id: 'primaria-vallelata', nome: 'Scuola primaria di via Vallelata', fermate: ['via-vallelata-17-scuola-primaria'] },
+  // Quartieri e vie
+  { gruppo: 'zone', id: 'aldo-moro', nome: 'Via Aldo Moro', fermate: ['via-aldo-moro', 'via-tiberio-via-aldo-moro'] },
+  { gruppo: 'zone', id: 'carroceto', nome: 'Via Carroceto', fermate: ['via-carroceto', 'via-carroceto-via-cattaneo'] },
+  { gruppo: 'zone', id: 'giovanni-xxiii', nome: 'Corso Giovanni XXIII', fermate: ['corso-giovanni-xxiii', 'corso-giovanni-xxiii-47'] },
+  { gruppo: 'zone', id: 'de-gasperi', nome: 'Via De Gasperi', fermate: ['via-de-gasperi'] },
+  { gruppo: 'zone', id: 'inghilterra', nome: 'Via Inghilterra', fermate: ['via-inghilterra', 'via-inghilterra-via-glasgow', 'via-inghilterra-via-lione'] },
+  { gruppo: 'zone', id: 'lauri', nome: 'Via dei Lauri', fermate: ['via-dei-lauri-110', 'via-dei-lauri-142', 'via-dei-lauri-202'] },
+  { gruppo: 'zone', id: 'margherite', nome: 'Via delle Margherite', fermate: ['via-delle-margherite', 'via-margherite-via-isonzo', 'via-margherite-via-fermi', 'via-margherite-via-umbria'] },
+  { gruppo: 'zone', id: 'mascagni', nome: 'Via Mascagni', fermate: ['via-p-mascagni', 'via-p-mascagni-via-a-toscanini', 'via-p-mascagni-via-mozart'] },
+  { gruppo: 'zone', id: 'parco-grattacielo', nome: 'Parco grattacielo', fermate: ['parco-grattacielo'] },
+  { gruppo: 'zone', id: 'repubblica', nome: 'Piazza Repubblica', fermate: ['piazza-repubblica'] },
+  { gruppo: 'zone', id: 'di-giacomo', nome: 'Via Salvatore Di Giacomo', fermate: ['via-salvatore-di-giacomo', 'via-salvatore-di-giacomo-via-tiberio'] },
+  { gruppo: 'zone', id: 'toscanini', nome: 'Via Toscanini', fermate: ['via-toscanini-8', 'via-toscanini-10', 'via-toscanini-37', 'via-toscanini-50', 'via-toscanini-58', 'via-toscanini-via-cagliari', 'via-toscanini-via-messina', 'via-toscanini-via-pizzetti'] },
+  { gruppo: 'zone', id: 'viale-europa', nome: 'Viale Europa', fermate: ['viale-europa'] },
+  // Frazioni e campagna
+  { gruppo: 'frazioni', id: 'camilleri', nome: 'Camilleri', fermate: ['camilleri'] },
+  { gruppo: 'frazioni', id: 'campoverde', nome: 'Campoverde', fermate: ['campoverde'] },
+  { gruppo: 'frazioni', id: 'carano', nome: 'Carano', fermate: ['via-carano-via-giannottola', 'via-carano-via-retarola'] },
+  { gruppo: 'frazioni', id: 'cogna', nome: 'La Cogna', fermate: ['via-della-cogna', 'via-cogna-via-nettunense', 'via-cogna-via-salici'] },
+  { gruppo: 'frazioni', id: 'fossignano', nome: 'Fossignano', fermate: ['fossignano', 'fossignano-via-acqua-solfa', 'fossignano-via-biferno', 'fossignano-via-boite', 'fossignano-via-del-nibbio', 'fossignano-via-delle-ghiandaie', 'fossignano-via-livenza', 'fossignano-via-sacco', 'fossignano-via-tresa'] },
+  { gruppo: 'frazioni', id: 'gattone', nome: 'Gattone', fermate: ['via-carroceto-gattone'] },
+  { gruppo: 'frazioni', id: 'genio-civile', nome: 'Via Genio Civile', fermate: ['via-genio-civile-298', 'via-genio-civile-via-albenga', 'via-genio-civile-via-arianna', 'via-genio-civile-via-callas', 'via-genio-civile-via-frassine', 'via-genio-civile-via-minerva'] },
+  { gruppo: 'frazioni', id: 'salzare', nome: 'Le Salzare', fermate: ['le-salzare'] },
+  { gruppo: 'frazioni', id: 'vallelata', nome: 'Vallelata', fermate: ['via-vallelata', 'via-vallelata-via-dei-prati', 'via-vallelata-via-monte-luco', 'via-vallelata-via-velino'] },
+  // Mare e Ardea
+  { gruppo: 'ardea', id: 'nuova-florida', nome: 'Nuova Florida', fermate: ['via-laurentina-via-nuova-florida-ardea'] },
+  { gruppo: 'ardea', id: 'taormina', nome: 'Via Taormina (Ardea)', fermate: ['via-taormina-ardea'] },
+  // Zone di lavoro
+  { gruppo: 'lavoro', id: 'chimica', nome: 'Via della Chimica', fermate: ['via-nettunense-via-chimica'] },
+  { gruppo: 'lavoro', id: 'commercio', nome: 'Via del Commercio', fermate: ['via-del-commercio', 'via-nettunense-via-commercio'] },
+  { gruppo: 'lavoro', id: 'meccanica', nome: 'Via della Meccanica', fermate: ['via-della-meccanica', 'via-nettunense-via-meccanica'] }
 ];
 
 /** La meta con quell'id: uno dei posti di METE, oppure una fermata qualsiasi ("fermata:<id>"). null se l'orario non la conosce. */
