@@ -37,16 +37,37 @@ export function sezioneDiVista(vista) {
   return SEZIONI_BARRA.find((s) => s.vista === vista)?.id ?? null;
 }
 
+// Gli strumenti di ogni scheda (barra P1: Home · 3 strumenti · Sezioni). Il nome della pagina è quello di main.js.
+export const STRUMENTI = {
+  home: [{ id: 'top', nome: 'Top' }, { id: 'categorie', nome: 'Categorie' }, { id: 'cerca', nome: 'Cerca' }],
+  farmacie: [{ id: 'turno', nome: 'Di turno' }, { id: 'aperte', nome: 'Aperte ora' }, { id: 'vicino', nome: 'Vicino a me' }],
+  oggi: [{ id: 'ore', nome: 'Ore' }, { id: 'giorni', nome: 'Giorni' }, { id: 'aria', nome: 'Aria' }],
+  rifiuti: [{ id: 'oggi', nome: 'Oggi' }, { id: 'calendario', nome: 'Calendario' }, { id: 'cosa', nome: 'Cosa butto?' }],
+  necrologi: [{ id: 'esequie', nome: 'Esequie' }, { id: 'decesso', nome: 'Decesso' }, { id: 'cerca', nome: 'Cerca nome' }],
+  numeri: [{ id: '112', nome: '112' }, { id: 'salute', nome: 'Salute' }, { id: 'comune', nome: 'Comune' }]
+};
+
 /**
  * I cinque tasti, con quello acceso.
- * Se si è in una sezione che non sta nella barra (es. Farmacie), il quinto tasto prende il nome e il simbolo di quella sezione.
+ * - In una scheda (Notizie, Meteo, Farmacie, Rifiuti, Necrologi, Numeri utili): Home · 3 strumenti della scheda · Sezioni.
+ *   stato = { strumento: l'ultimo toccato, categoriaTop: si è in "Top", necOrdine: 'esequie' | 'decesso' }
+ * - Nel menù e nelle pagine Cerca, Salvate, Impostazioni: Home · 3 sezioni scelte · Altro.
  */
-export function tastiBarra(vista, scelte, altroAperto = false) {
+export function tastiBarra(vista, scelte, altroAperto = false, stato = {}) {
+  const strumenti = STRUMENTI[vista];
+  if (strumenti) {
+    let acceso = stato.strumento && strumenti.some((t) => t.id === stato.strumento) ? stato.strumento : strumenti[0].id;
+    if (vista === 'home' && acceso !== 'cerca') acceso = stato.categoriaTop === false ? 'categorie' : 'top';
+    if (vista === 'necrologi' && acceso !== 'cerca') acceso = stato.necOrdine === 'decesso' ? 'decesso' : 'esequie';
+    return [
+      { id: 'menu', tipo: 'home', nome: 'Home', vista: 'menu', acceso: false },
+      ...strumenti.map((t) => ({ id: t.id, tipo: 'strumento', nome: t.nome, acceso: !altroAperto && t.id === acceso })),
+      { id: 'altro', tipo: 'altro', nome: 'Sezioni', acceso: altroAperto }
+    ];
+  }
   const fisse = scelteValide(scelte);
   const tasti = [{ id: 'menu', tipo: 'home', nome: 'Home', vista: 'menu', acceso: vista === 'menu' && !altroAperto }];
-  for (const id of fisse) { const s = trova(id); tasti.push({ id, tipo: 'sezione', nome: s.breve, vista: s.vista, acceso: sezioneDiVista(vista) === id && !altroAperto }); }
-  const sez = sezioneDiVista(vista);
-  if (sez && !fisse.includes(sez) && !altroAperto) tasti.push({ id: sez, tipo: 'altro', nome: trova(sez).breve, acceso: true });
-  else tasti.push({ id: 'altro', tipo: 'altro', nome: 'Altro', acceso: altroAperto || PAGINE_ALTRO.includes(vista) });
+  for (const id of fisse) { const s = trova(id); tasti.push({ id, tipo: 'sezione', nome: s.breve, vista: s.vista, acceso: false }); }
+  tasti.push({ id: 'altro', tipo: 'altro', nome: 'Altro', acceso: altroAperto || PAGINE_ALTRO.includes(vista) });
   return tasti;
 }

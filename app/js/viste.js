@@ -223,7 +223,7 @@ export function vistaImpostazioni(ctx) {
     ),
     h('section', { class: 'gruppo' },
       h('h3', {}, 'Barra in basso'),
-      h('p', { class: 'nota' }, 'Scegli le tre sezioni che vuoi sempre a un tocco. Le altre le trovi in "Altro".'),
+      h('p', { class: 'nota' }, 'Nel menù, scegli le tre sezioni che vuoi sempre a un tocco. Le altre le trovi in "Altro". Dentro ogni scheda, la barra ha i tasti di quella scheda.'),
       h('div', { class: 'pillole' }, sceltaBarra(ctx, alternaScelta))
     ),
     h('section', { class: 'gruppo' },

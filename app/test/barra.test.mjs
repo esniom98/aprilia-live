@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scelteValide, alternaScelta, sezioneDiVista, tastiBarra, BARRA_PREDEFINITA } from '../js/barra.js';
+import { scelteValide, alternaScelta, sezioneDiVista, tastiBarra, STRUMENTI, BARRA_PREDEFINITA } from '../js/barra.js';
 
 test('scelteValide: toglie sconosciute e doppioni, al massimo tre, altrimenti quelle di base', () => {
   assert.deepEqual(scelteValide(undefined), BARRA_PREDEFINITA);
@@ -21,24 +21,33 @@ test('sezioneDiVista: home = Notizie, oggi = Meteo', () => {
   assert.equal(sezioneDiVista('cerca'), null);
 });
 const acceso = (t) => t.filter((x) => x.acceso).map((x) => x.id);
-test('tastiBarra: cinque tasti e uno solo acceso', () => {
+test('tastiBarra nel menù: Home · tre sezioni · Altro, Home accesa', () => {
   const m = tastiBarra('menu', undefined);
-  assert.equal(m.length, 5);
-  assert.deepEqual(acceso(m), ['menu']);
   assert.deepEqual(m.map((x) => x.nome), ['Home', 'Notizie', 'Meteo', 'Rifiuti', 'Altro']);
-  assert.deepEqual(acceso(tastiBarra('home', undefined)), ['notizie']);
-  assert.deepEqual(acceso(tastiBarra('oggi', undefined)), ['meteo']);
-  assert.deepEqual(acceso(tastiBarra('rifiuti', undefined)), ['rifiuti']);
-});
-test('tastiBarra: una sezione fuori dalla barra mostra il suo nome nel quinto tasto', () => {
-  const t = tastiBarra('farmacie', undefined);
-  assert.equal(t.length, 5);
-  assert.deepEqual(t[4], { id: 'farmacie', tipo: 'altro', nome: 'Farmacie', acceso: true });
-  assert.deepEqual(acceso(t), ['farmacie']);
-  assert.equal(tastiBarra('farmacie', ['farmacie', 'meteo']).length, 4); // con due sezioni scelte: Home, 2 sezioni, Altro
+  assert.deepEqual(acceso(m), ['menu']);
 });
 test('tastiBarra: Cerca, Salvate e Impostazioni accendono Altro; foglio aperto accende solo Altro', () => {
   for (const v of ['cerca', 'salvate', 'impostazioni']) assert.deepEqual(acceso(tastiBarra(v, undefined)), ['altro']);
-  assert.deepEqual(acceso(tastiBarra('farmacie', undefined, true)), ['altro']);
   assert.deepEqual(acceso(tastiBarra('menu', undefined, true)), ['altro']);
+});
+test('tastiBarra in una scheda: Home · 3 strumenti · Sezioni, uno solo acceso', () => {
+  for (const v of Object.keys(STRUMENTI)) {
+    const t = tastiBarra(v, undefined);
+    assert.equal(t.length, 5, v);
+    assert.equal(t[0].nome, 'Home');
+    assert.equal(t[4].nome, 'Sezioni');
+    assert.equal(acceso(t).length, 1, v);
+  }
+  assert.deepEqual(tastiBarra('farmacie', undefined).map((x) => x.nome), ['Home', 'Di turno', 'Aperte ora', 'Vicino a me', 'Sezioni']);
+  assert.deepEqual(acceso(tastiBarra('farmacie', undefined)), ['turno']); // il primo è acceso all'inizio
+  assert.deepEqual(acceso(tastiBarra('farmacie', undefined, false, { strumento: 'aperte' })), ['aperte']);
+  assert.deepEqual(acceso(tastiBarra('farmacie', undefined, false, { strumento: 'inventato' })), ['turno']);
+  assert.deepEqual(acceso(tastiBarra('farmacie', undefined, true)), ['altro']);
+});
+test('tastiBarra: Notizie segue la categoria, Necrologi segue l\'ordine', () => {
+  assert.deepEqual(acceso(tastiBarra('home', undefined, false, { categoriaTop: true })), ['top']);
+  assert.deepEqual(acceso(tastiBarra('home', undefined, false, { categoriaTop: false })), ['categorie']);
+  assert.deepEqual(acceso(tastiBarra('home', undefined, false, { strumento: 'cerca', categoriaTop: true })), ['cerca']);
+  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, { necOrdine: 'decesso' })), ['decesso']);
+  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, {})), ['esequie']);
 });

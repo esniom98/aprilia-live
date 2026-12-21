@@ -61,6 +61,8 @@ const ctx = {
   avviso: (testo) => mostraAvviso(testo),
   vai: (vista) => (vista === 'home' ? vaiAllaHomeTop() : vista === 'menu' ? vaiAlMenu() : vai(vista)),
   vaiAlleNotizie: () => vaiAllaHomeTop(),
+  vaiCategoria: (c) => cambiaCategoria(c),
+  impostaOrdineNecrologi(ordine) { ctx.necOrdine = ordine; ctx.necTutti = false; disegna(); contenuto.scrollTop = 0; },
   caricaFarmacie: () => caricaFarmacie(),
   testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; }, // titolo delle pagine (Farmacie, Meteo, Rifiuti) e data del menù stanno in alto, accanto ad Aprilia LIVE
   vaiAInstallazione() { vai('impostazioni'); document.getElementById('installa')?.scrollIntoView({ block: 'start' }); },

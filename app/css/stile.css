@@ -136,6 +136,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .barra svg { width: calc(24px * min(var(--scala-testo), 1.2)); height: calc(24px * min(var(--scala-testo), 1.2)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .barra .scritta { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .barra button.attiva { color: var(--testo); font-weight: 800; }
+:root[data-testo="grande"] .barra .scritta, :root[data-testo="molto-grande"] .barra .scritta { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; text-align: center; line-height: 1.1; font-size: calc(11px * min(var(--scala-testo), 1.2)); } /* con il testo grande le scritte vanno a capo invece di tagliarsi */
 .barra button.attiva .pastiglia { background: color-mix(in srgb, var(--col) 26%, transparent); color: var(--col); }
 :root[data-contrasto-alto] .barra button.attiva .pastiglia { background: var(--col); color: var(--sfondo); }
 /* foglio "Altro": tutte le sezioni, Cerca, Salvate, Impostazioni */
