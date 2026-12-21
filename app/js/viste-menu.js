@@ -2,7 +2,7 @@
 // Meglio niente che un dato sbagliato: un dettaglio compare solo se ha dati veri e recenti; senza dati la scheda resta, con una frase semplice.
 import { h, icona } from './dom.js';
 import { descrizioneMeteo, meteoValido, frasePerLettore } from './meteo.js';
-import { turniAdesso, linkChiama, orarioTurno, adessoAprilia } from './farmacie.js';
+import { turniAdesso, orarioTurno, adessoAprilia } from './farmacie.js';
 import { croceFarmacia } from './viste-farmacie.js';
 import { rifiutiValidi, oggiIso, piuGiorni, tipoDelGiorno, NOMI, dataEstesa } from './rifiuti.js';
 import { BIDONE, tessera } from './viste-rifiuti.js';
@@ -133,22 +133,17 @@ export function schedeMenu(ctx, quando = new Date()) {
     meteo.voce = 'Meteo: previsioni di Aprilia';
   }
 
-  // Farmacie: la farmacia di turno, l'orario, quella di domani, chiama solo se il numero è sicuro
+  // Farmacie: la farmacia di turno, l'orario (nessun tasto Chiama nel menù: sta nella pagina Farmacie)
   const farmacie = { id: 'farmacie', nome: 'Farmacie', vista: 'farmacie', righe: [], azioni: [] };
   const t = turniAdesso(ctx.turno, ctx.farmacie?.farmacie ?? [], quando);
   const f0 = t.ora[0];
   if (f0) {
-    const nome = f0.f?.nome ?? f0.nome;
     farmacie.righe.push(riga(t.titolo ? `Di turno ${t.titolo.toLowerCase()}` : 'Di turno', 'et')); // "Di turno oggi e stanotte": si capisce subito cos'è la farmacia scritta sotto
     farmacie.righe.push(h('strong', {}, t.ora.map((x) => x.f?.nome ?? x.nome).join(' · ')));
     // indirizzo e orario in una riga sola (la scheda resta bassa)
     const orario = orarioTurno(f0.turno);
     const dettagli = [t.ora.length === 1 ? f0.f?.indirizzo : null, orario && t.ora.length === 1 ? orario.charAt(0).toUpperCase() + orario.slice(1) : null].filter(Boolean);
     if (dettagli.length) farmacie.righe.push(riga(dettagli.join(' · '), 'clamp1'));
-    if (t.ora.length === 1 && f0.f) {
-      const tel = linkChiama(f0.f);
-      if (tel) farmacie.azioni.push(h('a', { class: 'menu-az', href: tel, 'aria-label': `Chiama ${nome}` }, 'Chiama'));
-    }
     farmacie.voce = `Farmacia di turno: ${t.ora.map((x) => x.f?.nome ?? x.nome).join(', ')}`;
   } else {
     farmacie.righe.push(h('strong', {}, 'Orari e farmacia di turno'));
