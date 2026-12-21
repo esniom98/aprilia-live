@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { rifiutiValidi, tipoDelGiorno, tipoUsuale, prossimiGiorni, avvisoFeste, riassuntoMenu, ultimoGiorno, giorniZona, prossimoPerTipo, titoloSettimana, lunediDi, oggiIso, dataEstesa, ZONE } from '../js/rifiuti.js';
+import { rifiutiValidi, tipoDelGiorno, tipoUsuale, prossimiGiorni, avvisoFeste, riassuntoMenu, ultimoGiorno, giorniZona, prossimoPerTipo, titoloGruppo, lunediDi, oggiIso, dataEstesa, ZONE } from '../js/rifiuti.js';
 
 const dati = JSON.parse(readFileSync(new URL('../../dati/rifiuti.json', import.meta.url), 'utf8')); // il file vero
 
@@ -51,9 +51,9 @@ test('date in italiano e giorno di oggi in ora italiana', () => {
 
 test('settimane: lunedì e titoli dei gruppi', () => {
   assert.equal(lunediDi('2026-12-27'), '2026-12-21', 'la domenica è l\'ultimo giorno della settimana');
-  assert.equal(titoloSettimana('2026-12-23', '2026-12-21'), 'Questa settimana');
-  assert.equal(titoloSettimana('2026-12-28', '2026-12-21'), 'Settimana prossima');
-  assert.equal(titoloSettimana('2027-01-04', '2026-12-21'), 'Dal 4 gennaio');
+  assert.equal(titoloGruppo('2026-12-23', '2026-12-27', true), 'Da oggi a domenica 27 dicembre');
+  assert.equal(titoloGruppo('2026-12-21', '2026-12-23', true), 'Da oggi al 23 dicembre');
+  assert.equal(titoloGruppo('2026-12-28', '2027-01-03', false), 'Dal 28 dicembre al 3 gennaio');
 });
 
 test('per rifiuto: la prossima volta di ognuno, in ordine', () => {

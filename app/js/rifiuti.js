@@ -120,10 +120,10 @@ export function ultimoGiorno(dati, zona) {
 /** Il lunedì della settimana di una data ('AAAA-MM-GG'). */
 export const lunediDi = (data) => piuGiorni(data, -((giornoSettimana(data) + 6) % 7));
 
-/** "Questa settimana", "Settimana prossima" o "Dal 4 gennaio": titolo del gruppo di giorni. */
-export function titoloSettimana(data, oggi) {
-  const diff = Math.round((Date.parse(`${lunediDi(data)}T12:00:00Z`) - Date.parse(`${lunediDi(oggi)}T12:00:00Z`)) / (7 * 86400_000));
-  return diff <= 0 ? 'Questa settimana' : diff === 1 ? 'Settimana prossima' : `Dal ${giornoEMese(lunediDi(data))}`;
+/** Titolo di un gruppo di giorni: il primo parte da oggi ("Da oggi a domenica 27 dicembre"), gli altri dicono le date ("Dal 28 dicembre al 3 gennaio"). Niente "questa settimana": se oggi è mercoledì confonde. */
+export function titoloGruppo(primo, ultimo, eIlPrimo) {
+  if (eIlPrimo) return `Da oggi ${giornoSettimana(ultimo) === 0 ? `a domenica ${giornoEMese(ultimo)}` : `al ${giornoEMese(ultimo)}`}`;
+  return primo === ultimo ? `Il ${giornoEMese(primo)}` : `Dal ${giornoEMese(primo)} al ${giornoEMese(ultimo)}`;
 }
 
 /** Per ogni rifiuto, la prossima volta che passa: [{ tipo, data, giorni }] in ordine di data. Cerca nei giorni noti del calendario; chi non compare non è in lista. */

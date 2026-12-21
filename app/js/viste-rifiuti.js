@@ -1,6 +1,6 @@
 // Schermata "Rifiuti": scelta della zona (la prima volta) e poi oggi, domani e i prossimi giorni. Si apre dalla scheda Rifiuti del menù.
 import { h, icona } from './dom.js';
-import { TIPI, NOMI, ZONE, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, prossimiGiorni, prossimoPerTipo, titoloSettimana, avvisoFeste, dataEstesa, nomeGiorno, nomeGiornoBreve, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi } from './rifiuti.js';
+import { TIPI, NOMI, ZONE, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, prossimiGiorni, prossimoPerTipo, titoloGruppo, lunediDi, avvisoFeste, dataEstesa, nomeGiorno, nomeGiornoBreve, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi } from './rifiuti.js';
 
 // Un simbolo per rifiuto, scelto per riconoscerlo a colpo d'occhio (e il nome è sempre scritto accanto: il colore da solo non basta).
 export const GLIFI = {
@@ -47,20 +47,17 @@ function grande(tipo, etichetta, data) {
     h('div', { 'aria-hidden': 'true' }, h('span', { class: 'rif-etichetta' }, `${etichetta}, ${nomeGiorno(data)} ${numeroGiorno(data)}`), h('strong', {}, niente ? `${etichetta === 'OGGI' ? 'Oggi' : 'Domani'} non c'è raccolta` : NOMI[tipo]), niente && h('span', { class: 'rif-niente-sotto' }, 'Non esporre nulla')));
 }
 
-/** I giorni divisi per settimana, ognuna col suo titolo. L'indice 0 della prima riga è sempre oggi. */
+/** I giorni divisi per settimana (da lunedì a domenica); il primo gruppo parte da oggi. Ogni gruppo ha il titolo con le date. */
 function gruppi(giorni, oggi, riga) {
+  const per = new Map();
+  giorni.forEach((g, i) => { const k = lunediDi(g.data); if (!per.has(k)) per.set(k, []); per.get(k).push([g, i]); });
   const out = [];
-  let titolo = null, lista = null;
-  giorni.forEach((g, i) => {
-    const t = titoloSettimana(g.data, oggi);
-    if (t !== titolo) {
-      titolo = t;
-      out.push(h('h3', { class: 'rif-settimana' }, t));
-      lista = h('ul', { class: 'rif-giorni scheda-oggi' });
-      out.push(lista);
-    }
-    lista.append(riga(g, i));
-  });
+  let primo = true;
+  for (const lista of per.values()) {
+    out.push(h('h3', { class: 'rif-settimana' }, titoloGruppo(lista[0][0].data, lista[lista.length - 1][0].data, primo)));
+    out.push(h('ul', { class: 'rif-giorni scheda-oggi' }, ...lista.map(([g, i]) => riga(g, i))));
+    primo = false;
+  }
   return out;
 }
 
