@@ -1,6 +1,48 @@
 {
  "articoli": [
   {
+   "id": "b0e455637c0f",
+   "titolo": "Aprilia, colpiti Banco Alimentare e Protezione Civile: l’appello solidale del Comitato Rete",
+   "sottotitolo": "Il Comitato Rete di Aprilia esprime solidarietà alle due organizzazioni di volontariato colpite e invita la cittadinanza a sostenere la raccolta fondi Il Comitato Rete di Aprilia…",
+   "link": "https://www.sferamagazine.it/aprilia/aprilia-colpiti-banco-alimentare-e-protezione-civile-lappello-solidale-del-comitato-rete/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/IMG_3108-300x255.jpeg",
+   "data": "2026-12-21T11:30:07.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "banco alimentare",
+    "comitato rete",
+    "furto",
+    "solidariet�",
+    "terzo settore"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, furto al Banco Alimentare e alla Protezione Civile:\"; indizi deboli: \"raccolta fondi\" nel sottotitolo (1 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "8c1b19d90c06",
+   "titolo": "MAXI DEPOSITO DI SIGARETTE CONTRAFFATTE: L’ULTIMO DEI CONTRABBANDIERI IN SILENZIO DAL GIUDICE",
+   "sottotitolo": "Interrogato l’ultimo dei 17 contrabbandieri arrestati lo scorso 10 dicembre ad Aprilia Si è avvalso della facoltà di non rispondere l’ultimo dei contrabbandieri arrestato insieme…",
+   "link": "https://latinatu.it/maxi-deposito-di-sigarette-contraffatte-lultimo-dei-contrabbandieri-in-silenzio-dal-giudice/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/11122026_074735_SEQUESTRO-TABACCHI10-1024x493-1.jpg",
+   "data": "2026-12-21T11:16:59.000Z",
+   "sezioniSito": [
+    "giudiziaria",
+    "#aprilia",
+    "#guardiadifinanza",
+    "#sequestro"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel sottotitolo (9 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "646d47726368",
    "titolo": "“Un posto chiamato Natale”: l’I.C. A. Gramsci in concerto ad Aprilia",
    "sottotitolo": "L’Indirizzo Musicale e i cori della primaria Marconi e della secondaria Gramsci sul palco per una serata di musica e atmosfera natalizia L’Istituto Comprensivo A. Gramsci invita…",
