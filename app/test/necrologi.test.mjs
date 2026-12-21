@@ -46,3 +46,17 @@ test('ordine per decesso: un solo elenco, il più recente per primo', async () =
   const { annunciPerDecesso } = await import('../js/necrologi.js');
   assert.deepEqual(annunciPerDecesso(dati, '2026-12-21').map((a) => a.id), ['a', 'b', 'c', 'f']);
 });
+
+test('le esequie restano prossime fino a 2 ore dopo l\'ora scritta, poi passano tra quelle già svolte', async () => {
+  const { esequieFinite } = await import('../js/necrologi.js');
+  const f = { data: '2026-12-21', ora: '10:30' };
+  assert.equal(esequieFinite(f, '2026-12-21', 10 * 60), false);
+  assert.equal(esequieFinite(f, '2026-12-21', 12 * 60 + 30), false, 'a 2 ore esatte è ancora in prima posizione');
+  assert.equal(esequieFinite(f, '2026-12-21', 12 * 60 + 31), true);
+  assert.equal(esequieFinite(f, '2026-12-21', null), false, 'senza ora conta solo il giorno');
+  assert.equal(esequieFinite({ data: '2026-12-22', ora: '09:00' }, '2026-12-21', 23 * 60), false);
+  assert.equal(esequieFinite({ data: '2026-12-20', ora: '23:00' }, '2026-12-21', 0), true);
+  const r = annunciDi(dati, '2026-12-21', 17 * 60 + 1); // Anna: esequie di oggi alle 15:00, finite alle 17:01
+  assert.deepEqual(r.prossime.map((a) => a.id), ['a']);
+  assert.ok(r.altri.some((a) => a.id === 'b'));
+});

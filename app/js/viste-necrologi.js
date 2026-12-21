@@ -1,7 +1,8 @@
 // Schermata "Necrologi": prossime esequie e annunci recenti, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
 import { h, icona } from './dom.js';
 import { lente } from './viste-farmacie.js';
-import { annunciDi, annunciPerDecesso, necrologiValidi, testoEsequie, rigaDecesso, quandoEsequie, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
+import { adessoAprilia } from './farmacie.js';
+import { annunciDi, annunciPerDecesso, esequieFinite, necrologiValidi, testoEsequie, rigaDecesso, quandoEsequie, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { oggiIso } from './rifiuti.js';
 
 // Una candela accesa: sobria, adatta all'argomento
@@ -20,8 +21,8 @@ const linkFuner24 = (ctx) => h('button', { type: 'button', class: 'rif-link nec-
   h('span', { class: 'rif-link-testi' }, h('strong', {}, 'Annunci su Funer24'), h('small', {}, 'Altri annunci di Aprilia, apre il sito')),
   h('span', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗'));
 
-function scheda(ctx, a, oggi) {
-  const f = a.funerale && a.funerale.data >= oggi ? a.funerale : null;
+function scheda(ctx, a, oggi, minuti) {
+  const f = a.funerale && !esequieFinite(a.funerale, oggi, minuti) ? a.funerale : null;
   return h('article', { class: 'nec-scheda', 'aria-label': `${a.nome}. ${rigaDecesso(a)}.${f ? ` Esequie: ${quandoEsequie(f.data, oggi).toLowerCase()} alle ${f.ora}${f.luogo ? `, ${f.luogo}` : ''}.` : ''}` },
     h('div', { class: 'nec-riga' },
       h('h3', {}, a.nome),
@@ -38,8 +39,9 @@ const semplice = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f
 export function vistaNecrologi(ctx) {
   testaNecrologi(ctx);
   const oggi = oggiIso();
+  const minuti = adessoAprilia().minuti;
   const nota = h('p', { class: 'nota' }, `Annunci pubblicati dalle agenzie funebri su Aprilia News. Qui restano ${GIORNI_TENUTI} giorni. L'app non copia testi né foto: per ogni annuncio si apre la pagina originale.`);
-  const { prossime, altri } = annunciDi(ctx.necrologi, oggi);
+  const { prossime, altri } = annunciDi(ctx.necrologi, oggi, minuti);
   if (!necrologiValidi(ctx.necrologi) || (!prossime.length && !altri.length)) {
     return [h('p', { class: 'vuoto' }, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.'), linkFonte(ctx), linkFuner24(ctx), nota];
   }
@@ -63,8 +65,8 @@ export function vistaNecrologi(ctx) {
     const taglia = (l) => { const p = l.slice(0, spazio); spazio -= p.length; return p; };
     const nascosti = [];
     const pezzi = [];
-    const blocco = (titolo, l) => { if (!l.length) return; const p = taglia(l); nascosti.push(l.length - p.length); if (p.length) pezzi.push(h('h2', { class: 'rif-sezione' }, titolo), ...p.map((a) => scheda(ctx, a, oggi))); };
-    if (perDecesso) blocco('Dal decesso più recente', annunciPerDecesso(ctx.necrologi, oggi).filter(dentro));
+    const blocco = (titolo, l) => { if (!l.length) return; const p = taglia(l); nascosti.push(l.length - p.length); if (p.length) pezzi.push(h('h2', { class: 'rif-sezione' }, titolo), ...p.map((a) => scheda(ctx, a, oggi, minuti))); };
+    if (perDecesso) blocco('Dal decesso più recente', annunciPerDecesso(ctx.necrologi, oggi, minuti).filter(dentro));
     else {
       const p = prossime.filter(dentro), r = altri.filter(dentro);
       blocco('Prossime esequie', p);

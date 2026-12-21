@@ -264,6 +264,8 @@ async function caricaRifiuti() {
   } catch { /* senza rete restano gli ultimi giorni visti: il calendario vale finché copre la data */ }
 }
 
+const stoScrivendo = () => document.activeElement?.tagName === 'INPUT'; // non si ridisegna mentre si scrive nella ricerca
+
 // Annunci dei necrologi (dati/necrologi.json). Un file non valido si ignora; gli annunci oltre i 30 giorni li nasconde la vista.
 async function caricaNecrologi() {
   try {
@@ -272,7 +274,7 @@ async function caricaNecrologi() {
     if (ctx.necrologi && Date.parse(dati.aggiornato) < Date.parse(ctx.necrologi.aggiornato)) return;
     ctx.necrologi = dati;
     cacheNecrologi.scrivi(dati);
-    if (['menu', 'necrologi'].includes(ctx.vista)) disegna();
+    if (['menu', 'necrologi'].includes(ctx.vista) && !stoScrivendo()) disegna();
   } catch { /* senza rete restano gli ultimi annunci visti */ }
 }
 
@@ -338,7 +340,7 @@ const copieComplete = !!(ctx.dati.storie.length && ctx.meteo && ctx.rifiuti && c
 setTimeout(chiudiAvvio, copieComplete ? 1500 : 3000); // con le ultime copie sul telefono basta poco (si vede già un menù pieno); la prima volta fino a 3 secondi
 controllaAggiornamento($('aggiornamento'));
 let giornoVisto = oggiIso();
-setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); if (oggiIso() !== giornoVisto) { giornoVisto = oggiIso(); if (['menu', 'rifiuti', 'necrologi'].includes(ctx.vista)) disegna(); } } }, MINUTI_RICONTROLLO * 60000);
+setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaNecrologi(); if (oggiIso() !== giornoVisto) { giornoVisto = oggiIso(); if (['menu', 'rifiuti', 'necrologi'].includes(ctx.vista)) disegna(); } else if (['menu', 'necrologi'].includes(ctx.vista) && !stoScrivendo()) disegna(); /* le esequie passano da sole tra quelle già svolte */ } }, MINUTI_RICONTROLLO * 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaRifiuti(); caricaNecrologi(); controllaAggiornamento($('aggiornamento')); if (['menu', 'rifiuti', 'necrologi'].includes(ctx.vista)) disegna(); } }); // riaprendo l'app il menù si ridisegna con la data e i giorni di oggi
 
 // Indietro del telefono nella pagina Farmacie con la ricerca attiva: la azzera e mostra di nuovo tutte le farmacie

@@ -1,8 +1,10 @@
 // Necrologi: logica pura. Dati da dati/necrologi.json (li scrive il raccoglitore leggendo Aprilia News).
 // Argomento delicato: solo nome, età, decesso, esequie e il link all'annuncio originale. Niente foto, niente testi copiati.
 import { oggiIso, piuGiorni, dataEstesa, giornoEMese } from './rifiuti.js';
+import { adessoAprilia } from './farmacie.js';
 
 export const GIORNI_TENUTI = 30;
+export const MINUTI_ESEQUIE = 120; // le esequie restano "prossime" fino a 2 ore dopo l'ora scritta, poi passano tra quelle già svolte
 export const PAGINA_ANNUNCI = 'https://www.aprilianews.it/servizi/necrologi/';
 export const PAGINA_FUNER24 = 'https://www.funer24.com/necrologi/aprilia/';
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
@@ -14,20 +16,29 @@ const annuncioValido = (a) => !!a && typeof a.nome === 'string' && a.nome.trim()
 
 export const necrologiValidi = (dati) => Array.isArray(dati?.annunci) && typeof dati.aggiornato === 'string';
 
+/** Le esequie sono già finite? Giorno passato, oppure oggi ma più di 2 ore dopo l'ora scritta (minuti = minuti trascorsi da mezzanotte, ora italiana; senza, conta solo il giorno). */
+export function esequieFinite(f, oggi = oggiIso(), minuti = null) {
+  if (!f) return true;
+  if (f.data !== oggi) return f.data < oggi;
+  if (minuti == null) return false;
+  const [h, m] = f.ora.split(':').map(Number);
+  return minuti > h * 60 + m + MINUTI_ESEQUIE;
+}
+
 /** Annunci con decesso negli ultimi 30 giorni, divisi in: prossime esequie (da oggi in poi, la più vicina per prima) e altri (decesso più recente per primo). */
-export function annunciDi(dati, oggi = oggiIso()) {
+export function annunciDi(dati, oggi = oggiIso(), minuti = null) {
   if (!necrologiValidi(dati)) return { prossime: [], altri: [] };
   const limite = piuGiorni(oggi, -GIORNI_TENUTI);
   const buoni = dati.annunci.filter(annuncioValido).filter((a) => a.decesso.data >= limite && a.decesso.data <= oggi);
-  const ha = (a) => a.funerale && a.funerale.data >= oggi;
+  const ha = (a) => a.funerale && !esequieFinite(a.funerale, oggi, minuti);
   const prossime = buoni.filter(ha).sort((x, y) => `${x.funerale.data}${x.funerale.ora}`.localeCompare(`${y.funerale.data}${y.funerale.ora}`) || x.nome.localeCompare(y.nome));
   const altri = buoni.filter((a) => !ha(a)).sort((x, y) => y.decesso.data.localeCompare(x.decesso.data) || x.nome.localeCompare(y.nome));
   return { prossime, altri };
 }
 
 /** Tutti gli annunci recenti in un solo elenco, decesso più recente per primo. */
-export function annunciPerDecesso(dati, oggi = oggiIso()) {
-  const { prossime, altri } = annunciDi(dati, oggi);
+export function annunciPerDecesso(dati, oggi = oggiIso(), minuti = null) {
+  const { prossime, altri } = annunciDi(dati, oggi, minuti);
   return [...prossime, ...altri].sort((x, y) => y.decesso.data.localeCompare(x.decesso.data) || x.nome.localeCompare(y.nome));
 }
 
@@ -53,7 +64,7 @@ export function rigaDecesso(a) {
 }
 
 /** Per il menù: quante esequie ci sono oggi e quante nei prossimi giorni. */
-export function riassuntoNecrologi(dati, oggi = oggiIso()) {
-  const { prossime, altri } = annunciDi(dati, oggi);
+export function riassuntoNecrologi(dati, oggi = oggiIso(), minuti = null) {
+  const { prossime, altri } = annunciDi(dati, oggi, minuti);
   return { oggi: prossime.filter((a) => a.funerale.data === oggi).length, prossime: prossime.length, totale: prossime.length + altri.length };
 }

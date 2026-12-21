@@ -2,7 +2,7 @@
 // Meglio niente che un dato sbagliato: un dettaglio compare solo se ha dati veri e recenti; senza dati la scheda resta, con una frase semplice.
 import { h, icona } from './dom.js';
 import { descrizioneMeteo, meteoValido, frasePerLettore } from './meteo.js';
-import { turniAdesso, linkChiama, orarioTurno } from './farmacie.js';
+import { turniAdesso, linkChiama, orarioTurno, adessoAprilia } from './farmacie.js';
 import { croceFarmacia } from './viste-farmacie.js';
 import { rifiutiValidi, oggiIso, piuGiorni, tipoDelGiorno, NOMI, dataEstesa } from './rifiuti.js';
 import { BIDONE, tessera } from './viste-rifiuti.js';
@@ -109,7 +109,7 @@ export function schedeMenu(ctx, quando = new Date()) {
 
   // Necrologi: solo quante esequie ci sono (niente nomi nel menù); senza dati, un invito semplice
   const necrologi = { id: 'necrologi', nome: 'Necrologi', vista: 'necrologi', righe: [], azioni: [] };
-  const r = necrologiValidi(ctx.necrologi) ? riassuntoNecrologi(ctx.necrologi, oggi) : null;
+  const r = necrologiValidi(ctx.necrologi) ? riassuntoNecrologi(ctx.necrologi, oggi, adessoAprilia(quando).minuti) : null;
   if (r && r.totale > 0) {
     const frase = r.oggi > 0 ? (r.oggi === 1 ? '1 esequie oggi' : `${r.oggi} esequie oggi`) : r.prossime > 0 ? (r.prossime === 1 ? '1 esequie nei prossimi giorni' : `${r.prossime} esequie nei prossimi giorni`) : 'Annunci degli ultimi giorni';
     necrologi.righe.push(h('strong', {}, frase));

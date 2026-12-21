@@ -78,3 +78,35 @@ test('tiene gli annunci già salvati ancora validi e non insiste se la pagina 2 
   assert.deepEqual(r.annunci.map((a) => a.id), ['mario-rossi-prova', 'gia-salvato', 'anna-bianchi-prova']);
   assert.equal(chiamate.filter((u) => u.includes('/page/')).length, 1, 'una sola pagina 2, poi si ferma');
 });
+
+const archivio = readFileSync(new URL('./fixture/necrologi-archivio.html', import.meta.url), 'utf8');
+const completo = readFileSync(new URL('./fixture/necrologi-dettaglio-completo.html', import.meta.url), 'utf8');
+
+test('legge nomi e link dall\'archivio e i dati dalla pagina di un annuncio', async () => {
+  const { leggiArchivio, leggiDettaglio } = await import('../src/necrologi.mjs');
+  assert.deepEqual(leggiArchivio(archivio).map((v) => v.id), ['luigi-nuovo-prova', 'antico-prova']);
+  const a = leggiDettaglio(completo, { id: 'luigi-nuovo-prova', link: 'https://www.aprilianews.it/servizi/necrologi/luigi-nuovo-prova/' });
+  assert.deepEqual([a.nome, a.eta, a.decesso, a.funerale], ['Luigi Nuovo (Prova)', 77, { data: '2026-12-12', luogo: 'Aprilia (LT)' }, null]);
+  assert.equal(leggiDettaglio('<html>boh</html>', { id: 'x', link: 'y' }), null);
+});
+
+test('archivio: aggiunge gli annunci recenti, ricorda i vecchi come scartati, limita le richieste', async () => {
+  const chiamate = [];
+  const vecchio = completo.replace('Luigi Nuovo (Prova)', 'Antico Prova').replace('12/12/2026', '01/03/2025');
+  const fetchFn = async (url) => {
+    chiamate.push(url);
+    const corpo = url.endsWith('robots.txt') ? '' : url.endsWith('necrologi-archivio/') ? archivio : url.includes('archivio/page/') ? '<html></html>'
+      : url.endsWith('/luigi-nuovo-prova/') ? completo : url.endsWith('/antico-prova/') ? vecchio : url.includes('/page/') ? elenco : url.endsWith('/necrologi/') ? elenco : dettaglio;
+    return { ok: true, status: 200, text: async () => corpo };
+  };
+  const r = await costruisciNecrologi({ oggi: '2026-12-21', fetchFn, attesa: 0 });
+  assert.ok(r.annunci.some((a) => a.id === 'luigi-nuovo-prova' && a.eta === 77));
+  assert.deepEqual(r.scartati, ['antico-prova']);
+  const prima = chiamate.length;
+  chiamate.length = 0;
+  await costruisciNecrologi({ oggi: '2026-12-21', fetchFn, attesa: 0, attuale: r });
+  assert.ok(!chiamate.some((u) => u.includes('antico-prova') || u.includes('luigi-nuovo-prova')), 'già letti o scartati: non si rileggono');
+  assert.ok(prima > 0);
+  const molti = await costruisciNecrologi({ oggi: '2026-12-21', fetchFn, attesa: 0, maxNuovi: 0 });
+  assert.ok(!molti.annunci.some((a) => a.id === 'luigi-nuovo-prova'), 'con maxNuovi 0 non legge nuove pagine');
+});
