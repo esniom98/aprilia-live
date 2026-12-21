@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "bd33a5ece94a",
+   "titolo": "Scacchi e comunità: successo ad Aprilia Nord per i Tornei di Natale e il Memorial “Elio Troia”",
+   "sottotitolo": "​Sabato 19 dicembre l’Officina degli Scacchi di Aprilia ha animato la sede di quartiere tra giovani promesse, sfide appassionanti e memoria condivisa",
+   "link": "https://www.studio93.it/scacchi-e-comunita-successo-ad-aprilia-nord-per-i-tornei-di-natale-e-il-memorial-elio-troia",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/FdMRP4uuMphsxOZQ4b5V5Dgo3W0aoCQTLPcthQtw.jpg",
+   "data": "2026-12-21T13:25:00.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"natale\" nel titolo, \"memoria\" nel titolo, \"memoria\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "e40c33c6550d",
    "titolo": "Candlelight, successo per la XXV edizione dei Liberi Cantores",
    "sottotitolo": "Successo per la XXV edizione di Candlelight ad Aprilia: i Liberi Cantores riuniscono cori, compagnie teatrali, tradizioni e scuola in una grande serata di musica e condivisione…",
@@ -38,7 +56,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Aprilia - Furto al Banco Alimentare e alla Cb Rondine: \"Gest\"; indizi deboli: \"furto\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "3eb1043df3b6",
