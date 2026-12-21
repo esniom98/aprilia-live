@@ -1,6 +1,46 @@
 {
  "articoli": [
   {
+   "id": "e40c33c6550d",
+   "titolo": "Candlelight, successo per la XXV edizione dei Liberi Cantores",
+   "sottotitolo": "Successo per la XXV edizione di Candlelight ad Aprilia: i Liberi Cantores riuniscono cori, compagnie teatrali, tradizioni e scuola in una grande serata di musica e condivisione…",
+   "link": "https://www.sferamagazine.it/aprilia/candlelight-successo-per-la-xxv-edizione-dei-liberi-cantores/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/958103788_18041473736888284_8321318925621622039_n-150x150.jpg",
+   "data": "2026-12-21T13:00:41.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "candlelight",
+    "coro",
+    "cuore comico",
+    "evento",
+    "liberi cantores",
+    "natale"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"scuola\" nel sottotitolo, \"musica\" nel sottotitolo, \"serata\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "a807f34927f6",
+   "titolo": "Furto al Banco Alimentare di Aprilia, l’assessore regionale Maselli: «Gesto vile e codardo»",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxONUVsM2k2cUkzZkhld0lubEowMUlKRnpPTUxkNWpzLTU3bTZQSEtJcEowQThJbzhpZW5lamVSUUZ3d1hLbUFicTU1ckZ0UTRmdW81YURHVjFVUVFXa3NKSFlaOF9ESWY3RVg2WHV0UzQ1SE8zQmpRYTZYZ2VmMjRMS1FoTmtBWFlBc2JRNzVleFBLWVVyUjB0VkExUnJjM1FpNWdObXJhSnhnMzdtYmtpZHRXdFFBU3p2RkFGUFVVRVB6TXY4VWVVaExXUG9BNVBFcXN1MUdOTklKZw?oc=5",
+   "immagine": null,
+   "data": "2026-12-21T13:00:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia - Furto al Banco Alimentare e alla Cb Rondine: \"Gest\"; indizi deboli: \"furto\" nel titolo (6 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "3eb1043df3b6",
    "titolo": "SPAZIO alla Musica”, rassegna di Musica classica e Opera",
    "sottotitolo": "Aprilia – Il 10 gennaio 2027 darà ufficialmente avvio a “SPAZIO alla Musica”, rassegna di Musica ...",
@@ -15,7 +55,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"rassegna\" nel titolo, \"musica\" nel titolo, \"rassegna\" nel sottotitolo, \"musica\" nel sottotitolo (24 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "0d31a7aba918",
