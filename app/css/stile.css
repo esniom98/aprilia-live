@@ -130,9 +130,38 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .pulsante { min-height: 48px; border-radius: 14px; border: 0; background: var(--accento); color: var(--su-accento); font-weight: 800; font-size: calc(16px * var(--scala-testo)); padding: 0 18px; }
 .pulsante.secondario { background: var(--sfondo); color: var(--testo); }
 
-.barra { display: flex; justify-content: space-around; background: var(--scheda); padding: 6px 0 calc(8px + env(safe-area-inset-bottom)); flex: none; }
-.barra button { background: none; border: 0; min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: calc(11px * var(--scala-testo)); font-weight: 700; color: var(--secondario); }
-.barra button.attiva { color: var(--attivo); }
+.barra { position: relative; z-index: 6; /* sopra la pagina: tirando giù per aggiornare, il contenuto scivola sotto la barra e non sopra */ display: flex; justify-content: space-around; gap: 2px; background: var(--scheda); border-top: 1px solid var(--linea); padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); flex: none; }
+.barra button { flex: 1 1 0; min-width: 0; min-height: 52px; background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: calc(12px * min(var(--scala-testo), 1.25)); font-weight: 600; color: var(--secondario); }
+.barra .pastiglia { width: 58px; max-width: 100%; height: calc(32px * min(var(--scala-testo), 1.2)); border-radius: 16px; display: grid; place-items: center; }
+.barra svg { width: calc(24px * min(var(--scala-testo), 1.2)); height: calc(24px * min(var(--scala-testo), 1.2)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.barra .scritta { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra button.attiva { color: var(--testo); font-weight: 800; }
+.barra button.attiva .pastiglia { background: color-mix(in srgb, var(--col) 26%, transparent); color: var(--col); }
+:root[data-contrasto-alto] .barra button.attiva .pastiglia { background: var(--col); color: var(--sfondo); }
+/* foglio "Altro": tutte le sezioni, Cerca, Salvate, Impostazioni */
+.altro-velo { position: absolute; left: 0; right: 0; top: 0; bottom: var(--hbarra, 64px); background: rgba(4, 9, 20, .6); display: flex; align-items: flex-end; z-index: 7; }
+.altro-foglio { width: 100%; max-height: 100%; overflow-y: auto; background: var(--sfondo); border-radius: 22px 22px 0 0; padding: 8px 16px 14px; animation: sale .2s ease-out; box-shadow: 0 -8px 30px rgba(0, 0, 0, .35); }
+.altro-maniglia { width: 40px; height: 5px; border-radius: 3px; background: var(--linea); margin: 2px auto 10px; }
+.altro-foglio h3 { margin: 14px 2px 8px; font-size: calc(13px * var(--scala-testo)); letter-spacing: 1px; text-transform: uppercase; color: var(--secondario); }
+.altro-112 { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--rosso); background: color-mix(in srgb, var(--rosso) 14%, transparent); color: var(--testo); text-decoration: none; }
+.altro-112 strong { font-size: calc(26px * var(--scala-testo)); color: var(--rosso); font-weight: 800; }
+.altro-112 span { font-size: calc(13px * var(--scala-testo)); line-height: 1.25; color: var(--secondario); }
+.altro-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+:root[data-testo="molto-grande"] .altro-griglia { grid-template-columns: repeat(2, 1fr); }
+.altro-tessera { background: var(--scheda); border-radius: 16px; border: 2px solid transparent; padding: 12px 6px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: calc(13px * var(--scala-testo)); font-weight: 700; color: var(--testo); text-align: center; line-height: 1.15; min-height: 88px; }
+.altro-tessera.attiva { border-color: var(--col); }
+.altro-tessera .simbolo { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--col); color: var(--sfondo); }
+.altro-tessera svg, .altro-riga svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.altro-righe { margin-top: 12px; background: var(--scheda); border-radius: 16px; overflow: hidden; }
+.altro-riga { width: 100%; display: flex; align-items: center; gap: 12px; padding: 0 14px; min-height: calc(50px * min(var(--scala-testo), 1.2)); border: 0; border-top: 1px solid var(--linea); background: none; font-size: calc(15px * var(--scala-testo)); font-weight: 600; color: var(--testo); text-align: left; }
+.altro-riga:first-child { border-top: 0; }
+.altro-riga svg { color: var(--secondario); flex: none; }
+.altro-riga small { margin-left: auto; color: var(--secondario); font-size: calc(12px * var(--scala-testo)); font-weight: 500; }
+/* tasti in alto a destra (lente e segnalibro nelle Notizie, Impostazioni nel menù) */
+.testa-tasti { flex: none; display: flex; gap: 4px; margin-left: 6px; }
+.testa-tasti[hidden] { display: none; }
+.testa-tasto { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--scheda); color: var(--testo); display: grid; place-items: center; padding: 0; }
+.testa-tasto svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .velo { position: fixed; inset: 0; background: rgba(4, 9, 20, .72); display: grid; place-items: center; padding: 22px; z-index: 10; }
 .velo[hidden] { display: none; }
@@ -204,8 +233,9 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-testo="molto-grande"] .miniatura { width: 76px; height: 76px; }
 /* Tasti più grandi: area da toccare di 56 punti e icone più grandi */
 :root[data-tasti-grandi] { --tocco: 56px; }
-:root[data-tasti-grandi] .stella svg, :root[data-tasti-grandi] .condividi svg, :root[data-tasti-grandi] .barra svg { width: 27px; height: 27px; }
-:root[data-tasti-grandi] .barra button { min-height: 60px; min-width: 72px; }
+:root[data-tasti-grandi] .stella svg, :root[data-tasti-grandi] .condividi svg { width: 27px; height: 27px; }
+:root[data-tasti-grandi] .barra button { min-height: 62px; }
+:root[data-tasti-grandi] .testa-tasto { width: 50px; height: 50px; }
 :root[data-tasti-grandi] .scheda-btn { min-height: 50px; padding: 0 18px; }
 :root[data-tasti-grandi] .segmenti button { min-height: 50px; }
 :root[data-tasti-grandi] .pillola { min-height: 50px; padding: 0 16px; }

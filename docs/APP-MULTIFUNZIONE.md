@@ -20,9 +20,9 @@
 8. Testo grande, tasti grandi, contrasto alto e lettore di schermo valgono anche nel menù (frasi complete: "Farmacie. Di turno oggi: Farmacia Asole").
 9. Versione dell'app: **0.2.0** (cambio grande). Nessun cambio al raccoglitore delle notizie.
 
-## 1 bis. Barra in basso e menù: proposta (21/12, richiesta di Simone)
+## 1 bis. Barra in basso e menù (21/12, richiesta di Simone): scelta la bozza A, costruita nella 0.9.0
 
-Richiesta di Simone: "migliorare il menù in basso (quello della navigazione) mentre si è nelle varie schede, compreso il menù dell'app: attualmente non è molto funzionale". **Solo proposta, l'app non cambia finché Simone non sceglie.** Schermate in `app-prove/barra-navigazione/` (scuro, chiaro, testo molto grande; `confronto.png` mette la pagina Farmacie di oggi accanto alle 3 bozze).
+Richiesta di Simone: "migliorare il menù in basso (quello della navigazione) mentre si è nelle varie schede, compreso il menù dell'app: attualmente non è molto funzionale". **Simone sceglie la bozza A e chiede di non far sovrapporre la pagina alla barra mentre si tira giù per aggiornare (versione 0.9.0).** Schermate in `app-prove/barra-navigazione/` (scuro, chiaro, testo molto grande; `confronto.png` mette la pagina Farmacie di oggi accanto alle 3 bozze).
 
 **Com'è oggi (`app-prove/barra-navigazione/com-e-ora/`).** La barra ha 4 tasti, Home, Cerca, Salvate, Impostazioni, uguali in tutte le pagine (`index.html`, `.barra`; accensione in `main.js`).
 1. **Cerca e Salvate valgono solo per le notizie**: da Farmacie, Rifiuti o Numeri utili il tasto Cerca porta a "Cerca nelle notizie", e ogni sezione ha già la sua casella di ricerca in alto. Due tasti su quattro non servono a chi non è nelle notizie.
@@ -203,3 +203,5 @@ Il nome **Aprilia Live** va bene anche per un'app di servizi. Si toglie solo "Ne
 5. Necrologi: partire con il solo link o aspettare l'accordo con le agenzie.
 6. Numeri utili: quale bozza (A, B, C o D, consiglio A) e se tenere la card nel menù con i tasti 112 e Guardia medica (3.4).
 7. Barra in basso: quale bozza (A, B o C, consiglio A) e, con A, quali tre sezioni fisse nella barra (1 bis).
+
+**Costruito nella 0.9.0 (21/12).** Logica in `app/js/barra.js` (provata in `test/barra.test.mjs`: tasti, tasto acceso, scelte), pagine in `app/js/viste-barra.js` (barra, foglio Altro con il **112** in alto, tasti lente/segnalibro nelle Notizie e Impostazioni nel menù), scelta dei tre tasti in Impostazioni > Barra in basso (`barra` in `memoria.js`, di base Notizie, Meteo, Rifiuti). Il tasto Indietro chiude prima il foglio Altro. **Correzione richiesta da Simone:** tirando giù per aggiornare (o scorrendo tra le categorie) la pagina ora scivola *sotto* la barra, che resta ferma (`.barra` con `z-index` sopra la pagina). Schermate in `app-prove/barra-navigazione/versione-0.9.0/`. Ricerca unica in tutta l'app (idea della bozza B) e Cerca/Salvate: ancora da fare in un secondo passo.

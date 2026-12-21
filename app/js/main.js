@@ -14,6 +14,7 @@ import { vistaMenu } from './viste-menu.js';
 import { vistaRifiuti } from './viste-rifiuti.js';
 import { vistaNecrologi } from './viste-necrologi.js';
 import { necrologiValidi } from './necrologi.js';
+import { disegnaBarra, chiudiAltro, tastiTesta } from './viste-barra.js';
 import { vistaNumeri } from './viste-numeri.js';
 import { numeriValidi } from './numeri.js';
 import { rifiutiValidi, oggiIso } from './rifiuti.js';
@@ -58,7 +59,7 @@ const ctx = {
   },
   ridisegna: () => disegna(),
   avviso: (testo) => mostraAvviso(testo),
-  vai: (vista) => (vista === 'home' ? vaiAllaHomeTop() : vai(vista)),
+  vai: (vista) => (vista === 'home' ? vaiAllaHomeTop() : vista === 'menu' ? vaiAlMenu() : vai(vista)),
   vaiAlleNotizie: () => vaiAllaHomeTop(),
   caricaFarmacie: () => caricaFarmacie(),
   testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; }, // titolo delle pagine (Farmacie, Meteo, Rifiuti) e data del menù stanno in alto, accanto ad Aprilia LIVE
@@ -181,16 +182,16 @@ function disegna(pezzi) {
   disegnaUltimaOra();
   aggiornaStato();
   // la freccia ‹ torna al menù: c'è in tutte le sezioni (non nel menù e non nelle pagine della barra in basso)
-  $('indietro-farmacie').hidden = !SEZIONI.includes(ctx.vista);
-  document.querySelectorAll('.barra button').forEach((b) => {
-    const attiva = b.dataset.vista === 'menu' ? ctx.vista === 'menu' || SEZIONI.includes(ctx.vista) : b.dataset.vista === ctx.vista; // il tasto Home è acceso nel menù e in tutte le sezioni
-    b.classList.toggle('attiva', attiva);
-    if (attiva) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); // il lettore di schermo dice dove si è
-  });
+  $('indietro-farmacie').hidden = !SEZIONI.includes(ctx.vista) && !['cerca', 'salvate', 'impostazioni'].includes(ctx.vista);
+  const tastiAlto = tastiTesta(ctx); // lente e segnalibro nelle Notizie, Impostazioni nel menù
+  $('testa-tasti').replaceChildren(...tastiAlto);
+  $('testa-tasti').hidden = !tastiAlto.length;
+  disegnaBarra(ctx); // la barra in basso: il tasto acceso dice dove si è
 }
 
 function vai(vista) {
   chiudiFoglio();
+  chiudiAltro();
   if (vista === 'farmacie') { if (!ctx.farmacie) { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; } caricaFarmacie(); }
   if (vista === 'rifiuti') caricaRifiuti();
   if (vista === 'necrologi') caricaNecrologi();
@@ -320,7 +321,6 @@ function vaiAllaHomeTop() {
 }
 // Il tasto Home in basso, il titolo "Aprilia Live" e la freccia ‹ riportano al menù da qualsiasi schermata.
 function vaiAlMenu() { ctx.ricerca = ''; vai('menu'); }
-document.querySelectorAll('.barra button').forEach((b) => b.addEventListener('click', () => (b.dataset.vista === 'menu' ? vaiAlMenu() : vai(b.dataset.vista))));
 $('logo').addEventListener('click', vaiAlMenu);
 $('indietro-farmacie').addEventListener('click', vaiAlMenu);
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applicaTema);
@@ -376,7 +376,7 @@ function chiudiSceltaZona() {
   return true;
 }
 attivaIndietro({
-  chiudiSovrapposto: () => chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
+  chiudiSovrapposto: () => chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
   siTrovaInTop: () => ctx.vista === 'menu' && contenuto.scrollTop < 40, // dal menù Indietro esce dall'app; da ogni altra schermata torna al menù
   vaiInTop: () => { ctx.ricerca = ''; if (ctx.vista === 'home' && ctx.categoria !== 'top') { ctx.categoria = 'top'; vai('home'); $('schede').scrollLeft = 0; } else vai('menu'); },
   bloccato: () => !$('aggiornamento').hidden,

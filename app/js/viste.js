@@ -5,6 +5,8 @@ import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv
 import { VERSIONE_APP } from './config.js';
 import { riscaricaApp } from './aggiornamento.js';
 import { STILI, trovaStile } from './stili.js';
+import { sceltaBarra } from './viste-barra.js';
+import { alternaScelta } from './barra.js';
 import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso } from './installa.js';
 
 // Pannello dal basso con tutte le fonti che parlano della stessa notizia.
@@ -218,6 +220,11 @@ export function vistaImpostazioni(ctx) {
         h('div', { class: 'segmenti larghi', role: 'group', 'aria-labelledby': 'etichetta-testo' }, sceltaTesto('normale', 'Normale'), sceltaTesto('grande', 'Grande'), sceltaTesto('molto-grande', 'Molto grande'))),
       interruttore('contrastoAlto', 'Contrasto alto', 'Colori più netti, testo più facile da leggere'),
       interruttore('tastiGrandi', 'Tasti più grandi', 'Più facili da toccare')
+    ),
+    h('section', { class: 'gruppo' },
+      h('h3', {}, 'Barra in basso'),
+      h('p', { class: 'nota' }, 'Scegli le tre sezioni che vuoi sempre a un tocco. Le altre le trovi in "Altro".'),
+      h('div', { class: 'pillole' }, sceltaBarra(ctx, alternaScelta))
     ),
     h('section', { class: 'gruppo' },
       h('h3', {}, "All'apertura"),
