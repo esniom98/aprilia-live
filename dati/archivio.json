@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "b174ce021eaf",
+   "titolo": "Aprilia, corrente staccata ma Nicolas respira grazie a un macchinario: i volontari salvano il piccolo di 8 anni",
+   "sottotitolo": "A raccontare l’accaduto sono i genitori, Federica e Giuseppe, attraverso una lettera aperta in cui denunciano le difficoltà legate alla mancata assistenza da parte del gestore…",
+   "link": "https://www.studio93.it/aprilia-corrente-staccata-ma-nicolas-respira-grazie-a-un-macchinario-i-volontari-salvano-il-piccolo-di-8-anni",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/0Qv8lTfdnP1GOVkjUqesOPtk9ieLC2BNWt9gSdP4.webp",
+   "data": "2026-12-21T09:56:20.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"denunc\" nel sottotitolo (1 punti, nessuna parola forte)",
+   "immagineVerificata": true
+  },
+  {
    "id": "e420d27e9739",
    "titolo": "Aprilia - Furto al Banco Alimentare e alla Cb Rondine: \"Gesto vile\"",
    "sottotitolo": "Furti e danni al Banco Alimentare di Aprilia e alle Cb Rondine. La politica locale si indigna. I primi ad intervenire sono Marietta Tidei e Vincenzo Giovannini di Italia Viva. Poi…",
