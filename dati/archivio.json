@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "7570a7cd093b",
+   "titolo": "Aprilia - Le Mamasharks conquistano il torneo natalizio di Catch’n serve ball",
+   "sottotitolo": "Ospite d'eccezione di questa edizione è stata la fortissima formazione polacca OSA ŁOMIANKI, società proveniente dall'area di Varsavia",
+   "link": "https://www.studio93.it/aprilia-le-mamasharks-conquistano-il-torneo-natalizio-di-catchn-serve-ball",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/hEsBrMKhy96Jbl7c3RsGsk502sDZgdCeParr0TUg.jpg",
+   "data": "2026-12-21T09:09:33.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "sport"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"torneo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "633c9c907f71",
+   "titolo": "Coppa di Natale FIJLKAM: il Tomari-Te Karate Aprilia protagonista con 19 atleti",
+   "sottotitolo": "1.165 atleti e 59 società sportive hanno animato il tatami di Velletri, regalando una giornata di sport, entusiasmo e grandi emozioni",
+   "link": "https://www.studio93.it/coppa-di-natale-fijlkam-il-tomari-te-karate-aprilia-protagonista-con-19-atleti",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/VxGiOnajFUecoayBAFLN1NIbzVTR7W7ezhBxuA49.jpg",
+   "data": "2026-12-21T09:03:51.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "sport"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"atleti\" nel titolo, \"karate\" nel titolo, \"atleti\" nel sottotitolo, \"sport\" nel sottotitolo, \"sportiv\" nel sottotitolo (13 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "906d74431e2e",
    "titolo": "Coppa di Natale FIJLKAM, il Tomari-Te Aprilia conquista 19 medaglie a Velletri",
    "sottotitolo": "Una giornata all’insegna dello sport, dell’amicizia e della passione per il karate. È questo il bilancio della tradizionale Coppa di Natale FIJLKAM, andata in scena a Velletri, in…",
@@ -51,7 +87,8 @@
    "categoria": "sport",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"atleti\" nel titolo, \"karate\" nel titolo, \"atleti\" nel sottotitolo, \"sport\" nel sottotitolo, \"sportiv\" nel sottotitolo (19 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "d1844b0399f4",
@@ -68,7 +105,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "fee79b96befc",
