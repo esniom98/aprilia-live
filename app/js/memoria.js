@@ -1,5 +1,5 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
-const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti' };
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno' };
 // apriSu: 'menu' | 'notizie'; zonaRifiuti: numero 1-6 scelto dall'utente
 // testo: 'normale' | 'grande' | 'molto-grande'; contrastoAlto e tastiGrandi: Impostazioni > Testo e tasti
 const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null };
@@ -55,4 +55,10 @@ export const cacheFarmacie = {
 export const cacheRifiuti = {
   leggi: () => leggi(CHIAVI.rifiuti, null),
   scrivi: (v) => scrivi(CHIAVI.rifiuti, v)
+};
+
+// Ultima farmacia di turno vista: il menù può mostrarla subito all'avvio (l'app controlla che la data sia quella di oggi)
+export const cacheTurno = {
+  leggi: () => leggi(CHIAVI.turno, null),
+  scrivi: (v) => scrivi(CHIAVI.turno, v)
 };

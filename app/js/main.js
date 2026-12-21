@@ -2,7 +2,7 @@
 import { h } from './dom.js';
 import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
-import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti } from './memoria.js';
+import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno } from './memoria.js';
 import { meteoValido } from './meteo.js';
 import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
 import { attivaTira } from './tira.js';
@@ -262,15 +262,15 @@ async function caricaRifiuti() {
 // Elenco delle farmacie: si scarica quando si apre la schermata (poche volte, è un file piccolo e cambia di rado).
 async function caricaFarmacie() {
   ctx.farmacieErrore = false;
-  try {
-    const dati = await scaricaJson(URL_FARMACIE);
-    if (!farmacieValide(dati)) throw new Error('elenco incompleto');
-    ctx.farmacie = dati;
-    cacheFarmacie.scrivi(dati);
-  } catch {
+  // elenco e turno si scaricano insieme (prima uno dopo l'altro: il menù aspettava il doppio)
+  const [elenco, turno] = await Promise.allSettled([scaricaJson(URL_FARMACIE), scaricaJson(URL_TURNO)]);
+  if (elenco.status === 'fulfilled' && farmacieValide(elenco.value)) {
+    ctx.farmacie = elenco.value;
+    cacheFarmacie.scrivi(elenco.value);
+  } else {
     ctx.farmacieErrore = !ctx.farmacie; // se c'è già l'ultimo elenco buono si tiene quello
   }
-  try { ctx.turno = await scaricaJson(URL_TURNO); } catch { /* senza il turno la pagina funziona lo stesso */ }
+  if (turno.status === 'fulfilled' && turno.value) { ctx.turno = turno.value; cacheTurno.scrivi(turno.value); } // senza il turno la pagina funziona lo stesso
   if (ctx.vista === 'farmacie' || ctx.vista === 'menu') disegna();
 }
 
@@ -311,13 +311,13 @@ usaDati(cache.leggi()); // subito le ultime notizie viste, anche senza rete
 if (meteoValido(cacheMeteo.leggi())) { ctx.meteo = cacheMeteo.leggi(); }
 if (rifiutiValidi(cacheRifiuti.leggi())) ctx.rifiuti = cacheRifiuti.leggi();
 if (farmacieValide(cacheFarmacie.leggi())) ctx.farmacie = cacheFarmacie.leggi();
+ctx.turno = cacheTurno.leggi(); // la data si controlla quando si disegna: un turno di ieri non si mostra
 disegna();
-caricaMeteo();
-caricaRifiuti();
-caricaFarmacie(); // l'elenco e il turno servono anche al menù ("Farmacia di turno")
-if (ctx.dati.storie.length) chiudiAvvio(); // notizie già in memoria: si parte subito
-caricaNotizie().finally(chiudiAvvio); // prima apertura: si aspetta la rete (o l'errore)
-setTimeout(chiudiAvvio, 4000); // mai più di 4 secondi
+// All'avvio si scaricano insieme meteo, rifiuti, farmacie e notizie: la schermata di avvio (con la rotellina se serve) resta
+// finché il menù è completo, poi sparisce. Se la rete è lenta si parte comunque dopo 1,5 secondi (3 la prima volta) con quello che c'è.
+Promise.allSettled([caricaMeteo(), caricaRifiuti(), caricaFarmacie(), caricaNotizie()]).then(chiudiAvvio);
+const copieComplete = !!(ctx.dati.storie.length && ctx.meteo && ctx.rifiuti && ctx.farmacie);
+setTimeout(chiudiAvvio, copieComplete ? 1500 : 3000); // con le ultime copie sul telefono basta poco (si vede già un menù pieno); la prima volta fino a 3 secondi
 controllaAggiornamento($('aggiornamento'));
 let giornoVisto = oggiIso();
 setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); if (oggiIso() !== giornoVisto) { giornoVisto = oggiIso(); if (ctx.vista === 'menu' || ctx.vista === 'rifiuti') disegna(); } } }, MINUTI_RICONTROLLO * 60000);
