@@ -25,6 +25,12 @@ export function annunciDi(dati, oggi = oggiIso()) {
   return { prossime, altri };
 }
 
+/** Tutti gli annunci recenti in un solo elenco, decesso più recente per primo. */
+export function annunciPerDecesso(dati, oggi = oggiIso()) {
+  const { prossime, altri } = annunciDi(dati, oggi);
+  return [...prossime, ...altri].sort((x, y) => y.decesso.data.localeCompare(x.decesso.data) || x.nome.localeCompare(y.nome));
+}
+
 const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 /** "Oggi", "Domani" oppure "Lunedì 21 dicembre". */

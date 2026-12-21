@@ -1,6 +1,6 @@
 // Schermata "Necrologi": prossime esequie e annunci recenti, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
 import { h, icona } from './dom.js';
-import { annunciDi, necrologiValidi, testoEsequie, rigaDecesso, quandoEsequie, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
+import { annunciDi, annunciPerDecesso, necrologiValidi, testoEsequie, rigaDecesso, quandoEsequie, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { oggiIso } from './rifiuti.js';
 
 // Una candela accesa: sobria, adatta all'argomento
@@ -31,6 +31,11 @@ function scheda(ctx, a, oggi) {
     h('button', { type: 'button', class: 'nec-annuncio', onclick: () => ctx.apri({ link: a.link }) }, 'Leggi l\u2019annuncio', h('span', { 'aria-hidden': 'true' }, ' ↗')));
 }
 
+// Due modi di ordinare, sempre scritti: per esequie (le più vicine per prime) o per decesso (il più recente per primo)
+const ordine = (ctx) => h('div', { class: 'nec-ordine', role: 'group', 'aria-label': 'Ordina gli annunci' },
+  h('span', { class: 'nec-ordine-titolo' }, 'Ordina per'),
+  ...[['esequie', 'Esequie'], ['decesso', 'Decesso']].map(([k, nome]) => h('button', { type: 'button', 'aria-pressed': String((ctx.necOrdine ?? 'esequie') === k), onclick: () => { ctx.necOrdine = k; ctx.ridisegna(); } }, nome)));
+
 export function vistaNecrologi(ctx) {
   testaNecrologi(ctx);
   const oggi = oggiIso();
@@ -39,10 +44,14 @@ export function vistaNecrologi(ctx) {
   if (!necrologiValidi(ctx.necrologi) || (!prossime.length && !altri.length)) {
     return [h('p', { class: 'vuoto' }, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.'), linkFonte(ctx), linkFuner24(ctx), nota];
   }
+  if (ctx.necOrdine === 'decesso') {
+    return [ordine(ctx), h('h2', { class: 'rif-sezione' }, 'Dal decesso più recente'), ...annunciPerDecesso(ctx.necrologi, oggi).map((a) => scheda(ctx, a, oggi)), linkFonte(ctx), linkFuner24(ctx), nota];
+  }
   return [
+    ordine(ctx),
     prossime.length > 0 && h('h2', { class: 'rif-sezione' }, 'Prossime esequie'),
     ...prossime.map((a) => scheda(ctx, a, oggi)),
-    altri.length > 0 && h('h2', { class: 'rif-sezione' }, prossime.length ? 'Altri annunci recenti' : 'Annunci recenti'),
+    altri.length > 0 && h('h2', { class: 'rif-sezione' }, prossime.length ? 'Altri annunci (esequie già svolte o non indicate)' : 'Annunci recenti'),
     ...altri.map((a) => scheda(ctx, a, oggi)),
     linkFonte(ctx),
     linkFuner24(ctx),

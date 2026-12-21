@@ -41,3 +41,8 @@ test('riga del decesso salta le parti mancanti', () => {
 test('riassunto per il menù', () => {
   assert.deepEqual(riassuntoNecrologi(dati, '2026-12-21'), { oggi: 1, prossime: 2, totale: 4 });
 });
+
+test('ordine per decesso: un solo elenco, il più recente per primo', async () => {
+  const { annunciPerDecesso } = await import('../js/necrologi.js');
+  assert.deepEqual(annunciPerDecesso(dati, '2026-12-21').map((a) => a.id), ['a', 'b', 'c', 'f']);
+});
