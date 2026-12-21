@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "0d31a7aba918",
+   "titolo": "MAZZETTE PER SUPERARE I CONCORSI NELLE FORZE ARMATE: INDAGATO ANCHE UN GIOVANE DI APRILIA",
+   "sottotitolo": "Tangenti per superare concorsi pubblici nelle forze dell’ordine e nelle forze armate: la circostanza emerge da un’indagine della Procura casertana di Santa Maria Capua Vetere che…",
+   "link": "https://latinatu.it/mazzette-per-superare-i-concorsi-nelle-forze-armate-indagato-anche-un-giovane-di-aprilia/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2025/02/guardia_finanza_gdf.jpg",
+   "data": "2026-12-21T12:07:36.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#corruzione"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"indagato\" nel titolo, \"indagin\" nel sottotitolo, \"procura\" nel sottotitolo (11 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "9537368688ff",
    "titolo": "Aprilia, Officina Dem, successo per la prima tappa della Scuola di Alta Formazione Politica e Amministrativa",
    "sottotitolo": "Restituire alla formazione politica un ruolo centrale nella costruzione della futura classe dirigente e nella preparazione delle nuove generazioni alle responsabilità di governo…",
@@ -54,7 +73,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"ladri\" nel titolo (6 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "8c1b19d90c06",
