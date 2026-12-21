@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "3eb1043df3b6",
+   "titolo": "SPAZIO alla Musica”, rassegna di Musica classica e Opera",
+   "sottotitolo": "Aprilia – Il 10 gennaio 2027 darà ufficialmente avvio a “SPAZIO alla Musica”, rassegna di Musica ...",
+   "link": "https://www.aprilianews.it/eventi/spazio-alla-musica-rassegna-di-musica-classica-e-opera/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/LOCANDINA-2-scaled.jpg",
+   "data": "2026-12-21T12:35:37.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"rassegna\" nel titolo, \"musica\" nel titolo, \"rassegna\" nel sottotitolo, \"musica\" nel sottotitolo (24 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "0d31a7aba918",
    "titolo": "MAZZETTE PER SUPERARE I CONCORSI NELLE FORZE ARMATE: INDAGATO ANCHE UN GIOVANE DI APRILIA",
    "sottotitolo": "Tangenti per superare concorsi pubblici nelle forze dell’ordine e nelle forze armate: la circostanza emerge da un’indagine della Procura casertana di Santa Maria Capua Vetere che…",
