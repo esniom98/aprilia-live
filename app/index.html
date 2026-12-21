@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Aprilia Live">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="css/stile.css">
-<link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/dom.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/dati.js"><link rel="modulepreload" href="js/memoria.js"><link rel="modulepreload" href="js/logica.js"><link rel="modulepreload" href="js/tira.js"><link rel="modulepreload" href="js/indietro.js"><link rel="modulepreload" href="js/scorri.js"><link rel="modulepreload" href="js/viste.js"><link rel="modulepreload" href="js/aggiornamento.js"><link rel="modulepreload" href="js/installa.js"><link rel="modulepreload" href="js/stili.js"><link rel="modulepreload" href="js/condividi.js"><link rel="modulepreload" href="js/viste-menu.js"><link rel="modulepreload" href="js/viste-necrologi.js">
+<link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/dom.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/dati.js"><link rel="modulepreload" href="js/memoria.js"><link rel="modulepreload" href="js/logica.js"><link rel="modulepreload" href="js/tira.js"><link rel="modulepreload" href="js/indietro.js"><link rel="modulepreload" href="js/scorri.js"><link rel="modulepreload" href="js/viste.js"><link rel="modulepreload" href="js/aggiornamento.js"><link rel="modulepreload" href="js/installa.js"><link rel="modulepreload" href="js/stili.js"><link rel="modulepreload" href="js/condividi.js"><link rel="modulepreload" href="js/viste-menu.js"><link rel="modulepreload" href="js/viste-barra.js"><link rel="modulepreload" href="js/viste-necrologi.js">
 <!-- Schermata di avvio: stessa posizione, misura e colore di quella del telefono (simbolo fermo al centro), poi sparisce in dissolvenza quando le notizie sono pronte. Stile qui dentro, così è pronta al primo istante. -->
 <style>
 #avvio { position: fixed; inset: 0; z-index: 30; background: #0E1A33; transition: opacity .25s ease-out; }
@@ -37,18 +37,14 @@
     <button type="button" class="logo" id="logo" aria-label="Aprilia Live: torna al menù"><span class="nome-logo">Aprilia<span class="live">LIVE</span></span></button>
     <div class="stato-agg" id="stato-agg" hidden><span class="etichetta-agg"><span class="puntino-rosso" aria-hidden="true"></span><span id="testo-agg">Ultimo aggiornamento</span></span><strong id="ora-agg"></strong></div>
     <div class="testa-farmacie" id="testa-farmacie" hidden></div>
+    <div class="testa-tasti" id="testa-tasti" hidden></div>
   </header>
   <div id="ultimora" class="ultimora" role="region" aria-label="Ultim'ora" hidden></div>
   <nav id="schede" class="schede" aria-label="Categorie"></nav>
   <div id="tira" class="tira" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
   <p id="avviso" class="avviso" role="status" aria-live="polite"></p>
   <main id="contenuto" class="contenuto" tabindex="-1"></main>
-  <nav class="barra" aria-label="Principale">
-    <button type="button" data-vista="menu" class="attiva"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</button>
-    <button type="button" data-vista="cerca"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5"/></svg>Cerca</button>
-    <button type="button" data-vista="salvate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Salvate</button>
-    <button type="button" data-vista="impostazioni"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg>Impostazioni</button>
-  </nav>
+  <nav class="barra" aria-label="Principale"></nav>
 </div>
 <div id="aggiornamento" class="velo" hidden></div>
 <script type="module" src="js/main.js"></script>
