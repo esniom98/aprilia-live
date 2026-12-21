@@ -112,9 +112,16 @@ export function raggruppa(elenco, quando = new Date(), validoAnno = 2026) {
 
 /** Collegamenti: chiama (solo con numero confermato) e mappe (solo con indirizzo sicuro). */
 export function linkChiama(f) { return /^\d{6,12}$/.test(f.telefono ?? '') ? `tel:${f.telefono}` : null; }
+/** Nome da cercare su Google Maps: "Dr Max · via dei Lauri" -> "Farmacia Dr Max"; si può scrivere a mano in 'cercaMaps'. */
+export function nomeMaps(f) {
+  if (f.cercaMaps) return f.cercaMaps;
+  const nome = String(f.nome ?? '').split(' · ')[0].replace(/\s*\(.*?\)\s*/g, ' ').trim();
+  return /^farma/i.test(nome) ? nome : `Farmacia ${nome}`;
+}
+/** Google Maps cerca la farmacia per nome, con l'indirizzo per non confonderla con un'altra: apre la scheda della farmacia, non solo la via. */
 export function linkMappa(f) {
   if (!f.indirizzoSicuro || !f.indirizzo) return null;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${f.indirizzo}, Aprilia LT`)}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${nomeMaps(f)}, ${f.indirizzo}, Aprilia LT`)}`;
 }
 /** Numero per la scheda: "06 9201 2035" non si spezza; si mostra come lo scrive la farmacia. */
 export const numeroLeggibile = (t) => (/^06\d{6,8}$/.test(t ?? '') ? `${t.slice(0, 2)} ${t.slice(2)}` : t);

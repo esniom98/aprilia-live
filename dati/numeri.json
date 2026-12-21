@@ -1,5 +1,5 @@
 {
-  "_aiuto": "Numeri utili di Aprilia, scritti a mano. Ogni voce ha la data del controllo e la fonte. Solo numeri che riguardano Aprilia (il 112 è l'unico numero di emergenza). 'telefono' sono le sole cifre (tasto Chiama: si apre il telefono con il numero già scritto, la chiamata parte solo quando la fa l'utente); senza 'telefono' non c'è il tasto Chiama. 'indirizzo' dà il tasto Mappa. 'h24' = sempre aperto. 'orari' = fasce ufficiali per giorno della settimana (0 domenica ... 6 sabato): l'app dice Aperto/Chiuso solo con gli orari scritti qui e mai nei giorni festivi. 'parole' sono parole in più per la ricerca. Si ricontrolla ogni 3 mesi.",
+  "_aiuto": "Numeri utili di Aprilia, scritti a mano. Ogni voce ha la data del controllo e la fonte. Solo numeri che riguardano Aprilia (il 112 è l'unico numero di emergenza). 'telefono' sono le sole cifre (tasto Chiama: si apre il telefono con il numero già scritto, la chiamata parte solo quando la fa l'utente); senza 'telefono' non c'è il tasto Chiama. 'indirizzo' dà il tasto Mappa; Google Maps cerca 'cercaMaps' (o il nome) insieme all'indirizzo, così apre la scheda del posto e non solo la via. 'h24' = sempre aperto. 'orari' = fasce ufficiali per giorno della settimana (0 domenica ... 6 sabato): l'app dice Aperto/Chiuso solo con gli orari scritti qui e mai nei giorni festivi. 'parole' sono parole in più per la ricerca. Si ricontrolla ogni 3 mesi.",
   "aggiornato": "2026-12-21T16:00:00Z",
   "controllato": "2026-12-21",
   "emergenza": {
@@ -32,6 +32,7 @@
           "nome": "Pronto soccorso",
           "descrizione": "Ospedale Città di Aprilia",
           "indirizzo": "Via delle Palme 25",
+          "cercaMaps": "Pronto soccorso Ospedale Città di Aprilia",
           "h24": "Aperto 24 ore su 24",
           "parole": "ospedale clinica urgenza",
           "fonte": "https://www.ospedalediaprilia.it/",
@@ -50,6 +51,7 @@
           "telefono": "0692018201",
           "descrizione": "Centralino",
           "indirizzo": "Piazza Roma 1",
+          "cercaMaps": "Comune di Aprilia",
           "parole": "municipio uffici anagrafe tributi",
           "fonte": "https://www.comune.aprilia.lt.it/homepage",
           "controllato": "2026-12-21"
@@ -62,6 +64,7 @@
           "descrizione": "Protezione civile e vigili urbani",
           "alternativo": { "testo": "Se non risponde", "numero": "06 92018407", "telefono": "0692018407" },
           "indirizzo": "Viale Europa 7",
+          "cercaMaps": "Polizia Locale Aprilia",
           "orari": {
             "1": [["09:00", "12:00"]],
             "2": [["09:00", "12:00"], ["15:30", "18:30"]],
@@ -97,6 +100,7 @@
           "telefono": "0692859041",
           "descrizione": "Ingombranti, verde e rifiuti speciali",
           "indirizzo": "Via Portogallo",
+          "cercaMaps": "Ecocentro comunale Aprilia",
           "orari": {
             "1": [["08:00", "13:00"]],
             "2": [["08:00", "13:00"]],

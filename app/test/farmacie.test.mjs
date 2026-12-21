@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { adessoAprilia, eFestivo, statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, linkChiama, linkMappa, farmacieValide, stagione } from '../js/farmacie.js';
+import { adessoAprilia, eFestivo, statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, linkChiama, linkMappa, nomeMaps, farmacieValide, stagione } from '../js/farmacie.js';
 
 const dati = JSON.parse(readFileSync(new URL('../../dati/farmacie.json', import.meta.url), 'utf8')); // il file vero
 const per = (id) => dati.farmacie.find((f) => f.id === id);
@@ -25,7 +25,12 @@ test('mai un numero o una mappa senza conferma', () => {
   assert.equal(linkChiama(per('nencini')), 'tel:0692708549', 'numero confermato da due elenchi');
   assert.equal(linkChiama(per('lupo')), null, 'numeri in contrasto tra i siti: non si mostra');
   assert.equal(linkChiama({ telefono: '12ab' }), null);
-  assert.match(linkMappa(per('nencini')), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Via%20degli%20Aranci%2015%2C%20Aprilia%20LT$/);
+  assert.match(linkMappa(per('nencini')), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Farmacia%20Nencini%2C%20Via%20degli%20Aranci%2015%2C%20Aprilia%20LT$/);
+  assert.equal(decodeURIComponent(linkMappa(per('palmieri-dr-max-lauri')).split('query=')[1]), 'Farmacia Dr Max, Via dei Lauri 110, Aprilia LT', 'Maps cerca il nome della farmacia');
+  assert.equal(nomeMaps({ nome: 'Farmacia Agroverde (comunale)' }), 'Farmacia Agroverde');
+  assert.equal(nomeMaps({ nome: 'Farma Aprilia' }), 'Farma Aprilia');
+  assert.equal(nomeMaps({ nome: 'Farmacia Lupo · Campoverde' }), 'Farmacia Lupo');
+  assert.equal(nomeMaps({ nome: 'Dr Max · via Ponchielli', cercaMaps: 'Dr Max Ponchielli' }), 'Dr Max Ponchielli');
   assert.match(linkMappa(per('farma-aprilia')), /Via%20Inghilterra%20108/, 'indirizzo confermato da due elenchi');
   assert.equal(linkMappa(per('san-michele')), null, 'indirizzo in contrasto: niente mappa');
 });
