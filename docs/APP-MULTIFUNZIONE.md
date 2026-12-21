@@ -38,6 +38,10 @@ Simone: "La C mi piace, senza le notizie in evidenza e mettendo più cose in Ogg
 - **C4 · Oggi in alto**: "Oggi ad Aprilia" per primo, le icone piccole in una riga sotto.
 - **C5 · Schede approfondite** (la più vicina a "approfondisci ogni scheda"): sotto le icone una scheda per servizio, da scorrere: meteo con le prossime ore, farmacia di turno con Chiama / Mappa / Tutte, rifiuti di stasera con i prossimi giorni e i cambi per le feste, prossime 4 corse del bus, appuntamenti di oggi, notizie nuove per sezione, numeri utili con tasto chiama. Anche con testo grande. Ogni scheda si può nascondere.
 
+## 2 ter. Scelta di Simone: C1, senza bus per ora (21/12, ore 9)
+
+Simone sceglie **C1 · Elenco a righe**. **I bus urbani si tolgono per ora** (troppo complessi, poche linee): niente riga Bus in "Oggi ad Aprilia", niente sezione Bus nel menù; la sezione 3.2 resta come idea per più avanti. Le righe di C1 per la prima versione sono quindi: Meteo, Allerte (solo con dati veri), Farmacia di turno, Rifiuti di stasera, Oggi in città (solo con dati veri), Notizie nuove. Domande aperte a Simone nel thread: righe da tenere, zona dei rifiuti nel centro, numeri utili, eventi.
+
 ## 3. Nuove sezioni
 
 ### 3.1 Raccolta differenziata (rifiuti)
