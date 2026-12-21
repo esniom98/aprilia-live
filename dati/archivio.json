@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "838e4bb87b2f",
+   "titolo": "Comuni Ricicloni, Aprilia ancora città virtuosa per la raccolta rifiuti. Ma le nuove politiche portano un peggioramento",
+   "sottotitolo": "La fotografia scattata dal Dossier 2026 di Legambiente Lazio, presentato all’11° Ecoforum del 16 dicembre 2026, restituisce una regione che avanza ma non abbastanza per colmare i…",
+   "link": "https://ilcaffe.tv/articolo/269348/comuni-ricicloni-aprilia-ancora-citta-virtuosa-per-la-raccolta-rifiuti-ma-le-nuove-politiche-portano-un-peggioramento",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/11/Aprilia-isola-ecologica-via-Caltanissetta-1140x815.webp",
+   "data": "2026-12-21T07:01:29.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "ambiente"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "ambiente",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"rifiuti\" nel titolo, \"riciclo\" nel titolo (18 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "d5cb7289c520",
    "titolo": "Aprilia: Vince 100mila euro al gratta e vinci",
    "sottotitolo": "APRILIA – Festa ad Aprilia pochi giorni fa dove un tagliando Giochi di Natale Extra, dal...",
@@ -15,7 +34,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "1cd7bfb53d4f",
