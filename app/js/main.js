@@ -36,7 +36,7 @@ const ctx = {
   necrologi: null,
   numeri: null,
   bus: undefined, // undefined = non ancora caricato; null = non disponibile
-  busStrumento: 'fermata',
+  busStrumento: 'dove',
   scegliZonaRifiuti: false,
   farmacie: null,
   farmacieErrore: false,
@@ -66,7 +66,7 @@ const ctx = {
   vai: (vista) => (vista === 'home' ? vaiAllaHomeTop() : vista === 'menu' ? vaiAlMenu() : vai(vista)),
   vaiAlleNotizie: () => vaiAllaHomeTop(),
   vaiCategoria: (c) => cambiaCategoria(c),
-  mostraBus(strumento) { ctx.busStrumento = strumento === 'linee' ? 'linee' : 'fermata'; if (strumento === 'linee') ctx.busLinea = null; else { ctx.busScegli = false; ctx.busVicine = null; ctx.busCerca = ''; } disegna(); contenuto.scrollTop = 0; },
+  mostraBus(strumento) { Object.assign(ctx, { busStrumento: strumento, busScegli: false, busVicine: null, busCerca: '', busCercaMeta: false, busMeta: null, busLinea: null, busViaggio: null }); disegna(); contenuto.scrollTop = 0; },
   impostaOrdineNecrologi(ordine) { ctx.necOrdine = ordine; ctx.necTutti = false; disegna(); contenuto.scrollTop = 0; },
   caricaFarmacie: () => caricaFarmacie(),
   testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; }, // titolo delle pagine (Farmacie, Meteo, Rifiuti) e data del menù stanno in alto, accanto ad Aprilia LIVE
@@ -181,7 +181,7 @@ function disegna(pezzi) {
   if (!['farmacie', 'oggi', 'rifiuti', 'necrologi', 'numeri', 'bus', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
   if (ctx.vista !== 'rifiuti') { ctx.scegliZonaRifiuti = false; ctx.rifFiltro = null; } // uscendo dalla pagina, la scelta della zona si chiude
   if (ctx.vista !== 'necrologi') { ctx.necOrdine = null; ctx.necCerca = ''; ctx.necTutti = false; } // uscendo dalla pagina ricerca e ordine dei necrologi si azzerano
-  if (ctx.vista !== 'bus') { ctx.busStrumento = 'fermata'; ctx.busScegli = false; ctx.busCerca = ''; ctx.busVicine = null; ctx.busLinea = null; ctx.busGiorno = null; ctx.busTanti = false; ctx.busPagina = null; ctx.busTutte = false; } // uscendo dalla pagina dei bus si riparte dalla propria fermata
+  if (ctx.vista !== 'bus') Object.assign(ctx, { busStrumento: 'dove', busScegli: false, busCerca: '', busVicine: null, busCercaMeta: false, busMeta: null, busLinea: null, busGiorno: null, busViaggio: null, busTanti: false }); // uscendo dalla pagina dei bus si riparte da "Dove vai"
   if (ctx.vista !== 'numeri') ctx.numCerca = ''; // uscendo dalla pagina la ricerca dei numeri si azzera
   if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
@@ -391,12 +391,14 @@ function azzeraFarmacie() {
   st.cerca = ''; disegna(); contenuto.scrollTop = 0;
   return true;
 }
-// Indietro nella pagina dei bus: chiude la scelta della fermata (se ne ha già una) o torna dall'orario di una linea all'elenco
+// Indietro nella pagina dei bus: chiude la scelta della fermata (se ne ha già una), torna dalla risposta alle mete o dal percorso di una linea
 function indietroBus() {
   if (ctx.vista !== 'bus') return false;
-  if (ctx.busScegli && (ctx.impostazioni.fermateBus ?? []).length) { ctx.busScegli = false; ctx.busVicine = null; ctx.busCerca = ''; disegna(); contenuto.scrollTop = 0; return true; }
-  if (ctx.busStrumento === 'linee' && ctx.busLinea) { ctx.busLinea = null; disegna(); contenuto.scrollTop = 0; return true; }
-  return false;
+  if (ctx.busScegli && (ctx.impostazioni.fermateBus ?? []).length) Object.assign(ctx, { busScegli: false, busVicine: null, busCerca: '' });
+  else if (ctx.busStrumento === 'dove' && (ctx.busMeta || ctx.busCercaMeta)) Object.assign(ctx, { busMeta: null, busCercaMeta: false, busCerca: '' });
+  else if (ctx.busStrumento === 'linee' && ctx.busLinea) Object.assign(ctx, { busStrumento: ctx.busViaggio ? 'dove' : 'linee', busLinea: null, busViaggio: null });
+  else return false;
+  disegna(); contenuto.scrollTop = 0; return true;
 }
 // Indietro durante la scelta della zona dei rifiuti (se ne ha già una): torna alla scheda
 function chiudiSceltaZona() {

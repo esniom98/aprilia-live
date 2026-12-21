@@ -51,10 +51,10 @@ test('tastiBarra: Notizie segue la categoria, Necrologi segue l\'ordine', () => 
   assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, { necOrdine: 'decesso' })), ['decesso']);
   assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, {})), ['esequie']);
 });
-test('tastiBarra nei Bus: Fermata · Linee · Vicino a me, acceso secondo la parte della pagina', () => {
-  assert.deepEqual(tastiBarra('bus', undefined).map((x) => x.nome), ['Home', 'Fermata', 'Linee', 'Vicino a me', 'Sezioni']);
-  assert.deepEqual(acceso(tastiBarra('bus', undefined, false, {})), ['fermata']);
+test('tastiBarra nei Bus: Dove vai · Linee · Fermata, acceso secondo la parte della pagina', () => {
+  assert.deepEqual(tastiBarra('bus', undefined).map((x) => x.nome), ['Home', 'Dove vai', 'Linee', 'Fermata', 'Sezioni']);
+  assert.deepEqual(acceso(tastiBarra('bus', undefined, false, {})), ['dove']);
   assert.deepEqual(acceso(tastiBarra('bus', undefined, false, { busStrumento: 'linee' })), ['linee']);
-  assert.deepEqual(acceso(tastiBarra('bus', undefined, false, { busStrumento: 'vicino' })), ['vicino']);
+  assert.deepEqual(acceso(tastiBarra('bus', undefined, false, { busStrumento: 'fermata' })), ['fermata']);
   assert.equal(sezioneDiVista('bus'), 'bus');
 });
