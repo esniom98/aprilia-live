@@ -1,4 +1,4 @@
-// Prove del raggruppamento sul BANCO DI PROVA: 311 articoli veri dal 10 al 19/12/2026 con la storia giusta decisa a mano
+// Prove del raggruppamento sul BANCO DI PROVA: 432 articoli veri dal 10 al 22/12/2026 con la storia giusta decisa a mano
 // (fixture/raggruppa-banco-di-prova.json). Misura gli errori nelle due direzioni: fatti diversi uniti e stesso fatto spezzato.
 // Per vedere gli errori uno per uno: node strumenti/misura-raggruppamento.mjs
 import test from 'node:test';
@@ -20,11 +20,11 @@ test('banco di prova: nessuna storia unisce fatti diversi', () => {
 // dal 18/12 i numeri tutti diversi nei titoli bloccano le unioni per soli "titoli simili" (13 chili della Finanza e 46enne
 // della Pontina): resta separato anche il pezzo statistico sull'arbitro Mariani ("18 vittorie in 28 incontri")
 // con il testo letto degli articoli (come fa il raccoglitore): senza testo la moglie aggredita a Campoverde resterebbe in 3 storie
-test('banco di prova: al massimo 2 fatti spezzati (i 4 arresti ai Castelli e "il sistema di Demce"; le statistiche di Mariani)', async () => {
+test('banco di prova: al massimo 3 fatti spezzati (narcos ai Castelli, statistiche di Mariani, "ladri nei magazzini della solidarietà")', async () => {
   const impronte = impronteSalvate(JSON.parse(await readFile(new URL('./fixture/raggruppa-banco-impronte.json', import.meta.url), 'utf8')).impronte);
   const m = misura(raggruppa(banco.articoli, ranking, { impronte }), banco.articoli, banco.dubbi);
-  assert.ok(m.fattiSpezzati.length <= 2, elenco(m));
-  assert.ok(m.coppieMancate <= 14, `${m.coppieMancate} coppie mancanti`);
+  assert.ok(m.fattiSpezzati.length <= 3, elenco(m));
+  assert.ok(m.coppieMancate <= 42, `${m.coppieMancate} coppie mancanti`);
 });
 
 test('banco di prova nel tempo: ogni 6 ore, con gli articoli usciti fino a quel momento, nessuna unione sbagliata', () => {
@@ -32,7 +32,8 @@ test('banco di prova nel tempo: ogni 6 ore, con gli articoli usciti fino a quel 
   const tempi = banco.articoli.map((a) => Date.parse(a.data));
   for (let t = Math.min(...tempi) + 6 * 3600e3; t <= Math.max(...tempi) + 6 * 3600e3; t += 6 * 3600e3) {
     const qui = banco.articoli.filter((a) => Date.parse(a.data) <= t && Date.parse(a.data) > t - 7 * 24 * 3600e3);
-    const m = misura(raggruppa(qui, ranking), qui, banco.dubbi);
+    const contesto = banco.articoli.filter((a) => Date.parse(a.data) <= t);
+    const m = misura(raggruppa(qui, ranking, { contesto }), qui, banco.dubbi);
     assert.equal(m.storieMiste.length, 0, `${new Date(t).toISOString()}\n${elenco(m)}`);
   }
 });

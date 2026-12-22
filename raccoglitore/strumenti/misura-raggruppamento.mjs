@@ -18,7 +18,7 @@ const banco = JSON.parse(await readFile(new URL('../test/fixture/raggruppa-banco
 const opz = (n) => process.argv.includes(n);
 const r = ranking.raggruppamento ?? (ranking.raggruppamento = {});
 if (opz('--senza-lettura')) r.collegamenti = { ...(r.collegamenti ?? {}), attivo: false };
-if (opz('--senza-toppe')) Object.assign(r, { alias: [], sogliaContenuto: 0, indizi: { ...(r.indizi ?? {}), minimo: 0 }, protagonista: { ...(r.protagonista ?? {}), categorie: [] } });
+if (opz('--senza-toppe')) Object.assign(r, { alias: [], modiDiDire: [], sogliaContenuto: 0, indizi: { ...(r.indizi ?? {}), minimo: 0 }, protagonista: { ...(r.protagonista ?? {}), categorie: [] } });
 const fileImpronte = new URL('../test/fixture/raggruppa-banco-impronte.json', import.meta.url);
 const fileGiudizi = new URL('../test/fixture/raggruppa-banco-giudizi.json', import.meta.url);
 const impronte = !opz('--senza-testi') && existsSync(fileImpronte) ? impronteSalvate(JSON.parse(await readFile(fileImpronte, 'utf8')).impronte) : new Map();
@@ -37,8 +37,9 @@ let momenti = 0;
 for (let t = Math.min(...tempi) + 2 * 3600e3; t <= Math.max(...tempi) + 2 * 3600e3; t += 2 * 3600e3) {
   const qui = banco.articoli.filter((a) => Date.parse(a.data) <= t && Date.parse(a.data) > t - 7 * 24 * 3600e3);
   if (qui.length < 2) continue;
+  const contesto = banco.articoli.filter((a) => Date.parse(a.data) <= t); // come l'archivio: serve a contare i nomi rari
   momenti++;
-  const mm = misura(raggruppa(qui, ranking, lettura), qui, banco.dubbi);
+  const mm = misura(raggruppa(qui, ranking, { ...lettura, contesto }), qui, banco.dubbi);
   for (const s of mm.storieMiste) { const k = s.map((f) => f.storia).sort().join(' + '); if (!momentiSbagliati.has(k)) momentiSbagliati.set(k, s); }
   for (const f of mm.fattiSpezzati) if (!momentiSpezzati.has(f.storia)) momentiSpezzati.set(f.storia, f);
 }

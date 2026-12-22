@@ -25,7 +25,7 @@ const giudizi = new Map(existsSync(fileGiudizi) ? Object.entries((await leggi('.
 const configurazioni = [ranking];
 if (process.argv.includes('--senza-toppe')) {
   const s = structuredClone(ranking);
-  Object.assign(s.raggruppamento, { alias: [], sogliaContenuto: 0, indizi: { ...s.raggruppamento.indizi, minimo: 0 }, protagonista: { ...s.raggruppamento.protagonista, categorie: [] } });
+  Object.assign(s.raggruppamento, { alias: [], modiDiDire: [], sogliaContenuto: 0, indizi: { ...s.raggruppamento.indizi, minimo: 0 }, protagonista: { ...s.raggruppamento.protagonista, categorie: [] } });
   configurazioni.push(s);
 }
 for (const c of configurazioni) c.raggruppamento.giudice = { ...(c.raggruppamento.giudice ?? {}), massimoPerGiro: 1000 };

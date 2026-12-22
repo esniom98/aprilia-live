@@ -237,11 +237,11 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   // giudice (Claude) sui casi dubbi del raggruppamento: solo con la chiave ANTHROPIC_API_KEY, risposte salvate per sempre
   const testoDi = new Map([...testi].filter(([, v]) => v?.testo).map(([id, v]) => [id, v.testo]));
   const giudice = giudiceDato !== undefined ? giudiceDato : await creaGiudice(ranking, { env, log: (m) => console.log(m) });
-  const domandeGiudice = await decidiDubbi(recenti, ranking, { testi: testoDi, giudizi, giudice, adesso }).catch((e) => { console.log(`giudice: ${e.message}`); return 0; });
+  const domandeGiudice = await decidiDubbi(recenti, ranking, { testi: testoDi, giudizi, giudice, contesto: articoli, adesso }).catch((e) => { console.log(`giudice: ${e.message}`); return 0; });
   stato.raggruppamento = { testiLetti: testoDi.size, giudice: giudice ? 'attivo' : ranking.raggruppamento?.giudice?.attivo === false ? 'spento (scelta dell\'admin)' : 'spento (manca la chiave ANTHROPIC_API_KEY)', domandeGiudice };
   // prima della pubblicazione ogni storia passa dal controllo delle categorie (src/coerenza.mjs):
   // quelle con indizi troppo deboli vanno in Info utili e finiscono in stato.json → categorieDubbie
-  const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg, categorie, { testi: testoDi, giudizi });
+  const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg, categorie, { testi: testoDi, giudizi, contesto: articoli });
   stato.categorieDubbie = elencoDubbie(tutteLeStorie);
   // altri controlli da guardare (non cambiano niente): categorie quasi alla pari, sezioni dei siti sconosciute
   stato.controlloCategorie = controlliDaGuardare(recenti, categorie);
