@@ -1,8 +1,8 @@
-// Schermata "Necrologi": prossime esequie e annunci recenti, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
+// Schermata "Necrologi": "Ultimi scomparsi" giorno per giorno e "Funerali" in arrivo, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
 import { h, icona } from './dom.js';
 import { lente } from './viste-farmacie.js';
 import { adessoAprilia } from './farmacie.js';
-import { annunciDi, annunciPerDecesso, esequieFinite, necrologiValidi, testoEsequie, rigaDecesso, quandoEsequie, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
+import { necrologiValidi, perGiornoDecesso, perGiornoFunerale, titoloGiorno, rigaFunerale, esequieFinite, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { oggiIso } from './rifiuti.js';
 
 // Una candela accesa: sobria, adatta all'argomento
@@ -21,16 +21,26 @@ const linkFuner24 = (ctx) => h('button', { type: 'button', class: 'rif-link nec-
   h('span', { class: 'rif-link-testi' }, h('strong', {}, 'Annunci su Funer24'), h('small', {}, 'Altri annunci di Aprilia, apre il sito')),
   h('span', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗'));
 
-function scheda(ctx, a, oggi, minuti) {
-  const f = a.funerale && !esequieFinite(a.funerale, oggi, minuti) ? a.funerale : null;
-  return h('article', { class: 'nec-scheda', 'aria-label': `${a.nome}. ${rigaDecesso(a)}.${f ? ` Esequie: ${quandoEsequie(f.data, oggi).toLowerCase()} alle ${f.ora}${f.luogo ? `, ${f.luogo}` : ''}.` : ''}` },
-    h('div', { class: 'nec-riga' },
-      h('h3', {}, a.nome),
-      h('button', { type: 'button', class: 'nec-annuncio', 'aria-label': `Leggi l'annuncio di ${a.nome}`, onclick: () => ctx.apri({ link: a.link }) }, 'Annuncio', h('span', { 'aria-hidden': 'true' }, ' ↗'))),
-    h('p', { class: 'nec-decesso' }, rigaDecesso(a)),
-    f && h('div', { class: `nec-esequie${f.data === oggi ? ' oggi' : ''}` },
-      h('span', { class: 'nec-quando' }, h('span', { class: 'nec-etichetta' }, 'ESEQUIE'), h('strong', {}, testoEsequie(f, oggi))),
-      f.luogo && h('span', { class: 'nec-luogo' }, f.luogo)));
+const etaDi = (a) => (Number.isInteger(a.eta) && a.eta > 0 && a.eta < 125 ? `${a.eta} anni` : null);
+
+// Tutta la riga apre l'annuncio originale. Con `ora` l'orario sta grande a sinistra (pagina Funerali).
+function riga(ctx, a, oggi, minuti, conOra) {
+  const eta = etaDi(a);
+  const prossimo = a.funerale && !esequieFinite(a.funerale, oggi, minuti);
+  const quando = rigaFunerale(a, oggi, minuti);
+  const luogo = prossimo ? a.funerale.luogo : null;
+  return h('button', { type: 'button', class: 'nec-voce', 'aria-label': `${a.nome}${eta ? `, ${eta}` : ''}. ${quando}${luogo ? `, ${luogo}` : ''}. Leggi l'annuncio`, onclick: () => ctx.apri({ link: a.link }) },
+    conOra && h('span', { class: 'nec-ora' }, a.funerale.ora),
+    h('span', { class: 'nec-testi' },
+      h('strong', {}, a.nome, eta && h('small', {}, ` ${eta}`)),
+      !conOra && h('span', { class: prossimo ? 'nec-quando' : null }, quando),
+      luogo && h('span', {}, luogo)),
+    h('span', { class: 'nec-freccia', 'aria-hidden': 'true' }, '›'));
+}
+
+function giorno(ctx, g, oggi, minuti, conOra) {
+  const [nome, data] = titoloGiorno(g.data, oggi);
+  return [h('h3', { class: 'nec-giorno' }, nome, h('small', {}, ` ${data}`)), h('div', { class: 'nec-foglio' }, ...g.annunci.map((a) => riga(ctx, a, oggi, minuti, conOra)))];
 }
 
 // Cerca per nome, senza badare a maiuscole e accenti
@@ -40,43 +50,42 @@ export function vistaNecrologi(ctx) {
   testaNecrologi(ctx);
   const oggi = oggiIso();
   const minuti = adessoAprilia().minuti;
-  const nota = h('p', { class: 'nota' }, `Annunci pubblicati dalle agenzie funebri su Aprilia News. Qui restano ${GIORNI_TENUTI} giorni. L'app non copia testi né foto: per ogni annuncio si apre la pagina originale.`);
-  const { prossime, altri } = annunciDi(ctx.necrologi, oggi, minuti);
-  if (!necrologiValidi(ctx.necrologi) || (!prossime.length && !altri.length)) {
+  const nota = h('p', { class: 'nota' }, `Annunci pubblicati dalle agenzie funebri su Aprilia News. Qui restano ${GIORNI_TENUTI} giorni. L'app non copia testi né foto: toccando un nome si apre la pagina originale.`);
+  const giorni = perGiornoDecesso(ctx.necrologi, oggi, minuti);
+  if (!giorni.length) {
     return [h('p', { class: 'vuoto' }, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.'), linkFonte(ctx), linkFuner24(ctx), nota];
   }
+  const fondo = [linkFonte(ctx), linkFuner24(ctx), nota];
+  if (ctx.necVista === 'funerali' && !ctx.necCercaAperta) {
+    const funerali = perGiornoFunerale(ctx.necrologi, oggi, minuti);
+    return [h('h2', { class: 'nec-titolo' }, 'Funerali'),
+      ...(funerali.length ? funerali.flatMap((g) => giorno(ctx, g, oggi, minuti, true)) : [h('p', { class: 'vuoto' }, 'Nessun funerale in programma tra gli annunci.')]), ...fondo];
+  }
+
   ctx.necCerca ??= '';
-  const perDecesso = ctx.necOrdine === 'decesso';
   const lista = h('div', { class: 'nec-lista' });
-  const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca', onclick: () => { ctx.necCerca = ''; campo.value = ''; mostra(); campo.focus(); } }, '✕');
-  const campo = h('input', { type: 'search', class: 'cerca-farmacie', placeholder: 'Cerca nome', 'aria-label': 'Cerca un annuncio per nome', autocomplete: 'off', value: ctx.necCerca,
-    oninput: (e) => { ctx.necCerca = e.target.value; mostra(); } });
-  // una sola riga: ricerca e, accanto, i due modi di ordinare (a capo solo con il testo molto grande)
-  const barra = h('div', { class: 'nec-barra' },
-    h('div', { class: 'cerca-box' }, lente(), campo, x),
-    h('div', { class: 'nec-ordine', role: 'group', 'aria-label': 'Ordina gli annunci per' },
-      ...[['esequie', 'Esequie'], ['decesso', 'Decesso']].map(([k, nome]) => h('button', { type: 'button', 'aria-pressed': String(perDecesso === (k === 'decesso')), onclick: () => { ctx.necOrdine = k; ctx.necTutti = false; ctx.ridisegna(); } }, nome))));
-  const GRUPPO = 10; // la pagina non deve diventare lunghissima: si mostrano i primi 10 annunci, gli altri dietro "Mostra altri"
+  const GRUPPO = 10; // si mostrano i giorni interi fino ad almeno 10 annunci, gli altri dietro "Mostra i giorni precedenti"
   const mostra = () => {
-    x.hidden = !ctx.necCerca;
-    const q = semplice(ctx.necCerca).trim();
-    const dentro = (a) => !q || semplice(a.nome).includes(q);
-    let spazio = q || ctx.necTutti ? Infinity : GRUPPO; // cercando si vede tutto quello che corrisponde
-    const taglia = (l) => { const p = l.slice(0, spazio); spazio -= p.length; return p; };
-    const nascosti = [];
-    const pezzi = [];
-    const blocco = (titolo, l) => { if (!l.length) return; const p = taglia(l); nascosti.push(l.length - p.length); if (p.length) pezzi.push(h('h2', { class: 'rif-sezione' }, titolo), ...p.map((a) => scheda(ctx, a, oggi, minuti))); };
-    if (perDecesso) blocco('Dal decesso più recente', annunciPerDecesso(ctx.necrologi, oggi, minuti).filter(dentro));
-    else {
-      const p = prossime.filter(dentro), r = altri.filter(dentro);
-      blocco('Prossime esequie', p);
-      blocco(p.length ? 'Esequie già svolte o non indicate' : 'Annunci recenti', r);
-    }
-    const resto = nascosti.reduce((a, b) => a + b, 0);
-    if (resto > 0) pezzi.push(h('button', { type: 'button', class: 'pulsante secondario nec-altri', onclick: () => { ctx.necTutti = true; mostra(); } }, `Mostra altri ${resto} annunci`));
+    const q = ctx.necCercaAperta ? semplice(ctx.necCerca).trim() : '';
+    const trovati = q ? giorni.map((g) => ({ ...g, annunci: g.annunci.filter((a) => semplice(a.nome).includes(q)) })).filter((g) => g.annunci.length) : giorni;
+    let visti = 0;
+    const scelti = q || ctx.necTutti ? trovati : trovati.filter((g) => { const dentro = visti < GRUPPO; visti += g.annunci.length; return dentro; });
+    const pezzi = scelti.flatMap((g) => giorno(ctx, g, oggi, minuti, false));
+    if (scelti.length < trovati.length) pezzi.push(h('button', { type: 'button', class: 'pulsante secondario nec-altri', onclick: () => { ctx.necTutti = true; mostra(); } }, 'Mostra i giorni precedenti'));
     if (!pezzi.length) pezzi.push(h('p', { class: 'vuoto' }, 'Nessun annuncio con questo nome.'));
     lista.replaceChildren(...pezzi);
   };
   mostra();
-  return [barra, lista, linkFonte(ctx), linkFuner24(ctx), nota];
+
+  if (ctx.necCercaAperta) {
+    const chiudi = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Chiudi la ricerca', onclick: () => ctx.mostraNecrologi('scomparsi') }, '✕');
+    const campo = h('input', { type: 'search', class: 'cerca-farmacie', placeholder: 'Cerca nome', 'aria-label': 'Cerca un annuncio per nome', autocomplete: 'off', value: ctx.necCerca,
+      oninput: (e) => { ctx.necCerca = e.target.value; mostra(); } });
+    return [h('div', { class: 'cerca-box nec-cerca' }, lente(), campo, chiudi), lista, ...fondo];
+  }
+
+  const diOggi = perGiornoFunerale(ctx.necrologi, oggi, minuti).find((g) => g.data === oggi)?.annunci.length ?? 0;
+  return [
+    diOggi > 0 && h('button', { type: 'button', class: 'nec-oggi', onclick: () => ctx.mostraNecrologi('funerali') }, h('span', {}, diOggi === 1 ? "Oggi c'è 1 funerale" : `Oggi ci sono ${diOggi} funerali`), h('span', { 'aria-hidden': 'true' }, '›')),
+    h('h2', { class: 'nec-titolo' }, 'Ultimi scomparsi'), lista, ...fondo].filter(Boolean);
 }

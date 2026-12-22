@@ -44,12 +44,13 @@ test('tastiBarra in una scheda: Home · 3 strumenti · Sezioni, uno solo acceso'
   assert.deepEqual(acceso(tastiBarra('farmacie', undefined, false, { strumento: 'inventato' })), ['turno']);
   assert.deepEqual(acceso(tastiBarra('farmacie', undefined, true)), ['altro']);
 });
-test('tastiBarra: Notizie segue la categoria, Necrologi segue l\'ordine', () => {
+test('tastiBarra: Notizie segue la categoria, Necrologi segue la parte della pagina', () => {
   assert.deepEqual(acceso(tastiBarra('home', undefined, false, { categoriaTop: true })), ['top']);
   assert.deepEqual(acceso(tastiBarra('home', undefined, false, { categoriaTop: false })), ['categorie']);
   assert.deepEqual(acceso(tastiBarra('home', undefined, false, { strumento: 'cerca', categoriaTop: true })), ['cerca']);
-  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, { necOrdine: 'decesso' })), ['decesso']);
-  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, {})), ['esequie']);
+  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, { necVista: 'funerali' })), ['funerali']);
+  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, {})), ['scomparsi']);
+  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, { necVista: 'funerali', necCercaAperta: true })), ['cerca']);
 });
 test('tastiBarra nei Bus: Dove vai · Linee · Fermata, acceso secondo la parte della pagina', () => {
   assert.deepEqual(tastiBarra('bus', undefined).map((x) => x.nome), ['Home', 'Dove vai', 'Linee', 'Fermata', 'Sezioni']);

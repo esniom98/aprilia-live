@@ -1,6 +1,6 @@
 // Necrologi: logica pura. Dati da dati/necrologi.json (li scrive il raccoglitore leggendo Aprilia News).
 // Argomento delicato: solo nome, età, decesso, esequie e il link all'annuncio originale. Niente foto, niente testi copiati.
-import { oggiIso, piuGiorni, dataEstesa, giornoEMese } from './rifiuti.js';
+import { oggiIso, piuGiorni, dataEstesa } from './rifiuti.js';
 import { adessoAprilia } from './farmacie.js';
 
 export const GIORNI_TENUTI = 30;
@@ -36,31 +36,36 @@ export function annunciDi(dati, oggi = oggiIso(), minuti = null) {
   return { prossime, altri };
 }
 
-/** Tutti gli annunci recenti in un solo elenco, decesso più recente per primo. */
-export function annunciPerDecesso(dati, oggi = oggiIso(), minuti = null) {
+const gruppi = (lista, chiave) => [...new Set(lista.map(chiave))].map((data) => ({ data, annunci: lista.filter((a) => chiave(a) === data) }));
+
+/** Ultimi scomparsi: annunci recenti divisi per giorno del decesso, il più recente per primo. */
+export function perGiornoDecesso(dati, oggi = oggiIso(), minuti = null) {
   const { prossime, altri } = annunciDi(dati, oggi, minuti);
-  return [...prossime, ...altri].sort((x, y) => y.decesso.data.localeCompare(x.decesso.data) || x.nome.localeCompare(y.nome));
+  const tutti = [...prossime, ...altri].sort((x, y) => y.decesso.data.localeCompare(x.decesso.data) || x.nome.localeCompare(y.nome));
+  return gruppi(tutti, (a) => a.decesso.data);
 }
+
+/** Funerali ancora da fare, divisi per giorno, dal più vicino. */
+export const perGiornoFunerale = (dati, oggi = oggiIso(), minuti = null) => gruppi(annunciDi(dati, oggi, minuti).prossime, (a) => a.funerale.data);
 
 const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
-/** "Oggi", "Domani" oppure "Lunedì 21 dicembre". */
-export function quandoEsequie(data, oggi = oggiIso()) {
-  if (data === oggi) return 'Oggi';
-  if (data === piuGiorni(oggi, 1)) return 'Domani';
-  return maiuscola(dataEstesa(data));
+/** Titolo di un giorno: ['Ieri', 'lunedì 21 dicembre'] oppure ['Sabato', '19 dicembre']. */
+export function titoloGiorno(data, oggi = oggiIso()) {
+  const esteso = dataEstesa(data).toLowerCase();
+  const nome = data === oggi ? 'Oggi' : data === piuGiorni(oggi, -1) ? 'Ieri' : data === piuGiorni(oggi, 1) ? 'Domani' : null;
+  if (nome) return [nome, esteso];
+  const [settimana, ...resto] = esteso.split(' ');
+  return [maiuscola(settimana), resto.join(' ')];
 }
 
-/** "Oggi · ore 10:30" */
-export const testoEsequie = (f, oggi = oggiIso()) => `${quandoEsequie(f.data, oggi)} · ore ${f.ora}`;
-
-/** "84 anni · decesso il 20 dicembre · Aprilia" (le parti mancanti si saltano). */
-export function rigaDecesso(a) {
-  const parti = [];
-  if (Number.isInteger(a.eta) && a.eta > 0 && a.eta < 125) parti.push(`${a.eta} anni`);
-  parti.push(`decesso il ${giornoEMese(a.decesso.data)}`);
-  if (a.decesso.luogo) parti.push(a.decesso.luogo.replace(/\s*\(LT\)$/i, ''));
-  return parti.join(' · ');
+/** La riga del funerale sotto il nome: "Funerale domani alle 10:30", "Funerale già svolto", "Funerale da confermare". */
+export function rigaFunerale(a, oggi = oggiIso(), minuti = null) {
+  const f = a.funerale;
+  if (!f) return 'Funerale da confermare';
+  if (esequieFinite(f, oggi, minuti)) return 'Funerale già svolto';
+  const giorno = f.data === oggi ? 'oggi' : f.data === piuGiorni(oggi, 1) ? 'domani' : dataEstesa(f.data).toLowerCase();
+  return `Funerale ${giorno} alle ${f.ora}`;
 }
 
 /** Per il menù: quante esequie ci sono oggi e quante nei prossimi giorni. */
