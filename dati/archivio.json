@@ -1,6 +1,40 @@
 {
  "articoli": [
   {
+   "id": "bdce513eb8e5",
+   "titolo": "Soldi per superare i concorsi nelle forze dell’ordine: coinvolto anche un 23enne di Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOcFk0MWtvcmtQSmx6ZFJOVHRUWGIxdUJDbTVlTlpFTW80TThfaGFhNzhLUTdPb3VXbFFMaEdZcEF2RE1ybEpFbjljUzJFbzZLUElpaEVFVEpvMmt6YkVENElqT1ZLemI0XzluSGlKMldMaTE5RndXTkg1d09HaDJTTnZwVXFHWmI0OUVTQXFZTWlmSE9hRFBFbUYzSG1uT2tUYzRCU0VtMF9ZVGZVZzRHMTRrcHN4aE81cW5nSEswcU1FRDB6MnhITE1jaEFoZUd4QWcw?oc=5",
+   "immagine": null,
+   "data": "2026-12-22T19:00:01.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Concorsi in Polizia, soldi per superare le prove: nell’inchi\"",
+   "originaleTentativi": 1
+  },
+  {
+   "id": "cc686204df79",
+   "titolo": "Europa Verde Aprilia: “Il comune blocchi il transito dei mezzi pesanti in via Scrivia”",
+   "sottotitolo": "APRILIA – Quanto accaduto nel pomeriggio di venerdì 18 dicembre in via Scrivia – con un camion...",
+   "link": "https://www.aprilianews.it/politica/europa-verde-aprilia-il-comune-blocchi-il-transito-dei-mezzi-pesanti-in-via-scrivia/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/11/Sara-Samperi-1-scaled.jpeg",
+   "data": "2026-12-22T18:58:16.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"europa verde\" nel titolo, \"il comune\" nel titolo (20 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "68ea44d7fa1b",
    "titolo": "Viaggia contromano sulla Pontina, l’auto della polizia fa da barriera ed evita la tragedia",
    "sottotitolo": "Il sorpasso e il blocco del traffico dopo i ripetuti richiami della Stradale di Aprilia. Alla guida del mezzo un anziano in stato confusionale",
