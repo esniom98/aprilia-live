@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "ccb55f71ee8f",
+   "titolo": "Mazzette per i concorsi nelle forze armate: ci sono indagati anche in provincia",
+   "sottotitolo": "Figure centrali dell'indagine della procura di Santa Maria Capua Vetere sono un militare dell'Aeronautica e la moglie di poliziotta",
+   "link": "https://www.latinatoday.it/cronaca/corruzione-concorsi-pubblici-indagati-aprilia.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/68207859580061/guardia-finanza-generica-3.jpg",
+   "data": "2026-12-22T12:13:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"indagati\" nel titolo, \"indagin\" nel sottotitolo, \"procura\" nel sottotitolo (14 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "82ddb7b085d5",
    "titolo": "APRILIA: AL VIA GARA PER LA MODERNIZZAZIONE DELL’IMPIANTO DI SELEZIONE DELLE RACCOLTE DIFFERENZIATE",
    "sottotitolo": "Un investimento da 3,3 milioni di euro finanziato dalla Regione Lazio per migliorare la qualità del riciclo e l’efficienza del servizio. Progetto Ambiente Spa compie un passo…",
