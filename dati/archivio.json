@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "ff77242e40f6",
+   "titolo": "Tragedia ad Aprilia: 25enne trovato morto in casa",
+   "sottotitolo": "APRILIA – Tragedia ad Aprilia, 25enne trovato morto in casa. Mistero ad Aprilia per la morte...",
+   "link": "https://www.aprilianews.it/cronaca/tragedia-ad-aprilia-25enne-trovato-morto-in-casa/",
+   "immagine": null,
+   "data": "2026-12-22T15:04:27.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"morto\" nel titolo, \"morto\" nel sottotitolo (9 punti)",
+   "immagineTentativi": 1
+  },
+  {
    "id": "63c25637f0b3",
    "titolo": "Anziano contromano sulla Pontina, la Polizia Stradale evita la tragedia",
    "sottotitolo": "In stato confusionale ha imboccato la statale in direzione opposta. L'intervento della Stradale di Aprilia ha permesso di bloccare il traffico e fermare l'auto",
