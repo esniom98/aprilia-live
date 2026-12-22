@@ -1,6 +1,43 @@
 {
  "articoli": [
   {
+   "id": "92d2506d84ec",
+   "titolo": "RUBANO UNA PANDA A ROMA, POI AD APRILIA TROVANO 8 AUTO RUBATE: 67ENNE CONDANNATO PER FURTO",
+   "sottotitolo": "Fermati con un’auto rubata a Roma, trovano otto mezzi oggetto di furto nella casa di uno dei due complici È stato assolto dal reato di riciclaggio e condannato a 1 anno e 8 mesi…",
+   "link": "https://latinatu.it/rubano-una-panda-a-roma-poi-ad-aprilia-trovano-8-auto-rubate-67enne-condannato-per-furto/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/Polizia_stradale-1.jpg",
+   "data": "2026-12-22T16:20:19.000Z",
+   "sezioniSito": [
+    "giudiziaria",
+    "#aprilia",
+    "#furto",
+    "#riciclaggio"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"furto\" nel titolo, \"rubat\" nel titolo, \"condannat\" nel titolo, \"furto\" nel sottotitolo, \"rubat\" nel sottotitolo, \"condannat\" nel sottotitolo (27 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "7b236aa8093f",
+   "titolo": "Trovati con droga, contanti, un coltello e con un furgone rubato, denunciati 2 apriliani",
+   "sottotitolo": "ARDEA – Nel corso del fine settimana appena trascorso, i Carabinieri della Compagnia di Anzio hanno...",
+   "link": "https://www.aprilianews.it/cronaca/trovati-con-droga-contanti-un-coltello-e-con-un-furgone-rubato-denunciati-2-apriliani/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/10/14.10.2026-SABAUDIA-LT-SVENTATO-DAI-CARABINIERI-MAXI-FURTO-DI-RAME.-REFURTIVA-INTERAMENTE-RECUPERATA.jpg",
+   "data": "2026-12-22T15:31:11.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"rubat\" nel titolo, \"denunc\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo (19 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "ff77242e40f6",
    "titolo": "Tragedia ad Aprilia: 25enne trovato morto in casa",
    "sottotitolo": "APRILIA – Tragedia ad Aprilia, 25enne trovato morto in casa. Mistero ad Aprilia per la morte...",
