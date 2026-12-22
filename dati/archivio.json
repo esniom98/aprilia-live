@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "4da0b6cd8ee6",
+   "titolo": "Controlli ad Ardea: denunciati un 26enne ed un 72enne di Aprilia",
+   "sottotitolo": "Nel corso del medesimo servizio, 4 persone sono state segnalate alla competente Prefettura quali assuntori di sostanze stupefacenti",
+   "link": "https://www.studio93.it/controlli-ad-ardea-denunciati-un-26enne-ed-un-72enne-di-aprilia",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/O1hdxAz55ZubKxrGRDXONEZjwcBjFAqVbIy4tKbM.jpg",
+   "data": "2026-12-22T09:20:00.000Z",
+   "sezioniSito": [
+    "ardea",
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"denunc\" nel titolo, \"controlli\" nel titolo (7 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "1dd773d78a74",
    "titolo": "Aprilia, Asam: passaggio di consegne al nuovo liquidatore unico",
    "sottotitolo": "Giampiero Sirleo incontrerà tra il Collegio dei liquidatori uscente. Al centro del suo incarico la ricognizione della situazione aziendale L'articolo Aprilia, Asam: passaggio di…",
@@ -22,7 +42,8 @@
    "categoria": "politica",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"asam\" nel titolo, \"liquidator\" nel titolo, \"asam\" nel sottotitolo, \"liquidator\" nel sottotitolo (18 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineControlli": 1
   },
   {
    "id": "7c282ae33314",
@@ -1314,6 +1335,23 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo (12 punti)",
    "originaleTentativi": 3
+  },
+  {
+   "id": "273ffb0cb654",
+   "titolo": "Tabellino partita Città di Aprilia vs Nuovo Latina",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQNmtKVkEyLU1JMGRlUW40b1lWRkFMZUZPWDl5V0k1MzEzSTZYaVREaktHeGZCb0d6QTc4NGdVRzZoTzJzVmNfUEtwSGFxYjF6dFZNV1BUMkhCdUNfRDhaTGFERThSb1R6eEJQZkJSNlctVGR3ZHlGVXA1bWFvOWNwakpXQk5nVV9kN0M0ZHhQd1JPMTU4YXNsYkpKZlNYZXY3MkxLcEhPUWpiaTZzc1JPMVBNd0J3MHprNGFiMVJ3?oc=5",
+   "immagine": null,
+   "data": "2026-12-20T22:19:40.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Tuttocampo",
+   "fonteUrl": "https://www.tuttocampo.it",
+   "fonte": "Tuttocampo",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo (12 punti)",
+   "originaleTentativi": 1
   },
   {
    "id": "3b2281319a96",
