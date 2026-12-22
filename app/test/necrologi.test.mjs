@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { annunciDi, necrologiValidi, perGiornoDecesso, perGiornoFunerale, titoloGiorno, rigaFunerale, riassuntoNecrologi } from '../js/necrologi.js';
+import { annunciDi, necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, rigaFunerale, rigaMorte, riassuntoNecrologi } from '../js/necrologi.js';
 
 const L = (id) => `https://www.aprilianews.it/servizi/necrologi/${id}/`;
 const dati = {
@@ -26,11 +26,12 @@ test('file non valido: niente annunci', () => {
   assert.deepEqual(annunciDi({}, '2026-12-21'), { prossime: [], altri: [] });
 });
 
-test('titoli dei giorni', () => {
-  assert.deepEqual(titoloGiorno('2026-12-21', '2026-12-21'), ['Oggi', 'lunedì 21 dicembre']);
-  assert.deepEqual(titoloGiorno('2026-12-20', '2026-12-21'), ['Ieri', 'domenica 20 dicembre']);
+test('titoli dei giorni e riga del decesso', () => {
+  assert.deepEqual(titoloGiorno('2026-12-21', '2026-12-21'), ['Funerali di oggi', 'lunedì 21 dicembre']);
   assert.deepEqual(titoloGiorno('2026-12-22', '2026-12-21'), ['Domani', 'martedì 22 dicembre']);
-  assert.deepEqual(titoloGiorno('2026-12-19', '2026-12-21'), ['Sabato', '19 dicembre']);
+  assert.deepEqual(titoloGiorno('2026-12-24', '2026-12-21'), ['Giovedì', '24 dicembre']);
+  assert.equal(rigaMorte(dati.annunci[0], '2026-12-21'), 'Decesso ieri, 20 dicembre');
+  assert.equal(rigaMorte(dati.annunci[2], '2026-12-21'), 'Decesso il 18 dicembre');
 });
 
 test('riga del funerale: in arrivo, già svolto o da confermare', () => {
@@ -46,10 +47,14 @@ test('riassunto per il menù', () => {
   assert.deepEqual(riassuntoNecrologi(dati, '2026-12-21'), { oggi: 1, prossime: 2, totale: 4 });
 });
 
-test('ultimi scomparsi per giorno di decesso, funerali per giorno di funerale', () => {
-  const ids = (g) => g.map((x) => [x.data, x.annunci.map((a) => a.id)]);
-  assert.deepEqual(ids(perGiornoDecesso(dati, '2026-12-21')), [['2026-12-20', ['a']], ['2026-12-19', ['b']], ['2026-12-18', ['c']], ['2026-12-10', ['f']]]);
-  assert.deepEqual(ids(perGiornoFunerale(dati, '2026-12-21')), [['2026-12-21', ['b']], ['2026-12-22', ['a']]]);
+test('elenco per giorno: nuovi annunci, funerali per giorno, da confermare e già svolti', () => {
+  const r = elencoPerGiorno(dati, '2026-12-21');
+  const ids = (l) => l.map((a) => a.id);
+  assert.deepEqual(ids(r.nuovi), ['a']);
+  assert.deepEqual(r.funerali.map((g) => [g.data, ids(g.annunci)]), [['2026-12-21', ['b']], ['2026-12-22', ['a']]]);
+  assert.deepEqual(ids(r.daConfermare), ['c']);
+  assert.deepEqual(ids(r.svolti), ['f']);
+  assert.deepEqual(ids(tuttiRecenti(dati, '2026-12-21')), ['a', 'b', 'c', 'f']);
 });
 
 test('le esequie restano prossime fino a 2 ore dopo l\'ora scritta, poi passano tra quelle già svolte', async () => {
