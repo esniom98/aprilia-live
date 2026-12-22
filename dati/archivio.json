@@ -1,6 +1,46 @@
 {
  "articoli": [
   {
+   "id": "d77c1ca11268",
+   "titolo": "Meteo Aprilia, 23 dicembre 2026: dalle nubi notturne al sereno",
+   "sottotitolo": "Ad Aprilia il 23 dicembre 2026 il cielo cambierà volto nel corso della giornata: ecco temperature, vento e condizioni previste.",
+   "link": "https://www.studio93.it/meteo-aprilia-23-dicembre-2026-dalle-nubi-notturne-al-sereno",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/lvVWKQF5Gm2NUq27uqTGwKa8TdAFuqfVFhhfgPak.jpg",
+   "data": "2026-12-22T14:00:06.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "cd16009e3f0b",
+   "titolo": "Pontina, auto contromano fermata dalla Polstrada di Aprilia",
+   "sottotitolo": "La notte scorsa una pattuglia ha scongiurato il frontale con un'auto",
+   "link": "https://www.studio93.it/pontina-auto-contromano-fermata-dalla-polstrada-di-aprilia",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/5Q49lPRavsLQEcSe6hTepHsYocrU0aIXPb4GUySq.jpg",
+   "data": "2026-12-22T13:50:35.000Z",
+   "sezioniSito": [
+    "latina",
+    "aprilia",
+    "cronaca",
+    "in primo piano",
+    "notizie in copertina",
+    "polizia stradale",
+    "pontina"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "b5e1983d3fb6",
    "titolo": "Contromano sulla Pontina, la polizia stradale evita il peggio",
    "sottotitolo": "Attimi di grande tensione la notte scorsa lungo la Strada Statale 148 Pontina, dove il tempestivo...",
@@ -15,7 +55,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "ca57d55b96d9",
