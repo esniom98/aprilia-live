@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "edaaf2847828",
+   "titolo": "Aprilia, ragazzo trovato morto in casa: la Procura dispone l'autopsia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVF9fU3ZnallTOFlvTDJEa1pNaGRLRUJmRmhsZkpPZDZ6RVl4ejZmUzJYTHplX21xYmllaEVzOVRCTjJJZGlvWERkUkVyXzRaMzRXU1lzSGMyZGxkQ3gtQUFLM19jWHZrbWIxQjhoWEp4TGtGTTd1Z1RjTy1zWk4xNENxR1NyZmJuRzZFdXhubDVuRUti?oc=5",
+   "immagine": null,
+   "data": "2026-12-22T09:30:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Eventi e News",
+   "fonteUrl": "https://www.eventi.news",
+   "fonte": "Eventi e News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"morto\" nel titolo, \"procura\" nel titolo (4 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "4da0b6cd8ee6",
    "titolo": "Controlli ad Ardea: denunciati un 26enne ed un 72enne di Aprilia",
    "sottotitolo": "Nel corso del medesimo servizio, 4 persone sono state segnalate alla competente Prefettura quali assuntori di sostanze stupefacenti",
@@ -43,7 +60,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"asam\" nel titolo, \"liquidator\" nel titolo, \"asam\" nel sottotitolo, \"liquidator\" nel sottotitolo (18 punti)",
    "immagineProvata": true,
-   "immagineControlli": 1
+   "immagineControlli": 1,
+   "immagineVerificata": true
   },
   {
    "id": "7c282ae33314",
@@ -1351,7 +1369,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo (12 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "3b2281319a96",
