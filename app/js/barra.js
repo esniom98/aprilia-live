@@ -44,7 +44,7 @@ export const STRUMENTI = {
   farmacie: [{ id: 'turno', nome: 'Di turno' }, { id: 'aperte', nome: 'Aperte ora' }, { id: 'vicino', nome: 'Vicino a me' }],
   oggi: [{ id: 'ore', nome: 'Ore' }, { id: 'giorni', nome: 'Giorni' }, { id: 'aria', nome: 'Aria' }],
   rifiuti: [{ id: 'oggi', nome: 'Oggi' }, { id: 'calendario', nome: 'Calendario' }, { id: 'cosa', nome: 'Cosa butto?' }],
-  necrologi: [{ id: 'esequie', nome: 'Esequie' }, { id: 'decesso', nome: 'Decesso' }, { id: 'cerca', nome: 'Cerca nome' }],
+  necrologi: [{ id: 'scomparsi', nome: 'Scomparsi' }, { id: 'funerali', nome: 'Funerali' }, { id: 'cerca', nome: 'Cerca' }],
   numeri: [{ id: '112', nome: '112' }, { id: 'salute', nome: 'Salute' }, { id: 'comune', nome: 'Comune' }],
   bus: [{ id: 'dove', nome: 'Dove vai' }, { id: 'linee', nome: 'Linee' }, { id: 'fermata', nome: 'Fermata' }]
 };
@@ -52,7 +52,7 @@ export const STRUMENTI = {
 /**
  * I cinque tasti, con quello acceso.
  * - In una scheda (Notizie, Meteo, Farmacie, Rifiuti, Necrologi, Numeri utili): Home · 3 strumenti della scheda · Sezioni.
- *   stato = { strumento: l'ultimo toccato, categoriaTop: si è in "Top", necOrdine: 'esequie' | 'decesso', busStrumento: 'dove' | 'linee' | 'fermata' }
+ *   stato = { strumento: l'ultimo toccato, categoriaTop: si è in "Top", necVista: 'scomparsi' | 'funerali', necCercaAperta, busStrumento: 'dove' | 'linee' | 'fermata' }
  * - Nel menù e nelle pagine Cerca, Salvate, Impostazioni: Home · 3 sezioni scelte · Altro.
  */
 export function tastiBarra(vista, scelte, altroAperto = false, stato = {}) {
@@ -60,7 +60,7 @@ export function tastiBarra(vista, scelte, altroAperto = false, stato = {}) {
   if (strumenti) {
     let acceso = stato.strumento && strumenti.some((t) => t.id === stato.strumento) ? stato.strumento : strumenti[0].id;
     if (vista === 'home' && acceso !== 'cerca') acceso = stato.categoriaTop === false ? 'categorie' : 'top';
-    if (vista === 'necrologi' && acceso !== 'cerca') acceso = stato.necOrdine === 'decesso' ? 'decesso' : 'esequie';
+    if (vista === 'necrologi') acceso = stato.necCercaAperta ? 'cerca' : stato.necVista === 'funerali' ? 'funerali' : 'scomparsi';
     if (vista === 'bus') acceso = strumenti.some((t) => t.id === stato.busStrumento) ? stato.busStrumento : 'dove';
     return [
       { id: 'menu', tipo: 'home', nome: 'Home', vista: 'menu', acceso: false },
