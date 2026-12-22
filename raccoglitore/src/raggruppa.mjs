@@ -43,6 +43,7 @@ export function uniformaNumeri(testo = '') {
     .replace(/\b(\d{1,3}) anni\b/g, '$1enne')
     .replace(/\b([a-z]+?)(enne|mila)\b/g, (x, n, fine) => { const v = numeroInLettere(n) ?? numeroInLettere(`${n}i`) ?? numeroInLettere(`${n}a`) ?? numeroInLettere(`${n}e`) ?? numeroInLettere(`${n}o`); return v ? `${v}${fine}` : x; });
 }
+const ETA = /^\d{1,3}enn/; // come resta "25enne" dopo parole()
 const eta = (t) => new Set([...uniformaNumeri(t).matchAll(/\b(\d{1,3})enne\b/g)].map((m) => m[1]));
 // numeri dei titoli ("107", "24", "8mila", "46enne"); non contano anni (2026) e date ("15 dicembre")
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
@@ -67,7 +68,8 @@ const VALORI = {
   luoghi: [],
   protagonista: { categorie: ['eventi'], nonPer: [], massimoTitoli: 3 },
   alias: [],
-  indizi: { minimo: 2, minimoTesto: 3, ore: 24, massimoStorieSettimana: 4, paroleGeneriche: [], luoghiValgonoMezzo: true },
+  modiDiDire: [],
+  indizi: { minimo: 2, minimoTesto: 3, minimoConEta: 2, articoliSommati: 6, ore: 24, massimoStorieSettimana: 4, paroleGeneriche: [], luoghiValgonoMezzo: true },
   collegamenti: VALORI_COLLEGAMENTI
 };
 
@@ -82,6 +84,8 @@ export function regole(cfg = {}) {
 // ranking.json → raggruppamento.alias: [["Asam", "Aprilia Multiservizi", "Multiservizi", "ASAM"], ...]: il primo nome è quello
 // che si usa per confrontare, gli altri sono modi diversi di chiamare lo stesso ente. Prima di confrontare gli articoli si
 // riscrivono titolo e sottotitolo con il primo nome (solo per il raggruppamento: nell'app i titoli restano come sono).
+// Allo stesso modo ranking.json → raggruppamento.modiDiDire: espressioni che vogliono dire la stessa cosa
+// ("trovato morto" e "ritrovato senza vita" sono 5 parole tutte diverse per lo stesso fatto).
 const SPAZIO_PAROLA = '(?<![\\p{L}\\p{N}])';
 const FINE_PAROLA = '(?![\\p{L}\\p{N}])';
 const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -103,12 +107,13 @@ const jaccard = (x, y) => {
 };
 
 // Prepara gli articoli e le prove tra due articoli.
-function confrontatore(articoli, cfg, impronte = new Map()) {
+function confrontatore(articoli, cfg, impronte = new Map(), contesto = articoli) {
   const R = regole(cfg);
   const dizionario = creaDizionario(articoli);
+  const generiche = new Set([...parole((R.indizi.paroleGeneriche ?? []).join(' '))]);
   // quartieri e posti: non sono protagonisti (il presepe e la panchina rossa di Carroceto sono due notizie diverse)
   const luoghi = new Set(R.luoghi.flatMap((l) => normalizza(l).split(' ')).filter((w) => w.length >= 4));
-  const rari = new Set([...nomiRari(articoli, dizionario, R.protagonista.massimoTitoli)].filter((n) => !luoghi.has(n)));
+  const rari = new Set([...nomiRari(contesto, dizionario, R.protagonista.massimoTitoli)].filter((n) => !luoghi.has(n)));
   const categoriePerNome = new Set(R.protagonista.categorie ?? []);
   const nonPerNome = R.protagonista.nonPer ?? [];
   // frasi "di sito": compaiono nei sottotitoli di 3 o più articoli della stessa testata (es. "News di Aprilia in tempo reale"
@@ -176,7 +181,9 @@ function confrontatore(articoli, cfg, impronte = new Map()) {
   const prova = (a, b) => {
     if (a.link === b.link) return { forza: 2, tipo: 'stesso indirizzo' };
     const sim = similarita(a._parole, b._parole);
-    if (sim >= R.sogliaTitoli && (!stessaTestata(a, b) || jaccard(a._parole, b._parole) >= R.sogliaStessaTestata)) return { forza: sim, tipo: 'titoli simili' };
+    // se tutte le parole in comune sono generiche ("arrestati", "due", "uomini") i titoli non sono una prova, salvo titoli quasi uguali
+    const soloGeneriche = sim < R.quasiUguali && ![...a._parole].some((w) => b._parole.has(w) && !generiche.has(w));
+    if (sim >= R.sogliaTitoli && !soloGeneriche && (!stessaTestata(a, b) || jaccard(a._parole, b._parole) >= R.sogliaStessaTestata)) return { forza: sim, tipo: 'titoli simili' };
     if (sim <= 0) return null; // nessuna parola in comune nei titoli: servono gli indizi (seconda fase)
     if (frasiComuni(a, b)) return { forza: R.sogliaTitoli, tipo: 'stesso comunicato' };
     if (R.sogliaContenuto > 0 && a._haSotto && b._haSotto && a.categoria && a.categoria === b.categoria
@@ -265,6 +272,8 @@ class Storie {
  *  - testi: Map (o oggetto) id → testo dell'articolo (src/lettura.mjs). Senza testi la terza fase usa titolo e sottotitolo.
  *  - impronte: Map (o oggetto) id → impronta del testo (collegamenti.mjs, improntaDi), al posto dei testi (banco di prova).
  *  - giudizi: Map chiave coppia → { stesso, sicurezza } con le risposte del giudice (src/giudice.mjs, dati/giudizi.json).
+ *  - contesto: tutti gli articoli conosciuti (archivio), anche più vecchi di quelli da raggruppare: servono solo a contare quanto è raro
+ *    un nome. Senza, "Antonino" (5 titoli) diventava raro appena i primi articoli uscivano dai 7 giorni, e univa eventi diversi.
  *  - dubbi: un array dove si aggiungono i casi dubbi senza risposta del giudice (da chiedere: vedi decidiDubbi).
  */
 const comeMap = (x) => (x instanceof Map ? x : new Map(Object.entries(x ?? {})));
@@ -283,8 +292,9 @@ function impronteDa({ testi, impronte }) {
 
 export function raggruppa(articoliVeri, cfg, opzioni = {}) {
   const impronte = impronteDa(opzioni);
-  const articoli = conAlias(articoliVeri, regole(cfg).alias);
-  const { prepara, prova, bloccoStorie, R } = confrontatore(articoli, cfg, impronte);
+  const { alias, modiDiDire } = regole(cfg);
+  const articoli = conAlias(articoliVeri, [...alias, ...modiDiDire]);
+  const { prepara, prova, bloccoStorie, R } = confrontatore(articoli, cfg, impronte, opzioni.contesto ?? articoli);
   // ordine fisso (data, poi indirizzo): lo stesso elenco dà sempre le stesse storie
   const pronti = articoli.map(prepara).sort((a, b) => a._ms - b._ms || String(a.link).localeCompare(String(b.link)));
   const finestra = R.finestraOre * 3600e3;
@@ -315,7 +325,9 @@ const toglidati = (a) => a._originale;
 
 /**
  * Seconda fase: unisce due storie che le prove tra articoli non hanno messo insieme ma che hanno almeno
- * 'indizi.minimo' INDIZI in comune nei titoli (o 1 nei titoli e 'indizi.minimoTesto' contando i sottotitoli).
+ * 'indizi.minimo' INDIZI in comune nei titoli (o 1 nei titoli e 'indizi.minimoTesto' contando i sottotitoli,
+ * 'indizi.minimoConEta' se uno è la stessa età), tutti nella stessa coppia di articoli se le due storie insieme
+ * hanno più di 'indizi.articoliSommati' articoli.
  * Un indizio è una parola che nei giorni vicini compare SOLO in queste due storie (es. "46enne" e "distributore",
  * "kartodromo" e "dissequestrato"). I nomi dei quartieri e dei paesi valgono mezzo indizio (molte notizie diverse
  * succedono nello stesso posto: il presepe e la panchina rossa di Carroceto). Le parole di 'indizi.paroleGeneriche'
@@ -330,13 +342,19 @@ function unisciPerIndizi(storie, R) {
   const generiche = new Set([...parole((ind.paroleGeneriche ?? []).join(' '))]);
   const luoghi = new Set([...parole((R.luoghi ?? []).join(' '))]);
   const utili = (testo) => [...parole(uniformaNumeri(testo))].filter((w) => (w.length >= 4 || /\d/.test(w)) && !generiche.has(w));
+  const memoria = new Map();
+  const paroleArticolo = (a) => {
+    if (!memoria.has(a)) memoria.set(a, { parole: new Set(utili(a.titolo ?? '')), testo: new Set(utili(`${a.titolo ?? ''} ${pulisciSottotitolo(a.sottotitolo)}`)) });
+    return memoria.get(a);
+  };
   for (let giro = 0; giro < 6; giro++) {
     const gruppi = storie.articoli.map((_, i) => i).filter((i) => storie.padre[i] === i).map((r) => ({ r, arts: storie.membri[r].map((k) => storie.articoli[k]) }));
     const info = gruppi.map(({ r, arts }) => ({
       r,
       da: Math.min(...arts.map((a) => a._ms)), a: Math.max(...arts.map((a) => a._ms)),
-      parole: new Set(arts.flatMap((a) => utili(a.titolo ?? ''))),
-      testo: new Set(arts.flatMap((a) => utili(`${a.titolo ?? ''} ${pulisciSottotitolo(a.sottotitolo)}`))),
+      articoli: arts.map(paroleArticolo),
+      parole: new Set(arts.flatMap((a) => [...paroleArticolo(a).parole])),
+      testo: new Set(arts.flatMap((a) => [...paroleArticolo(a).testo])),
       categorie: new Set(arts.map((a) => a.categoria).filter(Boolean)),
       fonti: new Set(arts.map((a) => a._fonte)),
       numeri: new Set(arts.flatMap((a) => [...a._numeri]))
@@ -353,22 +371,45 @@ function unisciPerIndizi(storie, R) {
       if (new Set([...x.fonti, ...y.fonti]).size < 2) continue;
       // es. "fermati 107 soggetti e 91 veicoli" (controlli dei Carabinieri) e "fermata sulla Pontina con 8mila euro, 46enne"
       if (x.numeri.size && y.numeri.size && ![...x.numeri].some((n) => y.numeri.has(n))) continue;
-      const conta = (campo) => {
-        let n = 0;
+      // peso di ogni parola in comune tra le due storie (0 = non è un indizio)
+      const pesiIndizi = (campo) => {
+        const pesi = new Map();
         for (const w of x[campo]) {
           if (!y[campo].has(w)) continue;
           if (info.filter((z) => z[campo].has(w) && (vicine(z, x) || vicine(z, y))).length > 2) continue;
           // parola "di tutti i giorni": nei titoli di troppe storie della settimana (es. "raccolta": differenziata, fondi, porta a porta)
           if (ind.massimoStorieSettimana && (frequenti.get(w) ?? 0) > ind.massimoStorieSettimana) continue;
-          n += ind.luoghiValgonoMezzo && luoghi.has(w) ? 0.5 : 1;
+          pesi.set(w, ind.luoghiValgonoMezzo && luoghi.has(w) ? 0.5 : 1);
         }
-        return n;
+        return pesi;
       };
-      const neiTitoli = conta('parole');
-      if (neiTitoli < 1) continue;
-      const nelTesto = neiTitoli >= ind.minimo ? 0 : conta('testo');
-      if (neiTitoli < ind.minimo && !(ind.minimoTesto && nelTesto >= ind.minimoTesto)) continue;
-      candidate.push([neiTitoli * 10 + nelTesto, x.r, y.r]);
+      const pesiTitoli = pesiIndizi('parole');
+      if (!pesiTitoli.size) continue;
+      const pesiTesto = pesiIndizi('testo');
+      // Gli indizi devono stare tutti nella STESSA coppia di articoli (uno per storia): una storia con 30 titoli contiene
+      // così tante parole che, sommandole tutte, si aggancerebbe a qualunque notizia (22/12: furto al Banco Alimentare,
+      // acqua pubblica e parco canile in una storia sola).
+      // Con pochi articoli in tutto (al massimo 'articoliSommati') il rischio non c'è e si sommano, come prima.
+      const poche = x.articoli.length + y.articoli.length <= (ind.articoliSommati ?? 0);
+      let forza = 0;
+      for (const p of poche ? [x] : x.articoli) for (const q of poche ? [y] : y.articoli) {
+        const somma = (campo, pesi, solo = () => true) => {
+          let n = 0;
+          for (const [w, peso] of pesi) if (p[campo].has(w) && q[campo].has(w) && solo(w)) n += peso;
+          return n;
+        };
+        const neiTitoli = somma('parole', pesiTitoli);
+        if (neiTitoli < 1) continue;
+        const nelTesto = neiTitoli >= ind.minimo ? 0 : somma('testo', pesiTesto);
+        // stessa età (es. "25enne" e "un giovane di 25 anni") scritta solo in queste due storie: è l'indizio più forte sulla
+        // persona, quindi bastano 'minimoConEta' indizi in tutto, se nei titoli ce n'è uno che non è l'età (es. "autopsia")
+        const conEta = ind.minimoConEta > 0 && nelTesto >= ind.minimoConEta && somma('testo', pesiTesto, (w) => ETA.test(w)) >= 1
+          && somma('parole', pesiTitoli, (w) => !ETA.test(w)) >= 1;
+        if (neiTitoli < ind.minimo && !(ind.minimoTesto && nelTesto >= ind.minimoTesto) && !conEta) continue;
+        forza = Math.max(forza, neiTitoli * 10 + nelTesto);
+      }
+      if (!forza) continue;
+      candidate.push([forza, x.r, y.r]);
     }
     if (!candidate.length) return;
     candidate.sort((p, q) => q[0] - p[0] || p[1] - q[1] || p[2] - q[2]);
@@ -437,7 +478,7 @@ function unisciPerLettura(storie, R, impronte, { giudizi = new Map(), dubbi = nu
  * Ripete finché trova casi nuovi (le unioni decise possono crearne altri), al massimo 3 volte.
  * Restituisce quante domande ha fatto. Senza giudice non fa niente.
  */
-export async function decidiDubbi(articoli, cfg, { testi = new Map(), impronte = new Map(), giudizi = new Map(), giudice = null, adesso = Date.now() } = {}) {
+export async function decidiDubbi(articoli, cfg, { testi = new Map(), impronte = new Map(), giudizi = new Map(), giudice = null, contesto, adesso = Date.now() } = {}) {
   if (!giudice) return 0;
   const t = comeMap(testi);
   // tetto giornaliero: le domande delle ultime 24 ore sono già in 'giudizi'
@@ -446,7 +487,7 @@ export async function decidiDubbi(articoli, cfg, { testi = new Map(), impronte =
   let chieste = 0;
   for (let giro = 0; giro < 3; giro++) {
     const dubbi = [];
-    raggruppa(articoli, cfg, { testi: t, impronte, giudizi, dubbi });
+    raggruppa(articoli, cfg, { testi: t, impronte, giudizi, dubbi, contesto });
     const nuovi = dubbi.filter((d) => !giudizi.has(d.chiave));
     if (!nuovi.length) break;
     let risposte = 0;

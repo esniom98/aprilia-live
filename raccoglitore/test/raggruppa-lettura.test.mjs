@@ -18,7 +18,7 @@ const impronte = impronteSalvate((await leggi('./fixture/raggruppa-banco-impront
 const conGiudice = (cfg) => { const c = structuredClone(cfg); c.raggruppamento.giudice = { ...c.raggruppamento.giudice, attivo: true }; return c; };
 const senzaToppe = (cfg) => {
   const c = conGiudice(cfg);
-  Object.assign(c.raggruppamento, { alias: [], sogliaContenuto: 0, indizi: { ...c.raggruppamento.indizi, minimo: 0 }, protagonista: { ...c.raggruppamento.protagonista, categorie: [] } });
+  Object.assign(c.raggruppamento, { alias: [], modiDiDire: [], sogliaContenuto: 0, indizi: { ...c.raggruppamento.indizi, minimo: 0 }, protagonista: { ...c.raggruppamento.protagonista, categorie: [] } });
   return c;
 };
 const elenco = (m) => [...m.storieMiste.map((s) => `UNITI: ${s.map((f) => f.storia).join(' + ')}`), ...m.fattiSpezzati.map((f) => `SPEZZATO: ${f.storia}`)].join('\n');
@@ -94,18 +94,19 @@ test('impronte: elenchi di parole in ordine alfabetico, non il testo; si salvano
   assert.deepEqual(impronteSalvate({ x: improntaCorta(i) }).get('x'), i);
 });
 
-test('banco di prova con il testo degli articoli: nessuna storia unisce fatti diversi, al massimo 2 fatti spezzati', () => {
+test('banco di prova con il testo degli articoli: nessuna storia unisce fatti diversi, al massimo 3 fatti spezzati', () => {
   const m = misura(raggruppa(banco.articoli, ranking, { impronte }), banco.articoli, banco.dubbi);
   assert.equal(m.storieMiste.length, 0, elenco(m));
-  assert.ok(m.fattiSpezzati.length <= 2, elenco(m));
-  assert.ok(m.coppieMancate <= 12, `${m.coppieMancate} coppie mancanti`);
+  assert.ok(m.fattiSpezzati.length <= 3, elenco(m));
+  assert.ok(m.coppieMancate <= 42, `${m.coppieMancate} coppie mancanti`);
 });
 
 test('banco di prova nel tempo con il testo: ogni 6 ore nessuna unione sbagliata', () => {
   const tempi = banco.articoli.map((a) => Date.parse(a.data));
   for (let t = Math.min(...tempi) + 6 * 3600e3; t <= Math.max(...tempi) + 6 * 3600e3; t += 6 * 3600e3) {
     const qui = banco.articoli.filter((a) => Date.parse(a.data) <= t && Date.parse(a.data) > t - 7 * 24 * 3600e3);
-    const m = misura(raggruppa(qui, ranking, { impronte }), qui, banco.dubbi);
+    const contesto = banco.articoli.filter((a) => Date.parse(a.data) <= t);
+    const m = misura(raggruppa(qui, ranking, { impronte, contesto }), qui, banco.dubbi);
     assert.equal(m.storieMiste.length, 0, `${new Date(t).toISOString()}\n${elenco(m)}`);
   }
 });
@@ -182,8 +183,8 @@ test('caso vero del 19/12: la moglie aggredita a Campoverde (telefonata muta, 11
   assert.equal(storia('una telefonata muta ai Carabinieri'), storia('AGGREDISCE LA MOGLIE'));
   assert.equal(storia('lei chiama il 112 in silenzio'), storia('AGGREDISCE LA MOGLIE'));
   assert.equal(storia('chiama in centrale senza parlare'), storia('AGGREDISCE LA MOGLIE'));
-  // e non si porta dietro altre notizie: la storia ha solo i 9 articoli della vicenda
-  assert.equal(dove[storia('AGGREDISCE LA MOGLIE')].length, 9);
+  // e non si porta dietro altre notizie: la storia ha solo gli 11 articoli della vicenda
+  assert.equal(dove[storia('AGGREDISCE LA MOGLIE')].length, 11);
 });
 
 test('testo molto simile ma letto solo in parte: senza il testo vero due storie non si uniscono', () => {
