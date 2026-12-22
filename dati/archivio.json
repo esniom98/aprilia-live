@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "03ac030f994a",
+   "titolo": "Aprilia, 21enne trovato con 15 grammi di cocaina in hotel: condannato a sei mesi",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNT0xYQ2FkWWE5X0k3emlIQjlLczZmYWF1T2FHQy03dlBUUHVlQmVxLWJUOFlNRThfdWZfRjhBNmZGRUUwY05uaXM1TVNZME42MXJNWHFnUzFvT2pGQmx0ZU9jU3Y2YmQySzFteUxHSHBkMHpEUWpGY1M4UVVQb1BlaG1FWmxBRWFOQ0ltUzJGVXVpNVpyX3NpUDhlWFY1WFdQYlA2SkwyUjhuTkFXT3BVaEQ3YnpwMUFHbWNwTkJiRFJoRjVlVGJadg?oc=5",
+   "immagine": null,
+   "data": "2026-12-22T20:00:01.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"condannat\" nel titolo (2 punti, nessuna parola forte)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "bdce513eb8e5",
    "titolo": "Soldi per superare i concorsi nelle forze dell’ordine: coinvolto anche un 23enne di Aprilia",
    "sottotitolo": "",

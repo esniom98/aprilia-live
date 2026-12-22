@@ -1,10 +1,10 @@
 {
-  "aggiornato": "2026-12-22T19:49:17.804Z",
+  "aggiornato": "2026-12-22T20:04:33.975Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
@@ -13,7 +13,7 @@
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,7 +31,7 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
       "lette": 10,
@@ -40,7 +40,7 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
@@ -67,7 +67,7 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 4,
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 0,
@@ -94,7 +94,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 3,
@@ -103,7 +103,7 @@
     "ansalazio": {
       "nome": "ANSA Lazio",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
       "lette": 0,
@@ -112,7 +112,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 1,
@@ -130,7 +130,7 @@
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -139,7 +139,7 @@
     "latinanews": {
       "nome": "LatinaNews",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.latinanews.eu/feed/",
       "lette": 0,
@@ -148,7 +148,7 @@
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 3,
@@ -157,7 +157,7 @@
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://laprovincialatina.it/feed/",
       "lette": 1,
@@ -166,7 +166,7 @@
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 1,
@@ -175,7 +175,7 @@
     "telegolfo": {
       "nome": "Telegolfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.telegolfo.com/feed/",
       "lette": 0,
@@ -184,7 +184,7 @@
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 0,
@@ -193,7 +193,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 1,
@@ -202,11 +202,11 @@
     "googlenews": {
       "nome": "Google Notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-22T19:49:17.804Z",
+      "ultimoSuccesso": "2026-12-22T20:04:33.975Z",
       "errore": null,
       "feedUsato": "Google Notizie",
-      "lette": 49,
-      "nuove": 1
+      "lette": 51,
+      "nuove": 2
     }
   },
   "raggruppamento": {
@@ -215,6 +215,15 @@
     "domandeGiudice": 0
   },
   "categorieDubbie": [
+    {
+      "id": "03ac030f994a",
+      "titolo": "Aprilia, 21enne trovato con 15 grammi di cocaina in hotel: condannato a sei mesi",
+      "fonte": "Latina Oggi",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNT0xYQ2FkWWE5X0k3emlIQjlLczZmYWF1T2FHQy03dlBUUHVlQmVxLWJUOFlNRThfdWZfRjhBNmZGRUUwY05uaXM1TVNZME42MXJNWHFnUzFvT2pGQmx0ZU9jU3Y2YmQySzFteUxHSHBkMHpEUWpGY1M4UVVQb1BlaG1FWmxBRWFOQ0ltUzJGVXVpNVpyX3NpUDhlWFY1WFdQYlA2SkwyUjhuTkFXT3BVaEQ3YnpwMUFHbWNwTkJiRFJoRjVlVGJadg?oc=5",
+      "messaIn": "annunci",
+      "scartata": "cronaca",
+      "motivo": "indizi troppo deboli (cronaca 2; cronaca senza parole forti)"
+    },
     {
       "id": "851e18af92f7",
       "titolo": "Aprilia, pagare il parcheggio è un’impresa eroica: ticket introvabili, ma le multe arrivano puntuali come Banno Natale",
