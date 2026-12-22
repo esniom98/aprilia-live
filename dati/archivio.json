@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "45dd1f8bf0c6",
+   "titolo": "Concorsi truccati in Polizia indagato anche un 23enne di Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcDF0VHhOUGxGVW54RmphdV9fZjBaVGxoNnhDdXkwMjJmVW9JbHhSUmU3V2JaTDhaenhFa2RPaWRfZG4zQ2l6bC1XU3JvQkR0Vm9VeURCT2xnM3hJTTlOVHRTa3dFT19RZDZLVEQ2a1lXVFUwR2prT1ppRmlLVGNrWkc5ZzhCRl83dHAxUURXYkx6QQ?oc=5",
+   "immagine": null,
+   "data": "2026-12-22T07:58:41.000Z",
+   "sezioniSito": [],
+   "fonteNome": "news-24.it",
+   "fonteUrl": "https://www.news-24.it",
+   "fonte": "news-24.it",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"polizia\" nel titolo, \"indagato\" nel titolo (12 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "46f0b9aa8534",
    "titolo": "Aprilia, addio all’ex bar al parco confiscato alla criminalità: sarà demolito, pronti 150mila euro",
    "sottotitolo": "Un ex bar in via dei Mille ad Aprilia, confiscato alla criminalità organizzata, sarà demolito per consentire la riqualificazione di una porzione del Parco Falcone e Borsellino. Il…",
@@ -18,7 +35,8 @@
    "categoria": "ambiente",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"parco\" nel titolo, \"parco\" nel sottotitolo (9 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "bfd8003c24b8",
@@ -35,7 +53,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"morto\" nel titolo, \"procura\" nel titolo (4 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "1f7ee6ade1ac",
