@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "b77725914c02",
+   "titolo": "APRILIA: GIOVANE TROVATO MORTO DENTRO CASA",
+   "sottotitolo": "Trovato morto in casa un giovane di 25 anni ad Aprilia: disposta l’autopsia dalla Procura di Latina È stato trovato morta nella sua stessa abitazione, ad Aprilia, un giovane di 25…",
+   "link": "https://latinatu.it/aprilia-giovane-trovato-morto-dentro-casa/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/11/FORMIA-LT_TENTA-DI-TRUFFARE-UNA-PENSIONATA-FINGENDOSI-CARABINIERE.-ARRESTATO-IN-FLAGRANZA-DAI-VERI-MILITARI-DELLARMA.-copia-1024x586.jpg",
+   "data": "2026-12-22T06:30:28.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#morte"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"morto\" nel titolo, \"morto\" nel sottotitolo, \"morta\" nel sottotitolo, \"procura\" nel sottotitolo (8 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "f778585a1866",
    "titolo": "Basket serie B femminiole, alla Bull Benacquista il derby con l’Aprilia",
    "sottotitolo": "La Benacquista Bull Basket supera la Virtus Aprilia al termine di una sfida intensa, combattuta e ricca di emozioni, portando a casa due punti pesantissimi con il punteggio finale…",
