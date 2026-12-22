@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "68ea44d7fa1b",
+   "titolo": "Viaggia contromano sulla Pontina, l’auto della polizia fa da barriera ed evita la tragedia",
+   "sottotitolo": "Il sorpasso e il blocco del traffico dopo i ripetuti richiami della Stradale di Aprilia. Alla guida del mezzo un anziano in stato confusionale",
+   "link": "https://roma.repubblica.it/cronaca/2026/12/22/news/roma_aprilia_contromano_pontina_anziano_bloccato_polizia-425819054/?rss",
+   "immagine": "https://www.repstatic.it/content/localirep/img/rep-roma/2026/12/22/191021797-5ce49e0e-fcf5-4ae0-8593-46b80f3be3e1.jpg",
+   "data": "2026-12-22T18:10:46.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Repubblica Roma",
+   "fonteId": "repubblicaroma",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"polizia\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "5cae3b9eb531",
    "titolo": "RAPINA E SEQUESTRO DI PERSONA PER 30 EURO: CONDANNATO A 3 ANNI E 4 MESI",
    "sottotitolo": "Era stato arrestato a novembre 2025 dai Carabinieri per rapina e sequestro di persona È arrivata una condanna a 3 anni e 4 mesi per il 47enne di Aprilia, Paolo Cimando, difeso…",
