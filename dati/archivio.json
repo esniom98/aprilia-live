@@ -1,6 +1,63 @@
 {
  "articoli": [
   {
+   "id": "82ddb7b085d5",
+   "titolo": "APRILIA: AL VIA GARA PER LA MODERNIZZAZIONE DELL’IMPIANTO DI SELEZIONE DELLE RACCOLTE DIFFERENZIATE",
+   "sottotitolo": "Un investimento da 3,3 milioni di euro finanziato dalla Regione Lazio per migliorare la qualità del riciclo e l’efficienza del servizio. Progetto Ambiente Spa compie un passo…",
+   "link": "https://latinatu.it/aprilia-al-via-gara-per-la-modernizzazione-dellimpianto-di-selezione-delle-raccolte-differenziate/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/foto-1024x767.png",
+   "data": "2026-12-22T12:06:02.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#rifiuti"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"riciclo\" nel sottotitolo, \"ambiente\" nel sottotitolo (4 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "31e3bbc0ef4f",
+   "titolo": "Aprilia - Progetto Ambiente: \"Al via la gara da oltre 3 milioni di euro per potenziare la differenziata\"",
+   "sottotitolo": "Un investimento da 3,3 milioni di euro finanziato dalla Regione Lazio per migliorare la qualità del riciclo e l'efficienza del servizio.",
+   "link": "https://www.studio93.it/aprilia-progetto-ambiente-al-via-la-gara-da-oltre-3-milioni-di-euro-per-potenziare-la-differenziata",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01KSQ31M6K6WFC6K032PBF722Y.jpg",
+   "data": "2026-12-22T12:04:31.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"differenziata\" nel titolo, \"ambiente\" nel titolo, \"riciclo\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "60dc6e9c2daf",
+   "titolo": "Aprilia, al via la gara da 3,3 milioni per modernizzare l’impianto di riciclo",
+   "sottotitolo": "Aprilia, pubblicata la gara da 3,3 milioni per modernizzare l’impianto di selezione della raccolta differenziata: in arrivo anche l’intelligenza artificiale Un investimento da 3,3…",
+   "link": "https://www.sferamagazine.it/aprilia/aprilia-al-via-la-gara-da-33-milioni-per-modernizzare-limpianto-di-riciclo/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/foto-300x225.png",
+   "data": "2026-12-22T12:00:42.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "investimento",
+    "progetto ambiente"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "parte della sezione \"progetto ambiente\", \"riciclo\" nel titolo, \"differenziata\" nel sottotitolo (13 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "18d84304f060",
    "titolo": "Aprilia – Progetto Ambiente migliora la qualità della differenziata",
    "sottotitolo": "APRILIA: PUBBLICATA LA GARA PER LA MODERNIZZAZIONE DELL’IMPIANTO DI SELEZIONE DELLE RACCOLTE DIFFERENZIATE. Un investimento da...",
