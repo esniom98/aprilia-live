@@ -1,6 +1,43 @@
 {
  "articoli": [
   {
+   "id": "46f0b9aa8534",
+   "titolo": "Aprilia, addio all’ex bar al parco confiscato alla criminalità: sarà demolito, pronti 150mila euro",
+   "sottotitolo": "Un ex bar in via dei Mille ad Aprilia, confiscato alla criminalità organizzata, sarà demolito per consentire la riqualificazione di una porzione del Parco Falcone e Borsellino. Il…",
+   "link": "https://ilcaffe.tv/articolo/269380/aprilia-addio-allex-bar-al-parco-confiscato-alla-criminalita-sara-demolito-pronti-150mila-euro",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Aprilia-bar-parco-dei-Mille-750x536.webp",
+   "data": "2026-12-22T07:51:17.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "politica",
+    "ambiente"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "ambiente",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"parco\" nel titolo, \"parco\" nel sottotitolo (9 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "bfd8003c24b8",
+   "titolo": "Aprilia, ragazzo trovato morto in casa: la Procura dispone l'autopsia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWE0tOVlDcVBfNW5tcF9EZHo3Qm40dmRHYzNlbzNqbUxGZzJHTGFqUUVZdlNKb1BxQUF0eV9sZUNRY2F2c3RuYTdKVHEzd2lETnh1OVBlMlE1T3hWUWhUcFBzU1VYYTZmUzlPZ0FrenFQcmVkWXdIVEZwUmczUGxIcmRSbm5ubEFQZ0ZwX1hXNUZuR00yX2dLWDZHNlctcUVLTW5Gc2l1dDdOeGxqQ3JYckxTQ0g4RUtTM3c?oc=5",
+   "immagine": null,
+   "data": "2026-12-22T07:50:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"morto\" nel titolo, \"procura\" nel titolo (4 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "1f7ee6ade1ac",
    "titolo": "Aprilia, Sinistra Italiana: Colpire chi aiuta è ferire l’intera comunità. Piena vicinanza al Banco Alimentare e alla C.B. Rondine",
    "sottotitolo": "È difficile trovare le parole di fronte ai gravi episodi che hanno colpito in queste ore il Banco Alimentare del Lazio e la protezione civile C.B. Rondine al Polo Cultura Aprilia.…",
