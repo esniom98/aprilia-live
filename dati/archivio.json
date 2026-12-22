@@ -1,6 +1,52 @@
 {
  "articoli": [
   {
+   "id": "1dd773d78a74",
+   "titolo": "Aprilia, Asam: passaggio di consegne al nuovo liquidatore unico",
+   "sottotitolo": "Giampiero Sirleo incontrerà tra il Collegio dei liquidatori uscente. Al centro del suo incarico la ricognizione della situazione aziendale L'articolo Aprilia, Asam: passaggio di…",
+   "link": "https://www.latinanews.eu/aprilia-asam-passaggio-di-consegne-al-nuovo-liquidatore-unico/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/07/APRILIA_COMUNE-e1784133374674.jpeg",
+   "data": "2026-12-22T09:02:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "asam",
+    "debito",
+    "multiservizi",
+    "passaggio",
+    "sirleo",
+    "sociale"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"asam\" nel titolo, \"liquidator\" nel titolo, \"asam\" nel sottotitolo, \"liquidator\" nel sottotitolo (18 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "7c282ae33314",
+   "titolo": "SI Aprilia solidale con Banco Alimentare e C.B. Rondine",
+   "sottotitolo": "“Colpire chi aiuta è ferire l’intera comunità”, Sinistra Italian Aprilia esprime piena vicinanza al Banco Alimentare e alla C.B. Rondine per il furto subito “È difficile trovare…",
+   "link": "https://www.sferamagazine.it/aprilia/si-aprilia-solidale-con-banco-alimentare-e-c-b-rondine/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/11/FotoSegreteriaSinistraItalianaAprilia-300x211.jpg",
+   "data": "2026-12-22T09:00:28.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "banco alimentare",
+    "c.b. rondine",
+    "furto",
+    "sinistra italiana",
+    "vicinanza"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel sottotitolo (3 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "3fbb377d1a92",
    "titolo": "Aprilia - 25enne ritrovato senza vita in casa, disposta l'autopsia",
    "sottotitolo": "ul posto - dopo la richiesta di aiuto - sono intervenuti i carabinieri di Aprilia. I fatti domenica scorsa",
@@ -36,7 +82,8 @@
    "categoriaMotivo": "\"tari\" nel titolo, \"imu\" nel titolo (12 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOVY3UEJ4Znp2aWpPYzNGd0ttZlV5RmFGanRkTUxnc2hjOU9kOVZuTVVyMHFBTXRDSmEzOTI0d1BGc3FNVUFIYXBSbWFCWUJPNmZiamJKLWhmSlBOeFVxVkI1c2ZidTVydUpUc2VNbWJ6SXFVRTlLRkZXZWYwUV9hWGYzb3lBNWR1ZmdkMjdVVi1fcG9zRS1MQWhDUXY0SmpocFZQRGRic1hsamFWUFBrNVBTV2ZYcnM?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "45dd1f8bf0c6",
@@ -110,7 +157,7 @@
    "fonteId": "inliberauscita",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia - Furto al Banco Alimentare e alla Cb Rondine: \"Gest\"; indizi deboli: \"cultura\" nel sottotitolo (1 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"SI Aprilia solidale con Banco Alimentare e C.B. Rondine\"; indizi deboli: \"cultura\" nel sottotitolo (1 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
@@ -695,7 +742,7 @@
    "fonteId": "sferamagazine",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Furto al Banco Alimentare di Aprilia, la solidarietà di Samb\"; indizi deboli: \"raccolta fondi\" nel sottotitolo (1 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"SI Aprilia solidale con Banco Alimentare e C.B. Rondine\"; indizi deboli: \"raccolta fondi\" nel sottotitolo (1 punti)",
    "immagineVerificata": true
   },
   {
@@ -1055,7 +1102,7 @@
    "fonteId": "latinatu",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Furto al Banco Alimentare di Aprilia, la solidarietà di Samb\"; indizi deboli: \"ladri\" nel titolo (6 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"SI Aprilia solidale con Banco Alimentare e C.B. Rondine\"; indizi deboli: \"ladri\" nel titolo (6 punti)",
    "immagineProvata": true,
    "immagineVerificata": true
   },
