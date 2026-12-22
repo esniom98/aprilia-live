@@ -43,7 +43,7 @@ function scheda(f, stato, quando) {
 const PAGINA_TURNO = 'https://www.farmaciediturno.org/comune.asp?cod=59001';
 
 // Riquadro verde FISSO: la farmacia di turno resta sempre in vista sotto la ricerca.
-// Dentro: "Di turno adesso", nome, via, fino a che ora è aperta, tasti Chiama e Mappa con la scritta; sotto una riga con chi dà il cambio (domani).
+// Dentro: "Di turno adesso", nome, via, fino a che ora è aperta, tasti Chiama e Mappa con la scritta; sotto una riga con chi dà il cambio (stamattina dalle 8:30 oppure domani).
 // Senza dati validi: un tasto con il link al sito.
 const pulisci = (nome) => nome.replace(/^Farmacia /i, '').replace(/\s*\(.*\)$/, '');
 function strisciaTurno(ctx, adesso, visibili) {

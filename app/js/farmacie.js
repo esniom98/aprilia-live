@@ -156,6 +156,7 @@ const FINE_NOTTE = 8 * 60 + 30; // il turno della notte finisce alle 8:30 (da co
 
 /** Farmacia di turno adesso e quella successiva (dati/turno.json, letto dal raccoglitore).
  *  Oggi: la farmacia di oggi e, sotto, quella di domani. Dopo la mezzanotte e fino alle 8:30 resta quella della notte (file di ieri), con sotto quella di oggi.
+ *  Sotto c'è solo il prossimo cambio: prima delle 8:30 chi entra stamattina (non anche domani); dopo, la farmacia della notte finita non si ripete.
  *  Dati troppo vecchi o di un altro giorno: niente (la striscia sparisce, meglio che mostrare la farmacia sbagliata).
  *  Risultato: { ora: [{ nome, turno, f }], titolo, domani: [{ nome, turno, f }], etichettaDomani } */
 export function turniAdesso(turno, elenco, quando = new Date()) {
@@ -175,8 +176,10 @@ export function turniAdesso(turno, elenco, quando = new Date()) {
     if (notturni.length) {
       // fino alle 8:30 è ancora di turno la farmacia della notte appena passata: sul sito ha un orario che parte da 0:00
       const continua = a.minuti < FINE_NOTTE ? diurni.filter((t) => /^0:00-/.test(t.turno)) : [];
-      if (continua.length) return { ora: continua, titolo: `STANOTTE, FINO ALLE ${aOra(FINE_NOTTE)}`, anche: notturni, etichettaAnche: `DALLE ${aOra(FINE_NOTTE)}`, ...resto };
-      return { ora: notturni, titolo: 'OGGI E STANOTTE', anche: diurni, etichettaAnche: 'DI GIORNO', ...resto };
+      if (continua.length) return { ora: continua, titolo: `STANOTTE, FINO ALLE ${aOra(FINE_NOTTE)}`, anche: notturni, etichettaAnche: `DALLE ${aOra(FINE_NOTTE)}`, domani: [], etichettaDomani: 'Domani' };
+      // dopo le 8:30 "0:00-..." è la notte già finita più l'orario normale (la farmacia è nell'elenco sotto): resta solo nei festivi, quando l'elenco non dice chi è aperto
+      const altre = eFestivo(a) ? diurni : diurni.filter((t) => !/^0:00-/.test(t.turno));
+      return { ora: notturni, titolo: 'OGGI E STANOTTE', anche: altre, etichettaAnche: 'DI GIORNO', ...resto };
     }
     const t = `OGGI${orarioTurno(tutti[0]?.turno) ? `, ${orarioTurno(tutti[0].turno).toUpperCase()}` : ''}`;
     return { ora: tutti, titolo: t, anche: [], etichettaAnche: '', ...resto };
