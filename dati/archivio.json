@@ -3,9 +3,9 @@
   {
    "id": "45dd1f8bf0c6",
    "titolo": "Concorsi truccati in Polizia indagato anche un 23enne di Aprilia",
-   "sottotitolo": "",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcDF0VHhOUGxGVW54RmphdV9fZjBaVGxoNnhDdXkwMjJmVW9JbHhSUmU3V2JaTDhaenhFa2RPaWRfZG4zQ2l6bC1XU3JvQkR0Vm9VeURCT2xnM3hJTTlOVHRTa3dFT19RZDZLVEQ2a1lXVFUwR2prT1ppRmlLVGNrWkc5ZzhCRl83dHAxUURXYkx6QQ?oc=5",
-   "immagine": null,
+   "sottotitolo": "Ci sono anche un ventitreenne di Aprilia e i suoi genitori tra i dieci indagati nell’inchiesta della Procura di Santa Maria Capua Vetere sulle presunte mazzette per superare i…",
+   "link": "https://www.news-24.it/concorsi-truccati-in-polizia-indagato-anche-un-23enne-di-aprilia/",
+   "immagine": "https://www.news-24.it/wp-content/uploads/2020/04/concorsi-pubblici-1-238x178.jpg",
    "data": "2026-12-22T07:58:41.000Z",
    "sezioniSito": [],
    "fonteNome": "news-24.it",
@@ -15,7 +15,9 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"polizia\" nel titolo, \"indagato\" nel titolo (12 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcDF0VHhOUGxGVW54RmphdV9fZjBaVGxoNnhDdXkwMjJmVW9JbHhSUmU3V2JaTDhaenhFa2RPaWRfZG4zQ2l6bC1XU3JvQkR0Vm9VeURCT2xnM3hJTTlOVHRTa3dFT19RZDZLVEQ2a1lXVFUwR2prT1ppRmlLVGNrWkc5ZzhCRl83dHAxUURXYkx6QQ?oc=5",
+   "immagineProvata": true
   },
   {
    "id": "46f0b9aa8534",
@@ -53,7 +55,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"morto\" nel titolo, \"procura\" nel titolo (4 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "1f7ee6ade1ac",
@@ -6886,7 +6888,8 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"arrest\" nel titolo, \"contrabbando\" nel titolo, \"fabbrica\" nel titolo (14 punti)"
+   "categoriaMotivo": "\"arrest\" nel titolo, \"contrabbando\" nel titolo, \"fabbrica\" nel titolo (14 punti)",
+   "fonteUrl": "https://www.grnet.it"
   },
   {
    "id": "087966071784",
