@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "b5e1983d3fb6",
+   "titolo": "Contromano sulla Pontina, la polizia stradale evita il peggio",
+   "sottotitolo": "Attimi di grande tensione la notte scorsa lungo la Strada Statale 148 Pontina, dove il tempestivo...",
+   "link": "https://www.aprilianews.it/cronaca/contromano-sulla-pontina-la-polizia-stradale-evita-il-peggio/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/WhatsApp-Image-2024-11-12-at-12.34.27.jpeg",
+   "data": "2026-12-22T13:45:32.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "ca57d55b96d9",
    "titolo": "Contromano sulla Pontina, la Polizia stradale di Aprilia scongiura grave incidente frontale",
    "sottotitolo": "APRILIA – Momenti di paura nella notte lungo la strada statale 148 Pontina, dove il tempestivo intervento di una pattuglia della Polizia Stradale di Aprilia ha scongiurato il…",
@@ -14,7 +31,7 @@
    "fonteId": "googlenews",
    "categoria": "viabilita",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"pontina\" nel titolo, \"polizia stradale\" nel titolo (4 punti)",
+   "categoriaMotivo": "\"pontina\" nel titolo, \"polizia stradale\" nel titolo, \"pontina\" nel sottotitolo, \"polizia stradale\" nel sottotitolo (6 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPU0N2eE1pMmozNHR4Z0Fxb0VOanhtaGFIZFZUb2ZmZXp6TzJ4SWRqdG0yaTVkQUNxNVVnTEdMbHlndm9CMGQzeWpTbk82WEs3LTVJdWZBZEdSMWxXTHZZVkdvSEFjMjFQSk9DR3FUaVZNZTdHazZYZ1Rtd2Y5WVBqSDFmMWVRNUUyTHR0akJMd25SaC1hMkRQcE5lTTI4V3FmcktmSHNVSV9qZVRvZ19oZGY1MlZGQnlaZTlrUw?oc=5",
    "immagineVerificata": true
@@ -189,10 +206,11 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"polizia\" nel titolo, \"indagato\" nel titolo (12 punti)",
+   "categoriaMotivo": "\"polizia\" nel titolo, \"indagato\" nel titolo, \"perquisizion\" nel sottotitolo, \"indagati\" nel sottotitolo, \"inchiesta\" nel sottotitolo (19 punti)",
    "originaleTentativi": 1,
    "linkGoogle": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWE13M2h0eW9aRWd4U3VITU9tbVlZWXo0bS1HSTZwMUVGRTdkd0xIUEhYalhwQlNlcnZ1d0MyLUI3a3BoQXVScF9SLWpWU1dFZjFPNm1mQzBCeHFTalcwSDBBc0lJVThaZGdhcFFmQTFnTGN5SnRhVGlLcGZfVXpia0swUWxmZXd0UlBnaG0yNDlzOU15cHlWSDFHUFZiX1psek1yUWlpVlB5M3lv?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "edaaf2847828",
