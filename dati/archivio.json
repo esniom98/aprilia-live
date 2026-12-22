@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "1c333ee71610",
+   "titolo": "Aprilia, 3,3 milioni per ammodernare l’impianto dei rifiuti: Progetto Ambiente pubblica la gara",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNMkdZdG1Ra2w4ZVNOb3VGbU1jZUtDUEFXdnFoM3pUSnlLbGhmcDhnZ3pXbnZPdmJhMkdCWmVNZ2hPeTNKTlZSRFNjTjU0Q2RvUGVkd2E0bExDMlRoR0RkX0JMMnhBTkR1VkRzdWhzY3dOWk9Lc3ltdEN2T3V4LVJMUUJJLVRlbzBobmRhcVp5c0piT08xbXFCbHUzNkRiSzBfb0ZFWW1uUDNmOHFVNG9uUHFkbTZJZWw4X0ltZWVIaWpZbS1yZUtPY0V0WU1ITUEtdXJvOFgtRTFOaWg0MDFodlZB?oc=5",
+   "immagine": null,
+   "data": "2026-12-22T20:30:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"rifiuti\" nel titolo, \"ambiente\" nel titolo (8 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "03ac030f994a",
    "titolo": "Aprilia, 21enne trovato con 15 grammi di cocaina in hotel: condannato a sei mesi",
    "sottotitolo": "",
@@ -15,7 +32,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"condannat\" nel titolo (2 punti, nessuna parola forte)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "bdce513eb8e5",
