@@ -15,7 +15,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"condannat\" nel titolo (2 punti, nessuna parola forte)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "03cbd93c75f5",
@@ -32,7 +32,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Concorsi in Polizia, soldi per superare le prove: nell’inchi\"",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "1c333ee71610",
