@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "63c25637f0b3",
+   "titolo": "Anziano contromano sulla Pontina, la Polizia Stradale evita la tragedia",
+   "sottotitolo": "In stato confusionale ha imboccato la statale in direzione opposta. L'intervento della Stradale di Aprilia ha permesso di bloccare il traffico e fermare l'auto",
+   "link": "https://www.latinacorriere.it/anziano-contromano-sulla-pontina-la-polizia-stradale-evita-la-tragedia/",
+   "immagine": "https://www.latinacorriere.it/uploads/wp/2019/03/polizia-stradale-ok-2017-3.jpg",
+   "data": "2026-12-22T14:10:39.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "viabilita",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"pontina\" nel titolo, \"polizia stradale\" nel titolo, \"traffico\" nel sottotitolo (5 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "d77c1ca11268",
    "titolo": "Meteo Aprilia, 23 dicembre 2026: dalle nubi notturne al sereno",
    "sottotitolo": "Ad Aprilia il 23 dicembre 2026 il cielo cambierà volto nel corso della giornata: ecco temperature, vento e condizioni previste.",
