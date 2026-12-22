@@ -1,6 +1,44 @@
 {
  "articoli": [
   {
+   "id": "3fbb377d1a92",
+   "titolo": "Aprilia - 25enne ritrovato senza vita in casa, disposta l'autopsia",
+   "sottotitolo": "ul posto - dopo la richiesta di aiuto - sono intervenuti i carabinieri di Aprilia. I fatti domenica scorsa",
+   "link": "https://www.studio93.it/aprilia-25enne-ritrovato-senza-vita-in-casa-disposta-lautopsia",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/jEuTb4tt8PBGdtSD6FTIVoQhYNkroZZq7jxmZr2S.jpg",
+   "data": "2026-12-22T08:44:56.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"carabinieri\" nel sottotitolo (6 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "bb9199631ff6",
+   "titolo": "Aprilia Coraggiosa chiede la definizione agevolata per IMU, TARI e gli altri tributi comunali",
+   "sottotitolo": "“Recuperare le somme dovute per risanare i conti del Comune e aiutare famiglie e imprese in difficoltà a mettersi in regola” In vista dell’approvazione del bilancio di previsione,…",
+   "link": "https://www.news-24.it/aprilia-coraggiosa-chiede-la-definizione-agevolata-per-imu-tari-e-gli-altri-tributi-comunali/",
+   "immagine": "https://www.news-24.it/wp-content/uploads/2026/12/aprilia-coraggiosa.jpg",
+   "data": "2026-12-22T08:32:29.000Z",
+   "sezioniSito": [],
+   "fonteNome": "news-24.it",
+   "fonteUrl": "https://www.news-24.it",
+   "fonte": "news-24.it",
+   "fonteId": "googlenews",
+   "categoria": "annunci",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"tari\" nel titolo, \"imu\" nel titolo (12 punti)",
+   "originaleTentativi": 1,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOVY3UEJ4Znp2aWpPYzNGd0ttZlV5RmFGanRkTUxnc2hjOU9kOVZuTVVyMHFBTXRDSmEzOTI0d1BGc3FNVUFIYXBSbWFCWUJPNmZiamJKLWhmSlBOeFVxVkI1c2ZidTVydUpUc2VNbWJ6SXFVRTlLRkZXZWYwUV9hWGYzb3lBNWR1ZmdkMjdVVi1fcG9zRS1MQWhDUXY0SmpocFZQRGRic1hsamFWUFBrNVBTV2ZYcnM?oc=5",
+   "immagineProvata": true
+  },
+  {
    "id": "45dd1f8bf0c6",
    "titolo": "Concorsi truccati in Polizia indagato anche un 23enne di Aprilia",
    "sottotitolo": "Ci sono anche un ventitreenne di Aprilia e i suoi genitori tra i dieci indagati nell’inchiesta della Procura di Santa Maria Capua Vetere sulle presunte mazzette per superare i…",
@@ -14,10 +52,11 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"polizia\" nel titolo, \"indagato\" nel titolo (12 punti)",
+   "categoriaMotivo": "\"polizia\" nel titolo, \"indagato\" nel titolo, \"indagati\" nel sottotitolo, \"inchiesta\" nel sottotitolo, \"procura\" nel sottotitolo (17 punti)",
    "originaleTentativi": 2,
    "linkGoogle": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcDF0VHhOUGxGVW54RmphdV9fZjBaVGxoNnhDdXkwMjJmVW9JbHhSUmU3V2JaTDhaenhFa2RPaWRfZG4zQ2l6bC1XU3JvQkR0Vm9VeURCT2xnM3hJTTlOVHRTa3dFT19RZDZLVEQ2a1lXVFUwR2prT1ppRmlLVGNrWkc5ZzhCRl83dHAxUURXYkx6QQ?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "46f0b9aa8534",
@@ -424,7 +463,7 @@
    "fonteId": "aprilianews",
    "categoria": "annunci",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"APRILIA CORAGGIOSA CHIEDE DEFINIZIONE AGEVOLATA PER IMU, TAR\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia Coraggiosa chiede la definizione agevolata per IMU, \"; indizi deboli: sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
    "immagineTentativi": 1,
    "immagineProvata": true,
    "immagineVerificata": true
