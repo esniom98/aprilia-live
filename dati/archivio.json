@@ -14,10 +14,11 @@
    "fonteId": "googlenews",
    "categoria": "sport",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"basket\" nel titolo, \"serie b\" nel titolo, \"derby\" nel titolo (14 punti)",
+   "categoriaMotivo": "\"basket\" nel titolo, \"serie b\" nel titolo, \"derby\" nel titolo, \"basket\" nel sottotitolo (17 punti)",
    "originaleTentativi": 2,
    "linkGoogle": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPREhGbnlGek5QdVhMSUlQdmlsaE1WMXpDSE12TUNta3V4Z0V6V3lyYjN1cDJRWHR0eUpRNHZURHpaZEZoZ1JMcEJGQXgza2FELUJ5WE4tc2VsTVRLMmJGbkxlV05yOTZRLVFvdlhQUmxFZ215Y2dvY2F4cEhBOFBXcHY5b0lMb2RhVnh0Wl9SNjlUWVYtbGJIeA?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "22d940bf57c4",
@@ -1097,7 +1098,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo, \"polisportiva\" nel titolo (18 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "6a8f9590823c",
@@ -1114,7 +1115,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo, \"polisportiva\" nel titolo (18 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "1a323329ee1e",
@@ -1131,7 +1132,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo (12 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "3b2281319a96",
@@ -1148,7 +1149,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo, \"atleti\" nel titolo (14 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "cb99ebd91fb7",
