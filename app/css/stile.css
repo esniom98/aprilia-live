@@ -516,10 +516,9 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nec-fonte .rif-link-freccia { color: var(--c-necrologi); }
 :root[data-contrasto-alto] .nec-foglio { box-shadow: inset 0 0 0 2px var(--linea); }
 
-.nec-oggi { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 6px 14px; border: 1px solid var(--c-necrologi); border-radius: 14px; background: none; color: var(--testo); font: inherit; font-weight: 800; font-size: calc(16px * var(--scala-testo)); text-align: left; }
-.nec-titolo { margin: 6px 2px 0; font-size: calc(20px * var(--scala-testo)); line-height: 1.2; }
-.nec-giorno { margin: 2px 2px -2px; font-size: calc(16px * var(--scala-testo)); }
-.nec-giorno small { font-size: .82em; font-weight: 600; color: var(--secondario); }
+.nec-guida { margin: 2px 2px 0; font-size: calc(14px * var(--scala-testo)); color: var(--secondario); }
+.nec-titolo { margin: 8px 2px 0; font-size: calc(20px * var(--scala-testo)); line-height: 1.2; }
+.nec-titolo small { font-size: .72em; font-weight: 600; color: var(--secondario); }
 .nec-lista { display: flex; flex-direction: column; gap: 10px; }
 .nec-foglio { flex: none; border-radius: var(--raggio); background: var(--scheda); overflow: hidden; }
 .nec-voce { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 12px 10px 14px; border: 0; background: none; color: var(--testo); font: inherit; text-align: left; }
@@ -533,7 +532,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nec-freccia { flex: none; font-size: calc(22px * var(--scala-testo)); line-height: 1; color: var(--secondario); }
 .nec-cerca { flex: none; }
 
-.nec-altri { flex: none; align-self: stretch; }
+.nec-altri { width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--linea); background: none; color: var(--testo); font: inherit; font-weight: 800; font-size: calc(15px * var(--scala-testo)); }
 
 /* più lo schermo è alto, più le schede respirano (simboli più grandi, notizia su due righe) */
 @media (min-height: 760px) {
