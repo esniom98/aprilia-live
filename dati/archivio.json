@@ -16,7 +16,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"differenziata\" nel titolo, \"ambiente\" nel titolo (8 punti)",
    "immagineProvata": true,
-   "immagineControlli": 1
+   "immagineControlli": 1,
+   "immagineVerificata": true
   },
   {
    "id": "885465da3de6",
@@ -35,7 +36,8 @@
    "categoriaMotivo": "\"segretario\" nel sottotitolo (1 punti, nessuna parola forte)",
    "immagineTentativi": 1,
    "immagineProvata": true,
-   "immagineControlli": 1
+   "immagineControlli": 1,
+   "immagineVerificata": true
   },
   {
    "id": "4e54a38d6883",
