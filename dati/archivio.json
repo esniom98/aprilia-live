@@ -1,11 +1,28 @@
 {
  "articoli": [
   {
+   "id": "18d84304f060",
+   "titolo": "Aprilia – Progetto Ambiente migliora la qualità della differenziata",
+   "sottotitolo": "APRILIA: PUBBLICATA LA GARA PER LA MODERNIZZAZIONE DELL’IMPIANTO DI SELEZIONE DELLE RACCOLTE DIFFERENZIATE. Un investimento da...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-progetto-ambiente-migliora-la-qualita-della-differenziata/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/foto-750x562.png",
+   "data": "2026-12-22T10:59:23.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"differenziata\" nel titolo, \"ambiente\" nel titolo (8 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "885465da3de6",
    "titolo": "Il Vescovo Vincenzo Viva in visita pastorale nei territori",
    "sottotitolo": "La celebrazione eucaristica di domenica 20 dicembre, presieduta dal Segretario della Visita pastorale don Valerio Messina...",
    "link": "https://www.aprilianews.it/diamo-voce/il-vescovo-vincenzo-viva-in-visita-pastorale-nei-territori/",
-   "immagine": null,
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/VP_Cadolino-1.jpg",
    "data": "2026-12-22T10:47:04.000Z",
    "sezioniSito": [
     "diamo voce"
@@ -15,7 +32,8 @@
    "categoria": "politica",
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"segretario\" nel sottotitolo (1 punti, nessuna parola forte)",
-   "immagineTentativi": 1
+   "immagineTentativi": 1,
+   "immagineProvata": true
   },
   {
    "id": "4e54a38d6883",
