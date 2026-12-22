@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "55112385b914",
+   "titolo": "Prende la Pontina contromano ad Aprilia e rischia di provocare una strage",
+   "sottotitolo": "Attimi di paura lungo la strada statale Pontina, dove un’auto ha percorso un tratto di carreggiata contromano, rischiando di provocare un grave incidente. Provvidenziale…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/251646/pontina-auto-contromano-anziano-polizia-blocca-traffico/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/polizia-stradale-aprilia-e1797956672797.jpg",
+   "data": "2026-12-22T16:24:50.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "primo piano",
+    "ultime notizie",
+    "anziano",
+    "contromano",
+    "pontina"
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "viabilita",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"pontina\" nel titolo, \"pontina\" nel sottotitolo (3 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "92d2506d84ec",
    "titolo": "RUBANO UNA PANDA A ROMA, POI AD APRILIA TROVANO 8 AUTO RUBATE: 67ENNE CONDANNATO PER FURTO",
    "sottotitolo": "Fermati con un’auto rubata a Roma, trovano otto mezzi oggetto di furto nella casa di uno dei due complici È stato assolto dal reato di riciclaggio e condannato a 1 anno e 8 mesi…",
@@ -18,7 +40,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"furto\" nel titolo, \"rubat\" nel titolo, \"condannat\" nel titolo, \"furto\" nel sottotitolo, \"rubat\" nel sottotitolo, \"condannat\" nel sottotitolo (27 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "7b236aa8093f",
@@ -35,7 +58,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"rubat\" nel titolo, \"denunc\" nel titolo, \"droga\" nel titolo, \"carabinieri\" nel sottotitolo (19 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "ff77242e40f6",
