@@ -67,7 +67,7 @@ const ctx = {
   vaiAlleNotizie: () => vaiAllaHomeTop(),
   vaiCategoria: (c) => cambiaCategoria(c),
   mostraBus(strumento) { Object.assign(ctx, { busStrumento: strumento, busScegli: false, busVicine: null, busCerca: '', busCercaMeta: false, busMeta: null, busLinea: null, busViaggio: null }); disegna(); contenuto.scrollTop = 0; },
-  mostraNecrologi(dove) { Object.assign(ctx, { necCercaAperta: dove === 'cerca', necCerca: '', necTutti: false }); if (dove !== 'cerca') ctx.necVista = dove; disegna(); contenuto.scrollTop = 0; },
+  cercaNecrologi(aperta) { Object.assign(ctx, { necCercaAperta: aperta, necCerca: '' }); disegna(); contenuto.scrollTop = 0; },
   caricaFarmacie: () => caricaFarmacie(),
   testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; }, // titolo delle pagine (Farmacie, Meteo, Rifiuti) e data del menù stanno in alto, accanto ad Aprilia LIVE
   vaiAInstallazione() { vai('impostazioni'); document.getElementById('installa')?.scrollIntoView({ block: 'start' }); },
@@ -180,7 +180,7 @@ function disegna(pezzi) {
   const posizione = contenuto.scrollTop;
   if (!['farmacie', 'oggi', 'rifiuti', 'necrologi', 'numeri', 'bus', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
   if (ctx.vista !== 'rifiuti') { ctx.scegliZonaRifiuti = false; ctx.rifFiltro = null; } // uscendo dalla pagina, la scelta della zona si chiude
-  if (ctx.vista !== 'necrologi') { ctx.necVista = 'scomparsi'; ctx.necCercaAperta = false; ctx.necCerca = ''; ctx.necTutti = false; } // uscendo dai necrologi si torna agli ultimi scomparsi
+  if (ctx.vista !== 'necrologi') { ctx.necCercaAperta = false; ctx.necCerca = ''; ctx.necTutti = false; } // uscendo dai necrologi la ricerca e l'elenco lungo si chiudono
   if (ctx.vista !== 'bus') Object.assign(ctx, { busStrumento: 'dove', busScegli: false, busCerca: '', busVicine: null, busCercaMeta: false, busMeta: null, busLinea: null, busGiorno: null, busViaggio: null, busTanti: false }); // uscendo dalla pagina dei bus si riparte da "Dove vai"
   if (ctx.vista !== 'numeri') ctx.numCerca = ''; // uscendo dalla pagina la ricerca dei numeri si azzera
   if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli
