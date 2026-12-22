@@ -1,6 +1,40 @@
 {
  "articoli": [
   {
+   "id": "83ae302ce519",
+   "titolo": "Aprilia, 21enne trovato con 15 grammi di cocaina in hotel: condannato a sei mesi",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNXlMeUE4VUUxTUFjLVp0UjVrY0pUMmdkemFOZHJLNUxOTEZ1VXBFQm9hWTFOa0xsUWFfRDRCZE8yaHU1d3pVTE05Z1l3WUJ4MXhYSko3YkE5UmdiVllKTUJFYjdkSi12MUtmVzVVbFZtaU5Yd01STWNiV3ktT2NMZVNNVlIyLTRpeVRZOGljWHFPSmxVQ3NxTXZabk0teDM2TlN6Rw?oc=5",
+   "immagine": null,
+   "data": "2026-12-22T21:50:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Eventi e News",
+   "fonteUrl": "https://www.eventi.news",
+   "fonte": "Eventi e News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"condannat\" nel titolo (2 punti, nessuna parola forte)",
+   "originaleTentativi": 1
+  },
+  {
+   "id": "03cbd93c75f5",
+   "titolo": "Soldi per superare i concorsi nelle forze dell’ordine: coinvolto anche un 23enne di Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeHY2QjJHV2c1V3c2aUlFV25ScmlnR2FPNTYxdkhja2NBWVo5cTk5azd2YnBxQUc2RW94MEhFMUdZNGpNT05NbHFoMk44eUJqNXQxZzFyRG8tS28zMVNaOERQVHBZaHRXRnI2VGdSdjRoY0dfNDlXclgyYW1UVy1YY2s4dENJVGxJSWdXdXZveHRlcUhId1VIUG9qak9ZaFYxSks4T1F6OWFacXNCTVduZTdKbw?oc=5",
+   "immagine": null,
+   "data": "2026-12-22T21:50:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Eventi e News",
+   "fonteUrl": "https://www.eventi.news",
+   "fonte": "Eventi e News",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Concorsi in Polizia, soldi per superare le prove: nell’inchi\"",
+   "originaleTentativi": 1
+  },
+  {
    "id": "1c333ee71610",
    "titolo": "Aprilia, 3,3 milioni per ammodernare l’impianto dei rifiuti: Progetto Ambiente pubblica la gara",
    "sottotitolo": "",
