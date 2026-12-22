@@ -3,9 +3,9 @@
   {
    "id": "f778585a1866",
    "titolo": "Basket serie B femminiole, alla Bull Benacquista il derby con l’Aprilia",
-   "sottotitolo": "",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPREhGbnlGek5QdVhMSUlQdmlsaE1WMXpDSE12TUNta3V4Z0V6V3lyYjN1cDJRWHR0eUpRNHZURHpaZEZoZ1JMcEJGQXgza2FELUJ5WE4tc2VsTVRLMmJGbkxlV05yOTZRLVFvdlhQUmxFZ215Y2dvY2F4cEhBOFBXcHY5b0lMb2RhVnh0Wl9SNjlUWVYtbGJIeA?oc=5",
-   "immagine": null,
+   "sottotitolo": "La Benacquista Bull Basket supera la Virtus Aprilia al termine di una sfida intensa, combattuta e ricca di emozioni, portando a casa due punti pesantissimi con il punteggio finale…",
+   "link": "https://www.news-24.it/basket-serie-b-femminiole-alla-bull-benacquista-il-derby-con-laprilia/",
+   "immagine": "https://www.news-24.it/wp-content/uploads/2026/12/bull-1-265x198.jpeg",
    "data": "2026-12-22T00:34:02.000Z",
    "sezioniSito": [],
    "fonteNome": "news-24.it",
@@ -15,7 +15,9 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"basket\" nel titolo, \"serie b\" nel titolo, \"derby\" nel titolo (14 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2,
+   "linkGoogle": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPREhGbnlGek5QdVhMSUlQdmlsaE1WMXpDSE12TUNta3V4Z0V6V3lyYjN1cDJRWHR0eUpRNHZURHpaZEZoZ1JMcEJGQXgza2FELUJ5WE4tc2VsTVRLMmJGbkxlV05yOTZRLVFvdlhQUmxFZ215Y2dvY2F4cEhBOFBXcHY5b0lMb2RhVnh0Wl9SNjlUWVYtbGJIeA?oc=5",
+   "immagineProvata": true
   },
   {
    "id": "22d940bf57c4",
@@ -1095,7 +1097,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo, \"polisportiva\" nel titolo (18 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "6a8f9590823c",
@@ -1112,7 +1114,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo, \"polisportiva\" nel titolo (18 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "1a323329ee1e",
@@ -1129,6 +1131,23 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo (12 punti)",
+   "originaleTentativi": 2
+  },
+  {
+   "id": "3b2281319a96",
+   "titolo": "Tabellino partita Atletico Latina vs Città di Aprilia",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNbTdCam5TYjZtdTFvZUNWYm9uVktfV29KYzNHeUZXY29UN29hZzV4SkpPU2R0VW80clNNWlM5YmJKQmVSZTYtQV9aZzFBM01Bd2NNcHBjNDdDY2NieWJER21RSWFscmJEX2w1SFlma0d5dmtFNTRNQ2JDWDJrTGtHNGJjeVEzR2VtYnk0dTYyVUVpb3FwTk9VaG5GYTNjbkkxVlJZb2FjdHltU3hINUR3VEYyR0dSZUlQVGRaOWg0SlNSVnRncEE?oc=5",
+   "immagine": null,
+   "data": "2026-12-20T21:12:04.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Tuttocampo",
+   "fonteUrl": "https://www.tuttocampo.it",
+   "fonte": "Tuttocampo",
+   "fonteId": "googlenews",
+   "categoria": "sport",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo, \"atleti\" nel titolo (14 punti)",
    "originaleTentativi": 1
   },
   {
