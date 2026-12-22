@@ -18,7 +18,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"rapina\" nel titolo, \"sequestr\" nel titolo, \"condannat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo, \"rapina\" nel sottotitolo, \"sequestr\" nel sottotitolo (26 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "55112385b914",
