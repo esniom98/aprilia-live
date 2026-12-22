@@ -184,16 +184,16 @@ export function schedeMenu(ctx, quando = new Date()) {
     bus.voce = rb ? 'Bus: scegli la tua fermata' : 'Bus: linee e orari';
   }
 
-  // Necrologi: solo quante esequie ci sono (niente nomi nel menù); senza dati, un invito semplice
+  // Necrologi: solo quanti funerali ci sono (niente nomi nel menù); senza dati, un invito semplice
   const necrologi = { id: 'necrologi', nome: 'Necrologi', vista: 'necrologi', righe: [], azioni: [] };
   const r = necrologiValidi(ctx.necrologi) ? riassuntoNecrologi(ctx.necrologi, oggi, adessoAprilia(quando).minuti) : null;
   if (r && r.totale > 0) {
-    const frase = r.oggi > 0 ? (r.oggi === 1 ? '1 esequie oggi' : `${r.oggi} esequie oggi`) : r.prossime > 0 ? (r.prossime === 1 ? '1 esequie nei prossimi giorni' : `${r.prossime} esequie nei prossimi giorni`) : 'Annunci degli ultimi giorni';
+    const frase = r.oggi > 0 ? (r.oggi === 1 ? '1 funerale oggi' : `${r.oggi} funerali oggi`) : r.prossime > 0 ? (r.prossime === 1 ? '1 funerale nei prossimi giorni' : `${r.prossime} funerali nei prossimi giorni`) : 'Annunci degli ultimi giorni';
     necrologi.righe.push(h('strong', {}, frase));
     necrologi.voce = `Necrologi: ${frase}`;
   } else {
-    necrologi.righe.push(h('strong', {}, 'Annunci e esequie'));
-    necrologi.voce = 'Necrologi: annunci e esequie';
+    necrologi.righe.push(h('strong', {}, 'Annunci e funerali'));
+    necrologi.voce = 'Necrologi: annunci e funerali';
   }
 
   // Numeri utili: sempre uguali (il 112 e la guardia medica), niente dati da aspettare
