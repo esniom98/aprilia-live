@@ -15,7 +15,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"morto\" nel titolo, \"procura\" nel titolo (4 punti)",
-   "originaleTentativi": 1
+   "originaleTentativi": 2
   },
   {
    "id": "4da0b6cd8ee6",
@@ -1369,7 +1369,7 @@
    "categoria": "sport",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"partita\" nel titolo, \"tabellino\" nel titolo (12 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "3b2281319a96",
