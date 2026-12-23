@@ -424,3 +424,5 @@ Simone: la home piace, ma per aprire le Notizie bisogna toccare la parola "Notiz
 - **Meteo in una fascia sola:** simbolo, gradi e subito accanto tempo, massima e minima, pioggia e vento. Lo spazio guadagnato va alla foto.
 - Ricontrollate le 27 combinazioni di schermo: nessuna sovrapposizione.
 - **Foto più bassa** (poi Simone: "Forse le notizie occupano troppo spazio, soprattutto la foto"): circa un quinto dello schermo, lo spazio che resta va alle altre schede.
+
+**Titoli delle card (versione 0.16.2, da approvare).** Simone: "I titoli delle cards devono essere un po' più grandi o comunque più visibili." Titoli da 13 a 17 punti, in grassetto pieno (15 sugli schermi bassi). Con testo grande o schermi stretti Necrologi e Numeri utili non si spezzano a metà parola: il simbolo si stringe o le due card vanno una sotto l'altra.
