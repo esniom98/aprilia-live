@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "ff6b83556184",
+   "titolo": "Aprilia - Parco di via dei Mille: 150mila euro per abbattere il bar confiscato",
+   "sottotitolo": "Approvato il progetto definitivo-esecutivo per abbattere la struttura abusiva acquisita al patrimonio comunale ad aprile. La Commissione Straordinaria avvia la gara per affidare…",
+   "link": "https://www.studio93.it/aprilia-parco-di-via-dei-mille-150mila-euro-per-abbattere-il-bar-confiscato",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01M0FN3255G7BE1FKPMDYP750H.jpg",
+   "data": "2026-12-23T09:10:19.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, addio all’ex bar al parco confiscato alla criminali\"; indizi deboli: \"parco\" nel titolo (2 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "bd7fc7cbb2ce",
+   "titolo": "Aprilia, condannato per rapina a tre anni e quattro mesi",
+   "sottotitolo": "",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPak4wamIya1pmVWFoaFBsbmdTRlFnUEMtMzZDbHp3cE52YTlhVnJRd1JRdXBRcVFTeXpPcDFBUjc3SE5DM3RubDlYZjdnSkR5SVVSU0tSc2VRajB3SGVyTjVDa2UxZDdtVGZCV3FWT2U3TXQyR0trQmlMaXVfU2RmRFYtNUdyR1NOVzJRWlIyYWxDazNQY3RSUTlpalFVY3dPdlBfTFpDakJ1UQ?oc=5",
+   "immagine": null,
+   "data": "2026-12-23T09:00:00.000Z",
+   "sezioniSito": [],
+   "fonteNome": "Latina Oggi",
+   "fonteUrl": "https://www.latinaoggi.eu",
+   "fonte": "Latina Oggi",
+   "fonteId": "googlenews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"rapina\" nel titolo, \"condannat\" nel titolo (8 punti)",
+   "originaleTentativi": 1
+  },
+  {
    "id": "478a99d5b956",
    "titolo": "Anziano investito sulla via Nettunense, muore in ospedale",
    "sottotitolo": "Sul posto i carabinieri di Castel Gandolfo. La vittima sarebbe deceduta appena giunta all’ospedale dei Castelli.",
