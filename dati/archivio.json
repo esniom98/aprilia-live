@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "478a99d5b956",
+   "titolo": "Anziano investito sulla via Nettunense, muore in ospedale",
+   "sottotitolo": "Sul posto i carabinieri di Castel Gandolfo. La vittima sarebbe deceduta appena giunta all’ospedale dei Castelli.",
+   "link": "https://www.studio93.it/anziano-investito-sulla-via-nettunense-muore-in-ospedale",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/b5dPCzkRFtfSsTVxm9JTWUVoIVfgZoVVXNnyKHZ8.jpg",
+   "data": "2026-12-23T08:53:25.000Z",
+   "sezioniSito": [
+    "ariccia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"investito\" nel titolo, \"carabinieri\" nel sottotitolo, \"vittima\" nel sottotitolo (13 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "2ca065cbea7b",
    "titolo": "Aprilia, Europa Verde: «L’incidente di venerdì in Via Scrivia conferma ciò che denunciamo da tempo. Ora blocco immediato ai mezzi pesanti e messa in sicurezza»",
    "sottotitolo": "Quanto accaduto nel pomeriggio di venerdì 18 dicembre in via Scrivia – con un camion a pieno carico diretto verso la discarica finito fuori strada e rimasto miracolosamente in…",
