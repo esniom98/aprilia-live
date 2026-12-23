@@ -238,7 +238,9 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 
 **Consiglio:** A, con la card del menù. Le emergenze si vedono subito senza toccare niente, il resto è ordinato e leggibile anche col testo molto grande, e non servono ricerca o preferiti per una lista di 15 numeri. Dati in un file scritto a mano (`dati/numeri.json`, con data del controllo e fonte per ogni numero), controllato ogni 3 mesi.
 
-### 3.5 Elezioni comunali 2027 (0.15.0, unita e pubblicata il 23/12)
+### 3.5 Elezioni comunali 2027 (0.15.0, pubblicata il 23/12 e poi spenta)
+
+**Sezione spenta il 23/12** (Simone: "leviamo le elezioni, troppo presto. Togliamo proprio la scheda"). `attiva: false` in `dati/elezioni.json`: card, sezione e voce in "Altro" non si vedono; codice, dati e raccolta delle notizie restano. Controllo giornaliero dei nuovi candidati in pausa. **Per riaccenderla:** `attiva: true` e data nuova in `aggiornato`, ricontrollare candidati e frasi, riattivare il controllo.
 
 **Versione 0.15.0 (23/12, "Si procedi").** Approvata da Simone, unita (PR 113) e pubblicata. Schermate in `app-prove/elezioni/versione-0.15.0/`.
 - Card speciale in cima al menù (urna animata e frasi che si alternano: "1 candidato sindaco", "Candidati e proposte" al posto di "Scopri cosa propone" che a Simone non piaceva, "Data da fissare"; ferma con "meno animazioni"), elenco "I candidati sindaco", scheda del candidato, notizie sul voto; barra Home · Candidati · Notizie · Sezioni; anche in "Altro".
