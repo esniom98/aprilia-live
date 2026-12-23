@@ -197,7 +197,7 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 
 ### 3.3 Necrologi
 
-**Seconda fonte: Carosi Funeral Service (0.19.1, 23/12, richiesta di Simone; da approvare).** Sito: carosifuneralservices.it/blogs/necrologi. Codice: `raccoglitore/src/necrologi-carosi.mjs`; schermate in `app-prove/necrologi/versione-0.19.1/`.
+**Seconda fonte: Carosi Funeral Service (0.19.1, 23/12, richiesta di Simone; approvata e unita).** Sito: carosifuneralservices.it/blogs/necrologi. Codice: `raccoglitore/src/necrologi-carosi.mjs`; schermate in `app-prove/necrologi/versione-0.19.1/`.
 - **Come si legge**: dal feed pubblico del sito (`/blogs/necrologi.atom`), una richiesta per giro, ultimi 30 annunci; robots.txt lo permette.
 - **Cosa si prende**: nome (da maiuscolo a leggibile), giorno, ora e luogo del funerale (solo se giorno della settimana e data coincidono) e link. Niente foto e niente testi, come per Aprilia News.
 - **Cosa manca**: il testo degli annunci non dice data del decesso ed età. L'app usa il giorno dell'annuncio e lo scrive ("Annuncio di oggi, 23 dicembre"), senza chiamarlo decesso; anche i 30 giorni partono da lì.
