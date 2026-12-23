@@ -3,7 +3,7 @@
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
 > Stato (21/12, ore 18:30): **menù iniziale e schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi e Numeri utili costruite, versione 0.8.0** (le altre si aggiungono quando esistono). Bus e le altre idee restano da fare; Numeri utili costruiti (3.4). Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
 > Proposta del 21/12: **riquadro della farmacia di turno** nella pagina Farmacie, 3 bozze in `app-prove/farmacie/riquadro-turno/`, **scelta A, costruita nella 0.9.3** e corretta il 22/12 nella 0.11.1: sempre una sola riga sotto, il prossimo cambio (dettagli in `docs/PROGETTO.md`, sezione 5.11).
-> Proposta del 23/12: **menù più moderno**, tre bozze in `app-prove/menu-iniziale/ammodernamento/`, da scegliere (in fondo al documento). Nessun cambio all'app.
+> Proposta del 23/12: **menù più moderno**, a Simone piacciono soprattutto Cielo e colori e Riquadri con foto; quattro nuove varianti in `app-prove/menu-iniziale/ammodernamento/giro-2/`, da scegliere (in fondo al documento). Nessun cambio all'app.
 > Proposta del 23/12: **sezione Elezioni comunali 2027**, bozze colorate in `app-prove/elezioni/` candidati con foto in `candidati/` e ultime bozze in `colori-titoli/`, da scegliere (sezione 3.5). Nessun cambio all'app.
 > 23/12: **scheda Necrologi rifatta nella 0.14.0** ("Ci hanno lasciato di recente" e funerali per giorno, scelte di Simone): sezione 3.3, `app-prove/necrologi/versione-0.14.0/`; unita e pubblicata.
 > 23/12: **scheda Bus rifatta nella 0.13.0**, una domanda alla volta (scelta di Simone), con viaggi a piedi e con un cambio, e pagina Orari: sezione 3.2, `app-prove/bus/versione-0.13.0/`; da approvare.
@@ -377,3 +377,14 @@ Simone: il menù è funzionale ma "un po' datato", serve un ammodernamento "senz
 - **3 · Cielo e colori:** meteo in testa su sfondo color cielo, card sfumate nel colore della sezione. La più vivace e la più lontana dallo stile di oggi.
 
 Da curare nella costruzione: notizia senza foto (segnaposto della categoria), contrasto alto, tasti grandi e gli altri nove stili dell'app.
+
+### Secondo giro (23 dicembre)
+
+Simone: "2 e soprattutto la 3 mi intrigano molto. Fai altri esempi su questa linea. Nel caso mescola, deve essere bella da vedere." Quattro varianti in `giro-2/`:
+
+- **4 · Cielo e foto:** meteo sul cielo, foto grande della notizia, card sfumate tenui.
+- **5 · Foto in testa:** la foto occupa tutta la parte alta, il meteo diventa un riquadro, card a colori pieni.
+- **6 · Colori pieni (consigliata):** come la 4, con card a colori pieni e scritte bianche.
+- **7 · Vetro colorato:** sfondo sfumato a più colori e card trasparenti.
+
+Da curare nella costruzione: colore del cielo secondo ora e tempo, notizie con foto mancante, poco chiara o verticale, contrasto alto e gli altri nove stili.
