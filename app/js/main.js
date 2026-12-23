@@ -196,6 +196,7 @@ function disegna(pezzi) {
   if (ctx.vista !== 'numeri') ctx.numCerca = ''; // uscendo dalla pagina la ricerca dei numeri si azzera
   if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
+  $('app').dataset.vista = ctx.vista; // il menù ha il cielo dietro la testata (stile.css)
   contenuto.scrollTop = posizione; // si resta dove si era (cambiando schermata ci pensa vai() a tornare in cima)
   disegnaSchede();
   disegnaUltimaOra();

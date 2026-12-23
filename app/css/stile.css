@@ -1,3 +1,5 @@
+/* Carattere dell'app (Manrope, licenza SIL OFL: font/LICENZA.txt): sta nell'app, funziona anche senza rete. */
+@font-face { font-family: "Manrope"; src: url("../font/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 /* Stile ibrido C + D: blu notte, schede arrotondate, verde lime, numeri. Modalità scura (principale) e chiara.
    Questi sono i colori dello stile "Aprilia Live" (predefinito): gli altri stili scelti nelle Impostazioni li sostituiscono da js/stili.js. */
 :root {
@@ -332,8 +334,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .allerte-oggi { gap: 6px; }
 .allerte-tasti { display: flex; flex-wrap: wrap; gap: 6px; }
 .allerte-tasti .pulsante { flex: 1 1 auto; padding: 0 10px; min-height: 40px; }
-:root[data-contrasto-alto] .menu-scheda, :root[data-contrasto-alto] .rif-grande, :root[data-contrasto-alto] .scheda-farmacia, :root[data-contrasto-alto] .scheda-oggi, :root[data-contrasto-alto] .riquadro { box-shadow: inset 0 0 0 2px var(--linea); }
-:root[data-contrasto-alto] .meteo-sotto, :root[data-contrasto-alto] .menu-corpo > span { color: var(--testo); }
+:root[data-contrasto-alto] .rif-grande, :root[data-contrasto-alto] .scheda-farmacia, :root[data-contrasto-alto] .scheda-oggi, :root[data-contrasto-alto] .riquadro { box-shadow: inset 0 0 0 2px var(--linea); }
+:root[data-contrasto-alto] .meteo-sotto { color: var(--testo); }
 /* ===== Croce delle farmacie (usata nella pagina Farmacie) ===== */
 .croce { flex: none; width: calc(26px * var(--scala-testo)); height: calc(26px * var(--scala-testo)); fill: #1FAE5F; stroke: none; }
 
@@ -482,33 +484,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-tasti-grandi] .rif-link { min-height: 72px; }
 
 /* ===== Menù iniziale: una scheda per sezione, con le informazioni dentro ===== */
-.menu-schede { flex: 1 0 auto; display: flex; flex-direction: column; gap: 7px; } /* riempie l'altezza dello schermo: le schede si allargano se c'è spazio, se manca si scorre */
-.menu-scheda { flex: 1 0 auto; justify-content: center; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-radius: 20px; background: var(--scheda); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--colore) 35%, transparent); }
-.menu-scheda-main { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 0; border: 0; background: none; color: var(--testo); font: inherit; text-align: left; min-height: var(--tocco); }
-.menu-testa { display: flex; align-items: center; gap: 10px; }
-.menu-testa b { flex: 1; font-size: calc(18px * var(--scala-testo)); }
-.menu-simbolo { flex: none; width: calc(36px * var(--scala-testo)); height: calc(36px * var(--scala-testo)); border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--colore); color: var(--sfondo); }
-.menu-simbolo svg { width: 60%; height: 60%; fill: none; stroke: var(--sfondo); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.menu-simbolo .croce { width: 66%; height: 66%; fill: var(--sfondo); stroke: none; }
-.menu-simbolo .croce path:nth-of-type(n+2) { stroke: var(--colore); }
-.menu-simbolo .croce circle { fill: var(--colore); }
-.menu-simbolo.emoji { font-size: calc(23px * var(--scala-testo)); line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; background: color-mix(in srgb, var(--colore) 22%, var(--scheda)); } /* il simbolo del meteo segue il tempo di adesso */
-.menu-corpo { display: flex; flex-direction: column; gap: 1px; }
-.menu-corpo strong { font-size: calc(16px * var(--scala-testo)); line-height: 1.25; }
-.menu-corpo > span { font-size: calc(14px * var(--scala-testo)); color: var(--secondario); line-height: 1.3; }
-.menu-corpo .evid { color: var(--testo); font-weight: 700; }
-.menu-corpo .clamp1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-.menu-corpo .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.menu-dettagli { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.menu-dettagli b { color: var(--testo); }
-.menu-rif { display: flex !important; align-items: center; gap: 10px; color: var(--testo) !important; }
-.menu-rif .rif-tessera { width: calc(28px * var(--scala-testo)); height: calc(28px * var(--scala-testo)); border-radius: 8px; }
-.menu-rif .quando { min-width: 3.8em; font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }
-.menu-rif strong { font-size: calc(16px * var(--scala-testo)); }
-.menu-rif.niente strong { color: var(--ness); }
-.menu-scheda { position: relative; }
-.menu-azioni { position: absolute; top: 6px; right: 40px; display: flex; gap: 8px; } /* il tasto Chiama sta nella riga del titolo: la scheda resta bassa */
-.menu-az { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--colore) 20%, var(--sfondo)); color: var(--testo); font: inherit; font-size: calc(14px * var(--scala-testo)); font-weight: 800; text-decoration: none; }
 
 /* Necrologi: tono sobrio (grigio azzurro), niente colori vivaci */
 .nec-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-necrologi); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
@@ -552,55 +527,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nec-altri { width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--linea); background: none; color: var(--testo); font: inherit; font-weight: 800; font-size: calc(15px * var(--scala-testo)); }
 
 /* più lo schermo è alto, più le schede respirano (simboli più grandi, notizia su due righe) */
-@media (min-height: 760px) {
-  .menu-schede, .menu-coppia { gap: 9px; }
-  .menu-scheda { padding: 10px 12px; gap: 8px; }
-  .menu-simbolo { width: calc(42px * var(--scala-testo)); height: calc(42px * var(--scala-testo)); border-radius: 13px; }
-  .menu-simbolo.emoji { font-size: calc(27px * var(--scala-testo)); }
-  .menu-corpo { gap: 2px; }
-  .menu-corpo .clamp1.evid { -webkit-line-clamp: 2; }
-  .menu-rif .rif-tessera { width: calc(32px * var(--scala-testo)); height: calc(32px * var(--scala-testo)); }
-}
-@media (min-height: 860px) {
-  .menu-schede, .menu-coppia { gap: 11px; }
-  .menu-scheda { padding: 12px 14px; gap: 10px; }
-  .menu-simbolo { width: calc(46px * var(--scala-testo)); height: calc(46px * var(--scala-testo)); }
-  .menu-simbolo.emoji { font-size: calc(30px * var(--scala-testo)); }
-  .menu-azioni { top: 10px; }
-}
 
 /* Notizie a scorrimento nel menù */
-.menu-notizie { display: flex; flex-direction: column; gap: 2px; }
-.menu-finestra { overflow: hidden; touch-action: pan-y; } /* il dito scorre di lato, la pagina scorre in verticale */
-.menu-track { display: flex; transition: transform .45s ease; }
-.menu-notizia { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 0; border: 0; background: none; color: var(--testo); font: inherit; text-align: left; }
-.menu-notizia .meta { font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }
-.menu-notizia .titolo { font-size: calc(16px * var(--scala-testo)); font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
-.menu-pallini { display: flex; justify-content: center; }
-.menu-pallino { width: 24px; height: 22px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; }
-.menu-pallino::before { content: ''; width: 7px; height: 7px; border-radius: 4px; background: var(--secondario); opacity: .5; transition: width .25s, opacity .25s; }
-.menu-pallino.attivo::before { width: 16px; background: var(--colore); opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .menu-track { transition: none; } }
 
 /* ---- Menù: sesta scheda, tagli in altezza (0.8.0) ---- */
-.menu-coppia { flex: 1 0 auto; display: flex; gap: 7px; } /* Necrologi e Numeri utili affiancati: il menù entra intero nello schermo */
-.menu-coppia > .menu-scheda { flex: 1 1 0; min-width: 0; }
-.menu-coppia .menu-testa b { font-size: calc(16px * var(--scala-testo)); line-height: 1.15; }
-.menu-minmax { font-size: .82em; font-weight: 600; color: var(--secondario); white-space: nowrap; } /* massima e minima nella riga dei gradi */
 /* i pallini delle notizie stanno sulla riga della fonte (con il testo grande tornano sotto) */
-.menu-notizie { position: relative; }
-.menu-pallini { position: absolute; top: -3px; right: 0; justify-content: flex-end; }
-.menu-pallino { width: 20px; }
-.menu-notizia .meta { padding-right: 124px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-:root[data-testo="grande"] .menu-pallini, :root[data-testo="molto-grande"] .menu-pallini { position: static; justify-content: center; }
-:root[data-testo="grande"] .menu-pallino, :root[data-testo="molto-grande"] .menu-pallino { width: 24px; }
-:root[data-testo="grande"] .menu-notizia .meta, :root[data-testo="molto-grande"] .menu-notizia .meta { padding-right: 0; white-space: normal; }
 /* Rifiuti: simboli a destra in colonna, "Oggi" e il nome a sinistra (vanno a capo se lunghi) */
-.menu-corpo-rifiuti { gap: 10px; }
-.menu-corpo-rifiuti .menu-rif { gap: 12px; min-height: calc(36px * var(--scala-testo)); }
-.menu-corpo-rifiuti .menu-rif .rif-tessera { order: 3; margin-left: auto; flex: none; width: calc(34px * var(--scala-testo)); height: calc(34px * var(--scala-testo)); }
-.menu-corpo-rifiuti .menu-rif .quando { flex: none; min-width: 4.2em; }
-.menu-corpo-rifiuti .menu-rif strong { flex: 1; min-width: 0; line-height: 1.2; }
 
 /* ---- Numeri utili ---- */
 .num-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-numeri); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
@@ -622,7 +554,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nu-stato i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .nu-stato.aperto { color: var(--c-farmacie); }
 .nu-stato.chiuso { color: var(--c-numeri); }
-:root[data-contrasto-alto] .nu-riga, :root[data-contrasto-alto] .menu-coppia .menu-scheda { box-shadow: inset 0 0 0 2px var(--linea); }
+:root[data-contrasto-alto] .nu-riga { box-shadow: inset 0 0 0 2px var(--linea); }
 
 /* ---------- Bus (0.13.0): Viaggio (una domanda alla volta, poi le istruzioni) e Orari. Colore turchese --c-bus; ogni linea ha il suo colore (--lc) ---------- */
 .bus-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-bus); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
@@ -643,12 +575,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .bus-filo::after { content: ''; position: absolute; left: 3px; top: 50%; margin-top: -7px; width: 8px; height: 8px; border: 3px solid var(--lc); border-radius: 50%; background: var(--scheda); }
 .bus-tappa-nome { flex: 1; min-width: 0; padding: 6px 0; font-size: calc(15.5px * var(--scala-testo)); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
 .bus-tappa-nome small { display: block; font-size: calc(12.5px * var(--scala-testo)); color: var(--c-bus); }
-.menu-bus { display: flex !important; align-items: center; gap: 10px; color: var(--testo) !important; }
-.menu-bus strong { flex: 1; min-width: 0; }
-.menu-bus .bus-linea { font-size: calc(14px * var(--scala-testo)); min-width: calc(44px * var(--scala-testo)); }
-.menu-bus-ora { flex: none; text-align: right; line-height: 1.05; }
-.menu-bus-ora b { font-size: calc(18px * var(--scala-testo)); font-variant-numeric: tabular-nums; }
-.menu-bus-ora small { display: block; font-size: calc(12.5px * var(--scala-testo)); font-weight: 700; color: var(--c-bus); }
 .bus-titolo { margin: 0; font-size: calc(27px * var(--scala-testo)); }
 .bus-passi { display: flex; align-items: center; gap: 6px; font-size: calc(14px * var(--scala-testo)); color: var(--secondario); font-weight: 600; }
 .bus-passi i { width: 34px; height: 6px; border-radius: 3px; background: var(--linea); } .bus-passi i.si { background: var(--c-bus); } .bus-passi span { margin-left: 4px; }
@@ -714,7 +640,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 @keyframes spec-gira { 0% { transform: translateY(105%); } 6%, 31% { transform: translateY(0); } 37%, 100% { transform: translateY(-105%); } }
 .spec-v { font-size: 26px; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .spec-voto, .spec-gira i { animation: none; } .spec-gira i ~ i { display: none; } }
-.con-spec { gap: 5px !important; } .con-spec .menu-coppia { gap: 5px; } .con-spec .menu-scheda { padding-top: 5px; padding-bottom: 5px; gap: 3px; } .con-spec .menu-scheda-main { gap: 3px; min-height: 0; } .con-spec .menu-corpo-rifiuti { gap: 4px; }
 
 .el-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-elezioni); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
 .el-pagina { margin: 4px 0 0; font-size: calc(22px * var(--scala-testo)); }
@@ -740,3 +665,102 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .el-vuoto { margin: 8px 0; color: var(--secondario); }
 .el-pillola { align-self: flex-start; flex: none; }
 :root[data-contrasto-alto] :is(.el-candidato, .el-carta, .el-lista) { box-shadow: inset 0 0 0 1.5px var(--secondario); }
+
+/* ---------- Menù iniziale (0.16.0): cielo, foto grande e card a colori pieni con il simbolo grande ----------
+   Regola del simbolo: ha uno spazio tutto suo (sotto le scritte nelle card alte, accanto in quelle larghe) e si
+   rimpicciolisce con quello spazio. Così non può mai stare sopra una scritta, su nessuno schermo. */
+#app[data-vista="menu"]::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(180deg, color-mix(in srgb, var(--accento) 32%, var(--sfondo)), var(--sfondo)); }
+:root[data-stile="live"] #app[data-vista="menu"]::before { background: linear-gradient(180deg, #2E6FD0 0%, #2757A4 45%, var(--sfondo) 100%); }
+:root[data-stile="live"][data-tema="chiaro"] #app[data-vista="menu"]::before { background: linear-gradient(180deg, #8CC3F5 0%, #BFDDF8 50%, var(--sfondo) 100%); }
+:root[data-contrasto-alto] #app[data-vista="menu"]::before { display: none; }
+#app[data-vista="menu"] .testata, #app[data-vista="menu"] .contenuto { position: relative; z-index: 1; }
+#app[data-vista="menu"] .contenuto { background: none; }
+#app[data-vista="menu"] .menu-data { color: var(--testo); }
+
+.menu-schede { flex: 1 0 auto; display: flex; flex-direction: column; gap: 9px; }
+.menu-schede > * { flex: none; }
+.menu-cielo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 6px 2px; border: 0; background: none; color: var(--testo); font: inherit; text-align: left; }
+.menu-cielo .menu-testi { display: flex; flex-direction: column; min-width: 0; }
+.menu-gradi { font-size: calc(56px * var(--scala-testo)); font-weight: 650; letter-spacing: -2px; line-height: 1; }
+.menu-cielo strong { font-size: calc(18px * var(--scala-testo)); }
+.menu-cielo .menu-sotto { font-size: calc(13.5px * var(--scala-testo)); font-weight: 600; }
+.menu-sole { flex: none; font-size: calc(56px * var(--scala-testo)); line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+
+/* Foto delle notizie: prende lo spazio che resta. Il testo sta in basso, i tasti in alto. */
+.menu-schede > .menu-foto { position: relative; flex: 1 0 auto; min-height: 168px; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: linear-gradient(135deg, #34507F, #16264A); }
+.menu-foto .menu-notizie { flex: 1; display: flex; flex-direction: column; }
+.menu-finestra { flex: 1; display: flex; flex-direction: column; overflow: hidden; touch-action: pan-y; } /* il dito scorre di lato, la pagina scorre in verticale */
+.menu-track { flex: 1; display: flex; transition: transform .45s ease; }
+.menu-notizia { position: relative; flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 56px 0 0; border: 0; background: none; color: #FFFFFF; font: inherit; text-align: left; }
+.menu-foto.vuota > .menu-notizia { flex: 1; }
+.menu-notizia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.menu-notizia .testi { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 26px 16px 14px; background: linear-gradient(to top, rgba(5,10,24,.94), rgba(5,10,24,.8) 60%, rgba(5,10,24,0)); }
+.menu-notizia .meta { font-size: calc(13px * var(--scala-testo)); color: #FFFFFF; }
+.menu-notizia .titolo { font-size: calc(20px * var(--scala-testo)); font-weight: 800; letter-spacing: -.3px; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.menu-apri-notizie { position: absolute; z-index: 2; left: 10px; top: 10px; min-height: var(--tocco); padding: 0 14px; border: 0; border-radius: 22px; background: rgba(8,14,30,.74); color: #FFFFFF; font: inherit; font-size: calc(13.5px * var(--scala-testo)); font-weight: 750; }
+.menu-pallini { position: absolute; z-index: 2; right: 8px; top: 16px; display: flex; padding: 0 3px; border-radius: 14px; background: rgba(8,14,30,.55); }
+.menu-pallino { width: 20px; height: 28px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; }
+.menu-pallino::before { content: ''; width: 7px; height: 7px; border-radius: 4px; background: #FFFFFF; opacity: .55; transition: width .25s, opacity .25s; }
+.menu-pallino.attivo::before { width: 16px; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .menu-track { transition: none; } }
+
+/* Card a colori pieni: scritte bianche su tinte scure, uguali nel tema chiaro e nello scuro. */
+.menu-card { --a: #5E6B8C; --b: #3F4964; display: flex; min-width: 0; min-height: var(--tocco); overflow: hidden; padding: 12px 14px; border: 0; border-radius: 22px; background: linear-gradient(145deg, var(--a), var(--b)); color: #FFFFFF; font: inherit; text-align: left; }
+.menu-card[data-vista="farmacie"] { --a: #10854F; --b: #0A5E3D; }
+.menu-card[data-vista="bus"] { --a: #0B7F86; --b: #09566B; }
+.menu-card[data-vista="rifiuti"] { --a: #7A4FDC; --b: #4F2D9E; }
+.menu-card[data-vista="numeri"] { --a: #C7432E; --b: #94281D; }
+.menu-card .menu-testi { display: flex; flex-direction: column; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+.menu-nome { font-size: calc(13px * var(--scala-testo)); font-weight: 700; line-height: 1.3; }
+.menu-card strong { font-size: calc(16.5px * var(--scala-testo)); line-height: 1.25; }
+.menu-card .menu-sotto { font-size: calc(13px * var(--scala-testo)); line-height: 1.3; }
+.menu-card .bus-linea { display: inline-block; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
+.menu-coppia { display: flex; gap: 9px; }
+.menu-coppia > .menu-card { flex: 1 1 0; }
+.menu-card.alta { flex-direction: column; }
+.menu-card.larga { align-items: center; gap: 8px; }
+.menu-card.larga .menu-testi { flex: 1; }
+.menu-segno { position: relative; opacity: .24; pointer-events: none; }
+.menu-segno svg { position: absolute; width: auto; aspect-ratio: 1; fill: none; stroke: #FFFFFF; stroke-width: 1.5; }
+.menu-segno .croce { fill: #FFFFFF; stroke: none; }
+.menu-segno .croce path:nth-of-type(n+2) { stroke: var(--b); }
+.menu-segno .croce circle { fill: var(--b); }
+.alta > .menu-testi { margin-bottom: 2px; }
+.alta > .menu-segno { flex: 1 0 44px; align-self: stretch; }
+.alta > .menu-segno svg { right: -14px; bottom: -14px; height: min(100% + 14px, 96px); }
+.larga > .menu-segno { flex: none; align-self: stretch; width: clamp(30px, 11vw, 58px); }
+.larga > .menu-segno svg { right: -12px; bottom: -10px; width: calc(100% + 8px); height: auto; }
+.menu-giorni { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 5px; }
+.menu-giorno { display: flex; align-items: center; gap: 9px; flex: 1 0 auto; max-width: 100%; }
+.menu-giorno strong { white-space: nowrap; }
+.menu-giorno > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.menu-giorno .rif-tessera { width: calc(36px * var(--scala-testo)); height: calc(36px * var(--scala-testo)); box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
+.menu-giorno strong { font-size: calc(15px * var(--scala-testo)); }
+
+/* Testo molto grande: le card affiancate vanno una sotto l'altra, col simbolo accanto. */
+:root[data-testo="molto-grande"] .menu-coppia { flex-direction: column; }
+:root[data-testo="molto-grande"] .menu-coppia > .menu-card { flex: none; flex-direction: row; align-items: center; gap: 8px; }
+:root[data-testo="molto-grande"] .menu-coppia .menu-testi { flex: 1; }
+:root[data-testo="molto-grande"] .menu-coppia .menu-segno { flex: none; align-self: stretch; width: 58px; }
+:root[data-testo="molto-grande"] .menu-coppia .menu-segno svg { right: -12px; bottom: -10px; width: 66px; height: auto; }
+:root[data-contrasto-alto] .menu-card { box-shadow: inset 0 0 0 2px var(--linea); }
+/* Schermi bassi: tutto un po' più stretto, così il menù si vede intero o quasi. */
+@media (max-height: 800px) {
+  .menu-schede, .menu-coppia { gap: 7px; }
+  .menu-gradi { font-size: calc(40px * var(--scala-testo)); }
+  .menu-sole { font-size: calc(42px * var(--scala-testo)); }
+  .menu-cielo strong { font-size: calc(16px * var(--scala-testo)); line-height: 1.2; }
+  .menu-cielo .menu-sotto { font-size: calc(12.5px * var(--scala-testo)); }
+  .menu-schede > .menu-foto { min-height: 128px; }
+  .menu-notizia { padding-top: 48px; }
+  .menu-notizia .testi { padding: 14px 14px 9px; }
+  .menu-notizia .titolo { font-size: calc(17px * var(--scala-testo)); -webkit-line-clamp: 2; }
+  .menu-apri-notizie { top: 6px; left: 8px; }
+  .menu-pallini { top: 10px; }
+  .menu-card { padding: 8px 12px; border-radius: 18px; }
+  .menu-card strong { font-size: calc(15px * var(--scala-testo)); line-height: 1.2; }
+  .menu-nome, .menu-card .menu-sotto { font-size: calc(12px * var(--scala-testo)); line-height: 1.25; }
+  .alta > .menu-segno { flex-basis: 26px; }
+  .menu-giorni { margin-top: 3px; }
+  .menu-giorno .rif-tessera { width: calc(30px * var(--scala-testo)); height: calc(30px * var(--scala-testo)); }
+}
