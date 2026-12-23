@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "c5aedefbcb07",
+   "titolo": "APRILIA: INVESTIMENTO SULLA PONTINA, UN UOMO IN GRAVI CONDIZIONI",
+   "sottotitolo": "APRILIA – Investimento sulla Pontina, grave un uomo. È accaduto questo pomeriggio all’altezza di Aprilia sud...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-investimento-sulla-pontina-un-uomo-in-gravi-condizioni/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/image_f5a8d19d.jpg",
+   "data": "2026-12-23T19:24:17.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "9f1d5de37fa4",
    "titolo": "Aprilia, la tesoreria comunale resta a Monte dei Paschi di Siena",
    "sottotitolo": "Il Comune conferma il servizio in continuità fino all'individuazione di un nuovo affidatario. Una vicenda che si trascina da tempo L'articolo Aprilia, la tesoreria comunale resta…",
