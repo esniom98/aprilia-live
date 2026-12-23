@@ -239,7 +239,7 @@ function mostraAvviso(testo, durataMs = 2200) {
   mostraAvviso.t = setTimeout(() => el.classList.remove('visibile'), durataMs);
 }
 
-// "● Ultimo aggiornamento 12:45": l'orario in cui il raccoglitore ha letto i siti l'ultima volta
+// "● Aggiornato" e sotto "12:45": l'orario in cui il raccoglitore ha letto i siti l'ultima volta
 function aggiornaStato() {
   const box = $('stato-agg');
   const ora = ctx.dati.aggiornato ? oraAggiornamento(ctx.dati.aggiornato) : '';
@@ -248,7 +248,7 @@ function aggiornaStato() {
   // se i dati sono vecchi (oltre 45 minuti) il pallino diventa grigio e lo dice
   const fermo = datiFermi(ctx.dati.aggiornato);
   box.classList.toggle('fermo', fermo);
-  $('testo-agg').textContent = fermo ? 'Dati fermi dalle' : 'Ultimo aggiornamento';
+  $('testo-agg').textContent = fermo ? 'Fermo dalle' : 'Aggiornato';
 }
 
 async function caricaNotizie({ conAvviso = false } = {}) {
