@@ -96,6 +96,9 @@ test('orario delle linee AP: solo Aprilia, giorni, capolinea, corse oltre mezzan
   assert.deepEqual(o.linee.map((l) => l.id), ['AP1', 'AP2', 'AP4']);
   assert.equal(o.linee[2].colore, '#1E7FE0');
   assert.equal(o.linee[0].colore, '#5B6B86', 'linea senza configurazione: grigia');
+  assert.equal(o.paliPercorsi.length, o.percorsi.length);
+  o.percorsi.forEach((p, i) => assert.equal(o.paliPercorsi[i].length * 2, p.length, 'un palo per ogni fermata del percorso'));
+  assert.ok(o.paliPercorsi.flat().every((x) => Array.isArray(o.pali[x]) && o.pali[x].every(Number.isFinite)));
   assert.deepEqual(o.giorni['2026-12-22'], ['10']);
   assert.deepEqual(o.giorni['2026-12-25'], []);
   assert.deepEqual(o.giorni['2026-12-27'], ['30']);

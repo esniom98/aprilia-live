@@ -1,8 +1,9 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
 const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', necrologi: 'al_necrologi', numeri: 'al_numeri', bus: 'al_bus' };
 // apriSu: 'menu' | 'notizie'; zonaRifiuti: numero 1-6 scelto dall'utente; barra: le tre sezioni nella barra in basso (Impostazioni > Barra in basso)
+// ultimoViaggioBus: { da, a } (id dei posti, mai la posizione); fermataOrariBus: id dell'ultima fermata scelta in Bus > Orari
 // testo: 'normale' | 'grande' | 'molto-grande'; contrastoAlto e tastiGrandi: Impostazioni > Testo e tasti
-const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null, barra: ['notizie', 'meteo', 'rifiuti'], fermateBus: [] };
+const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null, barra: ['notizie', 'meteo', 'rifiuti'], ultimoViaggioBus: null, fermataOrariBus: null };
 
 function leggi(chiave, predefinito) {
   try {

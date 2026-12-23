@@ -25,7 +25,7 @@ export const PERCORSI = {
   categorie: 'M4 6h16M4 12h16M4 18h10',
   turno: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
   aperte: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6',
-  dove: 'M5 12h14M13 6l6 6-6 6',
+  viaggio: 'M5 12h14M13 6l6 6-6 6',
   vicino: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   ore: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
   giorni: 'M4 19h16M7 16V10M12 16V6M17 16v-4',
@@ -38,8 +38,7 @@ export const PERCORSI = {
   '112': 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
   salute: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
   comune: 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',
-  fermata: 'M7 3h10v8H7zM12 11v10M9 21h6M10 6h4M10 8.2h4', // palina della fermata
-  linee: 'M6 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 16.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 7.5v4a4 4 0 0 0 4 4h6'
+  orari: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2'
 };
 
 // Che strumento si è toccato per ultimo (per accendere il tasto); si azzera cambiando pagina.
@@ -66,7 +65,7 @@ function usaStrumento(ctx, vista, id) {
     rifiuti: { oggi: () => inCima(), calendario: () => scorriA(q('.rif-riga')?.closest('ul, div') ?? q('.rif-riga')), cosa: () => { const f = q('.rif-filtri'); scorriA(f); f?.querySelector('button')?.focus({ preventScroll: true }); } },
     necrologi: { funerali: () => ctx.cercaNecrologi(false), svolti: () => { ctx.cercaNecrologi(false); scorriA([...document.querySelectorAll('#contenuto .nec-titolo')].at(-1)); }, cerca: () => { ctx.cercaNecrologi(true); q('input')?.focus(); } },
     numeri: { 112: () => inCima(), salute: () => scorriA(sezione('salute')), comune: () => scorriA(sezione('comune')) },
-    bus: { dove: () => ctx.mostraBus('dove'), linee: () => ctx.mostraBus('linee'), fermata: () => ctx.mostraBus('fermata') }
+    bus: { viaggio: () => ctx.mostraBus('viaggio'), orari: () => ctx.mostraBus('orari') }
   };
   azioni[vista]?.[id]?.();
   disegnaBarra(ctx);

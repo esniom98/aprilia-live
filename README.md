@@ -1,6 +1,6 @@
 # Aprilia Live
 
-App gratuita per i cittadini di Aprilia (LT): notizie dai siti locali, meteo, farmacie e altri servizi utili con menù iniziale a schede e calendario della raccolta differenziata per zona e annunci dei necrologi con le esequie e numeri utili di Aprilia e bus urbani (linee AP): si tocca dove si vuole andare e si legge quale bus prendere, più linee, orari e prossimi passaggi dalla propria fermata.
+App gratuita per i cittadini di Aprilia (LT): notizie dai siti locali, meteo, farmacie e altri servizi utili con menù iniziale a schede e calendario della raccolta differenziata per zona e annunci dei necrologi con le esequie e numeri utili di Aprilia e bus urbani (linee AP): si dice dove si va e da dove si parte e si leggono le istruzioni passo per passo, più gli orari di ogni bus a ogni fermata.
 Android (APK) e iPhone (app web installabile). Italiano, senza pubblicità.
 
 Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md). Piano dell'app multifunzione: [docs/APP-MULTIFUNZIONE.md](docs/APP-MULTIFUNZIONE.md)

@@ -17,7 +17,7 @@ import { necrologiValidi } from './necrologi.js';
 import { disegnaBarra, chiudiAltro, tastiTesta } from './viste-barra.js';
 import { vistaNumeri } from './viste-numeri.js';
 import { numeriValidi } from './numeri.js';
-import { vistaBus } from './viste-bus.js';
+import { vistaBus, indietroBus, statoBus } from './viste-bus.js';
 import { busValidi } from './bus.js';
 import { rifiutiValidi, oggiIso } from './rifiuti.js';
 import { farmacieValide } from './farmacie.js';
@@ -36,7 +36,8 @@ const ctx = {
   necrologi: null,
   numeri: null,
   bus: undefined, // undefined = non ancora caricato; null = non disponibile
-  busStrumento: 'dove',
+  busStrumento: 'viaggio', // 'viaggio' | 'orari'
+  busStato: statoBus(),
   scegliZonaRifiuti: false,
   farmacie: null,
   farmacieErrore: false,
@@ -66,7 +67,7 @@ const ctx = {
   vai: (vista) => (vista === 'home' ? vaiAllaHomeTop() : vista === 'menu' ? vaiAlMenu() : vai(vista)),
   vaiAlleNotizie: () => vaiAllaHomeTop(),
   vaiCategoria: (c) => cambiaCategoria(c),
-  mostraBus(strumento) { Object.assign(ctx, { busStrumento: strumento, busScegli: false, busVicine: null, busCerca: '', busCercaMeta: false, busMeta: null, busLinea: null, busViaggio: null }); disegna(); contenuto.scrollTop = 0; },
+  mostraBus(strumento) { Object.assign(ctx, { busStrumento: strumento, busStato: statoBus() }); disegna(); contenuto.scrollTop = 0; },
   cercaNecrologi(aperta) { Object.assign(ctx, { necCercaAperta: aperta, necCerca: '' }); disegna(); contenuto.scrollTop = 0; },
   caricaFarmacie: () => caricaFarmacie(),
   testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; }, // titolo delle pagine (Farmacie, Meteo, Rifiuti) e data del menù stanno in alto, accanto ad Aprilia LIVE
@@ -181,7 +182,7 @@ function disegna(pezzi) {
   if (!['farmacie', 'oggi', 'rifiuti', 'necrologi', 'numeri', 'bus', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
   if (ctx.vista !== 'rifiuti') { ctx.scegliZonaRifiuti = false; ctx.rifFiltro = null; } // uscendo dalla pagina, la scelta della zona si chiude
   if (ctx.vista !== 'necrologi') { ctx.necCercaAperta = false; ctx.necCerca = ''; ctx.necTutti = false; } // uscendo dai necrologi la ricerca e l'elenco lungo si chiudono
-  if (ctx.vista !== 'bus') Object.assign(ctx, { busStrumento: 'dove', busScegli: false, busCerca: '', busVicine: null, busCercaMeta: false, busMeta: null, busLinea: null, busGiorno: null, busViaggio: null, busTanti: false }); // uscendo dalla pagina dei bus si riparte da "Dove vai"
+  if (ctx.vista !== 'bus') Object.assign(ctx, { busStrumento: 'viaggio', busStato: statoBus() }); // uscendo dalla pagina dei bus si riparte da "Dove vuoi andare?"
   if (ctx.vista !== 'numeri') ctx.numCerca = ''; // uscendo dalla pagina la ricerca dei numeri si azzera
   if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
@@ -382,6 +383,8 @@ setTimeout(chiudiAvvio, copieComplete ? 1500 : 3000); // con le ultime copie sul
 controllaAggiornamento($('aggiornamento'));
 let giornoVisto = oggiIso();
 setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaNecrologi(); caricaNumeri(); if (oggiIso() !== giornoVisto) { giornoVisto = oggiIso(); if (['menu', 'rifiuti', 'necrologi', 'numeri', 'bus'].includes(ctx.vista)) disegna(); } else if (['menu', 'necrologi', 'numeri', 'bus'].includes(ctx.vista) && !stoScrivendo()) disegna(); /* le esequie passano da sole tra quelle già svolte */ } }, MINUTI_RICONTROLLO * 60000);
+// nei Bus "tra 7 min" deve restare vero: la pagina si aggiorna ogni mezzo minuto
+setInterval(() => { if (!document.hidden && ctx.vista === 'bus' && !stoScrivendo()) disegna(); }, 30_000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaRifiuti(); caricaNecrologi(); caricaNumeri(); caricaBus(); controllaAggiornamento($('aggiornamento')); if (['menu', 'rifiuti', 'necrologi', 'numeri', 'bus'].includes(ctx.vista)) disegna(); } }); // riaprendo l'app il menù si ridisegna con la data e i giorni di oggi
 
 // Indietro del telefono nella pagina Farmacie con la ricerca attiva: la azzera e mostra di nuovo tutte le farmacie
@@ -391,15 +394,6 @@ function azzeraFarmacie() {
   st.cerca = ''; disegna(); contenuto.scrollTop = 0;
   return true;
 }
-// Indietro nella pagina dei bus: chiude la scelta della fermata (se ne ha già una), torna dalla risposta alle mete o dal percorso di una linea
-function indietroBus() {
-  if (ctx.vista !== 'bus') return false;
-  if (ctx.busScegli && (ctx.impostazioni.fermateBus ?? []).length) Object.assign(ctx, { busScegli: false, busVicine: null, busCerca: '' });
-  else if (ctx.busStrumento === 'dove' && (ctx.busMeta || ctx.busCercaMeta)) Object.assign(ctx, { busMeta: null, busCercaMeta: false, busCerca: '' });
-  else if (ctx.busStrumento === 'linee' && ctx.busLinea) Object.assign(ctx, { busStrumento: ctx.busViaggio ? 'dove' : 'linee', busLinea: null, busViaggio: null });
-  else return false;
-  disegna(); contenuto.scrollTop = 0; return true;
-}
 // Indietro durante la scelta della zona dei rifiuti (se ne ha già una): torna alla scheda
 function chiudiSceltaZona() {
   if (ctx.vista !== 'rifiuti' || !ctx.scegliZonaRifiuti || !ctx.impostazioni.zonaRifiuti) return false;
@@ -407,7 +401,7 @@ function chiudiSceltaZona() {
   return true;
 }
 attivaIndietro({
-  chiudiSovrapposto: () => chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona() || indietroBus(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
+  chiudiSovrapposto: () => chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
   siTrovaInTop: () => ctx.vista === 'menu' && contenuto.scrollTop < 40, // dal menù Indietro esce dall'app; da ogni altra schermata torna al menù
   vaiInTop: () => { ctx.ricerca = ''; if (ctx.vista === 'home' && ctx.categoria !== 'top') { ctx.categoria = 'top'; vai('home'); $('schede').scrollLeft = 0; } else vai('menu'); },
   bloccato: () => !$('aggiornamento').hidden,

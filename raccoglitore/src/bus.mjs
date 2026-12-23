@@ -228,6 +228,10 @@ export function orarioAprilia(testi, { da, a, config = {}, nomeZip = '', minimoC
   const { gruppi, diGtfs } = raggruppaFermate(stops);
 
   // percorsi (sequenza di fermate con i minuti dalla partenza) e corse
+  // pali: la posizione esatta di ogni fermata (i due lati della strada sono due pali diversi della stessa fermata)
+  const posizioni = new Map(leggiCsv(testi['stops.txt']).map((f) => [f.stop_id, [Math.round(Number(f.stop_lat) * 1e5) / 1e5, Math.round(Number(f.stop_lon) * 1e5) / 1e5]]));
+  const pali = [], indicePali = new Map(), paliPercorsi = [];
+  const idPalo = (stop) => { if (!indicePali.has(stop)) { indicePali.set(stop, pali.length); pali.push(posizioni.get(stop)); } return indicePali.get(stop); };
   const percorsi = [], chiaviPercorsi = new Map(), capolinea = [], corse = [];
   const idCapolinea = (s) => { let i = capolinea.indexOf(s); if (i < 0) { i = capolinea.length; capolinea.push(s); } return i; };
   for (const t of trips) {
@@ -236,7 +240,7 @@ export function orarioAprilia(testi, { da, a, config = {}, nomeZip = '', minimoC
     if (!servizi[codiceServizio(t.service_id)]) continue; // calendario che non vale nei giorni tenuti
     const partenza = minuti(righe[0].departure_time || righe[0].arrival_time);
     if (partenza == null) throw new Error(`corsa ${t.trip_id}: orario di partenza non valido`);
-    const passi = [];
+    const passi = [], suoiPali = [];
     let prima = partenza;
     for (const r of righe) {
       const m = minuti(r.departure_time || r.arrival_time);
@@ -245,11 +249,12 @@ export function orarioAprilia(testi, { da, a, config = {}, nomeZip = '', minimoC
       const g = diGtfs.get(r.stop_id);
       if (passi.length && passi.at(-2) === g) continue; // due fermate dello stesso posto di fila: una sola (vale il primo orario)
       passi.push(g, m - partenza);
+      suoiPali.push(idPalo(r.stop_id));
     }
     if (passi.length < 4) continue;
-    const chiave = passi.join(',');
+    const chiave = `${passi.join(',')}|${suoiPali.join(',')}`;
     let p = chiaviPercorsi.get(chiave);
-    if (p == null) { p = percorsi.length; percorsi.push(passi); chiaviPercorsi.set(chiave, p); }
+    if (p == null) { p = percorsi.length; percorsi.push(passi); paliPercorsi.push(suoiPali); chiaviPercorsi.set(chiave, p); }
     const linea = nostre.get(t.route_id).route_short_name.toUpperCase().replace(/CIRC$/, '');
     const verso = nomeCapolinea(t.trip_headsign || gruppi[passi.at(-2)].nome);
     corse.push([linea, codiceServizio(t.service_id), p, partenza, idCapolinea(verso)]);
@@ -273,7 +278,7 @@ export function orarioAprilia(testi, { da, a, config = {}, nomeZip = '', minimoC
     return { id, nome: c.nome ?? r?.route_long_name ?? id, descrizione: c.descrizione ?? '', colore: c.colore ?? '#5B6B86' };
   });
 
-  return { zip: nomeZip, da, a, giorni, servizi, linee, fermate, percorsi, capolinea, corse };
+  return { zip: nomeZip, da, a, giorni, servizi, linee, fermate, percorsi, pali, paliPercorsi, capolinea, corse };
 }
 
 // ---------- quali zip valgono e quando ----------

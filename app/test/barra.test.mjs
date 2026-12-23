@@ -30,12 +30,12 @@ test('tastiBarra: Cerca, Salvate e Impostazioni accendono Altro; foglio aperto a
   for (const v of ['cerca', 'salvate', 'impostazioni']) assert.deepEqual(acceso(tastiBarra(v, undefined)), ['altro']);
   assert.deepEqual(acceso(tastiBarra('menu', undefined, true)), ['altro']);
 });
-test('tastiBarra in una scheda: Home · 3 strumenti · Sezioni, uno solo acceso', () => {
+test('tastiBarra in una scheda: Home · strumenti · Sezioni, uno solo acceso', () => {
   for (const v of Object.keys(STRUMENTI)) {
     const t = tastiBarra(v, undefined);
-    assert.equal(t.length, 5, v);
+    assert.equal(t.length, 2 + STRUMENTI[v].length, v);
     assert.equal(t[0].nome, 'Home');
-    assert.equal(t[4].nome, 'Sezioni');
+    assert.equal(t.at(-1).nome, 'Sezioni');
     assert.equal(acceso(t).length, 1, v);
   }
   assert.deepEqual(tastiBarra('farmacie', undefined).map((x) => x.nome), ['Home', 'Di turno', 'Aperte ora', 'Vicino a me', 'Sezioni']);
@@ -52,10 +52,9 @@ test('tastiBarra: Notizie segue la categoria, Necrologi segue la parte della pag
   assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, {})), ['funerali']);
   assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, { strumento: 'svolti', necCercaAperta: true })), ['cerca']);
 });
-test('tastiBarra nei Bus: Dove vai · Linee · Fermata, acceso secondo la parte della pagina', () => {
-  assert.deepEqual(tastiBarra('bus', undefined).map((x) => x.nome), ['Home', 'Dove vai', 'Linee', 'Fermata', 'Sezioni']);
-  assert.deepEqual(acceso(tastiBarra('bus', undefined, false, {})), ['dove']);
-  assert.deepEqual(acceso(tastiBarra('bus', undefined, false, { busStrumento: 'linee' })), ['linee']);
-  assert.deepEqual(acceso(tastiBarra('bus', undefined, false, { busStrumento: 'fermata' })), ['fermata']);
+test('tastiBarra nei Bus: Viaggio · Orari, acceso secondo la parte della pagina', () => {
+  assert.deepEqual(tastiBarra('bus', undefined).map((x) => x.nome), ['Home', 'Viaggio', 'Orari', 'Sezioni']);
+  assert.deepEqual(acceso(tastiBarra('bus', undefined, false, {})), ['viaggio']);
+  assert.deepEqual(acceso(tastiBarra('bus', undefined, false, { busStrumento: 'orari' })), ['orari']);
   assert.equal(sezioneDiVista('bus'), 'bus');
 });
