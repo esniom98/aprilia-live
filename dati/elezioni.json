@@ -1,0 +1,28 @@
+{
+  "_aiuto": "Scritto a mano. Un candidato si aggiunge solo dopo il sì di Simone, con fonte e data. Ogni frase è copiata dall'articolo (con … se tagliata), mai riassunta. 'foto' solo se autorizzata dal candidato. 'dataVoto' solo dopo l'atto ufficiale. 'attiva': false toglie la sezione dall'app.",
+  "aggiornato": "2026-12-23T10:30:00.000Z",
+  "attiva": true,
+  "dataVoto": null,
+  "candidati": [
+    {
+      "id": "zingaretti",
+      "nome": "Davide Zingaretti",
+      "cognome": "Zingaretti",
+      "lista": "Aprilia Coraggiosa",
+      "partiti": ["PD", "Movimento 5 Stelle", "Alleanza Verdi e Sinistra", "Italia Viva", "Aprilia Domani"],
+      "foto": null,
+      "fonte": { "testo": "Studio 93 · 12 ottobre", "link": "https://www.studio93.it/amministrative-2027-aprilia-ha-il-suo-primo-candidato-sindaco-davide-zingaretti" },
+      "programma": null,
+      "cerca": ["davide zingaretti", "zingaretti", "aprilia coraggiosa"],
+      "escludi": ["nicola zingaretti"],
+      "proposte": [
+        { "tema": "Comune", "frase": "Il mio impegno è riorganizzare il Comune, programmare le assunzioni su più anni e bandire concorsi per coprire stabilmente i posti", "fonte": "Aprilia News · 9 dicembre", "link": "https://www.aprilianews.it/politica/zingaretti-basta-con-i-rattoppi-serve-una-visione-politica-per-ricostruire-la-macchina-amministrativa-2/" },
+        { "tema": "Sanità", "frase": "Ampliare la struttura significa avere più spazio per gli ambulatori, poter accogliere più specialisti…", "fonte": "Con La Penna sulla Casa della salute · Aprilia News · 25 novembre", "link": "https://www.aprilianews.it/politica/zingaretti-il-centrodestra-ha-bocciato-la-mozione-per-ampliare-la-casa-della-salute-di-aprilia/" },
+        { "tema": "Sport", "frase": "Aprilia ha bisogno di palestre aperte, accessibili e sicure", "fonte": "Studio 93 · 28 novembre", "link": "https://www.studio93.it/palestre-sospese-ad-aprilia-tiligna-agire-e-zingaretti-pd-contro-lo-stop-delle-commissarie" },
+        { "tema": "Ambiente", "frase": "…intervenire per impedire che questo nuovo insediamento venga realizzato", "fonte": "Sull’impianto di via Scrivia · Studio 93 · 19 dicembre", "link": "https://www.studio93.it/aprilia-incidente-in-via-scrivia-zingaretti-pd-confermate-le-criticita-fermare-limpianto" },
+        { "tema": "Trasparenza", "frase": "Renderò effettiva la rotazione degli incarichi e aprirò un tavolo permanente con i sindacati…", "fonte": "Aprilia News · 9 dicembre", "link": "https://www.aprilianews.it/politica/zingaretti-basta-con-i-rattoppi-serve-una-visione-politica-per-ricostruire-la-macchina-amministrativa-2/" }
+      ]
+    }
+  ],
+  "nonCandidati": ["matteo ferrera"]
+}

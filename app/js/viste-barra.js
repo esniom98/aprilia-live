@@ -6,6 +6,8 @@ import { BIDONE } from './viste-rifiuti.js';
 import { CANDELA, TITOLO_RECENTI } from './viste-necrologi.js';
 import { CORNETTA } from './viste-numeri.js';
 import { AUTOBUS } from './viste-bus.js';
+import { URNA } from './viste-elezioni.js';
+import { elezioniVisibili } from './elezioni.js';
 
 export const PERCORSI = {
   menu: 'M3 11l9-7 9 7v9h-6v-6H9v6H3z',
@@ -16,6 +18,9 @@ export const PERCORSI = {
   necrologi: CANDELA,
   numeri: CORNETTA,
   bus: AUTOBUS,
+  elezioni: URNA,
+  candidati: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6',
+  voto: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4',
   altro: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
   cerca: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
   salvate: 'M6 3h12v18l-6-4-6 4z',
@@ -65,6 +70,7 @@ function usaStrumento(ctx, vista, id) {
     rifiuti: { oggi: () => inCima(), calendario: () => scorriA(q('.rif-riga')?.closest('ul, div') ?? q('.rif-riga')), cosa: () => { const f = q('.rif-filtri'); scorriA(f); f?.querySelector('button')?.focus({ preventScroll: true }); } },
     necrologi: { recenti: () => ctx.cercaNecrologi(false), funerali: () => { ctx.cercaNecrologi(false); scorriA([...document.querySelectorAll('#contenuto .nec-titolo')].find((e) => !e.textContent.startsWith(TITOLO_RECENTI))); }, cerca: () => { ctx.cercaNecrologi(true); q('input')?.focus(); } },
     numeri: { 112: () => inCima(), salute: () => scorriA(sezione('salute')), comune: () => scorriA(sezione('comune')) },
+    elezioni: { candidati: () => ctx.mostraElezioni('candidati'), voto: () => ctx.mostraElezioni('notizie') },
     bus: { viaggio: () => ctx.mostraBus('viaggio'), orari: () => ctx.mostraBus('orari') }
   };
   azioni[vista]?.[id]?.();
@@ -102,7 +108,7 @@ export function disegnaBarra(ctx) {
   ultimoCtx = ctx;
   if (ultimo.vista !== ctx.vista) ultimo = { vista: ctx.vista, id: null };
   const nav = document.querySelector('.barra');
-  const tasti = tastiBarra(ctx.vista, ctx.impostazioni.barra, altroAperto(), { strumento: ultimo.id, categoriaTop: ctx.categoria === 'top', necCercaAperta: ctx.necCercaAperta, busStrumento: ctx.busStrumento });
+  const tasti = tastiBarra(ctx.vista, ctx.impostazioni.barra, altroAperto(), { strumento: ultimo.id, categoriaTop: ctx.categoria === 'top', necCercaAperta: ctx.necCercaAperta, busStrumento: ctx.busStrumento, elStrumento: ctx.elStrumento });
   nav.replaceChildren(...tasti.map((t) => {
     const colore = t.tipo === 'home' || t.id === 'altro' ? 'var(--attivo)' : t.tipo === 'strumento' ? `var(--c-${sezioneDi(ctx.vista)})` : `var(--c-${t.id})`;
     const percorso = t.tipo === 'home' ? PERCORSI.menu : t.tipo === 'strumento' ? (t.id === 'cerca' ? PERCORSI.cerca : ctx.vista === 'oggi' && t.id === 'oggi' ? PERCORSI.oggi : PERCORSI[t.id]) : PERCORSI[t.id];
@@ -116,6 +122,8 @@ export function disegnaBarra(ctx) {
       h('span', { class: 'pastiglia' }, icona(percorso)), h('span', { class: 'scritta' }, t.nome));
   }));
 }
+// la sezione Elezioni si offre solo finché è accesa
+const sezioniDi = (ctx) => SEZIONI_BARRA.filter((s) => s.id !== 'elezioni' || elezioniVisibili(ctx.elezioni));
 const sezioneDi = (vista) => SEZIONI_BARRA.find((s) => s.vista === vista)?.id ?? 'notizie';
 
 function apriAltro(ctx) {
@@ -133,7 +141,7 @@ function apriAltro(ctx) {
       h('div', { class: 'altro-maniglia', 'aria-hidden': 'true' }),
       h('a', { class: 'altro-112', href: 'tel:112' }, h('strong', {}, '112'), h('span', {}, 'Emergenza: apre il telefono, la chiamata parte solo se la fai tu')),
       h('h3', {}, 'Tutte le sezioni'),
-      h('div', { class: 'altro-griglia' }, ...SEZIONI_BARRA.map(tessera)),
+      h('div', { class: 'altro-griglia' }, ...sezioniDi(ctx).map(tessera)),
       h('div', { class: 'altro-righe' }, riga('cerca', 'Cerca nelle notizie', 'cerca'), riga('salvate', 'Notizie salvate', 'salvate'), riga('impostazioni', 'Impostazioni', 'impostazioni', 'testo, colori, barra'))));
   app.append(foglio);
   disegnaBarra(ctx);
@@ -150,5 +158,5 @@ export function tastiTesta(ctx) {
 /** Impostazioni > Barra in basso: le sezioni da tenere nella barra (tre). */
 export function sceltaBarra(ctx, alterna) {
   const scelte = scelteValide(ctx.impostazioni.barra);
-  return SEZIONI_BARRA.map((s) => h('button', { type: 'button', class: 'pillola', 'data-fuoco': `barra-${s.id}`, 'aria-pressed': String(scelte.includes(s.id)), onclick: () => ctx.cambiaImpostazioni({ barra: alterna(scelte, s.id) }) }, s.nome));
+  return sezioniDi(ctx).map((s) => h('button', { type: 'button', class: 'pillola', 'data-fuoco': `barra-${s.id}`, 'aria-pressed': String(scelte.includes(s.id)), onclick: () => ctx.cambiaImpostazioni({ barra: alterna(scelte, s.id) }) }, s.nome));
 }

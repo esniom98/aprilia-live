@@ -3,6 +3,7 @@
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
 > Stato (21/12, ore 18:30): **menù iniziale e schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi e Numeri utili costruite, versione 0.8.0** (le altre si aggiungono quando esistono). Bus e le altre idee restano da fare; Numeri utili costruiti (3.4). Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
 > Proposta del 21/12: **riquadro della farmacia di turno** nella pagina Farmacie, 3 bozze in `app-prove/farmacie/riquadro-turno/`, **scelta A, costruita nella 0.9.3** e corretta il 22/12 nella 0.11.1: sempre una sola riga sotto, il prossimo cambio (dettagli in `docs/PROGETTO.md`, sezione 5.11).
+> Proposta del 23/12: **sezione Elezioni comunali 2027**, bozze colorate in `app-prove/elezioni/` candidati con foto in `candidati/` e ultime bozze in `colori-titoli/`, da scegliere (sezione 3.5). Nessun cambio all'app.
 > 23/12: **scheda Necrologi rifatta nella 0.14.0** ("Ci hanno lasciato di recente" e funerali per giorno, scelte di Simone): sezione 3.3, `app-prove/necrologi/versione-0.14.0/`; unita e pubblicata.
 > 23/12: **scheda Bus rifatta nella 0.13.0**, una domanda alla volta (scelta di Simone), con viaggi a piedi e con un cambio, e pagina Orari: sezione 3.2, `app-prove/bus/versione-0.13.0/`; da approvare.
 >
@@ -234,6 +235,74 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 **Card nel menù, prima bozza** (`confronto-menu-card.png`): sesta card "Numeri utili" in fondo, con la riga "Emergenze, guardia medica, Comune, guasti" e due tasti che aprono il telefono con il numero già scritto: **112** e **Guardia medica**.
 
 **Consiglio:** A, con la card del menù. Le emergenze si vedono subito senza toccare niente, il resto è ordinato e leggibile anche col testo molto grande, e non servono ricerca o preferiti per una lista di 15 numeri. Dati in un file scritto a mano (`dati/numeri.json`, con data del controllo e fonte per ogni numero), controllato ogni 3 mesi.
+
+### 3.5 Elezioni comunali 2027 (costruita nella 0.15.0, da approvare prima di pubblicare)
+
+**Versione 0.15.0 (23/12, "Si procedi").** Sul ramo di lavoro, non ancora pubblicata. Schermate in `app-prove/elezioni/versione-0.15.0/`.
+- Card speciale in cima al menù (urna animata e frasi che si alternano: "1 candidato sindaco", "Candidati e proposte" al posto di "Scopri cosa propone" che a Simone non piaceva, "Data da fissare"; ferma con "meno animazioni"), elenco "I candidati sindaco", scheda del candidato, notizie sul voto; barra Home · Candidati · Notizie · Sezioni; anche in "Altro".
+- File: `app/js/elezioni.js`, `app/js/viste-elezioni.js`; dati a mano `dati/elezioni.json`; notizie automatiche `dati/elezioni-notizie.json` (`raccoglitore/src/elezioni.mjs`, passo in `raccogli.yml`); prove in `app/test/elezioni.test.mjs` e `raccoglitore/test/elezioni.test.mjs`.
+- **Possibili nuovi candidati:** finiscono in `segnalazioni` dentro `elezioni-notizie.json`, mai nell'app. Dopo la pubblicazione va attivato un controllo giornaliero che li scrive a Simone in chat; si aggiungono solo dopo il suo sì. Chi ha dato solo una disponibilità sta in `nonCandidati`.
+- **Foto:** iniziali del nome, finché il candidato non autorizza una foto (quella delle bozze è di un giornale).
+- **Da fare:** guida "Come si vota" (solo dopo controllo sulle istruzioni ufficiali del Ministero); programma e data del voto quando escono; dopo il voto `attiva: false`.
+
+#### Proposta e scelte (23/12)
+
+Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 2027, con candidati, partiti, programmi e notizie. **Solo proposta: l'app non cambia finché Simone non sceglie.**
+
+**Situazione controllata il 23/12/2026.**
+- **Data: non fissata.** Il commissariamento è stato prorogato di sei mesi a luglio 2026; i giornali indicano la primavera 2027 e non escludono un altro rinvio ([Il Caffè](https://ilcaffe.tv/articolo/261835/condizionamenti-mafiosi-ad-aprilia-il-governo-ha-deciso-le-elezioni-slittano-al-2027)). Il turno di primavera 2027 è tra il 15 aprile e il 15 giugno; nell'elenco provvisorio di [Tuttitalia](https://www.tuttitalia.it/elezioni-italiane/elezioni-comunali-2027/) Aprilia non c'è ancora.
+- **Candidati annunciati: uno trovato**, Davide Zingaretti (12 ottobre 2026, coalizione "Aprilia Coraggiosa": Alleanza Verdi e Sinistra, Aprilia Domani-Progetto Civico Italia, Italia Viva, Movimento 5 Stelle, Partito Democratico; [Studio 93](https://www.studio93.it/amministrative-2027-aprilia-ha-il-suo-primo-candidato-sindaco-davide-zingaretti)). Matteo Ferrera a maggio 2026 ha dato solo una disponibilità ([Latina News](https://www.latinanews.eu/aprilia-ferrera-pronto-a-candidarsi-a-sindaco/)): non si mostra come candidato.
+- **Programmi:** nessun documento completo trovato.
+
+**Da dove arrivano i dati.**
+
+| Cosa | Come | Quando |
+|---|---|---|
+| Notizie sulle elezioni | Automatico, dalle notizie già raccolte; serve un archivio proprio, perché quello generale tiene circa due settimane | Subito |
+| Candidati, coalizioni, partiti | A mano in `dati/elezioni.json`, con fonte e data del controllo, approvati da Simone | Subito |
+| Data del voto | A mano, solo dopo l'atto ufficiale | Quando esce |
+| Programmi | A mano: link al documento originale, nessun riassunto | Quando escono |
+| Liste ufficiali | Dal Comune: si depositano circa un mese prima. Curriculum e certificati penali sono nella pagina "Elezioni trasparenti" del Comune entro 7 giorni dal voto: solo link | Un mese prima |
+| Risultati | Da fonte ufficiale (Comune o Ministero dell'Interno), da studiare | Giorno del voto |
+
+**Regole di imparzialità.** (1) Stesso spazio, stessa grafica e stessi campi per tutti, in ordine alfabetico (anche i partiti). (2) Etichetta "Annunciato" per chi si è presentato in pubblico, "Ufficiale" solo dopo l'ammissione della candidatura; niente voci o nomi ipotizzati. (3) Ogni dato ha fonte e data; se manca si scrive "Non ancora pubblicato". (4) Foto nello stesso formato per tutti e autorizzate (sagoma se manca), nessun simbolo di partito aggiunto da noi. (5) Niente sondaggi, voti degli utenti, commenti, pubblicità elettorale o notifiche a favore di qualcuno. La diffusione di sondaggi è vietata nei 15 giorni prima del voto (legge 28/2000, art. 8; AGCOM ha sanzionato anche una testata online locale, delibera 192/26/CONS). (6) Nel silenzio elettorale (giorno prima e giorni del voto) la sezione mostra solo informazioni pratiche. (7) Un candidato che chiede una correzione va ascoltato e la modifica registrata. (8) Prima della pubblicazione la guida "Come si vota" va ricontrollata sulle istruzioni ufficiali del Ministero.
+
+**Prime bozze scartate (23/12, `app-prove/elezioni/proposte-1/`).** Tutto in una pagina, Cinque domande, Le tappe, in color sabbia. Simone: "Troppo spenta come grafica, più vivace, moderna. Che sia facilmente comprensibile".
+
+**Seconde bozze, da scegliere (`app-prove/elezioni/`, scuro, chiaro, testo molto grande; `confronto.png`, `confronto-chiaro-e-testo-grande.png`, `pagine-comuni.png`).** Fascia viola e fucsia con il disegno dell'urna, colori pieni con scritte scure, simboli grandi, poche parole. Ogni argomento ha il suo colore (blu candidati, verde programmi, giallo come si vota, corallo notizie, viola data): i colori indicano l'argomento, mai un candidato o un partito. Colore della sezione `--c-elezioni` #FF6FB5 scuro, #C2257A chiaro.
+- **1 · Tasti colorati** (consigliata): quattro tasti grandi e l'ultima notizia. Pro: si capisce subito, sta in una schermata, resta uguale con tanti candidati. Contro: per il nome del candidato serve un tocco.
+- **2 · Candidati in primo piano**: una scheda per candidato con i tasti Partiti, Programma, Notizie. Pro: nomi subito visibili. Contro: si allunga con ogni candidato.
+- **3 · Percorso a colori**: le tappe fino ai risultati con "Siamo qui". Pro: spiega a che punto siamo. Contro: le notizie restano in basso, programmi senza un tasto proprio.
+- **Uguali per tutte**: guida "Come si vota" in 5 passi, card nel menù affiancata al Bus (il menù resta alto come oggi; da provare il Bus stretto con un viaggio salvato). Barra: Home, Candidati, Notizie, Guida, Sezioni.
+
+**Candidati più chiari e con la foto (23/12, richiesta di Simone, `app-prove/elezioni/candidati/`).** "I candidati devono essere più comprensibili, servirebbe anche una foto". La pagina unisce la fascia colorata, i candidati e i tasti Come si vota e Notizie. Per ogni candidato le stesse tre risposte: **Chi è, Chi lo sostiene, Cosa propone**, poi "Scopri di più" con partiti uno per riga, frase tra virgolette con fonte e notizie. **A** foto grande con il nome sopra; **B** (consigliata) foto e nome accanto, sta quasi tutta in una schermata. Con più candidati: una riga uguale per ognuno.
+- **Regola delle foto**: stesso formato per tutti, solo ritaglio, nessun ritocco; chi non l'ha data ha la sagoma. La foto delle bozze è presa da Aprilia News (articolo del 9/12/2026) **solo per la prova**: per l'app pubblicata serve una foto data o autorizzata dal candidato, da chiedere a tutti allo stesso modo.
+
+**Colori più tranquilli, titolo e più candidati (23/12, `app-prove/elezioni/colori-titoli/`).** Simone: "Colori troppo sgargianti. Titolo Chi si candida non mi piace. Fammi esempi alternativi e fammi vedere come compare con altri candidati di esempio". Via la fascia viola e i tasti a colori pieni: un solo colore tenue per la sezione. Da scegliere:
+- **Colore** (`colori.png`): 1 blu (consigliato), 2 verde acqua, 3 sabbia.
+- **Titolo** (`titoli.png`): 1 "I candidati sindaco" (consigliato), 2 "In corsa per il Comune", 3 "Conosci i candidati", 4 "Per la guida della città".
+- **Più candidati** (`piu-candidati.png`): elenco (consigliato, entra in una schermata con 4 candidati e regge il testo molto grande) o riquadri a due colonne (foto grandi, ma con il testo molto grande diventa molto lungo).
+- Con un solo candidato resta la scheda con Chi è, Chi lo sostiene, Cosa propone. I candidati di esempio sono inventati, con sagoma e scritta ESEMPIO: non entrano mai nell'app.
+
+**Elenco compatto dei candidati (23/12, `app-prove/elezioni/compatti/`).** Simone: "Fai in modo che ogni candidato occupi meno spazio, falli entrare tutti". Ogni candidato è una riga bassa (foto tonda piccola, nome, coalizione), senza età né lavoro, che stanno nella sua pagina. Misurato: a 844 punti di altezza entrano tutti fino a 8 candidati senza scorrere (a 740 fino a 6; con 8 si scorre di poco); con il testo molto grande fino a 6, con 8 si scorre. Vale da due candidati in su; con uno solo resta la scheda con le tre risposte. Simone ha fatto togliere la banda colorata a sinistra del riquadro "Elezioni 2027" e la scritta sotto l'elenco (ordine alfabetico e nomi di esempio): l'ordine alfabetico resta la regola. Bozze con colore 1 (blu) e titolo "I candidati sindaco", ancora da confermare.
+
+**Scelta di Simone (23/12, "Ok"):** elenco compatto, colore blu (`--n-a` #9DB7F5 scuro, #2F4E9E chiaro), titolo "I candidati sindaco".
+
+**Pagina del candidato (23/12, da scegliere, `app-prove/elezioni/pagina-candidato/`).** Toccando un candidato: foto, nome, coalizione, una riga su chi è; poi Chi lo sostiene, Cosa propone, Notizie, con la fonte in fondo. **A** tutto in vista, una sezione sotto l'altra (si scorre). **B** (consigliata) tre voci chiuse che si aprono con un tocco: entra in una schermata. Chi non ha dati mostra "Non ancora comunicato" o "Ancora nessuna".
+
+**Scelta di Simone (23/12): pagina "Tutto in vista", da migliorare. Versione migliorata (da approvare).** Foto, nome, coalizione e due righe su chi è; tre tasti Partiti / Proposte / Notizie che restano in alto e saltano alla parte giusta; partiti come targhette; frase del candidato con "Leggi l'articolo" e la scritta "Programma non ancora uscito"; due notizie e "Tutte le sue notizie"; in fondo Condividi e Candidato successivo; fonte dei dati. Idee per dopo (servono dati): programma originale quando esce, incontri pubblici in calendario, sito o pagina ufficiale del candidato, confronto per temi solo con programmi di tutti.
+
+**"Cosa propone" da scorrere (23/12, richiesta di Simone, `app-prove/elezioni/pagina-candidato/proposte/`, da scegliere).** Più proposte visibili: A schede da scorrere di lato con i pallini (consigliata); B cerchi per argomento, un tocco cambia la frase. Ogni scheda ha solo un argomento, una frase tra virgolette del candidato, fonte e data, con il link all'articolo; nessun riassunto nostro. Prima di pubblicare le frasi vanno ricontrollate sugli articoli originali (quelle di Studio 93 lette tramite uno strumento che riassume le pagine).
+
+**Scheda semplificata (23/12, "non si vede su quale candidato sono", `app-prove/elezioni/pagina-candidato/semplice/`, approvata il 23/12).** Foto e nome restano sempre in alto; partiti in una riga; proposte con i pallini; una sola notizia e "Tutte le sue notizie". Tolti i tre tasti Partiti / Proposte / Notizie, Condividi, Candidato successivo e la riga della fonte (la fonte dei partiti va rimessa in un punto discreto prima di pubblicare). Con testo normale sta tutta in una schermata.
+
+**Card speciale nel menù (23/12, `app-prove/elezioni/card-menu/`, scelta la A, in cima).** Striscia azzurra piena e bassa, "Elezioni 2027 · 1 candidato sindaco", senza foto (per non favorire un candidato). A in cima (consigliata), B sotto le Notizie, C in fondo. Per farla stare senza scorrere su schermo da 844 punti le altre card si stringono un poco; a 740 punti, con la zona rifiuti scelta, si scorre di circa 60 punti.
+
+**Movimento della card (23/12, `card-menu/movimenti.gif`, scelta la 4: urna e scritte insieme).** Richiesta: stessa dimensione, ma deve muoversi. 1 la scheda entra nell'urna; 2 le scritte si alternano; 3 un lampo di luce; 4 1 e 2 insieme (consigliato). Con "meno animazioni" attivo sul telefono la card resta ferma.
+
+**Come si aggiorna la sezione (spiegato il 23/12, da costruire).** Da sola: le notizie sui candidati e sulle elezioni, prese dai siti che l'app già legge, e il numero dei candidati nella card (contato dall'elenco). A mano dopo conferma di Simone: nuovi candidati, partiti, foto, programma, frasi, data del voto. Il raccoglitore segnala i possibili nuovi candidati, ma non li pubblica: un nome "disponibile" non è un candidato. I dati stanno in `dati/elezioni.json`, quindi cambiano senza installare una nuova versione.
+
+**Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
 ## 4. Altre funzioni utili, in ordine
 

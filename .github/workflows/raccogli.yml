@@ -86,12 +86,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node raccoglitore/src/aggiorna-bus.mjs
+      # elezioni comunali (raccoglitore/src/elezioni.mjs): notizie sul voto e segnalazioni di possibili nuovi candidati.
+      # I candidati (dati/elezioni.json) si scrivono solo a mano, dopo il sì di Simone.
+      - name: Raccogli le notizie sulle elezioni
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        run: node raccoglitore/src/aggiorna-elezioni.mjs
       - name: Salva i dati nuovi
         if: steps.serve.outputs.fare == 'si'
         run: |
           git config user.name "aprilia-live-bot"
           git config user.email "aprilia-live-bot@users.noreply.github.com"
-          git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/rifiuti.json dati/necrologi.json dati/bus.json
+          git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/rifiuti.json dati/necrologi.json dati/bus.json dati/elezioni-notizie.json
           if git diff --cached --quiet; then
             echo "Nessuna novità."
           else
