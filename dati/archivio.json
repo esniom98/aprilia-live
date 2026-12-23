@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "81da585883fe",
+   "titolo": "APRILIA: RIAPRE AL TRAFFICO VIA DEGLI OLEANDRI",
+   "sottotitolo": "APRILIA – Riapre al traffico via degli Oleandri. Dopo due mesi di chiusura totale, dovuta al...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-riapre-al-traffico-via-degli-oleandri/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261211-WA0053-scaled.jpg",
+   "data": "2026-12-23T16:46:30.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "viabilita",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"traffico\" nel titolo, \"traffico\" nel sottotitolo (3 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "1be6b9af772e",
+   "titolo": "Aprilia, riapre al traffico via degli Oleandri dopo il crollo di novembre: scatta il divieto di sosta",
+   "sottotitolo": "Ultimate le opere di messa in sicurezza della facciata dell'edificio sequestrato. Il comandante Massimo Giannantonio firma l'ordinanza di riapertura: carreggiata ristretta a 3,5…",
+   "link": "https://www.studio93.it/aprilia-riapre-al-traffico-via-degli-oleandri-dopo-il-crollo-di-novembre-via-libera-della-polizia-locale",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/Kj7hMLkEvHSyYmBz9c5ZWvFyme2nd3QSx4cm0zHv.jpg",
+   "data": "2026-12-23T16:43:05.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "viabilita",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"APRILIA: RIAPRE AL TRAFFICO VIA DEGLI OLEANDRI\"; indizi deboli: \"traffico\" nel titolo (2 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "a143526b80da",
    "titolo": "Incidente in Via Scrivia, la denuncia di Europa Verde Aprilia",
    "sottotitolo": "Europa Verde: «L’incidente di venerdì in Via Scrivia conferma ciò che denunciamo da tempo. Ora blocco immediato ai mezzi pesanti e messa in sicurezza» Quanto accaduto nel…",
