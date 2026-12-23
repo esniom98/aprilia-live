@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { busValidi, orarioDel, prossimiBus, cercaFermate, fermateVicine, scegliFermata, giorniLinee, lineeDel, versiDella, quadroOrario, tra, ora, distanza, avvisiBus, lineeDellaFermata, validiFino, viaggi, metaDi, metePer, altraPartenza, aPiedi, METE, GRUPPI_METE } from '../js/bus.js';
+import { busValidi, orarioDel, cercaFermate, cercaPosti, giorniLinee, lineeDel, versiDella, tra, ora, distanza, avvisiBus, metaDi, METE, GRUPPI_METE } from '../js/bus.js';
+import { viaggiDel, cercaViaggi, giorniSenzaBus, orariFermata, minutiAPiedi } from '../js/viaggio.js';
 
 // Un orario piccolo come quello di dati/bus.json: fermate, percorsi (fermata, minuti dalla partenza), corse [linea, calendario, percorso, partenza, verso]
 const ORARIO = {
@@ -46,53 +47,6 @@ test('file valido e orario del giorno', () => {
   assert.ok(!busValidi(null));
   assert.equal(orarioDel(BUS, '2026-12-21'), ORARIO);
   assert.equal(orarioDel(BUS, '2027-02-01'), null, 'oltre la fine: niente orari');
-  assert.equal(validiFino(BUS), '2027-01-31');
-});
-
-test('prossimi bus da una fermata: ordine, attesa, arrivo, niente corse doppie', () => {
-  const p = prossimiBus(BUS, 'via-giacomo-matteotti', alle('2026-12-21', '07:55'));
-  assert.deepEqual(p.map((x) => `${x.linea} ${x.ora} ${x.verso}`), [
-    'AP4 08:02 Stazione FS Aprilia', 'AP4 08:08 Casa di Cura Villa Silvana', 'AP7B 08:30 Stazione FS Campoleone', 'AP4 08:53 Stazione FS Aprilia', 'AP4 10:03 Stazione FS Aprilia'
-  ]);
-  assert.equal(p[0].attesa, 7);
-  assert.equal(p[0].arrivo, '08:05');
-  assert.equal(p[0].colore, '#1E7FE0');
-});
-
-test('al capolinea dove la corsa finisce non si sale', () => {
-  const p = prossimiBus(BUS, 'villa-silvana', alle('2026-12-21', '08:00'));
-  assert.ok(p.every((x) => x.verso !== 'Casa di Cura Villa Silvana'));
-});
-
-test('corse dopo la mezzanotte e giorno dopo', () => {
-  // AP1 parte alle 23:50 dalla stazione, passa dal cimitero alle 23:58 e torna alle 00:10
-  const p = prossimiBus(BUS, 'via-cattaneo-cimitero', alle('2026-12-21', '23:55'));
-  assert.equal(p[0].ora, '23:58');
-  assert.equal(p[0].arrivo, '00:10');
-  // di sera tardi si vedono già le corse della mattina dopo
-  const s = prossimiBus(BUS, 'via-giacomo-matteotti', alle('2026-12-21', '22:00'), 2);
-  assert.equal(s[0].ora, '08:02');
-  assert.ok(s[0].domani);
-  // Natale: niente bus, e il giorno dopo è sabato con un calendario senza corse di queste linee
-  assert.deepEqual(prossimiBus(BUS, 'via-giacomo-matteotti', alle('2026-12-25', '09:00')), []);
-});
-
-test('ricerca e fermate vicine', () => {
-  assert.deepEqual(cercaFermate(ORARIO, 'matteotti').map((f) => f.id), ['via-giacomo-matteotti']);
-  assert.deepEqual(cercaFermate(ORARIO, 'via Matteoti'), []); // parola sbagliata: niente
-  assert.deepEqual(cercaFermate(ORARIO, 'stazione').map((f) => f.id), ['stazione-fs', 'stazione-fs-campoleone']);
-  assert.deepEqual(cercaFermate(ORARIO, 'cimitero').map((f) => f.id), ['via-cattaneo-cimitero']);
-  const v = fermateVicine(ORARIO, { lat: 41.5918, lon: 12.645 }, 2);
-  assert.equal(v[0].id, 'via-giacomo-matteotti');
-  assert.ok(v[0].metri < 50);
-  assert.deepEqual(fermateVicine(ORARIO, { lat: 41.9, lon: 12.5 }), [], 'da Roma nessuna fermata vicina');
-  assert.deepEqual(lineeDellaFermata(ORARIO, 'via-giacomo-matteotti'), ['AP4', 'AP7B']);
-});
-
-test('fermate salvate: la scelta va in cima, al massimo tre', () => {
-  assert.deepEqual(scegliFermata(['a', 'b', 'c'], 'c'), ['c', 'a', 'b']);
-  assert.deepEqual(scegliFermata(['a', 'b', 'c'], 'd'), ['d', 'a', 'b']);
-  assert.deepEqual(scegliFermata(undefined, 'a'), ['a']);
 });
 
 test('linee e giorni: oggi, sabato e domenica con il loro calendario', () => {
@@ -102,17 +56,6 @@ test('linee e giorni: oggi, sabato e domenica con il loro calendario', () => {
   assert.deepEqual(l.map((x) => [x.id, x.corse]), [['AP1', 1], ['AP4', 5], ['AP7B', 1]]);
   assert.deepEqual(lineeDel(BUS, '2026-12-27').map((x) => x.corse), [0, 1, 0]);
   assert.deepEqual(versiDella(BUS, '2026-12-21', 'AP4').map((v) => v.verso), ['Stazione FS Aprilia', 'Casa di Cura Villa Silvana']);
-});
-
-test('quadro orario: fermate in ordine, orari per corsa, prossima corsa', () => {
-  const q = quadroOrario(BUS, '2026-12-21', 'AP4', 'Stazione FS Aprilia', { tutte: true, quando: alle('2026-12-21', '08:30') });
-  assert.deepEqual(q.fermate.map((f) => f.id), ['villa-silvana', 'via-inghilterra', 'via-giacomo-matteotti', 'stazione-fs']);
-  assert.deepEqual(q.corse.map((c) => c.orari.map(ora)), [['07:50', '07:53', '08:02', '08:05'], ['08:41', '08:44', '08:53', '08:56'], ['09:51', '09:54', '10:03', '10:06']]);
-  assert.equal(q.prossima, 1);
-  const tardi = quadroOrario(BUS, '2026-12-21', 'AP4', 'Stazione FS Aprilia', { quando: alle('2026-12-21', '22:00') });
-  assert.equal(tardi.prossima, tardi.corse.length, 'tutte già partite');
-  // domenica: una corsa sola, stesse fermate
-  assert.equal(quadroOrario(BUS, '2026-12-27', 'AP4', 'Stazione FS Aprilia').corse.length, 1);
 });
 
 test('testi brevi: attesa, ora, distanza', () => {
@@ -138,19 +81,6 @@ test('avvisi dalle notizie: solo scioperi e deviazioni dei bus degli ultimi 3 gi
   assert.deepEqual(avvisiBus(storie, adesso).map((a) => a.link), ['https://x/3', 'https://x/1']);
 });
 
-test('dove vuoi andare: solo bus diretti, nel verso giusto, con dove si sale e dove si scende', () => {
-  const r = viaggi(BUS, 'via-giacomo-matteotti', ['stazione-fs'], alle('2026-12-21', '07:55'));
-  assert.deepEqual(r.map((x) => `${x.linea} ${ora(x.parte)}-${ora(x.arriva)}`).slice(0, 3), ['AP4 08:02-08:05', 'AP4 08:53-08:56', 'AP4 10:03-10:06']);
-  assert.equal(r[0].attesa, 7);
-  assert.equal(r[0].a.nome, 'Stazione FS');
-  // verso la stazione di Campoleone solo l'AP7B; dalla stazione non si torna indietro su se stessi
-  assert.equal(viaggi(BUS, 'via-giacomo-matteotti', ['stazione-fs-campoleone'], alle('2026-12-21', '07:55'))[0].linea, 'AP7B');
-  assert.deepEqual(viaggi(BUS, 'stazione-fs-campoleone', ['stazione-fs'], alle('2026-12-21', '07:55')), []);
-  // la sera si vedono i bus di domani
-  const s = viaggi(BUS, 'via-giacomo-matteotti', ['stazione-fs'], alle('2026-12-21', '22:00'));
-  assert.ok(s[0].domani);
-});
-
 test('mete: ogni gruppo esiste, id unici e tutte le fermate scritte ci sono in dati/bus.json', () => {
   const b = JSON.parse(readFileSync(new URL('../../dati/bus.json', import.meta.url), 'utf8'));
   const note = new Set(b.orari.flatMap((o) => o.fermate.map((f) => f[0])));
@@ -161,16 +91,80 @@ test('mete: ogni gruppo esiste, id unici e tutte le fermate scritte ci sono in d
   }
 });
 
-test('mete: posti conosciuti, fermata qualsiasi, bus da una fermata vicina, a piedi', () => {
-  const o = orarioDel(BUS, '2026-12-21');
-  assert.equal(metaDi(o, 'stazione').nome, 'Stazione di Aprilia');
-  assert.equal(metaDi(o, 'fermata:via-inghilterra').nome, 'Via Inghilterra');
-  assert.equal(metaDi(o, 'comune'), null, 'non c\'è in questo orario');
-  assert.ok(!metePer(o, 'stazione-fs').some((m) => m.id === 'stazione'), 'non si propone il posto in cui si è');
-  // dalla fermata Stazione FS non c'è un diretto per Campoleone: si propone quella vicina (Matteotti, circa 300 m)
-  const alt = altraPartenza(BUS, o, 'stazione-fs', ['stazione-fs-campoleone'], alle('2026-12-21', '07:55'));
-  assert.equal(alt.fermata.id, 'via-giacomo-matteotti');
-  assert.equal(alt.viaggi[0].linea, 'AP7B');
-  assert.ok(aPiedi(o, 'via-giacomo-matteotti', ['stazione-fs']).minuti >= 4);
-  assert.equal(aPiedi(o, 'via-giacomo-matteotti', ['stazione-fs-campoleone']), null);
+test('ricerca: fermate per parole, posti prima delle fermate', () => {
+  assert.deepEqual(cercaFermate(ORARIO, 'matteotti').map((f) => f.id), ['via-giacomo-matteotti']);
+  assert.deepEqual(cercaFermate(ORARIO, 'via Matteoti'), []); // parola sbagliata: niente
+  assert.deepEqual(cercaPosti(ORARIO, 'stazione').map((p) => p.id).slice(0, 2), ['stazione', 'campoleone']);
+  assert.deepEqual(cercaPosti(ORARIO, 'matteotti'), [{ id: 'fermata:via-giacomo-matteotti', nome: 'Via Giacomo Matteotti' }]);
+  assert.equal(metaDi(ORARIO, 'fermata:via-inghilterra').nome, 'Via Inghilterra');
+  assert.equal(metaDi(ORARIO, 'comune'), null, 'non c\'è in questo orario');
+});
+
+const punto = (id) => { const f = ORARIO.fermate.find((x) => x[0] === id); return [{ lat: f[2], lon: f[3] }]; };
+const breve = (v) => v.tratti.map((t) => `${t.linea} ${t.da.id} ${ora(t.parte)} > ${t.a.id} ${ora(t.arriva)}`).join(' + ');
+
+test('viaggio diretto: verso giusto, orari di salita e discesa, niente corse doppie', () => {
+  const r = viaggiDel(BUS, '2026-12-21', punto('villa-silvana'), punto('stazione-fs'), 7 * 60);
+  assert.equal(breve(r[0]), 'AP4 villa-silvana 07:50 > stazione-fs 08:05');
+  assert.equal(r[0].tratti[0].fermate, 3);
+  assert.equal(r[0].piedi1 + r[0].piedi2, 0);
+  const t = viaggiDel(BUS, '2026-12-21', punto('stazione-fs'), punto('villa-silvana'));
+  assert.deepEqual(t.filter((v) => v.tratti.length === 1).map((v) => ora(v.tratti[0].parte)), ['08:05'], 'corsa doppia nel GTFS: una sola');
+  assert.deepEqual(viaggiDel(BUS, '2026-12-25', punto('villa-silvana'), punto('stazione-fs')), [], 'Natale');
+});
+
+test('viaggio con un cambio: tempo per cambiare e fermata giusta', () => {
+  // dalla stazione a Campoleone: AP4 fino a Villa Silvana sarebbe tardi; a Matteotti alle 08:08 e poi AP7B alle 08:30
+  const r = viaggiDel(BUS, '2026-12-21', [{ lat: 41.592, lon: 12.63 }], punto('stazione-fs-campoleone'));
+  assert.ok(r.length);
+  for (const v of r) for (let k = 1; k < v.tratti.length; k++) assert.ok(v.tratti[k].parte - v.tratti[k - 1].arriva >= 4);
+  assert.equal(r[0].tratti.at(-1).a.id, 'stazione-fs-campoleone');
+});
+
+test('a piedi: si parte in tempo per arrivare alla fermata', () => {
+  assert.equal(minutiAPiedi(10), 0);
+  assert.equal(minutiAPiedi(300), 5);
+  const casa = [{ lat: 41.6025, lon: 12.64 }]; // circa 280 metri da Villa Silvana
+  const r = viaggiDel(BUS, '2026-12-21', casa, punto('stazione-fs'), 7 * 60 + 48);
+  assert.ok(r[0].piedi1 >= 4);
+  assert.equal(ora(r[0].tratti[0].parte), '08:20', 'quello delle 07:50 non si fa in tempo a prenderlo');
+  assert.equal(r[0].esci, 8 * 60 + 20 - r[0].piedi1);
+});
+
+test('cerca viaggi: oggi, dopo mezzanotte, il primo giorno con bus, vicino a piedi', () => {
+  const vs = punto('villa-silvana'), st = punto('stazione-fs');
+  assert.equal(cercaViaggi(BUS, vs, st, alle('2026-12-21', '08:00')).viaggi.length, 2);
+  const sera = cercaViaggi(BUS, vs, st, alle('2026-12-21', '22:00'));
+  assert.deepEqual([sera.giorno, sera.traGiorni, ora(sera.viaggi[0].tratti[0].parte)], ['2026-12-22', 1, '07:50']);
+  const natale = cercaViaggi(BUS, vs, st, alle('2026-12-25', '09:00'));
+  assert.deepEqual([natale.giorno, natale.traGiorni], ['2026-12-27', 2]);
+  // la corsa AP1 delle 23:50 torna alla stazione alle 00:10 del giorno dopo
+  const notte = cercaViaggi(BUS, punto('via-cattaneo-cimitero'), st, alle('2026-12-21', '23:55'));
+  assert.equal(notte.viaggi[0].tratti[0].arriva, 24 * 60 + 10);
+  // da Matteotti alla stazione sono circa 300 metri: a piedi
+  assert.ok(cercaViaggi(BUS, punto('via-giacomo-matteotti'), st, alle('2026-12-21', '07:55')).piedi <= 6);
+});
+
+test('giorni senza bus: feste vicine', () => {
+  assert.deepEqual(giorniSenzaBus(BUS, alle('2026-12-22', '10:00')), ['2026-12-25']);
+  assert.deepEqual(giorniSenzaBus(BUS, alle('2026-12-26', '10:00')), []);
+});
+
+test('orari a una fermata: come il foglio alla fermata', () => {
+  const q = orariFermata(BUS, '2026-12-21', 'AP4', 'Stazione FS Aprilia', 'via-giacomo-matteotti');
+  assert.deepEqual(q.orari.map(ora), ['08:02', '08:53', '10:03']);
+  assert.deepEqual(q.fermate.map((f) => f.id), ['villa-silvana', 'via-inghilterra', 'via-giacomo-matteotti'], 'al capolinea finale non si sale');
+  assert.equal(orariFermata(BUS, '2026-12-21', 'AP4', 'Stazione FS Aprilia', 'mai-vista').fermata.id, 'villa-silvana');
+  assert.deepEqual(orariFermata(BUS, '2026-12-25', 'AP4', 'Stazione FS Aprilia').orari, []);
+});
+
+test('dati veri: tra gli 8 posti più cercati c\'è quasi sempre un viaggio', () => {
+  const b = JSON.parse(readFileSync(new URL('../../dati/bus.json', import.meta.url), 'utf8'));
+  const o = b.orari.at(-1);
+  const data = Object.keys(o.giorni).find((g) => o.giorni[g].includes('10') || o.giorni[g].includes('11'));
+  if (!data) return; // nessun giorno feriale normale nell'orario di oggi
+  const posti = METE.filter((m) => m.gruppo === 'principali').map((m) => ({ id: m.id, punti: m.fermate.map((f) => o.fermate.find((x) => x[0] === f)).filter(Boolean).map((f) => ({ lat: f[2], lon: f[3] })) })).filter((p) => p.punti.length);
+  const coppie = posti.flatMap((da) => posti.filter((a) => a !== da).map((a) => [da, a]));
+  const senza = coppie.filter(([da, a]) => !viaggiDel(b, data, da.punti, a.punti).length);
+  assert.ok(senza.length <= coppie.length * 0.1, senza.map(([da, a]) => `${da.id} > ${a.id}`).join(', ')); // un orario nuovo può togliere qualche viaggio: non deve fermare la pubblicazione
 });

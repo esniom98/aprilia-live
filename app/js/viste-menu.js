@@ -10,7 +10,7 @@ import { tempoFa } from './logica.js';
 import { CANDELA } from './viste-necrologi.js';
 import { CORNETTA } from './viste-numeri.js';
 import { AUTOBUS, riassuntoBus, sigla } from './viste-bus.js';
-import { tra } from './bus.js';
+import { tra, ora } from './bus.js';
 import { necrologiValidi, riassuntoNecrologi } from './necrologi.js';
 
 const ICONE_MENU = {
@@ -169,19 +169,19 @@ export function schedeMenu(ctx, quando = new Date()) {
   if (!rifiuti.righe.length) rifiuti.righe.push(h('strong', {}, zona ? 'Giorni di raccolta' : 'Scegli la tua zona'));
   rifiuti.voce = voci.length ? `Rifiuti, zona ${zona}: ${voci.join(', ')}` : zona ? 'Rifiuti: giorni di raccolta' : 'Rifiuti: scegli la tua zona';
 
-  // Bus: il prossimo bus dalla fermata scelta (orari programmati); senza fermata un invito a sceglierla
-  const rb = riassuntoBus(ctx, quando);
-  const bus = { id: 'bus', nome: rb?.fermata ? `Bus · ${rb.fermata.nome}` : 'Bus', vista: 'bus', righe: [], azioni: [] };
-  if (rb?.prossimo) {
-    const p = rb.prossimo, attesa = tra(p.attesa);
-    bus.righe.push(h('span', { class: 'menu-bus' }, sigla(p.linea, p.colore), h('strong', { class: 'clamp1' }, p.verso), h('span', { class: 'menu-bus-ora' }, h('b', {}, p.ora), !p.domani && attesa && h('small', {}, attesa))));
-    bus.voce = `Bus dalla fermata ${rb.fermata.nome}: ${p.linea} verso ${p.verso} alle ${p.ora}${!p.domani && attesa ? `, ${attesa}` : ''}`;
-  } else if (rb?.fermata) {
-    bus.righe.push(h('strong', {}, 'Oggi non passano più bus da qui'));
-    bus.voce = `Bus dalla fermata ${rb.fermata.nome}: oggi non passano più bus`;
+  // Bus: il prossimo bus dell'ultimo viaggio cercato (orari programmati); la prima volta l'invito "Dove vuoi andare?"
+  const ub = riassuntoBus(ctx, quando);
+  const bus = { id: 'bus', nome: ub ? `Bus · ${ub.a.nome}` : 'Bus', vista: 'bus', righe: [], azioni: [] };
+  if (ub?.prossimo && !ub.r.traGiorni) {
+    const t = ub.prossimo.tratti[0], attesa = tra(t.parte - adessoAprilia(quando).minuti);
+    bus.righe.push(h('span', { class: 'menu-bus' }, sigla(t.linea, t.colore), h('strong', { class: 'clamp1' }, `Da ${t.da.nome}`), h('span', { class: 'menu-bus-ora' }, h('b', {}, ora(t.parte)), attesa && h('small', {}, attesa))));
+    bus.voce = `Bus per ${ub.a.nome}: ${t.linea} da ${t.da.nome} alle ${ora(t.parte)}${attesa ? `, ${attesa}` : ''}`;
+  } else if (ub) {
+    bus.righe.push(h('strong', {}, 'Per oggi non ci sono più bus'));
+    bus.voce = `Bus per ${ub.a.nome}: per oggi non ci sono più bus`;
   } else {
-    bus.righe.push(h('strong', {}, rb ? 'Scegli la tua fermata' : 'Linee e orari dei bus'));
-    bus.voce = rb ? 'Bus: scegli la tua fermata' : 'Bus: linee e orari';
+    bus.righe.push(h('strong', {}, ub === null ? 'Dove vuoi andare?' : 'Viaggi e orari dei bus'));
+    bus.voce = ub === null ? 'Bus: dove vuoi andare?' : 'Bus: viaggi e orari';
   }
 
   // Necrologi: solo quanti funerali ci sono (niente nomi nel menù); senza dati, un invito semplice
