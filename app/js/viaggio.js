@@ -29,7 +29,7 @@ const raggio = (o, punti) => { const d = fermataPiuVicina(o, punti); return d <=
 /**
  * I modi sensati di andare da un posto a un altro in una data, in ordine di partenza.
  * da, a = punti [{ lat, lon }]; dal = minuti da mezzanotte prima dei quali non si può uscire.
- * Ogni viaggio: { tratti: [{ linea, colore, verso, da (con lato e capolinea), a, parte, arriva, fermate, tappe (punti per la mappa) }], piedi1, piedi2 (minuti), esci, arrivo }.
+ * Ogni viaggio: { tratti: [{ linea, colore, verso, da (con lato e capolinea), a, parte, arriva, fermate, prima (nome della fermata prima di quella dove si scende), tappe (punti per la mappa) }], piedi1, piedi2 (minuti), esci, arrivo }.
  * Si toglie un viaggio se un altro parte dopo e arriva prima (un cambio pesa 12 minuti, camminare alla fine il doppio).
  */
 export function viaggiDel(b, data, da, a, dal = 0) {
@@ -100,7 +100,7 @@ export function viaggiDel(b, data, da, a, dal = 0) {
     return true;
   }).sort((x, y) => x.esci - y.esci).map(({ pezzi, piedi1, piedi2, esci, arrivo }) => ({
     piedi1, piedi2, esci, arrivo,
-    tratti: pezzi.map(({ c, k, j }) => ({ linea: c.linea, colore: o.linee.find((l) => l.id === c.linea)?.colore ?? GRIGIO, rete: o.linee.find((l) => l.id === c.linea)?.rete, verso: c.verso, da: { ...F(c, k), lato: latoFermata(o, c, k), capolinea: k === 0 }, a: F(c, j), parte: c.passaggi[k][1], arriva: c.passaggi[j][1], fermate: j - k, tappe: c.passaggi.slice(k, j + 1).map(([f]) => ({ lat: o.fermate[f][2], lon: o.fermate[f][3] })) }))
+    tratti: pezzi.map(({ c, k, j }) => ({ linea: c.linea, colore: o.linee.find((l) => l.id === c.linea)?.colore ?? GRIGIO, rete: o.linee.find((l) => l.id === c.linea)?.rete, verso: c.verso, da: { ...F(c, k), lato: latoFermata(o, c, k), capolinea: k === 0 }, a: F(c, j), prima: j - k > 1 ? o.fermate[c.passaggi[j - 1][0]][1] : null, parte: c.passaggi[k][1], arriva: c.passaggi[j][1], fermate: j - k, tappe: c.passaggi.slice(k, j + 1).map(([f]) => ({ lat: o.fermate[f][2], lon: o.fermate[f][3] })) }))
   }));
 }
 

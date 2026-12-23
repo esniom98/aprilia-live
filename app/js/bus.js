@@ -90,8 +90,12 @@ const senzaAccenti = (s) => String(s ?? '').toLowerCase().normalize('NFD').repla
 
 const COMUNE_IN_FONDO = /^(.*) \(([^()]+)\)$/;
 const comuneDi = (o, nome) => { const m = nome.match(COMUNE_IN_FONDO); return m && o.mete?.some((c) => c.nome === m[2]) ? m : null; };
-/** Nome di una fermata fuori Aprilia con il comune davanti: "Terminal Bus (Latina)" → "Latina, Terminal Bus". Gli altri restano uguali. */
-export const nomeChiaro = (o, nome) => { const m = comuneDi(o, nome); return m ? `${m[2]}, ${m[1]}` : nome; };
+/** "Via Toscanini Via Cagliari" → "Via Toscanini, angolo Via Cagliari": due strade di seguito sono un incrocio. */
+const incrocio = (nome) => nome.replace(/^((?:via|viale|piazza|largo|corso) .+?) (via|viale|piazza|largo|corso) (?=\S)/i, (_, prima, strada) => `${prima}, angolo ${strada[0].toUpperCase()}${strada.slice(1).toLowerCase()} `);
+/** Le stazioni di Aprilia hanno un nome diverso in ogni rete ("Stazione FS", "Stazione Aprilia"): se ne usa uno solo. */
+const stazione = (nome) => nome.replace(/^Stazione(?: FS)?(?: (Aprilia|Campoleone|Campo di Carne))?$/i, (_, dove) => `Stazione di ${dove ?? 'Aprilia'}`);
+/** Nome di una fermata da leggere: stazioni e incroci chiari e, fuori Aprilia, il comune davanti: "Terminal Bus (Latina)" → "Latina, Terminal Bus". */
+export const nomeChiaro = (o, nome) => { const m = comuneDi(o, nome); return m ? `${m[2]}, ${incrocio(m[1])}` : stazione(incrocio(nome)); };
 
 const STAZIONE = { lat: 41.592, lon: 12.6416 }, TERRITORIO = 9000; // metri dalla stazione di Aprilia
 /** La fermata (indice) è ad Aprilia? Solo lì si conoscono tutte le corse: fuori, nei file ci sono solo quelle che passano da Aprilia. */
