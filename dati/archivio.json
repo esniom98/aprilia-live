@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "961151a2d73f",
+   "titolo": "Donna muore in un incidente ad Aprilia, il Comune pronto a risarcire i parenti con una cospicua somma",
+   "sottotitolo": "Il Comune di Aprilia mette sul piatto 350mila euro per una vicenda giudiziaria legata a un incidente stradale nel quale ha perso la vita una donna. La somma è stata stanziata in…",
+   "link": "https://ilcaffe.tv/articolo/269445/donna-muore-in-un-incidente-ad-aprilia-il-comune-pronto-a-risarcire-i-parenti-con-una-cospicua-somma",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/07/Comune-Aprilia-Piazza-Roma-1140x815.webp",
+   "data": "2026-12-23T09:38:30.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cronaca",
+    "politica"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"il comune\" nel titolo, \"comune di aprilia\" nel sottotitolo, \"il comune\" nel sottotitolo (10 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "ff6b83556184",
    "titolo": "Aprilia - Parco di via dei Mille: 150mila euro per abbattere il bar confiscato",
    "sottotitolo": "Approvato il progetto definitivo-esecutivo per abbattere la struttura abusiva acquisita al patrimonio comunale ad aprile. La Commissione Straordinaria avvia la gara per affidare…",
@@ -34,7 +54,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"rapina\" nel titolo, \"condannat\" nel titolo (8 punti)",
-   "originaleTentativi": 2
+   "originaleTentativi": 3
   },
   {
    "id": "478a99d5b956",
