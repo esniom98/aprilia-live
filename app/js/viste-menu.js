@@ -212,15 +212,18 @@ export function vistaMenu(ctx) {
   const sotto = (v) => v && h('span', { class: 'menu-sotto' }, v);
   const semplice = (id, forma, x) => card(id, forma, `${x.nome}. ${x.voce}`, nome(x.nome), evidenza(x.evidenza), sotto(x.sotto));
 
+  // Meteo in una fascia sola: simbolo, gradi e, subito accanto, tempo e dettagli (niente vuoti)
   const cielo = tasto('oggi', 'menu-cielo', `Meteo. ${s.meteo.voce}`,
-    h('span', { class: 'menu-testi', 'aria-hidden': 'true' },
-      s.meteo.gradi && h('span', { class: 'menu-gradi' }, s.meteo.gradi), h('strong', {}, s.meteo.testo), sotto(s.meteo.dettagli)),
-    h('span', { class: 'menu-sole', 'aria-hidden': 'true' }, s.meteo.simbolo));
+    h('span', { class: 'menu-sole', 'aria-hidden': 'true' }, s.meteo.simbolo),
+    s.meteo.gradi && h('span', { class: 'menu-gradi', 'aria-hidden': 'true' }, s.meteo.gradi),
+    h('span', { class: 'menu-testi', 'aria-hidden': 'true' }, h('strong', {}, s.meteo.testo), sotto(s.meteo.dettagli)));
 
-  // Notizie: la foto grande; il tasto "Notizie" apre la sezione, il resto della foto apre la notizia
-  const titolo = tasto('home', 'menu-apri-notizie', 'Notizie: apri la sezione', 'Notizie ›');
-  const notizie = h('div', { class: `menu-foto${s.notizie.voci.length ? '' : ' vuota'}` }, titolo,
-    s.notizie.voci.length ? carosello(ctx, s.notizie.voci) : tasto('home', 'menu-notizia', s.notizie.voce, h('span', { class: 'testi' }, h('span', { class: 'titolo' }, 'Le notizie di Aprilia'))));
+  // Notizie: la foto grande apre la notizia; la barra sotto, larga quanto la foto, apre la sezione
+  const tutteNotizie = tasto('home', 'menu-tutte', 'Tutte le notizie: apri la sezione',
+    h('span', {}, 'Tutte le notizie'), h('span', { 'aria-hidden': 'true' }, '›'));
+  const notizie = h('div', { class: `menu-foto${s.notizie.voci.length ? '' : ' vuota'}` },
+    s.notizie.voci.length ? carosello(ctx, s.notizie.voci) : tasto('home', 'menu-notizia', s.notizie.voce, h('span', { class: 'testi' }, h('span', { class: 'titolo' }, 'Le notizie di Aprilia'))),
+    tutteNotizie);
 
   const rifiuti = card('rifiuti', 'larga', `Rifiuti. ${s.rifiuti.voce}`, nome(s.rifiuti.nome),
     s.rifiuti.giorni.length
