@@ -38,22 +38,23 @@ export function annunciDi(dati, oggi = oggiIso(), minuti = null) {
 }
 
 const gruppi = (lista, chiave) => [...new Set(lista.map(chiave))].map((data) => ({ data, annunci: lista.filter((a) => chiave(a) === data) }));
+const perFunerale = (x, y) => `${y.funerale.data}${y.funerale.ora}`.localeCompare(`${x.funerale.data}${x.funerale.ora}`) || x.nome.localeCompare(y.nome);
 const perDecesso = (x, y) => y.decesso.data.localeCompare(x.decesso.data) || x.nome.localeCompare(y.nome);
 
 /**
  * La pagina dei necrologi:
  * recenti = decessi degli ultimi 3 giorni, per giorno, dal più vicino; funerali = quelli ancora da fare, per giorno;
- * daConfermare = più vecchi e senza funerale indicato; svolti = gli altri, a funerale già fatto.
+ * daConfermare = più vecchi e senza funerale indicato; svolti = tutti i funerali già fatti, anche di chi è mancato da poco
+ * (che resta pure tra i recenti), dal funerale più recente.
  */
 export function elencoPerGiorno(dati, oggi = oggiIso(), minuti = null) {
   const { prossime, altri } = annunciDi(dati, oggi, minuti);
   const dal = piuGiorni(oggi, 1 - GIORNI_RECENTI);
-  const vecchi = altri.filter((a) => a.decesso.data < dal);
   return {
     recenti: gruppi([...prossime, ...altri].filter((a) => a.decesso.data >= dal).sort(perDecesso), (a) => a.decesso.data),
     funerali: gruppi(prossime, (a) => a.funerale.data),
-    daConfermare: vecchi.filter((a) => !a.funerale),
-    svolti: vecchi.filter((a) => a.funerale)
+    daConfermare: altri.filter((a) => !a.funerale && a.decesso.data < dal),
+    svolti: altri.filter((a) => a.funerale).sort(perFunerale)
   };
 }
 

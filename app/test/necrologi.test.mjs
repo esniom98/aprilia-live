@@ -75,6 +75,23 @@ test('elenco per giorno: ultimi 3 giorni, funerali per giorno, da confermare e g
   assert.deepEqual(ids(tuttiRecenti(dati, '2026-12-21')), ['a', 'b', 'c', 'f']);
 });
 
+test('un funerale finito oggi passa subito tra i già svolti, in cima, anche se il decesso è recente', () => {
+  const ids = (l) => l.map((a) => a.id);
+  const prima = elencoPerGiorno(dati, '2026-12-21', 17 * 60); // Anna: decesso il 19, funerale oggi alle 15:00
+  assert.deepEqual(prima.funerali.map((g) => ids(g.annunci)), [['b'], ['a']]);
+  assert.deepEqual(ids(prima.svolti), ['f']);
+  const dopo = elencoPerGiorno(dati, '2026-12-21', 17 * 60 + 1);
+  assert.deepEqual(dopo.funerali.map((g) => ids(g.annunci)), [['a']]);
+  assert.deepEqual(ids(dopo.svolti), ['b', 'f']);
+  assert.ok(dopo.recenti.some((g) => ids(g.annunci).includes('b')), 'resta anche tra i recenti');
+  assert.deepEqual(ids(dopo.daConfermare), ['c']);
+});
+
+test('i già svolti sono in ordine di funerale, non di decesso', () => {
+  const tardi = { ...dati.annunci[5], id: 'g', nome: 'Funerale Tardivo', decesso: { data: '2026-12-08', luogo: null }, link: L('g'), funerale: { data: '2026-12-20', ora: '15:00', luogo: 'X' } };
+  assert.deepEqual(elencoPerGiorno({ ...dati, annunci: [...dati.annunci, tardi] }, '2026-12-21').svolti.map((a) => a.id), ['g', 'f']);
+});
+
 test('le esequie restano prossime fino a 2 ore dopo l\'ora scritta, poi passano tra quelle già svolte', async () => {
   const { esequieFinite } = await import('../js/necrologi.js');
   const f = { data: '2026-12-21', ora: '10:30' };
