@@ -1,5 +1,5 @@
 {
-  "_aiuto": "Scritto a mano. Un candidato si aggiunge solo dopo il sì di Simone, con fonte e data. Ogni frase è copiata dall'articolo (con … se tagliata), mai riassunta. 'foto' solo se autorizzata dal candidato. 'dataVoto' solo dopo l'atto ufficiale. 'attiva': false toglie la sezione dall'app.",
+  "_aiuto": "Scritto a mano. Un candidato si aggiunge solo dopo il sì di Simone, con fonte e data. Ogni frase è copiata dall'articolo (con … se tagliata), mai riassunta. Niente foto dei candidati: l'app mostra le iniziali. 'dataVoto' solo dopo l'atto ufficiale. 'attiva': false toglie la sezione dall'app.",
   "aggiornato": "2026-12-23T10:30:00.000Z",
   "attiva": true,
   "dataVoto": null,
@@ -10,7 +10,6 @@
       "cognome": "Zingaretti",
       "lista": "Aprilia Coraggiosa",
       "partiti": ["PD", "Movimento 5 Stelle", "Alleanza Verdi e Sinistra", "Italia Viva", "Aprilia Domani"],
-      "foto": null,
       "fonte": { "testo": "Studio 93 · 12 ottobre", "link": "https://www.studio93.it/amministrative-2027-aprilia-ha-il-suo-primo-candidato-sindaco-davide-zingaretti" },
       "programma": null,
       "cerca": ["davide zingaretti", "zingaretti", "aprilia coraggiosa"],

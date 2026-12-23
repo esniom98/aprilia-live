@@ -242,7 +242,7 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 - Card speciale in cima al menù (urna animata e frasi che si alternano: "1 candidato sindaco", "Candidati e proposte" al posto di "Scopri cosa propone" che a Simone non piaceva, "Data da fissare"; ferma con "meno animazioni"), elenco "I candidati sindaco", scheda del candidato, notizie sul voto; barra Home · Candidati · Notizie · Sezioni; anche in "Altro".
 - File: `app/js/elezioni.js`, `app/js/viste-elezioni.js`; dati a mano `dati/elezioni.json`; notizie automatiche `dati/elezioni-notizie.json` (`raccoglitore/src/elezioni.mjs`, passo in `raccogli.yml`); prove in `app/test/elezioni.test.mjs` e `raccoglitore/test/elezioni.test.mjs`.
 - **Possibili nuovi candidati:** finiscono in `segnalazioni` dentro `elezioni-notizie.json`, mai nell'app. Un controllo giornaliero (dal 23/12, verso le 13:17) li scrive a Simone in chat; si aggiungono solo dopo il suo sì. Chi ha dato solo una disponibilità sta in `nonCandidati`.
-- **Foto:** iniziali del nome, finché il candidato non autorizza una foto (quella delle bozze è di un giornale).
+- **Foto:** nessuna (scelta di Simone del 23/12: "lasciamo perdere le foto dei candidati"). Si vedono le iniziali del nome; non si chiedono permessi.
 - **Da fare:** guida "Come si vota" (solo dopo controllo sulle istruzioni ufficiali del Ministero); programma e data del voto quando escono; dopo il voto `attiva: false`.
 
 #### Proposta e scelte (23/12)
@@ -276,7 +276,7 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 - **Uguali per tutte**: guida "Come si vota" in 5 passi, card nel menù affiancata al Bus (il menù resta alto come oggi; da provare il Bus stretto con un viaggio salvato). Barra: Home, Candidati, Notizie, Guida, Sezioni.
 
 **Candidati più chiari e con la foto (23/12, richiesta di Simone, `app-prove/elezioni/candidati/`).** "I candidati devono essere più comprensibili, servirebbe anche una foto". La pagina unisce la fascia colorata, i candidati e i tasti Come si vota e Notizie. Per ogni candidato le stesse tre risposte: **Chi è, Chi lo sostiene, Cosa propone**, poi "Scopri di più" con partiti uno per riga, frase tra virgolette con fonte e notizie. **A** foto grande con il nome sopra; **B** (consigliata) foto e nome accanto, sta quasi tutta in una schermata. Con più candidati: una riga uguale per ognuno.
-- **Regola delle foto**: stesso formato per tutti, solo ritaglio, nessun ritocco; chi non l'ha data ha la sagoma. La foto delle bozze è presa da Aprilia News (articolo del 9/12/2026) **solo per la prova**: per l'app pubblicata serve una foto data o autorizzata dal candidato, da chiedere a tutti allo stesso modo.
+- **Regola delle foto (superata il 23/12: niente foto, solo iniziali)**: stesso formato per tutti, solo ritaglio, nessun ritocco; chi non l'ha data ha la sagoma. La foto delle bozze è presa da Aprilia News (articolo del 9/12/2026) **solo per la prova**: per l'app pubblicata serve una foto data o autorizzata dal candidato, da chiedere a tutti allo stesso modo.
 
 **Colori più tranquilli, titolo e più candidati (23/12, `app-prove/elezioni/colori-titoli/`).** Simone: "Colori troppo sgargianti. Titolo Chi si candida non mi piace. Fammi esempi alternativi e fammi vedere come compare con altri candidati di esempio". Via la fascia viola e i tasti a colori pieni: un solo colore tenue per la sezione. Da scegliere:
 - **Colore** (`colori.png`): 1 blu (consigliato), 2 verde acqua, 3 sabbia.
