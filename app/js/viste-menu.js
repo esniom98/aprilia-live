@@ -161,20 +161,20 @@ export function schedeMenu(ctx, quando = new Date()) {
   rifiuti.evidenza = zona ? 'Giorni di raccolta' : 'Scegli la tua zona';
   rifiuti.voce = voci.length ? `Rifiuti, zona ${zona}: ${voci.join(', ')}` : zona ? 'Rifiuti: giorni di raccolta' : 'Rifiuti: scegli la tua zona';
 
-  // Bus: il prossimo bus dell'ultimo viaggio cercato (orari programmati); la prima volta l'invito "Dove vuoi andare?"
+  // Trasporti: il prossimo mezzo dell'ultimo viaggio cercato (orari programmati); la prima volta l'invito "Dove vuoi andare?"
   const ub = riassuntoBus(ctx, quando);
-  const bus = { nome: ub ? `Bus · ${ub.a.nome}` : 'Bus', evidenza: 'Dove vuoi andare?', sotto: 'Orari e viaggi' };
+  const bus = { nome: 'Trasporti', evidenza: 'Dove vuoi andare?', sotto: 'Bus, Cotral e treni' };
   if (ub?.prossimo && !ub.r.traGiorni) {
     const t = ub.prossimo.tratti[0], attesa = tra(t.parte - adessoAprilia(quando).minuti);
     bus.evidenza = [sigla(t.linea, t.colore), h('b', {}, ora(t.parte))];
-    bus.sotto = [`Da ${t.da.nome}`, attesa].filter(Boolean).join(' · ');
-    bus.voce = `Bus per ${ub.a.nome}: ${t.linea} da ${t.da.nome} alle ${ora(t.parte)}${attesa ? `, ${attesa}` : ''}`;
+    bus.sotto = [`Per ${ub.a.nome}`, attesa].filter(Boolean).join(' · ');
+    bus.voce = `Trasporti per ${ub.a.nome}: ${t.linea} da ${t.da.nome} alle ${ora(t.parte)}${attesa ? `, ${attesa}` : ''}`;
   } else if (ub) {
-    bus.evidenza = 'Per oggi non ci sono più bus';
-    bus.voce = `Bus per ${ub.a.nome}: per oggi non ci sono più bus`;
+    bus.evidenza = 'Per oggi non c\'è più niente';
+    bus.voce = `Trasporti per ${ub.a.nome}: per oggi non c'è più niente`;
   } else {
-    if (ub === undefined) bus.evidenza = 'Viaggi e orari dei bus';
-    bus.voce = ub === null ? 'Bus: dove vuoi andare?' : 'Bus: viaggi e orari';
+    if (ub === undefined) bus.evidenza = 'Viaggi e orari';
+    bus.voce = ub === null ? 'Trasporti: dove vuoi andare?' : 'Trasporti: viaggi e orari';
   }
 
   // Necrologi: solo quanti funerali ci sono (niente nomi nel menù); senza dati, un invito semplice

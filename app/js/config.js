@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.16.3';
+export const VERSIONE_APP = '0.17.0';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -38,10 +38,9 @@ export const URL_NUMERI = [
 ];
 
 // Orari dei bus urbani (dati/bus.json, lo scrive il raccoglitore dal GTFS di Astral): prima GitHub, poi la copia pubblicata con l'app.
-export const URL_BUS = [
-  'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/bus.json',
-  './dati/bus.json'
-];
+const URL_RETE = (nome) => [`https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/${nome}.json`, `./dati/${nome}.json`];
+// Bus urbani, bus Cotral e treni: tre file, uno per fonte (app/js/bus.js li unisce)
+export const URL_RETI = { urbani: URL_RETE('bus'), cotral: URL_RETE('cotral'), treni: URL_RETE('treni') };
 
 // Elezioni comunali: candidati scritti a mano (dati/elezioni.json) e notizie raccolte dal raccoglitore (dati/elezioni-notizie.json).
 export const URL_ELEZIONI = [

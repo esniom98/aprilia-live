@@ -92,12 +92,18 @@ jobs:
         if: steps.serve.outputs.fare == 'si'
         continue-on-error: true
         run: node raccoglitore/src/aggiorna-elezioni.mjs
+      # bus Cotral e treni (raccoglitore/src/extraurbani.mjs): fonti ufficiali, controllate ogni 6 ore. Se una non va restano i suoi orari di prima.
+      - name: Leggi gli orari di Cotral e dei treni
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: node raccoglitore/src/aggiorna-extraurbani.mjs
       - name: Salva i dati nuovi
         if: steps.serve.outputs.fare == 'si'
         run: |
           git config user.name "aprilia-live-bot"
           git config user.email "aprilia-live-bot@users.noreply.github.com"
-          git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/rifiuti.json dati/necrologi.json dati/bus.json dati/elezioni-notizie.json
+          git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/rifiuti.json dati/necrologi.json dati/bus.json dati/cotral.json dati/treni.json dati/elezioni-notizie.json
           if git diff --cached --quiet; then
             echo "Nessuna novità."
           else

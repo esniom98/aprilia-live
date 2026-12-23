@@ -1,9 +1,9 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
-const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', necrologi: 'al_necrologi', numeri: 'al_numeri', bus: 'al_bus', elezioni: 'al_elezioni', elNotizie: 'al_elezioni_notizie' };
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', necrologi: 'al_necrologi', numeri: 'al_numeri', bus: 'al_bus', cotral: 'al_cotral', treni: 'al_treni', elezioni: 'al_elezioni', elNotizie: 'al_elezioni_notizie' };
 // apriSu: 'menu' | 'notizie'; zonaRifiuti: numero 1-6 scelto dall'utente; barra: le tre sezioni nella barra in basso (Impostazioni > Barra in basso)
-// ultimoViaggioBus: { da, a } (id dei posti, mai la posizione); fermataOrariBus: id dell'ultima fermata scelta in Bus > Orari
+// ultimoViaggioBus: { da, a } (id dei posti, mai la posizione)
 // testo: 'normale' | 'grande' | 'molto-grande'; contrastoAlto e tastiGrandi: Impostazioni > Testo e tasti
-const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null, barra: ['notizie', 'meteo', 'rifiuti'], ultimoViaggioBus: null, fermataOrariBus: null };
+const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null, barra: ['notizie', 'meteo', 'rifiuti'], ultimoViaggioBus: null };
 
 function leggi(chiave, predefinito) {
   try {
@@ -76,10 +76,11 @@ export const cacheNecrologi = {
   scrivi: (v) => scrivi(CHIAVI.necrologi, v)
 };
 
-// Orari dei bus (dati/bus.json): l'ultima copia buona, per aprire la scheda anche senza rete
-export const cacheBus = {
-  leggi: () => leggi(CHIAVI.bus, null),
-  scrivi: (v) => scrivi(CHIAVI.bus, v)
+// Orari di bus urbani, Cotral e treni: l'ultima copia buona di ognuno, per aprire la scheda anche senza rete
+const CHIAVI_RETI = { urbani: CHIAVI.bus, cotral: CHIAVI.cotral, treni: CHIAVI.treni };
+export const cacheReti = {
+  leggi: () => Object.fromEntries(Object.entries(CHIAVI_RETI).map(([rete, k]) => [rete, leggi(k, null)])),
+  scrivi: (rete, v) => scrivi(CHIAVI_RETI[rete], v)
 };
 
 // Elezioni: candidati e notizie sul voto, l'ultima copia buona

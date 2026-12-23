@@ -1,6 +1,6 @@
 # Aprilia Live
 
-App gratuita per i cittadini di Aprilia (LT): notizie dai siti locali, meteo, farmacie e altri servizi utili con menù iniziale a schede e calendario della raccolta differenziata per zona e annunci dei necrologi con le esequie e numeri utili di Aprilia e bus urbani (linee AP): si dice dove si va e da dove si parte e si leggono le istruzioni passo per passo, più gli orari di ogni bus a ogni fermata.
+App gratuita per i cittadini di Aprilia (LT): notizie dai siti locali, meteo, farmacie e altri servizi utili con menù iniziale a schede e calendario della raccolta differenziata per zona e annunci dei necrologi con le esequie e numeri utili di Aprilia e trasporti (bus urbani, bus Cotral e treni): si dice dove si va, l'app parte da dove si è e mostra i passi da fare con una mini mappa, più le fermate vicine e i loro orari.
 Android (APK) e iPhone (app web installabile). Italiano, senza pubblicità.
 
 Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md). Piano dell'app multifunzione: [docs/APP-MULTIFUNZIONE.md](docs/APP-MULTIFUNZIONE.md)
@@ -10,7 +10,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | Cartella | Contenuto |
 |---|---|
 | `raccoglitore/` | Programma che legge i siti ogni 15 minuti, toglie i doppioni, assegna categorie e punteggio, sceglie la Top (`strumenti/`: controlli a mano) |
-| `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`, `rifiuti.json`, `necrologi.json`, `bus.json`: orari delle linee AP dal GTFS di Astral, `numeri.json`: scritto a mano con fonte e data di ogni numero, `elezioni.json`: candidati scritti a mano, `elezioni-notizie.json`: notizie sul voto) e impostazioni modificabili (`config/`) |
+| `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`, `rifiuti.json`, `necrologi.json`, `bus.json`: orari dei bus urbani (Astral), `cotral.json` e `treni.json`: bus Cotral e treni che passano da Aprilia, `numeri.json`: scritto a mano con fonte e data di ogni numero, `elezioni.json`: candidati scritti a mano, `elezioni-notizie.json`: notizie sul voto) e impostazioni modificabili (`config/`) |
 | `docs/` | Documenti del progetto |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
@@ -46,6 +46,6 @@ cd app && npm test       # prove della logica
 - `dati/config/siti-ignorati.json`: siti scartati dai suggerimenti mensili
 - `dati/config/ranking.json`: pesi del punteggio, raggruppamento delle notizie (sezione `raggruppamento`: prima di cambiare un numero, misurare con `strumenti/misura-raggruppamento.mjs`), regole dell'ultim'ora e varietà della Top (sezione `top`)
 - `dati/giudizi.json`: risposte del giudice (Claude) sui casi dubbi del raggruppamento, si possono correggere a mano. Il giudice si accende con il segreto `ANTHROPIC_API_KEY` in GitHub (Settings → Secrets and variables → Actions)
-- `dati/config/linee-bus.json`: colore, nome breve e percorso in parole delle linee dei bus (gli orari arrivano da soli da Astral)
+- `dati/config/linee-bus.json`: colore, nome breve e percorso in parole delle linee dei bus (gli orari arrivano da soli da Astral, Cotral e Trenitalia)
 - `dati/config/correzioni.json`: correzioni manuali (il pannello admin scriverà qui)
 - `dati/suggerimenti-categorie.json`: proposte per migliorare le categorie (sezioni dei siti, correzioni dell'admin), da approvare

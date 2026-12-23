@@ -7,7 +7,7 @@ export const SEZIONI_BARRA = [
   { id: 'meteo', nome: 'Meteo', breve: 'Meteo', vista: 'oggi' },
   { id: 'farmacie', nome: 'Farmacie', breve: 'Farmacie', vista: 'farmacie' },
   { id: 'rifiuti', nome: 'Rifiuti', breve: 'Rifiuti', vista: 'rifiuti' },
-  { id: 'bus', nome: 'Bus', breve: 'Bus', vista: 'bus' },
+  { id: 'bus', nome: 'Trasporti', breve: 'Trasporti', vista: 'bus' },
   { id: 'necrologi', nome: 'Necrologi', breve: 'Necrologi', vista: 'necrologi' },
   { id: 'numeri', nome: 'Numeri utili', breve: 'Numeri', vista: 'numeri' },
   { id: 'elezioni', nome: 'Elezioni', breve: 'Elezioni', vista: 'elezioni' } // solo nei mesi prima del voto
@@ -47,14 +47,14 @@ export const STRUMENTI = {
   rifiuti: [{ id: 'oggi', nome: 'Oggi' }, { id: 'calendario', nome: 'Calendario' }, { id: 'cosa', nome: 'Cosa butto?' }],
   necrologi: [{ id: 'recenti', nome: 'Recenti' }, { id: 'funerali', nome: 'Funerali' }, { id: 'cerca', nome: 'Cerca' }],
   numeri: [{ id: '112', nome: '112' }, { id: 'salute', nome: 'Salute' }, { id: 'comune', nome: 'Comune' }],
-  bus: [{ id: 'viaggio', nome: 'Viaggio' }, { id: 'orari', nome: 'Orari' }],
+  bus: [{ id: 'viaggio', nome: 'Viaggio' }, { id: 'fermate', nome: 'Fermate' }],
   elezioni: [{ id: 'candidati', nome: 'Candidati' }, { id: 'voto', nome: 'Notizie' }]
 };
 
 /**
  * I cinque tasti, con quello acceso.
  * - In una scheda (Notizie, Meteo, Farmacie, Rifiuti, Necrologi, Numeri utili): Home · 3 strumenti della scheda · Sezioni.
- *   stato = { strumento: l'ultimo toccato, categoriaTop: si è in "Top", necCercaAperta, busStrumento: 'viaggio' | 'orari' }
+ *   stato = { strumento: l'ultimo toccato, categoriaTop: si è in "Top", necCercaAperta, busStrumento: 'viaggio' | 'fermate' }
  * - Nel menù e nelle pagine Cerca, Salvate, Impostazioni: Home · 3 sezioni scelte · Altro.
  */
 export function tastiBarra(vista, scelte, altroAperto = false, stato = {}) {
