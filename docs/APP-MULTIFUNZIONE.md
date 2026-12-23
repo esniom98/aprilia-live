@@ -289,7 +289,9 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 
 **Card speciale nel menù (23/12, `app-prove/elezioni/card-menu/`, scelta la A, in cima).** Striscia azzurra piena e bassa, "Elezioni 2027 · 1 candidato sindaco", senza foto (per non favorire un candidato). A in cima (consigliata), B sotto le Notizie, C in fondo. Per farla stare senza scorrere su schermo da 844 punti le altre card si stringono un poco; a 740 punti, con la zona rifiuti scelta, si scorre di circa 60 punti.
 
-**Movimento della card (23/12, `card-menu/movimenti.gif`, da scegliere).** Richiesta: stessa dimensione, ma deve muoversi. 1 la scheda entra nell'urna; 2 le scritte si alternano; 3 un lampo di luce; 4 1 e 2 insieme (consigliato). Con "meno animazioni" attivo sul telefono la card resta ferma.
+**Movimento della card (23/12, `card-menu/movimenti.gif`, scelta la 4: urna e scritte insieme).** Richiesta: stessa dimensione, ma deve muoversi. 1 la scheda entra nell'urna; 2 le scritte si alternano; 3 un lampo di luce; 4 1 e 2 insieme (consigliato). Con "meno animazioni" attivo sul telefono la card resta ferma.
+
+**Come si aggiorna la sezione (spiegato il 23/12, da costruire).** Da sola: le notizie sui candidati e sulle elezioni, prese dai siti che l'app già legge, e il numero dei candidati nella card (contato dall'elenco). A mano dopo conferma di Simone: nuovi candidati, partiti, foto, programma, frasi, data del voto. Il raccoglitore segnala i possibili nuovi candidati, ma non li pubblica: un nome "disponibile" non è un candidato. I dati stanno in `dati/elezioni.json`, quindi cambiano senza installare una nuova versione.
 
 **Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
