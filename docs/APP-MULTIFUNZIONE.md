@@ -423,3 +423,4 @@ Simone: la home piace, ma per aprire le Notizie bisogna toccare la parola "Notiz
 - **Barra "Tutte le notizie"** sotto la foto, al posto della parola "Notizie" sulla foto; i pallini passano in alto a sinistra.
 - **Meteo in una fascia sola:** simbolo, gradi e subito accanto tempo, massima e minima, pioggia e vento. Lo spazio guadagnato va alla foto.
 - Ricontrollate le 27 combinazioni di schermo: nessuna sovrapposizione.
+- **Foto più bassa** (poi Simone: "Forse le notizie occupano troppo spazio, soprattutto la foto"): circa un quinto dello schermo, lo spazio che resta va alle altre schede.
