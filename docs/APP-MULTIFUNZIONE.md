@@ -3,7 +3,7 @@
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
 > Stato (21/12, ore 18:30): **menù iniziale e schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi e Numeri utili costruite, versione 0.8.0** (le altre si aggiungono quando esistono). Bus e le altre idee restano da fare; Numeri utili costruiti (3.4). Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
 > Proposta del 21/12: **riquadro della farmacia di turno** nella pagina Farmacie, 3 bozze in `app-prove/farmacie/riquadro-turno/`, **scelta A, costruita nella 0.9.3** e corretta il 22/12 nella 0.11.1: sempre una sola riga sotto, il prossimo cambio (dettagli in `docs/PROGETTO.md`, sezione 5.11).
-> Proposta del 23/12: **sezione Elezioni comunali 2027**, bozze colorate in `app-prove/elezioni/` e candidati con foto in `candidati/`, consigliata la B, da scegliere (sezione 3.5). Nessun cambio all'app.
+> Proposta del 23/12: **sezione Elezioni comunali 2027**, bozze colorate in `app-prove/elezioni/` candidati con foto in `candidati/` e ultime bozze in `colori-titoli/`, da scegliere (sezione 3.5). Nessun cambio all'app.
 > 23/12: **scheda Necrologi rifatta nella 0.14.0** ("Ci hanno lasciato di recente" e funerali per giorno, scelte di Simone): sezione 3.3, `app-prove/necrologi/versione-0.14.0/`; unita e pubblicata.
 > 23/12: **scheda Bus rifatta nella 0.13.0**, una domanda alla volta (scelta di Simone), con viaggi a piedi e con un cambio, e pagina Orari: sezione 3.2, `app-prove/bus/versione-0.13.0/`; da approvare.
 >
@@ -268,6 +268,12 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 
 **Candidati più chiari e con la foto (23/12, richiesta di Simone, `app-prove/elezioni/candidati/`).** "I candidati devono essere più comprensibili, servirebbe anche una foto". La pagina unisce la fascia colorata, i candidati e i tasti Come si vota e Notizie. Per ogni candidato le stesse tre risposte: **Chi è, Chi lo sostiene, Cosa propone**, poi "Scopri di più" con partiti uno per riga, frase tra virgolette con fonte e notizie. **A** foto grande con il nome sopra; **B** (consigliata) foto e nome accanto, sta quasi tutta in una schermata. Con più candidati: una riga uguale per ognuno.
 - **Regola delle foto**: stesso formato per tutti, solo ritaglio, nessun ritocco; chi non l'ha data ha la sagoma. La foto delle bozze è presa da Aprilia News (articolo del 9/12/2026) **solo per la prova**: per l'app pubblicata serve una foto data o autorizzata dal candidato, da chiedere a tutti allo stesso modo.
+
+**Colori più tranquilli, titolo e più candidati (23/12, `app-prove/elezioni/colori-titoli/`).** Simone: "Colori troppo sgargianti. Titolo Chi si candida non mi piace. Fammi esempi alternativi e fammi vedere come compare con altri candidati di esempio". Via la fascia viola e i tasti a colori pieni: un solo colore tenue per la sezione. Da scegliere:
+- **Colore** (`colori.png`): 1 blu (consigliato), 2 verde acqua, 3 sabbia.
+- **Titolo** (`titoli.png`): 1 "I candidati sindaco" (consigliato), 2 "In corsa per il Comune", 3 "Conosci i candidati", 4 "Per la guida della città".
+- **Più candidati** (`piu-candidati.png`): elenco (consigliato, entra in una schermata con 4 candidati e regge il testo molto grande) o riquadri a due colonne (foto grandi, ma con il testo molto grande diventa molto lungo).
+- Con un solo candidato resta la scheda con Chi è, Chi lo sostiene, Cosa propone. I candidati di esempio sono inventati, con sagoma e scritta ESEMPIO: non entrano mai nell'app.
 
 **Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
