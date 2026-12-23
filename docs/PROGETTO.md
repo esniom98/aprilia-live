@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.16.2 (23/12, da approvare):** titoli delle card del menù più grandi.
+> **Versione 0.16.2 (23/12, approvata, unita e pubblicata):** titoli delle card del menù più grandi.
 >
 > **Versione 0.16.1 (23/12, approvata, unita e pubblicata):** meteo del menù in una fascia sola e barra "Tutte le notizie" sotto la foto.
 >
