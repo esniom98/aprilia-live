@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "22d41dc8472d",
+   "titolo": "Aprilia - \"Un posto chiamato Natale\": trionfo di emozioni per il Concerto dell'Istituto Gramsci",
+   "sottotitolo": "È stata una serata semplicemente indimenticabile quella di lunedì 21 dicembre 2026, quando la suggestiva cornice della Chiesa di San Michele Arcangelo e Santa Maria Goretti di…",
+   "link": "https://www.studio93.it/aprilia-un-posto-chiamato-natale-trionfo-di-emozioni-per-il-concerto-dellistituto-gramsci",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/7KI57OLqsXXDx0v9PySl1ub9t4nlbxzcpB2D96g6.jpg",
+   "data": "2026-12-23T10:48:39.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"natale\" nel titolo, \"istituto\" nel titolo, \"serata\" nel sottotitolo (17 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "961151a2d73f",
    "titolo": "Donna muore in un incidente ad Aprilia, il Comune pronto a risarcire i parenti con una cospicua somma",
    "sottotitolo": "Il Comune di Aprilia mette sul piatto 350mila euro per una vicenda giudiziaria legata a un incidente stradale nel quale ha perso la vita una donna. La somma è stata stanziata in…",
