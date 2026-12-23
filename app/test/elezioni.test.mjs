@@ -11,7 +11,7 @@ const n = { notizie: [
 
 test('il file vero è valido e ogni proposta ha frase, fonte e link', () => {
   assert.equal(elezioniValide(dati), true);
-  assert.equal(elezioniVisibili(dati), true);
+  assert.equal(elezioniVisibili({ ...dati, attiva: true }), true); // nel file vero la sezione può essere spenta
   for (const c of dati.candidati) {
     assert.ok(c.fonte?.link.startsWith('https://'));
     for (const p of c.proposte) { assert.ok(p.frase && p.fonte && p.tema); assert.ok(p.link.startsWith('https://')); }
