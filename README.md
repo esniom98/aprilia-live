@@ -26,7 +26,7 @@ node strumenti/confronta-top.mjs   # Top di ieri e oggi: prima e dopo le regole 
 node strumenti/controlla-categorie.mjs   # categorie, categorie dubbie (controllo prima della pubblicazione), raggruppamenti e possibili doppioni di tutto l'archivio, con il perché
 node strumenti/misura-raggruppamento.mjs  # raggruppamento sul banco di prova (storie giuste decise a mano): fatti diversi uniti e fatti spezzati, anche nel tempo (--senza-toppe: prova di resistenza)
 node strumenti/giudica-banco.mjs          # chiede al giudice (Claude) i casi dubbi del banco di prova (serve ANTHROPIC_API_KEY)
-node strumenti/controlla-foto.mjs        # foto per fonte: quante mancano, se si caricano, quanto pesano e perché (legge i siti veri)
+node strumenti/controlla-foto.mjs        # foto per fonte: quante mancano, se si caricano, quanto pesano e perché, pubblicità al posto delle foto (legge i siti veri)
 ```
 Serve Node 20 o più recente. Una sola libreria, il pacchetto ufficiale di Claude per il giudice dei casi dubbi (`npm ci` nella cartella `raccoglitore`); senza, il raccoglitore funziona lo stesso con il giudice spento.
 

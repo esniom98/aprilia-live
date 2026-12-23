@@ -90,7 +90,53 @@ export function normalizzaImmagine(url, base) {
   }
 }
 
-function trovaImmagine(blocco, contenuto, link) {
+// Banner pubblicitari: alcuni siti (es. Luna Notizie) li infilano nel testo dell'articolo, prima della foto vera.
+// Si riconoscono dal nome del file (parole intere: "sicurezza-pubblica" non c'entra), dalle misure tipiche dei
+// banner stretti o dal server che distribuisce la pubblicità.
+const PAROLE_PUBBLICITA = /(?:^|[^a-z])(?:banner|banners|adv|advert|advertising|advertisement|sponsor|sponsored|sponsorizzato|pubblicita|pubblicitario|pubblicitaria)(?:[^a-z]|$)/;
+const MISURE_BANNER = /(?:^|\D)(?:728x90|970x90|970x250|468x60|320x50|320x100|160x600|300x600)(?:\D|$)/;
+const SERVER_PUBBLICITA = /(?:^|\.)(?:doubleclick\.net|googlesyndication\.com|adform\.net|criteo\.(?:com|net))$/;
+
+/** Vero se l'indirizzo è quello di un banner pubblicitario e non della foto di una notizia. */
+export function ePubblicita(url) {
+  if (!url) return false;
+  try {
+    const u = new URL(url);
+    if (SERVER_PUBBLICITA.test(u.hostname)) return true;
+    let nome = u.pathname.split('/').pop() ?? '';
+    try { nome = decodeURIComponent(nome); } catch { /* nome scritto male: si usa com'è */ }
+    nome = nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return PAROLE_PUBBLICITA.test(nome) || MISURE_BANNER.test(nome);
+  } catch {
+    return false;
+  }
+}
+
+/** Le foto valide scritte nel testo dell'articolo, in ordine. */
+function immaginiNelTesto(contenuto, link) {
+  const foto = [];
+  for (const m of contenuto.matchAll(/<img\b[^>]*>/gi)) {
+    const t = m[0];
+    if (/\b(?:width|height)=["']?1["'\s>/]/i.test(t)) continue;
+    const valore = (nome) => t.match(new RegExp(`\\s${nome}=["']([^"']+)["']`, 'i'))?.[1];
+    const buono = normalizzaImmagine(valore('data-lazy-src') ?? valore('data-src') ?? valore('src'), link);
+    if (buono) foto.push(buono);
+  }
+  return foto;
+}
+
+// Un'immagine che sta nel testo di tante notizie dello stesso feed (almeno 3, e almeno un terzo) è un banner
+// anche se il nome del file non lo dice.
+function immaginiRipetute(fotoPerNotizia) {
+  const volte = new Map();
+  for (const foto of fotoPerNotizia) for (const u of new Set(foto)) volte.set(u, (volte.get(u) ?? 0) + 1);
+  const minimo = Math.max(3, fotoPerNotizia.length / 3);
+  return new Set([...volte].filter(([, n]) => n >= minimo).map(([u]) => u));
+}
+
+// Se la prima immagine del testo è pubblicità non si prende la successiva (può essere un altro banner):
+// la notizia resta senza foto e trovaFotoMancanti (immagini.mjs) prende quella di anteprima della pagina.
+function trovaImmagine(blocco, fotoTesto, ripetute, link) {
   const media = [
     attributo(blocco, 'media:content', 'url'),
     attributo(blocco, 'media:thumbnail', 'url'),
@@ -98,16 +144,10 @@ function trovaImmagine(blocco, contenuto, link) {
   ];
   for (const u of media) {
     const buono = normalizzaImmagine(u, link);
-    if (buono) return buono;
+    if (buono && !ePubblicita(buono)) return buono;
   }
-  for (const m of contenuto.matchAll(/<img\b[^>]*>/gi)) {
-    const t = m[0];
-    if (/\b(?:width|height)=["']?1["'\s>/]/i.test(t)) continue;
-    const valore = (nome) => t.match(new RegExp(`\\s${nome}=["']([^"']+)["']`, 'i'))?.[1];
-    const buono = normalizzaImmagine(valore('data-lazy-src') ?? valore('data-src') ?? valore('src'), link);
-    if (buono) return buono;
-  }
-  return null;
+  const prima = fotoTesto[0];
+  return prima && !ePubblicita(prima) && !ripetute.has(prima) ? prima : null;
 }
 
 function troncaTesto(testo, max) {
@@ -133,6 +173,8 @@ export function senzaTracciamento(link) {
 export function leggiFeed(xml, { togli = [] } = {}) {
   const blocchi = [...tutti(xml, 'item'), ...tutti(xml, 'entry')];
   const notizie = [];
+  const fotoPerNotizia = [];
+  const blocchiLetti = [];
   for (const b of blocchi) {
     const titolo = riparaCodifica(senzaHtml(senzaCdata(tag(b, 'title'))));
     let link = senzaCdata(tag(b, 'link')).trim() || attributo(b, 'link', 'href');
@@ -145,17 +187,22 @@ export function leggiFeed(xml, { togli = [] } = {}) {
     const dataTesto = senzaCdata(tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date'));
     const data = new Date(dataTesto);
     const categorie = [...tutti(b, 'category')].map((c) => senzaHtml(senzaCdata(c)).toLowerCase()).filter(Boolean);
+    const fotoTesto = immaginiNelTesto(contenuto + descrizione, link);
+    fotoPerNotizia.push(fotoTesto);
+    blocchiLetti.push(b);
     notizie.push({
       id: idDaLink(link),
       titolo,
       sottotitolo,
       link,
-      immagine: trovaImmagine(b, contenuto + descrizione, link),
+      immagine: null, // si sceglie sotto, quando si sono lette tutte le notizie del feed
       data: Number.isNaN(data.getTime()) ? null : data.toISOString(),
       sezioniSito: categorie,
       // testo intero dal feed (content:encoded di WordPress), se c'è: serve al raggruppamento e va in dati/testi.json
       ...(contenuto && senzaHtml(contenuto).length >= 300 ? { _testo: senzaHtml(contenuto) } : {})
     });
   }
+  const ripetute = immaginiRipetute(fotoPerNotizia);
+  notizie.forEach((n, i) => { n.immagine = trovaImmagine(blocchiLetti[i], fotoPerNotizia[i], ripetute, n.link); });
   return notizie;
 }

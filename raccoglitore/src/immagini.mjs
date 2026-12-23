@@ -8,8 +8,10 @@
 //    come fa l'app). Se il sito risponde "non esiste" (404/410) o manda una pagina invece di una foto,
 //    la foto si toglie e si cerca quella della pagina dell'articolo. Un "vietato" (403) non toglie la foto:
 //    può essere un blocco per i programmi automatici che sul telefono non c'è (l'app ha comunque le riserve).
+// 3. togliPubblicita: i banner pubblicitari presi per foto (anche nelle notizie già in archivio) si tolgono
+//    e si cerca la foto della pagina dell'articolo.
 import { vietato } from './robots.mjs';
-import { decodifica, normalizzaImmagine } from './rss.mjs';
+import { decodifica, ePubblicita, normalizzaImmagine } from './rss.mjs';
 
 export const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
 const LARGHEZZA_IDEALE = 800;
@@ -60,6 +62,7 @@ export function immagineDaPagina(html, urlPagina) {
     let u;
     try { u = new URL(decodifica(c.trim()), urlPagina); } catch { continue; }
     if (u.protocol !== 'https:') continue; // da una pagina si accetta solo https (l'http qui di solito è un'immagine rotta)
+    if (ePubblicita(u.href)) continue;
     return versioneLeggera(html, u.href, urlPagina) ?? u.href;
   }
   return null;
@@ -113,6 +116,26 @@ export async function trovaFotoMancanti(articoli, { fetchFn, adesso, massimo = 8
     }
   }
   return { provati: candidati.length, trovate };
+}
+
+/**
+ * Toglie i banner pubblicitari presi per foto. L'indirizzo resta in `immagineRotta` (così non si riprende) e
+ * trovaFotoMancanti prova la pagina dell'articolo. Se non trova niente restano le foto delle altre fonti o il segnaposto.
+ */
+export function togliPubblicita(articoli) {
+  let tolte = 0;
+  for (const a of articoli) {
+    if (!ePubblicita(a.immagine)) continue;
+    a.immagineRotta = a.immagine;
+    a.immagineMotivo = 'pubblicità';
+    a.immagine = null;
+    a.immagineProvata = false;
+    delete a.immagineVerificata;
+    delete a.immagineTentativi;
+    delete a.immagineControlli;
+    tolte++;
+  }
+  return tolte;
 }
 
 /**

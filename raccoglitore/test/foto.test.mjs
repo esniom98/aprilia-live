@@ -2,8 +2,8 @@
 // foto di riserva del gruppo e articoli veri delle notizie di Google Notizie. Nessuna richiesta a internet.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { leggiFeed } from '../src/rss.mjs';
-import { immagineDaPagina, versioneLeggera, trovaFotoMancanti, controllaFoto } from '../src/immagini.mjs';
+import { leggiFeed, ePubblicita } from '../src/rss.mjs';
+import { immagineDaPagina, versioneLeggera, trovaFotoMancanti, controllaFoto, togliPubblicita } from '../src/immagini.mjs';
 import { trovaNelFeed, trovaOriginaliGoogle, indirizzoRicerca } from '../src/originali-google.mjs';
 import { costruisciStorie } from '../src/classifica.mjs';
 
@@ -23,6 +23,37 @@ test('feed: foto "pigre" (data-lazy-src), http diventa https, si saltano faccine
     <item><title>Tre</title><link>https://s.test/c</link><description><![CDATA[<img src="/wp-content/c.jpg">]]></description></item>
   </channel></rss>`;
   assert.deepEqual(leggiFeed(xml).map((n) => n.immagine), ['https://s.test/foto.jpg', 'https://s.test/e.jpg', 'https://s.test/wp-content/c.jpg']);
+});
+
+const BANNER = 'https://www.radioluna.it/news/wp-content/uploads/2026/09/Bodema-1200x600-banner-Suzuki-Latina-Aprilia_AX.jpg';
+
+test('pubblicità: i banner si riconoscono, le foto vere con nomi simili no', () => {
+  for (const u of [BANNER, 'https://s.test/up/Pubblicit%C3%A0-negozio.jpg', 'https://s.test/up/negozio-728x90.gif', 'https://ad.doubleclick.net/x.jpg']) assert.equal(ePubblicita(u), true, u);
+  for (const u of [
+    null, 'https://s.test/up/MOTIVI-DI-ORDINE-E-SICUREZZA-PUBBLICA3.jpg', 'https://s.test/up/APRILIA_PD_ACQUAPUBBLICA.jpeg',
+    'https://s.test/up/foto-1200x675.jpg', 'https://s.test/up/foto-300x250.jpg', 'https://s.test/banner/foto.jpg'
+  ]) assert.equal(ePubblicita(u), false, String(u));
+});
+
+test('pubblicità nel feed: il banner nel testo non diventa la foto, nemmeno se il nome non lo dice ma è in tante notizie', () => {
+  const voce = (n, img) => `<item><title>Notizia ${n}</title><link>https://s.test/${n}</link><content:encoded><![CDATA[${img.map((u) => `<img src="${u}">`).join('')}]]></content:encoded></item>`;
+  const foto = (xml) => leggiFeed(`<rss><channel>${xml}</channel></rss>`).map((n) => n.immagine);
+  assert.deepEqual(foto(voce(1, [BANNER, 'https://s.test/altro.jpg'])), [null]); // si prenderà quella della pagina
+  const auto = 'https://s.test/concessionaria.jpg';
+  assert.deepEqual(foto([1, 2, 3].map((n) => voce(n, [auto])).join('') + voce(4, ['https://s.test/vera.jpg'])), [null, null, null, 'https://s.test/vera.jpg']);
+  assert.deepEqual(foto([1, 2].map((n) => voce(n, [auto])).join('')), [auto, auto]); // due volte può essere una foto d'archivio
+});
+
+test('pubblicità già in archivio: si toglie e si prende la foto della pagina, mai di nuovo il banner', async () => {
+  const arts = [1, 2, 3].map((n) => ({ id: `${n}`, link: `https://s.test/${n}`, data: oreFa(n), immagine: n === 3 ? 'https://s.test/vera.jpg' : BANNER, immagineProvata: true, immagineVerificata: true }));
+  assert.equal(togliPubblicita(arts), 2);
+  const fetchFn = async (url) => {
+    if (url.endsWith('/robots.txt')) return nonTrovato();
+    return risposta(`<meta property="og:image" content="${url === 'https://s.test/1' ? 'https://s.test/polizia.jpg' : BANNER}">`);
+  };
+  await trovaFotoMancanti(arts, { fetchFn, adesso: ADESSO });
+  assert.deepEqual(arts.map((a) => a.immagine), ['https://s.test/polizia.jpg', null, 'https://s.test/vera.jpg']);
+  assert.equal(togliPubblicita(arts), 0); // al giro dopo non c'è più niente da togliere
 });
 
 test('pagina: og:image, e se la pagina ha la stessa foto più piccola (srcset) si prende quella da ~800 punti', () => {
