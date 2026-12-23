@@ -239,7 +239,7 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 ### 3.5 Elezioni comunali 2027 (costruita nella 0.15.0, da approvare prima di pubblicare)
 
 **Versione 0.15.0 (23/12, "Si procedi").** Sul ramo di lavoro, non ancora pubblicata. Schermate in `app-prove/elezioni/versione-0.15.0/`.
-- Card speciale in cima al menù (urna animata e frasi che si alternano; ferma con "meno animazioni"), elenco "I candidati sindaco", scheda del candidato, notizie sul voto; barra Home · Candidati · Notizie · Sezioni; anche in "Altro".
+- Card speciale in cima al menù (urna animata e frasi che si alternano: "1 candidato sindaco", "Candidati e proposte" al posto di "Scopri cosa propone" che a Simone non piaceva, "Data da fissare"; ferma con "meno animazioni"), elenco "I candidati sindaco", scheda del candidato, notizie sul voto; barra Home · Candidati · Notizie · Sezioni; anche in "Altro".
 - File: `app/js/elezioni.js`, `app/js/viste-elezioni.js`; dati a mano `dati/elezioni.json`; notizie automatiche `dati/elezioni-notizie.json` (`raccoglitore/src/elezioni.mjs`, passo in `raccogli.yml`); prove in `app/test/elezioni.test.mjs` e `raccoglitore/test/elezioni.test.mjs`.
 - **Possibili nuovi candidati:** finiscono in `segnalazioni` dentro `elezioni-notizie.json`, mai nell'app. Dopo la pubblicazione va attivato un controllo giornaliero che li scrive a Simone in chat; si aggiungono solo dopo il suo sì. Chi ha dato solo una disponibilità sta in `nonCandidati`.
 - **Foto:** iniziali del nome, finché il candidato non autorizza una foto (quella delle bozze è di un giornale).

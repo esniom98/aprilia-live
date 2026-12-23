@@ -26,7 +26,7 @@ export function frasiCard(d) {
   const n = d.candidati.length;
   return [
     n === 1 ? '1 candidato sindaco' : `${n} candidati sindaco`,
-    n === 1 ? 'Scopri cosa propone' : 'Scopri cosa propongono',
+    'Candidati e proposte',
     d.dataVoto ? `Si vota il ${giorno(d.dataVoto)}` : 'Data da fissare'
   ];
 }

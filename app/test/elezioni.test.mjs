@@ -26,7 +26,7 @@ test('ordine per cognome, iniziali, frasi della card', () => {
   const d = { candidati: [{ nome: 'Zeno Verdi', cognome: 'Verdi' }, { nome: 'Ada Bianchi', cognome: 'Bianchi' }] };
   assert.deepEqual(candidatiInOrdine(d).map((c) => c.cognome), ['Bianchi', 'Verdi']);
   assert.equal(iniziali('Davide Zingaretti'), 'DZ');
-  assert.deepEqual(frasiCard(d), ['2 candidati sindaco', 'Scopri cosa propongono', 'Data da fissare']);
+  assert.deepEqual(frasiCard(d), ['2 candidati sindaco', 'Candidati e proposte', 'Data da fissare']);
   assert.equal(frasiCard({ candidati: [{}], dataVoto: '2027-05-23' })[2], 'Si vota il 23 maggio');
 });
 test('notizie di un candidato; niente sondaggi nei 15 giorni prima del voto', () => {
