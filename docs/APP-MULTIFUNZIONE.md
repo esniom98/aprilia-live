@@ -3,7 +3,7 @@
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
 > Stato (21/12, ore 18:30): **menù iniziale e schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi e Numeri utili costruite, versione 0.8.0** (le altre si aggiungono quando esistono). Bus e le altre idee restano da fare; Numeri utili costruiti (3.4). Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
 > Proposta del 21/12: **riquadro della farmacia di turno** nella pagina Farmacie, 3 bozze in `app-prove/farmacie/riquadro-turno/`, **scelta A, costruita nella 0.9.3** e corretta il 22/12 nella 0.11.1: sempre una sola riga sotto, il prossimo cambio (dettagli in `docs/PROGETTO.md`, sezione 5.11).
-> Proposta del 23/12: **menù più moderno**, a Simone piacciono soprattutto Cielo e colori e Riquadri con foto; scelti i **Simboli grandi**; costruito nella versione 0.16.0, da approvare (in fondo al documento). Nessun cambio all'app.
+> Proposta del 23/12: **menù più moderno**, a Simone piacciono soprattutto Cielo e colori e Riquadri con foto; scelti i **Simboli grandi**; pubblicata la versione 0.16.0 (in fondo al documento). Nessun cambio all'app.
 > Proposta del 23/12: **sezione Elezioni comunali 2027**, bozze colorate in `app-prove/elezioni/` candidati con foto in `candidati/` e ultime bozze in `colori-titoli/`, da scegliere (sezione 3.5). Nessun cambio all'app.
 > 23/12: **scheda Necrologi rifatta nella 0.14.0** ("Ci hanno lasciato di recente" e funerali per giorno, scelte di Simone): sezione 3.3, `app-prove/necrologi/versione-0.14.0/`; unita e pubblicata.
 > 23/12: **scheda Bus rifatta nella 0.13.0**, una domanda alla volta (scelta di Simone), con viaggi a piedi e con un cambio, e pagina Orari: sezione 3.2, `app-prove/bus/versione-0.13.0/`; da approvare.
@@ -400,7 +400,7 @@ Simone: "Ok C ma leviamo le elezioni, troppo presto. Togliamo proprio la scheda.
 - **C3 · Mosaico:** Farmacia alta a sinistra, Bus e Necrologi a destra, Numeri utili a tutta larghezza.
 - **C4 · Tinte chiare:** colori chiari e vivaci con scritte scure.
 
-### Scelta e costruzione (23 dicembre, versione 0.16.0, da approvare)
+### Scelta e costruzione (23 dicembre, versione 0.16.0, approvata il 23/12)
 
 Simone: "Ok ai simboli grandi ma stai attento alle sovrapposizioni con le scritte e che si adattino alle dimensioni degli schermi."
 
