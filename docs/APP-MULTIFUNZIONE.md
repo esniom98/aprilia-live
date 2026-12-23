@@ -285,6 +285,8 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 
 **"Cosa propone" da scorrere (23/12, richiesta di Simone, `app-prove/elezioni/pagina-candidato/proposte/`, da scegliere).** Più proposte visibili: A schede da scorrere di lato con i pallini (consigliata); B cerchi per argomento, un tocco cambia la frase. Ogni scheda ha solo un argomento, una frase tra virgolette del candidato, fonte e data, con il link all'articolo; nessun riassunto nostro. Prima di pubblicare le frasi vanno ricontrollate sugli articoli originali (quelle di Studio 93 lette tramite uno strumento che riassume le pagine).
 
+**Scheda semplificata (23/12, "non si vede su quale candidato sono", `app-prove/elezioni/pagina-candidato/semplice/`, da approvare).** Foto e nome restano sempre in alto; partiti in una riga; proposte con i pallini; una sola notizia e "Tutte le sue notizie". Tolti i tre tasti Partiti / Proposte / Notizie, Condividi, Candidato successivo e la riga della fonte (la fonte dei partiti va rimessa in un punto discreto prima di pubblicare). Con testo normale sta tutta in una schermata.
+
 **Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
 ## 4. Altre funzioni utili, in ordine
