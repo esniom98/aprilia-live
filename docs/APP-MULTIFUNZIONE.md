@@ -183,7 +183,7 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 - **Sul telefono** resta solo l'ultimo viaggio, mai la posizione.
 - **Limiti**: orari previsti, non in tempo reale; al massimo un cambio; niente prezzi dei biglietti; il percorso a piedi sulla mappa è una linea dritta.
 
-**Itinerari più comprensibili, versione 0.18.0 (23/12, da approvare e unire).** Simone: "gli itinerari devono essere più comprensibili". Schermate vere in `app-prove/trasporti/versione-0.18.0/`.
+**Itinerari più comprensibili, versione 0.18.0 (23/12, approvata e unita).** Simone: "gli itinerari devono essere più comprensibili". Schermate vere in `app-prove/trasporti/versione-0.18.0/`.
 - **Elenco dei passi**: l'ora sta a sinistra di ogni passo, il verbo in grande (Esci e cammina, Sali, Cambia, Scendi, Sei arrivato) e il nome della fermata in colore. In alto i mezzi da prendere e se c'è un cambio.
 - **Guida "un passo alla volta"**: un passo per schermata, scritto grande, con "Passo 2 di 4", quanto manca, mappa e "Fatto, avanti". Solo qui ci sono i consigli per chi non è pratico: alza la mano, di' all'autista dove scendi, qual è la fermata prima della tua. Resta sul viaggio scelto anche dopo la partenza del bus.
 - **Nomi chiari** (`nomeChiaro` in `app/js/bus.js`): "Via Toscanini Via Cagliari" diventa "Via Toscanini, angolo Via Cagliari"; "Stazione FS" e "Stazione Aprilia" diventano "Stazione di Aprilia".
