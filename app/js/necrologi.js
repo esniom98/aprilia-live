@@ -1,4 +1,4 @@
-// Necrologi: logica pura. Dati da dati/necrologi.json (li scrive il raccoglitore leggendo Aprilia News).
+// Necrologi: logica pura. Dati da dati/necrologi.json (li scrive il raccoglitore leggendo Aprilia News e Carosi).
 // Argomento delicato: solo nome, età, decesso, esequie e il link all'annuncio originale. Niente foto, niente testi copiati.
 import { oggiIso, piuGiorni, dataEstesa, giornoEMese } from './rifiuti.js';
 import { adessoAprilia } from './farmacie.js';
@@ -8,11 +8,15 @@ export const GIORNI_RECENTI = 3; // "Ci hanno lasciato di recente": decessi di o
 export const MINUTI_ESEQUIE = 120; // le esequie restano "prossime" fino a 2 ore dopo l'ora scritta, poi passano tra quelle già svolte
 export const PAGINA_ANNUNCI = 'https://www.aprilianews.it/servizi/necrologi/';
 export const PAGINA_FUNER24 = 'https://www.funer24.com/necrologi/aprilia/';
+export const PAGINA_CAROSI = 'https://carosifuneralservices.it/blogs/necrologi';
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
-const LINK = /^https:\/\/www\.aprilianews\.it\/servizi\/necrologi\/[a-z0-9-]+\/$/;
+const LINK = /^https:\/\/(?:www\.aprilianews\.it\/servizi\/necrologi\/[a-z0-9-]+\/|carosifuneralservices\.it\/blogs\/necrologi\/[a-z0-9-]+)$/;
 
-/** Una voce è usabile se ha nome, data di decesso e il link all'annuncio sul sito della fonte. */
-const annuncioValido = (a) => !!a && typeof a.nome === 'string' && a.nome.trim() !== '' && DATA.test(a.decesso?.data ?? '') && LINK.test(a.link ?? '')
+/** Il giorno di un annuncio: il decesso oppure, se la fonte non lo scrive (Carosi), il giorno di pubblicazione. */
+const dataAnnuncio = (a) => a.decesso?.data ?? a.pubblicato ?? '';
+
+/** Una voce è usabile se ha nome, data (decesso o pubblicazione) e il link all'annuncio sul sito della fonte. */
+const annuncioValido = (a) => !!a && typeof a.nome === 'string' && a.nome.trim() !== '' && DATA.test(dataAnnuncio(a)) && LINK.test(a.link ?? '')
   && (a.funerale == null || (DATA.test(a.funerale.data ?? '') && /^\d{2}:\d{2}$/.test(a.funerale.ora ?? '')));
 
 export const necrologiValidi = (dati) => Array.isArray(dati?.annunci) && typeof dati.aggiornato === 'string';
@@ -30,16 +34,16 @@ export function esequieFinite(f, oggi = oggiIso(), minuti = null) {
 export function annunciDi(dati, oggi = oggiIso(), minuti = null) {
   if (!necrologiValidi(dati)) return { prossime: [], altri: [] };
   const limite = piuGiorni(oggi, -GIORNI_TENUTI);
-  const buoni = dati.annunci.filter(annuncioValido).filter((a) => a.decesso.data >= limite && a.decesso.data <= oggi);
+  const buoni = dati.annunci.filter(annuncioValido).filter((a) => dataAnnuncio(a) >= limite && dataAnnuncio(a) <= oggi);
   const ha = (a) => a.funerale && !esequieFinite(a.funerale, oggi, minuti);
   const prossime = buoni.filter(ha).sort((x, y) => `${x.funerale.data}${x.funerale.ora}`.localeCompare(`${y.funerale.data}${y.funerale.ora}`) || x.nome.localeCompare(y.nome));
-  const altri = buoni.filter((a) => !ha(a)).sort((x, y) => y.decesso.data.localeCompare(x.decesso.data) || x.nome.localeCompare(y.nome));
+  const altri = buoni.filter((a) => !ha(a)).sort(perDecesso);
   return { prossime, altri };
 }
 
 const gruppi = (lista, chiave) => [...new Set(lista.map(chiave))].map((data) => ({ data, annunci: lista.filter((a) => chiave(a) === data) }));
 const perFunerale = (x, y) => `${y.funerale.data}${y.funerale.ora}`.localeCompare(`${x.funerale.data}${x.funerale.ora}`) || x.nome.localeCompare(y.nome);
-const perDecesso = (x, y) => y.decesso.data.localeCompare(x.decesso.data) || x.nome.localeCompare(y.nome);
+const perDecesso = (x, y) => dataAnnuncio(y).localeCompare(dataAnnuncio(x)) || x.nome.localeCompare(y.nome);
 
 /**
  * La pagina dei necrologi:
@@ -51,9 +55,9 @@ export function elencoPerGiorno(dati, oggi = oggiIso(), minuti = null) {
   const { prossime, altri } = annunciDi(dati, oggi, minuti);
   const dal = piuGiorni(oggi, 1 - GIORNI_RECENTI);
   return {
-    recenti: gruppi([...prossime, ...altri].filter((a) => a.decesso.data >= dal).sort(perDecesso), (a) => a.decesso.data),
+    recenti: gruppi([...prossime, ...altri].filter((a) => dataAnnuncio(a) >= dal).sort(perDecesso), dataAnnuncio),
     funerali: gruppi(prossime, (a) => a.funerale.data),
-    daConfermare: altri.filter((a) => !a.funerale && a.decesso.data < dal),
+    daConfermare: altri.filter((a) => !a.funerale && dataAnnuncio(a) < dal),
     svolti: altri.filter((a) => a.funerale).sort(perFunerale)
   };
 }
@@ -105,11 +109,12 @@ export function giornoBreve(data, oggi = oggiIso()) {
   return `${maiuscola(settimana.toLowerCase()).slice(0, 3)} ${numero}`;
 }
 
-/** "Decesso ieri, 21 dicembre" ("Decesso", non "Deceduto", così va bene per uomini e donne). */
+/** "Decesso ieri, 21 dicembre" ("Decesso", non "Deceduto", così va bene per uomini e donne). Senza data del decesso: "Annuncio di ieri, 21 dicembre". */
 export function rigaMorte(a, oggi = oggiIso()) {
-  const d = a.decesso.data;
-  const quando = d === oggi ? 'oggi, ' : d === piuGiorni(oggi, -1) ? 'ieri, ' : 'il ';
-  return `Decesso ${quando}${giornoEMese(d)}`;
+  const d = dataAnnuncio(a);
+  const vicino = d === oggi ? 'oggi, ' : d === piuGiorni(oggi, -1) ? 'ieri, ' : null;
+  if (!a.decesso?.data) return `Annuncio ${vicino ? `di ${vicino}` : 'del '}${giornoEMese(d)}`;
+  return `Decesso ${vicino ?? 'il '}${giornoEMese(d)}`;
 }
 
 /** La riga del funerale sotto il nome: "Funerale domani alle 10:30", "Funerale già svolto", "Funerale da confermare". */

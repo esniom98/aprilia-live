@@ -105,3 +105,13 @@ test('le esequie restano prossime fino a 2 ore dopo l\'ora scritta, poi passano 
   assert.deepEqual(r.prossime.map((a) => a.id), ['a']);
   assert.ok(r.altri.some((a) => a.id === 'b'));
 });
+
+test('annuncio di Carosi: senza data del decesso vale il giorno dell\'annuncio, e lo si dice', () => {
+  const carosi = { id: 'carosi-x', nome: 'Lucia Prova', eta: null, decesso: null, pubblicato: '2026-12-20', link: 'https://carosifuneralservices.it/blogs/necrologi/lucia-prova', funerale: { data: '2026-12-21', ora: '15:30', luogo: null } };
+  const d = { ...dati, annunci: [carosi, { ...carosi, id: 'senza-data', pubblicato: undefined }, { ...carosi, id: 'link-strano', link: 'https://carosifuneralservices.it/products/x' }] };
+  const r = elencoPerGiorno(d, '2026-12-21');
+  assert.deepEqual(r.recenti.map((g) => [g.data, g.annunci.map((a) => a.id)]), [['2026-12-20', ['carosi-x']]]);
+  assert.equal(r.funerali.length, 1);
+  assert.equal(rigaMorte(carosi, '2026-12-21'), 'Annuncio di ieri, 20 dicembre');
+  assert.equal(rigaMorte(carosi, '2026-12-23'), 'Annuncio del 20 dicembre');
+});
