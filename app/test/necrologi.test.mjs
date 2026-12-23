@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { annunciDi, necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, rigaFunerale, rigaMorte, riassuntoNecrologi } from '../js/necrologi.js';
+import { annunciDi, necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, giornoBreve, luogoDiviso, funeraleIniziato, rigaFunerale, rigaMorte, riassuntoNecrologi } from '../js/necrologi.js';
 
 const L = (id) => `https://www.aprilianews.it/servizi/necrologi/${id}/`;
 const dati = {
@@ -27,7 +27,7 @@ test('file non valido: niente annunci', () => {
 });
 
 test('titoli dei giorni e riga del decesso', () => {
-  assert.deepEqual(titoloGiorno('2026-12-21', '2026-12-21'), ['Funerali di oggi', 'lunedì 21 dicembre']);
+  assert.deepEqual(titoloGiorno('2026-12-21', '2026-12-21'), ['Oggi', 'lunedì 21 dicembre']);
   assert.deepEqual(titoloGiorno('2026-12-22', '2026-12-21'), ['Domani', 'martedì 22 dicembre']);
   assert.deepEqual(titoloGiorno('2026-12-24', '2026-12-21'), ['Giovedì', '24 dicembre']);
   assert.equal(rigaMorte(dati.annunci[0], '2026-12-21'), 'Decesso ieri, 20 dicembre');
@@ -53,6 +53,12 @@ test('giorno del decesso, chiesa e zona divise, funerale iniziato', () => {
   const f = { data: '2026-12-21', ora: '15:00' };
   assert.equal(funeraleIniziato(f, '2026-12-21', 14 * 60 + 59), false);
   assert.equal(funeraleIniziato(f, '2026-12-21', 15 * 60), true);
+});
+
+test('nome corto del giorno per i tasti', () => {
+  assert.equal(giornoBreve('2026-12-21', '2026-12-21'), 'Oggi');
+  assert.equal(giornoBreve('2026-12-22', '2026-12-21'), 'Domani');
+  assert.equal(giornoBreve('2026-12-26', '2026-12-21'), 'Sab 26');
 });
 
 test('riassunto per il menù', () => {

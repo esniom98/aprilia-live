@@ -68,7 +68,7 @@ const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 /** Titolo di un giorno di funerali: ['Funerali di oggi', 'martedì 22 dicembre'], ['Domani', ...], ['Giovedì', '24 dicembre']. */
 export function titoloGiorno(data, oggi = oggiIso()) {
   const esteso = dataEstesa(data).toLowerCase();
-  if (data === oggi) return ['Funerali di oggi', esteso];
+  if (data === oggi) return ['Oggi', esteso];
   if (data === piuGiorni(oggi, 1)) return ['Domani', esteso];
   const [settimana, ...resto] = esteso.split(' ');
   return [maiuscola(settimana), resto.join(' ')];
@@ -94,6 +94,14 @@ export function funeraleIniziato(f, oggi = oggiIso(), minuti = null) {
   if (!f || f.data !== oggi || minuti == null) return false;
   const [h, m] = f.ora.split(':').map(Number);
   return minuti >= h * 60 + m;
+}
+
+/** Nome corto di un giorno per i tasti: "Oggi", "Domani", "Sab 26". */
+export function giornoBreve(data, oggi = oggiIso()) {
+  if (data === oggi) return 'Oggi';
+  if (data === piuGiorni(oggi, 1)) return 'Domani';
+  const [settimana, numero] = dataEstesa(data).split(' ');
+  return `${maiuscola(settimana.toLowerCase()).slice(0, 3)} ${numero}`;
 }
 
 /** "Decesso ieri, 21 dicembre" ("Decesso", non "Deceduto", così va bene per uomini e donne). */

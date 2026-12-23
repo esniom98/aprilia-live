@@ -2,7 +2,7 @@
 import { h, icona } from './dom.js';
 import { lente } from './viste-farmacie.js';
 import { adessoAprilia } from './farmacie.js';
-import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, rigaFunerale, rigaMorte, esequieFinite, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
+import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, giornoBreve, rigaFunerale, rigaMorte, esequieFinite, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { oggiIso, giornoEMese } from './rifiuti.js';
 
 // Una candela accesa: sobria, adatta all'argomento
@@ -52,6 +52,15 @@ function riga(ctx, a, oggi, minuti, tipo) {
     h('span', { class: 'nec-freccia', 'aria-hidden': 'true' }, '›'));
 }
 
+// Tasti per scegliere il giorno dei funerali: "Tutti" e i soli giorni che ne hanno (con uno solo non servono)
+function sceltaGiorno(ctx, gruppi, scelto, oggi) {
+  if (gruppi.length < 2) return null;
+  const tasto = (data, nome, quanti) => h('button', { type: 'button', class: 'nec-giorno-tasto', 'data-fuoco': `giorno-${data ?? 'tutti'}`, 'aria-pressed': String(scelto === data),
+    onclick: () => { ctx.necGiorno = data; ctx.ridisegna(); document.querySelector(`[data-fuoco="giorno-${data ?? 'tutti'}"]`)?.focus({ preventScroll: true }); } }, nome, h('small', {}, ` ${quanti}`));
+  return h('div', { class: 'nec-scelta', role: 'group', 'aria-label': 'Scegli il giorno del funerale' },
+    tasto(null, 'Tutti', gruppi.reduce((n, g) => n + g.annunci.length, 0)), ...gruppi.map((g) => tasto(g.data, giornoBreve(g.data, oggi), g.annunci.length)));
+}
+
 const foglio = (...figli) => h('div', { class: 'nec-foglio' }, ...figli);
 const giorno = (nome, data) => h('h3', { class: 'nec-giorno' }, nome, h('small', {}, ` ${data}`));
 const titolo = (nome, data) => h('h2', { class: 'nec-titolo' }, nome, data && h('small', {}, ` ${data}`));
@@ -88,10 +97,12 @@ export function vistaNecrologi(ctx) {
   const { recenti, funerali, daConfermare, svolti } = elencoPerGiorno(ctx.necrologi, oggi, minuti);
   const GRUPPO = 5; // dei funerali già svolti si mostrano i primi, gli altri dietro "Mostra altri"
   const passati = ctx.necTutti ? svolti : svolti.slice(0, GRUPPO);
+  const giornoScelto = funerali.length > 1 && funerali.some((g) => g.data === ctx.necGiorno) ? ctx.necGiorno : null; // un giorno ormai passato torna a "Tutti"
   return [
     h('p', { class: 'nec-guida' }, "Tocca un nome per leggere l'annuncio."),
     ...(recenti.length ? [titolo(TITOLO_RECENTI), foglio(...recenti.flatMap((g) => [giorno(...giornoDecesso(g.data, oggi)), ...g.annunci.map((a) => riga(ctx, a, oggi, minuti, 'recente'))]))] : []),
-    ...funerali.flatMap((g) => [titolo(...titoloGiorno(g.data, oggi)), foglio(...g.annunci.map((a) => riga(ctx, a, oggi, minuti, 'ora')))]),
+    ...(funerali.length ? [titolo('Prossimi funerali'), ...[sceltaGiorno(ctx, funerali, giornoScelto, oggi)].filter(Boolean)] : []),
+    ...funerali.filter((g) => !giornoScelto || g.data === giornoScelto).flatMap((g) => [foglio(giorno(...titoloGiorno(g.data, oggi)), ...g.annunci.map((a) => riga(ctx, a, oggi, minuti, 'ora')))]),
     ...(daConfermare.length ? [titolo('Funerale da confermare'), foglio(...daConfermare.map((a) => riga(ctx, a, oggi, minuti, 'passato')))] : []),
     ...(svolti.length ? [titolo('Funerali già svolti'), foglio(...passati.map((a) => riga(ctx, a, oggi, minuti, 'passato')),
       svolti.length > passati.length && h('button', { type: 'button', class: 'nec-altri', onclick: () => { ctx.necTutti = true; ctx.ridisegna(); } }, `Mostra altri ${svolti.length - passati.length}`))] : []),

@@ -526,6 +526,14 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nec-giorno { margin: 0; padding: 9px 14px; background: color-mix(in srgb, var(--c-necrologi) 20%, var(--scheda)); font-size: calc(15px * var(--scala-testo)); line-height: 1.25; }
 .nec-giorno small { font-size: .93em; font-weight: 500; color: var(--secondario); }
 .nec-candela { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--c-necrologi) 16%, transparent); color: var(--c-necrologi); }
+.nec-scelta { flex: none; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 1px; }
+.nec-scelta::-webkit-scrollbar { display: none; }
+.nec-giorno-tasto { flex: none; min-height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--scheda); color: var(--testo); font: inherit; font-size: calc(13px * var(--scala-testo)); font-weight: 700; white-space: nowrap; }
+.nec-giorno-tasto small { font-size: 1em; font-weight: 500; color: var(--secondario); }
+.nec-giorno-tasto[aria-pressed="true"], .nec-giorno-tasto[aria-pressed="true"] small { background: var(--accento); color: var(--su-accento); }
+/* con il testo grande i tasti vanno a capo, così nessun giorno resta nascosto */
+:root[data-testo="grande"] .nec-scelta, :root[data-testo="molto-grande"] .nec-scelta { flex-wrap: wrap; }
+:root[data-tasti-grandi] .nec-giorno-tasto { min-height: 44px; }
 .nec-ora { flex: none; align-self: flex-start; min-width: 3.7em; padding: 8px 6px; border-radius: 12px; background: color-mix(in srgb, var(--c-necrologi) 24%, transparent); text-align: center; font-size: calc(18px * var(--scala-testo)); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .nec-ora small { display: block; font-size: .67em; font-weight: 600; }
 .nec-testi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
