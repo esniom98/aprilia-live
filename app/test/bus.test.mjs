@@ -113,7 +113,7 @@ const breve = (v) => v.tratti.map((t) => `${t.linea} ${t.da.id} ${ora(t.parte)} 
 test('viaggio diretto: verso giusto, orari di salita e discesa, niente corse doppie', () => {
   const r = viaggiDel(BUS, '2026-12-21', punto('villa-silvana'), punto('stazione-fs'), 7 * 60);
   assert.equal(breve(r[0]), 'AP4 villa-silvana 07:50 > stazione-fs 08:05');
-  assert.equal(r[0].tratti[0].fermate, 3);
+  assert.deepEqual([r[0].tratti[0].fermate, r[0].tratti[0].prima], [3, 'Via Giacomo Matteotti']);
   assert.equal(r[0].piedi1 + r[0].piedi2, 0);
   const t = viaggiDel(BUS, '2026-12-21', punto('stazione-fs'), punto('villa-silvana'));
   assert.deepEqual(t.filter((v) => v.tratti.length === 1).map((v) => ora(v.tratti[0].parte)), ['08:05'], 'corsa doppia nel GTFS: una sola');
@@ -167,6 +167,7 @@ test('tre reti insieme: comuni fuori Aprilia, modi per arrivare, reti che mancan
   assert.deepEqual(modi[0].viaggio.tratti.map((t) => t.rete), ['urbani', 'cotral']);
   assert.equal(nomeChiaro(o, 'Laurentina (Metro B) (Roma)'), 'Roma, Laurentina (Metro B)');
   assert.equal(nomeChiaro(o, 'Via Cattaneo (Cimitero)'), 'Via Cattaneo (Cimitero)');
+  assert.deepEqual(['Via Toscanini Via Cagliari', 'Via Carano via Retarola', 'Via Toscanini 37', 'Viale Europa', 'Stazione FS', 'Stazione Campoleone'].map((n) => nomeChiaro(o, n)), ['Via Toscanini, angolo Via Cagliari', 'Via Carano, angolo Via Retarola', 'Via Toscanini 37', 'Viale Europa', 'Stazione di Aprilia', 'Stazione di Campoleone']);
   assert.deepEqual(cercaFermate(o, 'stazione').map((f) => f.qui), [true, true, true]);
   assert.equal(cercaFermate(o, 'termini')[0].qui, false, 'a Roma non si conoscono tutte le corse');
   assert.deepEqual(giorniSenzaBus(TUTTO, alle('2026-12-22', '10:00')), ['2026-12-25'], 'il 25 passa Cotral, ma i bus urbani no');
