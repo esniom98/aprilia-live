@@ -236,7 +236,16 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 
 **Consiglio:** A, con la card del menù. Le emergenze si vedono subito senza toccare niente, il resto è ordinato e leggibile anche col testo molto grande, e non servono ricerca o preferiti per una lista di 15 numeri. Dati in un file scritto a mano (`dati/numeri.json`, con data del controllo e fonte per ogni numero), controllato ogni 3 mesi.
 
-### 3.5 Elezioni comunali 2027 (proposta del 23/12, da scegliere)
+### 3.5 Elezioni comunali 2027 (costruita nella 0.15.0, da approvare prima di pubblicare)
+
+**Versione 0.15.0 (23/12, "Si procedi").** Sul ramo di lavoro, non ancora pubblicata. Schermate in `app-prove/elezioni/versione-0.15.0/`.
+- Card speciale in cima al menù (urna animata e frasi che si alternano; ferma con "meno animazioni"), elenco "I candidati sindaco", scheda del candidato, notizie sul voto; barra Home · Candidati · Notizie · Sezioni; anche in "Altro".
+- File: `app/js/elezioni.js`, `app/js/viste-elezioni.js`; dati a mano `dati/elezioni.json`; notizie automatiche `dati/elezioni-notizie.json` (`raccoglitore/src/elezioni.mjs`, passo in `raccogli.yml`); prove in `app/test/elezioni.test.mjs` e `raccoglitore/test/elezioni.test.mjs`.
+- **Possibili nuovi candidati:** finiscono in `segnalazioni` dentro `elezioni-notizie.json`, mai nell'app. Dopo la pubblicazione va attivato un controllo giornaliero che li scrive a Simone in chat; si aggiungono solo dopo il suo sì. Chi ha dato solo una disponibilità sta in `nonCandidati`.
+- **Foto:** iniziali del nome, finché il candidato non autorizza una foto (quella delle bozze è di un giornale).
+- **Da fare:** guida "Come si vota" (solo dopo controllo sulle istruzioni ufficiali del Ministero); programma e data del voto quando escono; dopo il voto `attiva: false`.
+
+#### Proposta e scelte (23/12)
 
 Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 2027, con candidati, partiti, programmi e notizie. **Solo proposta: l'app non cambia finché Simone non sceglie.**
 

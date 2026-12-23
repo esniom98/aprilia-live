@@ -697,3 +697,46 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .bus-tappe { list-style: none; margin: 0; padding: 6px 10px; border-radius: 18px; background: var(--scheda); }
 .bus-tappe li:first-child .bus-filo::before { top: 50%; } .bus-tappe li:last-child .bus-filo::before { bottom: 50%; }
 :root[data-contrasto-alto] :is(.bus-tessera, .bus-riga, .bus-risposta, .bus-chip, .bus-tabella, .bus-fermata, .bus-tappe, .bus-gruppo, .bus-versi button) { box-shadow: inset 0 0 0 1.5px var(--secondario); }
+
+/* ---------- Elezioni (0.15.0): card speciale nel menù, elenco dei candidati, scheda e notizie. Colore --c-elezioni ---------- */
+:root { --c-elezioni: #9DB7F5; } :root[data-tema="chiaro"] { --c-elezioni: #2F4E9E; }
+.spec { flex: none; display: flex; align-items: center; gap: 12px; width: 100%; min-height: max(46px, var(--tocco)); padding: 5px 14px 5px 12px; border: 0; border-radius: 16px; background: var(--c-elezioni); color: var(--sfondo); font: inherit; text-align: left; }
+.spec-ic { position: relative; flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--sfondo); }
+.spec-ic svg { position: absolute; inset: 3px; width: 28px; height: 28px; fill: none; stroke: var(--c-elezioni); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.spec-fessura { position: absolute; left: 0; right: 0; top: 0; height: 17px; overflow: hidden; }
+.spec-voto { position: absolute; left: 12px; top: 6px; width: 10px; height: 12px; border-radius: 2px; background: var(--testo); color: var(--sfondo); font-size: 9px; font-weight: 900; line-height: 10px; text-align: center; animation: spec-cade 3s infinite; }
+@keyframes spec-cade { 0% { transform: translateY(-9px); opacity: 0; } 10% { transform: translateY(-7px); opacity: 1; } 45% { transform: translateY(0); } 60%, 100% { transform: translateY(12px); opacity: 0; } }
+.spec-t { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+.spec-t strong { font-size: calc(17px * var(--scala-testo)); line-height: 1.2; white-space: nowrap; }
+.spec-gira { position: relative; flex: 1 1 10em; height: 1.4em; overflow: hidden; font-size: calc(13.5px * var(--scala-testo)); font-weight: 600; line-height: 1.4; }
+.spec-gira i { position: absolute; inset: 0; font-style: normal; white-space: nowrap; animation: spec-gira 9s infinite both; }
+.spec-gira i:nth-child(1) { animation-delay: -.6s; } .spec-gira i:nth-child(2) { animation-delay: 2.4s; } .spec-gira i:nth-child(3) { animation-delay: 5.4s; }
+@keyframes spec-gira { 0% { transform: translateY(105%); } 6%, 31% { transform: translateY(0); } 37%, 100% { transform: translateY(-105%); } }
+.spec-v { font-size: 26px; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .spec-voto, .spec-gira i { animation: none; } .spec-gira i ~ i { display: none; } }
+.con-spec { gap: 5px !important; } .con-spec .menu-coppia { gap: 5px; } .con-spec .menu-scheda { padding-top: 5px; padding-bottom: 5px; gap: 3px; } .con-spec .menu-scheda-main { gap: 3px; min-height: 0; } .con-spec .menu-corpo-rifiuti { gap: 4px; }
+
+.el-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-elezioni); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+.el-pagina { margin: 4px 0 0; font-size: calc(22px * var(--scala-testo)); }
+.el-candidato { flex: none; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 8px 14px; border: 0; border-radius: 18px; background: var(--scheda); color: var(--testo); font: inherit; text-align: left; }
+.el-candidato > span:nth-child(2) { flex: 1; min-width: 0; } .el-candidato strong { display: block; font-size: calc(18px * var(--scala-testo)); line-height: 1.2; } .el-candidato small { color: var(--c-elezioni); font-weight: 700; font-size: calc(14px * var(--scala-testo)); }
+.el-volto { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 3px solid var(--c-elezioni); background: color-mix(in srgb, var(--c-elezioni) 20%, transparent); font-weight: 800; font-size: 18px; }
+.el-chi { position: sticky; top: 0; z-index: 3; flex: none; display: flex; align-items: center; gap: 14px; padding: 8px 0; background: var(--sfondo); }
+.el-chi .el-volto { width: 64px; height: 64px; font-size: 22px; } .el-chi h2 { margin: 0; font-size: calc(22px * var(--scala-testo)); line-height: 1.15; } .el-chi div span { color: var(--c-elezioni); font-weight: 700; font-size: calc(14px * var(--scala-testo)); }
+.el-partiti { flex: none; margin: 0; color: var(--secondario); font-size: calc(14px * var(--scala-testo)); line-height: 1.45; } .el-partiti b { color: var(--testo); font-weight: 600; }
+.el-tit { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin: 4px 0 0; font-size: calc(18px * var(--scala-testo)); }
+.el-stato { padding: 4px 10px; border: 1px solid var(--c-elezioni); border-radius: 999px; background: none; color: var(--c-elezioni); font: inherit; font-weight: 700; font-size: calc(12.5px * var(--scala-testo)); }
+.el-stato.vuoto { border: 1px dashed var(--secondario); color: var(--secondario); }
+.el-pista { flex: none; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; scroll-padding: 0 16px; } .el-pista::-webkit-scrollbar { display: none; }
+.el-carta { flex: 0 0 86%; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 190px; padding: 14px 16px 6px; border-radius: 20px; background: var(--scheda); } .el-carta:only-child { flex-basis: 100%; }
+.el-tema { align-self: flex-start; display: flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c-elezioni) 20%, transparent); font-weight: 800; font-size: calc(14px * var(--scala-testo)); } .el-tema svg { width: 19px; height: 19px; fill: none; stroke: var(--c-elezioni); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.el-carta blockquote { margin: 0; font-size: calc(17px * var(--scala-testo)); line-height: 1.38; font-weight: 600; }
+.el-fonte, .el-tutte, .el-nota { min-height: 40px; padding: 0; border: 0; background: none; color: var(--c-elezioni); font: inherit; font-weight: 700; font-size: calc(13px * var(--scala-testo)); text-align: left; }
+.el-nota { flex: none; color: var(--secondario); font-weight: 600; }
+.el-pallini { flex: none; display: flex; justify-content: center; gap: 7px; } .el-pallini i { width: 8px; height: 8px; border-radius: 4px; background: var(--secondario); opacity: .45; } .el-pallini i.si { width: 20px; background: var(--c-elezioni); opacity: 1; }
+.el-lista { flex: none; display: flex; flex-direction: column; padding: 4px 14px; border-radius: 18px; background: var(--scheda); }
+.el-news { display: flex; align-items: center; gap: 10px; padding: 10px 0; border: 0; background: none; color: var(--testo); font: inherit; text-align: left; } .el-news + .el-news { border-top: 1px solid var(--linea); }
+.el-news > span:first-child { flex: 1; min-width: 0; } .el-news strong { display: block; font-size: calc(15px * var(--scala-testo)); line-height: 1.3; } .el-news small { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); }
+.el-vuoto { margin: 8px 0; color: var(--secondario); }
+.el-pillola { align-self: flex-start; flex: none; }
+:root[data-contrasto-alto] :is(.el-candidato, .el-carta, .el-lista) { box-shadow: inset 0 0 0 1.5px var(--secondario); }

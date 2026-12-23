@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.14.0';
+export const VERSIONE_APP = '0.15.0';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -43,6 +43,16 @@ export const URL_BUS = [
   './dati/bus.json'
 ];
 
+// Elezioni comunali: candidati scritti a mano (dati/elezioni.json) e notizie raccolte dal raccoglitore (dati/elezioni-notizie.json).
+export const URL_ELEZIONI = [
+  'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/elezioni.json',
+  './dati/elezioni.json'
+];
+export const URL_ELEZIONI_NOTIZIE = [
+  'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/elezioni-notizie.json',
+  './dati/elezioni-notizie.json'
+];
+
 // Farmacia di turno di oggi (dati/turno.json, lo scrive il raccoglitore): prima GitHub, poi la copia pubblicata con l'app.
 export const URL_TURNO = [
   'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/turno.json',
@@ -65,4 +75,4 @@ export const INDIRIZZO_APP = 'https://esniom98.github.io/aprilia-live/';
 export const MINUTI_RICONTROLLO = 5;
 
 // File dell'app: servono per l'aggiornamento (si riscaricano tutti, saltando la memoria del telefono).
-export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/bus.js', 'js/viaggio.js', 'js/viste-bus.js', 'js/barra.js', 'js/viste-barra.js', 'js/config.js'];
+export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/bus.js', 'js/viaggio.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/config.js'];

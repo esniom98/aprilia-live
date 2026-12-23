@@ -9,6 +9,8 @@ import { BIDONE, tessera } from './viste-rifiuti.js';
 import { tempoFa } from './logica.js';
 import { CANDELA } from './viste-necrologi.js';
 import { CORNETTA } from './viste-numeri.js';
+import { URNA } from './viste-elezioni.js';
+import { elezioniVisibili, frasiCard } from './elezioni.js';
 import { AUTOBUS, riassuntoBus, sigla } from './viste-bus.js';
 import { tra, ora } from './bus.js';
 import { necrologiValidi, riassuntoNecrologi } from './necrologi.js';
@@ -202,6 +204,16 @@ export function schedeMenu(ctx, quando = new Date()) {
   return [notizie, meteo, farmacie, rifiuti, bus, necrologi, numeri];
 }
 
+// Card speciale delle elezioni, in cima finché la sezione è accesa: la scheda entra nell'urna e le frasi si alternano.
+// Con "meno animazioni" sta ferma (stile.css). Niente foto: nessun candidato in evidenza.
+function cardElezioni(ctx) {
+  const frasi = frasiCard(ctx.elezioni);
+  return h('button', { type: 'button', class: 'spec', 'data-vista': 'elezioni', 'aria-label': `Elezioni 2027. ${frasi[0]}. ${frasi[2]}`, onclick: () => ctx.vai('elezioni') },
+    h('span', { class: 'spec-ic', 'aria-hidden': 'true' }, h('span', { class: 'spec-fessura' }, h('span', { class: 'spec-voto' }, '✓')), icona('M4 12h16v9H4zM8 16.5h8')),
+    h('span', { class: 'spec-t', 'aria-hidden': 'true' }, h('strong', {}, 'Elezioni 2027'), h('span', { class: 'spec-gira' }, ...frasi.map((f) => h('i', {}, f)))),
+    h('span', { class: 'spec-v', 'aria-hidden': 'true' }, '›'));
+}
+
 export function vistaMenu(ctx) {
   ctx.testaFarmacie([h('span', { class: 'menu-data' }, dataDiOggi(new Date()))]);
   const testa = (s) => h('span', { class: 'menu-testa', 'aria-hidden': 'true' }, simbolo(s.id, s.simbolo), h('b', {}, s.nome), h('span', { class: 'rif-vai' }, '›'));
@@ -214,5 +226,6 @@ export function vistaMenu(ctx) {
     s.azioni.length > 0 && h('div', { class: 'menu-azioni' }, ...s.azioni));
   const tutte = schedeMenu(ctx).map(scheda);
   // Necrologi e Numeri utili stanno affiancati nell'ultima riga: il menù entra intero nello schermo del telefono
-  return [h('div', { class: 'menu-schede' }, ...tutte.slice(0, -2), h('div', { class: 'menu-coppia' }, ...tutte.slice(-2)))];
+  const elezioni = elezioniVisibili(ctx.elezioni);
+  return [h('div', { class: `menu-schede${elezioni ? ' con-spec' : ''}` }, elezioni && cardElezioni(ctx), ...tutte.slice(0, -2), h('div', { class: 'menu-coppia' }, ...tutte.slice(-2)))];
 }
