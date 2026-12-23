@@ -9,7 +9,7 @@ import { lente } from './viste-farmacie.js';
 import { tempoFa } from './logica.js';
 import { adessoAprilia } from './farmacie.js';
 import { oggiIso, piuGiorni } from './rifiuti.js';
-import { orarioDel, fermata, tra, ora, distanza, avvisiBus, metri, cercaPosti, cercaFermate, nomeChiaro, metaDi, comuniDi, GRUPPI_METE, METE, SITO_ASTRAL } from './bus.js';
+import { orarioDel, fermata, tra, ora, distanza, avvisiBus, metri, cercaPosti, cercaFermate, nomeChiaro, metaDi, comuniDi, metaNota, GRUPPI_METE, METE, SITO_ASTRAL } from './bus.js';
 import { cercaViaggi, viaggiDel, modiPerArrivare, giorniSenzaBus, fermataPiuVicina, fermateVicine, passaggiDa, stessoPosto, minutiAPiedi } from './viaggio.js';
 import { miniMappa } from './mappa.js';
 
@@ -17,6 +17,7 @@ import { miniMappa } from './mappa.js';
 export const AUTOBUS = 'M6 3h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 11h16M4 6.5h16M7.5 14.5h.01M16.5 14.5h.01M7 18v2.5M17 18v2.5';
 const SIMBOLI = {
   salute: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
+  medico: 'M6 3v5a4 4 0 0 0 8 0V3M10 12v3a5 5 0 0 0 9 3M19 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   treno: 'M7 3h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM5 10h14M9 13.5h.01M15 13.5h.01M8 21l2-4M16 21l-2-4',
   centro: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
   comune: 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',
@@ -33,7 +34,7 @@ const PARTI_DEL_GIORNO = [['Mattina', 0, 720], ['Pomeriggio', 720, 1080], ['Sera
 const VICINO = 15; // minuti: sotto questa distanza si consiglia di andare a piedi
 
 /** Lo stato della pagina (si azzera uscendo dai Trasporti). passo: 'dove' (si sceglie l'arrivo) | 'da' (la partenza) | 'cerco' | 'risposta' | 'passi' | 'orari' | 'guida' (guida = { v, giorno, da, a, k }). */
-export const statoBus = () => ({ passo: 'dove', a: null, da: null, cerca: '', tuttiPosti: false, posizione: null, gps: null, giorno: null, corsa: null, guida: null, comune: null, fermata: null, tuttoIlGiorno: false });
+export const statoBus = () => ({ passo: 'dove', a: null, da: null, cerca: '', tuttiPosti: false, posizione: null, gps: null, trovata: null, giorno: null, corsa: null, guida: null, comune: null, fermata: null, tuttoIlGiorno: false });
 
 const inCima = () => { document.getElementById('contenuto').scrollTop = 0; };
 const cambia = (ctx, parziale) => { Object.assign(ctx.busStato, parziale); ctx.ridisegna(); };
@@ -93,7 +94,7 @@ function avvisi(ctx, quando) {
 function luogo(ctx, o, id) {
   if (id === 'qui') return ctx.busStato.posizione && { id, nome: 'Dove sono ora', punti: [ctx.busStato.posizione] };
   const m = metaDi(o, id);
-  return m && { id, nome: m.nome, arrivi: m.arrivi, punti: m.fermate.map((f) => fermata(o, f)).filter(Boolean) };
+  return m && { id, nome: m.nome, arrivi: m.arrivi, punti: m.punto ? [{ lat: m.punto[0], lon: m.punto[1], raggio: m.raggio }] : m.fermate.map((f) => fermata(o, f)).filter(Boolean) };
 }
 const chiaveLuogo = (l) => `${l.id}:${l.punti.map((p) => `${p.lat},${p.lon}`).join(';')}`;
 
@@ -103,11 +104,12 @@ function sceltaPosto(ctx, o, { etichetta, invito, senza, scegli }) {
   const lista = h('div', { class: 'bus-lista' });
   const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca', onclick: () => { S.cerca = ''; testo.value = ''; mostra(); testo.focus(); } }, '✕');
   const testo = h('input', { type: 'search', placeholder: 'Scrivi, o tocca qui sotto', autocomplete: 'off', value: S.cerca, oninput: (e) => { S.cerca = e.target.value; mostra(); } });
-  const ci = METE.filter((m) => m.id !== senza && m.fermate.some((f) => fermata(o, f)));
-  const grandi = ci.filter((m) => m.gruppo === 'principali').slice(0, 4);
+  const ci = METE.filter((m) => m.id !== senza && metaNota(o, m));
+  const grandi = ci.filter((m) => m.gruppo === 'principali');
   const comuni = comuniDi(o).filter((c) => c.id !== senza);
+  const vicini = comuni.slice(0, Math.max(2, 8 - grandi.length)); // otto tasti in tutto
   const voci = (posti) => h('div', { class: 'bus-gruppo' }, ...posti.map((p) => riga({ nome: p.nome, fuoco: `posto-${p.id}`, azione: () => scegli(p.id) })));
-  const tessera = (p) => h('button', { type: 'button', class: 'bus-tessera', 'data-fuoco': `posto-${p.id}`, onclick: () => scegli(p.id) }, icona(SIMBOLI[p.simbolo ?? 'citta']), h('b', {}, p.nome));
+  const tessera = (p) => h('button', { type: 'button', class: 'bus-tessera', 'data-fuoco': `posto-${p.id}`, onclick: () => scegli(p.id) }, icona(SIMBOLI[p.simbolo ?? 'citta']), h('b', {}, p.breve ?? p.nome));
   const mostra = () => {
     x.hidden = !S.cerca;
     const q = S.cerca.trim();
@@ -116,9 +118,9 @@ function sceltaPosto(ctx, o, { etichetta, invito, senza, scegli }) {
       return lista.replaceChildren(trovati.length ? voci(trovati) : h('p', { class: 'vuoto' }, `Non trovo "${q}" tra i posti dove si fermano bus e treni. Prova con una via vicina.`));
     }
     const gruppi = GRUPPI_METE.map((g) => [g.nome, ci.filter((m) => m.gruppo === g.id && !grandi.includes(m))]);
-    lista.replaceChildren(h('p', { class: 'bus-verso' }, invito), h('div', { class: 'bus-griglia' }, ...[...grandi, ...comuni.slice(0, 2)].map(tessera)),
+    lista.replaceChildren(h('p', { class: 'bus-verso' }, invito), h('div', { class: 'bus-griglia' }, ...[...grandi, ...vicini].map(tessera)),
       ...(S.tuttiPosti
-        ? [...gruppi, ['Altri paesi e città', comuni.slice(2).sort((x1, y1) => x1.nome.localeCompare(y1.nome))]].flatMap(([nome, posti]) => (posti.length ? [sezione(nome), voci(posti)] : []))
+        ? [...gruppi, ['Altri paesi e città', comuni.slice(vicini.length).sort((x1, y1) => x1.nome.localeCompare(y1.nome))]].flatMap(([nome, posti]) => (posti.length ? [sezione(nome), voci(posti)] : []))
         : [secondario('Altri posti', () => { S.tuttiPosti = true; mostra(); })]));
   };
   mostra();
@@ -130,12 +132,15 @@ function sceltaPosto(ctx, o, { etichetta, invito, senza, scegli }) {
 /** Chiede la posizione una volta e poi fa quello che serve; se non si può, S.gps spiega perché. */
 function trovaPosizione(ctx, poi) {
   const S = ctx.busStato;
+  S.trovata = poi;
+  if (S.gps === 'cerco') return; // la si sta già cercando: cambia solo cosa fare dopo
   S.gps = 'cerco';
-  const errore = (testo) => { if (ctx.busStato !== S || S.gps !== 'cerco') return; S.gps = testo; if (S.passo === 'cerco') S.passo = 'da'; if (ctx.vista === 'bus') ctx.ridisegna(); };
-  if (!navigator.geolocation) return errore('Questo telefono non dà la posizione all\'app. Scrivi la via o tocca un posto.');
+  // senza posizione si sceglie a mano da dove si parte
+  const errore = (testo) => { if (ctx.busStato !== S || S.gps !== 'cerco') return; S.gps = testo; if (S.passo === 'cerco' || (S.passo === 'dove' && !S.a && !S.da && !S.cerca)) S.passo = 'da'; if (ctx.vista === 'bus') ctx.ridisegna(); };
+  if (!navigator.geolocation) { setTimeout(() => errore('Questo telefono non dà la posizione all\'app: scegli tu da dove parti.')); return; }
   navigator.geolocation.getCurrentPosition(
-    (p) => { if (ctx.busStato !== S || S.gps !== 'cerco') return; Object.assign(S, { gps: null, posizione: { lat: p.coords.latitude, lon: p.coords.longitude } }); poi(); },
-    (e) => errore(e.code === 1 ? 'L\'app non ha il permesso di usare la posizione. Scrivi la via o tocca un posto.' : 'Non riesco a trovare la posizione. Riprova, oppure scrivi la via.'),
+    (p) => { if (ctx.busStato !== S || S.gps !== 'cerco') return; Object.assign(S, { gps: null, posizione: { lat: p.coords.latitude, lon: p.coords.longitude } }); S.trovata(); },
+    (e) => errore(e.code === 1 ? 'L\'app non può usare la posizione: scegli tu da dove parti.' : 'Non riesco a trovare la posizione: scegli tu da dove parti, o riprova.'),
     { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
 }
 
@@ -157,20 +162,38 @@ function ultimoViaggio(ctx, o, quando) {
   return { ...u, da, a, prossimo: r.viaggi[0] ?? null, r };
 }
 
+/** La mappa in cima: dove si è e le fermate vicine; senza posizione, i posti principali. Una fermata vicina toccata è la partenza; un posto toccato riempie la casella accesa. */
+function mappaInizio(ctx, o, quando, parti, scegli) {
+  const S = ctx.busStato, vicine = S.posizione ? fermateVicine(o, oggiIso(quando), S.posizione, 8) : [];
+  if (vicine.length && vicine[0].metri < 3000) {
+    const io = { ...S.posizione, tipo: 'io' }, segno = (f, nome) => ({ lat: f.lat, lon: f.lon, nome, azione: () => parti(`fermata:${f.id}`) });
+    const piccola = [io, ...vicine.slice(0, 3).map((f) => segno(f, f.metri < 40 ? 'Fermata, qui' : `Fermata, ${minutiAPiedi(f.metri)} min`))];
+    return miniMappa({ punti: piccola, altezza: 190, voce: 'Apri la mappa grande con le fermate vicine', grande: { punti: [io, ...vicine.map((f) => segno(f, nomeChiaro(o, f.nome)))] } });
+  }
+  const segni = METE.filter((m) => m.gruppo === 'principali' && ![S.da, S.a].includes(m.id) && metaNota(o, m)).map((m) => { const { lat, lon } = luogo(ctx, o, m.id).punti[0]; return { id: m.id, lat, lon, nome: m.breve ?? m.nome, azione: () => scegli(m.id) }; });
+  return miniMappa({ punti: segni.filter((x) => ['stazione', 'centro', 'cimitero'].includes(x.id)), altezza: 190, voce: 'Apri la mappa grande', grande: { punti: segni } });
+}
+
 /** La prima pagina, e quella di "Cambia": partenza e arrivo in alto, quello da scegliere è acceso e sotto ci sono i posti da toccare. */
 function scelta(ctx, o, quando, quale) {
   const S = ctx.busStato, da = S.da && luogo(ctx, o, S.da), a = S.a && luogo(ctx, o, S.a);
   const arrivo = quale === 'a', u = arrivo && !S.da ? ultimoViaggio(ctx, o, quando) : null;
+  // chi guarda la prima pagina vuole vedersi sulla mappa: la posizione si chiede subito, una volta
+  if (!S.posizione && S.gps === null) trovaPosizione(ctx, () => { if (ctx.vista === 'bus' && ctx.busStato === S && document.activeElement?.tagName !== 'INPUT') ctx.ridisegna(); });
+  const parti = (id) => { if (a) mostraRisposta(ctx, id, S.a); else vaiA(ctx, { da: id, passo: 'dove' }); };
+  // se la partenza è già scelta resta quella; altrimenti si parte da dove si è
+  const vado = (id) => { S.a = id; if (S.da && S.da !== 'qui') mostraRisposta(ctx, S.da, id); else parteDaQui(ctx); };
   const { campo, lista } = sceltaPosto(ctx, o, arrivo
-    // se la partenza è già scelta resta quella; altrimenti si parte da dove si è
-    ? { etichetta: 'Vado a', invito: 'Tocca dove vuoi andare:', senza: S.da, scegli: (id) => { S.a = id; if (S.da && S.da !== 'qui') mostraRisposta(ctx, S.da, id); else parteDaQui(ctx); } }
-    : { etichetta: 'Parto da', invito: 'Oppure tocca da dove parti:', senza: S.a, scegli: (id) => { if (a) mostraRisposta(ctx, id, S.a); else vaiA(ctx, { da: id, passo: 'dove', gps: null }); } });
+    ? { etichetta: 'Vado a', invito: 'Tocca dove vuoi andare:', senza: S.da, scegli: vado }
+    : { etichetta: 'Parto da', invito: 'Tocca da dove parti:', senza: S.a, scegli: parti });
+  const qui = S.posizione ? 'Dove sono ora' : S.gps === 'cerco' ? 'Cerco dove sei…' : null;
   return [
     da && a && indietro('Torna al viaggio', () => vaiA(ctx, { passo: 'risposta', gps: null })),
     titolo('Come ci arrivo?'),
-    !arrivo && S.gps && S.gps !== 'cerco' && h('p', { class: 'bus-avviso', role: 'alert' }, S.gps),
-    h('div', { class: 'bus-campi scelta' }, arrivo ? campoFisso(ctx, 'Parto da', da?.nome ?? 'Dove sono ora', 'da') : campo, arrivo ? campo : campoFisso(ctx, 'Vado a', a?.nome, 'dove')),
-    !arrivo && riga({ simbolo: SIMBOLI.qui, forte: true, fuoco: 'qui', nome: 'Da dove sono ora', sotto: 'Uso la posizione del telefono', azione: () => { if (!a) return vaiA(ctx, { da: null, passo: 'dove', gps: null }); S.posizione = null; parteDaQui(ctx); } }),
+    S.gps && S.gps !== 'cerco' && !da && h('p', { class: 'bus-avviso', role: 'alert' }, S.gps),
+    mappaInizio(ctx, o, quando, parti, arrivo ? vado : parti),
+    h('div', { class: 'bus-campi scelta' }, arrivo ? campoFisso(ctx, 'Parto da', da?.nome ?? qui, 'da') : campo, arrivo ? campo : campoFisso(ctx, 'Vado a', a?.nome, 'dove')),
+    !arrivo && riga({ simbolo: SIMBOLI.qui, forte: true, fuoco: 'qui', nome: S.posizione ? 'Da dove sono ora' : 'Usa la mia posizione', sotto: S.posizione ? null : 'Se il telefono lo chiede, tocca "Consenti"', azione: () => { if (!a) return vaiA(ctx, { da: null, passo: 'dove', gps: null }); S.posizione = null; S.gps = null; parteDaQui(ctx); } }),
     lista,
     u && riga({ simbolo: AUTOBUS, fuoco: 'ultimo', nome: 'Rifai l\'ultimo viaggio', sotto: `Da ${u.da.nome} a ${u.a.nome}`, azione: () => mostraRisposta(ctx, u.da.id, u.a.id) }),
     ...avvisi(ctx, quando)
@@ -194,8 +217,11 @@ function mostraRisposta(ctx, idDa, idA) {
   inCima();
 }
 
-const campoFisso = (ctx, etichetta, nome, passo) => h('button', { type: 'button', class: 'bus-campo', 'data-fuoco': `cambia-${passo}`, 'aria-label': nome ? `${etichetta}: ${nome}. Cambia` : 'Scegli dove andare', onclick: () => vaiA(ctx, { passo }) },
-  h('span', {}, h('small', {}, etichetta), h('b', {}, nome ?? 'Scegli dove andare')), nome && h('em', {}, 'Cambia'));
+const campoFisso = (ctx, etichetta, nome, passo) => {
+  const scegli = passo === 'da' ? 'Scegli da dove parti' : 'Scegli dove andare';
+  return h('button', { type: 'button', class: 'bus-campo', 'data-fuoco': `cambia-${passo}`, 'aria-label': nome ? `${etichetta}: ${nome}. Cambia` : scegli, onclick: () => vaiA(ctx, { passo }) },
+  h('span', {}, h('small', {}, etichetta), h('b', {}, nome ?? scegli)), nome && h('em', {}, 'Cambia'));
+};
 
 /** Partenza e arrivo, sempre in alto: "Cambia" su ognuno e "Inverti" per il viaggio di ritorno. */
 function tragitto(ctx, da, a) {
@@ -241,7 +267,7 @@ function passiDa(o, a, v) {
   return passi;
 }
 
-const presso = (nome) => (/^Stazione /.test(nome) ? 'alla ' : /^(Via|Viale|Piazza|Largo|Corso) /.test(nome) ? 'in ' : 'a ');
+const presso = (nome) => (/^Stazione /.test(nome) ? 'alla ' : /^(Via|Viale|Piazza|Largo|Corso) /.test(nome) ? 'in ' : /^A/.test(nome) ? 'ad ' : 'a ');
 /** Il viaggio in una frase: cosa prendere, a che ora, dove si sale e dove si scende. */
 const inBreve = (o, v) => h('p', { class: 'bus-breve' }, ...v.tratti.flatMap((t, k) => {
   const sale = nomeChiaro(o, t.da.nome), scende = nomeChiaro(o, t.a.nome);
@@ -324,7 +350,7 @@ function risposta(ctx, o, quando) {
   if (!viaggi.length) {
     if (piedi > VICINO) {
       const lontana = S.da === 'qui' ? fermataPiuVicina(o, da.punti) : 0;
-      pezzi.push(h('p', { class: 'vuoto' }, lontana > 1500 ? `Qui vicino non ci sono fermate: la più vicina è a ${distanza(lontana)}. Scegli un altro punto di partenza.` : 'Non trovo un viaggio nei prossimi giorni, nemmeno con un cambio.'));
+      pezzi.push(h('p', { class: 'vuoto' }, lontana > 1500 ? `Qui vicino non ci sono fermate: la più vicina è a ${distanza(lontana)}. Scegli un altro punto di partenza.` : `Non trovo un bus o un treno comodo nei prossimi giorni.${piedi <= 45 ? ` A piedi ci vogliono circa ${minuti(piedi)}.` : ''}`));
     }
     return pezzi;
   }

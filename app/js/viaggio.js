@@ -24,7 +24,8 @@ function vicine(o, punti, max, maxTreno = max) {
   o.fermate.forEach(([, , lat, lon], i) => { const d = Math.min(...punti.map((p) => metri(p, { lat, lon }))); if (d <= (o.reti?.[i] === 'treni' ? maxTreno : max)) r.set(i, d); });
   return r;
 }
-const raggio = (o, punti) => { const d = fermataPiuVicina(o, punti); return d <= A_PIEDI ? A_PIEDI : Math.min(A_PIEDI_MAX, d + 50); };
+// un punto può chiedere un raggio più largo (raggio, in metri): i posti dove le fermate vicine hanno poche corse
+const raggio = (o, punti) => { const d = fermataPiuVicina(o, punti); return Math.max(d <= A_PIEDI ? A_PIEDI : Math.min(A_PIEDI_MAX, d + 50), ...punti.map((p) => p.raggio ?? 0)); };
 
 /**
  * I modi sensati di andare da un posto a un altro in una data, in ordine di partenza.

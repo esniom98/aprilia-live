@@ -196,12 +196,12 @@ test('giorni senza bus: feste vicine', () => {
   assert.deepEqual(giorniSenzaBus(BUS, alle('2026-12-26', '10:00')), []);
 });
 
-test('dati veri: tra gli 8 posti più cercati c\'è quasi sempre un viaggio', () => {
+test('dati veri: tra i posti più cercati c\'è quasi sempre un viaggio', () => {
   const b = unisciReti({ urbani: VERI.bus });
   const o = VERI.bus.orari.at(-1);
   const data = Object.keys(o.giorni).find((g) => o.giorni[g].includes('10') || o.giorni[g].includes('11'));
   if (!data) return; // nessun giorno feriale normale nell'orario di oggi
-  const posti = METE.filter((m) => m.gruppo === 'principali').map((m) => ({ id: m.id, punti: m.fermate.map((f) => o.fermate.find((x) => x[0] === f)).filter(Boolean).map((f) => ({ lat: f[2], lon: f[3] })) })).filter((p) => p.punti.length);
+  const posti = METE.filter((m) => m.gruppo === 'principali').map((m) => ({ id: m.id, punti: m.punto ? [{ lat: m.punto[0], lon: m.punto[1], raggio: m.raggio }] : m.fermate.map((f) => o.fermate.find((x) => x[0] === f)).filter(Boolean).map((f) => ({ lat: f[2], lon: f[3] })) })).filter((p) => p.punti.length);
   const coppie = posti.flatMap((da) => posti.filter((a) => a !== da).map((a) => [da, a]));
   const senza = coppie.filter(([da, a]) => !viaggiDel(b, data, da.punti, a.punti).length);
   assert.ok(senza.length <= coppie.length * 0.1, senza.map(([da, a]) => `${da.id} > ${a.id}`).join(', ')); // un orario nuovo può togliere qualche viaggio: non deve fermare la pubblicazione
