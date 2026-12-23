@@ -10,7 +10,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | Cartella | Contenuto |
 |---|---|
 | `raccoglitore/` | Programma che legge i siti ogni 15 minuti, toglie i doppioni, assegna categorie e punteggio, sceglie la Top (`strumenti/`: controlli a mano) |
-| `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`, `rifiuti.json`, `necrologi.json`, `bus.json`: orari delle linee AP dal GTFS di Astral, `numeri.json`: scritto a mano con fonte e data di ogni numero) e impostazioni modificabili (`config/`) |
+| `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`, `rifiuti.json`, `necrologi.json`, `bus.json`: orari delle linee AP dal GTFS di Astral, `numeri.json`: scritto a mano con fonte e data di ogni numero, `elezioni.json`: candidati scritti a mano, `elezioni-notizie.json`: notizie sul voto) e impostazioni modificabili (`config/`) |
 | `docs/` | Documenti del progetto |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
