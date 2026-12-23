@@ -125,9 +125,12 @@ export const distanza = (m) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(
 
 // ---------- dove vuoi andare ----------
 
-/** I gruppi di mete, nell'ordine in cui si mostrano (i primi quattro posti a tasti grandi, gli altri a elenco). */
+/** I gruppi di mete, nell'ordine in cui si mostrano (i principali a tasti grandi, gli altri a elenco). */
 export const GRUPPI_METE = [
   { id: 'principali', nome: 'I posti più cercati' },
+  { id: 'salute', nome: 'Salute' },
+  { id: 'servizi', nome: 'Uffici, spesa e tempo libero' },
+  { id: 'treni', nome: 'Altre stazioni' },
   { id: 'scuole', nome: 'Scuole' },
   { id: 'zone', nome: 'Quartieri e vie' },
   { id: 'frazioni', nome: 'Frazioni e campagna' },
@@ -137,15 +140,27 @@ export const GRUPPI_METE = [
 
 /** I posti tra cui scegliere: ognuno vale per una o più fermate (id di dati/bus.json, cotral.json e treni.json). Si mostrano solo quelli che l'orario del giorno conosce. */
 export const METE = [
-  // I posti più cercati
-  { gruppo: 'principali', id: 'stazione', nome: 'Stazione di Aprilia', simbolo: 'treno', fermate: ['stazione-fs', 'cotral-stazione-fs', 'treno-aprilia'] },
-  { gruppo: 'principali', id: 'centro', nome: 'Centro (Piazza Roma)', simbolo: 'centro', fermate: ['piazza-roma'] },
-  { gruppo: 'principali', id: 'comune', nome: 'Uffici comunali', simbolo: 'comune', fermate: ['piazza-mostardas-uffici-comunali'] },
-  { gruppo: 'principali', id: 'cimitero', nome: 'Cimitero', simbolo: 'cimitero', fermate: ['via-cattaneo-cimitero'] },
-  { gruppo: 'principali', id: 'villa-silvana', nome: 'Casa di cura Villa Silvana', simbolo: 'salute', fermate: ['casa-di-cura-villa-silvana'] },
-  { gruppo: 'principali', id: 'campoleone', nome: 'Stazione di Campoleone', simbolo: 'treno', fermate: ['stazione-fs-campoleone', 'treno-campoleone'] },
-  { gruppo: 'principali', id: 'campo-di-carne', nome: 'Campo di Carne', simbolo: 'casa', fermate: ['campo-di-carne-fs', 'treno-campo-di-carne'] },
-  { gruppo: 'principali', id: 'tor-san-lorenzo', nome: 'Tor San Lorenzo', simbolo: 'mare', fermate: ['tor-san-lorenzo-ardea', 'lungomare-tor-san-lorenzo'] },
+  // I posti più cercati: sono i tasti grandi della prima pagina
+  { gruppo: 'principali', id: 'stazione', nome: 'Stazione di Aprilia', breve: 'Stazione', simbolo: 'treno', fermate: ['stazione-fs', 'cotral-stazione-fs', 'treno-aprilia'] },
+  { gruppo: 'principali', id: 'centro', nome: 'Centro e Municipio (Piazza Roma)', breve: 'Centro', simbolo: 'centro', fermate: ['piazza-roma'] },
+  { gruppo: 'principali', id: 'ospedale', nome: 'Ospedale Città di Aprilia', breve: 'Ospedale', simbolo: 'salute', punto: [41.5876, 12.6485], fermate: ['via-de-gasperi', 'piazza-repubblica'] },
+  { gruppo: 'principali', id: 'poliambulatorio', nome: 'Poliambulatorio ASL e guardia medica (Via Giustiniano)', breve: 'ASL e guardia medica', simbolo: 'medico', fermate: ['via-aldo-moro'] },
+  { gruppo: 'principali', id: 'comune', nome: 'Uffici comunali (Piazza dei Bersaglieri)', breve: 'Uffici comunali', simbolo: 'comune', punto: [41.5888, 12.6513], fermate: ['via-de-gasperi', 'cotral-via-de-gasperi'] },
+  { gruppo: 'principali', id: 'cimitero', nome: 'Cimitero', simbolo: 'cimitero', fermate: ['via-cattaneo-cimitero', 'cotral-via-cattaneo-cimitero'] },
+  // Salute
+  { gruppo: 'salute', id: 'villa-silvana', nome: 'Casa di cura Villa Silvana', fermate: ['casa-di-cura-villa-silvana'] },
+  { gruppo: 'salute', id: 'ospedale-castelli', nome: 'Ospedale dei Castelli (Ariccia)', fermate: ['cotral-ospedale-dei-castelli-ariccia'] },
+  { gruppo: 'salute', id: 'ospedale-latina', nome: 'Ospedale di Latina (Santa Maria Goretti)', fermate: ['cotral-viale-marconi-ospedale-latina', 'cotral-viale-marconi-ospedale-ist-marconi-latina'] },
+  { gruppo: 'salute', id: 'ospedale-anzio', nome: 'Ospedale di Anzio', fermate: ['cotral-ospedale-anzio'] },
+  // Uffici, spesa e tempo libero
+  { gruppo: 'servizi', id: 'posta', nome: 'Ufficio postale del centro', punto: [41.5946, 12.6492], fermate: ['piazza-roma'] },
+  { gruppo: 'servizi', id: 'mercato', nome: 'Mercato del sabato (Via La Malfa)', fermate: ['piazza-mostardas-uffici-comunali'] },
+  { gruppo: 'servizi', id: 'aprilia2', nome: 'Centro commerciale Aprilia2', punto: [41.5935, 12.6283], raggio: 1300, fermate: ['via-della-valletta-3', 'stazione-fs'] },
+  { gruppo: 'servizi', id: 'aprilia1', nome: 'Parco commerciale Aprilia1', punto: [41.5819, 12.6515], raggio: 900, fermate: ['via-p-mascagni-via-mozart'] },
+  { gruppo: 'servizi', id: 'piscina', nome: 'Piscina comunale', fermate: ['piazza-mostardas-uffici-comunali'] },
+  // Altre stazioni
+  { gruppo: 'treni', id: 'campoleone', nome: 'Stazione di Campoleone', fermate: ['stazione-fs-campoleone', 'treno-campoleone'] },
+  { gruppo: 'treni', id: 'campo-di-carne', nome: 'Campo di Carne', fermate: ['campo-di-carne-fs', 'treno-campo-di-carne'] },
   // Scuole
   { gruppo: 'scuole', id: 'rosselli', nome: 'Istituto superiore Rosselli', fermate: ['ist-superiore-carlo-e-nello-rosselli'] },
   { gruppo: 'scuole', id: 'meucci', nome: 'Liceo Meucci', fermate: ['via-carroceto-liceo-meucci'] },
@@ -176,6 +191,7 @@ export const METE = [
   { gruppo: 'frazioni', id: 'salzare', nome: 'Le Salzare', fermate: ['le-salzare'] },
   { gruppo: 'frazioni', id: 'vallelata', nome: 'Vallelata', fermate: ['via-vallelata', 'via-vallelata-via-dei-prati', 'via-vallelata-via-monte-luco', 'via-vallelata-via-velino'] },
   // Mare e Ardea
+  { gruppo: 'ardea', id: 'tor-san-lorenzo', nome: 'Tor San Lorenzo', fermate: ['tor-san-lorenzo-ardea', 'lungomare-tor-san-lorenzo'] },
   { gruppo: 'ardea', id: 'nuova-florida', nome: 'Nuova Florida', fermate: ['via-laurentina-via-nuova-florida-ardea'] },
   { gruppo: 'ardea', id: 'taormina', nome: 'Via Taormina (Ardea)', fermate: ['via-taormina-ardea'] },
   // Zone di lavoro
@@ -209,6 +225,9 @@ export function latoFermata(o, corsa, k) {
   return nome(prossima);
 }
 
+/** Un posto di METE si può usare se l'orario conosce almeno una delle sue fermate. punto = dov'è davvero, quando la fermata non è davanti; raggio = fin dove cercare le fermate. */
+export const metaNota = (o, m) => m.fermate.some((f) => fermata(o, f));
+
 const idComune = (nome) => `comune:${senzaAccenti(nome).replace(/[^a-z0-9]+/g, '-')}`;
 /** I comuni fuori Aprilia che si raggiungono, dai più serviti: [{ id, nome }]. Cambiano da soli con le corse. */
 export const comuniDi = (o) => [...(o?.mete ?? [])].sort((x, y) => y.corse - x.corse || x.nome.localeCompare(y.nome)).map(({ nome }) => ({ id: idComune(nome), nome }));
@@ -217,7 +236,7 @@ export const comuniDi = (o) => [...(o?.mete ?? [])].sort((x, y) => y.corse - x.c
 export function cercaPosti(o, testo, quanti = 12) {
   const parole = senzaAccenti(testo).split(/[^a-z0-9]+/).filter((w) => w && !PAROLE_VUOTE.includes(w));
   if (!o || !parole.length) return [];
-  const mete = METE.filter((m) => m.fermate.some((f) => fermata(o, f)) && parole.every((w) => senzaAccenti(m.nome).includes(w))).map(({ id, nome }) => ({ id, nome }));
+  const mete = METE.filter((m) => metaNota(o, m) && parole.every((w) => senzaAccenti(m.nome).includes(w))).map(({ id, nome }) => ({ id, nome }));
   const fermate = cercaFermate(o, testo, quanti).filter((f) => !mete.some((m) => m.nome === f.nome)).map((f) => ({ id: `fermata:${f.id}`, nome: f.nome }));
   const comuni = comuniDi(o).filter((c) => parole.every((w) => senzaAccenti(c.nome).includes(w)));
   return [...comuni, ...mete, ...fermate].slice(0, quanti);
@@ -232,7 +251,7 @@ export function metaDi(o, id) {
   if (id.startsWith('fermata:')) { const f = fermata(o, id.slice(8)); return f && { id, nome: nomeChiaro(o, f.nome), fermate: [f.id] }; }
   if (id.startsWith('comune:')) { const c = o.mete?.find((x) => idComune(x.nome) === id); return c ? { id, nome: c.nome, arrivi: c.capolinea && c.fermate.length > 1, fermate: c.fermate.map((i) => o.fermate[i][0]) } : null; }
   const m = METE.find((x) => x.id === id);
-  return m && m.fermate.some((f) => fermata(o, f)) ? m : null;
+  return m && metaNota(o, m) ? m : null;
 }
 
 // ---------- avvisi ----------

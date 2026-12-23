@@ -49,7 +49,7 @@ function disegna(box, { centro, zoom, larghezza, altezza, punti, linee }) {
   const ordine = [...punti].sort((a, b) => Number(!!a.scelto) - Number(!!b.scelto));
   const segni = ordine.map((p) => {
     const d = dove(p);
-    const el = p.tipo === 'io' ? h('span', { class: 'mappa-io', role: 'img', 'aria-label': 'Tu sei qui' })
+    const el = p.tipo === 'io' ? h('span', { class: 'mappa-io', role: 'img', 'aria-label': 'Tu sei qui' }, h('b', { 'aria-hidden': 'true' }, 'Tu sei qui'))
       : h(p.azione ? 'button' : 'span', { type: p.azione ? 'button' : null, class: `mappa-segno${p.scelto ? ' scelto' : ''}`, onclick: p.azione && ((e) => { e.stopPropagation(); p.azione(); }) }, p.nome);
     el.style.left = `${d.x}px`; el.style.top = `${d.y}px`;
     return el;
