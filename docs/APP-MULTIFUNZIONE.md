@@ -3,6 +3,7 @@
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
 > Stato (21/12, ore 18:30): **menù iniziale e schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi e Numeri utili costruite, versione 0.8.0** (le altre si aggiungono quando esistono). Bus e le altre idee restano da fare; Numeri utili costruiti (3.4). Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
 > Proposta del 21/12: **riquadro della farmacia di turno** nella pagina Farmacie, 3 bozze in `app-prove/farmacie/riquadro-turno/`, **scelta A, costruita nella 0.9.3** e corretta il 22/12 nella 0.11.1: sempre una sola riga sotto, il prossimo cambio (dettagli in `docs/PROGETTO.md`, sezione 5.11).
+> Proposta del 23/12: **sezione Elezioni comunali 2027**, 3 bozze in `app-prove/elezioni/`, consigliata A, da scegliere (sezione 3.5). Nessun cambio all'app.
 > 23/12: **scheda Necrologi rifatta nella 0.14.0** ("Ci hanno lasciato di recente" e funerali per giorno, scelte di Simone): sezione 3.3, `app-prove/necrologi/versione-0.14.0/`; unita e pubblicata.
 > 23/12: **scheda Bus rifatta nella 0.13.0**, una domanda alla volta (scelta di Simone), con viaggi a piedi e con un cambio, e pagina Orari: sezione 3.2, `app-prove/bus/versione-0.13.0/`; da approvare.
 >
@@ -234,6 +235,36 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 **Card nel menù, prima bozza** (`confronto-menu-card.png`): sesta card "Numeri utili" in fondo, con la riga "Emergenze, guardia medica, Comune, guasti" e due tasti che aprono il telefono con il numero già scritto: **112** e **Guardia medica**.
 
 **Consiglio:** A, con la card del menù. Le emergenze si vedono subito senza toccare niente, il resto è ordinato e leggibile anche col testo molto grande, e non servono ricerca o preferiti per una lista di 15 numeri. Dati in un file scritto a mano (`dati/numeri.json`, con data del controllo e fonte per ogni numero), controllato ogni 3 mesi.
+
+### 3.5 Elezioni comunali 2027 (proposta del 23/12, da scegliere)
+
+Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 2027, con candidati, partiti, programmi e notizie. **Solo proposta: l'app non cambia finché Simone non sceglie.**
+
+**Situazione controllata il 23/12/2026.**
+- **Data: non fissata.** Il commissariamento è stato prorogato di sei mesi a luglio 2026; i giornali indicano la primavera 2027 e non escludono un altro rinvio ([Il Caffè](https://ilcaffe.tv/articolo/261835/condizionamenti-mafiosi-ad-aprilia-il-governo-ha-deciso-le-elezioni-slittano-al-2027)). Il turno di primavera 2027 è tra il 15 aprile e il 15 giugno; nell'elenco provvisorio di [Tuttitalia](https://www.tuttitalia.it/elezioni-italiane/elezioni-comunali-2027/) Aprilia non c'è ancora.
+- **Candidati annunciati: uno trovato**, Davide Zingaretti (12 ottobre 2026, coalizione "Aprilia Coraggiosa": Alleanza Verdi e Sinistra, Aprilia Domani-Progetto Civico Italia, Italia Viva, Movimento 5 Stelle, Partito Democratico; [Studio 93](https://www.studio93.it/amministrative-2027-aprilia-ha-il-suo-primo-candidato-sindaco-davide-zingaretti)). Matteo Ferrera a maggio 2026 ha dato solo una disponibilità ([Latina News](https://www.latinanews.eu/aprilia-ferrera-pronto-a-candidarsi-a-sindaco/)): non si mostra come candidato.
+- **Programmi:** nessun documento completo trovato.
+
+**Da dove arrivano i dati.**
+
+| Cosa | Come | Quando |
+|---|---|---|
+| Notizie sulle elezioni | Automatico, dalle notizie già raccolte; serve un archivio proprio, perché quello generale tiene circa due settimane | Subito |
+| Candidati, coalizioni, partiti | A mano in `dati/elezioni.json`, con fonte e data del controllo, approvati da Simone | Subito |
+| Data del voto | A mano, solo dopo l'atto ufficiale | Quando esce |
+| Programmi | A mano: link al documento originale, nessun riassunto | Quando escono |
+| Liste ufficiali | Dal Comune: si depositano circa un mese prima. Curriculum e certificati penali sono nella pagina "Elezioni trasparenti" del Comune entro 7 giorni dal voto: solo link | Un mese prima |
+| Risultati | Da fonte ufficiale (Comune o Ministero dell'Interno), da studiare | Giorno del voto |
+
+**Regole di imparzialità.** (1) Stesso spazio, stessa grafica e stessi campi per tutti, in ordine alfabetico (anche i partiti). (2) Etichetta "Annunciato" per chi si è presentato in pubblico, "Ufficiale" solo dopo l'ammissione della candidatura; niente voci o nomi ipotizzati. (3) Ogni dato ha fonte e data; se manca si scrive "Non ancora pubblicato". (4) Iniziali al posto delle foto, nessun simbolo di partito. (5) Niente sondaggi, voti degli utenti, commenti, pubblicità elettorale o notifiche a favore di qualcuno. La diffusione di sondaggi è vietata nei 15 giorni prima del voto (legge 28/2000, art. 8; AGCOM ha sanzionato anche una testata online locale, delibera 192/26/CONS). (6) Nel silenzio elettorale (giorno prima e giorni del voto) la sezione mostra solo informazioni pratiche. (7) Un candidato che chiede una correzione va ascoltato e la modifica registrata. (8) Prima della pubblicazione la guida "Come si vota" va ricontrollata sulle istruzioni ufficiali del Ministero.
+
+**Bozze (`app-prove/elezioni/`, scuro, chiaro, testo molto grande; `confronto.png`, `confronto-chiaro-e-testo-grande.png`, `pagine-comuni.png`).** Disegnate sopra l'app vera; colore sabbia (`--c-elezioni`, #E3BE8F scuro, #8A5A22 chiaro) scelto per non ricordare un partito; simbolo dell'urna.
+- **A · Tutto in una pagina** (consigliata): data in alto, candidati, ultime notizie, come si vota. Pro: tutto subito visibile. Contro: con molti candidati si allunga.
+- **B · Cinque domande**: Quando si vota? Chi si candida? Cosa propongono? Come si vota? Cosa succede? Pro: la più semplice e sempre corta. Contro: un tocco in più per ogni cosa; oggi due risposte su cinque sono "non ancora".
+- **C · Le tappe**: il percorso fino al voto con "Siamo qui". Pro: spiega cosa succede. Contro: la più lunga, candidati meno in evidenza.
+- **Uguali per tutte**: scheda del candidato, guida "Come si vota", card nel menù affiancata al Bus (il menù resta alto come oggi; da provare il Bus stretto con un viaggio salvato). Barra: Home, Candidati, Notizie, Come votare, Sezioni.
+
+**Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
 ## 4. Altre funzioni utili, in ordine
 
