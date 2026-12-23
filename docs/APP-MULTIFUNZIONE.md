@@ -281,6 +281,8 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 
 **Pagina del candidato (23/12, da scegliere, `app-prove/elezioni/pagina-candidato/`).** Toccando un candidato: foto, nome, coalizione, una riga su chi è; poi Chi lo sostiene, Cosa propone, Notizie, con la fonte in fondo. **A** tutto in vista, una sezione sotto l'altra (si scorre). **B** (consigliata) tre voci chiuse che si aprono con un tocco: entra in una schermata. Chi non ha dati mostra "Non ancora comunicato" o "Ancora nessuna".
 
+**Scelta di Simone (23/12): pagina "Tutto in vista", da migliorare. Versione migliorata (`app-prove/elezioni/pagina-candidato/migliorata/`, da approvare).** Foto, nome, coalizione e due righe su chi è; tre tasti Partiti / Proposte / Notizie che restano in alto e saltano alla parte giusta; partiti come targhette; frase del candidato con "Leggi l'articolo" e la scritta "Programma non ancora uscito"; due notizie e "Tutte le sue notizie"; in fondo Condividi e Candidato successivo; fonte dei dati. Idee per dopo (servono dati): programma originale quando esce, incontri pubblici in calendario, sito o pagina ufficiale del candidato, confronto per temi solo con programmi di tutti.
+
 **Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
 ## 4. Altre funzioni utili, in ordine
