@@ -275,6 +275,8 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 - **Più candidati** (`piu-candidati.png`): elenco (consigliato, entra in una schermata con 4 candidati e regge il testo molto grande) o riquadri a due colonne (foto grandi, ma con il testo molto grande diventa molto lungo).
 - Con un solo candidato resta la scheda con Chi è, Chi lo sostiene, Cosa propone. I candidati di esempio sono inventati, con sagoma e scritta ESEMPIO: non entrano mai nell'app.
 
+**Elenco compatto dei candidati (23/12, `app-prove/elezioni/compatti/`).** Simone: "Fai in modo che ogni candidato occupi meno spazio, falli entrare tutti". Ogni candidato è una riga bassa (foto tonda piccola, nome, coalizione), senza età né lavoro, che stanno nella sua pagina. Misurato: a 844 punti di altezza entrano tutti fino a 8 candidati senza scorrere (a 740 fino a 6; con 8 si scorre di poco); con il testo molto grande fino a 6, con 8 si scorre. Vale da due candidati in su; con uno solo resta la scheda con le tre risposte. Bozze con colore 1 (blu) e titolo "I candidati sindaco", ancora da confermare.
+
 **Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
 ## 4. Altre funzioni utili, in ordine
