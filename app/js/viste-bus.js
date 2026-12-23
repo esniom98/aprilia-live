@@ -1,6 +1,6 @@
 // Schermata "Trasporti", aperta dalla scheda del menù. Due parti nella barra in basso:
-//  - Viaggio: "Dove vuoi andare?" e subito la risposta partendo da dove si è: a che ora uscire, mini mappa e i passi da fare.
-//    In alto restano partenza e arrivo, con "Cambia" e "Inverti". Per i comuni fuori Aprilia si sceglie prima dove arrivare.
+//  - Viaggio: "Parto da" (dove si è) e "Vado a" sempre in alto; scelto l'arrivo c'è subito la risposta: a che ora uscire, una frase, la mini mappa,
+//    la guida un passo alla volta. Con la risposta c'è anche "Inverti". Per i comuni fuori Aprilia si sceglie prima dove arrivare.
 //  - Fermate: le fermate vicine sulla mappa e cosa passa in ognuna
 // Bus urbani, Cotral e treni sono una rete sola (bus.js, viaggio.js). Gli orari sono quelli programmati: lo si dice sempre, con i link per i ritardi.
 // La posizione del telefono si usa solo per trovare le fermate vicine e non si salva; l'ultimo viaggio resta solo sul telefono.
@@ -32,7 +32,7 @@ const SIMBOLI = {
 const PARTI_DEL_GIORNO = [['Mattina', 0, 720], ['Pomeriggio', 720, 1080], ['Sera', 1080, 1800]];
 const VICINO = 15; // minuti: sotto questa distanza si consiglia di andare a piedi
 
-/** Lo stato della pagina (si azzera uscendo dai Trasporti). passo: 'dove' | 'da' | 'cerco' | 'risposta' | 'orari' | 'guida' (guida = { v, giorno, da, a, k }). */
+/** Lo stato della pagina (si azzera uscendo dai Trasporti). passo: 'dove' (si sceglie l'arrivo) | 'da' (la partenza) | 'cerco' | 'risposta' | 'passi' | 'orari' | 'guida' (guida = { v, giorno, da, a, k }). */
 export const statoBus = () => ({ passo: 'dove', a: null, da: null, cerca: '', tuttiPosti: false, posizione: null, gps: null, giorno: null, corsa: null, guida: null, comune: null, fermata: null, tuttoIlGiorno: false });
 
 const inCima = () => { document.getElementById('contenuto').scrollTop = 0; };
@@ -97,17 +97,17 @@ function luogo(ctx, o, id) {
 }
 const chiaveLuogo = (l) => `${l.id}:${l.punti.map((p) => `${p.lat},${p.lon}`).join(';')}`;
 
-/** Ricerca, tasti grandi con i posti più cercati ad Aprilia e fuori e, a richiesta, tutti gli altri. */
-function sceltaPosto(ctx, o, { senza, scegli }) {
+/** Il campo dove si scrive un posto e, sotto, i posti da toccare: i più cercati ad Aprilia e fuori e, a richiesta, tutti gli altri. { campo, lista } */
+function sceltaPosto(ctx, o, { etichetta, invito, senza, scegli }) {
   const S = ctx.busStato;
   const lista = h('div', { class: 'bus-lista' });
-  const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca', onclick: () => { S.cerca = ''; campo.value = ''; mostra(); campo.focus(); } }, '✕');
-  const campo = h('input', { type: 'search', class: 'cerca-farmacie', placeholder: 'Via, posto o paese', 'aria-label': 'Cerca una via, un posto o un paese', autocomplete: 'off', value: S.cerca, oninput: (e) => { S.cerca = e.target.value; mostra(); } });
+  const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca', onclick: () => { S.cerca = ''; testo.value = ''; mostra(); testo.focus(); } }, '✕');
+  const testo = h('input', { type: 'search', placeholder: 'Scrivi, o tocca qui sotto', autocomplete: 'off', value: S.cerca, oninput: (e) => { S.cerca = e.target.value; mostra(); } });
   const ci = METE.filter((m) => m.id !== senza && m.fermate.some((f) => fermata(o, f)));
   const grandi = ci.filter((m) => m.gruppo === 'principali').slice(0, 4);
   const comuni = comuniDi(o).filter((c) => c.id !== senza);
   const voci = (posti) => h('div', { class: 'bus-gruppo' }, ...posti.map((p) => riga({ nome: p.nome, fuoco: `posto-${p.id}`, azione: () => scegli(p.id) })));
-  const tessere = (posti) => h('div', { class: 'bus-griglia' }, ...posti.map((p) => h('button', { type: 'button', class: 'bus-tessera', 'data-fuoco': `posto-${p.id}`, onclick: () => scegli(p.id) }, h('span', { class: 'bus-tondo', 'aria-hidden': 'true' }, icona(SIMBOLI[p.simbolo ?? 'citta'])), h('b', {}, p.nome))));
+  const tessera = (p) => h('button', { type: 'button', class: 'bus-tessera', 'data-fuoco': `posto-${p.id}`, onclick: () => scegli(p.id) }, icona(SIMBOLI[p.simbolo ?? 'citta']), h('b', {}, p.nome));
   const mostra = () => {
     x.hidden = !S.cerca;
     const q = S.cerca.trim();
@@ -116,16 +116,13 @@ function sceltaPosto(ctx, o, { senza, scegli }) {
       return lista.replaceChildren(trovati.length ? voci(trovati) : h('p', { class: 'vuoto' }, `Non trovo "${q}" tra i posti dove si fermano bus e treni. Prova con una via vicina.`));
     }
     const gruppi = GRUPPI_METE.map((g) => [g.nome, ci.filter((m) => m.gruppo === g.id && !grandi.includes(m))]);
-    lista.replaceChildren(...[
-      sezione('Ad Aprilia'), tessere(grandi),
-      comuni.length > 0 && sezione('Fuori Aprilia'), comuni.length > 0 && tessere(comuni.slice(0, 4)),
+    lista.replaceChildren(h('p', { class: 'bus-verso' }, invito), h('div', { class: 'bus-griglia' }, ...[...grandi, ...comuni.slice(0, 2)].map(tessera)),
       ...(S.tuttiPosti
-        ? [...gruppi, ['Altri paesi e città', comuni.slice(4).sort((x1, y1) => x1.nome.localeCompare(y1.nome))]].flatMap(([nome, posti]) => (posti.length ? [sezione(nome), voci(posti)] : []))
-        : [secondario('Altri posti', () => { S.tuttiPosti = true; mostra(); })])
-    ].filter(Boolean));
+        ? [...gruppi, ['Altri paesi e città', comuni.slice(2).sort((x1, y1) => x1.nome.localeCompare(y1.nome))]].flatMap(([nome, posti]) => (posti.length ? [sezione(nome), voci(posti)] : []))
+        : [secondario('Altri posti', () => { S.tuttiPosti = true; mostra(); })]));
   };
   mostra();
-  return [h('div', { class: 'cerca-box' }, lente(), campo, x), lista];
+  return { campo: h('label', { class: 'bus-campo attivo' }, h('span', {}, h('small', {}, etichetta), testo), x), lista };
 }
 
 // ---------- posizione ----------
@@ -160,25 +157,23 @@ function ultimoViaggio(ctx, o, quando) {
   return { ...u, da, a, prossimo: r.viaggi[0] ?? null, r };
 }
 
-function dove(ctx, o, quando) {
-  const S = ctx.busStato, u = S.da ? null : ultimoViaggio(ctx, o, quando);
+/** La prima pagina, e quella di "Cambia": partenza e arrivo in alto, quello da scegliere è acceso e sotto ci sono i posti da toccare. */
+function scelta(ctx, o, quando, quale) {
+  const S = ctx.busStato, da = S.da && luogo(ctx, o, S.da), a = S.a && luogo(ctx, o, S.a);
+  const arrivo = quale === 'a', u = arrivo && !S.da ? ultimoViaggio(ctx, o, quando) : null;
+  const { campo, lista } = sceltaPosto(ctx, o, arrivo
+    // se la partenza è già scelta resta quella; altrimenti si parte da dove si è
+    ? { etichetta: 'Vado a', invito: 'Tocca dove vuoi andare:', senza: S.da, scegli: (id) => { S.a = id; if (S.da && S.da !== 'qui') mostraRisposta(ctx, S.da, id); else parteDaQui(ctx); } }
+    : { etichetta: 'Parto da', invito: 'Oppure tocca da dove parti:', senza: S.a, scegli: (id) => { if (a) mostraRisposta(ctx, id, S.a); else vaiA(ctx, { da: id, passo: 'dove', gps: null }); } });
   return [
-    S.da && S.a && indietro('Torna al viaggio', () => vaiA(ctx, { passo: 'risposta' })),
-    titolo('Dove vuoi andare?'), ...avvisi(ctx, quando),
-    u && riga({ simbolo: AUTOBUS, fuoco: 'ultimo', nome: `${u.da.nome} → ${u.a.nome}`, sotto: u.prossimo ? `L'ultimo viaggio: si parte ${quale(u.r.giorno, oggiIso(quando))} alle ${ora(u.prossimo.tratti[0].parte)}` : 'L\'ultimo viaggio', azione: () => mostraRisposta(ctx, u.da.id, u.a.id) }),
-    // se la partenza è già scelta (si è toccato "Cambia" sull'arrivo) resta quella; altrimenti si parte da dove si è
-    ...sceltaPosto(ctx, o, { senza: S.da, scegli: (id) => { S.a = id; if (S.da && S.da !== 'qui') mostraRisposta(ctx, S.da, id); else parteDaQui(ctx); } })
-  ];
-}
-
-function daDove(ctx, o) {
-  const S = ctx.busStato, a = luogo(ctx, o, S.a);
-  return [
-    indietro(S.da ? 'Torna al viaggio' : 'Indietro', () => vaiA(ctx, S.da ? { passo: 'risposta', gps: null } : { passo: 'dove', gps: null })),
-    h('p', { class: 'bus-verso' }, 'Vai a ', h('b', {}, a.nome)), titolo('Da dove parti?'),
-    S.gps && S.gps !== 'cerco' && h('p', { class: 'bus-avviso', role: 'alert' }, S.gps),
-    riga({ simbolo: SIMBOLI.qui, forte: true, fuoco: 'qui', nome: 'Da dove sono ora', sotto: 'Uso la posizione del telefono', azione: () => { S.posizione = null; parteDaQui(ctx); } }),
-    ...sceltaPosto(ctx, o, { senza: S.a, scegli: (id) => mostraRisposta(ctx, id, S.a) })
+    da && a && indietro('Torna al viaggio', () => vaiA(ctx, { passo: 'risposta', gps: null })),
+    titolo('Come ci arrivo?'),
+    !arrivo && S.gps && S.gps !== 'cerco' && h('p', { class: 'bus-avviso', role: 'alert' }, S.gps),
+    h('div', { class: 'bus-campi scelta' }, arrivo ? campoFisso(ctx, 'Parto da', da?.nome ?? 'Dove sono ora', 'da') : campo, arrivo ? campo : campoFisso(ctx, 'Vado a', a?.nome, 'dove')),
+    !arrivo && riga({ simbolo: SIMBOLI.qui, forte: true, fuoco: 'qui', nome: 'Da dove sono ora', sotto: 'Uso la posizione del telefono', azione: () => { if (!a) return vaiA(ctx, { da: null, passo: 'dove', gps: null }); S.posizione = null; parteDaQui(ctx); } }),
+    lista,
+    u && riga({ simbolo: AUTOBUS, fuoco: 'ultimo', nome: 'Rifai l\'ultimo viaggio', sotto: `Da ${u.da.nome} a ${u.a.nome}`, azione: () => mostraRisposta(ctx, u.da.id, u.a.id) }),
+    ...avvisi(ctx, quando)
   ];
 }
 
@@ -199,11 +194,12 @@ function mostraRisposta(ctx, idDa, idA) {
   inCima();
 }
 
+const campoFisso = (ctx, etichetta, nome, passo) => h('button', { type: 'button', class: 'bus-campo', 'data-fuoco': `cambia-${passo}`, 'aria-label': nome ? `${etichetta}: ${nome}. Cambia` : 'Scegli dove andare', onclick: () => vaiA(ctx, { passo }) },
+  h('span', {}, h('small', {}, etichetta), h('b', {}, nome ?? 'Scegli dove andare')), nome && h('em', {}, 'Cambia'));
+
 /** Partenza e arrivo, sempre in alto: "Cambia" su ognuno e "Inverti" per il viaggio di ritorno. */
 function tragitto(ctx, da, a) {
-  const campo = (etichetta, l, passo) => h('button', { type: 'button', class: 'bus-campo', 'data-fuoco': `cambia-${passo}`, 'aria-label': `${etichetta}: ${l.nome}. Cambia`, onclick: () => vaiA(ctx, { passo }) },
-    h('span', {}, h('small', {}, etichetta), h('b', {}, l.nome)), h('em', {}, 'Cambia'));
-  return h('div', { class: 'bus-tragitto' }, h('div', { class: 'bus-campi' }, campo('Parto da', da, 'da'), campo('Vado a', a, 'dove')),
+  return h('div', { class: 'bus-tragitto' }, h('div', { class: 'bus-campi' }, campoFisso(ctx, 'Parto da', da.nome, 'da'), campoFisso(ctx, 'Vado a', a.nome, 'dove')),
     h('button', { type: 'button', class: 'bus-inverti', 'data-fuoco': 'inverti', 'aria-label': 'Inverti partenza e arrivo', onclick: () => mostraRisposta(ctx, a.id, da.id) }, icona(SIMBOLI.inverti), 'Inverti'));
 }
 
@@ -245,6 +241,13 @@ function passiDa(o, a, v) {
   return passi;
 }
 
+const presso = (nome) => (/^Stazione /.test(nome) ? 'alla ' : /^(Via|Viale|Piazza|Largo|Corso) /.test(nome) ? 'in ' : 'a ');
+/** Il viaggio in una frase: cosa prendere, a che ora, dove si sale e dove si scende. */
+const inBreve = (o, v) => h('p', { class: 'bus-breve' }, ...v.tratti.flatMap((t, k) => {
+  const sale = nomeChiaro(o, t.da.nome), scende = nomeChiaro(o, t.a.nome);
+  return [k ? ' Poi prendi il ' : 'Prendi il ', ...(t.rete === 'treni' ? [mezzo(t) === 'treno' ? 'treno' : 'bus che sostituisce il treno'] : ['bus ', sigla(t.linea, t.colore)]), ' delle ', h('b', {}, ora(t.parte)), ...(k && sale === nomeChiaro(o, v.tratti[k - 1].a.nome) ? [] : [` ${presso(sale)}`, h('b', {}, sale)]), `. Scendi ${presso(scende)}`, h('b', {}, scende), '.'];
+}), v.piedi2 ? ` Poi cammini ${minuti(v.piedi2)}.` : null);
+
 /** Tutti i passi in fila, ognuno con la sua ora. */
 const elencoPassi = (passi) => h('ol', { class: 'bus-strada' }, ...passi.map((p) => h('li', { class: `bus-passo${p.fine ? ' fine' : ''}` }, h('span', { class: 'bus-ora' }, ora(p.ora)),
   h('div', { class: 'bus-corpo' }, h('b', {}, ...[p.titolo].flat()), p.nome && h('strong', {}, p.nome), ...p.righe.filter(Boolean).map((x) => h('span', {}, x))))));
@@ -284,11 +287,11 @@ const mezzi = (v) => h('span', { class: 'bus-mezzi' }, ...v.tratti.flatMap((t, k
 function modi(ctx, o, da, a, quando) {
   const oggi = oggiIso(quando);
   const elenco = unaVolta(ctx, quando, `modi ${chiaveLuogo(da)}>${a.id}`, () => modiPerArrivare(ctx.bus, da.punti, a.punti, quando));
-  return [tragitto(ctx, da, a), ...avvisi(ctx, quando),
-    elenco.length ? titolo(elenco.length > 1 ? 'Dove vuoi arrivare?' : 'Come arrivare') : h('p', { class: 'vuoto' }, 'Non trovo un viaggio nei prossimi giorni, nemmeno con un cambio.'),
+  return [tragitto(ctx, da, a),
+    elenco.length ? titolo(elenco.length > 1 ? `Dove, a ${a.nome}?` : 'Come arrivare') : h('p', { class: 'vuoto' }, 'Non trovo un viaggio nei prossimi giorni, nemmeno con un cambio.'),
     ...elenco.map(({ arrivo, giorno, viaggio: v }) => h('button', { type: 'button', class: 'bus-modo', 'data-fuoco': `modo-${arrivo.id}`, onclick: () => mostraRisposta(ctx, da.id, `fermata:${arrivo.id}`) },
       h('b', {}, nomeChiaro(o, arrivo.nome)), h('span', { class: 'bus-modo-ore' }, h('strong', {}, ora(v.tratti[0].parte)), h('span', {}, giorno !== oggi && `${quale(giorno, oggi)}, `, 'arrivi alle ', h('b', {}, ora(v.arrivo)))), h('span', { class: 'bus-modo-come' }, mezzi(v), h('small', {}, v.tratti.length > 1 ? 'un cambio' : 'senza cambi')))),
-    ...chiusura(ctx, [...new Set(elenco.flatMap((m) => m.viaggio.tratti.map((t) => t.rete)))])];
+    ...avvisi(ctx, quando), ...chiusura(ctx, [...new Set(elenco.flatMap((m) => m.viaggio.tratti.map((t) => t.rete)))])];
 }
 
 /** I viaggi da mostrare: del giorno scelto in "Altri orari", altrimenti i prossimi. */
@@ -300,13 +303,23 @@ function viaggiScelti(ctx, da, a, quando) {
   return { giorno: S.giorno, viaggi, piedi: prossimi.piedi };
 }
 
+/** Il viaggio di cui si parla: quello scelto in "Altri orari", altrimenti il primo. */
+const viaggioScelto = (ctx, viaggi) => viaggi.find((x) => chiaveCorsa(x) === ctx.busStato.corsa) ?? viaggi[0];
+
+/** Tutti i passi del viaggio in una pagina. */
+function tuttiPassi(ctx, o, quando) {
+  const S = ctx.busStato, da = luogo(ctx, o, S.da), a = luogo(ctx, o, S.a), v = viaggioScelto(ctx, viaggiScelti(ctx, da, a, quando).viaggi);
+  if (!v) return risposta(ctx, o, quando);
+  return [indietro('Torna al viaggio', () => vaiA(ctx, { passo: 'risposta' })), titolo('Tutti i passi'), h('section', { class: 'bus-risposta' }, elencoPassi(passiDa(o, a, v))), portami(v.tratti[0].da, mezzo(v.tratti[0]) === 'treno', 'secondario')];
+}
+
 function risposta(ctx, o, quando) {
   const S = ctx.busStato, oggi = oggiIso(quando), da = luogo(ctx, o, S.da), a = luogo(ctx, o, S.a);
   if (a.arrivi) return modi(ctx, o, da, a, quando);
   const { giorno, viaggi, piedi } = viaggiScelti(ctx, da, a, quando);
   // da Roma Termini si torna alla scelta degli arrivi a Roma
   const comune = S.comune && metaDi(o, S.comune)?.fermate.includes(S.a.replace('fermata:', '')) ? metaDi(o, S.comune) : null;
-  const pezzi = [comune?.arrivi && indietro(`Altri arrivi a ${comune.nome}`, () => mostraRisposta(ctx, S.da, S.comune)), tragitto(ctx, da, a), ...avvisi(ctx, quando)];
+  const pezzi = [comune?.arrivi && indietro(`Altri arrivi a ${comune.nome}`, () => mostraRisposta(ctx, S.da, S.comune)), tragitto(ctx, da, a)];
   if (piedi <= VICINO) pezzi.push(h('p', { class: 'bus-consiglio' }, piedi ? `È vicino: a piedi ci metti circa ${minuti(piedi)}.` : 'Sei già arrivato: è qui vicino.'));
   if (!viaggi.length) {
     if (piedi > VICINO) {
@@ -315,23 +328,22 @@ function risposta(ctx, o, quando) {
     }
     return pezzi;
   }
-  const v = viaggi.find((x) => chiaveCorsa(x) === S.corsa) ?? viaggi[0], t = v.tratti[0];
+  const v = viaggioScelto(ctx, viaggi), t = v.tratti[0];
   const attesa = giorno === oggi ? tra(v.esci - adessoAprilia(quando).minuti) : '';
   const esci = v.piedi1 > 0 ? 'esci alle' : `${mezzo(t) === 'treno' ? 'il treno parte' : 'il bus passa'} alle`;
   const inizio = giorno === oggi ? esci : `${quale(giorno, oggi)} ${esci}`;
   if (giorno !== oggi && !S.giorno) pezzi.push(h('p', { class: 'bus-avviso' }, h('b', {}, 'Per oggi non c\'è più niente. '), `Questo è il primo viaggio di ${quale(giorno, oggi)}.`));
   pezzi.push(
-    h('section', { class: 'bus-risposta bus-grande' }, h('small', {}, inizio.charAt(0).toUpperCase() + inizio.slice(1)), h('span', {}, ora(v.esci)), h('em', {}, attesa, attesa && h('br'), h('small', {}, `Arrivi alle ${ora(v.arrivo)}`)), h('p', {}, mezzi(v), v.tratti.length > 1 ? 'con un cambio' : 'senza cambi')),
+    h('section', { class: 'bus-risposta bus-grande' }, h('small', {}, inizio.charAt(0).toUpperCase() + inizio.slice(1)), h('span', {}, ora(v.esci)), h('em', {}, attesa, attesa && h('br'), h('small', {}, `Arrivi alle ${ora(v.arrivo)}`))),
+    h('section', { class: 'bus-risposta' }, inBreve(o, v)),
     mappaViaggio(o, da, a, v),
-    h('button', { type: 'button', class: 'pulsante bus-portami', 'data-fuoco': 'guida', onclick: () => vaiA(ctx, { passo: 'guida', guida: { v, giorno, da, a, k: 0 } }) }, 'Guidami un passo alla volta'),
-    h('section', { class: 'bus-risposta' }, elencoPassi(passiDa(o, a, v))),
-    portami(t.da, mezzo(t) === 'treno', 'secondario'),
-    secondario('Altri orari', () => vaiA(ctx, { passo: 'orari', giorno }), 'orari'));
+    h('button', { type: 'button', class: 'pulsante bus-portami', 'data-fuoco': 'guida', onclick: () => vaiA(ctx, { passo: 'guida', guida: { v, giorno, da, a, k: 0 } }) }, 'Inizia: guidami passo passo'),
+    h('div', { class: 'bus-griglia' }, secondario('Tutti i passi', () => vaiA(ctx, { passo: 'passi' }), 'passi'), secondario('Altri orari', () => vaiA(ctx, { passo: 'orari', giorno }), 'orari')));
   if (giorno === oggi) {
     const ritorno = unaVolta(ctx, quando, `ritorno ${chiaveLuogo(da)}>${chiaveLuogo(a)} ${v.arrivo}`, () => viaggiDel(ctx.bus, giorno, a.punti, da.punti, v.arrivo).at(-1));
     pezzi.push(h('p', { class: ritorno ? 'bus-verso' : 'bus-avviso' }, ritorno ? `Per tornare oggi, l'ultimo parte alle ${ora(ritorno.tratti[0].parte)}.` : 'Attenzione: dopo questo viaggio oggi non c\'è più niente per tornare.'));
   }
-  return [...pezzi, ...chiusura(ctx, v.tratti.map((x) => x.rete))];
+  return [...pezzi, ...avvisi(ctx, quando), ...chiusura(ctx, v.tratti.map((x) => x.rete))];
 }
 
 /** I prossimi sette giorni da scegliere. */
@@ -412,10 +424,10 @@ export function vistaBus(ctx) {
     ];
   }
   const S = ctx.busStato;
-  if (!['dove', 'cerco'].includes(S.passo) && !luogo(ctx, o, S.a)) S.passo = 'dove'; // un orario nuovo può non avere più quel posto
-  if (['risposta', 'orari'].includes(S.passo) && !luogo(ctx, o, S.da)) S.passo = 'da';
+  if (!['dove', 'da', 'cerco'].includes(S.passo) && !luogo(ctx, o, S.a)) S.passo = 'dove'; // un orario nuovo può non avere più quel posto
+  if (['risposta', 'orari', 'passi'].includes(S.passo) && !luogo(ctx, o, S.da)) S.passo = 'da';
   const corpo = ctx.busStrumento === 'fermate' ? fermate(ctx, o, quando)
-    : S.passo === 'cerco' ? cerco(ctx) : S.passo === 'da' ? daDove(ctx, o) : S.passo === 'guida' && S.guida ? guida(ctx, o, quando) : S.passo === 'orari' ? altriOrari(ctx, o, quando) : S.passo === 'risposta' ? risposta(ctx, o, quando) : dove(ctx, o, quando);
+    : S.passo === 'cerco' ? cerco(ctx) : S.passo === 'da' ? scelta(ctx, o, quando, 'da') : S.passo === 'passi' ? tuttiPassi(ctx, o, quando) : S.passo === 'guida' && S.guida ? guida(ctx, o, quando) : S.passo === 'orari' ? altriOrari(ctx, o, quando) : S.passo === 'risposta' ? risposta(ctx, o, quando) : scelta(ctx, o, quando, 'a');
   return [h('div', { class: 'bus-pagina' }, ...corpo.filter(Boolean))];
 }
 
@@ -425,8 +437,8 @@ export function indietroBus(ctx) {
   if (S.cerca) vaiA(ctx, {});
   else if (ctx.busStrumento === 'fermate') { if (S.tuttoIlGiorno) vaiA(ctx, { tuttoIlGiorno: false, giorno: null }); else if (S.fermata) vaiA(ctx, { fermata: null }); else return false; }
   else if (S.passo === 'guida' && S.guida?.k) vaiA(ctx, { guida: { ...S.guida, k: S.guida.k - 1 } });
-  else if (['orari', 'guida'].includes(S.passo) || (S.da && S.a && ['dove', 'da'].includes(S.passo))) vaiA(ctx, { passo: 'risposta' });
-  else if (S.passo !== 'dove') vaiA(ctx, { passo: 'dove', a: null, da: null, comune: null, gps: null });
+  else if (['orari', 'passi', 'guida'].includes(S.passo) || (S.da && S.a && ['dove', 'da'].includes(S.passo))) vaiA(ctx, { passo: 'risposta' });
+  else if (S.passo !== 'dove' || S.da) vaiA(ctx, { passo: 'dove', a: null, da: null, comune: null, gps: null });
   else return false;
   return true;
 }
