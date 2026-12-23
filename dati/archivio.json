@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "1b325e1273ef",
+   "titolo": "Aprilia, incidente mortale e Comune condannato: stanziati 350mila euro per un accordo con gli eredi",
+   "sottotitolo": "L'ente tenta una transazione con gli eredi di una donna morta in un incidente stradale, dopo la condanna in Tribunale L'articolo Aprilia, incidente mortale e Comune condannato:…",
+   "link": "https://www.latinanews.eu/aprilia-incidente-mortale-e-comune-condannato-stanziati-350mila-euro-per-un-accordo-con-gli-eredi/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/07/APRILIA_SCORCIO-VIA-DEI-LAURI_PIAZZA-e1786451257593.jpeg",
+   "data": "2026-12-23T14:01:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "comune",
+    "incidente",
+    "mortale"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"incidente\" nel titolo, \"condannat\" nel titolo, \"incidente stradale\" nel sottotitolo, \"incidente\" nel sottotitolo, \"tribunale\" nel sottotitolo, \"condannat\" nel sottotitolo, \"morta\" nel sottotitolo (11 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "b3b5ff45ee4c",
    "titolo": "Meteo Aprilia, 24 dicembre 2026: Vigilia asciutta tra schiarite e nubi in aumento",
    "sottotitolo": "Ad Aprilia il 24 dicembre 2026 si apre con aria fresca: ecco come cambieranno cielo, temperature e vento nel corso della Vigilia.",
