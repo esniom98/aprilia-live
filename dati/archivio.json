@@ -1,6 +1,30 @@
 {
  "articoli": [
   {
+   "id": "9f1d5de37fa4",
+   "titolo": "Aprilia, la tesoreria comunale resta a Monte dei Paschi di Siena",
+   "sottotitolo": "Il Comune conferma il servizio in continuità fino all'individuazione di un nuovo affidatario. Una vicenda che si trascina da tempo L'articolo Aprilia, la tesoreria comunale resta…",
+   "link": "https://www.latinanews.eu/aprilia-la-tesoreria-comunale-resta-a-monte-dei-paschi-di-siena/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-11-at-15.41.41-e1728654419589.jpeg",
+   "data": "2026-12-23T18:02:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "affidamento",
+    "aprilia",
+    "comunale",
+    "deserta",
+    "diretto",
+    "gara",
+    "tesoreria"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"tesoreria\" nel titolo, \"tesoreria\" nel sottotitolo, \"il comune\" nel sottotitolo (10 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "a41e1fd88f84",
    "titolo": "Da Eastwood a Campo di Carne: cosa resta del mito western a pochi passi da Aprilia",
    "sottotitolo": "La notizia della scomparsa di Clint Eastwood riporta alla memoria un modo di fare cinema che...",
