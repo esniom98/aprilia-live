@@ -181,7 +181,7 @@ function disegna(pezzi) {
   const posizione = contenuto.scrollTop;
   if (!['farmacie', 'oggi', 'rifiuti', 'necrologi', 'numeri', 'bus', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
   if (ctx.vista !== 'rifiuti') { ctx.scegliZonaRifiuti = false; ctx.rifFiltro = null; } // uscendo dalla pagina, la scelta della zona si chiude
-  if (ctx.vista !== 'necrologi') { ctx.necCercaAperta = false; ctx.necCerca = ''; ctx.necTutti = false; } // uscendo dai necrologi la ricerca e l'elenco lungo si chiudono
+  if (ctx.vista !== 'necrologi') { ctx.necCercaAperta = false; ctx.necCerca = ''; ctx.necTutti = false; ctx.necGiorno = null; } // uscendo dai necrologi la ricerca e l'elenco lungo si chiudono
   if (ctx.vista !== 'bus') Object.assign(ctx, { busStrumento: 'viaggio', busStato: statoBus() }); // uscendo dalla pagina dei bus si riparte da "Dove vuoi andare?"
   if (ctx.vista !== 'numeri') ctx.numCerca = ''; // uscendo dalla pagina la ricerca dei numeri si azzera
   if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli

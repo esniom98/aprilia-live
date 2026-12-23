@@ -3,7 +3,7 @@ import { h, icona } from './dom.js';
 import { SEZIONI_BARRA, tastiBarra, scelteValide } from './barra.js';
 // Gli strumenti: ogni scheda ha i suoi (barra.js, STRUMENTI). Qui il simbolo e l'azione di ognuno.
 import { BIDONE } from './viste-rifiuti.js';
-import { CANDELA } from './viste-necrologi.js';
+import { CANDELA, TITOLO_RECENTI } from './viste-necrologi.js';
 import { CORNETTA } from './viste-numeri.js';
 import { AUTOBUS } from './viste-bus.js';
 
@@ -31,8 +31,8 @@ export const PERCORSI = {
   giorni: 'M4 19h16M7 16V10M12 16V6M17 16v-4',
   aria: 'M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7',
   oggi: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
-  funerali: CANDELA,
-  svolti: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  recenti: CANDELA,
+  funerali: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
   calendario: 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M8 14h2M14 14h2',
   cosa: 'M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6',
   '112': 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
@@ -63,7 +63,7 @@ function usaStrumento(ctx, vista, id) {
     farmacie: { turno: () => inCima(), aperte: () => scorriA(sezione('aperte')), vicino: () => q('.vicino-a-me')?.click() },
     oggi: { ore: () => scorriA(document.querySelectorAll('#contenuto .farmacie-sezione')[0]), giorni: () => scorriA(document.querySelectorAll('#contenuto .farmacie-sezione')[1]), aria: () => scorriA(document.querySelectorAll('#contenuto .farmacie-sezione')[2]) },
     rifiuti: { oggi: () => inCima(), calendario: () => scorriA(q('.rif-riga')?.closest('ul, div') ?? q('.rif-riga')), cosa: () => { const f = q('.rif-filtri'); scorriA(f); f?.querySelector('button')?.focus({ preventScroll: true }); } },
-    necrologi: { funerali: () => ctx.cercaNecrologi(false), svolti: () => { ctx.cercaNecrologi(false); scorriA([...document.querySelectorAll('#contenuto .nec-titolo')].at(-1)); }, cerca: () => { ctx.cercaNecrologi(true); q('input')?.focus(); } },
+    necrologi: { recenti: () => ctx.cercaNecrologi(false), funerali: () => { ctx.cercaNecrologi(false); scorriA([...document.querySelectorAll('#contenuto .nec-titolo')].find((e) => !e.textContent.startsWith(TITOLO_RECENTI))); }, cerca: () => { ctx.cercaNecrologi(true); q('input')?.focus(); } },
     numeri: { 112: () => inCima(), salute: () => scorriA(sezione('salute')), comune: () => scorriA(sezione('comune')) },
     bus: { viaggio: () => ctx.mostraBus('viaggio'), orari: () => ctx.mostraBus('orari') }
   };

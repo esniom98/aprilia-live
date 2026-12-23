@@ -523,12 +523,29 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nec-foglio { flex: none; border-radius: var(--raggio); background: var(--scheda); overflow: hidden; }
 .nec-voce { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 12px 10px 14px; border: 0; background: none; color: var(--testo); font: inherit; text-align: left; }
 .nec-voce + .nec-voce { border-top: 1px solid var(--linea); }
-.nec-ora { flex: none; align-self: flex-start; min-width: 2.9em; font-size: calc(20px * var(--scala-testo)); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.nec-giorno { margin: 0; padding: 9px 14px; background: color-mix(in srgb, var(--c-necrologi) 20%, var(--scheda)); font-size: calc(15px * var(--scala-testo)); line-height: 1.25; }
+.nec-giorno small { font-size: .93em; font-weight: 500; color: var(--secondario); }
+.nec-candela { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--c-necrologi) 16%, transparent); color: var(--c-necrologi); }
+.nec-scelta { flex: none; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 1px; }
+.nec-scelta::-webkit-scrollbar { display: none; }
+.nec-giorno-tasto { flex: none; min-height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--scheda); color: var(--testo); font: inherit; font-size: calc(13px * var(--scala-testo)); font-weight: 700; white-space: nowrap; }
+.nec-giorno-tasto small { font-size: 1em; font-weight: 500; color: var(--secondario); }
+.nec-giorno-tasto[aria-pressed="true"], .nec-giorno-tasto[aria-pressed="true"] small { background: var(--accento); color: var(--su-accento); }
+/* con il testo grande i tasti vanno a capo, così nessun giorno resta nascosto */
+:root[data-testo="grande"] .nec-scelta, :root[data-testo="molto-grande"] .nec-scelta { flex-wrap: wrap; }
+:root[data-tasti-grandi] .nec-giorno-tasto { min-height: 44px; }
+.nec-ora { flex: none; align-self: flex-start; min-width: 3.7em; padding: 8px 6px; border-radius: 12px; background: color-mix(in srgb, var(--c-necrologi) 24%, transparent); text-align: center; font-size: calc(18px * var(--scala-testo)); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.nec-ora small { display: block; font-size: .67em; font-weight: 600; }
 .nec-testi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .nec-testi strong { font-size: calc(17px * var(--scala-testo)); line-height: 1.2; }
 .nec-testi small { font-size: .85em; font-weight: 500; color: var(--secondario); white-space: nowrap; }
 .nec-testi > span { font-size: calc(14px * var(--scala-testo)); line-height: 1.3; color: var(--secondario); }
 .nec-testi > span.nec-quando { color: var(--testo); font-weight: 800; }
+.nec-testi > span.nec-zona { display: flex; align-items: center; gap: 4px; }
+.nec-zona svg { flex: none; width: 1.1em; height: 1.1em; color: var(--c-necrologi); }
+:root[data-testo="molto-grande"] .nec-candela { display: none; } /* con il testo molto grande lo spazio serve ai nomi */
+:root[data-testo="molto-grande"] .nec-riga-ora { flex-wrap: wrap; row-gap: 8px; } /* ora sopra, nome e chiesa sotto a tutta larghezza */
+:root[data-testo="molto-grande"] .nec-riga-ora .nec-testi { flex: 1 0 calc(100% - 40px); }
 .nec-freccia { flex: none; font-size: calc(22px * var(--scala-testo)); line-height: 1; color: var(--secondario); }
 .nec-cerca { flex: none; }
 

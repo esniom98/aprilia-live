@@ -4,6 +4,7 @@ import { oggiIso, piuGiorni, dataEstesa, giornoEMese } from './rifiuti.js';
 import { adessoAprilia } from './farmacie.js';
 
 export const GIORNI_TENUTI = 30;
+export const GIORNI_RECENTI = 3; // "Ci hanno lasciato di recente": decessi di oggi, di ieri e dell'altro ieri
 export const MINUTI_ESEQUIE = 120; // le esequie restano "prossime" fino a 2 ore dopo l'ora scritta, poi passano tra quelle già svolte
 export const PAGINA_ANNUNCI = 'https://www.aprilianews.it/servizi/necrologi/';
 export const PAGINA_FUNER24 = 'https://www.funer24.com/necrologi/aprilia/';
@@ -40,16 +41,16 @@ const gruppi = (lista, chiave) => [...new Set(lista.map(chiave))].map((data) => 
 const perDecesso = (x, y) => y.decesso.data.localeCompare(x.decesso.data) || x.nome.localeCompare(y.nome);
 
 /**
- * La pagina "Elenco per giorno":
- * nuovi = decesso di ieri o di oggi; funerali = quelli ancora da fare, per giorno;
+ * La pagina dei necrologi:
+ * recenti = decessi degli ultimi 3 giorni, per giorno, dal più vicino; funerali = quelli ancora da fare, per giorno;
  * daConfermare = più vecchi e senza funerale indicato; svolti = gli altri, a funerale già fatto.
  */
 export function elencoPerGiorno(dati, oggi = oggiIso(), minuti = null) {
   const { prossime, altri } = annunciDi(dati, oggi, minuti);
-  const ieri = piuGiorni(oggi, -1);
-  const vecchi = altri.filter((a) => a.decesso.data < ieri);
+  const dal = piuGiorni(oggi, 1 - GIORNI_RECENTI);
+  const vecchi = altri.filter((a) => a.decesso.data < dal);
   return {
-    nuovi: [...prossime, ...altri].filter((a) => a.decesso.data >= ieri).sort(perDecesso),
+    recenti: gruppi([...prossime, ...altri].filter((a) => a.decesso.data >= dal).sort(perDecesso), (a) => a.decesso.data),
     funerali: gruppi(prossime, (a) => a.funerale.data),
     daConfermare: vecchi.filter((a) => !a.funerale),
     svolti: vecchi.filter((a) => a.funerale)
@@ -67,10 +68,40 @@ const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 /** Titolo di un giorno di funerali: ['Funerali di oggi', 'martedì 22 dicembre'], ['Domani', ...], ['Giovedì', '24 dicembre']. */
 export function titoloGiorno(data, oggi = oggiIso()) {
   const esteso = dataEstesa(data).toLowerCase();
-  if (data === oggi) return ['Funerali di oggi', esteso];
+  if (data === oggi) return ['Oggi', esteso];
   if (data === piuGiorni(oggi, 1)) return ['Domani', esteso];
   const [settimana, ...resto] = esteso.split(' ');
   return [maiuscola(settimana), resto.join(' ')];
+}
+
+/** Giorno del decesso come intestazione: ['Oggi', 'mercoledì 23 dicembre'], ['Ieri', ...], ['Lunedì', '21 dicembre']. */
+export function giornoDecesso(data, oggi = oggiIso()) {
+  const esteso = dataEstesa(data).toLowerCase();
+  if (data === oggi) return ['Oggi', esteso];
+  if (data === piuGiorni(oggi, -1)) return ['Ieri', esteso];
+  const [settimana, ...resto] = esteso.split(' ');
+  return [maiuscola(settimana), resto.join(' ')];
+}
+
+/** "Chiesa Spirito Santo (Via Francia)" diventa ['Chiesa Spirito Santo', 'Via Francia']: la zona si legge meglio da sola. */
+export function luogoDiviso(luogo) {
+  const m = /^(.+?)\s*\(([^()]+)\)$/.exec(luogo ?? '');
+  return m ? [m[1], m[2]] : [luogo || null, null];
+}
+
+/** Il funerale di oggi è già cominciato? (resta in elenco fino a 2 ore dopo) */
+export function funeraleIniziato(f, oggi = oggiIso(), minuti = null) {
+  if (!f || f.data !== oggi || minuti == null) return false;
+  const [h, m] = f.ora.split(':').map(Number);
+  return minuti >= h * 60 + m;
+}
+
+/** Nome corto di un giorno per i tasti: "Oggi", "Domani", "Sab 26". */
+export function giornoBreve(data, oggi = oggiIso()) {
+  if (data === oggi) return 'Oggi';
+  if (data === piuGiorni(oggi, 1)) return 'Domani';
+  const [settimana, numero] = dataEstesa(data).split(' ');
+  return `${maiuscola(settimana.toLowerCase()).slice(0, 3)} ${numero}`;
 }
 
 /** "Decesso ieri, 21 dicembre" ("Decesso", non "Deceduto", così va bene per uomini e donne). */
