@@ -277,6 +277,10 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 
 **Elenco compatto dei candidati (23/12, `app-prove/elezioni/compatti/`).** Simone: "Fai in modo che ogni candidato occupi meno spazio, falli entrare tutti". Ogni candidato è una riga bassa (foto tonda piccola, nome, coalizione), senza età né lavoro, che stanno nella sua pagina. Misurato: a 844 punti di altezza entrano tutti fino a 8 candidati senza scorrere (a 740 fino a 6; con 8 si scorre di poco); con il testo molto grande fino a 6, con 8 si scorre. Vale da due candidati in su; con uno solo resta la scheda con le tre risposte. Simone ha fatto togliere la banda colorata a sinistra del riquadro "Elezioni 2027" e la scritta sotto l'elenco (ordine alfabetico e nomi di esempio): l'ordine alfabetico resta la regola. Bozze con colore 1 (blu) e titolo "I candidati sindaco", ancora da confermare.
 
+**Scelta di Simone (23/12, "Ok"):** elenco compatto, colore blu (`--n-a` #9DB7F5 scuro, #2F4E9E chiaro), titolo "I candidati sindaco".
+
+**Pagina del candidato (23/12, da scegliere, `app-prove/elezioni/pagina-candidato/`).** Toccando un candidato: foto, nome, coalizione, una riga su chi è; poi Chi lo sostiene, Cosa propone, Notizie, con la fonte in fondo. **A** tutto in vista, una sezione sotto l'altra (si scorre). **B** (consigliata) tre voci chiuse che si aprono con un tocco: entra in una schermata. Chi non ha dati mostra "Non ancora comunicato" o "Ancora nessuna".
+
 **Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
 ## 4. Altre funzioni utili, in ordine
