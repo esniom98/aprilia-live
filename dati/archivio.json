@@ -1,6 +1,44 @@
 {
  "articoli": [
   {
+   "id": "2ca065cbea7b",
+   "titolo": "Aprilia, Europa Verde: «L’incidente di venerdì in Via Scrivia conferma ciò che denunciamo da tempo. Ora blocco immediato ai mezzi pesanti e messa in sicurezza»",
+   "sottotitolo": "Quanto accaduto nel pomeriggio di venerdì 18 dicembre in via Scrivia – con un camion a pieno carico diretto verso la discarica finito fuori strada e rimasto miracolosamente in…",
+   "link": "https://inliberauscita.it/attualita/210328/aprilia-europa-verde-lincidente-di-venerdi-in-via-scrivia-conferma-cio-che-denunciamo-da-tempo-ora-blocco-immediato-ai-mezzi-pesanti-e-messa-in-sicurezza/",
+   "immagine": "https://inliberauscita.it/wp-content/uploads/2026/12/Screenshot_20261223_084610_com_facebook_katana_BrowserLiteDIActivity-1024x761.jpg",
+   "data": "2026-12-23T07:46:42.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "In Libera Uscita",
+   "fonteId": "inliberauscita",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"europa verde\" nel titolo (6 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "dfbf99facf0c",
+   "titolo": "Natale e solidarietà ad Aprilia: raccolte di doni per i più fragili",
+   "sottotitolo": "L’iniziativa benefica della Fondazione Antonino Caponnetto è terminata, mentre prosegue quella del Mercatino L'articolo Natale e solidarietà ad Aprilia: raccolte di doni per i più…",
+   "link": "https://www.latinanews.eu/natale-e-solidarieta-ad-aprilia-raccolte-di-doni-per-i-piu-fragili/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/Screenshot_20261217-075040_Gallery.jpg",
+   "data": "2026-12-23T07:42:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "aprilia",
+    "beneficienza",
+    "caponnetto",
+    "solidarietà"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"natale\" nel titolo, \"mercatino\" nel sottotitolo, \"iniziativa\" nel sottotitolo, \"natale\" nel sottotitolo (7 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "83ae302ce519",
    "titolo": "Aprilia, 21enne trovato con 15 grammi di cocaina in hotel: condannato a sei mesi",
    "sottotitolo": "",
