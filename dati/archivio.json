@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "b3b5ff45ee4c",
+   "titolo": "Meteo Aprilia, 24 dicembre 2026: Vigilia asciutta tra schiarite e nubi in aumento",
+   "sottotitolo": "Ad Aprilia il 24 dicembre 2026 si apre con aria fresca: ecco come cambieranno cielo, temperature e vento nel corso della Vigilia.",
+   "link": "https://www.studio93.it/meteo-aprilia-24-dicembre-2026-vigilia-asciutta-tra-schiarite-e-nubi-in-aumento",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/gk3oPI797mJxm05sQhmYaYz7EiXIuiFXYjd5m9Ec.jpg",
+   "data": "2026-12-23T14:00:10.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "fef5f5782f6f",
    "titolo": "Ad Aprilia nasce NEXUM MIND: il tuo futuro inizia dalle relazioni",
    "sottotitolo": "Una nuova opportunità di formazione e crescita professionale arriva ad Aprilia con NEXUM MIND, la Scuola...",
