@@ -19,7 +19,8 @@
    "categoria": "viabilita",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"pontina\" nel titolo, \"pontina\" nel sottotitolo, \"polizia stradale\" nel sottotitolo (4 punti)",
-   "immagineTentativi": 2
+   "immagineTentativi": 3,
+   "immagineProvata": true
   },
   {
    "id": "1053d6658f0a",
