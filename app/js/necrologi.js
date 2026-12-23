@@ -4,7 +4,7 @@ import { oggiIso, piuGiorni, dataEstesa, giornoEMese } from './rifiuti.js';
 import { adessoAprilia } from './farmacie.js';
 
 export const GIORNI_TENUTI = 30;
-export const GIORNI_RECENTI = 3; // "Ci hanno lasciato": decessi di oggi, di ieri e dell'altro ieri
+export const GIORNI_RECENTI = 3; // "Ci hanno lasciato di recente": decessi di oggi, di ieri e dell'altro ieri
 export const MINUTI_ESEQUIE = 120; // le esequie restano "prossime" fino a 2 ore dopo l'ora scritta, poi passano tra quelle già svolte
 export const PAGINA_ANNUNCI = 'https://www.aprilianews.it/servizi/necrologi/';
 export const PAGINA_FUNER24 = 'https://www.funer24.com/necrologi/aprilia/';

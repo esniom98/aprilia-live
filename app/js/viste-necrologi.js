@@ -1,4 +1,4 @@
-// Schermata "Necrologi": "Ci hanno lasciato" (ultimi 3 giorni), i funerali giorno per giorno e quelli già svolti, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
+// Schermata "Necrologi": "Ci hanno lasciato di recente" (ultimi 3 giorni), i funerali giorno per giorno e quelli già svolti, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
 import { h, icona } from './dom.js';
 import { lente } from './viste-farmacie.js';
 import { adessoAprilia } from './farmacie.js';
@@ -21,7 +21,7 @@ const linkFuner24 = (ctx) => h('button', { type: 'button', class: 'rif-link nec-
   h('span', { class: 'rif-link-testi' }, h('strong', {}, 'Annunci su Funer24'), h('small', {}, 'Altri annunci di Aprilia, apre il sito')),
   h('span', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗'));
 
-export const TITOLO_RECENTI = 'Ci hanno lasciato';
+export const TITOLO_RECENTI = 'Ci hanno lasciato di recente';
 const etaDi = (a) => (Number.isInteger(a.eta) && a.eta > 0 && a.eta < 125 ? `${a.eta} anni` : null);
 
 const SEGNAPOSTO = 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z';
@@ -90,7 +90,7 @@ export function vistaNecrologi(ctx) {
   const passati = ctx.necTutti ? svolti : svolti.slice(0, GRUPPO);
   return [
     h('p', { class: 'nec-guida' }, "Tocca un nome per leggere l'annuncio."),
-    ...(recenti.length ? [titolo(TITOLO_RECENTI, 'negli ultimi giorni'), foglio(...recenti.flatMap((g) => [giorno(...giornoDecesso(g.data, oggi)), ...g.annunci.map((a) => riga(ctx, a, oggi, minuti, 'recente'))]))] : []),
+    ...(recenti.length ? [titolo(TITOLO_RECENTI), foglio(...recenti.flatMap((g) => [giorno(...giornoDecesso(g.data, oggi)), ...g.annunci.map((a) => riga(ctx, a, oggi, minuti, 'recente'))]))] : []),
     ...funerali.flatMap((g) => [titolo(...titoloGiorno(g.data, oggi)), foglio(...g.annunci.map((a) => riga(ctx, a, oggi, minuti, 'ora')))]),
     ...(daConfermare.length ? [titolo('Funerale da confermare'), foglio(...daConfermare.map((a) => riga(ctx, a, oggi, minuti, 'passato')))] : []),
     ...(svolti.length ? [titolo('Funerali già svolti'), foglio(...passati.map((a) => riga(ctx, a, oggi, minuti, 'passato')),
