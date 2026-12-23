@@ -1,7 +1,7 @@
 {
   "_aiuto": "Scritto a mano. Un candidato si aggiunge solo dopo il sì di Simone, con fonte e data. Ogni frase è copiata dall'articolo (con … se tagliata), mai riassunta. Niente foto dei candidati: l'app mostra le iniziali. 'dataVoto' solo dopo l'atto ufficiale. 'attiva': false toglie la sezione dall'app.",
-  "aggiornato": "2026-12-23T10:30:00.000Z",
-  "attiva": true,
+  "aggiornato": "2026-12-23T12:11:21.000Z",
+  "attiva": false,
   "dataVoto": null,
   "candidati": [
     {
