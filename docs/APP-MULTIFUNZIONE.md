@@ -418,7 +418,7 @@ Simone: la home piace, ma per aprire le Notizie bisogna toccare la parola "Notiz
 - **Titoli e tasto:** altri due titoli sotto la foto, poi il tasto.
 - **Tasto grande sulla foto:** in alto a destra.
 
-**Scelta e costruzione (versione 0.16.1, da approvare):** dopo le proposte Simone scrive "Ok bene. Il meteo però occupa troppo spazio e c'è del vuoto tra la temperatura e il simbolo". Inteso come sì alla barra consigliata.
+**Scelta e costruzione (versione 0.16.1, approvata il 23/12):** dopo le proposte Simone scrive "Ok bene. Il meteo però occupa troppo spazio e c'è del vuoto tra la temperatura e il simbolo". Inteso come sì alla barra consigliata.
 
 - **Barra "Tutte le notizie"** sotto la foto, al posto della parola "Notizie" sulla foto; i pallini passano in alto a sinistra.
 - **Meteo in una fascia sola:** simbolo, gradi e subito accanto tempo, massima e minima, pioggia e vento. Lo spazio guadagnato va alla foto.
