@@ -3,6 +3,7 @@
 > Piano del 21 dicembre 2026 (richiesta di Simone: "renderla un'app multifunzione vera e propria, con un menù iniziale a schede"). Aggiornato lo stesso giorno: Simone sceglie la bozza C senza notizie in evidenza e con un "Oggi ad Aprilia" più ricco (sezione 2 bis), consiglio su da dove partire (sezione 5 bis), necrologi (3.3).
 > Stato (21/12, ore 18:30): **menù iniziale e schede Notizie, Meteo, Farmacie, Rifiuti, Necrologi e Numeri utili costruite, versione 0.8.0** (le altre si aggiungono quando esistono). Bus e le altre idee restano da fare; Numeri utili costruiti (3.4). Dettagli in `docs/PROGETTO.md`, sezione 13; schermate in `app-prove/menu-iniziale/versione-0.2.0/`.
 > Proposta del 21/12: **riquadro della farmacia di turno** nella pagina Farmacie, 3 bozze in `app-prove/farmacie/riquadro-turno/`, **scelta A, costruita nella 0.9.3** e corretta il 22/12 nella 0.11.1: sempre una sola riga sotto, il prossimo cambio (dettagli in `docs/PROGETTO.md`, sezione 5.11).
+> Proposta del 23/12: **menù più moderno**, a Simone piacciono soprattutto Cielo e colori e Riquadri con foto; scelti i **Simboli grandi**; pubblicata la versione 0.16.0 (in fondo al documento). Nessun cambio all'app.
 > Proposta del 23/12: **sezione Elezioni comunali 2027**, bozze colorate in `app-prove/elezioni/` candidati con foto in `candidati/` e ultime bozze in `colori-titoli/`, da scegliere (sezione 3.5). Nessun cambio all'app.
 > 23/12: **scheda Necrologi rifatta nella 0.14.0** ("Ci hanno lasciato di recente" e funerali per giorno, scelte di Simone): sezione 3.3, `app-prove/necrologi/versione-0.14.0/`; unita e pubblicata.
 > 23/12: **scheda Bus rifatta nella 0.13.0**, una domanda alla volta (scelta di Simone), con viaggi a piedi e con un cambio, e pagina Orari: sezione 3.2, `app-prove/bus/versione-0.13.0/`; da approvare.
@@ -364,3 +365,47 @@ Il nome **Aprilia Live** va bene anche per un'app di servizi. Si toglie solo "Ne
 - **P2**: 4 strumenti · Sezioni, senza Home in basso (resta la freccia ‹ in alto): più strumenti ma Home meno a portata.
 - **P3**: Home · Sezioni · 2 strumenti · azione principale evidenziata a pillola (Vicino a me, Cosa butto?): molto chiara ma i tasti cambiano posto da una scheda all'altra.
 **Scelta di Simone: P1. Costruita nella 0.9.0** (stessa PR): in ogni scheda la barra è Home · 3 strumenti · Sezioni (strumenti in `barra.js` `STRUMENTI`, azioni in `viste-barra.js` `usaStrumento`: scorrono al punto giusto della pagina o usano il comando che c'è già; il tasto acceso segue l'ultimo toccato, in Notizie la categoria, in Necrologi la parte della pagina). Notizie: Top, Categorie (foglio con tutte le categorie), Cerca. Farmacie: Di turno, Aperte ora, Vicino a me. Meteo: Ore, Giorni, Aria. Rifiuti: Oggi, Calendario, Cosa butto?. Necrologi: Funerali, Già svolti, Cerca (dalla 0.12.1; prima Esequie, Decesso, Cerca) nome. Numeri utili: 112, Salute, Comune. Il foglio Sezioni (112, tutte le schede, Cerca, Salvate, Impostazioni) è uguale al foglio Altro del menù. Con il testo grande le scritte dei tasti vanno a capo. Schermate in `app-prove/barra-navigazione/versione-0.9.0/`.
+
+## Menù più moderno: tre bozze (23 dicembre 2026, da scegliere)
+
+Simone: il menù è funzionale ma "un po' datato", serve un ammodernamento "senza esagerare". Bozze in `app-prove/menu-iniziale/ammodernamento/` (`confronto.png` scuro, `confronto-chiaro.png`, `confronto-testo-grande.png`, e le schermate singole anche a 844 punti di altezza).
+
+**Cosa lo fa sembrare datato:** il contorno colorato su ogni card; il nome della sezione più grande dell'informazione; sette quadrati a colore pieno e sette frecce con lo stesso peso; nessuna foto nella card Notizie; il carattere Manrope indicato in `stile.css` ma mai incluso nell'app, quindi si vede quello del telefono.
+
+**In comune alle tre bozze:** niente contorni, nome piccolo e informazione grande, più spazio, carattere Manrope incluso (file di circa 25 KB), foto della notizia, card Elezioni invariata. A 844 e 915 punti entrano intere nello schermo; con il testo molto grande si scorre, come oggi.
+
+- **1 · Ritocco pulito:** stesso ordine di oggi, simboli dai colori tenui, foto piccola nelle Notizie.
+- **2 · Riquadri con foto (consigliata):** foto grande della notizia in alto, Meteo e Farmacie affiancati, poi Rifiuti, Bus, Necrologi e Numeri utili. L'indirizzo della farmacia resta nella pagina Farmacie.
+- **3 · Cielo e colori:** meteo in testa su sfondo color cielo, card sfumate nel colore della sezione. La più vivace e la più lontana dallo stile di oggi.
+
+Da curare nella costruzione: notizia senza foto (segnaposto della categoria), contrasto alto, tasti grandi e gli altri nove stili dell'app.
+
+### Secondo giro (23 dicembre)
+
+Simone: "2 e soprattutto la 3 mi intrigano molto. Fai altri esempi su questa linea. Nel caso mescola, deve essere bella da vedere." Quattro varianti in `giro-2/`:
+
+- **4 · Cielo e foto:** meteo sul cielo, foto grande della notizia, card sfumate tenui.
+- **5 · Foto in testa:** la foto occupa tutta la parte alta, il meteo diventa un riquadro, card a colori pieni.
+- **6 · Colori pieni (consigliata):** come la 4, con card a colori pieni e scritte bianche.
+- **7 · Vetro colorato:** sfondo sfumato a più colori e card trasparenti.
+
+Da curare nella costruzione: colore del cielo secondo ora e tempo, notizie con foto mancante, poco chiara o verticale, contrasto alto e gli altri nove stili.
+
+### Terzo giro (23 dicembre)
+
+Simone: "Ok C ma leviamo le elezioni, troppo presto. Togliamo proprio la scheda. Dammi altre alternative a questa C." La C è **Colori pieni**. La scheda Elezioni si spegne con `attiva: false` in `dati/elezioni.json` (lavoro separato). Quattro alternative in `giro-3/`:
+
+- **C1 · Come la C:** la stessa, senza Elezioni.
+- **C2 · Simboli grandi (consigliata):** un simbolo grande e trasparente nell'angolo di ogni card.
+- **C3 · Mosaico:** Farmacia alta a sinistra, Bus e Necrologi a destra, Numeri utili a tutta larghezza.
+- **C4 · Tinte chiare:** colori chiari e vivaci con scritte scure.
+
+### Scelta e costruzione (23 dicembre, versione 0.16.0, approvata il 23/12)
+
+Simone: "Ok ai simboli grandi ma stai attento alle sovrapposizioni con le scritte e che si adattino alle dimensioni degli schermi."
+
+- **Menù:** meteo in alto sul cielo, foto grande della notizia (scorre da sola o col dito), Farmacie e Bus affiancati, Rifiuti, Necrologi e Numeri utili (`app/js/viste-menu.js`, fine di `app/css/stile.css`). Carattere Manrope incluso (`app/font/`).
+- **Niente sovrapposizioni:** il simbolo ha uno spazio suo (sotto le scritte nelle card alte, accanto in quelle larghe) e si rimpicciolisce con quello spazio.
+- **Schermi:** sotto gli 800 punti di altezza tutto si stringe. Controllate nel browser 27 combinazioni (da 320×568 a 600×960, tre misure di testo, chiaro, scuro, contrasto alto): nessuna scritta sotto un simbolo. Con testo normale entra intero da 360×740 in su; sugli schermi più piccoli o con testo grande si scorre.
+- **Non più nel menù:** tramonto (resta nel Meteo), indirizzo della farmacia (resta in Farmacie).
+- La card Elezioni è spenta; se si riaccende compare sopra la foto.
