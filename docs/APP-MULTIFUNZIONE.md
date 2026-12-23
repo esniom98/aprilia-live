@@ -287,7 +287,9 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 
 **Scheda semplificata (23/12, "non si vede su quale candidato sono", `app-prove/elezioni/pagina-candidato/semplice/`, approvata il 23/12).** Foto e nome restano sempre in alto; partiti in una riga; proposte con i pallini; una sola notizia e "Tutte le sue notizie". Tolti i tre tasti Partiti / Proposte / Notizie, Condividi, Candidato successivo e la riga della fonte (la fonte dei partiti va rimessa in un punto discreto prima di pubblicare). Con testo normale sta tutta in una schermata.
 
-**Card speciale nel menù (23/12, `app-prove/elezioni/card-menu/`, posizione da scegliere).** Striscia azzurra piena e bassa, "Elezioni 2027 · 1 candidato sindaco", senza foto (per non favorire un candidato). A in cima (consigliata), B sotto le Notizie, C in fondo. Per farla stare senza scorrere su schermo da 844 punti le altre card si stringono un poco; a 740 punti, con la zona rifiuti scelta, si scorre di circa 60 punti.
+**Card speciale nel menù (23/12, `app-prove/elezioni/card-menu/`, scelta la A, in cima).** Striscia azzurra piena e bassa, "Elezioni 2027 · 1 candidato sindaco", senza foto (per non favorire un candidato). A in cima (consigliata), B sotto le Notizie, C in fondo. Per farla stare senza scorrere su schermo da 844 punti le altre card si stringono un poco; a 740 punti, con la zona rifiuti scelta, si scorre di circa 60 punti.
+
+**Movimento della card (23/12, `card-menu/movimenti.gif`, da scegliere).** Richiesta: stessa dimensione, ma deve muoversi. 1 la scheda entra nell'urna; 2 le scritte si alternano; 3 un lampo di luce; 4 1 e 2 insieme (consigliato). Con "meno animazioni" attivo sul telefono la card resta ferma.
 
 **Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
