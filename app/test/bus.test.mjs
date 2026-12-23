@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { busValidi, orarioDel, cercaFermate, cercaPosti, giorniLinee, lineeDel, versiDella, tra, ora, distanza, avvisiBus, metaDi, latoFermata, METE, GRUPPI_METE } from '../js/bus.js';
-import { viaggiDel, cercaViaggi, giorniSenzaBus, orariFermata, minutiAPiedi } from '../js/viaggio.js';
+import { busValidi, unisciReti, orarioDel, comuniDi, cercaFermate, nomeChiaro, cercaPosti, tra, ora, distanza, avvisiBus, metaDi, latoFermata, METE, GRUPPI_METE } from '../js/bus.js';
+import { viaggiDel, cercaViaggi, modiPerArrivare, fermateVicine, passaggiDa, giorniSenzaBus, minutiAPiedi } from '../js/viaggio.js';
+import { inquadra, pixel } from '../js/mappa.js';
 
 // Un orario piccolo come quello di dati/bus.json: fermate, percorsi (fermata, minuti dalla partenza), corse [linea, calendario, percorso, partenza, verso]
 const ORARIO = {
@@ -37,25 +38,32 @@ const ORARIO = {
     ['AP7B', '10', 3, 8 * 60 + 20, 2]
   ]
 };
-const BUS = { aggiornato: '2026-12-21T06:00:00Z', orari: [ORARIO] };
+const FILE = { aggiornato: '2026-12-21T06:00:00Z', orari: [ORARIO] };
+const BUS = unisciReti({ urbani: FILE });
+// Cotral e treni, stessa forma: dalla stazione si va a Roma in due modi
+const COTRAL = { aggiornato: '2026-12-21T06:00:00Z', orari: [{
+  da: '2026-12-20', a: '2027-01-20', giorni: { '2026-12-21': ['1'], '2026-12-25': ['1'] }, linee: [{ id: 'Cotral', colore: '#B3261E' }],
+  fermate: [['cotral-1', 'Stazione FS', 41.5921, 12.6417], ['cotral-2', 'Roma Laurentina', 41.827, 12.481]],
+  percorsi: [[0, 0, 1, 50]], capolinea: ['Roma Laurentina'], corse: [['Cotral', '1', 0, 8 * 60 + 10, 0]], mete: [{ nome: 'Roma', capolinea: true, corse: 1, fermate: [1] }]
+}] };
+const TRENI = { aggiornato: '2026-12-21T06:00:00Z', orari: [{
+  da: '2026-12-20', a: '2027-02-20', giorni: { '2026-12-21': ['1'] }, linee: [{ id: 'Treno', colore: '#0B7F4F' }],
+  fermate: [['treno-aprilia', 'Stazione di Aprilia', 41.592, 12.6416], ['treno-termini', 'Roma Termini', 41.901, 12.501], ['treno-nettuno', 'Nettuno', 41.459, 12.661]],
+  percorsi: [[0, 0, 1, 38]], capolinea: ['Roma Termini'], corse: [['Treno', '1', 0, 8 * 60 + 25, 0]], mete: [{ nome: 'Roma', capolinea: true, corse: 1, fermate: [1] }, { nome: 'Nettuno', capolinea: true, corse: 5, fermate: [2] }]
+}] };
+const TUTTO = unisciReti({ urbani: FILE, cotral: COTRAL, treni: TRENI });
+const VERI = Object.fromEntries(['bus', 'cotral', 'treni'].map((n) => [n, JSON.parse(readFileSync(new URL(`../../dati/${n}.json`, import.meta.url), 'utf8'))]));
 // Ore italiane d'inverno = UTC + 1
 const alle = (data, hhmm) => new Date(`${data}T${hhmm}:00+01:00`);
 
 test('file valido e orario del giorno', () => {
-  assert.ok(busValidi(BUS));
+  assert.ok(busValidi(FILE));
   assert.ok(!busValidi({ orari: [] }));
   assert.ok(!busValidi(null));
-  assert.equal(orarioDel(BUS, '2026-12-21'), ORARIO);
+  assert.deepEqual(orarioDel(BUS, '2026-12-21').fermate, ORARIO.fermate);
+  assert.equal(orarioDel(undefined, '2026-12-21'), null);
+  assert.equal(unisciReti({ urbani: null, cotral: { orari: [] } }), null, 'nessun file buono');
   assert.equal(orarioDel(BUS, '2027-02-01'), null, 'oltre la fine: niente orari');
-});
-
-test('linee e giorni: oggi, sabato e domenica con il loro calendario', () => {
-  const g = giorniLinee(BUS, alle('2026-12-22', '10:00'));
-  assert.deepEqual(g.map((x) => [x.etichetta, x.data, x.servizio]), [['Oggi', '2026-12-22', 'Feriale scolastico'], ['Sabato', '2026-12-26', 'Sabato scolastico'], ['Domenica', '2026-12-27', 'Festivo']]);
-  const l = lineeDel(BUS, '2026-12-21');
-  assert.deepEqual(l.map((x) => [x.id, x.corse]), [['AP1', 1], ['AP4', 5], ['AP7B', 1]]);
-  assert.deepEqual(lineeDel(BUS, '2026-12-27').map((x) => x.corse), [0, 1, 0]);
-  assert.deepEqual(versiDella(BUS, '2026-12-21', 'AP4').map((v) => v.verso), ['Stazione FS Aprilia', 'Casa di Cura Villa Silvana']);
 });
 
 test('testi brevi: attesa, ora, distanza', () => {
@@ -81,23 +89,22 @@ test('avvisi dalle notizie: solo scioperi e deviazioni dei bus degli ultimi 3 gi
   assert.deepEqual(avvisiBus(storie, adesso).map((a) => a.link), ['https://x/3', 'https://x/1']);
 });
 
-test('mete: ogni gruppo esiste, id unici e tutte le fermate scritte ci sono in dati/bus.json', () => {
-  const b = JSON.parse(readFileSync(new URL('../../dati/bus.json', import.meta.url), 'utf8'));
-  const note = new Set(b.orari.flatMap((o) => o.fermate.map((f) => f[0])));
+test('mete: ogni gruppo esiste, id unici e ogni posto ha almeno una fermata negli orari veri', () => {
+  const note = new Set(Object.values(VERI).flatMap((f) => f.orari.flatMap((o) => o.fermate.map((x) => x[0]))));
   assert.equal(new Set(METE.map((m) => m.id)).size, METE.length);
   for (const m of METE) {
     assert.ok(GRUPPI_METE.some((g) => g.id === m.gruppo), m.id);
-    for (const f of m.fermate) assert.ok(note.has(f), `${m.id}: ${f}`);
+    assert.ok(m.fermate.some((f) => note.has(f)), m.id); // una fermata tolta dalle fonti non deve fermare la pubblicazione
   }
 });
 
 test('ricerca: fermate per parole, posti prima delle fermate', () => {
-  assert.deepEqual(cercaFermate(ORARIO, 'matteotti').map((f) => f.id), ['via-giacomo-matteotti']);
-  assert.deepEqual(cercaFermate(ORARIO, 'via Matteoti'), []); // parola sbagliata: niente
-  assert.deepEqual(cercaPosti(ORARIO, 'stazione').map((p) => p.id).slice(0, 2), ['stazione', 'campoleone']);
-  assert.deepEqual(cercaPosti(ORARIO, 'matteotti'), [{ id: 'fermata:via-giacomo-matteotti', nome: 'Via Giacomo Matteotti' }]);
-  assert.equal(metaDi(ORARIO, 'fermata:via-inghilterra').nome, 'Via Inghilterra');
-  assert.equal(metaDi(ORARIO, 'comune'), null, 'non c\'è in questo orario');
+  assert.deepEqual(cercaFermate(orarioDel(BUS, '2026-12-21'), 'matteotti').map((f) => f.id), ['via-giacomo-matteotti']);
+  assert.deepEqual(cercaFermate(orarioDel(BUS, '2026-12-21'), 'via Matteoti'), []); // parola sbagliata: niente
+  assert.deepEqual(cercaPosti(orarioDel(BUS, '2026-12-21'), 'stazione').map((p) => p.id).slice(0, 2), ['stazione', 'campoleone']);
+  assert.deepEqual(cercaPosti(orarioDel(BUS, '2026-12-21'), 'matteotti'), [{ id: 'fermata:via-giacomo-matteotti', nome: 'Via Giacomo Matteotti' }]);
+  assert.equal(metaDi(orarioDel(BUS, '2026-12-21'), 'fermata:via-inghilterra').nome, 'Via Inghilterra');
+  assert.equal(metaDi(orarioDel(BUS, '2026-12-21'), 'comune'), null, 'non c\'è in questo orario');
 });
 
 const punto = (id) => { const f = ORARIO.fermate.find((x) => x[0] === id); return [{ lat: f[2], lon: f[3] }]; };
@@ -145,22 +152,52 @@ test('cerca viaggi: oggi, dopo mezzanotte, il primo giorno con bus, vicino a pie
   assert.ok(cercaViaggi(BUS, punto('via-giacomo-matteotti'), st, alle('2026-12-21', '07:55')).piedi <= 6);
 });
 
+test('tre reti insieme: comuni fuori Aprilia, modi per arrivare, reti che mancano', () => {
+  const o = orarioDel(TUTTO, '2026-12-21');
+  assert.deepEqual([o.fermate.length, o.reti.at(-1), o.corse.length], [11, 'treni', 9]);
+  assert.deepEqual(comuniDi(o), [{ id: 'comune:nettuno', nome: 'Nettuno' }, { id: 'comune:roma', nome: 'Roma' }]);
+  const roma = metaDi(o, 'comune:roma');
+  assert.deepEqual([roma.arrivi, roma.fermate], [true, ['cotral-2', 'treno-termini']]);
+  assert.equal(cercaPosti(o, 'roma')[0].id, 'comune:roma');
+  const arrivi = roma.fermate.map((id) => { const f = o.fermate.find((x) => x[0] === id); return { id, nome: f[1], lat: f[2], lon: f[3] }; });
+  const modi = modiPerArrivare(TUTTO, punto('villa-silvana'), arrivi, alle('2026-12-21', '07:40'));
+  assert.deepEqual(modi.map((m) => [m.arrivo.id, breve(m.viaggio)]), [
+    ['cotral-2', 'AP4 villa-silvana 07:50 > stazione-fs 08:05 + Cotral cotral-1 08:10 > cotral-2 09:00'],
+    ['treno-termini', 'Treno treno-aprilia 08:25 > treno-termini 09:03']]);
+  assert.deepEqual(modi[0].viaggio.tratti.map((t) => t.rete), ['urbani', 'cotral']);
+  assert.equal(nomeChiaro(o, 'Laurentina (Metro B) (Roma)'), 'Roma, Laurentina (Metro B)');
+  assert.equal(nomeChiaro(o, 'Via Cattaneo (Cimitero)'), 'Via Cattaneo (Cimitero)');
+  assert.deepEqual(cercaFermate(o, 'stazione').map((f) => f.qui), [true, true, true]);
+  assert.equal(cercaFermate(o, 'termini')[0].qui, false, 'a Roma non si conoscono tutte le corse');
+  assert.deepEqual(giorniSenzaBus(TUTTO, alle('2026-12-22', '10:00')), ['2026-12-25'], 'il 25 passa Cotral, ma i bus urbani no');
+  assert.equal(orarioDel(unisciReti({ urbani: FILE, treni: { orari: [] } }), '2026-12-21').fermate.length, 6, 'file rovinato: si va avanti con gli altri');
+});
+
+test('fermate vicine e cosa passa: bus urbani, Cotral e treni nello stesso posto', () => {
+  const o = orarioDel(TUTTO, '2026-12-21');
+  const [f] = fermateVicine(o, '2026-12-21', { lat: 41.592, lon: 12.6416 }, 3);
+  assert.deepEqual(f.linee.map((l) => l.id), ['AP1', 'AP4', 'Cotral', 'Treno']);
+  assert.deepEqual(passaggiDa(o, '2026-12-21', f.indici).map((v) => [v.linea, v.verso, v.orari.map(ora)]), [
+    ['AP4', 'Casa di Cura Villa Silvana', ['08:05']], ['Cotral', 'Roma Laurentina', ['08:10']], ['Treno', 'Roma Termini', ['08:25']], ['AP1', 'Stazione FS Aprilia', ['23:50']]]);
+});
+
+test('mappa: inquadra tutti i punti nel riquadro', () => {
+  const punti = [{ lat: 41.592, lon: 12.6416 }, { lat: 41.6, lon: 12.66 }];
+  const { zoom, centro } = inquadra(punti, 358, 180);
+  const c = pixel(centro, zoom);
+  for (const p of punti) { const q = pixel(p, zoom); assert.ok(Math.abs(q.x - c.x) <= 135 && Math.abs(q.y - c.y) <= 46); }
+  assert.equal(inquadra([punti[0]], 358, 180).zoom, 17);
+  assert.ok(inquadra([punti[0], { lat: 41.901, lon: 12.501 }], 358, 180).zoom < 12);
+});
+
 test('giorni senza bus: feste vicine', () => {
   assert.deepEqual(giorniSenzaBus(BUS, alle('2026-12-22', '10:00')), ['2026-12-25']);
   assert.deepEqual(giorniSenzaBus(BUS, alle('2026-12-26', '10:00')), []);
 });
 
-test('orari a una fermata: come il foglio alla fermata', () => {
-  const q = orariFermata(BUS, '2026-12-21', 'AP4', 'Stazione FS Aprilia', 'via-giacomo-matteotti');
-  assert.deepEqual(q.orari.map(ora), ['08:02', '08:53', '10:03']);
-  assert.deepEqual(q.fermate.map((f) => f.id), ['villa-silvana', 'via-inghilterra', 'via-giacomo-matteotti'], 'al capolinea finale non si sale');
-  assert.equal(orariFermata(BUS, '2026-12-21', 'AP4', 'Stazione FS Aprilia', 'mai-vista').fermata.id, 'villa-silvana');
-  assert.deepEqual(orariFermata(BUS, '2026-12-25', 'AP4', 'Stazione FS Aprilia').orari, []);
-});
-
 test('dati veri: tra gli 8 posti più cercati c\'è quasi sempre un viaggio', () => {
-  const b = JSON.parse(readFileSync(new URL('../../dati/bus.json', import.meta.url), 'utf8'));
-  const o = b.orari.at(-1);
+  const b = unisciReti({ urbani: VERI.bus });
+  const o = VERI.bus.orari.at(-1);
   const data = Object.keys(o.giorni).find((g) => o.giorni[g].includes('10') || o.giorni[g].includes('11'));
   if (!data) return; // nessun giorno feriale normale nell'orario di oggi
   const posti = METE.filter((m) => m.gruppo === 'principali').map((m) => ({ id: m.id, punti: m.fermate.map((f) => o.fermate.find((x) => x[0] === f)).filter(Boolean).map((f) => ({ lat: f[2], lon: f[3] })) })).filter((p) => p.punti.length);
@@ -186,7 +223,7 @@ test('da che lato aspettare: verso la prossima strada, mai al capolinea o con un
 
 test('viaggi con i pali: posizione del lato giusto', () => {
   const o = { ...ORARIO, pali: ORARIO.fermate.map((f) => [f[2] + 0.0001, f[3]]), paliPercorsi: ORARIO.percorsi.map((p) => p.filter((_, k) => k % 2 === 0)) };
-  const [v] = viaggiDel({ orari: [o] }, '2026-12-21', punto('villa-silvana'), punto('stazione-fs'), 7 * 60);
+  const [v] = viaggiDel(unisciReti({ urbani: { orari: [o] } }), '2026-12-21', punto('villa-silvana'), punto('stazione-fs'), 7 * 60);
   assert.deepEqual([v.tratti[0].da.lat, v.tratti[0].da.capolinea, v.piedi1], [ORARIO.fermate[0][2] + 0.0001, true, 0]);
   assert.equal(viaggiDel(BUS, '2026-12-21', punto('villa-silvana'), punto('stazione-fs'), 7 * 60)[0].tratti[0].da.lato, null, 'senza pali tutto funziona come prima');
 });

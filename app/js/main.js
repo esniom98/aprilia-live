@@ -1,8 +1,8 @@
 // Avvio dell'app: carica le notizie, disegna le schermate, gestisce stile e tema, salvate e aggiornamenti.
 import { h } from './dom.js';
-import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_BUS, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
+import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
-import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheNecrologi, cacheNumeri, cacheBus, cacheElezioni, cacheElNotizie } from './memoria.js';
+import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheNecrologi, cacheNumeri, cacheReti, cacheElezioni, cacheElNotizie } from './memoria.js';
 import { meteoValido } from './meteo.js';
 import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
 import { attivaTira } from './tira.js';
@@ -18,7 +18,8 @@ import { disegnaBarra, chiudiAltro, tastiTesta } from './viste-barra.js';
 import { vistaNumeri } from './viste-numeri.js';
 import { numeriValidi } from './numeri.js';
 import { vistaBus, indietroBus, statoBus } from './viste-bus.js';
-import { busValidi } from './bus.js';
+import { busValidi, unisciReti } from './bus.js';
+import { chiudiMappa } from './mappa.js';
 import { vistaElezioni } from './viste-elezioni.js';
 import { elezioniValide } from './elezioni.js';
 import { rifiutiValidi, oggiIso } from './rifiuti.js';
@@ -38,7 +39,7 @@ const ctx = {
   necrologi: null,
   numeri: null,
   bus: undefined, // undefined = non ancora caricato; null = non disponibile
-  busStrumento: 'viaggio', // 'viaggio' | 'orari'
+  busStrumento: 'viaggio', // 'viaggio' | 'fermate'
   busStato: statoBus(),
   elezioni: undefined, // undefined = non ancora caricate
   elNotizie: null,
@@ -74,7 +75,7 @@ const ctx = {
   vai: (vista) => (vista === 'home' ? vaiAllaHomeTop() : vista === 'menu' ? vaiAlMenu() : vai(vista)),
   vaiAlleNotizie: () => vaiAllaHomeTop(),
   vaiCategoria: (c) => cambiaCategoria(c),
-  mostraBus(strumento) { Object.assign(ctx, { busStrumento: strumento, busStato: statoBus() }); disegna(); contenuto.scrollTop = 0; },
+  mostraBus(strumento) { Object.assign(ctx, { busStrumento: strumento, busStato: { ...statoBus(), posizione: ctx.busStato.posizione } }); disegna(); contenuto.scrollTop = 0; },
   mostraElezioni(strumento, solo = null) { Object.assign(ctx, { elStrumento: strumento, elCandidato: null, elSolo: solo }); disegna(); contenuto.scrollTop = 0; },
   apriCandidato(id) { ctx.elCandidato = id; disegna(); contenuto.scrollTop = 0; },
   cercaNecrologi(aperta) { Object.assign(ctx, { necCercaAperta: aperta, necCerca: '' }); disegna(); contenuto.scrollTop = 0; },
@@ -210,6 +211,7 @@ function disegna(pezzi) {
 }
 
 function vai(vista) {
+  chiudiMappa();
   chiudiFoglio();
   chiudiAltro();
   if (vista === 'farmacie') { if (!ctx.farmacie) { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; } caricaFarmacie(); }
@@ -319,15 +321,18 @@ async function caricaNumeri() {
   } catch { /* senza rete restano gli ultimi numeri visti */ }
 }
 
-// Orari dei bus (dati/bus.json, dal GTFS di Astral). Un file non valido si ignora: restano gli ultimi orari visti, finché coprono il giorno.
+// Orari di bus urbani, Cotral e treni: tre file, ognuno per conto suo. Un file non valido si ignora: restano gli ultimi orari visti, finché coprono il giorno.
+let fileReti = {};
 async function caricaBus() {
-  try {
-    const dati = await scaricaJson(URL_BUS);
-    if (!busValidi(dati)) { if (ctx.bus === undefined) ctx.bus = null; return; }
-    if (ctx.bus && Date.parse(dati.aggiornato) < Date.parse(ctx.bus.aggiornato)) return;
-    ctx.bus = dati;
-    cacheBus.scrivi(dati);
-  } catch { if (ctx.bus === undefined) ctx.bus = null; /* senza rete restano gli ultimi orari visti */ }
+  const esiti = await Promise.allSettled(Object.entries(URL_RETI).map(async ([rete, indirizzi]) => {
+    const dati = await scaricaJson(indirizzi, 15000);
+    if (!busValidi(dati) || Date.parse(dati.aggiornato) <= Date.parse(fileReti[rete]?.aggiornato)) return false;
+    fileReti = { ...fileReti, [rete]: dati };
+    cacheReti.scrivi(rete, dati);
+    return true;
+  }));
+  if (!esiti.some((e) => e.value)) { if (ctx.bus !== undefined) return; }
+  ctx.bus = unisciReti(fileReti);
   if (['menu', 'bus'].includes(ctx.vista) && !stoScrivendo()) disegna();
 }
 
@@ -400,7 +405,8 @@ if (meteoValido(cacheMeteo.leggi())) { ctx.meteo = cacheMeteo.leggi(); }
 if (rifiutiValidi(cacheRifiuti.leggi())) ctx.rifiuti = cacheRifiuti.leggi();
 if (necrologiValidi(cacheNecrologi.leggi())) ctx.necrologi = cacheNecrologi.leggi();
 if (numeriValidi(cacheNumeri.leggi())) ctx.numeri = cacheNumeri.leggi();
-if (busValidi(cacheBus.leggi())) ctx.bus = cacheBus.leggi();
+fileReti = Object.fromEntries(Object.entries(cacheReti.leggi()).filter(([, f]) => busValidi(f)));
+ctx.bus = unisciReti(fileReti) ?? undefined;
 if (farmacieValide(cacheFarmacie.leggi())) ctx.farmacie = cacheFarmacie.leggi();
 if (elezioniValide(cacheElezioni.leggi())) ctx.elezioni = cacheElezioni.leggi();
 ctx.elNotizie = cacheElNotizie.leggi();
@@ -432,7 +438,7 @@ function chiudiSceltaZona() {
   return true;
 }
 attivaIndietro({
-  chiudiSovrapposto: () => chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
+  chiudiSovrapposto: () => chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
   siTrovaInTop: () => ctx.vista === 'menu' && contenuto.scrollTop < 40, // dal menù Indietro esce dall'app; da ogni altra schermata torna al menù
   vaiInTop: () => { ctx.ricerca = ''; if (ctx.vista === 'home' && ctx.categoria !== 'top') { ctx.categoria = 'top'; vai('home'); $('schede').scrollLeft = 0; } else vai('menu'); },
   bloccato: () => !$('aggiornamento').hidden,

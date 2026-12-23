@@ -31,6 +31,7 @@ export const PERCORSI = {
   turno: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
   aperte: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6',
   viaggio: 'M5 12h14M13 6l6 6-6 6',
+  fermate: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   vicino: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   ore: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
   giorni: 'M4 19h16M7 16V10M12 16V6M17 16v-4',
@@ -71,7 +72,7 @@ function usaStrumento(ctx, vista, id) {
     necrologi: { recenti: () => ctx.cercaNecrologi(false), funerali: () => { ctx.cercaNecrologi(false); scorriA([...document.querySelectorAll('#contenuto .nec-titolo')].find((e) => !e.textContent.startsWith(TITOLO_RECENTI))); }, cerca: () => { ctx.cercaNecrologi(true); q('input')?.focus(); } },
     numeri: { 112: () => inCima(), salute: () => scorriA(sezione('salute')), comune: () => scorriA(sezione('comune')) },
     elezioni: { candidati: () => ctx.mostraElezioni('candidati'), voto: () => ctx.mostraElezioni('notizie') },
-    bus: { viaggio: () => ctx.mostraBus('viaggio'), orari: () => ctx.mostraBus('orari') }
+    bus: { viaggio: () => ctx.mostraBus('viaggio'), fermate: () => ctx.mostraBus('fermate') }
   };
   azioni[vista]?.[id]?.();
   disegnaBarra(ctx);
