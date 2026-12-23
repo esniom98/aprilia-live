@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "8f1fde8c2b16",
+   "titolo": "Paura sulla Pontina, anziano la imbocca contro mano",
+   "sottotitolo": "Attimi di grande tensione la notte scorsa lungo la Strada Statale 148 Pontina, dove il tempestivo intervento di una pattuglia della Polizia Stradale di Aprilia ha scongiurato un…",
+   "link": "https://www.h24notizie.com/2026/12/23/paura-sulla-pontina-anziano-la-imbocca-contro-mano/",
+   "immagine": null,
+   "data": "2026-12-23T11:26:03.000Z",
+   "sezioniSito": [
+    "area nord",
+    "cronaca",
+    "contromano",
+    "flash",
+    "pontina"
+   ],
+   "fonte": "h24 notizie",
+   "fonteId": "h24notizie",
+   "categoria": "viabilita",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"pontina\" nel titolo, \"pontina\" nel sottotitolo, \"polizia stradale\" nel sottotitolo (4 punti)",
+   "immagineTentativi": 1
+  },
+  {
    "id": "1053d6658f0a",
    "titolo": "Non basta essere bravi",
    "sottotitolo": "Immaginate vostro figlio fra dieci anni. È seduto a un tavolo con persone cresciute in Paesi...",
@@ -15,7 +36,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "22d41dc8472d",
