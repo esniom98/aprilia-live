@@ -2,7 +2,7 @@
 import { h, icona } from './dom.js';
 import { lente } from './viste-farmacie.js';
 import { adessoAprilia } from './farmacie.js';
-import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, giornoBreve, rigaFunerale, rigaMorte, esequieFinite, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
+import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, giornoBreve, rigaFunerale, rigaMorte, esequieFinite, PAGINA_ANNUNCI, PAGINA_CAROSI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { oggiIso, giornoEMese } from './rifiuti.js';
 
 // Una candela accesa: sobria, adatta all'argomento
@@ -11,15 +11,15 @@ export const CANDELA = 'M12 2.5c1.700 2.100 2.200 3.500 0 5.600-2.200-2.100-1.70
 export const testaNecrologi = (ctx) => ctx.testaFarmacie([h('span', { class: 'farmacie-titolo' }, h('span', { class: 'titolo-simbolo nec-titolo-icona', 'aria-hidden': 'true' }, icona(CANDELA)), 'Necrologi')]);
 
 const ICONA_SITO = 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3.5 12h17M12 3c2.6 2.6 3.6 5.6 3.6 9s-1 6.4-3.6 9c-2.6-2.6-3.6-5.6-3.6-9s1-6.4 3.6-9z';
-const linkFonte = (ctx) => h('button', { type: 'button', class: 'rif-link nec-fonte', onclick: () => ctx.apri({ link: PAGINA_ANNUNCI }) },
+const linkSito = (ctx, link, titolo, sotto) => h('button', { type: 'button', class: 'rif-link nec-fonte', onclick: () => ctx.apri({ link }) },
   h('span', { class: 'rif-link-icona', 'aria-hidden': 'true' }, icona(ICONA_SITO)),
-  h('span', { class: 'rif-link-testi' }, h('strong', {}, 'Tutti gli annunci su Aprilia News'), h('small', {}, 'Apre il sito')),
+  h('span', { class: 'rif-link-testi' }, h('strong', {}, titolo), h('small', {}, sotto)),
   h('span', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗'));
-
-const linkFuner24 = (ctx) => h('button', { type: 'button', class: 'rif-link nec-fonte', onclick: () => ctx.apri({ link: PAGINA_FUNER24 }) },
-  h('span', { class: 'rif-link-icona', 'aria-hidden': 'true' }, icona(ICONA_SITO)),
-  h('span', { class: 'rif-link-testi' }, h('strong', {}, 'Annunci su Funer24'), h('small', {}, 'Altri annunci di Aprilia, apre il sito')),
-  h('span', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗'));
+const linkFonti = (ctx) => [
+  linkSito(ctx, PAGINA_ANNUNCI, 'Tutti gli annunci su Aprilia News', 'Apre il sito'),
+  linkSito(ctx, PAGINA_CAROSI, 'Tutti gli annunci di Carosi', 'Apre il sito'),
+  linkSito(ctx, PAGINA_FUNER24, 'Annunci su Funer24', 'Altri annunci di Aprilia, apre il sito')
+];
 
 export const TITOLO_RECENTI = 'Ci hanno lasciato di recente';
 const etaDi = (a) => (Number.isInteger(a.eta) && a.eta > 0 && a.eta < 125 ? `${a.eta} anni` : null);
@@ -38,7 +38,7 @@ function riga(ctx, a, oggi, minuti, tipo) {
   const iniziato = tipo === 'ora' && funeraleIniziato(f, oggi, minuti);
   const passato = f && !daFare ? `Funerale svolto il ${giornoEMese(f.data)}` : 'Funerale da confermare';
   const quando = daFare ? rigaFunerale(a, oggi, minuti) : passato;
-  const morte = tipo === 'passato' || tipo === 'cerca' ? rigaMorte(a, oggi) : null;
+  const morte = tipo === 'passato' || tipo === 'cerca' || (tipo === 'recente' && !a.decesso?.data) ? rigaMorte(a, oggi) : null;
   const voce = [`${a.nome}${eta ? `, ${eta}` : ''}`, morte, tipo === 'ora' ? `Funerale alle ${f.ora}${iniziato ? ', già iniziato' : ''}` : quando, tipo === 'ora' ? f.luogo : null].filter(Boolean).join('. ');
   return h('button', { type: 'button', class: `nec-voce nec-riga-${tipo}`, 'aria-label': `${voce}. Leggi l'annuncio`, onclick: () => ctx.apri({ link: a.link }) },
     tipo === 'ora' && h('span', { class: 'nec-ora' }, f.ora, iniziato && h('small', {}, 'iniziato')),
@@ -72,12 +72,12 @@ export function vistaNecrologi(ctx) {
   testaNecrologi(ctx);
   const oggi = oggiIso();
   const minuti = adessoAprilia().minuti;
-  const nota = h('p', { class: 'nota' }, `Annunci pubblicati dalle agenzie funebri su Aprilia News. Qui restano ${GIORNI_TENUTI} giorni. L'app non copia testi né foto: toccando un nome si apre la pagina originale.`);
+  const nota = h('p', { class: 'nota' }, `Annunci pubblicati dalle agenzie funebri su Aprilia News e sul sito di Carosi Funeral Service. Qui restano ${GIORNI_TENUTI} giorni. Carosi non indica la data del decesso: vale il giorno dell'annuncio. L'app non copia testi né foto: toccando un nome si apre la pagina originale.`);
   const tutti = tuttiRecenti(ctx.necrologi, oggi);
   if (!tutti.length) {
-    return [h('p', { class: 'vuoto' }, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.'), linkFonte(ctx), linkFuner24(ctx), nota];
+    return [h('p', { class: 'vuoto' }, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.'), ...linkFonti(ctx), nota];
   }
-  const fondo = [linkFonte(ctx), linkFuner24(ctx), nota];
+  const fondo = [...linkFonti(ctx), nota];
 
   if (ctx.necCercaAperta) {
     ctx.necCerca ??= '';

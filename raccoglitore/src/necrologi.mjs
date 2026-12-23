@@ -1,4 +1,4 @@
-// Necrologi di Aprilia, letti dall'elenco pubblico di Aprilia News (aprilianews.it/servizi/necrologi/).
+// Necrologi di Aprilia, letti dall'elenco pubblico di Aprilia News (aprilianews.it/servizi/necrologi/). La seconda fonte (Carosi) e l'unione sono in necrologi-carosi.mjs.
 // Regole (argomento delicato): si tengono SOLO i dati essenziali (nome, età, data e luogo del decesso, esequie se si leggono con certezza)
 // e il link all'annuncio originale. Niente foto, niente testo dell'annuncio, niente commenti. Si conservano 30 giorni.
 // Poche pagine per giro, pausa tra una richiesta e l'altra, robots.txt rispettato. Se qualcosa non torna, quel dato resta vuoto
@@ -17,8 +17,8 @@ const MAX_SCARTATI = 80; // id già letti e troppo vecchi: serve solo a non rile
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const GIORNI_SETT = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 
-const pulisci = (t) => String(t ?? '').replace(/&nbsp;/g, ' ').replace(/&#0?39;|&apos;|&rsquo;|&#8217;/g, "'").replace(/&amp;/g, '&').replace(/&quot;|&#8220;|&#8221;/g, '"').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-const iso = (g, m, a) => `${a}-${String(m).padStart(2, '0')}-${String(g).padStart(2, '0')}`;
+export const pulisci = (t) => String(t ?? '').replace(/&nbsp;/g, ' ').replace(/&#0?39;|&apos;|&rsquo;|&#8217;/g, "'").replace(/&amp;/g, '&').replace(/&quot;|&#8220;|&#8221;/g, '"').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+export const iso = (g, m, a) => `${a}-${String(m).padStart(2, '0')}-${String(g).padStart(2, '0')}`;
 
 /** "Aprilia (LT) , 21/11/2026" -> { data: '2026-11-21', luogo: 'Aprilia (LT)' } oppure null. */
 function leggiDecesso(testo) {
@@ -58,7 +58,7 @@ export function leggiDettaglio(html, { id, link }) {
   return { id, nome, eta: eta ? Number(eta) : null, decesso, link, funerale: leggiEsequie(pagina, decesso.data) };
 }
 
-const giornoSettimana = (data) => GIORNI_SETT[new Date(`${data}T12:00:00Z`).getUTCDay()];
+export const giornoSettimana = (data) => GIORNI_SETT[new Date(`${data}T12:00:00Z`).getUTCDay()];
 
 /** Esequie dalla pagina dell'annuncio: { data, ora, luogo } oppure null se non si legge con certezza.
  *  La frase è libera ("Il funerale avrà luogo lunedì 21 Dicembre alle ore 10:30, presso la Chiesa ..."): senza anno,
@@ -85,21 +85,24 @@ export function leggiEsequie(html, dataDecesso) {
   return null;
 }
 
-/** Tiene gli annunci con decesso negli ultimi `GIORNI` giorni (e non nel futuro), dal più recente. */
+/** Il giorno di un annuncio: il decesso oppure, se la fonte non lo scrive, il giorno di pubblicazione. */
+export const dataAnnuncio = (a) => a.decesso?.data ?? a.pubblicato;
+
+/** Tiene gli annunci con decesso (o pubblicazione) negli ultimi `GIORNI` giorni (e non nel futuro), dal più recente. */
 export function recenti(annunci, oggi) {
   const limite = new Date(Date.parse(`${oggi}T12:00:00Z`) - GIORNI * 86400_000).toISOString().slice(0, 10);
-  return annunci.filter((a) => a.decesso.data >= limite && a.decesso.data <= oggi)
-    .sort((a, b) => b.decesso.data.localeCompare(a.decesso.data) || a.nome.localeCompare(b.nome));
+  return annunci.filter((a) => dataAnnuncio(a) >= limite && dataAnnuncio(a) <= oggi)
+    .sort((a, b) => dataAnnuncio(b).localeCompare(dataAnnuncio(a)) || a.nome.localeCompare(b.nome));
 }
 
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
-async function scarica(fetchFn, url) {
+export async function scarica(fetchFn, url) {
   const r = await fetchFn(url, { headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'it' }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`${url}: risposta ${r.status}`);
   return r.text();
 }
 
-/** Costruisce dati/necrologi.json. attuale: il file di prima (per non rileggere gli annunci già letti). Se non riesce a leggere l'elenco: errore. */
+/** Legge gli annunci di Aprilia News. attuale: il file di prima (per non rileggere gli annunci già letti). Se non riesce a leggere l'elenco: errore. */
 export async function costruisciNecrologi({ oggi, adesso = new Date(), attuale = null, fetchFn = fetch, attesa = 1500, maxPagine = 6, maxDettagli = 12, maxArchivio = 4, maxNuovi = 12 } = {}) {
   const robots = await scarica(fetchFn, `${ORIGINE}/robots.txt`).catch(() => '');
   if (vietato(robots, '/servizi/necrologi/')) throw new Error('robots.txt non permette la lettura');

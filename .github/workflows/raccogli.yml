@@ -64,8 +64,8 @@ jobs:
         if: steps.serve.outputs.fare == 'si'
         continue-on-error: true
         run: node raccoglitore/src/aggiorna-turno.mjs
-      # necrologi (raccoglitore/src/necrologi.mjs): annunci di Aprilia News degli ultimi 30 giorni, al massimo ogni 2 ore.
-      # Se il sito non risponde o cambia forma, il file resta com'è.
+      # necrologi (raccoglitore/src/necrologi.mjs e necrologi-carosi.mjs): annunci di Aprilia News e di Carosi degli ultimi 30 giorni, al massimo ogni ora.
+      # Se un sito non risponde o cambia forma, restano i suoi annunci già salvati.
       - name: Leggi i necrologi
         if: steps.serve.outputs.fare == 'si'
         continue-on-error: true
