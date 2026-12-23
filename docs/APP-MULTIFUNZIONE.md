@@ -409,3 +409,11 @@ Simone: "Ok ai simboli grandi ma stai attento alle sovrapposizioni con le scritt
 - **Schermi:** sotto gli 800 punti di altezza tutto si stringe. Controllate nel browser 27 combinazioni (da 320×568 a 600×960, tre misure di testo, chiaro, scuro, contrasto alto): nessuna scritta sotto un simbolo. Con testo normale entra intero da 360×740 in su; sugli schermi più piccoli o con testo grande si scorre.
 - **Non più nel menù:** tramonto (resta nel Meteo), indirizzo della farmacia (resta in Farmacie).
 - La card Elezioni è spenta; se si riaccende compare sopra la foto.
+
+### Aprire le Notizie più comodamente (23 dicembre, da scegliere)
+
+Simone: la home piace, ma per aprire le Notizie bisogna toccare la parola "Notizie"; serve qualcosa di più fruibile. Tre proposte in `app-prove/menu-iniziale/notizie-piu-comode/`:
+
+- **Barra sotto la foto (consigliata):** "Tutte le notizie ›" a tutta larghezza.
+- **Titoli e tasto:** altri due titoli sotto la foto, poi il tasto.
+- **Tasto grande sulla foto:** in alto a destra.
