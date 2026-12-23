@@ -1,9 +1,9 @@
-// Schermata "Necrologi": "Nuovi annunci", i funerali giorno per giorno e quelli già svolti, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
+// Schermata "Necrologi": "Ci hanno lasciato" (ultimi 3 giorni), i funerali giorno per giorno e quelli già svolti, sempre con il link all'annuncio originale. Niente foto, niente testi copiati.
 import { h, icona } from './dom.js';
 import { lente } from './viste-farmacie.js';
 import { adessoAprilia } from './farmacie.js';
-import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, rigaFunerale, rigaMorte, esequieFinite, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
-import { oggiIso } from './rifiuti.js';
+import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, rigaFunerale, rigaMorte, esequieFinite, PAGINA_ANNUNCI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
+import { oggiIso, giornoEMese } from './rifiuti.js';
 
 // Una candela accesa: sobria, adatta all'argomento
 export const CANDELA = 'M12 2.5c1.700 2.100 2.200 3.500 0 5.600-2.200-2.100-1.700-3.500 0-5.600zM8.500 11.500h7V21h-7zM7 21h10';
@@ -21,25 +21,39 @@ const linkFuner24 = (ctx) => h('button', { type: 'button', class: 'rif-link nec-
   h('span', { class: 'rif-link-testi' }, h('strong', {}, 'Annunci su Funer24'), h('small', {}, 'Altri annunci di Aprilia, apre il sito')),
   h('span', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗'));
 
+export const TITOLO_RECENTI = 'Ci hanno lasciato';
 const etaDi = (a) => (Number.isInteger(a.eta) && a.eta > 0 && a.eta < 125 ? `${a.eta} anni` : null);
 
+const SEGNAPOSTO = 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z';
+
 /**
- * Tutta la riga apre l'annuncio originale. tipo: 'ora' (orario grande e chiesa), 'nuovo' (decesso e quando è il funerale),
- * 'passato' (solo il decesso).
+ * Tutta la riga apre l'annuncio originale. tipo: 'ora' (orario in evidenza e chiesa), 'recente' (sotto il giorno del decesso: quando è il funerale),
+ * 'cerca' (decesso e funerale), 'passato' (decesso e giorno del funerale, senza riquadri).
  */
 function riga(ctx, a, oggi, minuti, tipo) {
   const eta = etaDi(a);
-  const sotto = tipo === 'ora' ? [a.funerale.luogo] : tipo === 'nuovo' ? [rigaMorte(a, oggi), rigaFunerale(a, oggi, minuti)] : [rigaMorte(a, oggi)];
-  const voce = [`${a.nome}${eta ? `, ${eta}` : ''}`, tipo === 'ora' ? `Funerale alle ${a.funerale.ora}` : null, ...sotto].filter(Boolean).join('. ');
-  return h('button', { type: 'button', class: 'nec-voce', 'aria-label': `${voce}. Leggi l'annuncio`, onclick: () => ctx.apri({ link: a.link }) },
-    tipo === 'ora' && h('span', { class: 'nec-ora' }, a.funerale.ora),
+  const f = a.funerale;
+  const daFare = f && !esequieFinite(f, oggi, minuti);
+  const [chiesa, zona] = luogoDiviso(f?.luogo);
+  const iniziato = tipo === 'ora' && funeraleIniziato(f, oggi, minuti);
+  const passato = f && !daFare ? `Funerale svolto il ${giornoEMese(f.data)}` : 'Funerale da confermare';
+  const quando = daFare ? rigaFunerale(a, oggi, minuti) : passato;
+  const morte = tipo === 'passato' || tipo === 'cerca' ? rigaMorte(a, oggi) : null;
+  const voce = [`${a.nome}${eta ? `, ${eta}` : ''}`, morte, tipo === 'ora' ? `Funerale alle ${f.ora}${iniziato ? ', già iniziato' : ''}` : quando, tipo === 'ora' ? f.luogo : null].filter(Boolean).join('. ');
+  return h('button', { type: 'button', class: `nec-voce nec-riga-${tipo}`, 'aria-label': `${voce}. Leggi l'annuncio`, onclick: () => ctx.apri({ link: a.link }) },
+    tipo === 'ora' && h('span', { class: 'nec-ora' }, f.ora, iniziato && h('small', {}, 'iniziato')),
+    tipo === 'recente' && h('span', { class: 'nec-candela', 'aria-hidden': 'true' }, icona(CANDELA)),
     h('span', { class: 'nec-testi' },
       h('strong', {}, a.nome, eta && h('small', {}, ` ${eta}`)),
-      ...sotto.map((t, i) => t && h('span', { class: i === 1 ? 'nec-quando' : null }, t))),
+      morte && h('span', {}, morte),
+      tipo === 'ora' && chiesa && h('span', {}, chiesa),
+      tipo === 'ora' && zona && h('span', { class: 'nec-zona' }, icona(SEGNAPOSTO), zona),
+      tipo !== 'ora' && h('span', { class: daFare ? 'nec-quando' : null }, quando)),
     h('span', { class: 'nec-freccia', 'aria-hidden': 'true' }, '›'));
 }
 
 const foglio = (...figli) => h('div', { class: 'nec-foglio' }, ...figli);
+const giorno = (nome, data) => h('h3', { class: 'nec-giorno' }, nome, h('small', {}, ` ${data}`));
 const titolo = (nome, data) => h('h2', { class: 'nec-titolo' }, nome, data && h('small', {}, ` ${data}`));
 
 // Cerca per nome, senza badare a maiuscole e accenti
@@ -62,7 +76,7 @@ export function vistaNecrologi(ctx) {
     const mostra = () => {
       const q = semplice(ctx.necCerca).trim();
       const trovati = q ? tutti.filter((a) => semplice(a.nome).includes(q)) : [];
-      lista.replaceChildren(...(trovati.length ? [foglio(...trovati.map((a) => riga(ctx, a, oggi, minuti, 'nuovo')))] : [h('p', { class: 'vuoto' }, q ? 'Nessun annuncio con questo nome.' : 'Scrivi un nome o un cognome.')]));
+      lista.replaceChildren(...(trovati.length ? [foglio(...trovati.map((a) => riga(ctx, a, oggi, minuti, 'cerca')))] : [h('p', { class: 'vuoto' }, q ? 'Nessun annuncio con questo nome.' : 'Scrivi un nome o un cognome.')]));
     };
     mostra();
     const chiudi = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Chiudi la ricerca', onclick: () => ctx.cercaNecrologi(false) }, '✕');
@@ -71,12 +85,12 @@ export function vistaNecrologi(ctx) {
     return [h('div', { class: 'cerca-box nec-cerca' }, lente(), campo, chiudi), lista, ...fondo];
   }
 
-  const { nuovi, funerali, daConfermare, svolti } = elencoPerGiorno(ctx.necrologi, oggi, minuti);
+  const { recenti, funerali, daConfermare, svolti } = elencoPerGiorno(ctx.necrologi, oggi, minuti);
   const GRUPPO = 5; // dei funerali già svolti si mostrano i primi, gli altri dietro "Mostra altri"
   const passati = ctx.necTutti ? svolti : svolti.slice(0, GRUPPO);
   return [
     h('p', { class: 'nec-guida' }, "Tocca un nome per leggere l'annuncio."),
-    ...(nuovi.length ? [titolo('Nuovi annunci'), foglio(...nuovi.map((a) => riga(ctx, a, oggi, minuti, 'nuovo')))] : []),
+    ...(recenti.length ? [titolo(TITOLO_RECENTI, 'negli ultimi giorni'), foglio(...recenti.flatMap((g) => [giorno(...giornoDecesso(g.data, oggi)), ...g.annunci.map((a) => riga(ctx, a, oggi, minuti, 'recente'))]))] : []),
     ...funerali.flatMap((g) => [titolo(...titoloGiorno(g.data, oggi)), foglio(...g.annunci.map((a) => riga(ctx, a, oggi, minuti, 'ora')))]),
     ...(daConfermare.length ? [titolo('Funerale da confermare'), foglio(...daConfermare.map((a) => riga(ctx, a, oggi, minuti, 'passato')))] : []),
     ...(svolti.length ? [titolo('Funerali già svolti'), foglio(...passati.map((a) => riga(ctx, a, oggi, minuti, 'passato')),

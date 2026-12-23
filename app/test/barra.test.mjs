@@ -48,9 +48,9 @@ test('tastiBarra: Notizie segue la categoria, Necrologi segue la parte della pag
   assert.deepEqual(acceso(tastiBarra('home', undefined, false, { categoriaTop: true })), ['top']);
   assert.deepEqual(acceso(tastiBarra('home', undefined, false, { categoriaTop: false })), ['categorie']);
   assert.deepEqual(acceso(tastiBarra('home', undefined, false, { strumento: 'cerca', categoriaTop: true })), ['cerca']);
-  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, { strumento: 'svolti' })), ['svolti']);
+  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, { strumento: 'funerali' })), ['funerali']);
   assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, {})), ['funerali']);
-  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, { strumento: 'svolti', necCercaAperta: true })), ['cerca']);
+  assert.deepEqual(acceso(tastiBarra('necrologi', undefined, false, { strumento: 'funerali', necCercaAperta: true })), ['cerca']);
 });
 test('tastiBarra nei Bus: Viaggio · Orari, acceso secondo la parte della pagina', () => {
   assert.deepEqual(tastiBarra('bus', undefined).map((x) => x.nome), ['Home', 'Viaggio', 'Orari', 'Sezioni']);

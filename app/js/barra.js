@@ -44,7 +44,7 @@ export const STRUMENTI = {
   farmacie: [{ id: 'turno', nome: 'Di turno' }, { id: 'aperte', nome: 'Aperte ora' }, { id: 'vicino', nome: 'Vicino a me' }],
   oggi: [{ id: 'ore', nome: 'Ore' }, { id: 'giorni', nome: 'Giorni' }, { id: 'aria', nome: 'Aria' }],
   rifiuti: [{ id: 'oggi', nome: 'Oggi' }, { id: 'calendario', nome: 'Calendario' }, { id: 'cosa', nome: 'Cosa butto?' }],
-  necrologi: [{ id: 'funerali', nome: 'Funerali' }, { id: 'svolti', nome: 'Già svolti' }, { id: 'cerca', nome: 'Cerca' }],
+  necrologi: [{ id: 'recenti', nome: 'Recenti' }, { id: 'funerali', nome: 'Funerali' }, { id: 'cerca', nome: 'Cerca' }],
   numeri: [{ id: '112', nome: '112' }, { id: 'salute', nome: 'Salute' }, { id: 'comune', nome: 'Comune' }],
   bus: [{ id: 'viaggio', nome: 'Viaggio' }, { id: 'orari', nome: 'Orari' }]
 };
@@ -60,7 +60,7 @@ export function tastiBarra(vista, scelte, altroAperto = false, stato = {}) {
   if (strumenti) {
     let acceso = stato.strumento && strumenti.some((t) => t.id === stato.strumento) ? stato.strumento : strumenti[0].id;
     if (vista === 'home' && acceso !== 'cerca') acceso = stato.categoriaTop === false ? 'categorie' : 'top';
-    if (vista === 'necrologi') acceso = stato.necCercaAperta ? 'cerca' : stato.strumento === 'svolti' ? 'svolti' : 'funerali';
+    if (vista === 'necrologi') acceso = stato.necCercaAperta ? 'cerca' : stato.strumento === 'funerali' ? 'funerali' : 'recenti';
     if (vista === 'bus') acceso = strumenti.some((t) => t.id === stato.busStrumento) ? stato.busStrumento : 'viaggio';
     return [
       { id: 'menu', tipo: 'home', nome: 'Home', vista: 'menu', acceso: false },
