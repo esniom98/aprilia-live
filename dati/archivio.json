@@ -19,7 +19,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"incidente\" nel titolo, \"condannat\" nel titolo, \"incidente stradale\" nel sottotitolo, \"incidente\" nel sottotitolo, \"tribunale\" nel sottotitolo, \"condannat\" nel sottotitolo, \"morta\" nel sottotitolo (11 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "b3b5ff45ee4c",
