@@ -14,7 +14,7 @@ import { vietato } from './robots.mjs';
 import { eAprilia, ammessa, soloComeFonte, cittaCerta } from './omonimie.mjs';
 import { luogoPrincipale } from './rilevanza.mjs';
 import { leggiRisultatiGoogle } from './scopri-siti.mjs';
-import { trovaFotoMancanti, controllaFoto } from './immagini.mjs';
+import { trovaFotoMancanti, controllaFoto, togliPubblicita } from './immagini.mjs';
 import { trovaOriginaliGoogle } from './originali-google.mjs';
 import { pulisciPrefissoTitolo } from './testo.mjs';
 import { leggiTesti, potaTesti, pulisciTesto } from './lettura.mjs';
@@ -225,9 +225,11 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   articoli = articoli.filter((a) => !(tipoSito.get(a.fonteId) === 'googlenews' && a.categoriaCertezza === 'predefinita' && !cittaCerta(a, filtro)));
   // foto (vedi src/immagini.mjs e src/originali-google.mjs), poche richieste per giro:
   // 1) notizie di Google Notizie: articolo vero e foto dal feed del giornale che l'ha scritto
-  // 2) foto delle notizie nuove: si controlla che l'indirizzo funzioni, quelle rotte si tolgono
-  // 3) notizie ancora senza foto: si legge la foto di anteprima dalla pagina dell'articolo
+  // 2) banner pubblicitari presi per foto: si tolgono (anche dall'archivio)
+  // 3) foto delle notizie nuove: si controlla che l'indirizzo funzioni, quelle rotte si tolgono
+  // 4) notizie ancora senza foto: si legge la foto di anteprima dalla pagina dell'articolo
   await trovaOriginaliGoogle(articoli, { fetchFn, adesso }).catch(() => null);
+  togliPubblicita(articoli);
   await controllaFoto(articoli, { fetchFn, adesso }).catch(() => null);
   await trovaFotoMancanti(articoli, { fetchFn, adesso }).catch(() => null);
   // lettura degli articoli: testo delle notizie recenti che non l'hanno ancora (poche pagine per giro, robots.txt rispettato)

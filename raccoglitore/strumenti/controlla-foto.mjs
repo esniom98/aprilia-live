@@ -6,7 +6,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { USER_AGENT, immagineDaPagina, trovaFotoMancanti } from '../src/immagini.mjs';
+import { ePubblicita } from '../src/rss.mjs';
+import { USER_AGENT, immagineDaPagina, togliPubblicita, trovaFotoMancanti } from '../src/immagini.mjs';
 import { trovaOriginaliGoogle, apriSito, piuSimile } from '../src/originali-google.mjs';
 import { leggiRisultatiGoogle } from '../src/scopri-siti.mjs';
 
@@ -112,6 +113,17 @@ for (const { id, nome, lista, prove } of dettagli) {
   } else if (senza.length) righe.push(`- ${senza.length} notizie senza foto (Google Notizie non manda foto e il link porta a Google)`);
   righe.push('');
 }
+
+// banner pubblicitari presi per foto: quali sono e quale foto si trova al loro posto nella pagina dell'articolo
+const conBanner = articoli.filter((a) => ePubblicita(a.immagine)).map((a) => ({ ...a }));
+togliPubblicita(conBanner);
+await trovaFotoMancanti(conBanner, { fetchFn: fetch, adesso, giorni: Number(giorni), massimo: 30 });
+righe.push(`## Pubblicità al posto della foto: ${conBanner.length}`, '');
+for (const a of conBanner) {
+  const r = a.immagine && (await provaImmagine(a.immagine));
+  righe.push(`- ${a.fonte}: ${a.titolo} — tolta ${a.immagineRotta} → ${r ? `${a.immagine} (${r.stato} ${r.tipo} ${r.misure})` : 'nessuna foto nella pagina'}`);
+}
+righe.push('');
 
 // Google Notizie: si trova l'articolo vero nel feed del giornale?
 const google = siti.find((s) => s.tipo === 'googlenews');
