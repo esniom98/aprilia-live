@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "a41e1fd88f84",
+   "titolo": "Da Eastwood a Campo di Carne: cosa resta del mito western a pochi passi da Aprilia",
+   "sottotitolo": "La notizia della scomparsa di Clint Eastwood riporta alla memoria un modo di fare cinema che...",
+   "link": "https://www.aprilianews.it/attualita/da-eastwood-a-campo-di-carne-cosa-resta-del-mito-western-a-pochi-passi-da-aprilia/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/meatfield-town-aprilia-1-aprilianews-scaled.jpg",
+   "data": "2026-12-23T17:03:14.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"scomparsa\" nel sottotitolo (3 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "81da585883fe",
    "titolo": "APRILIA: RIAPRE AL TRAFFICO VIA DEGLI OLEANDRI",
    "sottotitolo": "APRILIA – Riapre al traffico via degli Oleandri. Dopo due mesi di chiusura totale, dovuta al...",
@@ -15,7 +32,8 @@
    "categoria": "viabilita",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"traffico\" nel titolo, \"traffico\" nel sottotitolo (3 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true
   },
   {
    "id": "1be6b9af772e",
