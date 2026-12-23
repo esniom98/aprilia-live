@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { busValidi, orarioDel, cercaFermate, cercaPosti, giorniLinee, lineeDel, versiDella, tra, ora, distanza, avvisiBus, metaDi, METE, GRUPPI_METE } from '../js/bus.js';
+import { busValidi, orarioDel, cercaFermate, cercaPosti, giorniLinee, lineeDel, versiDella, tra, ora, distanza, avvisiBus, metaDi, latoFermata, METE, GRUPPI_METE } from '../js/bus.js';
 import { viaggiDel, cercaViaggi, giorniSenzaBus, orariFermata, minutiAPiedi } from '../js/viaggio.js';
 
 // Un orario piccolo come quello di dati/bus.json: fermate, percorsi (fermata, minuti dalla partenza), corse [linea, calendario, percorso, partenza, verso]
@@ -167,4 +167,26 @@ test('dati veri: tra gli 8 posti più cercati c\'è quasi sempre un viaggio', ()
   const coppie = posti.flatMap((da) => posti.filter((a) => a !== da).map((a) => [da, a]));
   const senza = coppie.filter(([da, a]) => !viaggiDel(b, data, da.punti, a.punti).length);
   assert.ok(senza.length <= coppie.length * 0.1, senza.map(([da, a]) => `${da.id} > ${a.id}`).join(', ')); // un orario nuovo può togliere qualche viaggio: non deve fermare la pubblicazione
+});
+
+test('da che lato aspettare: verso la prossima strada, mai al capolinea o con un palo usato nei due sensi', () => {
+  const o = {
+    fermate: [['a', 'Stazione FS', 41.59, 12.64], ['b', 'Via Toscanini 8', 41.59, 12.645], ['c', 'Via Toscanini via Cagliari', 41.59, 12.65], ['d', 'Via Inghilterra via Lione', 41.59, 12.655], ['e', 'Camilleri', 41.59, 12.66], ['f', 'Viale Europa', 41.59, 12.665]],
+    percorsi: [[0, 0, 1, 2, 2, 4, 3, 6, 4, 8, 5, 10], [5, 0, 4, 2, 3, 4, 2, 6, 1, 8, 0, 10]],
+    pali: [[41.59, 12.64], [41.5901, 12.645], [41.5901, 12.65], [41.5901, 12.655], [41.59, 12.66], [41.59, 12.665], [41.5899, 12.645], [41.5899, 12.65], [41.5899, 12.655]],
+    paliPercorsi: [[0, 1, 2, 3, 4, 5], [5, 4, 8, 7, 6, 0]]
+  };
+  const andata = { percorso: o.percorsi[0], pali: o.paliPercorsi[0] }, ritorno = { percorso: o.percorsi[1], pali: o.paliPercorsi[1] };
+  assert.equal(latoFermata(o, andata, 0), null, 'capolinea di partenza');
+  assert.equal(latoFermata(o, andata, 1), 'Via Inghilterra', 'la fermata dopo è sulla stessa strada: si dice quella dopo ancora');
+  assert.equal(latoFermata(o, andata, 4), null, 'un palo solo per i due sensi: non si dice niente');
+  assert.equal(latoFermata(o, ritorno, 3), 'Stazione FS');
+  assert.equal(latoFermata(o, { percorso: o.percorsi[0], pali: null }, 1), null, 'file degli orari senza pali');
+});
+
+test('viaggi con i pali: posizione del lato giusto', () => {
+  const o = { ...ORARIO, pali: ORARIO.fermate.map((f) => [f[2] + 0.0001, f[3]]), paliPercorsi: ORARIO.percorsi.map((p) => p.filter((_, k) => k % 2 === 0)) };
+  const [v] = viaggiDel({ orari: [o] }, '2026-12-21', punto('villa-silvana'), punto('stazione-fs'), 7 * 60);
+  assert.deepEqual([v.tratti[0].da.lat, v.tratti[0].da.capolinea, v.piedi1], [ORARIO.fermate[0][2] + 0.0001, true, 0]);
+  assert.equal(viaggiDel(BUS, '2026-12-21', punto('villa-silvana'), punto('stazione-fs'), 7 * 60)[0].tratti[0].da.lato, null, 'senza pali tutto funziona come prima');
 });

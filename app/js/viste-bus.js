@@ -8,7 +8,7 @@ import { lente } from './viste-farmacie.js';
 import { tempoFa } from './logica.js';
 import { adessoAprilia } from './farmacie.js';
 import { oggiIso } from './rifiuti.js';
-import { busValidi, orarioDel, fermata, giorniLinee, lineeDel, versiDella, tra, ora, distanza, avvisiBus, cercaPosti, metaDi, GRUPPI_METE, METE, SITO_ASTRAL } from './bus.js';
+import { busValidi, orarioDel, fermata, giorniLinee, lineeDel, versiDella, tra, ora, distanza, avvisiBus, metri, cercaPosti, metaDi, GRUPPI_METE, METE, SITO_ASTRAL } from './bus.js';
 import { cercaViaggi, viaggiDel, giorniSenzaBus, orariFermata, fermataPiuVicina } from './viaggio.js';
 
 // Simbolo della sezione (un autobus visto davanti, a linee)
@@ -168,14 +168,37 @@ function mostraRisposta(ctx, idDa) {
 
 const portami = (f) => h('a', { class: 'bus-mappa', href: `https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lon}&travelmode=walking`, target: '_blank', rel: 'noopener', 'aria-label': `Portami alla fermata ${f.nome}, su Google Maps` }, icona(SIMBOLI.posto), 'Portami alla fermata');
 
+/**
+ * Da che lato della strada aspettare, disegnato: la strada, il bus che va verso destra e il punto dove aspettare in basso
+ * (il bus si ferma sempre alla destra della sua marcia, quindi il disegno vale per tutte le fermate).
+ */
+function latoStrada(f) {
+  if (f.capolinea) return h('small', {}, 'Il bus parte da qui: è il capolinea');
+  if (!f.lato) return null;
+  return h('div', { class: 'bus-lato' },
+    h('p', {}, 'Aspetta dal lato dove le auto vanno verso ', h('b', {}, f.lato)),
+    h('div', { class: 'bus-via', 'aria-hidden': 'true' },
+      h('div', { class: 'bus-corsia opposta' }, '←'),
+      h('div', { class: 'bus-corsia' }, icona(AUTOBUS), h('b', {}, f.lato), h('span', {}, '→')),
+      h('div', { class: 'bus-aspetta' }, icona(SIMBOLI.posto), 'Aspetta qui')));
+}
+
+/** Dove si prende il secondo bus: la stessa fermata, quella di fronte o un'altra vicina. */
+function doveCambia(arrivo, t) {
+  if (arrivo.palo == null) return arrivo.id === t.id ? 'Aspetta qui, o alla fermata di fronte' : `Vai alla fermata ${t.nome}`;
+  if (arrivo.palo === t.palo) return 'Resta a questa fermata';
+  const m = metri(arrivo, t);
+  return `${arrivo.id === t.id ? 'Vai all\'altra fermata con lo stesso nome' : `Vai alla fermata ${t.nome}`}${m >= 15 ? `, a circa ${distanza(m)}` : ', qui vicino'}`;
+}
+
 /** Le istruzioni, una sotto l'altra: cammina, sali, (cambia), scendi. */
 function istruzioni(v) {
   const passo = (tipo, simbolo, min, ...corpo) => h('li', { class: `bus-passo ${tipo}` }, h('span', { class: 'bus-segno', 'aria-hidden': 'true' }, icona(simbolo)), h('div', { class: 'bus-corpo' }, ...corpo), min != null && h('span', { class: 'bus-ora' }, ora(min)));
   const righe = [];
   v.tratti.forEach((t, k) => {
     const prima = v.tratti[k - 1], ultimo = k === v.tratti.length - 1;
-    if (!prima) righe.push(passo('piedi', v.piedi1 ? SIMBOLI.piedi : SIMBOLI.posto, v.piedi1 ? v.esci : null, h('b', {}, v.piedi1 ? 'Cammina fino alla fermata' : 'Vai alla fermata'), h('span', {}, t.da.nome), v.piedi1 > 0 && h('small', {}, `Circa ${v.piedi1} min a piedi`), portami(t.da)));
-    else righe.push(passo('piedi', SIMBOLI.piedi, null, h('b', {}, 'Cambia bus'), h('span', {}, prima.a.id === t.da.id ? 'Aspetta qui, o alla fermata di fronte' : `Vai alla fermata ${t.da.nome}`), h('small', {}, `Hai ${t.parte - prima.arriva} min di tempo`)));
+    if (!prima) righe.push(passo('piedi', v.piedi1 ? SIMBOLI.piedi : SIMBOLI.posto, v.piedi1 ? v.esci : null, h('b', {}, v.piedi1 ? 'Cammina fino alla fermata' : 'Vai alla fermata'), h('span', {}, t.da.nome), v.piedi1 > 0 && h('small', {}, `Circa ${v.piedi1} min a piedi`), latoStrada(t.da), portami(t.da)));
+    else righe.push(passo('piedi', SIMBOLI.piedi, null, h('b', {}, 'Cambia bus'), h('span', {}, doveCambia(prima.a, t.da)), h('small', {}, `Hai ${t.parte - prima.arriva} min di tempo`), prima.a.palo !== t.da.palo && latoStrada(t.da), prima.a.palo !== t.da.palo && portami(t.da)));
     righe.push(passo('bus', AUTOBUS, t.parte, h('b', {}, 'Sali sul bus ', sigla(t.linea, t.colore)), h('span', {}, `Direzione ${t.verso}`), h('small', {}, `${t.fermate === 1 ? '1 fermata' : `${t.fermate} fermate`}, ${durata(t.arriva - t.parte)}`)));
     righe.push(passo('scendi', SIMBOLI.posto, t.arriva, h('b', {}, `Scendi a ${t.a.nome}`), ultimo && h('small', {}, v.piedi2 ? `Poi circa ${v.piedi2} min a piedi` : 'Sei arrivato')));
   });
@@ -255,6 +278,7 @@ function unaLinea(ctx, quando) {
     h('section', { class: 'bus-tabella' }, h('p', { class: 'bus-oggi' }, `${data === oggi ? 'Oggi, ' : ''}${giornoLungo(data)}`),
       ...(q.orari.length ? PARTI_DEL_GIORNO.map(([nome, da, a]) => [nome, q.orari.filter((m) => m >= da && m < a)]).filter(([, m]) => m.length).map(([nome, m]) => h('div', { class: 'bus-fascia' }, h('b', {}, nome), h('div', {}, ...m.map(tasto)))) : [h('p', { class: 'vuoto' }, 'In questo giorno non passa.')]),
       q.orari.length > 0 && data === oggi && h('p', { class: 'bus-legenda' }, ...(prossimo != null ? [tasto(prossimo), `è il prossimo${attesa ? `, ${attesa}` : ''}`] : ['Per oggi non passa più.']))),
+    (q.fermata.lato || q.fermata.capolinea) && h('section', { class: 'bus-tabella bus-dove-aspetto' }, h('p', { class: 'bus-oggi' }, 'Dove aspettare'), latoStrada(q.fermata)),
     ...avvisi(ctx, quando), ...chiusura(ctx)
   ];
 }

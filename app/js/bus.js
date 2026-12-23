@@ -38,11 +38,11 @@ export function fermata(o, id) {
   return { i, id, nome, lat, lon };
 }
 
-/** Le corse di una data, con il loro percorso: [{ linea, servizio, percorso: [...], partenza, verso }]. */
+/** Le corse di una data, con il loro percorso: [{ linea, servizio, percorso: [fermata, minuti, ...], pali: [un palo per fermata] o null, partenza, verso }]. */
 export function corseDel(o, data) {
   const servizi = new Set(o?.giorni?.[data] ?? []);
   if (!servizi.size) return [];
-  return o.corse.filter((c) => servizi.has(c[1])).map(([linea, servizio, p, partenza, v]) => ({ linea, servizio, percorso: o.percorsi[p], idPercorso: p, partenza, verso: o.capolinea[v] }));
+  return o.corse.filter((c) => servizi.has(c[1])).map(([linea, servizio, p, partenza, v]) => ({ linea, servizio, percorso: o.percorsi[p], pali: o.paliPercorsi?.[p] ?? null, partenza, verso: o.capolinea[v] }));
 }
 
 const senzaAccenti = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -126,6 +126,31 @@ export const METE = [
   { gruppo: 'lavoro', id: 'commercio', nome: 'Via del Commercio', fermate: ['via-del-commercio', 'via-nettunense-via-commercio'] },
   { gruppo: 'lavoro', id: 'meccanica', nome: 'Via della Meccanica', fermate: ['via-della-meccanica', 'via-nettunense-via-meccanica'] }
 ];
+
+/** La posizione esatta di un palo (la fermata su un lato della strada): { lat, lon } o null. */
+export const palo = (o, i) => { const p = o.pali?.[i]; return p ? { lat: p[0], lon: p[1] } : null; };
+
+// "Via Toscanini 37" e "Via Toscanini via Cagliari" sono la stessa strada: "Via Toscanini"
+const nomeStrada = (nome) => nome.replace(/(?<=\S)\s+(via|viale)\s.*$/, '').replace(/\s+\d+.*$/, '').trim();
+// "Via De Gasperi" e "Via Alcide De Gasperi (scuola media Pascoli)" pure: conta l'ultima parola
+const parolaStrada = (nome) => senzaAccenti(nomeStrada(nome)).replace(/\(.*$/, '').split(/[^a-z0-9]+/).filter((w) => w && w !== 'fs').at(-1);
+
+/**
+ * Da che lato della strada si aspetta: il nome del posto verso cui va il bus da quella fermata (in Italia il bus si ferma sempre
+ * a destra della sua marcia, quindi il lato giusto è quello dove le auto vanno di là). passaggi = [[fermata, minuti]], k = quale.
+ * È la prima fermata dopo su un'altra strada (al massimo 6 fermate dopo), altrimenti la prossima.
+ * null se non si può dire con certezza: capolinea di partenza, o un palo solo usato nei due sensi.
+ */
+export function latoFermata(o, corsa, k) {
+  if (!corsa.pali || k <= 0 || k * 2 >= corsa.percorso.length - 2) return null;
+  const f = (j) => corsa.percorso[j * 2];
+  const mio = corsa.pali[k], prossima = f(k + 1);
+  const neiDueSensi = o.paliPercorsi.some((pali, p) => pali.some((x, j) => j > 0 && x === mio && o.percorsi[p][(j - 1) * 2] === prossima));
+  if (neiDueSensi) return null;
+  const nome = (i) => o.fermate[i][1];
+  for (let j = k + 1; j <= k + 6 && j * 2 < corsa.percorso.length; j++) if (parolaStrada(nome(f(j))) !== parolaStrada(nome(f(k)))) return nomeStrada(nome(f(j)));
+  return nome(prossima);
+}
 
 /** Ricerca di un posto per nome: prima i posti di METE, poi le fermate con altri nomi. [{ id, nome }] con id adatti a metaDi. */
 export function cercaPosti(o, testo, quanti = 12) {

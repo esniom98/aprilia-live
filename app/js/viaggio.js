@@ -1,6 +1,6 @@
 // Come arrivare da un posto a un altro con i bus di Aprilia: a piedi fino alla fermata, uno o due bus, a piedi fino alla meta.
 // Solo calcoli, senza pagine (la pagina è in viste-bus.js). Gli orari sono quelli programmati di dati/bus.json.
-import { orarioDel, corseDel, metri } from './bus.js';
+import { orarioDel, corseDel, metri, palo, latoFermata } from './bus.js';
 import { adessoAprilia } from './farmacie.js';
 import { oggiIso, piuGiorni } from './rifiuti.js';
 
@@ -26,7 +26,7 @@ const raggio = (o, punti) => { const d = fermataPiuVicina(o, punti); return d <=
 /**
  * I modi sensati di andare da un posto a un altro in una data, in ordine di partenza.
  * da, a = punti [{ lat, lon }]; dal = minuti da mezzanotte prima dei quali non si può uscire.
- * Ogni viaggio: { tratti: [{ linea, colore, verso, da, a, parte, arriva, fermate }], piedi1, piedi2 (minuti), esci, arrivo }.
+ * Ogni viaggio: { tratti: [{ linea, colore, verso, da (con lato e capolinea), a, parte, arriva, fermate }], piedi1, piedi2 (minuti), esci, arrivo }.
  * Si toglie un viaggio se un altro parte dopo e arriva prima (un cambio pesa 12 minuti, camminare alla fine il doppio).
  */
 export function viaggiDel(b, data, da, a, dal = 0) {
@@ -44,19 +44,32 @@ export function viaggiDel(b, data, da, a, dal = 0) {
   const vicinato = new Map(); // fermata → fermate dove si può cambiare (la stessa o entro 200 metri)
   const intorno = (f) => { if (!vicinato.has(f)) vicinato.set(f, [...vicine(o, [{ lat: o.fermate[f][2], lon: o.fermate[f][3] }], 200)]); return vicinato.get(f); };
 
+  // i metri fino al palo giusto (i due lati di una fermata possono essere lontani); se si parte proprio da quella fermata, pochi metri non contano
+  const finoAlPalo = (punti, centro, c, k) => {
+    const p = c.pali && palo(o, c.pali[k]);
+    if (!p) return centro;
+    const d = Math.min(...punti.map((x) => metri(x, p)));
+    return centro === 0 && d < 120 ? 0 : d;
+  };
+
+  // i metri tra il palo dove si scende e quello dove si risale
+  const traPali = (centro, c, j, n) => { const x = c.pali && palo(o, c.pali[j]), y = n.c.pali && palo(o, n.c.pali[n.k]); return x && y ? metri(x, y) : centro; };
+
   const trovati = [];
-  const metti = (pezzi, m1, m2) => {
-    const piedi1 = minutiAPiedi(m1), piedi2 = minutiAPiedi(m2);
+  const metti = (pezzi, m1, centro) => {
+    const ultimo = pezzi.at(-1);
+    const piedi1 = minutiAPiedi(m1), piedi2 = minutiAPiedi(finoAlPalo(a, centro, ultimo.c, ultimo.j));
     const parte = pezzi[0].c.passaggi[pezzi[0].k][1], arriva = pezzi.at(-1).c.passaggi[pezzi.at(-1).j][1];
     trovati.push({ pezzi, piedi1, piedi2, esci: parte - piedi1, arrivo: arriva + piedi2, costo: arriva + piedi2 * 2 + piedi1 / 2 + (pezzi.length - 1) * 12 });
   };
-  for (const [f, m1] of salgo) for (const { c, k, min } of partenze.get(f) ?? []) {
+  for (const [f, centro] of salgo) for (const { c, k, min } of partenze.get(f) ?? []) {
+    const m1 = finoAlPalo(da, centro, c, k);
     if (min - minutiAPiedi(m1) < dal) continue;
     for (let j = k + 1; j < c.passaggi.length; j++) {
       const [g, arriva] = c.passaggi[j];
       if (scendo.has(g)) metti([{ c, k, j }], m1, scendo.get(g));
       for (const [f2, d] of intorno(g)) for (const n of partenze.get(f2) ?? []) {
-        if (n.c.linea === c.linea || n.min < arriva + minutiAPiedi(d) + MARGINE || n.min > arriva + ATTESA_MAX) continue;
+        if (n.c.linea === c.linea || n.min < arriva + minutiAPiedi(traPali(d, c, j, n)) + MARGINE || n.min > arriva + ATTESA_MAX) continue;
         for (let q = n.k + 1; q < n.c.passaggi.length; q++) if (scendo.has(n.c.passaggi[q][0])) metti([{ c, k, j }, { c: n.c, k: n.k, j: q }], m1, scendo.get(n.c.passaggi[q][0]));
       }
     }
@@ -68,7 +81,8 @@ export function viaggiDel(b, data, da, a, dal = 0) {
   for (const v of trovati) if (v.costo < migliore) { migliore = v.costo; buoni.push(v); }
   // la stessa corsa si propone una volta sola, con la fermata più comoda
   const visti = new Set();
-  const F = (i) => { const [id, nome, lat, lon] = o.fermate[i]; return { id, nome, lat, lon }; };
+  // la fermata con la posizione del palo dove passa quella corsa; palo e lato mancano se il file degli orari non li ha
+  const F = (c, k) => { const [id, nome, lat, lon] = o.fermate[c.passaggi[k][0]]; return { id, nome, lat, lon, ...(c.pali && { palo: c.pali[k], ...palo(o, c.pali[k]) }) }; };
   return buoni.sort((x, y) => x.costo - y.costo || y.esci - x.esci).filter((v) => {
     const prima = v.pezzi[0].c, ultima = v.pezzi.at(-1).c;
     const chiavi = [`da ${corse.indexOf(prima)}`, `a ${corse.indexOf(ultima)}`];
@@ -77,7 +91,7 @@ export function viaggiDel(b, data, da, a, dal = 0) {
     return true;
   }).sort((x, y) => x.esci - y.esci).map(({ pezzi, piedi1, piedi2, esci, arrivo }) => ({
     piedi1, piedi2, esci, arrivo,
-    tratti: pezzi.map(({ c, k, j }) => ({ linea: c.linea, colore: o.linee.find((l) => l.id === c.linea)?.colore ?? '#5B6B86', verso: c.verso, da: F(c.passaggi[k][0]), a: F(c.passaggi[j][0]), parte: c.passaggi[k][1], arriva: c.passaggi[j][1], fermate: j - k }))
+    tratti: pezzi.map(({ c, k, j }) => ({ linea: c.linea, colore: o.linee.find((l) => l.id === c.linea)?.colore ?? '#5B6B86', verso: c.verso, da: { ...F(c, k), lato: latoFermata(o, c, k), capolinea: k === 0 }, a: F(c, j), parte: c.passaggi[k][1], arriva: c.passaggi[j][1], fermate: j - k }))
   }));
 }
 
@@ -108,7 +122,7 @@ export function giorniSenzaBus(b, quando = new Date()) {
 
 /**
  * Gli orari di una linea a una fermata, come il foglio appeso alla fermata.
- * { fermate: [{ id, nome }] in ordine di percorso (senza il capolinea finale), fermata, orari: [minuti] }
+ * { fermate: [{ id, nome }] in ordine di percorso (senza il capolinea finale), fermata: { id, nome, lato, capolinea }, orari: [minuti] }
  */
 export function orariFermata(b, data, linea, verso, idFermata) {
   const o = orarioDel(b, data);
@@ -122,9 +136,15 @@ export function orariFermata(b, data, linea, verso, idFermata) {
   const fermate = ordine.map((i) => ({ id: o.fermate[i][0], nome: o.fermate[i][1], i }));
   const scelta = fermate.find((f) => f.id === idFermata) ?? fermate[0];
   const orari = new Set();
+  let lato = null, capolinea = false; // da che lato si aspetta: solo se vale per tutte le corse del giorno
   for (const c of corseDel(o, data)) {
     if (c.linea !== linea || c.verso !== verso) continue;
-    for (let k = 0; k < c.percorso.length - 2; k += 2) if (c.percorso[k] === scelta.i) { orari.add(c.partenza + c.percorso[k + 1]); break; }
+    for (let k = 0; k < c.percorso.length - 2; k += 2) if (c.percorso[k] === scelta.i) {
+      const suo = latoFermata(o, c, k / 2);
+      if (!orari.size) { lato = suo; capolinea = k === 0; } else { if (suo !== lato) lato = null; if (k !== 0) capolinea = false; }
+      orari.add(c.partenza + c.percorso[k + 1]);
+      break;
+    }
   }
-  return { fermate: fermate.map(({ id, nome }) => ({ id, nome })), fermata: { id: scelta.id, nome: scelta.nome }, orari: [...orari].sort((x, y) => x - y) };
+  return { fermate: fermate.map(({ id, nome }) => ({ id, nome })), fermata: { id: scelta.id, nome: scelta.nome, lato, capolinea }, orari: [...orari].sort((x, y) => x - y) };
 }

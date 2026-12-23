@@ -163,7 +163,8 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 - **Orari**: bus con nomi semplici (`dati/config/linee-bus.json`), direzione, fermata (scelta sul percorso, l'app la ricorda), Oggi / Sabato / Domenica, tutti gli orari divisi in mattina, pomeriggio e sera.
 - **Card nel menù**: "Bus · Stazione di Aprilia" con il prossimo bus dell'ultimo viaggio; la prima volta "Dove vuoi andare?".
 - **Sul telefono** restano solo l'ultimo viaggio (se si è partiti dalla posizione si ricorda la fermata, mai la posizione) e l'ultima fermata scelta in Orari. Le fermate salvate della 0.10.0 non servono più.
-- **Limiti**: la ricerca trova solo vie e posti con una fermata; `dati/bus.json` unisce le due fermate di fronte, quindi l'app dice la direzione ma non il lato della strada (si può aggiungere).
+- **Da che lato della strada aspettare** (chiesto da Simone, 23/12): "Aspetta dal lato dove le auto vanno verso Via De Gasperi", con un piccolo disegno della strada, nelle istruzioni e in Orari. Vale sempre perché il bus si ferma alla destra della sua marcia; il nome è la prima strada diversa lungo il percorso. Al capolinea dice "Il bus parte da qui"; se c'è un palo solo per i due sensi non dice niente. Il raccoglitore ora salva in `dati/bus.json` la posizione esatta di ogni palo (`pali`, `paliPercorsi`): "Portami alla fermata" porta al lato giusto e, quando si cambia bus, l'app dice quanto è lontana l'altra fermata (in via Matteotti sono due, a 190 metri). Le posizioni sono quelle di Astral e possono sbagliare di qualche metro. Finché il file non ha i pali l'app funziona come prima, senza il lato.
+- **Limiti**: la ricerca trova solo vie e posti con una fermata; gli orari non sono in tempo reale.
 
 ### 3.3 Necrologi
 
