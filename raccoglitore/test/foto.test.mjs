@@ -28,10 +28,10 @@ test('feed: foto "pigre" (data-lazy-src), http diventa https, si saltano faccine
 const BANNER = 'https://www.radioluna.it/news/wp-content/uploads/2026/09/Bodema-1200x600-banner-Suzuki-Latina-Aprilia_AX.jpg';
 
 test('pubblicità: i banner si riconoscono, le foto vere con nomi simili no', () => {
-  for (const u of [BANNER, 'https://s.test/up/Pubblicit%C3%A0-negozio.jpg', 'https://s.test/up/negozio-728x90.gif', 'https://ad.doubleclick.net/x.jpg']) assert.equal(ePubblicita(u), true, u);
+  for (const u of [BANNER, 'https://s.test/up/Pubblicit%C3%A0-negozio.jpg', 'https://s.test/up/negozio-728x90.gif', 'https://ad.doubleclick.net/x.jpg', 'https://s.test/up/Logo_Gazzettino_A-e1591280420372.png']) assert.equal(ePubblicita(u), true, u);
   for (const u of [
     null, 'https://s.test/up/MOTIVI-DI-ORDINE-E-SICUREZZA-PUBBLICA3.jpg', 'https://s.test/up/APRILIA_PD_ACQUAPUBBLICA.jpeg',
-    'https://s.test/up/foto-1200x675.jpg', 'https://s.test/up/foto-300x250.jpg', 'https://s.test/banner/foto.jpg'
+    'https://s.test/up/foto-1200x675.jpg', 'https://s.test/up/foto-300x250.jpg', 'https://s.test/banner/foto.jpg', 'https://s.test/up/logopedista-asl.jpg', 'https://s.test/up/nuovo-logo-comune.jpg'
   ]) assert.equal(ePubblicita(u), false, String(u));
 });
 
