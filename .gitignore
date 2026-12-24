@@ -6,3 +6,5 @@ node_modules/
 # Chiave per firmare l'APK: MAI nel repository (va nei Secrets di GitHub)
 *.jks
 *.keystore
+# sito pronto da pubblicare (sito/genera.mjs)
+_sito/

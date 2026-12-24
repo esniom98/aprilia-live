@@ -4,7 +4,8 @@ import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECRO
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheNecrologi, cacheNumeri, cacheReti, cacheElezioni, cacheElNotizie } from './memoria.js';
 import { meteoValido } from './meteo.js';
-import { INDIRIZZI, ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
+import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
+import { indirizzo, leggiIndirizzo } from './indirizzi.js';
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
 import { attivaScorrimento } from './scorri.js';
@@ -156,7 +157,7 @@ function disegnaSchede() {
   nav.hidden = ctx.vista !== 'home';
   if (nav.hidden) return;
   const ordine = schedeAttuali();
-  if (!ordine.includes(ctx.categoria)) ctx.categoria = 'top';
+  if (ctx.dati.storie.length && !ordine.includes(ctx.categoria)) ctx.categoria = 'top';
   nav.replaceChildren(...ordine.map((c) => h('button', { type: 'button', class: 'scheda-btn', 'aria-current': String(c === ctx.categoria),
     onclick: () => { cambiaCategoria(c); } }, c === 'top' ? [h('span', { class: 'coppa-top', 'aria-hidden': 'true' }, '🏆'), 'Top'] : ctx.dati.categorie.nomi[c] ?? c)));
   // la scheda attiva resta sempre visibile al centro del menu
@@ -194,7 +195,7 @@ function disegna(pezzi) {
   if (!pc && !senzaPc) return; // su computer si aspetta pc.js, sotto la schermata di avvio
   // la categoria aperta non ha più notizie (es. dopo un aggiornamento): si torna a Top PRIMA di disegnare la lista,
   // altrimenti si vedeva "Nessuna notizia per ora" con la scheda Top accesa
-  if (ctx.vista === 'home' && !pezzi && !schedeAttuali().includes(ctx.categoria)) ctx.categoria = 'top';
+  if (ctx.vista === 'home' && !pezzi && ctx.dati.storie.length && !schedeAttuali().includes(ctx.categoria)) ctx.categoria = 'top';
   const vista = { menu: vistaMenu, home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi, farmacie: vistaFarmacie, rifiuti: vistaRifiuti, necrologi: vistaNecrologi, numeri: vistaNumeri, bus: vistaBus, elezioni: vistaElezioni }[ctx.vista];
   const posizione = contenuto.scrollTop;
   if (!['farmacie', 'oggi', 'rifiuti', 'necrologi', 'numeri', 'bus', 'elezioni', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
@@ -218,8 +219,7 @@ function disegna(pezzi) {
   disegnaBarra(ctx); // la barra in basso: il tasto acceso dice dove si è
 }
 
-const NOMI_INDIRIZZO = { ...Object.fromEntries(Object.entries(INDIRIZZI).map(([vista, nome]) => [nome || 'menu', vista])), menu: 'menu' };
-const vistaDaIndirizzo = () => NOMI_INDIRIZZO[location.hash.slice(1)] ?? (location.hash.slice(1) || 'menu');
+const vistaDaIndirizzo = () => leggiIndirizzo(location).vista;
 
 function vai(vista) {
   chiudiMappa();
@@ -233,7 +233,7 @@ function vai(vista) {
   if (vista === 'elezioni') caricaElezioni();
   if (vista !== 'cerca') ctx.ricerca = ''; // lasciando "Cerca" il testo e i risultati si svuotano
   ctx.vista = vista;
-  if (largo && vistaDaIndirizzo() !== vista) history.pushState(null, '', `#${INDIRIZZI[vista]}`); // l'indirizzo segue la pagina: Indietro del browser funziona
+  if (largo && vistaDaIndirizzo() !== vista) history.pushState(null, '', indirizzo(vista)); // l'indirizzo segue la pagina: Indietro del browser funziona
   disegna();
   contenuto.scrollTop = 0;
   if (vista === 'cerca') $('ricerca')?.focus();
@@ -404,8 +404,10 @@ matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applica
 document.addEventListener('al-installabile', () => { if (ctx.vista === 'impostazioni') disegna(); });
 
 // collegamenti diretti, es. #cerca, #rifiuti, #meteo; senza collegamento si apre il menù (o le notizie, se l'utente l'ha scelto)
-const daIndirizzo = NOMI_INDIRIZZO[location.hash.slice(1)] ?? location.hash.slice(1);
+const { vista: daIndirizzo, zona: zonaIndirizzo, categoria: categoriaIndirizzo } = leggiIndirizzo(location);
 if (ctx.impostazioni.apriSu === 'notizie') ctx.vista = 'home';
+if (zonaIndirizzo) ctx.impostazioni = { ...ctx.impostazioni, zonaRifiuti: zonaIndirizzo }; // da /rifiuti/zona-3 si vede la zona 3 (non si salva finché non la si sceglie)
+if (categoriaIndirizzo) ctx.categoria = categoriaIndirizzo;
 if (['menu', 'home', 'cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie', 'rifiuti', 'necrologi', 'numeri', 'bus', 'elezioni'].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'numeri') caricaNumeri(); if (daIndirizzo === 'necrologi') caricaNecrologi(); if (daIndirizzo === 'rifiuti') caricaRifiuti(); if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
 
 // Schermata di avvio (in index.html): sparisce in dissolvenza, senza spostarsi, appena la Home è disegnata.
@@ -461,7 +463,16 @@ function chiudiSceltaZona() {
 }
 if (largo) {
   // computer: i collegamenti hanno un indirizzo (#farmacie) e Avanti / Indietro sono quelli del browser
-  window.addEventListener('hashchange', () => { const v = vistaDaIndirizzo(); if (v !== ctx.vista && ['menu', ...SEZIONI, 'cerca', 'salvate', 'impostazioni'].includes(v)) vai(v); });
+  const segui = () => { const v = vistaDaIndirizzo(); if (v && v !== ctx.vista) vai(v); };
+  window.addEventListener('hashchange', segui);
+  window.addEventListener('popstate', segui);
+  // sul dominio i collegamenti tra le pagine cambiano la pagina senza ricaricare il sito (con Ctrl o il tasto centrale si apre una scheda nuova)
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[data-vai]');
+    if (!a || a.hash || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    vai(a.dataset.vai);
+  });
 } else attivaIndietro({
   chiudiSovrapposto: () => chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
   siTrovaInTop: () => ctx.vista === 'menu' && contenuto.scrollTop < 40, // dal menù Indietro esce dall'app; da ogni altra schermata torna al menù
@@ -478,6 +489,6 @@ scivolaA = attivaScorrimento(contenuto, {
 if (!largo) attivaTira(contenuto, $('tira'), () => { caricaMeteo(); return caricaNotizie({ conAvviso: true }); });
 
 // Se la finestra diventa larga o stretta si riparte con la versione giusta, sulla stessa pagina
-schermoLargo.addEventListener?.('change', () => { history.replaceState(null, '', `#${INDIRIZZI[ctx.vista]}`); location.reload(); });
+schermoLargo.addEventListener?.('change', () => { history.replaceState(null, '', indirizzo(ctx.vista)); location.reload(); });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});

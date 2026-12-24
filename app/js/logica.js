@@ -1,8 +1,5 @@
 // Logica senza grafica: facile da provare con `node --test`.
 
-/** L'indirizzo (#...) di ogni pagina. */
-export const INDIRIZZI = { menu: '', home: 'notizie', oggi: 'meteo', bus: 'trasporti', farmacie: 'farmacie', rifiuti: 'rifiuti', necrologi: 'necrologi', numeri: 'numeri', cerca: 'cerca', salvate: 'salvate', impostazioni: 'impostazioni', elezioni: 'elezioni' };
-
 /** Accetta solo indirizzi https (le notizie arrivano da siti esterni: mai fidarsi). */
 export function urlSicuro(url) {
   try {

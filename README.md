@@ -14,7 +14,8 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `docs/` | Documenti del progetto |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
-| `admin/`, `sito/` | (in arrivo) pannello admin, pagina di download |
+| `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio (per Google) |
+| `admin/` | (in arrivo) pannello admin |
 
 ## Provare il raccoglitore
 

@@ -1,0 +1,70 @@
+// Indirizzi delle pagine e sito per il dominio (sito/).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { indirizzo, leggiIndirizzo, titoloCompleto, NOME_SITO } from '../js/indirizzi.js';
+import { tutteLePagine, sicuro } from '../../sito/pagine.mjs';
+import { paginaHtml, mappaDelSito } from '../../sito/genera.mjs';
+
+const qui = (pathname, hash = '') => ({ pathname, hash });
+const vuoto = { zona: null, categoria: null };
+const modello = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const QUANDO = new Date('2026-12-24T11:00:00Z');
+const DATI = {
+  turno: { data: '2026-12-24', turni: [{ nome: 'ASOLE', id: 'asole', turno: '8:30 fino a domani' }] },
+  farmacie: { farmacie: [{ id: 'asole', nome: 'Farmacia Asole', indirizzo: 'Piazza Croce', telefono: '0692703885' }] },
+  notizie: { limiti: { top: 10, altre: 20 }, categorie: { ordine: ['cronaca'], nomi: { cronaca: 'Cronaca' } }, storie: [
+    { titolo: 'Prova <script>alert(1)</script>', link: 'https://esempio.it/a"b', fonte: 'Uno & due', categoria: 'cronaca', data: '2026-12-24T09:00:00Z' },
+    { titolo: 'Cattiva', link: 'javascript:alert(1)', fonte: 'x', categoria: 'cronaca', data: '2026-12-24T09:00:00Z' }] }
+};
+const pagine = tutteLePagine(DATI, QUANDO);
+const trova = (via) => pagine.find((x) => x.via === via);
+
+test('indirizzi: con il cancelletto dove le pagine vere non ci sono, senza sul dominio', () => {
+  assert.equal(indirizzo('farmacie', false), '#farmacie');
+  assert.equal(indirizzo('numeri', true), '/numeri-utili');
+  assert.equal(indirizzo('menu', true), '/');
+  assert.deepEqual(leggiIndirizzo(qui('/aprilia-live/', '#trasporti'), false), { vista: 'bus', ...vuoto });
+  assert.deepEqual(leggiIndirizzo(qui('/aprilia-live/'), false), { vista: 'menu', ...vuoto });
+  assert.deepEqual(leggiIndirizzo(qui('/rifiuti/zona-3'), true), { vista: 'rifiuti', zona: 3, categoria: null });
+  assert.deepEqual(leggiIndirizzo(qui('/rifiuti/zona-9'), true), { vista: 'rifiuti', ...vuoto });
+  assert.deepEqual(leggiIndirizzo(qui('/notizie/cronaca'), true), { vista: 'home', zona: null, categoria: 'cronaca' });
+  assert.equal(leggiIndirizzo(qui('/', '#numeri'), true).vista, 'numeri'); // i collegamenti di prima funzionano ancora
+  assert.equal(leggiIndirizzo(qui('/boh'), true).vista, null);
+  assert.equal(leggiIndirizzo(qui('/constructor'), true).vista, null);
+});
+
+test('ogni pagina ha un indirizzo, un titolo e una descrizione solo suoi', () => {
+  for (const campo of ['via', 'titolo']) assert.equal(new Set(pagine.map((x) => x[campo])).size, pagine.length, campo);
+  const perGoogle = pagine.filter((x) => x.google);
+  assert.equal(new Set(perGoogle.map((x) => x.descrizione)).size, perGoogle.length);
+  assert.equal(titoloCompleto(NOME_SITO), NOME_SITO);
+  for (const x of pagine) assert.ok(leggiIndirizzo(qui(x.via), true).vista === x.vista, x.via);
+});
+
+test('la farmacia di turno è scritta nella pagina, e con dati vecchi non c\'è', () => {
+  assert.match(trova('/farmacie').testo, /Farmacia di turno oggi, giovedì 24 dicembre.*Farmacia Asole/);
+  assert.doesNotMatch(tutteLePagine(DATI, new Date('2026-12-28T11:00:00Z')).find((x) => x.via === '/farmacie').testo, /di turno/);
+});
+
+test('i titoli dei giornali non possono portare codice nella pagina', () => {
+  const t = trova('/notizie/cronaca').testo;
+  assert.ok(!t.includes('<script') && !t.includes('javascript:') && t.includes('Uno &amp; due'));
+  assert.equal(sicuro('<a href="x">\'&'), '&lt;a href=&quot;x&quot;&gt;&#39;&amp;');
+});
+
+test('pagina completa: titolo, indirizzo principale; necrologi e pagine personali fuori da Google', () => {
+  const f = paginaHtml(modello, trova('/farmacie'), pagine);
+  assert.match(f, /<title>Farmacia di turno oggi ad Aprilia - Aprilia Live<\/title>/);
+  assert.match(f, /<link rel="canonical" href="https:\/\/aprilialive\.it\/farmacie">/);
+  assert.equal(f.match(/<title>/g).length, 1);
+  assert.equal(f.match(/name="description"/g).length, 1);
+  assert.ok(!f.includes('noindex'));
+  const mappa = mappaDelSito(pagine, '2026-12-24');
+  assert.ok(mappa.includes('<loc>https://aprilialive.it/rifiuti/zona-1</loc>'));
+  for (const via of ['/necrologi', '/cerca', '/salvate', '/impostazioni']) {
+    assert.match(paginaHtml(modello, trova(via), pagine), /name="robots" content="noindex"/);
+    assert.ok(!mappa.includes(`${via}<`));
+  }
+  assert.equal(trova('/necrologi').testo, ''); // nessun nome scritto nella pagina
+});
