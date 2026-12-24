@@ -62,7 +62,12 @@ const benvenuto = (dati, quando) => p(sicuro(PAGINE.menu.descrizione)) + lista(V
 
 // Privacy, Contatti e Fonti: gli stessi testi dell'app
 const parole = (testo) => [testo].flat().map((t) => (typeof t === 'string' ? sicuro(t) : legame(t.link ?? indirizzo(t.vista, true), t.nome))).join('');
-const info = (vista) => ({ notizie: n }) => pezziDi(vista, { giornali: n?.fonti }).map((x) => (x.titolo ? `<h2>${sicuro(x.titolo)}</h2>` : x.voci ? lista(x.voci.map(parole)) : p(parole(x.testo)))).join('');
+const pezzoInfo = (x) => {
+  if (x.titolo) return `<h2>${sicuro(x.titolo)}</h2>`;
+  const voci = x.voci?.map(parole) ?? x.siti?.map((s) => parole([s])) ?? (x.tessere ?? x.righe)?.map((r) => `<strong>${sicuro(r.nome)}</strong>: ${parole(r.testo)}`);
+  return voci ? lista(voci) : p(parole(x.tasto ? [x.tasto] : x.testo));
+};
+const info = (vista) => ({ notizie: n }) => pezziDi(vista, { giornali: n?.fonti }).map(pezzoInfo).join('');
 
 const TESTI = { ...Object.fromEntries(VISTE_INFO.map((v) => [v, info(v)])), menu: benvenuto, home: notizie, farmacie, rifiuti, oggi: meteo, numeri, bus: trasporti };
 

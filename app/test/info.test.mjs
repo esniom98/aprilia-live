@@ -32,7 +32,8 @@ test('i collegamenti vanno a pagine che esistono, a siti sicuri o alla nostra em
 test('giornali: elenco dal raccoglitore, senza indirizzi strani; con dati vecchi la pagina funziona lo stesso', () => {
   const t = testoDi('fonti', { giornali: [{ nome: 'Uno', sito: 'https://uno.it' }, { nome: 'Cattivo', sito: 'javascript:alert(1)' }] });
   assert.ok(t.includes('https://uno.it') && !t.includes('Cattivo'));
-  assert.doesNotMatch(testoDi('fonti'), /I siti che leggiamo/);
+  assert.match(t, /siti che leggiamo/);
+  assert.doesNotMatch(testoDi('fonti'), /siti che leggiamo/);
 });
 
 test('sul sito le tre pagine esistono, si trovano su Google e hanno il testo già scritto', () => {

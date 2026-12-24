@@ -1,5 +1,5 @@
 // I testi delle pagine Privacy, Contatti e Fonti: li usano l'app (viste-info.js) e il sito (sito/pagine.mjs), così dicono sempre la stessa cosa.
-// Ogni pagina è un elenco di pezzi: { titolo }, { testo } o { voci }. Un testo è una stringa, oppure un elenco di stringhe e collegamenti { nome, link } o { nome, vista }.
+// Ogni pagina è un elenco di pezzi: { titolo }, { testo }, { voci }, { tessere: [{ segno, nome, testo }] }, { siti: [collegamenti] }, { righe: [{ nome, testo }] } o { tasto: collegamento }. Un testo è una stringa, oppure un elenco di stringhe e collegamenti { nome, link } o { nome, vista }.
 // Se cambia cosa fa l'app con i dati (un servizio nuovo, un accesso, le notifiche) si aggiorna PRIMA l'informativa, con la sua data.
 import { INDIRIZZO_CONTEGGIO } from './config.js';
 
@@ -70,26 +70,34 @@ const contatti = () => [
   { testo: ['Per un\'emergenza chiama il 112. Per il Comune, la guardia medica e i guasti guarda i ', { nome: 'Numeri utili', vista: 'numeri' }, '.'] }
 ];
 
-/** I giornali letti adesso li scrive il raccoglitore in notizie.json (campo fonti). */
+/** I giornali letti adesso li scrive il raccoglitore in notizie.json (campo fonti). Quello che si dice qui su articoli e foto deve restare vero: se cambia il raccoglitore, si cambia anche il testo. */
 function fonti({ giornali }) {
-  const elenco = (Array.isArray(giornali) ? giornali : []).filter((g) => g?.nome && /^https?:\/\//.test(g.sito ?? ''));
+  const elenco = (Array.isArray(giornali) ? giornali : []).filter((g) => g?.nome && /^https?:\/\//.test(g.sito ?? ''))
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'it')).map((g) => sito(g.nome, g.sito));
   return [
-    { testo: 'Aprilia Live mette insieme informazioni pubbliche e ti dice sempre da dove arrivano. Se due dati non coincidono, vale quello della fonte.' },
-    { titolo: 'Notizie' },
-    { testo: 'Mostriamo titolo, una riga di presentazione, foto e nome del giornale. L\'articolo si legge sempre sul sito che l\'ha scritto. Articoli e foto sono dei rispettivi giornali.' },
-    ...(elenco.length ? [{ testo: 'I siti che leggiamo:' }, { voci: elenco.map((g) => [sito(g.nome, g.sito)]) }] : []),
-    { testo: ['La scelta e l\'ordine li fa un programma: contano quanto la notizia è recente e importante e quanti giornali ne parlano. Nessuno paga per comparire. Se sei un giornale e vuoi essere aggiunto o tolto, ', { nome: 'scrivici', vista: 'contatti' }, '.'] },
-    { titolo: 'Servizi' },
-    { voci: [
-      ['Meteo: ', sito('Open-Meteo', 'https://open-meteo.com/'), ', con licenza ', sito('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/deed.it'), '. I numeri sono la media di più modelli.'],
-      ['Farmacia di turno: ', sito('farmaciediturno.org', 'https://www.farmaciediturno.org/comune.asp?cod=59001'), '.'],
-      ['Orari delle farmacie: ', sito('Federfarma Latina', 'https://www.federfarmalatina.it/farmacie-di-turno'), ' e Asl Latina.'],
-      ['Raccolta differenziata: ', sito('Progetto Ambiente', 'https://www.progettoambientespa.it/zone/'), '.'],
-      ['Autobus e treni: ', sito('Astral', 'https://udr10.astralspa.it/'), ' per le linee urbane, ', sito('Cotral', 'https://www.cotralspa.it/'), ' e ', sito('Trenitalia', 'https://www.trenitalia.com/'), '.'],
-      ['Mappe: © ', sito('OpenStreetMap', 'https://www.openstreetmap.org/copyright'), ' e chi ci collabora.'],
-      ['Necrologi: ', sito('Aprilia News', 'https://www.aprilianews.it/servizi/necrologi/'), ' e ', sito('Carosi Funeral Service', 'https://carosifuneralservices.it/blogs/necrologi'), '.'],
-      ['Numeri utili: controllati a mano sui siti di Comune, Regione Lazio, ospedale e gestori dei servizi.']] },
-    { testo: ['Hai trovato un dato sbagliato? ', { nome: 'Segnalalo', link: posta('Errore nell\'app').link }, '.'] }
+    { testo: 'Aprilia Live non scrive le notizie: le raccoglie dai giornali e ti porta da loro. Ecco come, e da dove arriva ogni informazione.' },
+    { titolo: 'Come usiamo gli articoli' },
+    { tessere: [
+      { segno: 'titolo', nome: 'Solo un assaggio', testo: 'Titolo, poche parole di presentazione, foto e nome del giornale. Non riscriviamo gli articoli.' },
+      { segno: 'apri', nome: 'Si legge dal giornale', testo: 'Se tocchi una notizia si apre l\'articolo originale, sul sito che l\'ha scritto.' },
+      { segno: 'foto', nome: 'Foto non copiate', testo: 'Non ne teniamo copie: il telefono le carica dal sito del giornale.' },
+      { segno: 'ordine', nome: 'Nessuno paga', testo: 'L\'ordine lo fa un programma: conta quanto la notizia è recente e importante e quanti giornali ne parlano.' }] },
+    { testo: 'Per capire se due giornali parlano dello stesso fatto, il programma legge anche l\'inizio degli articoli. Quel testo non si pubblica e dopo pochi giorni si cancella. Seguiamo le regole che ogni sito scrive per i programmi automatici (robots.txt).' },
+    ...(elenco.length ? [{ titolo: 'I siti che leggiamo' }, { siti: elenco }, { testo: 'Articoli e foto sono dei rispettivi giornali.' }] : []),
+    { titolo: 'Sei un giornale?' },
+    { testo: 'Puoi chiederci di essere aggiunto, di comparire senza foto o di essere tolto. Lo facciamo senza discutere.' },
+    { tasto: { nome: 'Scrivici per il tuo giornale', link: posta('Giornale').link } },
+    { titolo: 'Da dove arrivano i servizi' },
+    { righe: [
+      { nome: 'Meteo', testo: [sito('Open-Meteo', 'https://open-meteo.com/'), ', licenza ', sito('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/deed.it'), '. Media di più modelli.'] },
+      { nome: 'Farmacia di turno', testo: [sito('farmaciediturno.org', 'https://www.farmaciediturno.org/comune.asp?cod=59001')] },
+      { nome: 'Orari delle farmacie', testo: [sito('Federfarma Latina', 'https://www.federfarmalatina.it/farmacie-di-turno'), ' e Asl Latina'] },
+      { nome: 'Rifiuti', testo: [sito('Progetto Ambiente', 'https://www.progettoambientespa.it/zone/')] },
+      { nome: 'Autobus e treni', testo: [sito('Astral', 'https://udr10.astralspa.it/'), ' (linee urbane), ', sito('Cotral', 'https://www.cotralspa.it/'), ', ', sito('Trenitalia', 'https://www.trenitalia.com/')] },
+      { nome: 'Mappe', testo: ['© ', sito('OpenStreetMap', 'https://www.openstreetmap.org/copyright'), ' e chi ci collabora'] },
+      { nome: 'Necrologi', testo: [sito('Aprilia News', 'https://www.aprilianews.it/servizi/necrologi/'), ' e ', sito('Carosi Funeral Service', 'https://carosifuneralservices.it/blogs/necrologi')] },
+      { nome: 'Numeri utili', testo: 'Controllati a mano sui siti di Comune, Regione Lazio, ospedale e gestori dei servizi' }] },
+    { testo: ['Se un dato non coincide, vale quello della fonte. Hai trovato un errore? ', { nome: 'Segnalalo', link: posta('Errore nell\'app').link }, '.'] }
   ];
 }
 

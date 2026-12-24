@@ -815,3 +815,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .riga-info { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0 16px; border: 0; background: none; color: inherit; font: inherit; font-size: calc(15px * var(--scala-testo)); font-weight: 600; text-align: left; border-top: 1px solid var(--linea); }
 .riga-info::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--secondario); border-top: 2px solid var(--secondario); transform: rotate(45deg); margin-right: 4px; flex: none; }
 :root[data-tasti-grandi] .riga-info { min-height: 62px; }
+.info .info-tessere, .info .info-siti { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(140px * var(--scala-testo))), 1fr)); gap: 10px; }
+.info-tessere li { border: 1px solid var(--linea); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; line-height: 1.4; }
+.info-tessere svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+.info-tessere span { font-size: calc(14px * var(--scala-testo)); color: var(--secondario); }
+.info .info-siti { gap: 8px; } .info .info-siti a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 52px; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 12px; text-decoration: none; line-height: 1.25; }
+.info-siti small { font-weight: 500; font-size: calc(12px * var(--scala-testo)); color: var(--secondario); }
+.info-righe { margin: 0; } .info-righe div { padding: 10px 0; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 2px 12px; } .info-righe div:first-child { border-top: 0; }
+.info-righe dt { flex: 0 0 calc(150px * var(--scala-testo)); color: var(--secondario); } .info-righe dd { flex: 1 1 200px; margin: 0; }
+.info a.info-tasto { color: var(--su-accento); font-weight: 800; align-self: flex-start; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; }
