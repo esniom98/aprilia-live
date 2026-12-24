@@ -19,7 +19,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"investito\" nel titolo, \"incidente stradale\" nel sottotitolo (12 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-24-at-00.11.09-1-e1761466080417-450x270.jpeg"
+   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-24-at-00.11.09-1-e1761466080417-450x270.jpeg",
+   "immagineVerificata": true
   },
   {
    "id": "c5aedefbcb07",
@@ -545,7 +546,8 @@
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Viaggia contromano sulla Pontina, l’auto della polizia fa da\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2017/03/Logo_Gazzettino_A-e1591280420372.png"
+   "immaginePesata": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2017/03/Logo_Gazzettino_A-e1591280420372.png",
+   "immagineVerificata": true
   },
   {
    "id": "d77c1ca11268",
@@ -641,7 +643,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"riciclo\" nel sottotitolo, \"ambiente\" nel sottotitolo (4 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/foto-1024x767.png"
   },
   {
    "id": "31e3bbc0ef4f",
@@ -679,7 +682,8 @@
    "categoria": "ambiente",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "parte della sezione \"progetto ambiente\", \"riciclo\" nel titolo, \"differenziata\" nel sottotitolo (13 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/foto-300x225.png"
   },
   {
    "id": "18d84304f060",
@@ -698,7 +702,8 @@
    "categoriaMotivo": "\"differenziata\" nel titolo, \"ambiente\" nel titolo (8 punti)",
    "immagineProvata": true,
    "immagineControlli": 1,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/foto-750x562.png"
   },
   {
    "id": "885465da3de6",
@@ -718,7 +723,8 @@
    "immagineTentativi": 1,
    "immagineProvata": true,
    "immagineControlli": 1,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/VP_Cadolino-1.jpg"
   },
   {
    "id": "4e54a38d6883",
@@ -741,7 +747,8 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"pd\" nel sottotitolo (15 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/92afd418-aebe-4e0b-b57c-5b9e9fa499b0-150x150.jpeg"
   },
   {
    "id": "851e18af92f7",
@@ -782,7 +789,9 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"polizia\" nel titolo, \"indagato\" nel titolo, \"perquisizion\" nel sottotitolo, \"indagati\" nel sottotitolo, \"inchiesta\" nel sottotitolo (19 punti)",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2026/12/aprilia-mazzette-per-entrare-in-polizia-indagato-un-23enne-con-i-genitori.jpg"
   },
   {
    "id": "4da0b6cd8ee6",
@@ -828,7 +837,8 @@
    "categoriaMotivo": "\"asam\" nel titolo, \"liquidator\" nel titolo, \"asam\" nel sottotitolo, \"liquidator\" nel sottotitolo (18 punti)",
    "immagineProvata": true,
    "immagineControlli": 1,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/07/APRILIA_COMUNE-e1784133374674.jpeg"
   },
   {
    "id": "7c282ae33314",
@@ -850,7 +860,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"furto\" nel sottotitolo (3 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/11/FotoSegreteriaSinistraItalianaAprilia-300x211.jpg"
   },
   {
    "id": "3fbb377d1a92",
@@ -890,7 +901,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"parco\" nel titolo, \"parco\" nel sottotitolo (9 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Aprilia-bar-parco-dei-Mille-750x536.webp"
   },
   {
    "id": "1f7ee6ade1ac",
@@ -908,7 +920,8 @@
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"SI Aprilia solidale con Banco Alimentare e C.B. Rondine\"; indizi deboli: \"cultura\" nel sottotitolo (1 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://inliberauscita.it/wp-content/uploads/2026/12/Screenshot_20261222_073748_com_android_chrome_CustomTabActivity.jpg"
   },
   {
    "id": "b77725914c02",
