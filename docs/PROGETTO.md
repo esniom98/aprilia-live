@@ -2,6 +2,8 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
+> **Pannello admin, versione desktop, hosting, dominio e APK (24/12, proposta da scegliere):** piano in `docs/PANNELLO-E-DESKTOP.md`, schermate in `app-prove/desktop-e-admin/`. Nessuna modifica all'app.
+>
 > **Versione 0.19.2 (24/12, approvata e unita):** tre difetti trovati nell'analisi dell'app: testi fuori dai riquadri nella scelta della zona dei rifiuti, foto pesanti all'apertura del menù (5.9, "Foto delle notizie", punto 6), farmacie senza "aperta/chiusa" dal 1° gennaio 2027 (5.11). Schermate in `app-prove/correzioni-0.19.2/`.
 > **Versione 0.19.1 (23/12, approvata e unita):** i Necrologi leggono anche gli annunci di **Carosi Funeral Service**, fonte indicata da Simone (`docs/APP-MULTIFUNZIONE.md` 3.3).
 >
@@ -32,7 +34,7 @@ Un'app gratuita che raccoglie in un solo posto le notizie su Aprilia (LT) prese 
 
 - **Android**: file APK scaricabile da un sito gratuito (niente Play Store).
 - **iPhone/iPad**: versione web installabile ("Aggiungi a schermata Home"), detta PWA. Si usa come un'app, con la sua icona.
-- **Tutto gratuito**, senza dominio proprio, senza pubblicità.
+- **Gratuita per i cittadini**, senza pubblicità. Dal 24/12 Simone vuole un dominio proprio e una versione desktop (`docs/PANNELLO-E-DESKTOP.md`).
 - **Lingua**: italiano.
 
 ## 2. Decisioni già prese
@@ -52,6 +54,7 @@ Un'app gratuita che raccoglie in un solo posto le notizie su Aprilia (LT) prese 
 | Pubblicità | Nessuna |
 | Aggiornamenti app | Finestra obbligatoria con messaggio personalizzabile dall'admin |
 | Pannello admin | Pagina web semplice: siti, correzione categorie, messaggio di aggiornamento, ultim'ora manuale |
+| Versione desktop | Richiesta da Simone il 24/12, con dominio proprio; hosting e disposizione da scegliere (`docs/PANNELLO-E-DESKTOP.md`) |
 
 Scelte di Simone (14 dicembre): nome **"Aprilia Live"** (sottotitolo "News" nel logo, nome completo "Aprilia Live News" dentro l'app) e stile **ibrido C + D** (blu notte e schede di D, verde lime e numeri di C, modalità scura principale e chiara). Bozza nella pagina delle proposte (sezione 12). Da confermare: logo definitivo, categorie in più, siti.
 
@@ -361,6 +364,8 @@ Nel file `notizie.json` il campo `ultimora` contiene il primo titolo e l'elenco 
 - **Utenti attivi**: ogni app genera un codice casuale anonimo e, una volta al giorno, segnala "sono attiva". Nessun nome, nessuna email. L'admin vede quanti utenti attivi ci sono al giorno, alla settimana e al mese.
 
 ### 5.8 Pannello admin
+**Piano aggiornato il 24/12 (sezioni, accesso, hosting, passi): `docs/PANNELLO-E-DESKTOP.md`.** Se approvato, sostituisce l'accesso con GitHub e GitHub Pages scritti qui sotto.
+
 Una pagina web su GitHub Pages, accessibile solo a Simone (accesso con il suo account GitHub). Permette di:
 - aggiungere, togliere o mettere in pausa un sito;
 - correggere la categoria di una notizia, metterla in evidenza o nasconderla;
@@ -483,7 +488,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 13. Accesso Google facoltativo e conteggio anonimo utenti attivi.
 14. ✅ Finestra di aggiornamento obbligatoria (scritta e vista in prova): legge `dati/versione.json`; l'installazione automatica dell'APK arriva con la fase 5.
 
-**Fase 4: pannello admin**
+**Fase 4: pannello admin e versione desktop** (passi in ordine in `docs/PANNELLO-E-DESKTOP.md`, sezione 8)
 15. Gestione siti, categorie, parole chiave, ultim'ora, messaggio di aggiornamento, statistiche.
 
 **Fase 5: pubblicazione**
@@ -551,6 +556,7 @@ La presenza e l'indirizzo dei feed RSS di ogni sito si verifica nel primo giro d
 
 ## 12. Documenti collegati
 
+- **Pannello admin, versione desktop, hosting, dominio e APK** (24 dicembre): `docs/PANNELLO-E-DESKTOP.md`; schermate di esempio in `app-prove/desktop-e-admin/` nella cartella del progetto (`desktop/confronto.png`: tre proposte, scure e chiare; `pannello/confronto.png`: quattro pagine del pannello).
 - **Numeri utili: bozze e numeri controllati** (21 dicembre): cartella `app-prove/numeri-utili/` nella cartella del progetto: `confronto-A.png` ... `confronto-D.png` (le 4 bozze della pagina, ognuna scura, chiara e con testo molto grande; schermate singole `A-scuro-normale.png` ecc.), `confronto-menu-card.png` (la card nel menù) e `numeri-controllati.md` (ogni numero con fonte e data, quelli da confermare e quelli esclusi). Spiegazione in `docs/APP-MULTIFUNZIONE.md` 3.4. Sottocartella `A-migliorata/`: la bozza A scelta da Simone con farmacia di turno, Mappa, stato Aperto/Chiuso e copia del numero.
 - **Menù più moderno, tre bozze da scegliere** (23 dicembre): cartella `app-prove/menu-iniziale/ammodernamento/`; spiegazione in fondo a `docs/APP-MULTIFUNZIONE.md`.
 - **App multifunzione e menù iniziale a schede** (21 dicembre): `docs/APP-MULTIFUNZIONE.md` (come si inserisce il menù nel codice, nuove sezioni con fonti e dati, altre funzioni in ordine, scelte per Simone) e le bozze grafiche nella cartella del progetto `app-prove/menu-iniziale/`: `confronto.png` (le 3 bozze, scure sopra e chiare sotto), `A-griglia-scuro/chiaro.png`, `B-elenco-scuro/chiaro.png`, `C-icone-e-notizie-scuro/chiaro.png` (dati di esempio). Sottocartella `bozza-C-oggi/`: `confronto.png` e le 5 soluzioni C1-C5 scure e chiare, più C1 e C5 con testo grande.
