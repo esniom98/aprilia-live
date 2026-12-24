@@ -24,6 +24,17 @@
       ]
     },
     {
+      "sezione": "guardia di finanza",
+      "categoria": "cronaca",
+      "notizie": 4,
+      "concordi": 4,
+      "esempi": [
+        "Aprilia, mazzette per entrare in Polizia: indagato un 23enne con i genitori",
+        "Aprilia, hashish nascosto nei pacchi postali: sequestrati oltre 13 chili, due arresti",
+        "Aprilia, oltre 13 Kg di droga nascosta in boiler e idropulitrici: due arresti."
+      ]
+    },
+    {
       "sezione": "cronaca aprilia",
       "categoria": "cronaca",
       "notizie": 4,
@@ -46,6 +57,17 @@
       ]
     },
     {
+      "sezione": "contromano",
+      "categoria": "viabilita",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Paura sulla Pontina, anziano la imbocca contro mano",
+        "Prende la Pontina contromano ad Aprilia e rischia di provocare una strage",
+        "Pontina, auto contromano al km 53: la Polstrada la ferma con una barriera"
+      ]
+    },
+    {
       "sezione": "#furto",
       "categoria": "cronaca",
       "notizie": 3,
@@ -65,17 +87,6 @@
         "HOTEL TRASFORMATO IN PIAZZA DI SPACCIO AD APRILIA: CONDANNATO IL GIOVANE PUSHER",
         "DROGA CON L’AUTO A NOLEGGIO: FURNO CONDANNATO A 5 ANNI E 4 MESI",
         "FERMATA IN AUTO, AVEVA OLTRE TRE ETTI TRA HASHISH E MARIJUANA: ARRESTATA 46ENNE AD APRILIA"
-      ]
-    },
-    {
-      "sezione": "guardia di finanza",
-      "categoria": "cronaca",
-      "notizie": 3,
-      "concordi": 3,
-      "esempi": [
-        "Aprilia, hashish nascosto nei pacchi postali: sequestrati oltre 13 chili, due arresti",
-        "Aprilia, oltre 13 Kg di droga nascosta in boiler e idropulitrici: due arresti.",
-        "Aprilia, due arresti per spaccio: sequestrati oltre 13 chili di hashish"
       ]
     },
     {
