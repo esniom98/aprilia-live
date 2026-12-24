@@ -16,7 +16,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"discarica\" nel titolo, \"rifiuti\" nel sottotitolo (9 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/03/FB_IMG_1680194023703.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/03/FB_IMG_1680194023703.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "e5909abd5c15",
@@ -1622,7 +1623,7 @@
    "titolo": "Aprilia – Festività natalizie, cambia il calendario raccolta differenziata",
    "sottotitolo": "Aprilia – In occasione delle festività natalizie, il calendario della raccolta differenziata subirà alcune variazioni nella...",
    "link": "https://www.aprilianews.it/info/aprilia-festivita-natalizie-cambia-il-calendario-raccolta-differenziata/",
-   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261221_101138_Facebook.jpg",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261221_101138_Facebook-750x710.jpg",
    "data": "2026-12-21T09:14:39.000Z",
    "sezioniSito": [
     "info"
@@ -1633,7 +1634,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"differenziata\" nel titolo, \"differenziata\" nel sottotitolo (9 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261221_101138_Facebook-750x710.jpg"
   },
   {
    "id": "7570a7cd093b",
@@ -1686,7 +1688,8 @@
    "categoria": "sport",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"medagli\" nel titolo, \"sport\" nel sottotitolo, \"karate\" nel sottotitolo (10 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.mondoreale.it/wp-content/uploads/2026/12/D1247E19-EB36-458B-BB10-5A2505DA62B6-da1db169f0-1024x576.jpg"
   },
   {
    "id": "ff9b87210c32",
@@ -1712,7 +1715,7 @@
    "titolo": "Coppa di Natale FIJLKAM, grande festa del Karate a Velletri: il Tomari-Te Karate Aprilia protagonista con 19 atleti",
    "sottotitolo": "SPORT – 1.165 atleti e 59 società sportive hanno animato il tatami di Velletri, regalando una...",
    "link": "https://www.aprilianews.it/sport/coppa-di-natale-fijlkam-grande-festa-del-karate-a-velletri-il-tomari-te-karate-aprilia-protagonista-con-19-atleti/",
-   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/8C24EE5F-3D33-43DD-94E8-6CAFDE9D3999.jpeg",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/8C24EE5F-3D33-43DD-94E8-6CAFDE9D3999-750x577.jpeg",
    "data": "2026-12-21T08:56:21.000Z",
    "sezioniSito": [
     "sport"
@@ -1723,7 +1726,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"atleti\" nel titolo, \"karate\" nel titolo, \"atleti\" nel sottotitolo, \"sport\" nel sottotitolo, \"sportiv\" nel sottotitolo (19 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/8C24EE5F-3D33-43DD-94E8-6CAFDE9D3999-750x577.jpeg"
   },
   {
    "id": "d1844b0399f4",
@@ -1741,7 +1745,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/SIaprilia-11.jpg"
   },
   {
    "id": "fee79b96befc",
@@ -1763,7 +1768,8 @@
    "categoria": "politica",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"pd\" nel titolo, \"partito\" nel sottotitolo (9 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/IMG_7443-150x150.jpeg"
   },
   {
    "id": "f8e0bc7606d3",
@@ -1783,7 +1789,8 @@
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"SI Aprilia solidale con Banco Alimentare e C.B. Rondine\"; indizi deboli: \"ladri\" nel titolo (6 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/961465285_1613061597516255_8616585823681618002_n-1-1024x461.jpg"
   },
   {
    "id": "42da66a883fe",
