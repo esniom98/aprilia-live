@@ -29,6 +29,7 @@ import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
 import { applicaStile } from './stili.js';
 import { condividi } from './condividi.js';
+import { attivaConteggio, contaScheda, contaGiornale } from './conta.js';
 
 const $ = (id) => document.getElementById(id);
 const contenuto = $('contenuto');
@@ -97,6 +98,7 @@ const ctx = {
 function apriArticolo(link) {
   const url = urlSicuro(link);
   if (!url) return;
+  contaGiornale(link, ctx.dati.storie);
   const browser = window.Capacitor?.Plugins?.Browser;
   if (browser) browser.open({ url, presentationStyle: 'fullscreen' });
   else window.open(url, '_blank', 'noopener');
@@ -233,6 +235,7 @@ function vai(vista) {
   if (vista === 'elezioni') caricaElezioni();
   if (vista !== 'cerca') ctx.ricerca = ''; // lasciando "Cerca" il testo e i risultati si svuotano
   ctx.vista = vista;
+  contaScheda(vista);
   if (largo && vistaDaIndirizzo() !== vista) history.pushState(null, '', indirizzo(vista)); // l'indirizzo segue la pagina: Indietro del browser funziona
   disegna();
   contenuto.scrollTop = 0;
@@ -409,6 +412,10 @@ if (ctx.impostazioni.apriSu === 'notizie') ctx.vista = 'home';
 if (zonaIndirizzo) ctx.impostazioni = { ...ctx.impostazioni, zonaRifiuti: zonaIndirizzo }; // da /rifiuti/zona-3 si vede la zona 3 (non si salva finché non la si sceglie)
 if (categoriaIndirizzo) ctx.categoria = categoriaIndirizzo;
 if (['menu', 'home', 'cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie', 'rifiuti', 'necrologi', 'numeri', 'bus', 'elezioni'].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'numeri') caricaNumeri(); if (daIndirizzo === 'necrologi') caricaNecrologi(); if (daIndirizzo === 'rifiuti') caricaRifiuti(); if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
+
+attivaConteggio(ctx.vista);
+// su computer gli articoli sono collegamenti normali
+document.addEventListener('click', (e) => { const a = e.target.closest?.('a[target="_blank"]'); if (a) contaGiornale(a.href, ctx.dati.storie); });
 
 // Schermata di avvio (in index.html): sparisce in dissolvenza, senza spostarsi, appena la Home è disegnata.
 function chiudiAvvio() {

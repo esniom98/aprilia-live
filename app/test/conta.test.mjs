@@ -1,0 +1,20 @@
+// Conteggio anonimo: cosa si manda e quando.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+globalThis.window ??= { addEventListener() {} };
+const { novitaDi, nomeTestata } = await import('../js/conta.js');
+const { INDIRIZZO_CONTEGGIO } = await import('../js/config.js');
+
+const alle = (t) => Date.parse(t);
+test('ogni persona si conta una volta al giorno, alla settimana e al mese', () => {
+  assert.deepEqual(novitaDi(null, alle('2026-12-24T10:00:00Z')), { oggi: true, settimana: true, mese: true, nuova: true });
+  assert.deepEqual(novitaDi('2026-12-24', alle('2026-12-24T22:30:00Z')), { oggi: false, settimana: false, mese: false, nuova: false });
+  assert.deepEqual(novitaDi('2026-12-24', alle('2026-12-24T23:30:00Z')), { oggi: true, settimana: false, mese: false, nuova: false }); // in Italia è già il 25
+  assert.deepEqual(novitaDi('2026-12-27', alle('2026-12-28T10:00:00Z')), { oggi: true, settimana: true, mese: false, nuova: false }); // lunedì
+  assert.deepEqual(novitaDi('2026-12-31', alle('2027-01-01T10:00:00Z')), { oggi: true, settimana: false, mese: true, nuova: false });
+});
+test('di un articolo aperto si conta solo il giornale', () => {
+  const storie = [{ link: 'a', fonte: 'Uno', altreFonti: [{ link: 'b', fonte: 'Due' }] }];
+  assert.deepEqual(['a', 'b', 'c'].map((l) => nomeTestata(l, storie)), ['Uno', 'Due', null]);
+});
+test('il conteggio resta spento finché non c\'è l\'informativa privacy', () => assert.equal(INDIRIZZO_CONTEGGIO, ''));

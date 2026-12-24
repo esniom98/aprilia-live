@@ -23,7 +23,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
+      # 'ref: main': il giro in coda era stato messo lì prima, ma deve usare le scelte del pannello arrivate intanto
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Segna da dove si parte
+        id: partenza
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -115,9 +121,17 @@ jobs:
         if: always() && steps.serve.outputs.fare == 'si'
         env:
           GH_TOKEN: ${{ github.token }}
+          PARTENZA: ${{ steps.partenza.outputs.commit }}
         run: |
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/raccogli.yml/dispatches" -f ref=main || echo "Non sono riuscito a mettere in coda il giro successivo (resta il cron di riserva)."
           ora=$(TZ=Europe/Rome date +%-H)
           if [ "$ora" -lt 6 ]; then attesa=3300; else attesa=780; fi
           echo "Aspetto $attesa secondi prima di lasciare il posto al giro successivo."
-          sleep "$attesa"
+          # se intanto dal pannello cambia qualcosa (dati/config), il giro successivo parte subito
+          fine=$(( $(date +%s) + attesa ))
+          while [ "$(date +%s)" -lt "$fine" ]; do
+            sleep 20
+            git fetch -q --depth=1 origin main || continue
+            cambiato=0; git diff --quiet "$PARTENZA" FETCH_HEAD -- dati/config || cambiato=$?
+            if [ "$cambiato" = 1 ]; then echo "Le impostazioni sono cambiate: tocca al giro successivo."; break; fi
+          done

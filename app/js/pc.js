@@ -5,7 +5,7 @@ import { descrizioneMeteo, meteoValido } from './meteo.js';
 import { chiudiFoglio } from './viste.js';
 import { elezioniVisibili } from './elezioni.js';
 import { INDIRIZZO_APP } from './config.js';
-import { PAGINE as INFO, titoloCompleto } from './indirizzi.js';
+import { titoloPagina } from './indirizzi.js';
 import { home, notizie, cerca } from './pc-home.js';
 import { farmacie, rifiuti, meteo, necrologi, numeri } from './pc-servizi.js';
 import { trasporti } from './pc-bus.js';
@@ -59,7 +59,7 @@ export function disegnaPc(ctx, vistaTelefono) {
   testa.replaceChildren(...testata(ctx));
   if (fuoco) testa.querySelector(`[href="${fuoco}"]`)?.focus({ preventScroll: true });
   document.getElementById('app').dataset.fascia = p.id;
-  if (!titoloGiusto) document.title = titoloCompleto(INFO[ctx.vista].titolo);
+  if (!titoloGiusto) document.title = titoloPagina(ctx.vista);
   return [p.testa ? h('div', { class: 'pc-fascia' }, p.testa) : h('div', { class: 'pc-fascia' }, h('div', { class: 'pc-fascia-dentro' }, h('div', {}, h('h1', {}, p.titolo), p.sotto && h('p', {}, p.sotto)), p.destra)),
     h('div', { class: 'pc-corpo' }, ...p.corpo.flat().filter(Boolean),
       ctx.vista === 'menu' && h('section', { class: 'pc-riquadro pc-porta', 'aria-label': 'Sul telefono' }, h('span', { class: 'pc-bollo lime', 'aria-hidden': 'true' }, icona(SEGNI.cellulare)), h('div', { class: 'pc-testi' }, h('b', {}, 'Porta Aprilia Live sul telefono'), h('span', { class: 'pc-sotto' }, 'Un\'icona nella schermata Home, per Android e iPhone. Gratis e senza pubblicità.')), h('button', { type: 'button', class: 'pc-bottone', onclick: sulTelefono }, 'Come si fa')),

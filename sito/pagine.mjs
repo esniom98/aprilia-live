@@ -61,9 +61,9 @@ const benvenuto = (dati, quando) => p(sicuro(PAGINE.menu.descrizione)) + lista(V
 
 const TESTI = { menu: benvenuto, home: notizie, farmacie, rifiuti, oggi: meteo, numeri, bus: trasporti };
 
-/** Tutte le pagine da scrivere: { via, vista, titolo, descrizione, testo, google }. Google falso: la pagina esiste ma resta fuori dai motori di ricerca. */
-export function tutteLePagine(dati, quando = new Date()) {
-  const pagina = (vista, altro = {}, scelta) => ({ vista, via: indirizzo(vista, true), ...PAGINE[vista], google: !!TESTI[vista], testo: TESTI[vista]?.(dati, quando, scelta) ?? '', ...altro });
+/** Tutte le pagine da scrivere, con i titoli e le descrizioni scritti dal pannello (scritte, da dati/config/pagine-google.json): { via, vista, titolo, descrizione, testo, google }. Google falso: la pagina esiste ma resta fuori dai motori di ricerca. */
+export function tutteLePagine(dati, quando = new Date(), scritte = {}) {
+  const pagina = (vista, altro = {}, scelta) => ({ vista, via: indirizzo(vista, true), ...PAGINE[vista], ...scritte[vista], google: !!TESTI[vista], testo: TESTI[vista]?.(dati, quando, scelta) ?? '', ...altro });
   const nomi = dati.notizie?.categorie?.nomi ?? {};
   return [
     ...['menu', ...VIE, 'necrologi', 'cerca', 'salvate', 'impostazioni'].map((v) => pagina(v)),

@@ -1,0 +1,70 @@
+// I calcoli del pannello, senza pagina: così si possono provare da soli.
+const GIORNO = 864e5;
+export const oggiRoma = (adesso) => new Date(adesso).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+export const sposta = (g, n) => new Date(Date.parse(`${g}T12:00:00Z`) + n * GIORNO).toISOString().slice(0, 10);
+
+/**
+ * Le notizie come le vede l'admin: quelle dell'app con sopra le sue scelte, anche se l'app non le ha ancora prese.
+ * Ognuna: { ...storia, ids (articoli della storia), scelta, attesa, dubbia, inTop }. In fondo quelle nascoste, prese dall'archivio.
+ */
+export function elencoNotizie({ notizie, archivio, correzioni, stato }) {
+  const perLink = new Map(archivio.articoli.map((a) => [a.link, a])), perId = new Map(archivio.articoli.map((a) => [a.id, a]));
+  const scelte = correzioni?.notizie ?? {};
+  const dubbie = new Map((stato?.categorieDubbie ?? []).map((d) => [d.id, d]));
+  const conScelta = (storia, ids, altro) => {
+    const mie = ids.map((id) => scelte[id]).filter(Boolean);
+    const categoria = mie.map((c) => c.categoria).find(Boolean) ?? null;
+    return { ...storia, ids, ...altro,
+      scelta: { categoria, evidenza: mie.some((c) => c.evidenza), nascondi: mie.some((c) => c.nascondiStoria || c.nascondi), aMano: mie.some((c) => c.separata || c.unitaA) || ids.some((id) => Object.values(scelte).some((c) => c.unitaA === id)) },
+      attesa: mie.some((c) => Date.parse(c.quando) > Date.parse(notizie.aggiornato)), dubbia: categoria ? null : dubbie.get(storia.id) ?? null };
+  };
+  const elenco = notizie.storie.map((s, i) => conScelta(s, [...new Set([s.id, ...s.altreFonti.map((f) => perLink.get(f.link)?.id).filter(Boolean)])], { inTop: i < notizie.limiti.top }));
+  const viste = new Set(elenco.flatMap((s) => s.ids));
+  const nascoste = Object.entries(scelte).filter(([id, c]) => (c.nascondiStoria || c.nascondi) && !viste.has(id) && perId.has(id)).map(([id]) => conScelta({ ...perId.get(id), altreFonti: [] }, [id], { inTop: false }));
+  return [...elenco, ...nascoste];
+}
+export const FILTRI = {
+  top: ['In Top', (n) => n.inTop && !n.scelta.nascondi], tutte: ['Tutte', (n) => !n.scelta.nascondi], dubbie: ['Da controllare', (n) => n.dubbia && !n.scelta.nascondi],
+  evidenza: ['In evidenza', (n) => n.scelta.evidenza && !n.scelta.nascondi], nascoste: ['Nascoste', (n) => n.scelta.nascondi]
+};
+
+/** L'errore di una fonte in parole semplici. */
+export const erroreFonte = (e = '') => (/ENOTFOUND|ECONN|EAI_AGAIN|fetch failed|timeout|aborted/i.test(e) ? 'Sito irraggiungibile' : /robots/i.test(e) ? 'Il sito non vuole essere letto' : /risposta 40[13]/.test(e) ? 'Accesso rifiutato dal sito' : /risposta 404/.test(e) ? 'Pagina non trovata' : /risposta 5/.test(e) ? 'Il sito ha un guasto' : 'Non si riesce a leggere');
+
+const fine = (giorni) => [...giorni].filter(Boolean).sort().at(-1) ?? null;
+/** Fino a quando valgono i calendari: { rifiuti, farmacie, bus, cotral, treni } (date o null). */
+export const scadenze = (d) => ({
+  rifiuti: [...Object.values(d.rifiuti?.zone ?? {}).map((z) => z.a)].sort()[0] ?? null, // la zona che finisce per prima
+  farmacie: d.farmacie?.prorogaFino ?? null,
+  ...Object.fromEntries(['bus', 'cotral', 'treni'].map((r) => [r, fine((d[r]?.orari ?? []).map((o) => o.a))]))
+});
+
+/** I servizi e se vanno: [nome, va, spiegazione]. */
+export function servizi(d, adesso) {
+  const oggi = oggiRoma(adesso), s = scadenze(d);
+  const fresco = (iso, ore) => adesso - Date.parse(iso) < ore * 36e5;
+  const orari = (r) => s[r] >= oggi && d[r]?.controllo?.ok !== false;
+  return [
+    ['Notizie', fresco(d.notizie?.aggiornato, 2), 'non si aggiornano da più di due ore'],
+    ['Meteo', fresco(d.meteo?.aggiornato, 3), 'non si aggiorna da più di tre ore'],
+    ['Farmacia di turno', d.turno?.data === oggi && d.turno.turni.length > 0, 'manca il turno di oggi'],
+    ['Rifiuti', s.rifiuti >= oggi && d.rifiuti?.controllo?.ok !== false, 'il calendario non si legge o è finito'],
+    ['Necrologi', fresco(d.necrologi?.aggiornato, 12), 'non si aggiornano da più di dodici ore'],
+    ['Bus urbani', orari('bus'), 'gli orari non si leggono o sono finiti'], ['Cotral', orari('cotral'), 'gli orari non si leggono o sono finiti'], ['Treni', orari('treni'), 'gli orari non si leggono o sono finiti']
+  ];
+}
+
+/** Interroga i totali anonimi. dove: 'app' | 'sito' | null (tutti e due). */
+export function conteggi({ oggi, dal, righe, nuoveDaSempre }) {
+  const scegli = (voce, { dove = null, da = '', a = '9', chiave } = {}) => righe.filter((r) => r.voce === voce && (!dove || r.dove === dove) && r.giorno >= da && r.giorno <= a && (!chiave || r.chiave === chiave));
+  const totale = (voce, filtro) => scegli(voce, filtro).reduce((n, r) => n + r.numero, 0);
+  const lunedi = sposta(oggi, -((new Date(`${oggi}T12:00:00Z`).getUTCDay() + 6) % 7));
+  return { oggi, dal, ieri: sposta(oggi, -1), lunedi, mese: `${oggi.slice(0, 7)}-01`, totale,
+    /** I nomi più frequenti: [[nome, numero]], dal più alto. */
+    classifica(voce, filtro) { const m = new Map(); for (const r of scegli(voce, filtro)) m.set(r.chiave, (m.get(r.chiave) ?? 0) + r.numero); return [...m].sort((x, y) => y[1] - x[1]); },
+    /** Un punto per giorno, anche quelli a zero, dal primo giorno di conteggio: [[giorno, numero]]. */
+    perGiorno(voce, giorni, filtro) { const tutti = Array.from({ length: giorni }, (_, i) => sposta(oggi, i - giorni)); return tutti.filter((g) => g >= dal).map((g) => [g, totale(voce, { ...filtro, da: g, a: g })]); },
+    perSettimana(voce, quante, filtro) { const tutte = Array.from({ length: quante }, (_, i) => sposta(lunedi, (i - quante + 1) * 7)); return tutte.filter((g) => sposta(g, 6) >= dal).map((g) => [g, totale(voce, { ...filtro, da: g, a: g })]); },
+    installazioni: () => nuoveDaSempre.filter((r) => !r.chiave.startsWith('sito')).reduce((n, r) => n + r.numero, 0)
+  };
+}

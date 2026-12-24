@@ -1,0 +1,43 @@
+// I calcoli delle pagine del pannello.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { elencoNotizie, FILTRI, scadenze, servizi, conteggi, erroreFonte } from '../pubblico/js/conti.js';
+
+const art = (id, altro) => ({ id, link: `https://x.it/${id}`, titolo: id, fonte: 'X', categoria: 'cronaca', ...altro });
+const NOTIZIE = { aggiornato: '2026-12-24T14:00:00Z', limiti: { top: 1 }, storie: [{ ...art('a'), altreFonti: [{ fonte: 'Y', link: 'https://x.it/b' }, { fonte: 'Z', link: 'https://x.it/manca' }] }, { ...art('c'), altreFonti: [] }] };
+const elenco = (scelte, dubbie = []) => elencoNotizie({ notizie: NOTIZIE, archivio: { articoli: ['a', 'b', 'c', 'd'].map((x) => art(x)) }, correzioni: { notizie: scelte }, stato: { categorieDubbie: dubbie } });
+
+test('le scelte si vedono subito, anche se l\'app non le ha ancora prese', () => {
+  const [a, c] = elenco({ b: { categoria: 'sport', quando: '2026-12-24T14:05:00Z' } }, [{ id: 'a' }, { id: 'c' }]);
+  assert.deepEqual([a.ids, a.scelta.categoria, a.attesa, a.dubbia, a.inTop], [['a', 'b'], 'sport', true, null, true]);
+  assert.deepEqual([c.attesa, !!c.dubbia, c.inTop], [false, true, false]);
+});
+test('una notizia nascosta si ritrova anche quando l\'app l\'ha tolta', () => {
+  const voci = elenco({ d: { nascondiStoria: true, quando: '2026-12-24T13:00:00Z' }, vecchia: { nascondiStoria: true } });
+  assert.deepEqual(voci.filter(FILTRI.nascoste[1]).map((n) => n.id), ['d']);
+  assert.deepEqual(voci.filter(FILTRI.tutte[1]).map((n) => n.id), ['a', 'c']);
+});
+test('una storia unita o separata a mano si riconosce', () => {
+  assert.equal(elenco({ d: { unitaA: 'a' } })[0].scelta.aMano, true);
+  assert.equal(elenco({})[0].scelta.aMano, false);
+});
+test('scadenze e servizi', () => {
+  const orari = (a) => ({ orari: [{ a: '2026-01-01' }, { a }], controllo: { ok: true } }), ADESSO = Date.parse('2026-12-24T15:00:00Z'), ora = '2026-12-24T14:30:00Z';
+  const d = { notizie: { aggiornato: ora }, meteo: { aggiornato: ora }, necrologi: { aggiornato: ora }, turno: { data: '2026-12-24', turni: [1] }, rifiuti: { zone: { 1: { a: '2027-02-28' }, 2: { a: '2027-01-31' } } }, bus: orari('2027-01-31'), cotral: orari('2026-12-01') };
+  assert.deepEqual(scadenze(d), { rifiuti: '2027-01-31', farmacie: null, bus: '2027-01-31', cotral: '2026-12-01', treni: null });
+  assert.deepEqual(servizi(d, ADESSO).filter(([, va]) => !va).map(([n]) => n), ['Cotral', 'Treni']);
+  assert.equal(servizi({ ...d, turno: { data: '2026-12-23', turni: [1] } }, ADESSO).find(([n]) => n === 'Farmacia di turno')[1], false);
+});
+test('conteggi: giorni senza nessuno valgono zero, prima dell\'inizio non ci sono', () => {
+  const riga = (giorno, voce, chiave, dove, numero) => ({ giorno, voce, chiave, dove, numero });
+  const c = conteggi({ oggi: '2026-12-24', dal: '2026-12-21', nuoveDaSempre: [{ chiave: 'iphone', numero: 4 }, { chiave: 'sito-computer', numero: 9 }], righe: [riga('2026-12-21', 'persone', 'iphone', 'app', 2), riga('2026-12-23', 'persone', 'sito-computer', 'sito', 3)] });
+  assert.deepEqual(c.perGiorno('persone', 30), [['2026-12-21', 2], ['2026-12-22', 0], ['2026-12-23', 3]]);
+  assert.equal(c.totale('persone', { dove: 'app' }), 2);
+  assert.equal(c.installazioni(), 4);
+  assert.equal(c.lunedi, '2026-12-21');
+});
+test('errori delle fonti in parole semplici', () => {
+  assert.equal(erroreFonte('fetch failed (ENOTFOUND)'), 'Sito irraggiungibile');
+  assert.equal(erroreFonte('risposta 404 | x'), 'Pagina non trovata');
+  assert.equal(erroreFonte(), 'Non si riesce a leggere');
+});

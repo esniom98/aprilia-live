@@ -18,11 +18,12 @@ const cambia = (testo, cerca, nuovo) => {
 };
 
 /** La pagina completa, partendo da app/index.html. */
-export function paginaHtml(modello, pagina, tutte) {
+export function paginaHtml(modello, pagina, tutte, scritte = {}) {
   const titolo = titoloCompleto(pagina.titolo), url = DOMINIO + pagina.via, descrizione = pagina.descrizione ?? PAGINE.menu.descrizione;
   const vecchi = [/<title>.*<\/title>/, /<meta name="description" content="[^"]*">/].map((r) => modello.match(r)?.[0] ?? '(titolo o descrizione)');
   const testa = [
     '<base href="/">', '<meta name="al-pagine" content="vere">',
+    Object.keys(scritte).length && `<meta name="al-titoli" content="${sicuro(JSON.stringify(Object.fromEntries(Object.entries(scritte).map(([v, x]) => [v, x.titolo]))))}">`,
     pagina.google ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">',
     ...Object.entries({ 'og:type': 'website', 'og:site_name': 'Aprilia Live', 'og:locale': 'it_IT', 'og:title': titolo, 'og:description': descrizione, 'og:url': url, 'og:image': `${DOMINIO}/icone/condividi.png` }).map(([k, v]) => `<meta property="${k}" content="${sicuro(v)}">`),
     '<meta name="twitter:card" content="summary_large_image">',
@@ -49,11 +50,12 @@ export async function genera(uscita, quando = new Date()) {
     await writeFile(join(uscita, 'dati', `${nome}.json`), testo);
   }
   const modello = await readFile(join(RADICE, 'app', 'index.html'), 'utf8');
-  const pagine = tutteLePagine(dati, quando);
+  const scritte = JSON.parse(await readFile(join(RADICE, 'dati', 'config', 'pagine-google.json'), 'utf8')).pagine;
+  const pagine = tutteLePagine(dati, quando, scritte);
   for (const x of pagine) {
     const file = join(uscita, x.via === '/' ? 'index.html' : `${x.via.slice(1)}.html`); // farmacie.html si apre come /farmacie
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, paginaHtml(modello, x, pagine));
+    await writeFile(file, paginaHtml(modello, x, pagine, scritte));
   }
   await writeFile(join(uscita, '404.html'), `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Pagina non trovata - Aprilia Live</title><body style="font-family:system-ui,sans-serif;background:#0E1A33;color:#fff;display:grid;place-content:center;min-height:90vh;text-align:center;padding:20px"><h1>Questa pagina non c'è</h1><p><a href="/" style="color:#C6F432">Vai ad Aprilia Live</a></p></body></html>\n`);
   await writeFile(join(uscita, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${DOMINIO}/sitemap.xml\n`);

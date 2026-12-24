@@ -1,0 +1,10 @@
+// Il conteggio anonimo: conta.aprilialive.it. È pubblico, quindi sta da solo: non ha le chiavi del pannello e può solo aggiungere numeri.
+{
+  "name": "aprilia-live-conta",
+  "main": "server/conta.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [{ "binding": "CONTEGGI", "database_name": "aprilia-live-conteggi", "database_id": "DA-CREARE" }],
+  "routes": [{ "pattern": "conta.aprilialive.it", "custom_domain": true }]
+}

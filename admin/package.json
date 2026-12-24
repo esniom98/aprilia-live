@@ -1,0 +1,10 @@
+{
+  "name": "aprilia-live-admin",
+  "private": true,
+  "type": "module",
+  "description": "Pannello admin di Aprilia Live e conteggio anonimo: nessuna libreria.",
+  "scripts": {
+    "test": "node --test --disable-warning=ExperimentalWarning \"test/*.test.mjs\"",
+    "prova": "node --disable-warning=ExperimentalWarning prova.mjs"
+  }
+}

@@ -7,7 +7,7 @@ name: Pubblica sul dominio
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'sito/**', 'dati/versione.json', 'dati/novita.json', 'dati/cosa-butto.json', '.github/workflows/pubblica-dominio.yml']
+    paths: ['app/**', 'sito/**', 'dati/versione.json', 'dati/novita.json', 'dati/cosa-butto.json', 'dati/config/pagine-google.json', '.github/workflows/pubblica-dominio.yml']
   schedule:
     - cron: "37 * * * *"
   workflow_dispatch: {}

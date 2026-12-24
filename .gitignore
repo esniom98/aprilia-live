@@ -8,3 +8,5 @@ node_modules/
 *.keystore
 # sito pronto da pubblicare (sito/genera.mjs)
 _sito/
+# pannello pronto da pubblicare (admin/prepara.mjs)
+_admin/

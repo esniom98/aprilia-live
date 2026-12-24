@@ -1,0 +1,14 @@
+// Il pannello: admin.aprilialive.it. Lo apre solo chi passa dall'accesso di Cloudflare (server/accesso.mjs ricontrolla ogni richiesta).
+// Le pagine le prepara admin/prepara.mjs nella cartella _admin.
+// Segreti da impostare su Cloudflare, mai qui: GITHUB_TOKEN, ADMIN_EMAIL, ACCESSO_SQUADRA, ACCESSO_AUD.
+{
+  "name": "aprilia-live-admin",
+  "main": "server/pannello.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "../_admin", "binding": "PAGINE", "run_worker_first": true },
+  "vars": { "GITHUB_REPO": "esniom98/aprilia-live" },
+  "d1_databases": [{ "binding": "CONTEGGI", "database_name": "aprilia-live-conteggi", "database_id": "DA-CREARE" }],
+  "routes": [{ "pattern": "admin.aprilialive.it", "custom_domain": true }]
+}

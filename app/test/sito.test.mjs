@@ -68,3 +68,13 @@ test('pagina completa: titolo, indirizzo principale; necrologi e pagine personal
   }
   assert.equal(trova('/necrologi').testo, ''); // nessun nome scritto nella pagina
 });
+
+test('titolo e descrizione scritti dal pannello: valgono nella pagina e nell\'app, le zone dei rifiuti tengono i loro', () => {
+  const scritte = { rifiuti: { titolo: 'Rifiuti "Aprilia"', descrizione: 'Nuova' } }, tutte = tutteLePagine(DATI, QUANDO, scritte), cerca = (via) => tutte.find((x) => x.via === via);
+  const f = paginaHtml(modello, cerca('/rifiuti'), tutte, scritte);
+  assert.match(f, /<title>Rifiuti &quot;Aprilia&quot; - Aprilia Live<\/title>/);
+  assert.match(f, /name="description" content="Nuova"/);
+  assert.ok(f.includes('<meta name="al-titoli" content="{&quot;rifiuti&quot;:&quot;Rifiuti \\&quot;Aprilia\\&quot;&quot;}">'));
+  assert.match(cerca('/rifiuti/zona-2').titolo, /zona 2/);
+  assert.ok(!paginaHtml(modello, trova('/rifiuti'), pagine).includes('al-titoli'));
+});
