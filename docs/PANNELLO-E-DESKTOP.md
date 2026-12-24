@@ -190,6 +190,8 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 - **`.github/workflows/pubblica-dominio.yml`** la pubblica su Cloudflare (`sito/wrangler.jsonc`) a ogni modifica e **ogni ora**. Finché mancano `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` nei segreti di GitHub non fa niente.
 - Immagine per i link condivisi: `app/icone/condividi.png`. Prove: `app/test/sito.test.mjs`.
 
+**Impostazioni dell'email (24/12).** Cloudflare aveva copiato le voci di Aruba con il "proxy" acceso (la posta non passa) e senza la firma DKIM `a1._domainkey`. Il file giusto, 37 voci tutte "DNS only", è `dominio/dns-email-aprilialive.txt` nella cartella del progetto. Restano fuori apposta `www`, `ftp`, `localhost`, `admin`, `_domainconnect` e l'indirizzo principale: quelli del sito li crea la pubblicazione. Nameserver di Cloudflare: `adaline.ns.cloudflare.com` e `jacob.ns.cloudflare.com`.
+
 **Quando il dominio funziona, in ordine:**
 1. In Cloudflare, regola che porta `www` all'indirizzo senza `www`.
 2. `INDIRIZZO_APP` in `app/js/config.js` e codice da inquadrare `app/icone/qr.svg` con il nuovo indirizzo.
