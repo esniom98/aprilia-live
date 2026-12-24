@@ -1,7 +1,7 @@
 // Le regole di rispetto verso i giornali: robots.txt, analisi dei testi riservata, foto bloccate o non volute, estratti brevi.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { vietato, leggiRobots, USER_AGENT } from '../src/robots.mjs';
+import { vietato, leggiRobots, ricordaRobots, USER_AGENT } from '../src/robots.mjs';
 import { provaFoto } from '../src/immagini.mjs';
 import { leggiTesti } from '../src/lettura.mjs';
 
@@ -12,8 +12,21 @@ test('robots.txt: se manca si può leggere, se il sito è guasto o non risponde 
   assert.equal(vietato(await con(200), '/privato/1'), true);
   assert.equal(vietato(await con(200), '/notizia'), false);
   assert.equal(vietato(await con(404), '/notizia'), false);
-  for (const guasto of [429, 500, 503]) assert.equal(vietato(await con(guasto), '/notizia'), true);
+  for (const guasto of [202, 429, 500, 503]) assert.equal(vietato(await con(guasto), '/notizia'), true);
   assert.equal(await leggiRobots(async () => { throw new Error('rete'); }, 'https://s.test'), null);
+});
+
+test('robots.txt: se il sito per un momento non risponde vale la copia, al massimo per 24 ore', async () => {
+  const memoria = ricordaRobots({});
+  let richieste = 0, status = 200;
+  const leggi = (ore) => leggiRobots(async () => { richieste++; return risposta('Disallow: /x', { status }); }, 'https://s.test', ore * 3600e3);
+  await leggi(0); await leggi(0.5);
+  assert.equal(richieste, 1); // entro un'ora non si richiede
+  status = 503;
+  assert.equal(await leggi(20), 'Disallow: /x');
+  assert.equal(await leggi(25), null);
+  assert.equal(memoria['https://s.test'].letto, 0);
+  ricordaRobots(null);
 });
 
 test('il programma si presenta con il suo nome e con la pagina che lo spiega', () => assert.match(USER_AGENT, /^AprilialiveBot\/.*aprilialive\.it\/fonti/));
