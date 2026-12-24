@@ -1,5 +1,5 @@
 // Controllo delle foto sulle notizie vere dell'archivio: per ogni fonte quante notizie hanno la foto,
-// quante foto si caricano davvero (senza "referrer", come nell'app), quanto pesano, e perché le altre mancano.
+// quante foto si caricano davvero (dicendo chi siamo, come nell'app), quanto pesano, e perché le altre mancano.
 // Prova anche le soluzioni: foto più leggera dalla pagina (srcset) e articolo vero delle notizie di Google Notizie.
 // Uso: node strumenti/controlla-foto.mjs [giorni] [file-di-uscita.md]
 // Fa richieste ai siti (poche: al massimo 8 foto e 2 pagine per fonte). Non scrive niente in dati/.
@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { ePubblicita } from '../src/rss.mjs';
 import { USER_AGENT, immagineDaPagina, togliPubblicita, trovaFotoMancanti } from '../src/immagini.mjs';
 import { trovaOriginaliGoogle, apriSito, piuSimile } from '../src/originali-google.mjs';
+import { leggiRobots, vietato } from '../src/robots.mjs';
 import { leggiRisultatiGoogle } from '../src/scopri-siti.mjs';
 
 const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -60,7 +61,7 @@ async function pagina(url) {
 }
 
 const righe = [`# Controllo foto (${new Date(adesso).toLocaleString('it-IT', { timeZone: 'Europe/Rome' })})`, '',
-  `Notizie degli ultimi ${giorni} giorni in archivio: ${articoli.length}. Foto provate senza referrer, come nell'app.`, ''];
+  `Notizie degli ultimi ${giorni} giorni in archivio: ${articoli.length}. Foto provate dicendo che arriviamo da aprilialive.it, come fa l'app.`, ''];
 const perFonte = new Map();
 for (const a of articoli) {
   const k = a.fonteId === 'googlenews' ? 'googlenews' : a.fonteId;
@@ -75,7 +76,7 @@ for (const [id, lista] of perFonte) {
   const conFoto = lista.filter((a) => a.immagine);
   const prove = [];
   for (const a of conFoto.slice(0, 8)) {
-    const r = await provaImmagine(a.immagine);
+    const r = await provaImmagine(a.immagine, 'https://aprilialive.it/');
     // se non si carica: con il referrer del sito si carica? (= blocco "hotlink")
     if (r.stato !== 200) r.conReferer = (await provaImmagine(a.immagine, new URL(a.link).origin + '/')).stato;
     prove.push({ a, r });
@@ -154,6 +155,15 @@ if (google) {
   }
   righe.push('');
 }
+
+// robots.txt: se non risponde il sito non si legge (robots.mjs), quindi deve rispondere per tutti
+righe.push('## robots.txt dei siti accesi', '');
+for (const s of siti.filter((x) => x.attivo && x.sito)) {
+  const origine = new URL(s.feed || s.sito).origin;
+  const r = await leggiRobots(fetch, origine);
+  righe.push(`- ${s.nome}: ${r === null ? 'NON RISPONDE, non si legge' : vietato(r, new URL(s.feed || s.sito).pathname) ? 'VIETA la lettura' : 'va bene'}`);
+}
+righe.push('');
 
 const testo = righe.join('\n');
 if (uscita) await writeFile(uscita, testo);

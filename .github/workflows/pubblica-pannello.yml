@@ -6,7 +6,7 @@ name: Pubblica il pannello
 on:
   push:
     branches: [main]
-    paths: ['admin/**', 'app/js/dom.js', 'app/js/logica.js', 'app/js/indirizzi.js', '.github/workflows/pubblica-pannello.yml']
+    paths: ['admin/**', 'dati/config/siti.json', 'app/js/dom.js', 'app/js/logica.js', 'app/js/indirizzi.js', '.github/workflows/pubblica-pannello.yml']
   workflow_dispatch: {}
 
 permissions:
@@ -55,7 +55,7 @@ jobs:
           id=$(numero < /tmp/archivi.json)
           if [ -z "$id" ]; then npx wrangler@4 d1 create "$ARCHIVIO" --location weur; id=$(elenco | numero); fi
           [ -n "$id" ] || { echo "::error::Archivio non creato"; exit 1; }
-          sed -i "s/DA-CREARE/$id/" admin/wrangler.jsonc
+          sed -i "s/DA-CREARE/$id/" admin/wrangler.jsonc admin/wrangler-conta.jsonc
           for f in conteggi accesso; do npx wrangler@4 d1 execute "$ARCHIVIO" --remote --yes --config admin/wrangler.jsonc --file "admin/server/$f.sql"; done
       - name: Pubblica su Cloudflare
         if: steps.pronto.outputs.si
@@ -66,6 +66,9 @@ jobs:
           segreti="$RUNNER_TEMP/segreti.json"; trap 'rm -f "$segreti"' EXIT
           jq -n '{ADMIN_PASSWORD: env.PASSWORD, GITHUB_TOKEN: env.CHIAVE}' > "$segreti"
           npx wrangler@4 deploy --config admin/wrangler.jsonc --secrets-file "$segreti"
+      - name: Pubblica il conteggio anonimo (programma pubblico, senza i segreti del pannello)
+        if: steps.pronto.outputs.si
+        run: npx wrangler@4 deploy --config admin/wrangler-conta.jsonc
       - name: Controlla che risponda e che sia chiuso
         if: steps.pronto.outputs.si
         run: |
@@ -81,3 +84,13 @@ jobs:
           sbagliata=$(stato -H 'origin: https://admin.aprilialive.it' -d 'email=prova@esempio.it&password=sbagliata' https://admin.aprilialive.it/entra)
           [ "$sbagliata" = 401 ] || { echo "::error::Con una password sbagliata risponde $sbagliata invece di 401"; exit 1; }
           echo "bene: la pagina per entrare c'è, il resto è chiuso"
+      - name: Controlla il conteggio
+        if: steps.pronto.outputs.si
+        run: |
+          for giro in 1 2 3 4 5 6 7 8; do
+            ip=$(dig +short A conta.aprilialive.it @adaline.ns.cloudflare.com | head -1)
+            # un segnale vuoto: risponde 204 e non conta niente
+            [ -n "$ip" ] && [ "$(curl -s --max-time 10 --resolve "conta.aprilialive.it:443:$ip" -o /dev/null -w '%{http_code}' -H 'origin: https://aprilialive.it' -d '{}' https://conta.aprilialive.it/)" = 204 ] && { echo "bene: il conteggio risponde"; exit 0; }
+            sleep 15
+          done
+          echo "::error::conta.aprilialive.it non risponde ancora"; exit 1

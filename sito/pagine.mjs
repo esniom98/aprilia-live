@@ -64,7 +64,7 @@ const benvenuto = (dati, quando) => p(sicuro(PAGINE.menu.descrizione)) + lista(V
 const parole = (testo) => [testo].flat().map((t) => (typeof t === 'string' ? sicuro(t) : legame(t.link ?? indirizzo(t.vista, true), t.nome))).join('');
 const nomeETesto = (voci) => lista(voci.map((r) => `<strong>${r.link ? legame(r.link, r.nome) : sicuro(r.nome)}</strong>: ${parole(r.testo)}`));
 const pezzoInfo = (x) => {
-  if (x.indice) return '';
+  if (x.indice || x.scelta) return ''; // servono solo nell'app
   if (x.titolo) return `<h2>${sicuro(x.titolo)}</h2>`;
   if (x.schede) return x.schede.map((s) => `<h3>${sicuro(s.nome)}</h3>${nomeETesto(s.righe)}`).join('');
   if (x.tessere || x.righe) return nomeETesto(x.tessere ?? x.righe);

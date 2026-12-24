@@ -31,7 +31,7 @@ import { applicaStile } from './stili.js';
 import { VISTE_INFO } from './pagine-info.js';
 import { condividi } from './condividi.js';
 import { vistaPrivacy, vistaContatti, vistaFonti } from './viste-info.js';
-import { attivaConteggio, contaScheda, contaGiornale } from './conta.js';
+import { attivaConteggio, seguiScelta, contaScheda, contaGiornale } from './conta.js';
 
 const $ = (id) => document.getElementById(id);
 const contenuto = $('contenuto');
@@ -77,6 +77,7 @@ const ctx = {
     const fuoco = document.activeElement?.dataset?.fuoco;
     ctx.impostazioni = { ...ctx.impostazioni, ...parziale };
     memImp.scrivi(ctx.impostazioni);
+    if ('conteggio' in parziale) seguiScelta(parziale.conteggio, ctx.vista);
     applicaTema();
     disegna();
     if (fuoco) contenuto.querySelector(`[data-fuoco="${fuoco}"]`)?.focus({ preventScroll: true });
@@ -415,7 +416,7 @@ if (zonaIndirizzo) ctx.impostazioni = { ...ctx.impostazioni, zonaRifiuti: zonaIn
 if (categoriaIndirizzo) ctx.categoria = categoriaIndirizzo;
 if (['menu', 'home', 'cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie', 'rifiuti', 'necrologi', 'numeri', 'bus', 'elezioni', ...VISTE_INFO].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'numeri') caricaNumeri(); if (daIndirizzo === 'necrologi') caricaNecrologi(); if (daIndirizzo === 'rifiuti') caricaRifiuti(); if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
 
-attivaConteggio(ctx.vista);
+attivaConteggio(ctx.vista, ctx.impostazioni.conteggio);
 // su computer gli articoli sono collegamenti normali
 document.addEventListener('click', (e) => { const a = e.target.closest?.('a[target="_blank"]'); if (a) contaGiornale(a.href, ctx.dati.storie); });
 

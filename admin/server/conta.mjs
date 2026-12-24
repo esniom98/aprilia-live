@@ -11,7 +11,7 @@ export async function conta(richiesta, env, adesso = Date.now()) {
   if (corpo.length > 2000) return new Response(null, { status: 413 });
   let segnale; try { segnale = JSON.parse(corpo); } catch { return new Response(null, { status: 400 }); }
   const righe = righeDa(segnale, adesso, TESTATE);
-  if (righe.length) await somma(env.CONTEGGI, righe, adesso);
+  if (righe.length) await somma(env.CONTEGGI, righe);
   return new Response(null, { status: 204 });
 }
 

@@ -133,9 +133,9 @@ test('se il file cambia mentre si salva, si riprova senza perdere niente', async
 
 // ---------- Conteggi ----------
 test('conteggi: si sommano solo le cose conosciute', async () => {
-  const db = databaseFinto(), s = { tipo: 'iphone', versione: '0.20.0', oggi: true, settimana: true, mese: true, nuova: true, aperture: 2, schede: { bus: 3, altro: 9 }, giornali: { 'Studio 93': 1, Finto: 5 }, nonTrovate: ['Veterinario', '3331234567', 'x'] };
-  await somma(db, righeDa(s, ADESSO, ['Studio 93']), ADESSO);
-  await somma(db, righeDa({ tipo: 'iphone', oggi: false, aperture: 1, schede: { bus: 1 } }, ADESSO), ADESSO);
+  const db = databaseFinto(), s = { tipo: 'iphone', versione: '0.20.0', oggi: true, settimana: true, mese: true, nuova: true, aperture: 2, schede: { bus: 3, altro: 9 }, giornali: { 'Studio 93': 1, Finto: 5 } };
+  await somma(db, righeDa(s, ADESSO, ['Studio 93']));
+  await somma(db, righeDa({ tipo: 'iphone', oggi: false, aperture: 1, schede: { bus: 1 } }, ADESSO));
   const { righe, nuoveDaSempre, dal } = await leggiTotali(db, ADESSO), n = (voce, chiave) => righe.filter((r) => r.voce === voce && r.chiave === chiave).reduce((t, r) => t + r.numero, 0);
   assert.equal(dal, '2026-12-24');
   assert.deepEqual([n('persone', 'iphone'), n('aperture', 'tutte'), n('scheda', 'bus'), n('scheda', 'altro'), n('giornale', 'Studio 93'), n('giornale', 'Finto'), n('fascia', 'pomeriggio')], [1, 3, 4, 0, 1, 0, 3]);
@@ -146,13 +146,8 @@ test('conteggi: si sommano solo le cose conosciute', async () => {
   assert.equal(righeDa({ tipo: 'apk', aperture: 1e9 }, ADESSO)[0][4], 50);
   assert.equal(lunedi('2026-12-27'), '2026-12-21');
 });
-test('conteggi: una ricerca si vede solo dalla terza volta, le altre si cancellano dopo una settimana', async () => {
-  const db = databaseFinto(), cerca = (t, quando) => somma(db, righeDa({ tipo: 'apk', nonTrovate: [t] }, quando), quando), viste = async (q) => (await leggiTotali(db, q)).righe.filter((r) => r.voce === 'non_trovata').map((r) => r.chiave);
-  for (let i = 0; i < 3; i++) await cerca('mercato', ADESSO);
-  await cerca('Mario Rossi', ADESSO);
-  assert.deepEqual(await viste(ADESSO), ['mercato']);
-  await cerca('altro', ADESSO + 7 * 864e5);
-  assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM totali WHERE chiave = 'mario rossi'").first()).n, 0);
+test('conteggi: le parole cercate non si salvano, nemmeno se una versione vecchia le manda', () => {
+  assert.deepEqual(righeDa({ tipo: 'apk', nonTrovate: ['Mario Rossi'] }, ADESSO), []);
 });
 test('conteggi: solo dall\'app e dal sito, solo segnali piccoli e leggibili', async () => {
   const db = databaseFinto(), manda = (corpo, origin, method = 'POST') => conta(new Request('https://conta.aprilialive.it/', { method, headers: origin ? { origin } : {}, ...(method === 'POST' && { body: corpo }) }), { CONTEGGI: db }, ADESSO).then((r) => r.status);

@@ -108,7 +108,7 @@ test('foto mancanti: pagina letta una volta, Google e robots rispettati, si ripr
   assert.equal(chiamate.filter((u) => u === 'https://lento.test/sei').length, 3);
 });
 
-test('controllo foto: indirizzo rotto (404 o pagina al posto della foto) si toglie e si prende quella della pagina; un 403 no', async () => {
+test('controllo foto: indirizzo rotto (404 o pagina al posto della foto) si toglie e si prende quella della pagina; con un 403 si toglie e basta', async () => {
   const arts = [
     { id: 'r', link: 'https://s.test/rotta', data: oreFa(1), immagine: 'https://s.test/sparita.jpg' },
     { id: 'p', link: 'https://s.test/pagina', data: oreFa(2), immagine: 'https://s.test/non-foto.jpg' },
@@ -129,12 +129,12 @@ test('controllo foto: indirizzo rotto (404 o pagina al posto della foto) si togl
     return risposta('', { status: 500 });
   };
   const r = await controllaFoto(arts, { fetchFn, adesso: ADESSO });
-  assert.equal(r.rotte, 2);
+  assert.equal(r.rotte, 3);
   assert.equal(arts[0].immagine, null);
   assert.equal(arts[0].immagineRotta, 'https://s.test/sparita.jpg');
   assert.equal(arts[1].immagine, null);
-  assert.equal(arts[2].immagine, 'https://cdn.test/bloccata.jpg'); // 403: resta (sul telefono può funzionare)
-  assert.equal(arts[2].immagineVerificata, undefined);              // si riproverà
+  assert.equal(arts[2].immagine, null);        // 403: il sito non vuole, la foto si toglie
+  assert.equal(arts[2].immagineProvata, true); // e non se ne cerca un'altra nella pagina
   assert.equal(arts[3].immagineVerificata, true);
   assert.equal(arts[4].immagineVerificata, undefined);              // troppo vecchia: non controllata
   assert.ok(metodi.includes('HEAD https://s.test/buona.jpg'));       // solo intestazioni, la foto non si scarica
@@ -142,11 +142,7 @@ test('controllo foto: indirizzo rotto (404 o pagina al posto della foto) si togl
   await trovaFotoMancanti(arts, { fetchFn, adesso: ADESSO });
   assert.equal(arts[0].immagine, 'https://s.test/nuova.jpg');
   assert.equal(arts[1].immagine, null);
-  // il 403 si riprova al massimo 3 volte, poi la foto resta "incerta"
-  await controllaFoto(arts, { fetchFn, adesso: ADESSO });
-  await controllaFoto(arts, { fetchFn, adesso: ADESSO });
-  assert.equal(arts[2].immagineVerificata, 'incerta');
-  assert.equal(arts[2].immagine, 'https://cdn.test/bloccata.jpg');
+  assert.ok(!metodi.some((m) => m.endsWith('https://s.test/vietata')));
 });
 
 test('gruppo della stessa notizia: vince l\'articolo con la foto e le foto degli altri restano come riserva', () => {

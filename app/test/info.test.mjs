@@ -13,7 +13,7 @@ test('nell\'informativa c\'è il nome di chi risponde dei dati', () => {
 });
 
 test('il conteggio anonimo si descrive solo se è acceso', () => {
-  assert.match(testoDi('privacy', { conta: true }), /Global Privacy Control/);
+  assert.match(testoDi('privacy', { conta: true }), /non usiamo servizi di statistica esterni/);
   const spento = testoDi('privacy', { conta: false });
   assert.match(spento, /l'app non conta/);
   assert.doesNotMatch(spento, /Global Privacy Control|ultimo conteggio/);

@@ -4,18 +4,19 @@
 //    di anteprima (og:image), la stessa che usano WhatsApp e Facebook per l'anteprima di un link.
 //    Se la pagina offre la stessa foto in misure più piccole (srcset di WordPress), si prende quella adatta
 //    al telefono (circa 800 punti di larghezza) invece dell'originale da diversi MB.
-// 2. controllaFoto: per le notizie nuove si controlla che l'indirizzo della foto funzioni (senza "referrer",
+// 2. controllaFoto: per le notizie nuove si controlla che l'indirizzo della foto funzioni (dicendo chi siamo,
 //    come fa l'app). Se il sito risponde "non esiste" (404/410) o manda una pagina invece di una foto,
-//    la foto si toglie e si cerca quella della pagina dell'articolo. Un "vietato" (403) non toglie la foto:
-//    può essere un blocco per i programmi automatici che sul telefono non c'è (l'app ha comunque le riserve).
+//    la foto si toglie e si cerca quella della pagina dell'articolo. Con un "vietato" (401, 403)
+//    la foto si toglie e non se ne cerca un'altra: il sito non vuole che si usi fuori dalle sue pagine.
 // 3. togliPubblicita: i banner pubblicitari presi per foto (anche nelle notizie già in archivio) si tolgono
 //    e si cerca la foto della pagina dell'articolo.
 // 4. alleggerisciFoto: se la foto pesa troppo e il sito è fatto con WordPress, si prende la stessa foto nella misura
 //    da telefono che il sito ha già pronta (es. 74 KB invece di 703 KB).
-import { vietato } from './robots.mjs';
+import { vietato, leggiRobots, USER_AGENT } from './robots.mjs';
 import { decodifica, ePubblicita, normalizzaImmagine } from './rss.mjs';
 
-export const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
+export { USER_AGENT };
+const SITO = 'https://aprilialive.it/'; // le foto si chiedono dicendo chi siamo, come fa l'app: così un giornale può bloccarle
 const LARGHEZZA_IDEALE = 800;
 const TENTATIVI_MASSIMI = 3;
 
@@ -82,7 +83,7 @@ function controlloRobots(fetchFn) {
   return async (url) => {
     const u = new URL(url);
     if (!robots.has(u.origin)) {
-      try { robots.set(u.origin, await scarica(fetchFn, `${u.origin}/robots.txt`)); } catch { robots.set(u.origin, ''); }
+      robots.set(u.origin, await leggiRobots(fetchFn, u.origin));
     }
     return !vietato(robots.get(u.origin), u.pathname);
   };
@@ -147,8 +148,7 @@ export function togliPubblicita(articoli) {
 export async function provaFoto(fetchFn, url) {
   const chiedi = (metodo) => fetchFn(url, {
     method: metodo,
-    headers: { 'user-agent': USER_AGENT, accept: 'image/avif,image/webp,image/*,*/*;q=0.8', ...(metodo === 'GET' ? { range: 'bytes=0-2047' } : {}) },
-    referrerPolicy: 'no-referrer',
+    headers: { 'user-agent': USER_AGENT, referer: SITO, accept: 'image/avif,image/webp,image/*,*/*;q=0.8', ...(metodo === 'GET' ? { range: 'bytes=0-2047' } : {}) },
     signal: AbortSignal.timeout(10000),
     redirect: 'follow'
   });
@@ -161,6 +161,7 @@ export async function provaFoto(fetchFn, url) {
   }
   try { await r.body?.cancel?.(); } catch { /* niente da chiudere */ }
   if ([404, 410].includes(r.status)) return { esito: 'rotta', motivo: `risposta ${r.status}` };
+  if ([401, 403].includes(r.status)) return { esito: 'vietata', motivo: `risposta ${r.status}` };
   if (!r.ok) return { esito: 'dubbio', motivo: `risposta ${r.status}` };
   const tipo = r.headers?.get?.('content-type') ?? '';
   if (tipo && !/^image\//i.test(tipo) && !/octet-stream/i.test(tipo)) return { esito: 'rotta', motivo: `non è una foto (${tipo.split(';')[0]})` };
@@ -190,11 +191,11 @@ export async function controllaFoto(articoli, { fetchFn, adesso, massimo = 15, g
       continue;
     }
     a.immagineVerificata = esito === 'ok';
-    if (esito === 'rotta') {
+    if (esito === 'rotta' || esito === 'vietata') {
       a.immagineRotta = a.immagine;
       a.immagineMotivo = motivo;
       a.immagine = null;
-      a.immagineProvata = false; // così trovaFotoMancanti prova la pagina dell'articolo
+      a.immagineProvata = esito === 'vietata'; // rotta: trovaFotoMancanti prova la pagina dell'articolo; vietata: il sito non vuole, non si cerca altro
       rotte++;
     }
   }

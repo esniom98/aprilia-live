@@ -11,7 +11,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 |---|---|
 | `raccoglitore/` | Programma che legge i siti ogni 15 minuti, toglie i doppioni, assegna categorie e punteggio, sceglie la Top (`strumenti/`: controlli a mano) |
 | `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`, `rifiuti.json`, `necrologi.json`, `bus.json`: orari dei bus urbani (Astral), `cotral.json` e `treni.json`: bus Cotral e treni che passano da Aprilia, `numeri.json`: scritto a mano con fonte e data di ogni numero, `elezioni.json`: candidati scritti a mano, `elezioni-notizie.json`: notizie sul voto) e impostazioni modificabili (`config/`) |
-| `docs/` | Documenti del progetto |
+| `docs/` | Documenti del progetto (regole su giornali e privacy in [NORME-E-PRIVACY.md](docs/NORME-E-PRIVACY.md)) |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
 | `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio (per Google) |

@@ -1,5 +1,5 @@
 // Le schermate dell'app. Ogni funzione costruisce e restituisce i pezzi da mettere in pagina.
-import { contaNonTrovata } from './conta.js';
+import { contaPossibile } from './conta.js';
 import { h, icona, ICONE } from './dom.js';
 import { tempoFa, urlSicuro, fotoDaProvare, scegliStorie, limitaScheda, oraAggiornamento } from './logica.js';
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati } from './meteo.js';
@@ -67,7 +67,7 @@ export function immagine(s, classe, sostituisci) {
   const lista = fotoDaProvare(s).map(urlSicuro).filter(Boolean);
   if (!lista.length) return null;
   let i = 0;
-  return h('img', { src: lista[0], alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', class: classe,
+  return h('img', { src: lista[0], alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'strict-origin-when-cross-origin', class: classe,
     onerror: (e) => { if (++i < lista.length) e.target.src = lista[i]; else e.target.replaceWith(sostituisci()); } });
 }
 
@@ -165,7 +165,6 @@ export function vistaCerca(ctx) {
     const q = ctx.ricerca.trim();
     if (!q) { risultati.replaceChildren(h('p', { class: 'vuoto' }, 'Scrivi una parola: cerco nelle notizie degli ultimi 7 giorni.')); return; }
     const trovate = scegliStorie(ctx.dati.storie, { ricerca: q, nascondiAltriComuni: ctx.impostazioni.nascondiAltriComuni });
-    contaNonTrovata(trovate.length ? null : q);
     risultati.replaceChildren(...(trovate.length ? trovate.map((s) => cartaLista(s, null, ctx)) : [h('p', { class: 'vuoto' }, `Nessun risultato per “${q}”.`)]));
   };
   const campo = h('input', { type: 'search', id: 'ricerca', 'aria-label': 'Cerca nelle notizie', placeholder: 'Cerca nelle notizie', value: ctx.ricerca, autocomplete: 'off', enterkeyhint: 'search',
@@ -244,6 +243,8 @@ export function vistaImpostazioni(ctx) {
       h('p', { class: 'nota' }, 'Quelle che tocchi compaiono per prime nel menu in alto.'),
       h('div', { class: 'pillole' }, pillole)
     ),
+    contaPossibile() && h('section', { class: 'gruppo' }, h('h3', {}, 'Privacy'),
+      interruttore('conteggio', 'Statistiche anonime', 'Contiamo solo i totali, mai le persone. Puoi spegnerle quando vuoi')),
     gruppoInstalla(ctx),
     h('div', { class: 'voci' },
       voce('Come funziona', null,

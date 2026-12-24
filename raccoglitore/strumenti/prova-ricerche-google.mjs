@@ -5,6 +5,7 @@
 // (ricerche di oggi + quelle nuove): notizie nuove, doppioni raggruppati con una storia già presente, rumore.
 // Uso: node strumenti/prova-ricerche-google.mjs [file-di-uscita.md] -- "ricerca 1" "ricerca 2" ...
 // Fa solo richieste a Google Notizie (una per ricerca). Non scrive niente in dati/.
+import { USER_AGENT } from '../src/robots.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +25,6 @@ const nuoveRicerche = sep >= 0 ? argomenti.slice(sep + 1) : ['Aprilia', 'notizie
 
 const adesso = Date.now();
 const ORA = 3600e3;
-const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
 const siti = await leggi('config/siti.json');
 const filtro = await leggi('config/filtro-aprilia.json');
 const rilevanzaCfg = await leggi('config/rilevanza.json');

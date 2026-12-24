@@ -4,7 +4,7 @@
 // Poche pagine per giro, pausa tra una richiesta e l'altra, robots.txt rispettato. Se qualcosa non torna, quel dato resta vuoto
 // (l'app mostra solo il link): meglio nessun dato che un dato sbagliato.
 import { USER_AGENT } from './immagini.mjs';
-import { vietato } from './robots.mjs';
+import { vietato, leggiRobots } from './robots.mjs';
 
 export const ORIGINE = 'https://www.aprilianews.it';
 export const ELENCO = `${ORIGINE}/servizi/necrologi/`;
@@ -104,7 +104,7 @@ export async function scarica(fetchFn, url) {
 
 /** Legge gli annunci di Aprilia News. attuale: il file di prima (per non rileggere gli annunci già letti). Se non riesce a leggere l'elenco: errore. */
 export async function costruisciNecrologi({ oggi, adesso = new Date(), attuale = null, fetchFn = fetch, attesa = 1500, maxPagine = 6, maxDettagli = 12, maxArchivio = 4, maxNuovi = 12 } = {}) {
-  const robots = await scarica(fetchFn, `${ORIGINE}/robots.txt`).catch(() => '');
+  const robots = await leggiRobots(fetchFn, ORIGINE);
   if (vietato(robots, '/servizi/necrologi/')) throw new Error('robots.txt non permette la lettura');
   const noti = new Map((attuale?.annunci ?? []).map((a) => [a.id, a]));
   // gli annunci già salvati restano (l'elenco del sito mostra solo gli ultimi 8): così in 30 giorni si costruisce la lista completa

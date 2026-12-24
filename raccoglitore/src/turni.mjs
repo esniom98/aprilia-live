@@ -3,7 +3,7 @@
 // niente copia dell'elenco: si tiene solo "chi è di turno oggi" e si dà sempre il nome della fonte con il link.
 // Se la data della pagina non è quella di oggi, o la pagina cambia aspetto, non si scrive niente e l'app non mostra il turno.
 import { USER_AGENT } from './immagini.mjs';
-import { vietato } from './robots.mjs';
+import { vietato, leggiRobots } from './robots.mjs';
 
 export const PAGINA = 'https://www.farmaciediturno.org/comune.asp?cod=59001';
 export const PAGINA_DOMANI = `${PAGINA}&domani=1`;
@@ -64,7 +64,7 @@ export function serveAggiornare(attuale, oggi, adesso = Date.now()) {
 
 export async function scaricaTurno({ oggi = dataItalia(), fetchFn = fetch } = {}) {
   const opt = { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(20000) };
-  const robots = await fetchFn(`${ORIGINE}/robots.txt`, opt).then((r) => (r.ok ? r.text() : '')).catch(() => '');
+  const robots = await leggiRobots(fetchFn, ORIGINE);
   if (vietato(robots, '/comune.asp')) throw new Error('robots.txt non permette la lettura');
   const risposta = await fetchFn(PAGINA, opt);
   if (!risposta.ok) throw new Error(`HTTP ${risposta.status}`);

@@ -107,7 +107,7 @@
     "sito": "https://www.ansa.it/lazio/",
     "feed": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
     "soloAprilia": "nazionale",
-    "attivo": true,
+    "attivo": false,
     "ambito": "provincia"
   },
   {

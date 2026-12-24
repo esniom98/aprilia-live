@@ -51,6 +51,6 @@ export async function numeriDiEsempio(db, adesso) {
     const nuovo = { oggi: true, nuova: !p.ultima, settimana: !p.ultima || settimana(p.ultima) !== settimana(giorno), mese: p.ultima?.slice(0, 7) !== giorno.slice(0, 7) };
     p.ultima = giorno;
     const peso = [6, 5, 4, 3, 2.2, 2, 1.6, 1, 0.3, 0.8, 0.3], schede = Object.fromEntries(SCHEDE.filter((_, i) => caso() * 6 < peso[i]).map((s) => [s, 1]));
-    await somma(db, righeDa({ tipo: p.tipo, versione: g < 3 && caso() < 0.8 ? '0.20.0' : '0.19.2', ...nuovo, aperture: 1 + Math.floor(caso() * 3), schede, giornali: { [testate[Math.floor(caso() ** 2 * 5)]]: 1 + Math.floor(caso() * 3) }, nonTrovate: g < 6 && caso() < 0.2 ? [['mercato settimanale', 'isola ecologica', 'veterinario'][Math.floor(caso() * 3)]] : [] }, t, testate), t);
+    await somma(db, righeDa({ tipo: p.tipo, versione: g < 3 && caso() < 0.8 ? '0.20.0' : '0.19.2', ...nuovo, aperture: 1 + Math.floor(caso() * 3), schede, giornali: { [testate[Math.floor(caso() ** 2 * 5)]]: 1 + Math.floor(caso() * 3) } }, t, testate));
   }
 }

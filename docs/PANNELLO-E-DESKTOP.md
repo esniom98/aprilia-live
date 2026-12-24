@@ -41,7 +41,7 @@ Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il
 | **Storico e copie** | Vede chi ha cambiato cosa, torna indietro con un tocco, scarica una copia di tutto | Seconda parte |
 | **Eventi** | Calendario di feste, mercati e spettacoli: aggiunti a mano o proposti dalle notizie; spariscono da soli quando finiscono | Terza parte |
 | **Installazioni** | Su quanti dispositivi è l'app, di che tipo, quanti nuovi (sezione 3.1) | Prima parte |
-| **Utilizzo** | Persone al giorno, alla settimana e al mese, schede più aperte, orari, visite ai giornali, ricerche senza risultato (sezione 3.1) | Prima parte |
+| **Utilizzo** | Persone al giorno, alla settimana e al mese, schede più aperte, orari, visite ai giornali (sezione 3.1) | Prima parte |
 | **Segnalazioni** | Legge gli errori e le idee dei cittadini, apre la scheda da correggere, risponde | Terza parte |
 | **Collaboratori** | Invita una persona, sceglie cosa può fare, approva quello che scrive prima che esca | Terza parte |
 | **Notifiche** | Manda un avviso importante ai telefoni con l'APK che lo permettono | Terza parte |
@@ -63,7 +63,8 @@ Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
 - **Come funziona.** La prima volta che si apre in un giorno, l'app manda un segnale: tipo (APK, iPhone, Android da Chrome, computer, sito), versione, e se è la prima apertura in assoluto, della settimana o del mese. Il telefono sa da solo se è già stato contato, quindi **non serve un codice che identifichi la persona o il dispositivo**. Sul server si salvano solo totali.
 - **Installazioni da sempre**: prime aperture dell'app installata.
 - **Usate questo mese**: dispositivi che l'hanno aperta almeno una volta nel mese. **È il numero più affidabile.**
-- **Utilizzo**: totali di schede aperte, fasce orarie, articoli aperti per giornale. Le ricerche senza risultato si vedono nel pannello solo dalla terza volta; quelle fatte meno volte si cancellano dopo la settimana. Mai quelle con numeri.
+- **Utilizzo**: totali di schede aperte, fasce orarie, articoli aperti per giornale. **Mai quello che si scrive o si cerca** (tolto il 24/12: in una ricerca può esserci il nome di una persona).
+- **Si può spegnere** in Impostazioni → Privacy e nella pagina Privacy. Chi ha chiesto al browser di non essere seguito è già fuori.
 
 **Limiti.**
 - La disinstallazione non si può vedere: quel dispositivo smette solo di comparire.
@@ -81,7 +82,7 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sei pagin
 - **Modifiche rapide**: `raccogli.yml`, mentre aspetta il giro successivo, guarda ogni 20 secondi se `dati/config` è cambiato.
 - **Fonti**: un sito nuovo entra solo se il server trova davvero le sue notizie automatiche (RSS).
 - **Google**: titoli e descrizioni in `dati/config/pagine-google.json`, usati da `sito/genera.mjs`. Lo stato delle pagine su Google si guarda in Search Console, non nel pannello.
-- **Conteggi** (`app/js/conta.js`, `server/conta.mjs`, `totali.mjs`): programma separato e pubblico su `conta.aprilialive.it`, che può solo aggiungere numeri. **Spento** finché `INDIRIZZO_CONTEGGIO` in `app/js/config.js` è vuoto: si accende con l'informativa privacy (0.21.0: `app/js/pagine-info.js` descrive il conteggio da sola appena l'indirizzo è scritto; cambiare anche `DATA_PRIVACY`). Chi ha chiesto al browser di non essere seguito non viene contato.
+- **Conteggi** (`app/js/conta.js`, `server/conta.mjs`, `totali.mjs`): programma separato e pubblico su `conta.aprilialive.it`, che può solo aggiungere numeri. **Spento** finché `INDIRIZZO_CONTEGGIO` in `app/js/config.js` è vuoto: si accende con l'informativa privacy (0.21.0: `app/js/pagine-info.js` descrive il conteggio da sola appena l'indirizzo è scritto; cambiare anche `DATA_PRIVACY`). `pubblica-pannello.yml` pubblica il programma, senza i segreti del pannello, e controlla che risponda. **Si accende solo dopo**: prima l'app segnerebbe come contate persone mai arrivate. Chi ha chiesto al browser di non essere seguito non viene contato.
 
 **Online dal 24/12 su https://admin.aprilialive.it.** Alla pubblicazione pensa `pubblica-pannello.yml`: prove, archivio D1 (creato la prima volta), segreti, pubblicazione e controllo che chi non è entrato non veda niente. Finché mancano i segreti non pubblica. Li mette Simone in GitHub, Settings > Secrets and variables > Actions:
 
@@ -119,7 +120,7 @@ La ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno c
 - **Meteo ora per ora**: il raccoglitore salva `oraPerOra` (24 ore con pioggia e vento). Il telefono continua a usare le fasce di due ore. Finché il file non ha ancora questo campo, il computer mostra le fasce di due ore.
 - **Indirizzi**: su GitHub Pages `#farmacie`, `#rifiuti`...; sul dominio indirizzi veri, `/farmacie` (6.3). Nomi, titoli e descrizioni stanno in `app/js/indirizzi.js`.
 - **"App sul telefono"**: istruzioni e codice da inquadrare (`app/icone/qr.svg`), perché l'APK non c'è ancora. **Il codice va rifatto quando cambia l'indirizzo.**
-- **"Più cercati"** è scritto a mano fino al conteggio delle ricerche (3.1). **"Le più raccontate"** ordina per numero di giornali che ne parlano.
+- **"Più cercati"** è scritto a mano: le ricerche non si contano (3.1). **"Le più raccontate"** ordina per numero di giornali che ne parlano.
 - **Titoli tutti in maiuscolo**: sul computer diventano normali (`titoloLeggibile` in `logica.js`).
 - **Prove**: `app/test/ricerca.test.mjs`, `app/test/novita.test.mjs`, `raccoglitore/test/meteo.test.mjs`.
 

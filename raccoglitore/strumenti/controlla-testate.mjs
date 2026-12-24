@@ -9,14 +9,14 @@ import { fileURLToPath } from 'node:url';
 import { leggiFeed } from '../src/rss.mjs';
 import { leggiRisultatiGoogle } from '../src/scopri-siti.mjs';
 import { eAprilia } from '../src/omonimie.mjs';
-import { vietato } from '../src/robots.mjs';
+import { vietato, leggiRobots, USER_AGENT } from '../src/robots.mjs';
 
 const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const leggi = async (f) => JSON.parse(await readFile(path.join(radice, 'dati', f), 'utf8'));
 const siti = await leggi('config/siti.json');
 const ignorati = (await leggi('config/siti-ignorati.json')).domini ?? [];
 const filtro = await leggi('config/filtro-aprilia.json');
-const UA = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
+const UA = USER_AGENT;
 const dominio = (u) => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
 const noti = new Set([...siti.filter((s) => s.tipo !== 'googlenews').map((s) => dominio(s.sito)), ...ignorati]);
 const scarica = async (url) => { const r = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000), redirect: 'follow' }); if (!r.ok) throw new Error(`risposta ${r.status}`); return r.text(); };
@@ -57,7 +57,7 @@ for (const c of [...mappa.values()].sort((a, b) => b.titoli.size - a.titoli.size
   for (const f of await candidatiFeed(c.sito)) {
     try {
       const u = new URL(f);
-      try { if (vietato(await scarica(`${u.origin}/robots.txt`), u.pathname)) { r.stato = 'vietato da robots.txt'; continue; } } catch { /* robots assente */ }
+      if (vietato(await leggiRobots(fetch, u.origin), u.pathname)) { r.stato = 'vietato da robots.txt (o robots.txt non risponde)'; continue; }
       const notizie = leggiFeed(await scarica(f));
       if (!notizie.length) continue;
       r.feed = f; r.stato = 'ok'; r.inFeed = notizie.length;

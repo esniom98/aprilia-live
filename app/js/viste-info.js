@@ -1,6 +1,7 @@
 // Le pagine Privacy, Contatti e Fonti dentro l'app. I testi stanno in pagine-info.js.
 import { h, icona } from './dom.js';
 import { indirizzo, PAGINE } from './indirizzi.js';
+import { contaPossibile } from './conta.js';
 import { VISTE_INFO, pezziDi } from './pagine-info.js';
 
 const NOMI = { privacy: 'Privacy', contatti: 'Contatti', fonti: 'Fonti' };
@@ -42,6 +43,13 @@ function vaiAlTitolo(i) {
 }
 const indice = (titoli) => h('nav', { class: 'info-indice', 'aria-label': 'Indice' }, h('ol', {}, titoli.map((t, i) => h('li', {}, h('button', { type: 'button', onclick: () => vaiAlTitolo(i) }, t)))));
 
+/** Accende e spegne le statistiche anonime, come nelle Impostazioni. */
+function sceltaStatistiche(ctx) {
+  if (!contaPossibile()) return h('p', {}, h('strong', {}, 'Su questo dispositivo sono spente.'));
+  return h('div', { class: 'riga info-scelta' }, h('span', { id: 'info-conteggio' }, 'Statistiche anonime'),
+    h('button', { type: 'button', class: 'interruttore', 'data-fuoco': 'info-conteggio', role: 'switch', 'aria-checked': String(ctx.impostazioni.conteggio !== false), 'aria-labelledby': 'info-conteggio', onclick: () => ctx.cambiaImpostazioni({ conteggio: ctx.impostazioni.conteggio === false }) }));
+}
+
 function pezzo(ctx, p, titoli) {
   if (p.voci) return h('ul', {}, p.voci.map((v) => h('li', {}, parole(ctx, v))));
   if (p.tessere) return h('ul', { class: 'info-tessere' }, p.tessere.map((t) => h('li', {}, t.link ? h('a', { href: t.link }, tessera(t)) : h('div', {}, tessera(t)))));
@@ -51,6 +59,7 @@ function pezzo(ctx, p, titoli) {
   if (p.tasto) return h('a', { class: 'pulsante info-tasto', href: p.tasto.link }, p.tasto.nome);
   if (p.email) return riquadroEmail(ctx, p);
   if (p.indice) return indice(titoli);
+  if (p.scelta) return sceltaStatistiche(ctx);
   return h('p', {}, parole(ctx, p.testo));
 }
 

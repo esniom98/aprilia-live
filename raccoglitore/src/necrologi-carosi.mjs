@@ -2,7 +2,7 @@
 // Si legge il feed pubblico del sito: una sola richiesta per giro, con gli ultimi 30 annunci. robots.txt rispettato.
 // Stesse regole di Aprilia News: solo nome, funerale (se si legge con certezza) e link all'annuncio. Niente foto, niente testi.
 // Il sito NON scrive la data del decesso né l'età: restano vuote e si usa "pubblicato", il giorno dell'annuncio (mai spacciato per decesso).
-import { vietato } from './robots.mjs';
+import { vietato, leggiRobots } from './robots.mjs';
 import { costruisciNecrologi, recenti, dataAnnuncio, dataItalia, pulisci, iso, scarica, giornoSettimana, FONTE, MAX_ANNUNCI } from './necrologi.mjs';
 
 const ORIGINE = 'https://carosifuneralservices.it';
@@ -57,7 +57,7 @@ export function leggiFeed(xml) {
 }
 
 async function scaricaCarosi(fetchFn) {
-  const robots = await scarica(fetchFn, `${ORIGINE}/robots.txt`).catch(() => '');
+  const robots = await leggiRobots(fetchFn, ORIGINE);
   if (vietato(robots, PERCORSO_FEED)) throw new Error('robots.txt non permette la lettura');
   const annunci = leggiFeed(await scarica(fetchFn, `${ORIGINE}${PERCORSO_FEED}`));
   if (!annunci.length) throw new Error('feed non riconosciuto');

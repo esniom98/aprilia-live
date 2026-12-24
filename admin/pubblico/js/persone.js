@@ -31,14 +31,12 @@ export function utilizzo(ctx) {
   if (!c) return spento('Utilizzo', sotto);
   const dove = ctx.dove ?? null, f = { dove, da: sposta(c.oggi, -29) };
   const persone = c.totale('persone_settimana', { dove, da: c.lunedi }), aperture = c.totale('aperture', { dove, da: c.lunedi });
-  const cercate = c.classifica('non_trovata', f);
   return [
     testa('Utilizzo', [sotto, `Si conta dal ${dataLunga(c.dal)}`], scelte([[null, 'App e sito'], ['app', 'Solo app'], ['sito', 'Solo sito']], dove, (v) => { ctx.dove = v; ctx.ridisegna(); }, 'Dove')),
     h('div', { class: 'griglia quattro' }, numero('Persone ieri', c.totale('persone', { dove, da: c.ieri, a: c.ieri })), numero('Questa settimana', persone, 'da lunedì'), numero('Questo mese', c.totale('persone_mese', { dove, da: c.mese }), 'dal primo del mese'),
       numero('Aperture a persona', persone ? (aperture / persone).toLocaleString('it-IT', { maximumFractionDigits: 1 }) : 'Nessun dato', 'questa settimana')),
     h('div', { class: 'griglia due' }, scheda('Persone al giorno', { class: 'piena' }, linea(c.perGiorno('persone', 30, { dove }), 'Persone al giorno', Math.min(stretto(), 620))), scheda('Schede più aperte, 30 giorni', { class: 'piena' }, barre(conNomi(c.classifica('scheda', f), SCHEDE).slice(0, 8)))),
-    h('div', { class: 'griglia tre' }, scheda('Quando si usa', { class: 'piena' }, barre(conNomi(Object.keys(FASCE).map((k) => [k, c.totale('fascia', { ...f, chiave: k })]), FASCE))),
-      scheda('Articoli aperti, per giornale', { class: 'piena' }, barre(c.classifica('giornale', f).slice(0, 8))),
-      scheda('Cercato e non trovato', { class: 'piena' }, cercate.length ? barre(cercate.slice(0, 8)) : h('p', { class: 'sotto' }, 'Qui compaiono le parole cercate almeno tre volte senza trovare niente.')))
+    h('div', { class: 'griglia due' }, scheda('Quando si usa', { class: 'piena' }, barre(conNomi(Object.keys(FASCE).map((k) => [k, c.totale('fascia', { ...f, chiave: k })]), FASCE))),
+      scheda('Articoli aperti, per giornale', { class: 'piena' }, barre(c.classifica('giornale', f).slice(0, 8))))
   ];
 }
