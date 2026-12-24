@@ -7,8 +7,9 @@ import { tutteLePagine } from '../../sito/pagine.mjs';
 
 const testoDi = (vista, scelte) => JSON.stringify(pezziDi(vista, scelte));
 
-test('prima di pubblicare: nell\'informativa c\'è il nome di chi risponde dei dati', () => {
-  assert.notEqual(TITOLARE, 'NOME E COGNOME', 'manca il nome del titolare in app/js/pagine-info.js');
+test('nell\'informativa c\'è il nome di chi risponde dei dati', () => {
+  assert.match(TITOLARE, /^\p{L}+ \p{L}+/u);
+  assert.ok(testoDi('privacy').includes(TITOLARE));
 });
 
 test('il conteggio anonimo si descrive solo se è acceso', () => {

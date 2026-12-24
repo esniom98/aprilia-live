@@ -13,7 +13,7 @@ export const PAGINE = {
   rifiuti: { titolo: 'Raccolta differenziata Aprilia: calendario', descrizione: 'Calendario della raccolta differenziata ad Aprilia, zona per zona: cosa si ritira oggi e nei prossimi giorni.' },
   oggi: { titolo: 'Meteo Aprilia oggi e domani', descrizione: 'Previsioni del tempo ad Aprilia (LT): adesso, nelle prossime ore e nei prossimi giorni, con pioggia, vento e qualità dell\'aria.' },
   numeri: { titolo: 'Numeri utili di Aprilia', descrizione: 'I numeri di telefono che servono ad Aprilia: emergenze, guardia medica, Comune, Polizia Locale, rifiuti e guasti.' },
-  privacy: { titolo: 'Privacy: i tuoi dati', descrizione: 'Come Aprilia Live tratta i dati: niente registrazione, niente pubblicità, niente cookie.' },
+  privacy: { titolo: 'Informativa sulla privacy', descrizione: 'Quali dati tratta Aprilia Live, perché e per quanto tempo. Niente registrazione, niente pubblicità, niente cookie.' },
   contatti: { titolo: 'Contatti', descrizione: 'Come scrivere ad Aprilia Live: segnala un errore, chiedi di togliere una notizia, proponi un\'idea.' },
   fonti: { titolo: 'Fonti', descrizione: 'Da dove arrivano le notizie e le informazioni di Aprilia Live: giornali locali, farmacie, trasporti, rifiuti e meteo.' },
   necrologi: { titolo: 'Necrologi' }, cerca: { titolo: 'Cerca' }, salvate: { titolo: 'Notizie salvate' }, impostazioni: { titolo: 'Impostazioni' }, elezioni: { titolo: 'Elezioni comunali' }

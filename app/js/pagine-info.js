@@ -1,10 +1,12 @@
 // I testi delle pagine Privacy, Contatti e Fonti: li usano l'app (viste-info.js) e il sito (sito/pagine.mjs), così dicono sempre la stessa cosa.
-// Ogni pagina è un elenco di pezzi: { titolo }, { testo }, { voci }, { tessere: [{ segno, nome, testo }] }, { siti: [collegamenti] }, { righe: [{ nome, testo }] } o { tasto: collegamento }. Un testo è una stringa, oppure un elenco di stringhe e collegamenti { nome, link } o { nome, vista }.
+// Ogni pagina è un elenco di pezzi (li disegnano viste-info.js e sito/pagine.mjs): { titolo } apre un riquadro nuovo; { testo }; { voci }; { tessere: [{ segno, nome, testo, link }] };
+// { siti: [collegamenti] }; { righe: [{ nome, testo }] }; { schede: [{ nome, righe }] }; { tasto: collegamento }; { email, link }; { indice: true }.
+// Un testo è una stringa, oppure un elenco di stringhe e collegamenti { nome, link } o { nome, vista }.
 // Se cambia cosa fa l'app con i dati (un servizio nuovo, un accesso, le notifiche) si aggiorna PRIMA l'informativa, con la sua data.
 import { INDIRIZZO_CONTEGGIO } from './config.js';
 
 export const EMAIL = 'info@aprilialive.it';
-export const TITOLARE = 'NOME E COGNOME'; // chi risponde dei dati: la legge vuole il nome vero. Finché è così le prove non passano e il sito non si pubblica.
+export const TITOLARE = 'Simone Tedeschi'; // chi risponde dei dati: la legge vuole il nome vero
 export const DATA_PRIVACY = '24 dicembre 2026';
 
 const posta = (oggetto) => ({ nome: EMAIL, link: `mailto:${EMAIL}${oggetto ? `?subject=${encodeURIComponent(oggetto)}` : ''}` });
@@ -12,62 +14,100 @@ const sito = (nome, link) => ({ nome, link });
 
 /** Il conteggio anonimo si descrive solo se è acceso (config.js, INDIRIZZO_CONTEGGIO): così la pagina dice sempre com'è adesso. */
 function conteggio(acceso) {
-  if (!acceso) return [{ titolo: 'Statistiche' }, { testo: 'Oggi l\'app non conta né chi la usa né cosa apre. Se un giorno lo farà, sarà un conteggio anonimo e prima lo scriveremo qui.' }];
+  if (!acceso) return [{ titolo: 'Statistiche' }, { testo: 'Oggi l\'app non conta né chi la usa né cosa apre. Se in futuro useremo delle statistiche, saranno anonime e le descriveremo qui prima di attivarle.' }];
   return [
-    { titolo: 'Il conteggio anonimo' },
-    { testo: 'Per sapere se l\'app serve e cosa migliorare, contiamo quante persone la usano. Il telefono si ricorda la data dell\'ultima volta e ci dice solo se è la prima apertura del giorno, della settimana, del mese o in assoluto. Non mandiamo nessun codice che riconosca te o il tuo telefono.' },
+    { titolo: 'Statistiche anonime' },
+    { testo: 'Contiamo quante persone usano l\'app, per capire se serve e cosa migliorare. Il telefono si ricorda la data dell\'ultima volta e ci dice solo se è la prima apertura del giorno, della settimana, del mese o in assoluto. Non mandiamo nessun codice che riconosca te o il tuo dispositivo.' },
     { testo: 'Il conteggio comprende:' },
     { voci: ['il tipo di dispositivo (Android, iPhone o computer; app o sito) e la versione dell\'app;', 'quante volte la apri, in che parte della giornata e quali schede guardi;', 'di quali giornali apri gli articoli, ma non quali articoli;', 'le parole cercate che non hanno dato risultati, mai quelle con numeri. Le leggiamo solo se cercate almeno tre volte; le altre si cancellano dopo la settimana.'] },
     { testo: 'Conserviamo solo i totali, senza indirizzi di rete. Se nel browser hai chiesto di non essere seguito ("Do Not Track" o "Global Privacy Control"), non ti contiamo.' }
   ];
 }
 
+const INTERESSE = 'legittimo interesse (articolo 6, paragrafo 1, lettera f)';
 function privacy({ conta }) {
   return [
-    { testo: ['In breve: Aprilia Live è gratis, senza pubblicità e senza registrazione. Non ti chiede il nome, non usa cookie e non vende dati a nessuno. Le tue scelte restano sul tuo telefono o computer.'] },
-    { titolo: 'Chi risponde dei dati' },
-    { testo: [`Il titolare del trattamento è ${TITOLARE}, che ha creato e gestisce Aprilia Live. Per ogni domanda sui tuoi dati scrivi a `, posta('Privacy'), '.'] },
-    { titolo: 'Cosa resta sul tuo telefono' },
+    { testo: `Questa informativa spiega quali dati personali tratta Aprilia Live, perché e per quanto tempo, come previsto dagli articoli 13 e 14 del Regolamento europeo 2016/679 (GDPR). Vale per l'app e per il sito aprilialive.it. Ultimo aggiornamento: ${DATA_PRIVACY}.` },
+    { tessere: [
+      { segno: 'persona', nome: 'Nessuna registrazione', testo: 'Non ti chiediamo nome, email o telefono.' },
+      { segno: 'scudo', nome: 'Niente cookie né pubblicità', testo: 'Non ti seguiamo e non vendiamo dati.' },
+      { segno: 'luogo', nome: 'La posizione resta a te', testo: 'La usa solo il tuo telefono, con il tuo permesso.' },
+      { segno: 'ordine', nome: conta ? 'Statistiche anonime' : 'Nessuna statistica', testo: conta ? 'Conosciamo solo i totali, non le persone.' : 'Oggi non contiamo chi usa l\'app.' }] },
+    { indice: true },
+    { titolo: 'Titolare del trattamento' },
+    { righe: [
+      { nome: 'Titolare', testo: TITOLARE },
+      { nome: 'Email', testo: [posta('Privacy')] },
+      { nome: 'Servizio', testo: 'App Aprilia Live e sito aprilialive.it' }] },
+    { titolo: 'Quali dati trattiamo e perché' },
+    { schede: [
+      { nome: 'Dati di collegamento', righe: [
+        { nome: 'Quali', testo: 'L\'indirizzo di rete (IP) e le informazioni tecniche che ogni dispositivo manda quando apre un sito' },
+        { nome: 'A cosa servono', testo: 'A farti arrivare l\'app e a proteggerla dagli attacchi. Non li usiamo per riconoscerti' },
+        { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
+        { nome: 'Per quanto', testo: 'Li conservano i fornitori, per i tempi scritti nelle loro informative' }] },
+      { nome: 'Posizione', righe: [
+        { nome: 'A cosa serve', testo: 'A trovare le fermate vicine nei Trasporti. Se dici di no, scegli tu da dove parti' },
+        { nome: 'Base giuridica', testo: 'Il tuo permesso, che puoi togliere quando vuoi dalle impostazioni del telefono' },
+        { nome: 'Per quanto', testo: 'Non la riceviamo e non la salviamo' }] },
+      { nome: 'Messaggi che ci scrivi', righe: [
+        { nome: 'Quali', testo: 'Il tuo indirizzo email e quello che scrivi' },
+        { nome: 'A cosa servono', testo: 'Solo a risponderti' },
+        { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE} a rispondere a chi ci contatta` },
+        { nome: 'Per quanto', testo: 'Finché servono, al massimo 12 mesi' }] },
+      { nome: 'Persone nominate nelle notizie e nei necrologi', righe: [
+        { nome: 'Quali', testo: ['Nomi, foto e fatti già pubblicati dai siti elencati nella pagina ', { nome: 'Fonti', vista: 'fonti' }] },
+        { nome: 'A cosa servono', testo: 'A informare i cittadini e a portarli all\'articolo o all\'annuncio originale' },
+        { nome: 'Base giuridica', testo: `Il ${INTERESSE} all'informazione` },
+        { nome: 'Per quanto', testo: 'Le notizie si vedono per 7 giorni e restano 30 giorni in archivio; i necrologi si vedono per 30 giorni. Qualche copia tecnica può durare di più' }] },
+      ...(conta ? [{ nome: 'Statistiche', righe: [
+        { nome: 'A cosa servono', testo: 'A sapere quanto si usa l\'app e cosa migliorare' },
+        { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
+        { nome: 'Per quanto', testo: 'Restano solo i totali, che non riguardano nessuna persona' }] }] : [])] },
+    { testo: 'Non prendiamo decisioni automatiche che ti riguardano e non creiamo profili.' },
+    { titolo: 'Cosa resta sul tuo dispositivo' },
     { testo: 'Per funzionare, l\'app salva nella memoria del telefono o del computer:' },
     { voci: ['le tue scelte: colori, dimensione del testo, categorie preferite, zona dei rifiuti, barra in basso;', 'le notizie salvate e l\'ultimo viaggio cercato nei Trasporti;', 'una copia delle ultime informazioni, per aprirsi anche senza rete.', ...(conta ? ['la data dell\'ultimo conteggio.'] : [])] },
-    { testo: `Noi non vediamo ${conta ? 'le tue scelte, le notizie salvate e i viaggi' : 'niente di tutto questo'}. Per cancellare tutto basta togliere l'app o cancellare i dati del sito dal browser. Sono memorie tecniche, che servono a far funzionare l'app: per questo non trovi il banner dei cookie.` },
-    { titolo: 'La posizione' },
-    { testo: 'Serve solo nei Trasporti, per trovare le fermate vicine, e il telefono ti chiede prima il permesso. Non la riceviamo e non la salviamo. Se dici di no, scegli tu da dove parti. Per disegnare la mappa, l\'app scarica da OpenStreetMap le immagini della zona che stai guardando.' },
+    { testo: `Noi non vediamo ${conta ? 'le tue scelte, le notizie salvate e i viaggi' : 'niente di tutto questo'}. Sono memorie tecniche, necessarie al funzionamento: per questo non trovi il banner dei cookie. Per cancellarle togli l'app o cancella i dati del sito dal browser.` },
     ...conteggio(conta),
-    { titolo: 'Chi riceve il tuo indirizzo di rete' },
-    { testo: 'Come per ogni sito, quando il telefono scarica qualcosa il suo indirizzo di rete (IP) arriva a chi glielo manda. Succede con:' },
-    { voci: [
-      [sito('Cloudflare', 'https://www.cloudflare.com/privacypolicy/'), ` e `, sito('GitHub', 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement'), ', che ospitano il sito, l\'app e i suoi dati e li proteggono dagli attacchi. Sono aziende americane: i dati possono essere trattati anche negli Stati Uniti, con le garanzie previste dalle regole europee;'],
-      ['i siti dei giornali, da cui arrivano le foto delle notizie;'],
-      [sito('OpenStreetMap', 'https://osmfoundation.org/wiki/Privacy_Policy'), ', quando apri una mappa nei Trasporti.']] },
-    { testo: 'Noi non usiamo questi indirizzi per riconoscerti.' },
-    { titolo: 'Quando esci dall\'app' },
+    { titolo: 'A chi arrivano i dati' },
+    { testo: 'Non vendiamo e non cediamo dati. Per funzionare, l\'app si collega a questi servizi, che ricevono il tuo indirizzo di rete:' },
+    { righe: [
+      { nome: 'Cloudflare', testo: ['Ospita e protegge il sito. ', sito('Informativa di Cloudflare', 'https://www.cloudflare.com/privacypolicy/')] },
+      { nome: 'GitHub', testo: ['Ospita l\'app e i suoi dati. ', sito('Informativa di GitHub', 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement')] },
+      { nome: 'OpenStreetMap', testo: ['Manda le immagini della zona di mappa che guardi nei Trasporti. ', sito('Informativa di OpenStreetMap', 'https://osmfoundation.org/wiki/Privacy_Policy')] },
+      { nome: 'Siti dei giornali', testo: 'Mandano le foto delle notizie' }] },
+    { testo: 'I messaggi che ci scrivi passano da Aruba, l\'azienda italiana che ospita la nostra casella email.' },
+    { titolo: 'Dati fuori dall\'Unione europea' },
+    { testo: 'Cloudflare e GitHub sono aziende americane: i dati di collegamento possono essere trattati anche negli Stati Uniti, con le garanzie previste dal GDPR per i trasferimenti fuori dall\'Unione europea.' },
+    { titolo: 'Siti esterni' },
     { testo: 'Gli articoli si aprono sul sito del giornale e le indicazioni stradali su Google Maps. Lì valgono le loro regole e i loro cookie, che non dipendono da noi.' },
-    { titolo: 'Se ci scrivi' },
-    { testo: 'Usiamo il tuo indirizzo e il tuo messaggio solo per risponderti. La casella è ospitata da Aruba, un\'azienda italiana. Cancelliamo i messaggi quando non servono più, al massimo dopo 12 mesi.' },
-    { titolo: 'Le persone nominate nelle notizie e nei necrologi' },
-    { testo: ['Titoli, foto e annunci arrivano da siti già pubblici, elencati nella pagina ', { nome: 'Fonti', vista: 'fonti' }, ', e possono contenere nomi di persone. Le notizie si vedono per 7 giorni e restano 30 giorni in archivio; i necrologi si vedono per 30 giorni. Qualche copia tecnica può durare di più. Se una notizia o un annuncio riguarda te o un tuo familiare e vuoi che sparisca dall\'app, ', { nome: 'scrivici', vista: 'contatti' }, '.'] },
-    { titolo: 'Perché possiamo farlo' },
-    { testo: `La legge ci permette di trattare questi pochi dati per il nostro legittimo interesse a far funzionare l'app in sicurezza${conta ? ', a contarne l\'uso in modo anonimo' : ''} e a informare i cittadini, e per rispondere a chi ci scrive (articolo 6 del Regolamento europeo 2016/679, il GDPR). La posizione si usa solo con il tuo permesso.` },
     { titolo: 'I tuoi diritti' },
-    { testo: ['Puoi chiederci quali dati abbiamo su di te, farli correggere o cancellare, limitarne l\'uso oppure opporti. Scrivi a ', posta('Privacy'), ': rispondiamo entro un mese. Puoi anche fare reclamo al ', sito('Garante per la protezione dei dati personali', 'https://www.garanteprivacy.it/'), '.'] },
-    { testo: `Se cambia qualcosa aggiorniamo questa pagina. Ultimo aggiornamento: ${DATA_PRIVACY}.` }
+    { testo: 'In ogni momento puoi chiederci di:' },
+    { voci: ['sapere quali dati abbiamo su di te e averne una copia;', 'correggerli o cancellarli;', 'limitarne l\'uso o opporti;', 'togliere dall\'app una notizia o un annuncio che riguarda te o un tuo familiare.'] },
+    { testo: ['Scrivi a ', posta('Privacy'), ': rispondiamo entro un mese. Se pensi che i tuoi dati non siano trattati bene, puoi fare reclamo al ', sito('Garante per la protezione dei dati personali', 'https://www.garanteprivacy.it/'), '.'] },
+    { titolo: 'Modifiche a questa informativa' },
+    { testo: 'Se cambia il modo in cui trattiamo i dati, aggiorniamo questa pagina e la data in alto prima che il cambiamento parta.' }
   ];
 }
 
 const contatti = () => [
-  { testo: ['Scrivi a ', posta(), '. Leggiamo tutto, anche se non sempre possiamo rispondere subito.'] },
-  { titolo: 'Per cosa scriverci' },
-  { voci: [
-    ['Un\'informazione sbagliata: un orario, un numero, un giorno di raccolta. ', { nome: 'Segnala un errore', link: posta('Errore nell\'app').link }],
-    ['Una notizia o un necrologio da togliere, se riguarda te o un tuo familiare. ', { nome: 'Chiedi di toglierlo', link: posta('Richiesta di rimozione').link }],
-    ['Sei un giornale e vuoi essere aggiunto, tolto o mostrato senza foto. ', { nome: 'Scrivi per il tuo giornale', link: posta('Giornale').link }],
-    ['Un\'idea per migliorare l\'app. ', { nome: 'Manda un\'idea', link: posta('Idea').link }]] },
-  { testo: 'Se segnali un errore, scrivi in quale scheda l\'hai visto: lo troviamo prima.' },
+  { testo: 'Segnalazioni, richieste e idee arrivano tutte allo stesso indirizzo. Leggiamo ogni messaggio.' },
+  { email: EMAIL, link: posta().link },
+  { titolo: 'Di cosa hai bisogno?' },
+  { testo: 'Tocca un riquadro: si apre un\'email con l\'oggetto già scritto.' },
+  { tessere: [
+    { segno: 'errore', nome: 'Segnala un errore', testo: 'Un orario, un numero o un giorno di raccolta sbagliato. Scrivi in quale scheda l\'hai visto.', link: posta('Errore nell\'app').link },
+    { segno: 'togli', nome: 'Chiedi una rimozione', testo: 'Una notizia o un necrologio che riguarda te o un tuo familiare. Aggiungi il titolo o il collegamento.', link: posta('Richiesta di rimozione').link },
+    { segno: 'titolo', nome: 'Sei un giornale', testo: 'Per essere aggiunto o tolto, o per dirci come usare i tuoi articoli e le tue foto.', link: posta('Giornale').link },
+    { segno: 'scudo', nome: 'I tuoi dati', testo: 'Domande e richieste sulla privacy. Rispondiamo entro un mese.', link: posta('Privacy').link },
+    { segno: 'idea', nome: 'Proponi un\'idea', testo: 'Cosa vorresti trovare in Aprilia Live?', link: posta('Idea').link }] },
   { titolo: 'Chi siamo' },
-  { testo: 'Aprilia Live è un progetto indipendente e gratuito. Non è il Comune di Aprilia e non è un giornale: gli articoli sono dei rispettivi giornali, e per correggerli bisogna scrivere a loro.' },
-  { titolo: 'Non per le emergenze' },
-  { testo: ['Per un\'emergenza chiama il 112. Per il Comune, la guardia medica e i guasti guarda i ', { nome: 'Numeri utili', vista: 'numeri' }, '.'] }
+  { testo: 'Aprilia Live è un progetto indipendente e gratuito per chi vive ad Aprilia.' },
+  { voci: ['Non è il Comune di Aprilia e non lo rappresenta.', 'Non è un giornale: gli articoli sono dei rispettivi giornali. Per correggerne uno bisogna scrivere a chi l\'ha pubblicato.'] },
+  { testo: ['Chi gestisce il servizio e risponde dei dati è indicato nell\'', { nome: 'Informativa sulla privacy', vista: 'privacy' }, '.'] },
+  { titolo: 'Per le emergenze chiama il 112' },
+  { testo: ['Questo indirizzo non è un servizio di emergenza. Per il Comune, la guardia medica e i guasti guarda i ', { nome: 'Numeri utili', vista: 'numeri' }, '.'] }
 ];
 
 /** I giornali letti adesso li scrive il raccoglitore in notizie.json (campo fonti). Quello che si dice qui su articoli e foto deve restare vero: se cambia il raccoglitore, si cambia anche il testo. */
@@ -85,7 +125,7 @@ function fonti({ giornali }) {
     { testo: 'Per capire se due giornali parlano dello stesso fatto, il programma legge anche l\'inizio degli articoli. Quel testo non si pubblica e dopo pochi giorni si cancella. Seguiamo le regole che ogni sito scrive per i programmi automatici (robots.txt).' },
     ...(elenco.length ? [{ titolo: 'I siti che leggiamo' }, { siti: elenco }, { testo: 'Articoli e foto sono dei rispettivi giornali.' }] : []),
     { titolo: 'Sei un giornale?' },
-    { testo: 'Puoi chiederci di essere aggiunto, di comparire senza foto o di essere tolto. Lo facciamo senza discutere.' },
+    { testo: 'Puoi chiederci di essere aggiunto o tolto, o dirci come usare i tuoi articoli e le tue foto. Se non vuoi comparire, ti togliamo.' },
     { tasto: { nome: 'Scrivici per il tuo giornale', link: posta('Giornale').link } },
     { titolo: 'Da dove arrivano i servizi' },
     { righe: [

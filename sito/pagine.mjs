@@ -62,10 +62,14 @@ const benvenuto = (dati, quando) => p(sicuro(PAGINE.menu.descrizione)) + lista(V
 
 // Privacy, Contatti e Fonti: gli stessi testi dell'app
 const parole = (testo) => [testo].flat().map((t) => (typeof t === 'string' ? sicuro(t) : legame(t.link ?? indirizzo(t.vista, true), t.nome))).join('');
+const nomeETesto = (voci) => lista(voci.map((r) => `<strong>${r.link ? legame(r.link, r.nome) : sicuro(r.nome)}</strong>: ${parole(r.testo)}`));
 const pezzoInfo = (x) => {
+  if (x.indice) return '';
   if (x.titolo) return `<h2>${sicuro(x.titolo)}</h2>`;
-  const voci = x.voci?.map(parole) ?? x.siti?.map((s) => parole([s])) ?? (x.tessere ?? x.righe)?.map((r) => `<strong>${sicuro(r.nome)}</strong>: ${parole(r.testo)}`);
-  return voci ? lista(voci) : p(parole(x.tasto ? [x.tasto] : x.testo));
+  if (x.schede) return x.schede.map((s) => `<h3>${sicuro(s.nome)}</h3>${nomeETesto(s.righe)}`).join('');
+  if (x.tessere || x.righe) return nomeETesto(x.tessere ?? x.righe);
+  if (x.voci || x.siti) return lista((x.voci ?? x.siti.map((s) => [s])).map(parole));
+  return p(parole(x.email ? [{ nome: x.email, link: x.link }] : x.tasto ? [x.tasto] : x.testo));
 };
 const info = (vista) => ({ notizie: n }) => pezziDi(vista, { giornali: n?.fonti }).map(pezzoInfo).join('');
 
