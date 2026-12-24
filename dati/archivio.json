@@ -1,6 +1,46 @@
 {
  "articoli": [
   {
+   "id": "e5909abd5c15",
+   "titolo": "Pontina, inseguimento sull'auto rubata: la Polstrada di Aprilia lo arresta dopo l'incidente",
+   "sottotitolo": "Dopo alcuni chilometri, ha provocato un incidente che ha coinvolto altri due veicoli. E’ stato poi subito bloccato e arrestato dalla Polstrada di Aprilia. Pesantissimi i disagi al…",
+   "link": "https://www.studio93.it/pontina-inseguimento-sullauto-rubata-la-polstrada-di-aprilia-lo-arresta-dopo-lincidente",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/pnR0nqoRKiHJwUS3KvFPZBL8ymeqfBCEKGyXDi7V.jpg",
+   "data": "2026-12-24T07:36:10.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"rubat\" nel titolo, \"incidente\" nel titolo, \"arrest\" nel sottotitolo, \"incidente\" nel sottotitolo (21 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "ac431052c435",
+   "titolo": "Aprilia - Pontina, pedone scavalca il new jersey e viene investito",
+   "sottotitolo": "Sul posto 118 e Polizia; pesanti i disagi al traffico con code fino a dieci chilometri. L'uomo è grave, ricoverato al Goretti di Latina",
+   "link": "https://www.studio93.it/aprilia-pontina-pedone-scavalca-il-new-jersey-e-viene-investito",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/Y8Ym9oc3f97X4W8RUV0SJGr8YC8PBNyOslP0Lyx6.jpg",
+   "data": "2026-12-24T07:33:01.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "lazio",
+    "cronaca",
+    "notizie in copertina",
+    "pontina"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"investito\" nel titolo, \"polizia\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "6732f91ea60e",
    "titolo": "Aprilia, scavalca il new jersey, investito sulla Pontina: è grave",
    "sottotitolo": "APRILIA – Un grave incidente stradale si è verificato ieri pomeriggio sulla Pontina ad Aprilia dove un uomo ha scavalcato lo spartitraffico e ha attraversato la strada finendo…",
@@ -531,7 +571,7 @@
    "titolo": "Pontina, auto contromano al km 53: la Polstrada la ferma con una barriera",
    "sottotitolo": "Una pattuglia della Stradale di Aprilia ha fermato sulla Pontina un'auto che viaggiava contromano al km 53. Il conducente, anziano e confuso, è senza patente. L'articolo Pontina,…",
    "link": "https://www.gazzettinodelgolfo.it/pontina-auto-contromano-al-km-53-la-polstrada-la-ferma-con-una-barriera/",
-   "immagine": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2017/03/Logo_Gazzettino_A-e1591280420372.png",
+   "immagine": null,
    "data": "2026-12-22T14:09:40.000Z",
    "sezioniSito": [
     "cronaca",
@@ -544,10 +584,11 @@
    "fonteId": "gazzettinodelgolfo",
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Viaggia contromano sulla Pontina, l’auto della polizia fa da\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Pontina, inseguimento sull'auto rubata: la Polstrada di Apri\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito) (3 punti)",
    "immagineProvata": true,
    "immaginePesata": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2017/03/Logo_Gazzettino_A-e1591280420372.png",
-   "immagineVerificata": true
+   "immagineRotta": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2017/03/Logo_Gazzettino_A-e1591280420372.png",
+   "immagineMotivo": "pubblicità"
   },
   {
    "id": "d77c1ca11268",
@@ -941,7 +982,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"morto\" nel titolo, \"morto\" nel sottotitolo, \"morta\" nel sottotitolo, \"procura\" nel sottotitolo (8 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/11/FORMIA-LT_TENTA-DI-TRUFFARE-UNA-PENSIONATA-FINGENDOSI-CARABINIERE.-ARRESTATO-IN-FLAGRANZA-DAI-VERI-MILITARI-DELLARMA.-copia-1024x586.jpg"
   },
   {
    "id": "21ade84674ce",
@@ -959,7 +1001,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"acqua pubblica\" nel titolo, \"pd\" nel sottotitolo, \"assemblea\" nel sottotitolo (6 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2018/09/aprilia-news_acqua.jpg"
   },
   {
    "id": "a3caa345fcd7",
@@ -993,7 +1036,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"polizia\" nel titolo, \"inchiesta\" nel titolo, \"indagin\" nel sottotitolo, \"procura\" nel sottotitolo (13 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/05/LATINA-generica-pattuglia-polizia-1.jpg"
   },
   {
    "id": "d01c7ca8dbfc",
@@ -1015,7 +1059,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"centrosinistra\" nel titolo, \"comunali\" nel sottotitolo (13 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/10/ALLEATI-CENTROSINISTRA_CANDIDATURA-ZINGARETTI.jpeg"
   },
   {
    "id": "e0db4533b489",
@@ -1035,7 +1080,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"spaccio\" nel titolo, \"condannat\" nel titolo, \"carabinieri\" nel sottotitolo, \"arrest\" nel sottotitolo (20 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/APRILIA_-CHIUSO-PER-30-GIORNI-UN-HOTEL-DEL-CENTRO-CITTADINO.-SOSPESA-LA-LICENZA-PER-MOTIVI-DI-ORDINE-E-SICUREZZA-PUBBLICA3.jpg"
   },
   {
    "id": "66616ae87c51",
@@ -1075,7 +1121,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"rassegna\" nel titolo, \"musica\" nel titolo, \"musical\" nel sottotitolo, \"rassegna\" nel sottotitolo, \"musica\" nel sottotitolo (27 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/LOCANDINA-7-212x300.jpg"
   },
   {
    "id": "52a2a62a35c8",
@@ -1095,7 +1142,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"polizia\" nel titolo, \"indagato\" nel titolo, \"polizia\" nel sottotitolo, \"indagin\" nel sottotitolo (19 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/05/10022026_022550_Foto2-e1797867759794.jpg"
   },
   {
    "id": "6728db36daa7",
@@ -1185,14 +1233,15 @@
    "categoria": "politica",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"comunali\" nel titolo, \"conti del comune\" nel sottotitolo (17 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-15.05.27-300x200.jpeg"
   },
   {
    "id": "74825f62f6fd",
    "titolo": "Aprilia Coraggiosa:”Serve un regolamento per la definizione agevolata dei tributi”",
    "sottotitolo": "APRILIA – Aprilia Coraggiosa chiede la definizione agevolata per IMU, TARI e gli altri tributi comunali:...",
    "link": "https://www.aprilianews.it/cronaca/aprilia-coraggiosaserve-un-regolamento-per-la-definizione-agevolata-dei-tributi/",
-   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-15.05.27-scaled.jpeg",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-15.05.27-750x500.jpeg",
    "data": "2026-12-21T14:34:51.000Z",
    "sezioniSito": [
     "cronaca"
@@ -1204,7 +1253,8 @@
    "categoriaMotivo": "contesto: titolo simile con \"APRILIA CORAGGIOSA CHIEDE DEFINIZIONE AGEVOLATA PER IMU, TAR\"; indizi deboli: sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
    "immagineTentativi": 1,
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-15.05.27-750x500.jpeg"
   },
   {
    "id": "d70801136f8e",
@@ -1224,7 +1274,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"tari\" nel titolo, \"imu\" nel titolo, \"tari\" nel sottotitolo, \"imu\" nel sottotitolo (18 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-15.05.27-1024x683.jpeg"
   },
   {
    "id": "821eed2e6b2d",
