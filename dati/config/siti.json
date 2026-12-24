@@ -107,7 +107,7 @@
     "sito": "https://www.ansa.it/lazio/",
     "feed": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
     "soloAprilia": "nazionale",
-    "attivo": true,
+    "attivo": false,
     "ambito": "provincia"
   },
   {
@@ -207,6 +207,7 @@
     "feed": "https://inliberauscita.it/feed/",
     "soloAprilia": true,
     "attivo": true,
+    "senzaFoto": true,
     "ambito": "provincia"
   },
   {

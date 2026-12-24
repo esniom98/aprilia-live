@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { leggiFeed, decodifica } from './rss.mjs';
 import { eAprilia } from './omonimie.mjs';
 
-const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
+import { USER_AGENT } from './robots.mjs';
 
 // Ricerche fatte su Google News (feed pubblico): ognuna restituisce le ultime notizie di molte testate.
 export const RICERCHE = ['Aprilia Latina', 'Aprilia sindaco comune', 'Aprilia carabinieri', 'Aprilia ospedale scuola', 'Aprilia Campoverde'];

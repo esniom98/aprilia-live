@@ -1,6 +1,7 @@
 // Conteggio anonimo: quante persone usano l'app e quali schede. Parte solo se INDIRIZZO_CONTEGGIO (config.js) è scritto.
 // Il telefono sa da solo se oggi, in questa settimana o in questo mese è già stato contato: non si manda nessun codice
-// della persona o del dispositivo. Chi ha chiesto al browser di non essere seguito non viene contato.
+// della persona o del dispositivo. Chi ha chiesto al browser di non essere seguito, o spegne le statistiche, non viene contato.
+// Mai testo scritto dalle persone (ricerche): potrebbe contenere nomi.
 import { INDIRIZZO_CONTEGGIO, VERSIONE_APP } from './config.js';
 import { installata, eIos, eAndroid } from './installa.js';
 
@@ -19,21 +20,16 @@ export const nomeTestata = (link, storie) => {
   return null;
 };
 
-const vuoto = () => ({ aperture: 0, schede: {}, giornali: {}, nonTrovate: [] });
-let attivo = false, conto = vuoto(), nascostaDa = 0, attesa;
+const vuoto = () => ({ aperture: 0, schede: {}, giornali: {} });
+let attivo = false, conto = vuoto(), nascostaDa = 0;
 const piu = (gruppo, chiave) => { if (attivo && chiave) conto[gruppo][chiave] = (conto[gruppo][chiave] ?? 0) + 1; };
 
 export const contaScheda = (vista) => piu('schede', vista);
 export const contaGiornale = (link, storie) => piu('giornali', attivo && nomeTestata(link, storie));
-/** Una ricerca senza risposte, quando chi scrive si è fermato. Con risposte si passa null. */
-export function contaNonTrovata(testo) {
-  clearTimeout(attesa);
-  if (attivo && testo) attesa = setTimeout(() => { if (conto.nonTrovate.length < 3) conto.nonTrovate.push(testo.trim().slice(0, 30)); }, 2500);
-}
 
 const tipo = () => (globalThis.Capacitor?.isNativePlatform?.() ? 'apk' : installata() ? (eIos() ? 'iphone' : eAndroid() ? 'android' : 'computer') : eIos() || eAndroid() ? 'sito-telefono' : 'sito-computer');
 function manda() {
-  if (!conto.aperture && !Object.keys(conto.schede).length && !Object.keys(conto.giornali).length && !conto.nonTrovate.length) return;
+  if (!conto.aperture && !Object.keys(conto.schede).length && !Object.keys(conto.giornali).length) return;
   let ultima = null; try { ultima = localStorage.getItem(CHIAVE); } catch { return; /* senza memoria si conterebbe ogni volta la stessa persona */ }
   const adesso = Date.now();
   if (!navigator.sendBeacon(INDIRIZZO_CONTEGGIO, JSON.stringify({ tipo: tipo(), versione: VERSIONE_APP, ...novitaDi(ultima, adesso), ...conto }))) return;
@@ -41,12 +37,25 @@ function manda() {
   conto = vuoto();
 }
 
-export function attivaConteggio(vista) {
-  if (!INDIRIZZO_CONTEGGIO || !navigator.sendBeacon || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
-  attivo = true;
-  conto.aperture = 1;
-  contaScheda(vista);
+/** Vero se il conteggio è acceso e il browser non ha chiesto di non essere seguiti. */
+export const contaPossibile = () => !!INDIRIZZO_CONTEGGIO && !!navigator.sendBeacon && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1';
+
+/** Segue la scelta "Statistiche anonime" (Impostazioni e pagina Privacy). Chi dice di no non manda più niente e la data salvata si cancella. */
+export function seguiScelta(vuole, vista) {
+  if (vuole === false) {
+    attivo = false; conto = vuoto();
+    try { localStorage.removeItem(CHIAVE); } catch { /* memoria bloccata */ }
+  } else if (contaPossibile() && !attivo) {
+    attivo = true; conto.aperture = 1;
+    contaScheda(vista);
+  }
+}
+
+export function attivaConteggio(vista, vuole) {
+  seguiScelta(vuole, vista);
+  if (!contaPossibile()) return;
   document.addEventListener('visibilitychange', () => {
+    if (!attivo) return;
     if (document.visibilityState === 'hidden') { nascostaDa = Date.now(); manda(); } else if (Date.now() - nascostaDa > PAUSA) conto.aperture++;
   });
 }

@@ -4,13 +4,13 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { leggiFeed, riparaCodifica, pulisciSottotitolo } from './rss.mjs';
+import { leggiFeed, riparaCodifica, pulisciSottotitolo, troncaTesto } from './rss.mjs';
 import { categorizzaTutti } from './categorie.mjs';
 import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
 import { elencoDubbie, controlliDaGuardare } from './coerenza.mjs';
 import { suggerisciSezioni, casiDaImparare, AIUTO_SUGGERIMENTI } from './impara.mjs';
 import { scegliTop, ordinaConTop } from './top.mjs';
-import { vietato } from './robots.mjs';
+import { vietato, leggiRobots, USER_AGENT } from './robots.mjs';
 import { eAprilia, ammessa, soloComeFonte, cittaCerta } from './omonimie.mjs';
 import { luogoPrincipale } from './rilevanza.mjs';
 import { leggiRisultatiGoogle } from './scopri-siti.mjs';
@@ -21,8 +21,8 @@ import { leggiTesti, potaTesti, pulisciTesto } from './lettura.mjs';
 import { creaGiudice } from './giudice.mjs';
 import { decidiDubbi } from './raggruppa.mjs';
 
-const USER_AGENT = 'AprilialiveBot/0.1 (+https://github.com/esniom98/aprilia-live)';
 const GIORNO = 24 * 3600e3;
+const MASSIMO_ESTRATTO = 140; // quante lettere dell'articolo si mostrano: un estratto molto breve (art. 43-bis legge 633/1941). Lo dice anche la pagina Fonti.
 
 async function leggiJson(file, predefinito) {
   if (!existsSync(file)) return predefinito;
@@ -106,12 +106,12 @@ async function leggiGoogleNotizie(fetchFn, sito, sitiNoti) {
 async function leggiSito(fetchFn, sito) {
   const errori = [];
   let proveRobots = false;
+  const robots = new Map();
   for (const feed of await candidati(fetchFn, sito)) {
     const url = new URL(feed);
-    try {
-      const robots = await scarica(fetchFn, `${url.origin}/robots.txt`);
-      if (vietato(robots, url.pathname)) { errori.push(`${feed}: vietato da robots.txt`); proveRobots = true; continue; }
-    } catch { /* robots mancante o illeggibile: si procede */ }
+    if (!robots.has(url.origin)) robots.set(url.origin, await leggiRobots(fetchFn, url.origin));
+    if (robots.get(url.origin) === null) { errori.push(`${feed}: robots.txt non risponde, si riprova al prossimo giro`); continue; }
+    if (vietato(robots.get(url.origin), url.pathname)) { errori.push(`${feed}: vietato da robots.txt`); proveRobots = true; continue; }
     try {
       const testo = await scarica(fetchFn, feed);
       const notizie = leggiFeed(testo, { togli: sito.togliDalSottotitolo ?? [] });
@@ -125,6 +125,9 @@ async function leggiSito(fetchFn, sito) {
   err.vietato = proveRobots && errori.every((x) => x.includes('robots.txt') || x.includes('risposta 404'));
   throw err;
 }
+
+/** I siti da mostrare nella pagina Fonti dell'app: quelli accesi che si sono letti almeno una volta. */
+export const fontiLette = (siti, stato) => siti.filter((s) => stato.siti[s.id]?.ultimoSuccesso).map((s) => ({ nome: s.nome, sito: s.sito }));
 
 export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giudice: giudiceDato, env = process.env } = {}) {
   const cartellaDati = path.join(radice, 'dati');
@@ -231,6 +234,9 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   // 3) foto delle notizie nuove: si controlla che l'indirizzo funzioni, quelle rotte si tolgono
   // 4) notizie ancora senza foto: si legge la foto di anteprima dalla pagina dell'articolo
   // 5) foto troppo pesanti: la stessa foto nella misura da telefono, se il sito ce l'ha già pronta
+  // giornali che non vogliono mostrare le loro foto ("senzaFoto": true in siti.json)
+  const senzaFoto = new Set(siti.filter((s) => s.senzaFoto).map((s) => s.id));
+  for (const a of articoli) if (senzaFoto.has(a.fonteId)) Object.assign(a, { immagine: null, immagineProvata: true });
   await trovaOriginaliGoogle(articoli, { fetchFn, adesso }).catch(() => null);
   togliPubblicita(articoli);
   await controllaFoto(articoli, { fetchFn, adesso }).catch(() => null);
@@ -257,7 +263,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   const { scelte: top } = scegliTop(tutteLeStorie, { posti: limiti.top, ...ranking.top });
   const storie = ordinaConTop(tutteLeStorie, top);
   limiti.top = top.length;
-  const pulite = storie.map(({ _primo, _fonti, categoriaDubbia, ...resto }) => resto);
+  const pulite = storie.map(({ _primo, _fonti, categoriaDubbia, ...resto }) => ({ ...resto, sottotitolo: troncaTesto(resto.sottotitolo ?? '', MASSIMO_ESTRATTO) }));
 
   const nomiCategorie = Object.fromEntries(Object.entries(categorie.categorie).map(([id, c]) => [id, c.nome]));
   await mkdir(cartellaDati, { recursive: true });
@@ -278,7 +284,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   }, null, 2) + '\n');
   await writeFile(
     path.join(cartellaDati, 'notizie.json'),
-    JSON.stringify({ aggiornato: stato.aggiornato, limiti, categorie: { ordine: categorie.ordine, nomi: nomiCategorie }, ultimora, storie: pulite })
+    JSON.stringify({ aggiornato: stato.aggiornato, limiti, categorie: { ordine: categorie.ordine, nomi: nomiCategorie }, ultimora, fonti: fontiLette(siti, stato), storie: pulite })
   );
   return { storie: pulite.length, articoli: articoli.length, ultimora, stato };
 }

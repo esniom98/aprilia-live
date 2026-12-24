@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 globalThis.window ??= { addEventListener() {} };
 const { novitaDi, nomeTestata } = await import('../js/conta.js');
+const { pezziDi } = await import('../js/pagine-info.js');
 const { INDIRIZZO_CONTEGGIO } = await import('../js/config.js');
 
 const alle = (t) => Date.parse(t);
@@ -17,4 +18,7 @@ test('di un articolo aperto si conta solo il giornale', () => {
   const storie = [{ link: 'a', fonte: 'Uno', altreFonti: [{ link: 'b', fonte: 'Due' }] }];
   assert.deepEqual(['a', 'b', 'c'].map((l) => nomeTestata(l, storie)), ['Uno', 'Due', null]);
 });
-test('il conteggio resta spento finché non c\'è l\'informativa privacy', () => assert.equal(INDIRIZZO_CONTEGGIO, ''));
+test('il conteggio va solo al nostro server, e se è acceso l\'informativa lo descrive', () => {
+  assert.ok(['', 'https://conta.aprilialive.it/'].includes(INDIRIZZO_CONTEGGIO));
+  assert.equal(/Il conteggio comprende/.test(JSON.stringify(pezziDi('privacy'))), !!INDIRIZZO_CONTEGGIO);
+});

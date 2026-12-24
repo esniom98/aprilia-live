@@ -14,7 +14,7 @@ export const SEZIONI_BARRA = [
 ];
 export const BARRA_PREDEFINITA = ['notizie', 'meteo', 'rifiuti'];
 export const TASTI_FISSI = 3;
-const PAGINE_ALTRO = ['cerca', 'salvate', 'impostazioni']; // pagine che si aprono da "Altro"
+const PAGINE_ALTRO = ['cerca', 'salvate', 'impostazioni', 'privacy', 'contatti', 'fonti']; // pagine che si aprono da "Altro"
 
 const trova = (id) => SEZIONI_BARRA.find((s) => s.id === id);
 

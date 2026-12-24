@@ -10,7 +10,7 @@ import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { USER_AGENT } from './immagini.mjs';
-import { vietato } from './robots.mjs';
+import { vietato, leggiRobots } from './robots.mjs';
 
 const esegui = promisify(execFile);
 
@@ -140,7 +140,7 @@ async function pdfInTesto(buffer) {
 /** Scarica la pagina e i 6 PDF e li legge. Restituisce { nuovi: { zona: { pdf, giorni } }, errori: ['Zona 3: ...'] }. */
 export async function scaricaCalendari({ fetchFn = fetch, leggiPdf = pdfInTesto } = {}) {
   const opt = { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30000) };
-  const robots = await fetchFn(`${ORIGINE}/robots.txt`, opt).then((r) => (r.ok ? r.text() : '')).catch(() => '');
+  const robots = await leggiRobots(fetchFn, ORIGINE);
   if (vietato(robots, '/zone/')) throw new Error('robots.txt non permette la lettura');
   const risposta = await fetchFn(PAGINA, opt);
   if (!risposta.ok) throw new Error(`pagina delle zone: HTTP ${risposta.status}`);

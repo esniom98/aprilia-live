@@ -152,7 +152,7 @@ function trovaImmagine(blocco, fotoTesto, ripetute, link) {
   return prima && !ePubblicita(prima) && !ripetute.has(prima) ? prima : null;
 }
 
-function troncaTesto(testo, max) {
+export function troncaTesto(testo, max) {
   if (testo.length <= max) return testo;
   const taglio = testo.slice(0, max);
   return taglio.replace(/\s+\S*$/, '') + '…';

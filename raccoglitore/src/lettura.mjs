@@ -4,8 +4,8 @@
 //  - Altrimenti si apre la pagina dell'articolo (rispettando robots.txt), poche pagine per giro, e si legge il corpo
 //    dell'articolo: prima "articleBody" dei dati strutturati (JSON-LD), poi i paragrafi dentro <article> o il contenitore
 //    del testo (entry-content, td-post-content...), infine i paragrafi lunghi della pagina.
-//  - I testi stanno in dati/testi.json (non in archivio.json: l'app non li scarica mai). Ogni notizia si prova al massimo 3 volte.
-import { vietato } from './robots.mjs';
+//  - I testi stanno in .cache/testi.json (mai nel repository, l'app non li scarica mai). Ogni notizia si prova al massimo 3 volte.
+import { vietato, leggiRobots } from './robots.mjs';
 import { decodifica, senzaHtml } from './rss.mjs';
 import { USER_AGENT } from './immagini.mjs';
 
@@ -62,10 +62,14 @@ export function testoDaPagina(html = '', lunghezza = LUNGHEZZA_TESTO) {
   return pulisciTesto(paragrafi(pulito).join(' '), lunghezza);
 }
 
+// il giornale si è riservato l'analisi automatica dei testi (art. 70-quater legge 633/1941) con il segnale standard TDM: non si legge
+const RISERVA = /<meta\b(?=[^>]*name=["']tdm-reservation["'])(?=[^>]*content=["']1["'])[^>]*>/i;
 async function scarica(fetchFn, url) {
   const r = await fetchFn(url, { headers: { 'user-agent': USER_AGENT, accept: 'text/html,*/*' }, signal: AbortSignal.timeout(12000), redirect: 'follow' });
   if (!r.ok) throw new Error(`risposta ${r.status}`);
-  return r.text();
+  const html = await r.text();
+  if (r.headers?.get?.('tdm-reservation')?.trim() === '1' || RISERVA.test(html)) throw new Error('analisi del testo riservata');
+  return html;
 }
 
 const eGoogle = (link) => /^https:\/\/news\.google\.com\//.test(link ?? '');
@@ -92,7 +96,8 @@ export async function leggiTesti(articoli, testi, { fetchFn = fetch, adesso = Da
     provate++;
     const voce = testi.get(a.id) ?? { testo: '', tentativi: 0 };
     try {
-      if (!robots.has(u.origin)) robots.set(u.origin, await scarica(fetchFn, `${u.origin}/robots.txt`).catch(() => ''));
+      if (!robots.has(u.origin)) robots.set(u.origin, await leggiRobots(fetchFn, u.origin));
+      if (robots.get(u.origin) === null) throw new Error('robots.txt non risponde');
       if (vietato(robots.get(u.origin), u.pathname)) { testi.set(a.id, { testo: '', da: 'vietato', tentativi: TENTATIVI_MASSIMI }); continue; }
       const testo = testoDaPagina(await scarica(fetchFn, a.link));
       voce.tentativi = (voce.tentativi ?? 0) + 1;

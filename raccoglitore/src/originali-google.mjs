@@ -6,7 +6,7 @@
 // Niente interfacce interne di Google. Rispetta robots.txt, al massimo pochi giornali per giro,
 // e ogni notizia si prova al massimo 3 volte.
 import { leggiFeed } from './rss.mjs';
-import { vietato } from './robots.mjs';
+import { vietato, leggiRobots } from './robots.mjs';
 import { parole, similarita } from './testo.mjs';
 import { USER_AGENT } from './immagini.mjs';
 
@@ -43,8 +43,8 @@ async function scarica(fetchFn, url) {
 // Il feed del giornale: quello dichiarato nella home (<link rel="alternate">), altrimenti /feed/ (WordPress).
 // Restituisce anche robots.txt, che serve per la ricerca.
 export async function apriSito(fetchFn, origine) {
-  let robots = '';
-  try { robots = await scarica(fetchFn, `${origine}/robots.txt`); } catch { /* niente robots: si procede */ }
+  const robots = await leggiRobots(fetchFn, origine);
+  if (robots === null) return { robots, notizie: null };
   const indirizzi = [];
   try {
     const home = await scarica(fetchFn, `${origine}/`);

@@ -1,5 +1,4 @@
 // Versione per computer: Home, Notizie e la ricerca unica.
-import { contaNonTrovata } from './conta.js';
 import { h, icona } from './dom.js';
 import { scegliStorie, limitaScheda, ordineSchede, titoloLeggibile, tempoFa } from './logica.js';
 import { immagine, segnaposto, meta, azioni, nomeCat } from './viste.js';
@@ -111,7 +110,6 @@ function ricercaGrande(ctx) {
     ctx.ricerca = t;
     if (!paroleDi(t).length) return chiudi();
     const { righe: trovate } = righe(ctx, t);
-    contaNonTrovata(trovate.length ? null : t);
     // poche per tipo, così in vista c'è un po' di tutto
     const conta = {}, poche = trovate.filter((r) => (conta[r.gruppo] = (conta[r.gruppo] ?? 0) + 1) <= (r.gruppo === 'Notizie' ? 3 : 2)).slice(0, 8);
     tendina.replaceChildren(...(poche.length ? [...poche.map((r) => voce(r, chiudi)), trovate.length > poche.length && h('button', { type: 'button', class: 'pc-voce tutte', onclick: tutte }, `Tutte le risposte (${trovate.length})`)].filter(Boolean)

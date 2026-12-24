@@ -805,3 +805,29 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   :root:not([data-testo="molto-grande"]) .menu-coppia:not(.alta) > .larga > .menu-segno { flex: 1 0 34px; width: auto; }
   :root:not([data-testo="molto-grande"]) .menu-coppia:not(.alta) > .larga > .menu-segno svg { right: -14px; bottom: -14px; width: auto; height: min(100% + 14px, 96px); }
 }
+
+/* Privacy, Contatti e Fonti (viste-info.js): un riquadro per argomento */
+.info { gap: 12px; padding: 18px; line-height: 1.55; font-size: calc(15px * var(--scala-testo)); overflow-wrap: anywhere; }
+.info h2 { margin: 0; font-size: calc(18px * var(--scala-testo)); font-weight: 800; line-height: 1.3; scroll-margin-top: 28px; outline: none; }
+.info.gruppo h3 { margin: 0 0 4px; font-size: calc(15px * var(--scala-testo)); letter-spacing: 0; text-transform: none; color: var(--testo); font-weight: 800; }
+.info p, .info ul, .info ol { margin: 0; } .info ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.info a, .info-altre a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.info .info-tessere, .info .info-siti { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(140px * var(--scala-testo))), 1fr)); gap: 10px; }
+.info-tessere li > * { height: 100%; box-sizing: border-box; background: var(--sfondo); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; line-height: 1.4; }
+.info .info-tessere a { font-weight: 500; text-decoration: none; }
+.info svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; } .info-tessere svg { margin-bottom: 4px; }
+.info-tessere strong { font-weight: 800; } .info-tessere span { font-size: calc(14px * var(--scala-testo)); color: var(--secondario); }
+.info .info-siti { gap: 8px; } .info .info-siti a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 52px; box-sizing: border-box; padding: 8px 12px; background: var(--sfondo); border-radius: 12px; text-decoration: none; line-height: 1.25; }
+.info-siti small { font-weight: 500; font-size: calc(12px * var(--scala-testo)); color: var(--secondario); }
+.info-righe { margin: 0; } .info-righe div { padding: 9px 0; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 0 12px; } .info-righe div:first-child { border-top: 0; }
+.info-righe dt { flex: 0 0 calc(140px * var(--scala-testo)); color: var(--secondario); } .info-righe dd { flex: 1 1 calc(210px * var(--scala-testo)); margin: 0; }
+.info-schede { display: flex; flex-direction: column; gap: 12px; } .info-schede section { background: var(--sfondo); border-radius: 16px; padding: 14px 16px 6px; }
+.info-indice { border-top: 1px solid var(--linea); padding-top: 8px; } .info-indice ol { padding-left: 24px; } .info-indice li::marker { color: var(--secondario); }
+.info-indice button { border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; padding: 0; min-height: 44px; width: 100%; }
+.info-email { background: var(--sfondo); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; } .info-email strong { font-size: calc(20px * var(--scala-testo)); font-weight: 800; line-height: 1.25; }
+.info-tasti { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; } .info-copia { background: none; color: var(--testo); border: 1.5px solid var(--linea); }
+.info a.info-tasto { color: var(--su-accento); font-weight: 800; align-self: flex-start; text-decoration: none; display: inline-flex; align-items: center; box-sizing: border-box; }
+.info-altre { display: flex; gap: 8px 24px; flex-wrap: wrap; padding: 0 16px; flex: none; } .info-altre a { min-height: 44px; display: inline-flex; align-items: center; font-size: calc(15px * var(--scala-testo)); }
+.riga-info { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0 16px; border: 0; background: none; color: inherit; font: inherit; font-size: calc(15px * var(--scala-testo)); font-weight: 600; text-align: left; border-top: 1px solid var(--linea); }
+.riga-info::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--secondario); border-top: 2px solid var(--secondario); transform: rotate(45deg); margin-right: 4px; flex: none; }
+:root[data-tasti-grandi] .riga-info { min-height: 62px; }

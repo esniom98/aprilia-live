@@ -34,7 +34,7 @@ export function dataDiOggi(quando) {
 function foto(lista = []) {
   if (!lista.length) return null;
   let i = 0;
-  return h('img', { src: lista[0], alt: '', decoding: 'async', referrerpolicy: 'no-referrer', draggable: 'false',
+  return h('img', { src: lista[0], alt: '', decoding: 'async', referrerpolicy: 'strict-origin-when-cross-origin', draggable: 'false',
     onerror: (e) => { if (++i < lista.length) e.target.src = lista[i]; else e.target.remove(); } });
 }
 

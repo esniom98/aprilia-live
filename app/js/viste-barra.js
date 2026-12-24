@@ -133,7 +133,7 @@ function apriAltro(ctx) {
   const app = document.getElementById('app');
   app.style.setProperty('--hbarra', `${nav.offsetHeight}px`);
   const sezioneAttuale = SEZIONI_BARRA.find((s) => s.vista === ctx.vista)?.id;
-  if (!['menu', 'cerca', 'salvate', 'impostazioni'].includes(ctx.vista)) app.dataset.scheda = ctx.vista;
+  if (!['menu', 'cerca', 'salvate', 'impostazioni', 'privacy', 'contatti', 'fonti'].includes(ctx.vista)) app.dataset.scheda = ctx.vista;
   const tessera = (s) => h('button', { type: 'button', class: `altro-tessera${s.id === sezioneAttuale ? ' attiva' : ''}`, style: `--col:var(--c-${s.id})`, onclick: () => { chiudiAltro(); ctx.vai(s.vista); } },
     h('span', { class: 'simbolo' }, icona(PERCORSI[s.id])), s.nome);
   const riga = (id, testo, vista, nota) => h('button', { type: 'button', class: 'altro-riga', onclick: () => { chiudiAltro(); ctx.vai(vista); } }, icona(PERCORSI[id]), testo, nota && h('small', {}, nota));

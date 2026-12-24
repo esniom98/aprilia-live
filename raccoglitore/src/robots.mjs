@@ -4,6 +4,22 @@
 //  - vale il gruppo scritto per il nostro programma (AprilialiveBot), se c'è; altrimenti quello per tutti ("*");
 //  - tra Allow e Disallow vince la regola più lunga (più precisa); a parità vince Allow;
 //  - "*" vale qualsiasi testo, "$" in fondo vuol dire "finisce qui".
+//  - se robots.txt non c'è (risposta 4xx) si può leggere; se il sito non risponde o ha un guasto (5xx, 429) non si legge, si riprova al giro dopo.
+
+/** Come si presenta il nostro programma ai siti: nome vero e pagina che spiega cosa fa. */
+export const USER_AGENT = 'AprilialiveBot/0.1 (+https://aprilialive.it/fonti)';
+
+/** Legge robots.txt di un sito: il testo, '' se non c'è, null se non si riesce a sapere (vietato() lo tratta come un no). */
+export async function leggiRobots(fetchFn, origine) {
+  try {
+    const r = await fetchFn(`${origine}/robots.txt`, { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(20000), redirect: 'follow' });
+    if (r.ok) return await r.text();
+    return r.status >= 400 && r.status < 500 && r.status !== 429 ? '' : null;
+  } catch {
+    return null;
+  }
+}
+
 const NOSTRO = /apriliabot|aprilialive/i;
 
 function gruppi(testoRobots) {
@@ -34,6 +50,7 @@ function corrisponde(regola, percorso) {
 }
 
 export function vietato(testoRobots, percorso) {
+  if (testoRobots === null) return true;
   const tutti = gruppi(testoRobots);
   const nostri = tutti.filter((g) => g.agenti.some((a) => NOSTRO.test(a)));
   const validi = nostri.length ? nostri : tutti.filter((g) => g.agenti.includes('*'));
