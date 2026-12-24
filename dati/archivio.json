@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "5f8f667241de",
+   "titolo": "Aprilia - Concerto di Natale dell'Istituto Matteotti: musica, emozioni e memoria nel segno di Vittorio Rucci",
+   "sottotitolo": "Il concerto ha rappresentato il momento culminante di un intenso calendario di iniziative natalizie che hanno visto l’indirizzo musicale protagonista sul territorio",
+   "link": "https://www.studio93.it/aprilia-concerto-di-natale-dellistituto-matteotti-musica-emozioni-e-memoria-nel-segno-di-vittorio-rucci",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/xtCSc9JcFbnY4Eaafk19LybbHirozds5jf7siTBz.jpg",
+   "data": "2026-12-24T09:16:05.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"musica\" nel titolo, \"natale\" nel titolo, \"istituto\" nel titolo, \"memoria\" nel titolo, \"concert\" nel sottotitolo, \"musical\" nel sottotitolo, \"musica\" nel sottotitolo, \"natalizi\" nel sottotitolo (28 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "37e0e9e4a989",
    "titolo": "Aprilia: Cade e batte la testa in via dei Lauri, ragazzo in ospedale",
    "sottotitolo": "APRILIA – Cade in via dei Lauri e batte violentemente la testa. È accaduto ieri sera...",
@@ -16,7 +35,8 @@
    "categoriaCertezza": "debole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261224_093828-scaled.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261224_093828-scaled.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "c401da1ca16d",
