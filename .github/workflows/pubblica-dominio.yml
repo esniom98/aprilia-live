@@ -2,7 +2,8 @@ name: Pubblica sul dominio
 
 # Prepara il sito per aprilialive.it (sito/genera.mjs) e lo mette su Cloudflare. Riparte ogni ora perché il testo delle pagine
 # (farmacia di turno, rifiuti, meteo, notizie) sia sempre di oggi anche per Google.
-# Servono due valori in Settings > Secrets and variables > Actions: CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. Finché mancano non pubblica niente.
+# Servono due valori in Settings > Secrets and variables > Actions: CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. Finché mancano, o finché il dominio non è
+# passato a Cloudflare, non pubblica niente e non dà errore.
 on:
   push:
     branches: [main]
@@ -30,7 +31,11 @@ jobs:
       - name: Cloudflare è collegato?
         id: pronto
         run: |
-          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "si=si" >> "$GITHUB_OUTPUT"; else echo "Mancano i valori di Cloudflare: non pubblico niente."; fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "Manca CLOUDFLARE_API_TOKEN: non pubblico niente."; exit 0; fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Manca CLOUDFLARE_ACCOUNT_ID: non pubblico niente."; exit 0; fi
+          server=$(dig +short NS aprilialive.it @1.1.1.1 || true)
+          echo "Nameserver del dominio: $(echo $server)"
+          if echo "$server" | grep -q 'ns\.cloudflare\.com'; then echo "si=si" >> "$GITHUB_OUTPUT"; else echo "Il dominio non è ancora passato a Cloudflare: riprovo al prossimo giro."; fi
       - uses: actions/checkout@v4
         if: steps.pronto.outputs.si
       - uses: actions/setup-node@v4
