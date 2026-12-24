@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "77f6ede7251c",
+   "titolo": "APRILIA: Collaudo positivo, vicina l’apertura della DISCARICA",
+   "sottotitolo": "APRILIA – Si è svolto ieri mattina, all’interno del deposito di rifiuti di via Scrivia ad...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-collaudo-positivo-vicina-lapertura-della-discarica/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2023/03/FB_IMG_1680194023703.jpg",
+   "data": "2026-12-24T07:47:08.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"discarica\" nel titolo, \"rifiuti\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/03/FB_IMG_1680194023703.jpg"
+  },
+  {
    "id": "e5909abd5c15",
    "titolo": "Pontina, inseguimento sull'auto rubata: la Polstrada di Aprilia lo arresta dopo l'incidente",
    "sottotitolo": "Dopo alcuni chilometri, ha provocato un incidente che ha coinvolto altri due veicoli. E’ stato poi subito bloccato e arrestato dalla Polstrada di Aprilia. Pesantissimi i disagi al…",
@@ -1372,14 +1390,15 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"scuola\" nel sottotitolo, \"musica\" nel sottotitolo, \"serata\" nel sottotitolo (11 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/958103788_18041473736888284_8321318925621622039_n-150x150.jpg"
   },
   {
    "id": "3eb1043df3b6",
    "titolo": "SPAZIO alla Musica”, rassegna di Musica classica e Opera",
    "sottotitolo": "Aprilia – Il 10 gennaio 2027 darà ufficialmente avvio a “SPAZIO alla Musica”, rassegna di Musica ...",
    "link": "https://www.aprilianews.it/eventi/spazio-alla-musica-rassegna-di-musica-classica-e-opera/",
-   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/LOCANDINA-2-scaled.jpg",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/LOCANDINA-2-750x1060.jpg",
    "data": "2026-12-21T12:35:37.000Z",
    "sezioniSito": [
     "eventi"
@@ -1390,7 +1409,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"rassegna\" nel titolo, \"musica\" nel titolo, \"rassegna\" nel sottotitolo, \"musica\" nel sottotitolo (24 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/LOCANDINA-2-750x1060.jpg"
   },
   {
    "id": "0d31a7aba918",
@@ -1410,7 +1430,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"indagato\" nel titolo, \"indagin\" nel sottotitolo, \"procura\" nel sottotitolo (11 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2025/02/guardia_finanza_gdf.jpg"
   },
   {
    "id": "9537368688ff",
@@ -1427,7 +1448,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"scuola\" nel titolo, \"classe\" nel sottotitolo (7 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.mondoreale.it/wp-content/uploads/2026/12/IMG_7467-29204f22e9-1024x576.jpg"
   },
   {
    "id": "b0e455637c0f",
@@ -1449,7 +1471,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"SI Aprilia solidale con Banco Alimentare e C.B. Rondine\"; indizi deboli: \"raccolta fondi\" nel sottotitolo (1 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/IMG_3108-300x255.jpeg"
   },
   {
    "id": "8c1b19d90c06",
@@ -1470,7 +1493,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel sottotitolo (9 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/11122026_074735_SEQUESTRO-TABACCHI10-1024x493-1.jpg"
   },
   {
    "id": "22fc00a5b2ad",
@@ -1488,7 +1512,8 @@
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261205-WA0047.jpg"
   },
   {
    "id": "646d47726368",
@@ -1509,7 +1534,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"natale\" nel titolo, \"sul palco\" nel sottotitolo, \"musical\" nel sottotitolo, \"istituto comprensivo\" nel sottotitolo, \"musica\" nel sottotitolo, \"natalizi\" nel sottotitolo, \"serata\" nel sottotitolo (26 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-11.46.47-212x300.jpeg"
   },
   {
    "id": "333a93763dd5",
@@ -1550,7 +1576,8 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"concert\" nel titolo, \"festa\" nel titolo, \"musica\" nel titolo, \"natale\" nel titolo, \"concert\" nel sottotitolo, \"natale\" nel sottotitolo, \"natalizi\" nel sottotitolo (23 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/Natale3-150x150.jpeg"
   },
   {
    "id": "b174ce021eaf",
