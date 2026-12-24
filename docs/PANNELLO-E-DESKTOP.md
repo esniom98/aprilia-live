@@ -83,7 +83,7 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sei pagin
 - **Google**: titoli e descrizioni in `dati/config/pagine-google.json`, usati da `sito/genera.mjs`. Lo stato delle pagine su Google si guarda in Search Console, non nel pannello.
 - **Conteggi** (`app/js/conta.js`, `server/conta.mjs`, `totali.mjs`): programma separato e pubblico su `conta.aprilialive.it`, che può solo aggiungere numeri. **Spento** finché `INDIRIZZO_CONTEGGIO` in `app/js/config.js` è vuoto: si accende con l'informativa privacy (0.21.0: `app/js/pagine-info.js` descrive il conteggio da sola appena l'indirizzo è scritto; cambiare anche `DATA_PRIVACY`). Chi ha chiesto al browser di non essere seguito non viene contato.
 
-**Per metterlo online** pensa a tutto `pubblica-pannello.yml`: prove, archivio D1 (creato la prima volta), segreti, pubblicazione e controllo che chi non è entrato non veda niente. Finché mancano i segreti non pubblica. Li mette Simone in GitHub, Settings > Secrets and variables > Actions:
+**Online dal 24/12 su https://admin.aprilialive.it.** Alla pubblicazione pensa `pubblica-pannello.yml`: prove, archivio D1 (creato la prima volta), segreti, pubblicazione e controllo che chi non è entrato non veda niente. Finché mancano i segreti non pubblica. Li mette Simone in GitHub, Settings > Secrets and variables > Actions:
 
 1. `PANNELLO_PASSWORD`: la password, almeno 14 caratteri, non usata altrove.
 2. `PANNELLO_GITHUB_TOKEN`: chiave "fine-grained" limitata a questo progetto, permesso Contents in lettura e scrittura. Scade: va rifatta alla data scelta, altrimenti il pannello non legge e non salva più.
@@ -280,7 +280,7 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | 3 | ✅ Versione desktop e finestra con le novità (0.20.0). ✅ Una pagina vera per ogni servizio, titoli e mappa del sito (6.3) | Claude |
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
 | 5 (pagine pronte il 24/12, 0.21.0, da approvare: serve la casella email) | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
-| 6 (costruita il 24/12, da mettere online: 3.2) | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
+| 6 (online dal 24/12: 3.2) | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
 | 7 | APK: chiave di firma, creazione automatica, aggiornamenti leggeri e completi, pagina `/scarica` (rifacendo la PR 36), prova su un telefono vero | Claude, chiave a Simone |
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
 | 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |
