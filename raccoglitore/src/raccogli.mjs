@@ -35,17 +35,19 @@ function descriviErrore(e) {
   return causa ? `${base} (${causa})` : base;
 }
 
-async function scarica(fetchFn, url) {
+// 415 e 406 = "questo formato non va" (es. news-24.it): si riprova una volta sola dichiarando di accettare anche le pagine web.
+async function scarica(fetchFn, url, accept = 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*') {
   let risposta;
   try {
     risposta = await fetchFn(url, {
-      headers: { 'user-agent': USER_AGENT, accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
+      headers: { 'user-agent': USER_AGENT, accept },
       signal: AbortSignal.timeout(20000),
       redirect: 'follow'
     });
   } catch (e) {
     throw new Error(descriviErrore(e));
   }
+  if ([406, 415].includes(risposta.status) && !accept.includes('text/html')) return scarica(fetchFn, url, 'application/rss+xml, application/atom+xml, application/xml, text/xml, text/html, */*');
   if (!risposta.ok) throw new Error(`risposta ${risposta.status}`);
   return risposta.text();
 }

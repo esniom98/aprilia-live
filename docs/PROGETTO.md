@@ -544,8 +544,8 @@ Aggiunti il 15/12 su richiesta di Simone ("tra i siti che parlano di Aprilia c'�
 
 Aggiunti il 24/12 (scelta di Simone, dopo lo stop a Google Notizie, da cui arrivavano: 13 notizie in tutto nell'archivio):
 - radioluna.it/news (Luna Notizie, feed `/news/feed/`; mette banner pubblicitari nel testo, vedi "Niente pubblicità al posto della foto").
-- news-24.it (feed `/feed/`).
-- gazzettinodelgolfo.it (Gazzettino del Golfo, feed `/feed/`).
+- news-24.it (feed `/feed/`). Al primo giro ha risposto 415 ("formato non accettato"): con 415 o 406 il raccoglitore ora riprova una volta dichiarando di accettare anche le pagine web, sempre con il suo vero nome. Se il sito rifiuta lo stesso, non si insiste.
+- gazzettinodelgolfo.it (Gazzettino del Golfo, feed `/feed/`). Senza foto mette il suo logo: le immagini con il nome che comincia per "logo" si scartano come la pubblicità.
 
 Nessuno di questi feed ha la foto a parte: si prende la prima foto del testo se c'è, altrimenti quella della pagina dell'articolo (og:image, vedi 5.9 "Foto delle notizie"). Categorie con le regole di sempre (sezioni del feed come "Cronaca", "Politica", parole del titolo). Da ora Google Notizie non porta più queste testate (le leggiamo direttamente, con foto e sottotitolo). Non aggiunti: latinaquotidiano.it ed etrurianews.it (nessun feed), teleuniverso.it e fattoalatina.it (quasi solo altri comuni, 2 notizie su Aprilia in un mese: restano tra i suggerimenti), rainews.it (nazionale). Prove automatiche in `raccoglitore/test/fonti-nuove.test.mjs`.
 
