@@ -10,7 +10,7 @@ export const DOMINIO = 'https://aprilialive.it';
 const RADICE = fileURLToPath(new URL('..', import.meta.url));
 // I dati che l'app legge (gli altri file di dati/ servono solo al raccoglitore)
 const DATI = ['notizie', 'versione', 'novita', 'meteo', 'farmacie', 'turno', 'rifiuti', 'cosa-butto', 'necrologi', 'numeri', 'bus', 'cotral', 'treni', 'elezioni', 'elezioni-notizie'];
-const VIE_MENU = ['menu', 'home', 'farmacie', 'bus', 'rifiuti', 'oggi', 'numeri'];
+const VIE_MENU = ['menu', 'home', 'farmacie', 'bus', 'rifiuti', 'oggi', 'numeri', 'fonti', 'contatti', 'privacy'];
 
 const cambia = (testo, cerca, nuovo) => {
   if (testo.split(cerca).length !== 2) throw new Error(`index.html è cambiato: non trovo una volta sola ${cerca}`);

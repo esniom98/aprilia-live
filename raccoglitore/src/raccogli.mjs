@@ -126,6 +126,9 @@ async function leggiSito(fetchFn, sito) {
   throw err;
 }
 
+/** I siti da mostrare nella pagina Fonti dell'app: quelli accesi che si sono letti almeno una volta. */
+export const fontiLette = (siti, stato) => siti.filter((s) => stato.siti[s.id]?.ultimoSuccesso).map((s) => ({ nome: s.nome, sito: s.sito }));
+
 export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giudice: giudiceDato, env = process.env } = {}) {
   const cartellaDati = path.join(radice, 'dati');
   const cfg = path.join(cartellaDati, 'config');
@@ -278,7 +281,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   }, null, 2) + '\n');
   await writeFile(
     path.join(cartellaDati, 'notizie.json'),
-    JSON.stringify({ aggiornato: stato.aggiornato, limiti, categorie: { ordine: categorie.ordine, nomi: nomiCategorie }, ultimora, storie: pulite })
+    JSON.stringify({ aggiornato: stato.aggiornato, limiti, categorie: { ordine: categorie.ordine, nomi: nomiCategorie }, ultimora, fonti: fontiLette(siti, stato), storie: pulite })
   );
   return { storie: pulite.length, articoli: articoli.length, ultimora, stato };
 }

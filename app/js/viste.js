@@ -7,6 +7,7 @@ import { VERSIONE_APP } from './config.js';
 import { riscaricaApp } from './aggiornamento.js';
 import { storiaVersioni } from './novita.js';
 import { STILI, trovaStile } from './stili.js';
+import { righeInfo } from './viste-info.js';
 import { sceltaBarra } from './viste-barra.js';
 import { alternaScelta } from './barra.js';
 import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso } from './installa.js';
@@ -259,7 +260,8 @@ export function vistaImpostazioni(ctx) {
       voceNovita,
       voce('Informazioni', null,
         h('p', { class: 'nota' }, 'Aprilia Live raccoglie i titoli, i sottotitoli e le immagini di anteprima dei siti di notizie locali e ti porta sempre all\'articolo originale. Gli articoli appartengono ai rispettivi giornali.')
-      )
+      ),
+      ...righeInfo(ctx)
     )
   ].filter(Boolean);
 }

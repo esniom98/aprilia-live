@@ -81,7 +81,7 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sei pagin
 - **Modifiche rapide**: `raccogli.yml`, mentre aspetta il giro successivo, guarda ogni 20 secondi se `dati/config` è cambiato.
 - **Fonti**: un sito nuovo entra solo se il server trova davvero le sue notizie automatiche (RSS).
 - **Google**: titoli e descrizioni in `dati/config/pagine-google.json`, usati da `sito/genera.mjs`. Lo stato delle pagine su Google si guarda in Search Console, non nel pannello.
-- **Conteggi** (`app/js/conta.js`, `server/conta.mjs`, `totali.mjs`): programma separato e pubblico su `conta.aprilialive.it`, che può solo aggiungere numeri. **Spento** finché `INDIRIZZO_CONTEGGIO` in `app/js/config.js` è vuoto: si accende con l'informativa privacy. Chi ha chiesto al browser di non essere seguito non viene contato.
+- **Conteggi** (`app/js/conta.js`, `server/conta.mjs`, `totali.mjs`): programma separato e pubblico su `conta.aprilialive.it`, che può solo aggiungere numeri. **Spento** finché `INDIRIZZO_CONTEGGIO` in `app/js/config.js` è vuoto: si accende con l'informativa privacy (0.21.0: `app/js/pagine-info.js` descrive il conteggio da sola appena l'indirizzo è scritto; cambiare anche `DATA_PRIVACY`). Chi ha chiesto al browser di non essere seguito non viene contato.
 
 **Per metterlo online**, dopo il passaggio del dominio: archivio D1 (`server/conteggi.sql`, numero nei due `wrangler*.jsonc`), accesso Cloudflare per `admin.aprilialive.it`, chiave GitHub limitata a questo progetto, segreti elencati in `admin/wrangler.jsonc`, pubblicazione automatica.
 
@@ -273,7 +273,7 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | 2 (dominio ed email comprati il 24/12) | Comprare `aprilialive.it` e aprire un conto Cloudflare gratuito | Simone, con guida |
 | 3 | ✅ Versione desktop e finestra con le novità (0.20.0). ✅ Una pagina vera per ogni servizio, titoli e mappa del sito (6.3) | Claude |
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
-| 5 | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
+| 5 (pagine pronte il 24/12, 0.21.0, da approvare: servono nome del titolare e casella email) | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
 | 6 (costruita il 24/12, da mettere online: 3.2) | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
 | 7 | APK: chiave di firma, creazione automatica, aggiornamenti leggeri e completi, pagina `/scarica` (rifacendo la PR 36), prova su un telefono vero | Claude, chiave a Simone |
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |

@@ -2,6 +2,23 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.21.0",
+      "data": "2026-12-24",
+      "titolo": "Privacy, contatti e fonti",
+      "voci": [
+        {
+          "tipo": "novita",
+          "titolo": "Scrivici",
+          "testo": "In Impostazioni trovi l'indirizzo per errori, richieste e idee."
+        },
+        {
+          "tipo": "novita",
+          "titolo": "Fonti e privacy spiegate",
+          "testo": "Da dove arrivano le informazioni e cosa succede ai tuoi dati."
+        }
+      ]
+    },
+    {
       "versione": "0.20.0",
       "data": "2026-12-24",
       "titolo": "Aprilia Live anche sul computer",

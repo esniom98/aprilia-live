@@ -28,7 +28,9 @@ import { farmacieValide } from './farmacie.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
 import { applicaStile } from './stili.js';
+import { VISTE_INFO } from './pagine-info.js';
 import { condividi } from './condividi.js';
+import { vistaPrivacy, vistaContatti, vistaFonti } from './viste-info.js';
 import { attivaConteggio, contaScheda, contaGiornale } from './conta.js';
 
 const $ = (id) => document.getElementById(id);
@@ -198,7 +200,7 @@ function disegna(pezzi) {
   // la categoria aperta non ha più notizie (es. dopo un aggiornamento): si torna a Top PRIMA di disegnare la lista,
   // altrimenti si vedeva "Nessuna notizia per ora" con la scheda Top accesa
   if (ctx.vista === 'home' && !pezzi && ctx.dati.storie.length && !schedeAttuali().includes(ctx.categoria)) ctx.categoria = 'top';
-  const vista = { menu: vistaMenu, home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi, farmacie: vistaFarmacie, rifiuti: vistaRifiuti, necrologi: vistaNecrologi, numeri: vistaNumeri, bus: vistaBus, elezioni: vistaElezioni }[ctx.vista];
+  const vista = { menu: vistaMenu, home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi, farmacie: vistaFarmacie, rifiuti: vistaRifiuti, necrologi: vistaNecrologi, numeri: vistaNumeri, bus: vistaBus, elezioni: vistaElezioni, privacy: vistaPrivacy, contatti: vistaContatti, fonti: vistaFonti }[ctx.vista];
   const posizione = contenuto.scrollTop;
   if (!['farmacie', 'oggi', 'rifiuti', 'necrologi', 'numeri', 'bus', 'elezioni', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
   if (ctx.vista !== 'rifiuti') { ctx.scegliZonaRifiuti = false; ctx.rifFiltro = null; } // uscendo dalla pagina, la scelta della zona si chiude
@@ -214,7 +216,7 @@ function disegna(pezzi) {
   disegnaUltimaOra();
   aggiornaStato();
   // la freccia ‹ torna al menù: c'è in tutte le sezioni (non nel menù e non nelle pagine della barra in basso)
-  $('indietro-farmacie').hidden = !SEZIONI.includes(ctx.vista) && !['cerca', 'salvate', 'impostazioni'].includes(ctx.vista);
+  $('indietro-farmacie').hidden = !SEZIONI.includes(ctx.vista) && !['cerca', 'salvate', 'impostazioni', ...VISTE_INFO].includes(ctx.vista);
   const tastiAlto = tastiTesta(ctx); // lente e segnalibro nelle Notizie, Impostazioni nel menù
   $('testa-tasti').replaceChildren(...tastiAlto);
   $('testa-tasti').hidden = !tastiAlto.length;
@@ -411,7 +413,7 @@ const { vista: daIndirizzo, zona: zonaIndirizzo, categoria: categoriaIndirizzo }
 if (ctx.impostazioni.apriSu === 'notizie') ctx.vista = 'home';
 if (zonaIndirizzo) ctx.impostazioni = { ...ctx.impostazioni, zonaRifiuti: zonaIndirizzo }; // da /rifiuti/zona-3 si vede la zona 3 (non si salva finché non la si sceglie)
 if (categoriaIndirizzo) ctx.categoria = categoriaIndirizzo;
-if (['menu', 'home', 'cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie', 'rifiuti', 'necrologi', 'numeri', 'bus', 'elezioni'].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'numeri') caricaNumeri(); if (daIndirizzo === 'necrologi') caricaNecrologi(); if (daIndirizzo === 'rifiuti') caricaRifiuti(); if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
+if (['menu', 'home', 'cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie', 'rifiuti', 'necrologi', 'numeri', 'bus', 'elezioni', ...VISTE_INFO].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'numeri') caricaNumeri(); if (daIndirizzo === 'necrologi') caricaNecrologi(); if (daIndirizzo === 'rifiuti') caricaRifiuti(); if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
 
 attivaConteggio(ctx.vista);
 // su computer gli articoli sono collegamenti normali

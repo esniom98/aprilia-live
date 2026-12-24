@@ -32,7 +32,7 @@
 .pc-fascia h1 { margin: 0; font-family: var(--font-titoli); font-size: 2.4rem; line-height: 1.15; letter-spacing: -.9px; font-weight: 800; } .pc-fascia p { margin: 2px 0 0; font-size: 1.06rem; }
 .pc-fascia .pc-campo { width: min(370px, 36vw); flex: none; } .pc-fascia-dentro > .pc-pillole { justify-content: flex-end; }
 .pc-corpo { max-width: calc(1320px + var(--bordo) * 2); margin: -64px auto 0; padding: 0 var(--bordo); position: relative; display: flex; flex-direction: column; gap: 18px; }
-.pc-corpo a { text-decoration: none; } .pc-corpo .pc-nota a, .pc-riga-sola .nota a { text-decoration: underline; text-underline-offset: 2px; }
+.pc-corpo a { text-decoration: none; } .pc-corpo .pc-nota a, .pc-riga-sola .nota a, .pc-riga-sola .info a, .pc-riga-sola .info-altre a { text-decoration: underline; text-underline-offset: 2px; }
 .pc-riquadro, .pc-notizia { background: var(--scheda); border-radius: calc(var(--raggio) + 4px); overflow: hidden; box-shadow: 0 1px 0 var(--linea); min-width: 0; }
 [data-contrasto-alto] :is(.pc-riquadro, .pc-notizia, .pc-pillola) { box-shadow: inset 0 0 0 1px var(--linea); }
 .pc-imbottito { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; } .pc-imbottito p { margin: 0; } .pc-imbottito > .pc-titolo { padding: 0; }
