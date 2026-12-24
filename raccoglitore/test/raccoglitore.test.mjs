@@ -254,9 +254,11 @@ test('scopre il feed dalla home quando l\'indirizzo scritto è sbagliato e spieg
   await cp(path.join(radiceVera, 'dati', 'config'), path.join(radice, 'dati', 'config'), { recursive: true });
   await writeFile(path.join(radice, 'dati', 'config', 'siti.json'), JSON.stringify([
     { id: 'a', nome: 'A', sito: 'https://a.test', feed: 'https://a.test/sbagliato/', soloAprilia: false, ambito: 'aprilia', attivo: true },
-    { id: 'z', nome: 'Z', sito: 'https://z.test', feed: 'https://z.test/feed/', soloAprilia: false, attivo: true }
+    { id: 'z', nome: 'Z', sito: 'https://z.test', feed: 'https://z.test/feed/', soloAprilia: false, attivo: true },
+    { id: 'q', nome: 'Q', sito: 'https://q.test', feed: 'https://q.test/feed/', soloAprilia: false, ambito: 'aprilia', attivo: true }
   ]));
-  const fetchFn = async (url) => {
+  const fetchFn = async (url, opz) => {
+    if (url === 'https://q.test/feed/') return opz.headers.accept.includes('text/html') ? { ok: true, status: 200, text: async () => fix('b.xml') } : { ok: false, status: 415, text: async () => '' };
     if (url === 'https://a.test') return { ok: true, status: 200, text: async () => '<html><head><link rel="alternate" type="application/rss+xml" href="/vero-feed.xml"></head></html>' };
     if (url === 'https://a.test/vero-feed.xml') return { ok: true, status: 200, text: async () => fix('a.xml') };
     if (url.startsWith('https://z.test')) return { ok: false, status: 403, text: async () => '' };
@@ -267,6 +269,7 @@ test('scopre il feed dalla home quando l\'indirizzo scritto è sbagliato e spieg
   assert.equal(r.stato.siti.a.feedUsato, 'https://a.test/vero-feed.xml');
   assert.equal(r.stato.siti.z.ok, false);
   assert.match(r.stato.siti.z.errore, /risposta 403/);
+  assert.equal(r.stato.siti.q.ok, true); // 415: si riprova accettando anche le pagine web
   await rm(radice, { recursive: true });
 });
 

@@ -94,10 +94,12 @@ export function normalizzaImmagine(url, base) {
 // Si riconoscono dal nome del file (parole intere: "sicurezza-pubblica" non c'entra), dalle misure tipiche dei
 // banner stretti o dal server che distribuisce la pubblicità.
 const PAROLE_PUBBLICITA = /(?:^|[^a-z])(?:banner|banners|adv|advert|advertising|advertisement|sponsor|sponsored|sponsorizzato|pubblicita|pubblicitario|pubblicitaria)(?:[^a-z]|$)/;
+// logo del giornale messo al posto della foto (es. Gazzettino del Golfo: Logo_Gazzettino_A.png): solo se il nome comincia con "logo"
+const LOGO = /^logo(?:[^a-z]|$)/;
 const MISURE_BANNER = /(?:^|\D)(?:728x90|970x90|970x250|468x60|320x50|320x100|160x600|300x600)(?:\D|$)/;
 const SERVER_PUBBLICITA = /(?:^|\.)(?:doubleclick\.net|googlesyndication\.com|adform\.net|criteo\.(?:com|net))$/;
 
-/** Vero se l'indirizzo è quello di un banner pubblicitario e non della foto di una notizia. */
+/** Vero se l'indirizzo è quello di un banner pubblicitario (o del logo del giornale) e non della foto di una notizia. */
 export function ePubblicita(url) {
   if (!url) return false;
   try {
@@ -106,7 +108,7 @@ export function ePubblicita(url) {
     let nome = u.pathname.split('/').pop() ?? '';
     try { nome = decodeURIComponent(nome); } catch { /* nome scritto male: si usa com'è */ }
     nome = nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    return PAROLE_PUBBLICITA.test(nome) || MISURE_BANNER.test(nome);
+    return PAROLE_PUBBLICITA.test(nome) || LOGO.test(nome) || MISURE_BANNER.test(nome);
   } catch {
     return false;
   }
