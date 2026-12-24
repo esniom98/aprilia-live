@@ -1,10 +1,10 @@
 {
-  "aggiornato": "2026-12-24T15:32:30.988Z",
+  "aggiornato": "2026-12-24T21:03:12.418Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
@@ -13,11 +13,11 @@
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
-      "nuove": 9
+      "nuove": 8
     },
     "lavocediaprilia": {
       "nome": "La Voce di Aprilia",
@@ -31,7 +31,7 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
       "lette": 9,
@@ -40,7 +40,7 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
@@ -48,10 +48,10 @@
     },
     "latinatoday": {
       "nome": "LatinaToday",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-24T14:45:51.818Z",
-      "errore": "https://www.latinatoday.it/rss/: risposta 403 | https://www.latinatoday.it/rss: risposta 403 | https://www.latinatoday.it/feed/: risposta 404 | https://www.latinatoday.it/rss.xml: risposta 403 | https://www.latinatoday.it/index.xml: risposta 404 | https://latinatoday.it/rss/: risposta 403",
-      "feedUsato": null,
+      "ok": true,
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
+      "errore": null,
+      "feedUsato": "https://www.latinatoday.it/rss",
       "lette": 0,
       "nuove": 0
     },
@@ -67,7 +67,7 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 1,
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 1,
@@ -94,7 +94,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 2,
@@ -103,7 +103,7 @@
     "ansalazio": {
       "nome": "ANSA Lazio",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
       "lette": 0,
@@ -112,7 +112,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -130,7 +130,7 @@
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -139,7 +139,7 @@
     "latinanews": {
       "nome": "LatinaNews",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.latinanews.eu/feed/",
       "lette": 1,
@@ -148,16 +148,16 @@
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
-      "lette": 2,
+      "lette": 1,
       "nuove": 0
     },
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://laprovincialatina.it/feed/",
       "lette": 0,
@@ -166,7 +166,7 @@
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 0,
@@ -175,7 +175,7 @@
     "telegolfo": {
       "nome": "Telegolfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.telegolfo.com/feed/",
       "lette": 0,
@@ -184,7 +184,7 @@
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 0,
@@ -193,7 +193,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 0,
@@ -202,16 +202,16 @@
     "lunanotizie": {
       "nome": "Luna Notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
-      "feedUsato": "https://www.radioluna.it/news/feed/",
+      "feedUsato": "https://radioluna.it/news/feed/",
       "lette": 0,
       "nuove": 0
     },
     "news24it": {
       "nome": "news-24.it",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.news-24.it/feed/",
       "lette": 0,
@@ -220,7 +220,7 @@
     "gazzettinodelgolfo": {
       "nome": "Gazzettino del Golfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T15:32:30.988Z",
+      "ultimoSuccesso": "2026-12-24T21:03:12.418Z",
       "errore": null,
       "feedUsato": "https://www.gazzettinodelgolfo.it/feed/",
       "lette": 2,
@@ -228,7 +228,7 @@
     }
   },
   "raggruppamento": {
-    "testiLetti": 196,
+    "testiLetti": 195,
     "giudice": "spento (scelta dell'admin)",
     "domandeGiudice": 0
   },
@@ -241,6 +241,15 @@
       "messaIn": "annunci",
       "scartata": "cronaca",
       "motivo": "indizi troppo deboli (cronaca 6, annunci 6)"
+    },
+    {
+      "id": "830b3879e721",
+      "titolo": "Aprilia – Successo per la raccolta dolci per la Befana",
+      "fonte": "Aprilia News",
+      "link": "https://www.aprilianews.it/diamo-voce/aprilia-successo-per-la-raccolta-dolci-per-la-befana-2/",
+      "messaIn": "annunci",
+      "scartata": "sport",
+      "motivo": "indizi troppo deboli (sport 1)"
     },
     {
       "id": "95d1d0907891",
@@ -270,15 +279,6 @@
       "motivo": "indizi troppo deboli (cronaca 2, eventi 2, viabilita 2; cronaca senza parole forti)"
     },
     {
-      "id": "885465da3de6",
-      "titolo": "Il Vescovo Vincenzo Viva in visita pastorale nei territori",
-      "fonte": "Aprilia News",
-      "link": "https://www.aprilianews.it/diamo-voce/il-vescovo-vincenzo-viva-in-visita-pastorale-nei-territori/",
-      "messaIn": "annunci",
-      "scartata": "politica",
-      "motivo": "indizi troppo deboli (politica 1; politica senza parole forti)"
-    },
-    {
       "id": "b174ce021eaf",
       "titolo": "Aprilia, corrente staccata ma Nicolas respira grazie a un macchinario: i volontari salvano il piccolo di 8 anni",
       "fonte": "Studio 93",
@@ -288,6 +288,15 @@
       "motivo": "indizi troppo deboli (cronaca 1, eventi 1; cronaca senza parole forti)"
     },
     {
+      "id": "885465da3de6",
+      "titolo": "Il Vescovo Vincenzo Viva in visita pastorale nei territori",
+      "fonte": "Aprilia News",
+      "link": "https://www.aprilianews.it/diamo-voce/il-vescovo-vincenzo-viva-in-visita-pastorale-nei-territori/",
+      "messaIn": "annunci",
+      "scartata": "politica",
+      "motivo": "indizi troppo deboli (politica 1; politica senza parole forti)"
+    },
+    {
       "id": "98a8fd1e2621",
       "titolo": "Aprilia, 23mila euro al personale comunale per il progetto CIE",
       "fonte": "LatinaNews",
@@ -295,15 +304,6 @@
       "messaIn": "annunci",
       "scartata": "cronaca",
       "motivo": "indizi troppo deboli (cronaca 1; cronaca senza parole forti)"
-    },
-    {
-      "id": "2b6928aa2da1",
-      "titolo": "Da Aprilia una nuova sfida al digitale internazionale: nasce l'app Diascroll",
-      "fonte": "LatinaToday",
-      "link": "https://www.latinatoday.it/attualita/aprilia-applicazione-diascroll.html",
-      "messaIn": "annunci",
-      "scartata": "eventi",
-      "motivo": "indizi troppo deboli (eventi 1, viabilita 1)"
     },
     {
       "id": "d5cb7289c520",
@@ -322,6 +322,15 @@
       "messaIn": "annunci",
       "scartata": "cronaca",
       "motivo": "indizi troppo deboli (cronaca 1; cronaca senza parole forti)"
+    },
+    {
+      "id": "2b6928aa2da1",
+      "titolo": "Da Aprilia una nuova sfida al digitale internazionale: nasce l'app Diascroll",
+      "fonte": "LatinaToday",
+      "link": "https://www.latinatoday.it/attualita/aprilia-applicazione-diascroll.html",
+      "messaIn": "annunci",
+      "scartata": "eventi",
+      "motivo": "indizi troppo deboli (eventi 1, viabilita 1)"
     }
   ],
   "controlloCategorie": {
@@ -414,7 +423,7 @@
     "sezioniSconosciute": [
       {
         "sezione": "diamo voce",
-        "volte": 2
+        "volte": 3
       },
       {
         "sezione": "disagi",

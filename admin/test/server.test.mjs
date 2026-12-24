@@ -18,30 +18,49 @@ const salva = async (gh, corpo, testate = {}, altro = {}) => {
 const vuote = () => githubFinto({ 'dati/config/correzioni.json': JSON.stringify({ _aiuto: 'a', notizie: {}, ultimora: { manuale: null } }) });
 
 // ---------- Accesso ----------
-const b64 = (x) => Buffer.from(typeof x === 'string' ? x : JSON.stringify(x)).toString('base64url');
-async function squadra() {
-  const { publicKey, privateKey } = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
-  const jwk = { ...(await crypto.subtle.exportKey('jwk', publicKey)), kid: 'k1' }, nome = `s${Math.random().toString(36).slice(2)}`;
-  const firma = async (dati, testa = { alg: 'RS256', kid: 'k1' }) => { const t = `${b64(testa)}.${b64(dati)}`; return `${t}.${Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', privateKey, Buffer.from(t))).toString('base64url')}`; };
-  const buono = { iss: `https://${nome}.cloudflareaccess.com`, aud: ['pannello'], email: 'Admin@Esempio.it', exp: ADESSO / 1000 + 60, nbf: ADESSO / 1000 - 60 };
-  const entra = (token, altro = {}) => chiEntra(new Request(CASA, { headers: token ? { 'cf-access-jwt-assertion': token } : {} }), { ACCESSO_SQUADRA: nome, ACCESSO_AUD: 'pannello', ADMIN_EMAIL: 'admin@esempio.it', ...altro }, { adesso: ADESSO, fetchFn: async () => Response.json({ keys: [jwk] }) });
-  return { firma, buono, entra };
-}
-test('entra solo l\'admin con un lasciapassare firmato, valido e per questo pannello', async () => {
-  const { firma, buono, entra } = await squadra(), altra = await squadra();
-  assert.equal(await entra(await firma(buono)), 'admin@esempio.it');
-  assert.equal(await entra(null), null);
-  assert.equal(await entra('a.b.c'), null);
-  for (const male of [{ email: 'altro@esempio.it' }, { email: undefined }, { aud: ['altro'] }, { iss: 'https://finto.cloudflareaccess.com' }, { exp: ADESSO / 1000 - 1 }, { exp: undefined }, { nbf: ADESSO / 1000 + 600 }]) assert.equal(await entra(await firma({ ...buono, ...male })), null, JSON.stringify(male));
-  assert.equal(await entra(await altra.firma(buono)), null, 'firma di un altro');
-  assert.equal(await entra(await firma(buono, { alg: 'none', kid: 'k1' })), null);
-  const [t, , f] = (await firma(buono)).split('.');
-  assert.equal(await entra(`${t}.${b64({ ...buono, exp: buono.exp + 9999 })}.${f}`), null, 'dati cambiati dopo la firma');
-  for (const manca of ['ACCESSO_AUD', 'ACCESSO_SQUADRA', 'ADMIN_EMAIL']) assert.equal(await entra(await firma(buono), { [manca]: '' }), null, `senza ${manca} non entra nessuno`);
+const PASSWORD = 'una-password-lunga';
+const conAccesso = (altro = {}) => ({ ...env, ADMIN_EMAIL: 'admin@esempio.it', ADMIN_PASSWORD: PASSWORD, CONTEGGI: databaseFinto(), PAGINE: { fetch: async () => new Response('<!--errore-->') }, ...altro });
+const prova = (e, { email = 'admin@esempio.it', password = PASSWORD, ip = '1.2.3.4', origin = CASA, adesso = ADESSO } = {}) => rispondi(new Request(`${CASA}/entra`, { method: 'POST', headers: { origin, 'cf-connecting-ip': ip, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email, password }) }), e, { adesso });
+const cookieDi = (r) => r.headers.get('set-cookie')?.split(';')[0];
+const chi = (e, cookie, adesso = ADESSO) => chiEntra(new Request(CASA, { headers: cookie ? { cookie } : {} }), e, { adesso });
+
+test('entra solo chi ha email e password giuste, e resta dentro 30 giorni', async () => {
+  const e = conAccesso(), r = await prova(e, { email: ' Admin@Esempio.it ' }), c = cookieDi(r);
+  assert.deepEqual([r.status, r.headers.get('location')], [303, '/']);
+  assert.match(r.headers.get('set-cookie'), /^__Host-accesso=[0-9a-f]{64}; Path=\/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax$/);
+  assert.equal(await chi(e, `altro=1; ${c}`), 'admin@esempio.it');
+  assert.equal(await chi(e, c, ADESSO + 31 * 864e5), null, 'scaduto');
+  for (const male of [null, '__Host-accesso=', `__Host-accesso=${'0'.repeat(64)}`]) assert.equal(await chi(e, male), null);
+  assert.equal(await chi({ ...e, ADMIN_PASSWORD: 'un\'altra-password-lunga' }, c), null, 'password cambiata: fuori tutti');
+  for (const male of [{ email: 'altro@esempio.it' }, { password: 'sbagliata' }, { password: '' }]) { const x = await prova(e, { ...male, ip: '9.9.9.9' }); assert.deepEqual([x.status, cookieDi(x)], [401, undefined]); assert.match(await x.text(), /Email o password sbagliata/); }
+  assert.equal((await prova(e, { origin: 'https://altro.it' })).status, 403);
 });
-test('senza accesso non si vede niente: né pagine, né dati, né salvataggi', async () => {
-  const gh = vuote();
-  for (const [via, metodo] of [['/', 'GET'], ['/js/main.js', 'GET'], ['/api/file/siti', 'GET'], ['/api/conteggi', 'GET'], ['/api/salva', 'POST']]) assert.equal((await rispondi(new Request(CASA + via, { method: metodo }), env, { fetchFn: gh.fetchFn })).status, 403, via);
+test('se manca un\'impostazione o la password è corta non entra nessuno', async () => {
+  for (const manca of [{ ADMIN_EMAIL: '' }, { ADMIN_PASSWORD: undefined }, { ADMIN_PASSWORD: 'corta' }, { CONTEGGI: undefined }]) assert.equal((await prova(conAccesso(manca), { password: manca.ADMIN_PASSWORD ?? '' })).status, 503);
+});
+test('dopo cinque tentativi sbagliati ci si ferma 15 minuti, anche con la password giusta', async () => {
+  const e = conAccesso();
+  assert.deepEqual((await Promise.all(Array.from({ length: 8 }, () => prova(e, { password: 'no' })))).map((r) => r.status).sort(), [401, 401, 401, 401, 401, 429, 429, 429]);
+  assert.equal((await prova(e)).status, 429);
+  assert.equal((await prova(e, { ip: '5.6.7.8' })).status, 303, 'gli altri entrano');
+  assert.equal((await prova(e, { adesso: ADESSO + 16 * 60e3 })).status, 303);
+  const casa = conAccesso();
+  for (let i = 0; i < 5; i++) await prova(casa, { password: 'no', ip: `2001:db8:1:2::${i + 1}` });
+  assert.equal((await prova(casa, { ip: '2001:db8:1:2:aaaa::1' })).status, 429, 'stessa casa');
+  assert.equal((await prova(casa, { ip: '2001:db8:1:3::1' })).status, 303);
+});
+test('uscire chiude l\'accesso', async () => {
+  const e = conAccesso(), c = cookieDi(await prova(e)), esci = (origin) => rispondi(new Request(`${CASA}/esci`, { method: 'POST', headers: { cookie: c, origin } }), e, { adesso: ADESSO });
+  assert.equal((await esci('https://altro.it')).status, 403);
+  assert.ok(await chi(e, c));
+  assert.match((await esci(CASA)).headers.get('set-cookie'), /Max-Age=0/);
+  assert.equal(await chi(e, c), null);
+});
+test('senza accesso si vede solo la pagina per entrare', async () => {
+  const gh = vuote(), e = conAccesso(), stato = async (via, method = 'GET') => (await rispondi(new Request(CASA + via, { method }), e, { fetchFn: gh.fetchFn })).status;
+  assert.equal(await stato('/'), 303);
+  for (const via of ['/entra', '/pannello.css', '/manrope.woff2', '/icona.png']) assert.equal(await stato(via), 200, via);
+  for (const [via, metodo] of [['/index.html'], ['/js/main.js'], ['/api/file/siti'], ['/api/conteggi'], ['/api/salva', 'POST'], ['/pannello.css', 'POST']]) assert.equal(await stato(via, metodo), 403, via);
   assert.equal(gh.salvataggi.length, 0);
 });
 test('si leggono solo i file previsti, e si salva solo dalla pagina del pannello', async () => {

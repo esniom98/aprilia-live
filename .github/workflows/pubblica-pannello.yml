@@ -1,0 +1,83 @@
+name: Pubblica il pannello
+
+# Mette il pannello admin su https://admin.aprilialive.it. Oltre ai due valori di Cloudflare (vedi pubblica-dominio.yml) servono,
+# in Settings > Secrets and variables > Actions: PANNELLO_PASSWORD (almeno 14 caratteri) e PANNELLO_GITHUB_TOKEN (chiave che può
+# scrivere solo in questo progetto). Finché mancano non pubblica niente e non dà errore. Per cambiare la password: si cambia il segreto e si rilancia.
+on:
+  push:
+    branches: [main]
+    paths: ['admin/**', 'app/js/dom.js', 'app/js/logica.js', 'app/js/indirizzi.js', '.github/workflows/pubblica-pannello.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pannello
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+      ARCHIVIO: aprilia-live-conteggi
+    steps:
+      - name: Ci sono tutti i segreti?
+        id: pronto
+        env:
+          PASSWORD: ${{ secrets.PANNELLO_PASSWORD }}
+          CHIAVE: ${{ secrets.PANNELLO_GITHUB_TOKEN }}
+        run: |
+          for nome in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID PASSWORD CHIAVE; do
+            if [ -z "${!nome}" ]; then echo "::notice::Manca un segreto ($nome): non pubblico niente."; exit 0; fi
+          done
+          if [ "${#PASSWORD}" -lt 14 ]; then echo "::error::PANNELLO_PASSWORD è troppo corta: servono almeno 14 caratteri"; exit 1; fi
+          echo "si=si" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.pronto.outputs.si
+      - uses: actions/setup-node@v4
+        if: steps.pronto.outputs.si
+        with:
+          node-version: 22
+      - name: Prove e pagine del pannello
+        if: steps.pronto.outputs.si
+        run: npm test --prefix admin && node admin/prepara.mjs
+      - name: Archivio (si crea la prima volta)
+        if: steps.pronto.outputs.si
+        run: |
+          elenco() { npx --yes wrangler@4 d1 list --json; }
+          numero() { jq -r --arg n "$ARCHIVIO" '.[] | select(.name == $n) | .uuid'; }
+          elenco > /tmp/archivi.json || { echo "::error::Cloudflare non fa leggere gli archivi: al token serve il permesso D1 > Edit"; exit 1; }
+          id=$(numero < /tmp/archivi.json)
+          if [ -z "$id" ]; then npx wrangler@4 d1 create "$ARCHIVIO" --location weur; id=$(elenco | numero); fi
+          [ -n "$id" ] || { echo "::error::Archivio non creato"; exit 1; }
+          sed -i "s/DA-CREARE/$id/" admin/wrangler.jsonc
+          for f in conteggi accesso; do npx wrangler@4 d1 execute "$ARCHIVIO" --remote --yes --config admin/wrangler.jsonc --file "admin/server/$f.sql"; done
+      - name: Pubblica su Cloudflare
+        if: steps.pronto.outputs.si
+        env:
+          PASSWORD: ${{ secrets.PANNELLO_PASSWORD }}
+          CHIAVE: ${{ secrets.PANNELLO_GITHUB_TOKEN }}
+        run: |
+          segreti="$RUNNER_TEMP/segreti.json"; trap 'rm -f "$segreti"' EXIT
+          jq -n '{ADMIN_PASSWORD: env.PASSWORD, GITHUB_TOKEN: env.CHIAVE}' > "$segreti"
+          npx wrangler@4 deploy --config admin/wrangler.jsonc --secrets-file "$segreti"
+      - name: Controlla che risponda e che sia chiuso
+        if: steps.pronto.outputs.si
+        run: |
+          for giro in 1 2 3 4 5 6 7 8; do
+            ip=$(dig +short A admin.aprilialive.it @adaline.ns.cloudflare.com | head -1)
+            chiedi() { curl -s --max-time 10 --resolve "admin.aprilialive.it:443:$ip" "$@"; }
+            if [ -n "$ip" ] && chiedi https://admin.aprilialive.it/entra | grep '<title>Entra - Pannello' > /dev/null; then break; fi
+            [ "$giro" = 8 ] && { echo "::error::admin.aprilialive.it non risponde ancora"; exit 1; }
+            sleep 15
+          done
+          stato() { chiedi -o /dev/null -w '%{http_code}' "$@"; }
+          [ "$(stato https://admin.aprilialive.it/)" = 303 ] && [ "$(stato https://admin.aprilialive.it/api/file/siti)" = 403 ] && [ "$(stato https://admin.aprilialive.it/js/main.js)" = 403 ] || { echo "::error::Il pannello mostra qualcosa a chi non è entrato"; exit 1; }
+          sbagliata=$(stato -H 'origin: https://admin.aprilialive.it' -d 'email=prova@esempio.it&password=sbagliata' https://admin.aprilialive.it/entra)
+          [ "$sbagliata" = 401 ] || { echo "::error::Con una password sbagliata risponde $sbagliata invece di 401"; exit 1; }
+          echo "bene: la pagina per entrare c'è, il resto è chiuso"

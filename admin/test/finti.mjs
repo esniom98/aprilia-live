@@ -29,7 +29,7 @@ export function githubFinto(altri = {}) {
 /** Il database D1 di Cloudflare, con lo stesso modo di usarlo. */
 export function databaseFinto() {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(new URL('../server/conteggi.sql', import.meta.url), 'utf8'));
+  for (const f of ['conteggi', 'accesso']) db.exec(readFileSync(new URL(`../server/${f}.sql`, import.meta.url), 'utf8'));
   const prepara = (sql, valori = []) => ({
     bind: (...v) => prepara(sql, v), run: async () => db.prepare(sql).run(...valori),
     first: async () => db.prepare(sql).get(...valori) ?? null, all: async () => ({ results: db.prepare(sql).all(...valori) })
