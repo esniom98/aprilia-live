@@ -61,7 +61,7 @@ jobs:
           ip=$(chiedi A aprilialive.it | head -1)
           echo "Indirizzo del sito: ${ip:-nessuno} (per chi naviga, secondo 1.1.1.1: $(dig +short A aprilialive.it @1.1.1.1 | head -1))"
           if [ -z "$ip" ]; then echo "::notice::Cloudflare non ha ancora attivato il dominio: controllo al prossimo giro."; exit 0; fi
-          controlla() { curl -fsSL --resolve "aprilialive.it:443:$ip" --retry 4 --retry-delay 10 --retry-all-errors --max-time 10 "https://aprilialive.it$1" | grep -q "$2" && echo "bene: $1" || { echo "::error::$1 non risponde come dovrebbe"; return 1; }; }
+          controlla() { curl -fsSL --resolve "aprilialive.it:443:$ip" --retry 4 --retry-delay 10 --retry-all-errors --max-time 10 "https://aprilialive.it$1" | grep "$2" > /dev/null && echo "bene: $1" || { echo "::error::$1 non risponde come dovrebbe"; return 1; }; }
           controlla / '<title>Aprilia Live - Tutto sulla città di Aprilia</title>'
           controlla /farmacie '<title>Farmacia di turno oggi ad Aprilia'
           controlla /js/main.js 'import'
