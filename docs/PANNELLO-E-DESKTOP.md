@@ -1,6 +1,6 @@
 # Pannello admin, versione desktop, hosting, dominio e APK
 
-> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: niente è ancora costruito.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store. **Da scegliere: la disposizione desktop.**
+> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: niente è ancora costruito.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store. **Da scegliere: la disposizione desktop, tra la 9 e la 10** (nate dalla 4 e dalla 8, preferite da Simone).
 > Collegato a [PROGETTO.md](PROGETTO.md) (sezioni 5.8, 6, 7 e 9).
 > Schermate di esempio nella cartella del progetto: `app-prove/desktop-e-admin/` (`desktop/` e `pannello/`).
 
@@ -26,28 +26,29 @@
 
 ## 3. Il pannello: cosa si gestisce
 
-Schermate: `pannello/confronto-completo.png` (9 pagine). Su richiesta di Simone (24/12) il pannello ha più funzioni della prima proposta. I numeri di Statistiche, Segnalazioni e Google nelle schermate sono di esempio.
+Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il 24/12 su richiesta di Simone). I numeri di Installazioni, Utilizzo, Aggiornamenti, Segnalazioni e Google nelle schermate sono di esempio.
 
 | Sezione | Cosa fa Simone | Quando |
 |---|---|---|
-| **Riepilogo** | Vede cosa richiede attenzione: fonti ferme, categorie incerte, siti nuovi, servizi non aggiornati | Prima parte |
+| **Riepilogo** | Numeri del giorno, cosa richiede attenzione, cosa scade o è in programma, stato dei servizi, "Vedi come cittadino" | Prima parte |
 | **Notizie** | Cambia categoria, mette in evidenza, nasconde, separa o unisce due notizie | Prima parte |
 | **Fonti** | Aggiunge, mette in pausa o toglie un sito; approva o scarta quelli trovati | Prima parte |
 | **Google** | Scrive titolo e descrizione di ogni pagina, vede l'anteprima e quali pagine sono su Google | Prima parte |
 | **Avvisi** | Scrive un avviso con fonte, inizio e scadenza automatica, usa modelli pronti (strada chiusa, scuole chiuse, allerta meteo), sceglie l'importanza | Seconda parte |
 | **Menù e aspetto** | Accende, spegne, riordina e rinomina le schede (anche Elezioni ed Eventi); messaggio di benvenuto con date; anteprima sul telefono | Seconda parte |
-| **Aggiornamenti app** | Scrive il messaggio della finestra, decide se è obbligatoria, vede l'anteprima, pubblica l'APK | Seconda parte |
-| **Servizi** | Corregge numeri utili e farmacie, carica il calendario dei turni | Seconda parte |
+| **Aggiornamenti app** | Prova una versione sul suo telefono, la pubblica subito o a un'ora scelta, vede quanti hanno aggiornato, torna indietro (sezione 7.2) | Seconda parte |
+| **Servizi** | Corregge numeri utili e farmacie (anche le ferie), carica il PDF dei turni e vede cosa cambia prima di confermare | Seconda parte |
 | **Storico e copie** | Vede chi ha cambiato cosa, torna indietro con un tocco, scarica una copia di tutto | Seconda parte |
-| **Eventi** | Aggiunge a mano feste, mercati e spettacoli con data e luogo; spariscono da soli quando finiscono | Terza parte |
-| **Statistiche** | Persone attive, schede più aperte, ricerche senza risultato, visite mandate a ogni giornale con rapporto da scaricare | Terza parte |
+| **Eventi** | Calendario di feste, mercati e spettacoli: aggiunti a mano o proposti dalle notizie; spariscono da soli quando finiscono | Terza parte |
+| **Installazioni** | Su quanti dispositivi è l'app, di che tipo, quanti nuovi (sezione 3.1) | Prima parte |
+| **Utilizzo** | Persone al giorno, alla settimana e al mese, schede più aperte, orari, visite ai giornali, ricerche senza risultato (sezione 3.1) | Prima parte |
 | **Segnalazioni** | Legge gli errori e le idee dei cittadini, apre la scheda da correggere, risponde | Terza parte |
-| **Collaboratori** | Invita una persona e sceglie cosa può fare (per esempio solo gli avvisi) | Terza parte |
-| **Notifiche** | Manda un avviso importante ai telefoni con l'APK che lo permettono | Dopo l'APK |
+| **Collaboratori** | Invita una persona, sceglie cosa può fare, approva quello che scrive prima che esca | Terza parte |
+| **Notifiche** | Manda un avviso importante ai telefoni con l'APK che lo permettono | Terza parte |
 
 **Cosa c'è già sotto.** Il raccoglitore legge già `correzioni.json` (categoria, nascosta, in evidenza, ultim'ora manuale); esistono già `siti.json`, `siti-ignorati.json`, `stato.json` e `versione.json`. Il resto è da costruire.
 
-**Privacy.** Statistiche, segnalazioni e notifiche raccolgono dati: partono solo insieme all'informativa privacy. Statistiche senza nomi né email; nelle segnalazioni l'email è facoltativa.
+**Privacy.** Statistiche, segnalazioni e notifiche partono solo insieme all'informativa privacy. Nelle segnalazioni l'email è facoltativa.
 
 Resta fuori la modifica di parole chiave e pesi dell'algoritmo: un numero sbagliato sposta tante notizie, quindi si continua con le prove automatiche.
 
@@ -55,7 +56,33 @@ Resta fuori la modifica di parole chiave e pesi dell'algoritmo: un numero sbagli
 
 **Quando si vede una modifica.** Oggi un cambio aspetta il giro successivo: fino a 15 minuti di giorno e circa un'ora di notte. Il pannello farà partire subito un giro.
 
-## 4. La versione desktop: otto proposte
+### 3.1 Come si contano installazioni e utilizzo
+
+Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
+
+- **Come funziona.** La prima volta che si apre in un giorno, l'app manda un segnale: tipo (APK, iPhone, Android da Chrome, computer, sito), versione, e se è la prima apertura in assoluto, della settimana o del mese. Il telefono sa da solo se è già stato contato, quindi **non serve un codice che identifichi la persona o il dispositivo**. Sul server si salvano solo totali.
+- **Installazioni da sempre**: prime aperture dell'app installata.
+- **Usate questo mese**: dispositivi che l'hanno aperta almeno una volta nel mese. **È il numero più affidabile.**
+- **Utilizzo**: totali di schede aperte, fasce orarie, articoli aperti per giornale. Per le ricerche senza risultato si salvano solo le parole cercate da più persone.
+
+**Limiti.**
+- La disinstallazione non si può vedere: quel dispositivo smette solo di comparire.
+- Chi reinstalla o cancella i dati viene contato di nuovo; chi usa sito e app conta due volte.
+- Si conta da quando la funzione è attiva: il passato non si recupera. Per questo è nella prima parte.
+- Se un domani si aggiungesse un codice per dispositivo cambierebbero gli obblighi sulla privacy. Anche per il conteggio così com'è, il testo dell'informativa va controllato prima dell'uscita.
+
+## 4. La versione desktop
+
+**Secondo giro (24/12).** A Simone piace la 4, da rendere più comoda, e in parte la 8. Schermate: `desktop/confronto-9-10.png`.
+
+| Proposta | Cosa cambia |
+|---|---|
+| **9. La 4 migliorata** (consigliata) | Menù in alto, ricerca più compatta con i "più cercati", cinque riquadri che danno già la risposta (farmacia di turno, rifiuti di oggi...), più notizie con le categorie, fondo pagina con tutti i link |
+| **10. La 4 unita alla 8** | Ricerca in alto accanto al logo, gli stessi cinque riquadri, poi la prima pagina a tre colonne: più spazio alle notizie, meno invito a cercare |
+
+In entrambe la ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno con il tasto per chiamare (`desktop/9-ricerca-aperta-chiaro.png`).
+
+### Primo giro: otto proposte
 
 Stesso codice dell'app: su schermi larghi cambia la disposizione. Schermate in `desktop/`: `confronto.png` (1-3) e `confronto-4-8.png` (4-8), tutte scure e chiare. Gli elementi si possono mischiare.
 
@@ -133,28 +160,55 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 **Cosa aspettarsi.** Nessuno può garantire una posizione. La parola "Aprilia" da sola è dominata dalle moto; le ricerche utili sono "farmacia di turno Aprilia", "calendario rifiuti Aprilia zona 1", "autobus Aprilia". Un sito nuovo può impiegare settimane o mesi.
 
-## 7. APK Android
+## 7. APK Android e aggiornamenti
+
+### 7.1 L'APK
 
 - **Niente Play Store** (scelta di Simone, 24/12): si scarica da `aprilialive.it/scarica`.
 - L'app di oggi viene "impacchettata" con Capacitor e firmata da GitHub a ogni versione. Il file sta su `/scarica` e il link va in `versione.json`: la finestra di aggiornamento lo propone da sola.
-- L'APK contiene l'app e scarica da internet solo i dati. Così si apre anche con rete debole e la finestra di aggiornamento ha senso.
+- L'APK contiene l'app, quindi si apre anche con rete debole. Dati e aggiornamenti leggeri arrivano da internet.
 - **Chiave di firma**: si crea una volta e si conserva in due posti. Se si perde, tutti devono disinstallare e reinstallare.
 - **Regola nuova di Google, che vale anche fuori dal Play Store.** Dal 2027 la verifica degli sviluppatori si estende [a tutto il mondo](https://android-developers.googleblog.com/2026/06/android-developer-verification.html), senza una data precisa per l'Italia. Senza verifica, chi installa deve attivare la modalità sviluppatore e aspettare un giorno. Il conto completo costa [25 dollari](https://developer.android.com/developer-verification/guides/faq?hl=en) e chiede un documento d'identità. Quello gratuito non basta: vale per pochi dispositivi (20 o 50, le due pagine di Google non coincidono).
 - **iPhone**: resta l'app web da aggiungere alla schermata Home.
+
+### 7.2 Come arrivano gli aggiornamenti
+
+Schema: `app-prove/desktop-e-admin/aggiornamenti/come-funzionano.png`.
+
+| Tipo | Quando | Cosa fa chi usa l'app |
+|---|---|---|
+| **Notizie e dati** | Ogni 15 minuti; comprende avvisi, orari e quello che si cambia nel pannello | Niente |
+| **Aggiornamento leggero** | Quasi sempre: grafica, schede nuove, correzioni. Android, iPhone e computer | Tocca "Aggiorna ora" e l'app si riapre nuova |
+| **Aggiornamento completo** | Poche volte, solo Android: funzioni che toccano il telefono, come le notifiche | Tocca "Scarica e installa", poi conferma quando lo chiede Android |
+
+Il sito si aggiorna da solo: chi lo apre vede già la versione nuova.
+
+**Dalla richiesta all'uscita**
+1. Simone chiede una modifica; Claude la costruisce e la prova.
+2. La versione nuova esce prima **solo sul telefono di Simone**.
+3. Nel pannello Simone scrive il messaggio, sceglie se è obbligatoria e quando, e tocca **Pubblica**.
+4. La finestra compare a tutti alla prima apertura. Il pannello mostra quanti hanno aggiornato.
+5. **Se qualcosa va storto**, "Torna a questa" ripubblica la versione di prima con un numero più alto, perché Android non permette di installare un numero più basso.
+
+**Prima volta con un aggiornamento completo**: Android chiede di permettere le installazioni da questa app. L'app lo spiega e porta all'interruttore. Preferenze e notizie salvate restano.
+
+**Come si realizza.** Gli aggiornamenti leggeri nell'APK usano [capacitor-updater](https://www.npmjs.com/package/%40capgo%2Fcapacitor-updater), gratuito e con codice aperto, con i file sul nostro sito. Se la versione nuova non parte, torna da sola a quella che funzionava. Da provare su un telefono vero prima dell'uscita.
+
+**Oggi** esiste già la finestra per l'app web (`app/js/aggiornamento.js`), comandata da `dati/versione.json`. Prova su un solo telefono, percentuali e ritorno indietro sono da costruire.
 
 ## 8. Passi, in ordine
 
 | # | Passo | Chi |
 |---|---|---|
-| 1 | Scegliere la disposizione desktop | Simone |
+| 1 | Scegliere tra la disposizione 9 e la 10 | Simone |
 | 2 | Comprare `aprilialive.it` e aprire un conto Cloudflare gratuito | Simone, con guida |
 | 3 | Costruire la versione desktop con una pagina vera per ogni servizio, titoli e mappa del sito | Claude |
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
-| 5 | Pagine privacy, contatti e fonti | Claude, testi approvati da Simone |
-| 6 | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google | Claude |
-| 7 | APK: chiave di firma, creazione automatica, pagina `/scarica` (rifacendo la PR 36), prova su un telefono vero | Claude, chiave a Simone |
+| 5 | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
+| 6 | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
+| 7 | APK: chiave di firma, creazione automatica, aggiornamenti leggeri e completi, pagina `/scarica` (rifacendo la PR 36), prova su un telefono vero | Claude, chiave a Simone |
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
-| 9 | Pannello, terza parte: Eventi, Statistiche, Segnalazioni, Collaboratori | Claude |
+| 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |
 | 10 | Decidere sulla verifica sviluppatore Google, poi uscita pubblica | Simone |
 
 Il passo 3 può partire subito dopo la scelta, senza aspettare il dominio.
