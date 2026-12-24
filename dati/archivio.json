@@ -14,17 +14,19 @@
    "fonteId": "googlenews",
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"investito\" nel titolo (6 punti)",
+   "categoriaMotivo": "\"investito\" nel titolo, \"incidente stradale\" nel sottotitolo (9 punti)",
    "originaleTentativi": 2,
    "linkGoogle": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVGdYb0x4WXMwRVpSeFlwakN1N0M5V3hPT1NaMFRrMld5OHZGSjlaUUNSM3U2VGRZMWdFcHJYOERmUVVwTV83ZVdDemJOR1hfRXp1WHRLeHp0aXM1dGtQelFqWXJzRy1lSE1zaGFnN3NsUjQwS2pMNy0tdUwyLS0ta0hCeEkzSW9RbVRuU2d4YXFOT3otbUhqajBYNFVXRjNoZFNR?oc=5",
-   "immagineProvata": true
+   "immagineProvata": true,
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-24-at-00.11.09-1-e1761466080417-450x270.jpeg"
   },
   {
    "id": "c5aedefbcb07",
    "titolo": "APRILIA: INVESTIMENTO SULLA PONTINA, UN UOMO IN GRAVI CONDIZIONI",
    "sottotitolo": "APRILIA – Investimento sulla Pontina, grave un uomo. È accaduto questo pomeriggio all’altezza di Aprilia sud...",
    "link": "https://www.aprilianews.it/cronaca/aprilia-investimento-sulla-pontina-un-uomo-in-gravi-condizioni/",
-   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/image_f5a8d19d.jpg",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/image_f5a8d19d-750x996.jpg",
    "data": "2026-12-23T19:24:17.000Z",
    "sezioniSito": [
     "cronaca"
@@ -35,7 +37,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/image_f5a8d19d-750x996.jpg"
   },
   {
    "id": "9f1d5de37fa4",
@@ -60,14 +63,15 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"tesoreria\" nel titolo, \"tesoreria\" nel sottotitolo, \"il comune\" nel sottotitolo (10 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-11-at-15.41.41-e1728654419589.jpeg"
   },
   {
    "id": "a41e1fd88f84",
    "titolo": "Da Eastwood a Campo di Carne: cosa resta del mito western a pochi passi da Aprilia",
    "sottotitolo": "La notizia della scomparsa di Clint Eastwood riporta alla memoria un modo di fare cinema che...",
    "link": "https://www.aprilianews.it/attualita/da-eastwood-a-campo-di-carne-cosa-resta-del-mito-western-a-pochi-passi-da-aprilia/",
-   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/meatfield-town-aprilia-1-aprilianews-scaled.jpg",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/meatfield-town-aprilia-1-aprilianews-749x500.jpg",
    "data": "2026-12-23T17:03:14.000Z",
    "sezioniSito": [
     "attualità"
@@ -78,14 +82,15 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"scomparsa\" nel sottotitolo (3 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/meatfield-town-aprilia-1-aprilianews-749x500.jpg"
   },
   {
    "id": "81da585883fe",
    "titolo": "APRILIA: RIAPRE AL TRAFFICO VIA DEGLI OLEANDRI",
    "sottotitolo": "APRILIA – Riapre al traffico via degli Oleandri. Dopo due mesi di chiusura totale, dovuta al...",
    "link": "https://www.aprilianews.it/attualita/aprilia-riapre-al-traffico-via-degli-oleandri/",
-   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261211-WA0053-scaled.jpg",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261211-WA0053-750x563.jpg",
    "data": "2026-12-23T16:46:30.000Z",
    "sezioniSito": [
     "attualità"
@@ -96,7 +101,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"traffico\" nel titolo, \"traffico\" nel sottotitolo (3 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261211-WA0053-750x563.jpg"
   },
   {
    "id": "1be6b9af772e",
@@ -137,7 +143,8 @@
    "categoria": "politica",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"europa verde\" nel titolo, \"europa verde\" nel sottotitolo (9 punti)",
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/06/IMG_0977-1-300x300.jpg"
   },
   {
    "id": "1b325e1273ef",
@@ -159,7 +166,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"incidente\" nel titolo, \"condannat\" nel titolo, \"incidente stradale\" nel sottotitolo, \"incidente\" nel sottotitolo, \"tribunale\" nel sottotitolo, \"condannat\" nel sottotitolo, \"morta\" nel sottotitolo (11 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/07/APRILIA_SCORCIO-VIA-DEI-LAURI_PIAZZA-e1786451257593.jpeg"
   },
   {
    "id": "b3b5ff45ee4c",
@@ -183,7 +191,7 @@
    "titolo": "Ad Aprilia nasce NEXUM MIND: il tuo futuro inizia dalle relazioni",
    "sottotitolo": "Una nuova opportunità di formazione e crescita professionale arriva ad Aprilia con NEXUM MIND, la Scuola...",
    "link": "https://www.aprilianews.it/attualita/ad-aprilia-nasce-nexum-mind-il-tuo-futuro-inizia-dalle-relazioni-2/",
-   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Iscrizioni-aperte-alla-scuola-Nexum-Mind-1.png",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Iscrizioni-aperte-alla-scuola-Nexum-Mind-1-750x622.png",
    "data": "2026-12-23T13:25:32.000Z",
    "sezioniSito": [
     "attualità"
@@ -194,7 +202,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"scuola\" nel sottotitolo (3 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Iscrizioni-aperte-alla-scuola-Nexum-Mind-1-750x622.png"
   },
   {
    "id": "8f1fde8c2b16",
@@ -234,7 +243,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261223-WA0020.jpg"
   },
   {
    "id": "22d41dc8472d",
@@ -274,7 +284,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"il comune\" nel titolo, \"comune di aprilia\" nel sottotitolo, \"il comune\" nel sottotitolo (10 punti)",
    "immagineProvata": true,
-   "immagineVerificata": true
+   "immagineVerificata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/07/Comune-Aprilia-Piazza-Roma-1140x815.webp"
   },
   {
    "id": "ff6b83556184",
