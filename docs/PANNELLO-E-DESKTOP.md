@@ -1,6 +1,6 @@
 # Pannello admin, versione desktop, hosting, dominio e APK
 
-> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: versione per computer e finestra con le novità nella 0.20.0 (24/12), approvate e pubblicate all'indirizzo di oggi; pagine per Google caricate su Cloudflare (6.3), il dominio passa da Aruba a Cloudflare; prima parte del pannello costruita (3.2), non ancora online; il resto è da costruire.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store, disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. Schermate delle schede e della finestra approvate il 24/12: "Sul telefono lascia così com'è. Procediamo".
+> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: versione per computer e finestra con le novità nella 0.20.0 (24/12), approvate e pubblicate all'indirizzo di oggi; pagine per Google caricate su Cloudflare (6.3), sito online su `aprilialive.it` dal 24/12; prima parte del pannello costruita (3.2), non ancora online; il resto è da costruire.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store, disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. Schermate delle schede e della finestra approvate il 24/12: "Sul telefono lascia così com'è. Procediamo".
 > Collegato a [PROGETTO.md](PROGETTO.md) (sezioni 5.8, 6, 7 e 9).
 > Schermate di esempio nella cartella del progetto: `app-prove/desktop-e-admin/` (`versione-0.20.0/` le schermate vere, `schede/` la bozza scelta, `desktop/` le proposte, `pannello/`, `aggiornamenti/`).
 
@@ -206,11 +206,11 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 **Impostazioni dell'email (24/12).** Cloudflare aveva copiato le voci di Aruba con il "proxy" acceso (la posta non passa) e senza la firma DKIM `a1._domainkey`. Il file giusto, 37 voci tutte "DNS only", è `dominio/dns-email-aprilialive.txt` nella cartella del progetto. Restano fuori apposta `www`, `ftp`, `localhost`, `admin`, `_domainconnect` e l'indirizzo principale: quelli del sito li crea la pubblicazione. Nameserver di Cloudflare: `adaline.ns.cloudflare.com` e `jacob.ns.cloudflare.com`.
 
-**Stato alle 16 del 24/12:** nameserver giusti su Aruba, il registro .it indica ancora quelli di Aruba, sito già caricato su Cloudflare. La pubblicazione controlla il passaggio sul registro .it (1.1.1.1 è di Cloudflare e risponde "Cloudflare" anche prima) e poi prova da sola le pagine e i collegamenti della posta.
+**Online dal 24/12, ore 16:20.** `https://aprilialive.it` risponde, le pagine per Google anche, e i collegamenti della posta di Aruba ci sono. A ogni pubblicazione si controlla da solo il registro .it, poi le pagine e la posta.
 
-**Quando il dominio funziona, in ordine:**
-1. In Cloudflare, regola che porta `www` all'indirizzo senza `www`.
-2. `INDIRIZZO_APP` in `app/js/config.js` e codice da inquadrare `app/icone/qr.svg` con il nuovo indirizzo.
+**Cosa resta, in ordine:**
+1. In Cloudflare (Simone): "Always Use HTTPS" acceso e regola che porta `www` all'indirizzo senza `www`. Prova di invio e ricezione di un'email.
+2. ✅ `INDIRIZZO_APP` in `app/js/config.js` e codice da inquadrare `app/icone/qr.svg` con il nuovo indirizzo.
 3. Il vecchio indirizzo su GitHub avvisa e porta al nuovo. **Attenzione:** preferenze, zona e notizie salvate stanno nel browser e non passano da sole da un indirizzo all'altro; chi ha l'app installata va accompagnato, non spostato di colpo.
 4. Google Search Console e Bing: registrare il sito e inviare la mappa.
 

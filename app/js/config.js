@@ -79,8 +79,8 @@ export const URL_NOVITA = [
 ];
 
 // Indirizzo pubblico dell'app: va nei messaggi del tasto "Condividi" ("Letta su Aprilia LIVE" + questo link).
-// Quando il dominio aprilialive.it funziona si cambia qui, e va rifatto anche il codice da inquadrare (icone/qr.svg).
-export const INDIRIZZO_APP = 'https://esniom98.github.io/aprilia-live/';
+// Se cambia, va rifatto anche il codice da inquadrare (icone/qr.svg).
+export const INDIRIZZO_APP = 'https://aprilialive.it/';
 
 // Dove si mandano i conteggi anonimi (js/conta.js, admin/server/conta.mjs). Vuoto = spento: si accende insieme all'informativa privacy.
 export const INDIRIZZO_CONTEGGIO = '';
