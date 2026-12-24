@@ -79,8 +79,8 @@ export const URL_NOVITA = [
 ];
 
 // Indirizzo pubblico dell'app: va nei messaggi del tasto "Condividi" ("Letta su Aprilia LIVE" + questo link).
-// Se un giorno cambia il dominio (es. aprilialive.it), basta cambiarlo qui.
-export const INDIRIZZO_APP = 'https://esniom98.github.io/aprilia-live/';
+// Se cambia, va rifatto anche il codice da inquadrare (icone/qr.svg).
+export const INDIRIZZO_APP = 'https://aprilialive.it/';
 
 // Ogni quanti minuti l'app ricontrolla le notizie mentre è aperta.
 export const MINUTI_RICONTROLLO = 5;
