@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "a3a7ebaec6c1",
+   "titolo": "SIPOD APS chiude un 2026 di grande impegno",
+   "sottotitolo": "«Grazie a chi ha fatto squadra per la...",
+   "link": "https://www.aprilianews.it/diamo-voce/sipod-aps-chiude-un-2026-di-grande-impegno/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screneeng-Media-E-Morante-may-2026-2-750x422.jpeg",
+   "data": "2026-12-24T14:59:32.000Z",
+   "sezioniSito": [
+    "diamo voce"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"squadra\" nel sottotitolo (1 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screneeng-Media-E-Morante-may-2026-2-750x422.jpeg"
+  },
+  {
+   "id": "c8ed5b872000",
+   "titolo": "Grande successo per il Concerto di Natale dell’I.C. “G. Matteotti” di Aprilia",
+   "sottotitolo": "Grande successo per il Concerto di Natale della sezione ad indirizzo musicale dell’I.C. “G. Matteotti” di...",
+   "link": "https://www.aprilianews.it/scuola/grande-successo-per-il-concerto-di-natale-delli-c-g-matteotti-di-aprilia/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Musicale1.jpeg",
+   "data": "2026-12-24T14:55:41.000Z",
+   "sezioniSito": [
+    "scuola"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"concert\" nel titolo, \"natale\" nel titolo, \"concert\" nel sottotitolo, \"musical\" nel sottotitolo, \"musica\" nel sottotitolo, \"natale\" nel sottotitolo (28 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Musicale1.jpeg"
+  },
+  {
    "id": "12d563d26155",
    "titolo": "Meteo Aprilia, 25 dicembre 2026: Natale tra nuvole e schiarite",
    "sottotitolo": "Ad Aprilia il 25 dicembre 2026 le nuvole cambieranno nel corso della giornata: ecco temperature, venti e possibilità di pioggia.",
