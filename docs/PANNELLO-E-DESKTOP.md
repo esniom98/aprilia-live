@@ -1,8 +1,8 @@
 # Pannello admin, versione desktop, hosting, dominio e APK
 
-> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: niente è ancora costruito.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store. **Da scegliere: la disposizione desktop, tra la 9 e la 10** (nate dalla 4 e dalla 8, preferite da Simone).
+> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: niente è ancora costruito.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store. disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. **Da approvare: le schermate delle schede e la nuova finestra di aggiornamento.**
 > Collegato a [PROGETTO.md](PROGETTO.md) (sezioni 5.8, 6, 7 e 9).
-> Schermate di esempio nella cartella del progetto: `app-prove/desktop-e-admin/` (`desktop/` e `pannello/`).
+> Schermate di esempio nella cartella del progetto: `app-prove/desktop-e-admin/` (`schede/` la versione scelta, `desktop/` le proposte, `pannello/`, `aggiornamenti/`).
 
 ## 1. In breve
 
@@ -36,7 +36,7 @@ Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il
 | **Google** | Scrive titolo e descrizione di ogni pagina, vede l'anteprima e quali pagine sono su Google | Prima parte |
 | **Avvisi** | Scrive un avviso con fonte, inizio e scadenza automatica, usa modelli pronti (strada chiusa, scuole chiuse, allerta meteo), sceglie l'importanza | Seconda parte |
 | **Menù e aspetto** | Accende, spegne, riordina e rinomina le schede (anche Elezioni ed Eventi); messaggio di benvenuto con date; anteprima sul telefono | Seconda parte |
-| **Aggiornamenti app** | Prova una versione sul suo telefono, la pubblica subito o a un'ora scelta, vede quanti hanno aggiornato, torna indietro (sezione 7.2) | Seconda parte |
+| **Aggiornamenti app** | Scrive l'avviso con le novità voce per voce e l'anteprima accanto (sezione 7.3), lo prova sul suo telefono, lo pubblica subito o a un'ora scelta, vede quanti hanno aggiornato, torna indietro (sezione 7.2) | Seconda parte |
 | **Servizi** | Corregge numeri utili e farmacie (anche le ferie), carica il PDF dei turni e vede cosa cambia prima di confermare | Seconda parte |
 | **Storico e copie** | Vede chi ha cambiato cosa, torna indietro con un tocco, scarica una copia di tutto | Seconda parte |
 | **Eventi** | Calendario di feste, mercati e spettacoli: aggiunti a mano o proposti dalle notizie; spariscono da soli quando finiscono | Terza parte |
@@ -73,25 +73,37 @@ Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
 
 ## 4. La versione desktop
 
-**Secondo giro (24/12).** A Simone piace la 4, da rendere più comoda, e in parte la 8. Schermate: `desktop/confronto-9-10.png`.
+**Scelta il 24/12: la proposta 9, "la 4 migliorata"**, con il meteo ben visibile. Schermate: `schede/tutte-chiaro.png` e `schede/tutte-scuro.png`, più una per scheda.
 
-| Proposta | Cosa cambia |
+Stesso codice dell'app: su schermi larghi cambia la disposizione. Ogni scheda ha in alto una fascia del suo colore (gli stessi dell'app), il menù, la temperatura e "Scarica l'app".
+
+| Scheda | Cosa si vede sul computer |
 |---|---|
-| **9. La 4 migliorata** (consigliata) | Menù in alto, ricerca più compatta con i "più cercati", cinque riquadri che danno già la risposta (farmacia di turno, rifiuti di oggi...), più notizie con le categorie, fondo pagina con tutti i link |
-| **10. La 4 unita alla 8** | Ricerca in alto accanto al logo, gli stessi cinque riquadri, poi la prima pagina a tre colonne: più spazio alle notizie, meno invito a cercare |
+| **Home** | Ricerca al centro con i "più cercati"; fascia del meteo con adesso, prossime ore e tre giorni; cinque riquadri che danno già la risposta; notizie con le categorie |
+| **Notizie** | Notizia principale, griglia con foto, "Le più raccontate", scelta delle categorie |
+| **Farmacie** | Di turno adesso in grande, turni di domani, elenco di quelle aperte con telefono e mappa |
+| **Trasporti** | Parto da e vado a, passaggi numerati, percorso sulla mappa, alternative, partenze verso Roma, linee urbane |
+| **Rifiuti** | Zona, ritiro di oggi, prossimi giorni, calendario di quattro settimane a colori, "Cosa butto?", ecocentro ed eco sportello |
+| **Meteo** | Adesso, prossime ore in un grafico, sette giorni, vento, umidità, raggi UV, aria, tramonto |
+| **Necrologi** | Prossimi funerali per giorno, annunci recenti, ricerca, contatto per i familiari. Fuori da Google |
+| **Numeri utili** | 112 in alto, poi Salute, Comune, Rifiuti e Guasti |
 
-In entrambe la ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno con il tasto per chiamare (`desktop/9-ricerca-aperta-chiaro.png`).
+La ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno con il tasto per chiamare (`desktop/9-ricerca-aperta-chiaro.png`).
+
+"Più cercati" e "Le più raccontate" sono da costruire: il primo aspetta il conteggio delle ricerche (sezione 3.1), fino ad allora l'elenco è scritto a mano.
+
+**Scartata:** la 10, la 4 unita alla 8 (`desktop/confronto-9-10.png`).
 
 ### Primo giro: otto proposte
 
-Stesso codice dell'app: su schermi larghi cambia la disposizione. Schermate in `desktop/`: `confronto.png` (1-3) e `confronto-4-8.png` (4-8), tutte scure e chiare. Gli elementi si possono mischiare.
+Schermate in `desktop/`: `confronto.png` (1-3) e `confronto-4-8.png` (4-8), tutte scure e chiare. Gli elementi si possono mischiare.
 
 | Proposta | Pro | Contro |
 |---|---|---|
 | **1. Menù a sinistra** | Notizie e servizi insieme; stessa forma del pannello | Su portatili piccoli la colonna di destra va sotto |
 | **2. Come un giornale** | Notizie in grande, servizi in una fila | Necrologi e numeri utili solo nel menù |
 | **3. Riquadri colorati** | La più simile all'app | Meno notizie visibili |
-| **4. Cerca al centro** (consigliata) | Si capisce subito a cosa serve, anche per chi arriva da Google | Le notizie partono a metà pagina; serve una ricerca unica su tutto |
+| **4. Cerca al centro** (scelta, poi migliorata) | Si capisce subito a cosa serve, anche per chi arriva da Google | Le notizie partono a metà pagina; serve una ricerca unica su tutto |
 | **5. Mappa della città** | Diversa da tutti i siti locali | La più lunga da fare: mancano le coordinate di farmacie e uffici |
 | **6. Colonne affiancate** | Tutto a colpo d'occhio, ognuno sceglie le colonne | Fitta; meno adatta a chi usa poco il computer |
 | **7. Foto a tutto schermo** | Molto d'effetto | Dipende dalla foto: molte sono piccole o sono locandine |
@@ -186,7 +198,7 @@ Il sito si aggiorna da solo: chi lo apre vede già la versione nuova.
 **Dalla richiesta all'uscita**
 1. Simone chiede una modifica; Claude la costruisce e la prova.
 2. La versione nuova esce prima **solo sul telefono di Simone**.
-3. Nel pannello Simone scrive il messaggio, sceglie se è obbligatoria e quando, e tocca **Pubblica**.
+3. Nel pannello Simone corregge l'elenco delle novità (sezione 7.3), sceglie se è obbligatoria e quando, e tocca **Pubblica**.
 4. La finestra compare a tutti alla prima apertura. Il pannello mostra quanti hanno aggiornato.
 5. **Se qualcosa va storto**, "Torna a questa" ripubblica la versione di prima con un numero più alto, perché Android non permette di installare un numero più basso.
 
@@ -196,13 +208,28 @@ Il sito si aggiorna da solo: chi lo apre vede già la versione nuova.
 
 **Oggi** esiste già la finestra per l'app web (`app/js/aggiornamento.js`), comandata da `dati/versione.json`. Prova su un solo telefono, percentuali e ritorno indietro sono da costruire.
 
+### 7.3 La finestra con le novità
+
+Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, per il pannello, `pannello/08-aggiornamenti-app-*.png` e `pannello/08b-versioni-e-dispositivi-*.png`.
+
+**Cosa vede il cittadino**
+- **L'avviso**: testata colorata con versione e titolo, messaggio, elenco "Cosa è cambiato". Ogni voce ha il simbolo della scheda e un'etichetta: **Novità**, **Migliorato** o **Corretto**.
+- **Lo scaricamento**: percentuale e fasi. Se la connessione cade, resta la versione di prima.
+- **"Novità dell'app"**, dentro Altro: la storia di tutte le versioni, sempre leggibile.
+
+**Cosa decide Simone dal pannello**: titolo, messaggio, voci (aggiungere, togliere, riordinare, etichetta, simbolo), colore della testata, simbolo o foto, scritta del tasto, obbligatorio o no, avviso anche sul sito, a chi e quando. L'anteprima del telefono cambia mentre scrive. Le voci arrivano già scritte da Claude insieme alla versione.
+
+**Come si realizza.** `dati/versione.json` avrà anche `novita` (elenco di tipo, scheda, titolo e testo), `colore`, `simbolo` e `tasto`. Se mancano, la finestra resta quella di oggi, quindi le app già installate continuano a funzionare. La storia delle versioni sta in un file a parte.
+
+**Limiti da tenere**: al massimo cinque voci e testi brevi, così il tasto si vede senza scorrere sui telefoni comuni; con testi grandi scorre solo l'elenco e il tasto resta fermo in basso.
+
 ## 8. Passi, in ordine
 
 | # | Passo | Chi |
 |---|---|---|
-| 1 | Scegliere tra la disposizione 9 e la 10 | Simone |
+| 1 | Approvare le schermate delle schede e della finestra con le novità (disposizione già scelta: 9) | Simone |
 | 2 | Comprare `aprilialive.it` e aprire un conto Cloudflare gratuito | Simone, con guida |
-| 3 | Costruire la versione desktop con una pagina vera per ogni servizio, titoli e mappa del sito | Claude |
+| 3 | Costruire la versione desktop e la finestra con le novità, con una pagina vera per ogni servizio, titoli e mappa del sito | Claude |
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
 | 5 | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
 | 6 | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
@@ -211,7 +238,7 @@ Il sito si aggiorna da solo: chi lo apre vede già la versione nuova.
 | 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |
 | 10 | Decidere sulla verifica sviluppatore Google, poi uscita pubblica | Simone |
 
-Il passo 3 può partire subito dopo la scelta, senza aspettare il dominio.
+Il passo 3 può partire subito dopo l'approvazione, senza aspettare il dominio.
 
 ## 9. Costo totale con la strada consigliata
 

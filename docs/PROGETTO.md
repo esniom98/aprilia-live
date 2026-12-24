@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Pannello admin, versione desktop, hosting, dominio e APK (24/12):** dominio `aprilialive.it` (da comprare), hosting Cloudflare gratuito, titolo "Aprilia Live - Tutto sulla città di Aprilia", APK fuori dal Play Store; da scegliere la disposizione desktop tra la 9 e la 10. Pannello di 14 pagine con installazioni e utilizzo, e spiegazione degli aggiornamenti leggeri e completi (sezione 7.2 del piano). Piano in `docs/PANNELLO-E-DESKTOP.md`, schermate in `app-prove/desktop-e-admin/`. Nessuna modifica all'app.
+> **Pannello admin, versione desktop, hosting, dominio e APK (24/12):** dominio `aprilialive.it` (da comprare), hosting Cloudflare gratuito, titolo "Aprilia Live - Tutto sulla città di Aprilia", APK fuori dal Play Store; disposizione desktop scelta (la 9, con il meteo in evidenza), da approvare le schermate delle schede e della finestra di aggiornamento con le novità. Pannello di 14 pagine con installazioni e utilizzo, e spiegazione degli aggiornamenti leggeri e completi (sezione 7.2 del piano). Piano in `docs/PANNELLO-E-DESKTOP.md`, schermate in `app-prove/desktop-e-admin/`. Nessuna modifica all'app.
 >
 > **Versione 0.19.2 (24/12, approvata e unita):** tre difetti trovati nell'analisi dell'app: testi fuori dai riquadri nella scelta della zona dei rifiuti, foto pesanti all'apertura del menù (5.9, "Foto delle notizie", punto 6), farmacie senza "aperta/chiusa" dal 1° gennaio 2027 (5.11). Schermate in `app-prove/correzioni-0.19.2/`.
 > **Versione 0.19.1 (23/12, approvata e unita):** i Necrologi leggono anche gli annunci di **Carosi Funeral Service**, fonte indicata da Simone (`docs/APP-MULTIFUNZIONE.md` 3.3).
@@ -54,7 +54,7 @@ Un'app gratuita che raccoglie in un solo posto le notizie su Aprilia (LT) prese 
 | Pubblicità | Nessuna |
 | Aggiornamenti app | Finestra obbligatoria con messaggio personalizzabile dall'admin |
 | Pannello admin | Pagina web semplice: siti, correzione categorie, messaggio di aggiornamento, ultim'ora manuale |
-| Versione desktop | Richiesta da Simone il 24/12, su `aprilialive.it` con hosting Cloudflare gratuito; disposizione da scegliere tra la proposta 9 e la 10 (`docs/PANNELLO-E-DESKTOP.md`) |
+| Versione desktop | Richiesta da Simone il 24/12, su `aprilialive.it` con hosting Cloudflare gratuito; disposizione scelta: la 9, ricerca al centro con il meteo in evidenza (`docs/PANNELLO-E-DESKTOP.md`) |
 
 Scelte di Simone (14 dicembre): nome **"Aprilia Live"** (sottotitolo "News" nel logo, nome completo "Aprilia Live News" dentro l'app) e stile **ibrido C + D** (blu notte e schede di D, verde lime e numeri di C, modalità scura principale e chiara). Bozza nella pagina delle proposte (sezione 12). Da confermare: logo definitivo, categorie in più, siti.
 
@@ -380,7 +380,7 @@ Ogni modifica viene salvata come file nel repository, così resta lo storico e s
 ## 6. Aggiornamenti dell'app: cosa succede in concreto
 
 ### 6.1 Su Android (APK)
-**Dal 24/12:** gli aggiornamenti normali saranno "leggeri" (un tocco, senza nuovo APK); i passi qui sotto valgono per quelli "completi". Vedi `docs/PANNELLO-E-DESKTOP.md`, sezione 7.2.
+**Dal 24/12:** gli aggiornamenti normali saranno "leggeri" (un tocco, senza nuovo APK); i passi qui sotto valgono per quelli "completi". La finestra mostrerà le novità voce per voce, scritte dal pannello. Vedi `docs/PANNELLO-E-DESKTOP.md`, sezioni 7.2 e 7.3.
 
 1. Simone pubblica una nuova versione: il nuovo APK va sulla pagina di download e il file `versione.json` viene aggiornato con numero di versione e messaggio (dal pannello admin).
 2. Quando l'utente apre l'app, l'app controlla `versione.json`.
@@ -558,7 +558,7 @@ La presenza e l'indirizzo dei feed RSS di ogni sito si verifica nel primo giro d
 
 ## 12. Documenti collegati
 
-- **Pannello admin, versione desktop, hosting, dominio e APK** (24 dicembre): `docs/PANNELLO-E-DESKTOP.md`; schermate di esempio in `app-prove/desktop-e-admin/` nella cartella del progetto (`desktop/confronto.png` e `desktop/confronto-4-8.png`: otto proposte del primo giro; `desktop/confronto-9-10.png`: le due finali; `pannello/confronto-completo.png`: quattordici pagine del pannello; `aggiornamenti/come-funzionano.png`: come arriva un aggiornamento).
+- **Pannello admin, versione desktop, hosting, dominio e APK** (24 dicembre): `docs/PANNELLO-E-DESKTOP.md`; schermate di esempio in `app-prove/desktop-e-admin/` nella cartella del progetto (`desktop/confronto.png` e `desktop/confronto-4-8.png`: otto proposte del primo giro; `desktop/confronto-9-10.png`: le due finali; `schede/tutte-chiaro.png` e `tutte-scuro.png`: la versione scelta, tutte le schede; `aggiornamenti/finestra-novita-chiaro.png`: la finestra con le novità; `pannello/confronto-completo.png`: quattordici pagine del pannello; `aggiornamenti/come-funzionano.png`: come arriva un aggiornamento).
 - **Numeri utili: bozze e numeri controllati** (21 dicembre): cartella `app-prove/numeri-utili/` nella cartella del progetto: `confronto-A.png` ... `confronto-D.png` (le 4 bozze della pagina, ognuna scura, chiara e con testo molto grande; schermate singole `A-scuro-normale.png` ecc.), `confronto-menu-card.png` (la card nel menù) e `numeri-controllati.md` (ogni numero con fonte e data, quelli da confermare e quelli esclusi). Spiegazione in `docs/APP-MULTIFUNZIONE.md` 3.4. Sottocartella `A-migliorata/`: la bozza A scelta da Simone con farmacia di turno, Mappa, stato Aperto/Chiuso e copia del numero.
 - **Menù più moderno, tre bozze da scegliere** (23 dicembre): cartella `app-prove/menu-iniziale/ammodernamento/`; spiegazione in fondo a `docs/APP-MULTIFUNZIONE.md`.
 - **App multifunzione e menù iniziale a schede** (21 dicembre): `docs/APP-MULTIFUNZIONE.md` (come si inserisce il menù nel codice, nuove sezioni con fonti e dati, altre funzioni in ordine, scelte per Simone) e le bozze grafiche nella cartella del progetto `app-prove/menu-iniziale/`: `confronto.png` (le 3 bozze, scure sopra e chiare sotto), `A-griglia-scuro/chiaro.png`, `B-elenco-scuro/chiaro.png`, `C-icone-e-notizie-scuro/chiaro.png` (dati di esempio). Sottocartella `bozza-C-oggi/`: `confronto.png` e le 5 soluzioni C1-C5 scure e chiare, più C1 e C5 con testo grande.
