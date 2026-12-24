@@ -7,7 +7,7 @@ export const dati = {};
 
 const SCADUTO = 'L\'accesso è scaduto. Ricarica la pagina per rientrare';
 async function chiedi(via, altro) {
-  let r; try { r = await fetch(via, { ...altro, redirect: 'error' }); } catch { throw new Error(navigator.onLine ? SCADUTO : 'Manca la connessione'); }
+  let r; try { r = await fetch(via, { ...altro, redirect: 'error' }); } catch { throw new Error(navigator.onLine ? 'Il pannello non risponde, riprova tra poco' : 'Manca la connessione'); }
   const corpo = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(r.status === 403 ? SCADUTO : corpo.errore ?? 'Qualcosa non ha funzionato, riprova');
   return corpo;
