@@ -16,7 +16,8 @@
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"maratona\" nel sottotitolo (1 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261224-WA0049-1-750x691.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261224-WA0049-1-750x691.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "085cedd8d3ea",
@@ -41,7 +42,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"differenziata\" nel titolo, \"rifiuti\" nel sottotitolo, \"differenziata\" nel sottotitolo, \"ambiente\" nel sottotitolo (19 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/PROGETTO-AMBIENTE_APRILIA_DIRIGENTI-scaled-e1797937437876.jpg"
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/PROGETTO-AMBIENTE_APRILIA_DIRIGENTI-scaled-e1797937437876.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "d388b62f3969",
