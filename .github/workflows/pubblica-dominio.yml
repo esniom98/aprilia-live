@@ -7,7 +7,7 @@ name: Pubblica sul dominio
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'sito/**', 'dati/versione.json', 'dati/novita.json', 'dati/cosa-butto.json', '.github/workflows/pubblica-dominio.yml']
+    paths: ['app/**', 'sito/**', 'dati/versione.json', 'dati/novita.json', 'dati/cosa-butto.json', 'dati/config/pagine-google.json', '.github/workflows/pubblica-dominio.yml']
   schedule:
     - cron: "37 * * * *"
   workflow_dispatch: {}
@@ -33,7 +33,8 @@ jobs:
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "Manca CLOUDFLARE_API_TOKEN: non pubblico niente."; exit 0; fi
           if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Manca CLOUDFLARE_ACCOUNT_ID: non pubblico niente."; exit 0; fi
-          server=$(dig +short NS aprilialive.it @1.1.1.1 || true)
+          # si chiede al registro dei domini .it: 1.1.1.1 è di Cloudflare e risponde "Cloudflare" anche prima del passaggio
+          server=$(dig +noall +answer +authority NS aprilialive.it @dns.nic.it | awk '$4 == "NS" {print $5}' || true)
           echo "Nameserver del dominio: $(echo $server)"
           if echo "$server" | grep -q 'ns\.cloudflare\.com'; then echo "si=si" >> "$GITHUB_OUTPUT"; else echo "Il dominio non è ancora passato a Cloudflare: riprovo al prossimo giro."; fi
       - uses: actions/checkout@v4
@@ -51,3 +52,21 @@ jobs:
       - name: Pubblica su Cloudflare
         if: steps.pronto.outputs.si
         run: npx --yes wrangler@4 deploy --config sito/wrangler.jsonc
+      # Dopo ogni pubblicazione: il sito risponde, la pagina ha il suo titolo e la posta di Aruba è ancora collegata.
+      - name: Controlla il sito e l'email
+        if: steps.pronto.outputs.si
+        run: |
+          # si chiede direttamente a Cloudflare: gli altri server possono ricordare i valori di prima per qualche ora dopo un cambio
+          chiedi() { dig +short "$1" "$2" @adaline.ns.cloudflare.com; }
+          ip=$(chiedi A aprilialive.it | head -1)
+          echo "Indirizzo del sito: ${ip:-nessuno} (per chi naviga, secondo 1.1.1.1: $(dig +short A aprilialive.it @1.1.1.1 | head -1))"
+          if [ -z "$ip" ]; then echo "::notice::Cloudflare non ha ancora attivato il dominio: controllo al prossimo giro."; exit 0; fi
+          controlla() { curl -fsSL --resolve "aprilialive.it:443:$ip" --retry 4 --retry-delay 10 --retry-all-errors --max-time 10 "https://aprilialive.it$1" | grep -q "$2" && echo "bene: $1" || { echo "::error::$1 non risponde come dovrebbe"; return 1; }; }
+          controlla / '<title>Aprilia Live - Tutto sulla città di Aprilia</title>'
+          controlla /farmacie '<title>Farmacia di turno oggi ad Aprilia'
+          controlla /js/main.js 'import'
+          controlla /sitemap.xml '/rifiuti/zona-1'
+          chiedi MX aprilialive.it | grep -q 'mx.aprilialive.it' && echo "bene: posta" || { echo "::error::Manca il collegamento della posta (MX)"; exit 1; }
+          chiedi TXT a1._domainkey.aprilialive.it | grep -q DKIM1 && echo "bene: firma della posta"
+          stato() { curl -sIo /dev/null --max-time 10 --resolve "$2:$3:$ip" -w '%{http_code}' "$1" || true; }
+          echo "www: $(stato https://www.aprilialive.it/ www.aprilialive.it 443), pagina che non esiste: $(stato https://aprilialive.it/xyz aprilialive.it 443), senza https: $(stato http://aprilialive.it/ aprilialive.it 80)"

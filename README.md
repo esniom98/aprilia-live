@@ -15,7 +15,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
 | `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio (per Google) |
-| `admin/` | (in arrivo) pannello admin |
+| `admin/` | Il pannello admin (`pubblico/`: pagine, `server/`: accesso, salvataggi e conteggi anonimi). Non ancora online |
 
 ## Provare il raccoglitore
 
@@ -38,6 +38,14 @@ cd app && npm test       # prove della logica
 # per vederla: servire la cartella app/ con dati/ accanto, es. `python3 -m http.server`
 ```
 
+## Provare il pannello admin
+
+```
+cd admin && npm test            # accesso, salvataggi, conteggi
+npm run prova -- --esempio      # lo apre su http://localhost:8787 con i dati del progetto (non li tocca) e conteggi inventati
+```
+Serve Node 22.
+
 ## Impostazioni (senza toccare il codice)
 
 - `dati/config/siti.json`: siti letti, con `feed` e `soloAprilia` (per i giornali di provincia)
@@ -48,5 +56,6 @@ cd app && npm test       # prove della logica
 - `dati/config/ranking.json`: pesi del punteggio, raggruppamento delle notizie (sezione `raggruppamento`: prima di cambiare un numero, misurare con `strumenti/misura-raggruppamento.mjs`), regole dell'ultim'ora e varietà della Top (sezione `top`)
 - `dati/giudizi.json`: risposte del giudice (Claude) sui casi dubbi del raggruppamento, si possono correggere a mano. Il giudice si accende con il segreto `ANTHROPIC_API_KEY` in GitHub (Settings → Secrets and variables → Actions)
 - `dati/config/linee-bus.json`: colore, nome breve e percorso in parole delle linee dei bus (gli orari arrivano da soli da Astral, Cotral e Trenitalia)
-- `dati/config/correzioni.json`: correzioni manuali (il pannello admin scriverà qui)
+- `dati/config/correzioni.json`: correzioni manuali delle notizie (le scrive il pannello admin): categoria, in evidenza, nascosta, separata, unita
+- `dati/config/pagine-google.json`: titoli e descrizioni per Google scritti dal pannello
 - `dati/suggerimenti-categorie.json`: proposte per migliorare le categorie (sezioni dei siti, correzioni dell'admin), da approvare

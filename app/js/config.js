@@ -79,11 +79,14 @@ export const URL_NOVITA = [
 ];
 
 // Indirizzo pubblico dell'app: va nei messaggi del tasto "Condividi" ("Letta su Aprilia LIVE" + questo link).
-// Se un giorno cambia il dominio (es. aprilialive.it), basta cambiarlo qui.
+// Quando il dominio aprilialive.it funziona si cambia qui, e va rifatto anche il codice da inquadrare (icone/qr.svg).
 export const INDIRIZZO_APP = 'https://esniom98.github.io/aprilia-live/';
+
+// Dove si mandano i conteggi anonimi (js/conta.js, admin/server/conta.mjs). Vuoto = spento: si accende insieme all'informativa privacy.
+export const INDIRIZZO_CONTEGGIO = '';
 
 // Ogni quanti minuti l'app ricontrolla le notizie mentre è aperta.
 export const MINUTI_RICONTROLLO = 5;
 
 // File dell'app: servono per l'aggiornamento (si riscaricano tutti, saltando la memoria del telefono).
-export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'css/pc.css', 'font/manrope.woff2', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/indirizzi.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/novita.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/bus.js', 'js/viaggio.js', 'js/mappa.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/ricerca.js', 'js/pc.js', 'js/pc-pezzi.js', 'js/pc-home.js', 'js/pc-servizi.js', 'js/pc-bus.js', 'icone/qr.svg', 'js/config.js'];
+export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'css/pc.css', 'font/manrope.woff2', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/indirizzi.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/novita.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/conta.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/bus.js', 'js/viaggio.js', 'js/mappa.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/ricerca.js', 'js/pc.js', 'js/pc-pezzi.js', 'js/pc-home.js', 'js/pc-servizi.js', 'js/pc-bus.js', 'icone/qr.svg', 'js/config.js'];

@@ -1,6 +1,6 @@
 # Pannello admin, versione desktop, hosting, dominio e APK
 
-> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: versione per computer e finestra con le novità nella 0.20.0 (24/12), approvate e pubblicate all'indirizzo di oggi; pagine per Google e pubblicazione su Cloudflare preparate (6.3), in attesa del collegamento del dominio; il resto è da costruire.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store, disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. Schermate delle schede e della finestra approvate il 24/12: "Sul telefono lascia così com'è. Procediamo".
+> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: versione per computer e finestra con le novità nella 0.20.0 (24/12), approvate e pubblicate all'indirizzo di oggi; pagine per Google caricate su Cloudflare (6.3), il dominio passa da Aruba a Cloudflare; prima parte del pannello costruita (3.2), non ancora online; il resto è da costruire.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store, disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. Schermate delle schede e della finestra approvate il 24/12: "Sul telefono lascia così com'è. Procediamo".
 > Collegato a [PROGETTO.md](PROGETTO.md) (sezioni 5.8, 6, 7 e 9).
 > Schermate di esempio nella cartella del progetto: `app-prove/desktop-e-admin/` (`versione-0.20.0/` le schermate vere, `schede/` la bozza scelta, `desktop/` le proposte, `pannello/`, `aggiornamenti/`).
 
@@ -52,9 +52,9 @@ Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il
 
 Resta fuori la modifica di parole chiave e pesi dell'algoritmo: un numero sbagliato sposta tante notizie, quindi si continua con le prove automatiche.
 
-**Come si entra.** Simone scrive la sua email e riceve un codice. Nessuna password e nessuna registrazione aperta. Ogni salvataggio viene controllato prima di essere scritto, così un errore non blocca l'app.
+**Come si entra.** Simone apre `admin.aprilialive.it`, scrive la sua email e riceve un codice. Nessuna password e nessuna registrazione aperta. Ogni salvataggio viene controllato prima di essere scritto, così un errore non blocca l'app.
 
-**Quando si vede una modifica.** Oggi un cambio aspetta il giro successivo: fino a 15 minuti di giorno e circa un'ora di notte. Il pannello farà partire subito un giro.
+**Quando si vede una modifica.** Oggi un cambio aspetta il giro successivo: fino a 15 minuti di giorno e circa un'ora di notte. Con il pannello il giro riparte entro pochi secondi dal salvataggio: la modifica si vede in pochi minuti.
 
 ### 3.1 Come si contano installazioni e utilizzo
 
@@ -63,13 +63,27 @@ Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
 - **Come funziona.** La prima volta che si apre in un giorno, l'app manda un segnale: tipo (APK, iPhone, Android da Chrome, computer, sito), versione, e se è la prima apertura in assoluto, della settimana o del mese. Il telefono sa da solo se è già stato contato, quindi **non serve un codice che identifichi la persona o il dispositivo**. Sul server si salvano solo totali.
 - **Installazioni da sempre**: prime aperture dell'app installata.
 - **Usate questo mese**: dispositivi che l'hanno aperta almeno una volta nel mese. **È il numero più affidabile.**
-- **Utilizzo**: totali di schede aperte, fasce orarie, articoli aperti per giornale. Per le ricerche senza risultato si salvano solo le parole cercate da più persone.
+- **Utilizzo**: totali di schede aperte, fasce orarie, articoli aperti per giornale. Le ricerche senza risultato si vedono nel pannello solo dalla terza volta; quelle fatte meno volte si cancellano dopo la settimana. Mai quelle con numeri.
 
 **Limiti.**
 - La disinstallazione non si può vedere: quel dispositivo smette solo di comparire.
 - Chi reinstalla o cancella i dati viene contato di nuovo; chi usa sito e app conta due volte.
 - Si conta da quando la funzione è attiva: il passato non si recupera. Per questo è nella prima parte.
 - Se un domani si aggiungesse un codice per dispositivo cambierebbero gli obblighi sulla privacy. Anche per il conteggio così com'è, il testo dell'informativa va controllato prima dell'uscita.
+
+### 3.2 La prima parte, come è costruita (24/12)
+
+Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sei pagine: Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo; chiaro e scuro seguono il computer, sul telefono il menù sta in alto.
+
+- **Accesso** (`server/accesso.mjs`): lo fa Cloudflare (codice via email); il pannello ricontrolla a ogni richiesta firma, scadenza ed email. Se manca un'impostazione non entra nessuno. Il piano gratuito [chiede una carta](https://developers.cloudflare.com/cloudflare-one/setup) senza addebiti: se Simone non vuole metterla, si cambia solo questo file.
+- **Salvataggi** (`server/modifiche.mjs`, `archivio.mjs`): il pannello manda un'operazione ("nascondi questa notizia"), il server la controlla e la scrive su GitHub. Ogni modifica resta nella storia, firmata "Pannello Aprilia Live", senza l'email di Simone.
+- **Notizie**: categoria, in evidenza, nascosta con tutte le fonti (anche quelle che arrivano dopo), separa, unisci, annulla. Le regole sono in `gruppiCorretti` (`raccoglitore/src/classifica.mjs`). Le correzioni si cancellano dopo 60 giorni.
+- **Modifiche rapide**: `raccogli.yml`, mentre aspetta il giro successivo, guarda ogni 20 secondi se `dati/config` è cambiato.
+- **Fonti**: un sito nuovo entra solo se il server trova davvero le sue notizie automatiche (RSS).
+- **Google**: titoli e descrizioni in `dati/config/pagine-google.json`, usati da `sito/genera.mjs`. Lo stato delle pagine su Google si guarda in Search Console, non nel pannello.
+- **Conteggi** (`app/js/conta.js`, `server/conta.mjs`, `totali.mjs`): programma separato e pubblico su `conta.aprilialive.it`, che può solo aggiungere numeri. **Spento** finché `INDIRIZZO_CONTEGGIO` in `app/js/config.js` è vuoto: si accende con l'informativa privacy. Chi ha chiesto al browser di non essere seguito non viene contato.
+
+**Per metterlo online**, dopo il passaggio del dominio: archivio D1 (`server/conteggi.sql`, numero nei due `wrangler*.jsonc`), accesso Cloudflare per `admin.aprilialive.it`, chiave GitHub limitata a questo progetto, segreti elencati in `admin/wrangler.jsonc`, pubblicazione automatica.
 
 ## 4. La versione desktop
 
@@ -192,6 +206,8 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 **Impostazioni dell'email (24/12).** Cloudflare aveva copiato le voci di Aruba con il "proxy" acceso (la posta non passa) e senza la firma DKIM `a1._domainkey`. Il file giusto, 37 voci tutte "DNS only", è `dominio/dns-email-aprilialive.txt` nella cartella del progetto. Restano fuori apposta `www`, `ftp`, `localhost`, `admin`, `_domainconnect` e l'indirizzo principale: quelli del sito li crea la pubblicazione. Nameserver di Cloudflare: `adaline.ns.cloudflare.com` e `jacob.ns.cloudflare.com`.
 
+**Stato alle 16 del 24/12:** nameserver giusti su Aruba, il registro .it indica ancora quelli di Aruba, sito già caricato su Cloudflare. La pubblicazione controlla il passaggio sul registro .it (1.1.1.1 è di Cloudflare e risponde "Cloudflare" anche prima) e poi prova da sola le pagine e i collegamenti della posta.
+
 **Quando il dominio funziona, in ordine:**
 1. In Cloudflare, regola che porta `www` all'indirizzo senza `www`.
 2. `INDIRIZZO_APP` in `app/js/config.js` e codice da inquadrare `app/icone/qr.svg` con il nuovo indirizzo.
@@ -258,7 +274,7 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | 3 | ✅ Versione desktop e finestra con le novità (0.20.0). ✅ Una pagina vera per ogni servizio, titoli e mappa del sito (6.3) | Claude |
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
 | 5 | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
-| 6 | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
+| 6 (costruita il 24/12, da mettere online: 3.2) | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
 | 7 | APK: chiave di firma, creazione automatica, aggiornamenti leggeri e completi, pagina `/scarica` (rifacendo la PR 36), prova su un telefono vero | Claude, chiave a Simone |
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
 | 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |

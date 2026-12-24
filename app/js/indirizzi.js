@@ -17,6 +17,12 @@ export const PAGINE = {
 };
 export const titoloCompleto = (titolo) => (titolo === NOME_SITO ? titolo : `${titolo} - Aprilia Live`);
 
+/** Il titolo di una pagina: quello scritto dal pannello (sito/genera.mjs lo mette nella pagina) o quello di qui sopra. */
+export function titoloPagina(vista) {
+  let scritti; try { scritti = JSON.parse(document.querySelector('meta[name="al-titoli"]').content); } catch { /* nessun titolo cambiato */ }
+  return titoloCompleto(scritti?.[vista] ?? PAGINE[vista].titolo);
+}
+
 /** Vero solo sul sito preparato da sito/genera.mjs, dove ogni pagina esiste davvero. */
 const pagineVere = () => !!globalThis.document?.querySelector('meta[name="al-pagine"]');
 

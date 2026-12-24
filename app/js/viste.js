@@ -1,4 +1,5 @@
 // Le schermate dell'app. Ogni funzione costruisce e restituisce i pezzi da mettere in pagina.
+import { contaNonTrovata } from './conta.js';
 import { h, icona, ICONE } from './dom.js';
 import { tempoFa, urlSicuro, fotoDaProvare, scegliStorie, limitaScheda, oraAggiornamento } from './logica.js';
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati } from './meteo.js';
@@ -163,6 +164,7 @@ export function vistaCerca(ctx) {
     const q = ctx.ricerca.trim();
     if (!q) { risultati.replaceChildren(h('p', { class: 'vuoto' }, 'Scrivi una parola: cerco nelle notizie degli ultimi 7 giorni.')); return; }
     const trovate = scegliStorie(ctx.dati.storie, { ricerca: q, nascondiAltriComuni: ctx.impostazioni.nascondiAltriComuni });
+    contaNonTrovata(trovate.length ? null : q);
     risultati.replaceChildren(...(trovate.length ? trovate.map((s) => cartaLista(s, null, ctx)) : [h('p', { class: 'vuoto' }, `Nessun risultato per “${q}”.`)]));
   };
   const campo = h('input', { type: 'search', id: 'ricerca', 'aria-label': 'Cerca nelle notizie', placeholder: 'Cerca nelle notizie', value: ctx.ricerca, autocomplete: 'off', enterkeyhint: 'search',

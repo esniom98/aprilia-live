@@ -1,0 +1,108 @@
+// Le modifiche che il pannello può fare, una per una. Ognuna controlla quello che riceve prima di scriverlo:
+// un valore sbagliato si ferma qui e non arriva all'app.
+export class Errore extends Error {}
+const serve = (condizione, frase) => { if (!condizione) throw new Errore(frase); };
+
+const CATEGORIE = ['cronaca', 'politica', 'sport', 'ambiente', 'eventi', 'viabilita', 'annunci'];
+export const PAGINE_GOOGLE = ['menu', 'home', 'farmacie', 'bus', 'rifiuti', 'oggi', 'numeri'];
+const GIORNI_CORREZIONE = 60; // poi la notizia non c'è più nemmeno in archivio
+const idNotizia = (x) => typeof x === 'string' && /^[0-9a-f]{12}$/.test(x);
+const testo = (x, massimo, nome) => {
+  serve(typeof x === 'string' && x.trim(), `Manca ${nome}`);
+  const t = x.replace(/\s+/g, ' ').trim();
+  serve(t.length <= massimo, `${nome[0].toUpperCase()}${nome.slice(1)}: al massimo ${massimo} caratteri`);
+  return t;
+};
+export function indirizzo(x, nome = 'indirizzo del sito') {
+  let u; try { u = new URL(/^https?:\/\//i.test(String(x).trim()) ? String(x).trim() : `https://${String(x).trim()}`); } catch { /* sotto */ }
+  serve(u && /^https?:$/.test(u.protocol) && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(u.hostname) && !u.username && !u.port, `Controlla l'${nome}`);
+  return u;
+}
+export const dominio = (x) => { try { return new URL(x).hostname.replace(/^www\./, ''); } catch { return ''; } };
+
+/** Cambia le correzioni di alcune notizie; una correzione vuota sparisce, quelle vecchie anche. */
+function correggi(file, ids, cambia, adesso) {
+  const dati = { ultimora: { manuale: null }, ...file, notizie: { ...file?.notizie } };
+  for (const id of ids) dati.notizie[id] = cambia(dati.notizie[id] ?? {}, id);
+  const limite = adesso - GIORNI_CORREZIONE * 864e5;
+  dati.notizie = Object.fromEntries(Object.entries(dati.notizie).filter(([, c]) => Object.keys(c).some((k) => k !== 'quando') && !(Date.parse(c.quando) < limite)));
+  return dati;
+}
+const pulita = (c, adesso) => ({ ...Object.fromEntries(Object.entries(c).filter(([, v]) => v !== null && v !== false && v !== undefined)), quando: new Date(adesso).toISOString() });
+const listaId = (x) => { serve(Array.isArray(x) && x.length > 0 && x.length <= 40 && x.every(idNotizia), 'Notizia non riconosciuta'); return [...new Set(x)]; };
+
+// Cerca l'indirizzo delle notizie automatiche (RSS) di un sito
+async function trovaFeed(sito, dato, fetchFn) {
+  const prove = [dato, ...['feed/', 'rss.xml', 'rss/', 'feed.xml'].map((x) => new URL(x, sito.href.endsWith('/') ? sito : `${sito.href}/`).href)].filter(Boolean);
+  for (const url of [...new Set(prove)]) {
+    try {
+      const r = await fetchFn(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; ApriliaLive)', accept: 'application/rss+xml, application/xml, text/xml, */*' }, signal: AbortSignal.timeout(8000) });
+      if (r.ok && /<(rss|feed|rdf:RDF)[\s>]/i.test((await r.text()).slice(0, 3000))) return url;
+    } catch { /* si prova il prossimo */ }
+  }
+  throw new Errore('Su questo sito non trovo le notizie automatiche (RSS). Se conosci l\'indirizzo scrivilo, altrimenti chiedi a Claude di controllare');
+}
+
+/** Per ogni operazione: { file, frase (che resta nella storia), modifica(dati) }. */
+export const OPERAZIONI = {
+  // Una notizia con tutte le sue fonti: la scelta vale per la storia intera e sta sul primo articolo
+  notizia({ ids, categoria, evidenza, nascondi }, { adesso }) {
+    const tutti = listaId(ids);
+    serve(categoria === null || CATEGORIE.includes(categoria), 'Categoria sconosciuta');
+    serve(typeof evidenza === 'boolean' && typeof nascondi === 'boolean', 'Scelta non valida');
+    return { file: 'correzioni', frase: nascondi ? 'notizia nascosta' : evidenza ? 'notizia in evidenza' : 'notizia corretta',
+      modifica: (f) => correggi(f, tutti, (c, id) => pulita({ ...c, categoria: id === tutti[0] ? categoria : null, evidenza: id === tutti[0] && evidenza, nascondiStoria: id === tutti[0] && nascondi, ...(!nascondi && { nascondi: null }) }, adesso), adesso) };
+  },
+  separa({ id }, { adesso }) {
+    const [uno] = listaId([id]);
+    return { file: 'correzioni', frase: 'articolo separato dalla storia',
+      // via anche le unioni a mano che portavano a questo articolo
+      modifica: (f) => correggi(f, [uno, ...Object.entries(f?.notizie ?? {}).filter(([, c]) => c.unitaA === uno).map(([k]) => k)], (c, k) => pulita({ ...c, unitaA: null, ...(k === uno && { separata: true }) }, adesso), adesso) };
+  },
+  unisci({ id, con }, { adesso }) {
+    const [uno, due] = listaId([id, con]);
+    serve(due, 'Scegli un\'altra notizia');
+    return { file: 'correzioni', frase: 'due notizie unite',
+      modifica: (f) => correggi(f, [uno, due], (c, k) => pulita({ ...c, separata: null, unitaA: k === uno ? due : c.unitaA === uno ? null : c.unitaA }, adesso), adesso) };
+  },
+  // Toglie 'separa' o 'unisci' da una storia: torna come la mette insieme il programma
+  annullaUnione({ ids }, { adesso }) {
+    const tutti = listaId(ids);
+    return { file: 'correzioni', frase: 'unione delle notizie com\'era',
+      modifica: (f) => correggi(f, tutti, (c) => pulita({ ...c, separata: null, unitaA: null }, adesso), adesso) };
+  },
+  sitoAttivo({ id, attivo }) {
+    serve(typeof attivo === 'boolean', 'Scelta non valida');
+    return { file: 'siti', frase: attivo ? 'fonte riaccesa' : 'fonte in pausa', modifica: (siti) => { trovaSito(siti, id); return siti.map((s) => (s.id === id ? { ...s, attivo } : s)); } };
+  },
+  sitoQuali({ id, quali }) {
+    const soloAprilia = qualiNotizie(quali);
+    return { file: 'siti', frase: 'cambiate le notizie prese da una fonte', modifica: (siti) => { trovaSito(siti, id); return siti.map((s) => (s.id === id ? { ...s, soloAprilia } : s)); } };
+  },
+  async sitoAggiungi({ nome, sito, feed, quali }, { fetchFn }) {
+    const comeSiChiama = testo(nome, 40, 'nome del sito'), u = indirizzo(sito), soloAprilia = qualiNotizie(quali);
+    const trovato = await trovaFeed(u, feed ? indirizzo(feed, 'indirizzo RSS').href : null, fetchFn);
+    const id = dominio(u.href).replace(/\.[a-z]+$/, '').replace(/[^a-z0-9]/g, '');
+    return { file: 'siti', frase: `aggiunta la fonte ${dominio(u.href)}`, modifica: (siti) => {
+      serve(!siti.some((s) => s.id === id || (dominio(s.sito) === dominio(u.href) && s.feed === trovato)), 'Questo sito c\'è già');
+      return [...siti, { id, nome: comeSiChiama, sito: u.href.replace(/\/$/, ''), feed: trovato, soloAprilia, attivo: true, ambito: 'provincia' }];
+    } };
+  },
+  sitoScarta({ dominio: d }) {
+    serve(typeof d === 'string' && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d), 'Sito non riconosciuto');
+    return { file: 'siti-ignorati', frase: `scartato il sito ${d}`, modifica: (f) => ({ ...f, domini: [...new Set([...(f?.domini ?? []), d])] }) };
+  },
+  // Titolo e descrizione per Google; vuoti = si torna a quelli dell'app
+  google({ pagina, titolo, descrizione }) {
+    serve(PAGINE_GOOGLE.includes(pagina), 'Pagina sconosciuta');
+    const voce = titolo || descrizione ? { titolo: testo(titolo, 70, 'il titolo'), descrizione: testo(descrizione, 200, 'la descrizione') } : null;
+    return { file: 'pagine-google', frase: 'titolo e descrizione per Google', modifica: (f) => {
+      const { [pagina]: _, ...altre } = f?.pagine ?? {};
+      return { _aiuto: AIUTO_GOOGLE, ...f, pagine: { ...altre, ...(voce && { [pagina]: voce }) } };
+    } };
+  }
+};
+const AIUTO_GOOGLE = 'Titoli e descrizioni per Google scritti dal pannello admin. Le pagine che non ci sono usano quelli di app/js/indirizzi.js.';
+const QUALI = { tutte: false, aprilia: true, nazionale: 'nazionale' };
+function qualiNotizie(x) { serve(typeof x === 'string' && Object.hasOwn(QUALI, x), 'Scegli quali notizie prendere'); return QUALI[x]; }
+function trovaSito(siti, id) { serve(siti.some((s) => s.id === id), 'Fonte non trovata'); }
