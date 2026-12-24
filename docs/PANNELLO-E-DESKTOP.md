@@ -1,6 +1,6 @@
 # Pannello admin, versione desktop, hosting, dominio e APK
 
-> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: versione per computer e finestra con le novità costruite nella 0.20.0 (24/12), da pubblicare con il sì di Simone; il resto è da costruire.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store, disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. Schermate delle schede e della finestra approvate il 24/12: "Sul telefono lascia così com'è. Procediamo".
+> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: versione per computer e finestra con le novità nella 0.20.0 (24/12), approvate e pubblicate all'indirizzo di oggi; il resto è da costruire.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store, disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. Schermate delle schede e della finestra approvate il 24/12: "Sul telefono lascia così com'è. Procediamo".
 > Collegato a [PROGETTO.md](PROGETTO.md) (sezioni 5.8, 6, 7 e 9).
 > Schermate di esempio nella cartella del progetto: `app-prove/desktop-e-admin/` (`versione-0.20.0/` le schermate vere, `schede/` la bozza scelta, `desktop/` le proposte, `pannello/`, `aggiornamenti/`).
 
@@ -149,9 +149,9 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 - **Prima cosa: controllare che sia libero**, scrivendolo nella ricerca di chi vende domini. Da qui non è stato possibile verificarlo.
 - **Dove**: Cloudflare [non vende i domini .it](https://www.cloudflare.com/tld-policies), quindi si compra altrove e si collega a Cloudflare. Consigliato **Aruba**: azienda italiana, rinnovo di [11,99 € più IVA a luglio 2026](https://www.danielechiuri.it/aruba-dominio-it-prezzo-rinnovo-2026/), circa 14,63 € l'anno.
-- **Cosa comprare**: solo il dominio, intestato a Simone. Niente hosting, email o altre aggiunte nel carrello.
+- **Cosa comprare**: dominio ed email su Aruba (scelta di Simone, 24/12), intestati a lui. Niente hosting o altre aggiunte.
 - **Dopo l'acquisto**: aprire un conto Cloudflare gratuito e cambiare i "nameserver" su Aruba, con la guida di Claude.
-- **Email**: `info@aprilialive.it` inoltrata gratis alla propria casella ([Cloudflare Email Routing](https://www.cloudflare.com/developer-platform/email-routing/)).
+- **Email**: `info@aprilialive.it` su Aruba. **Prima di cambiare i nameserver** si copiano su Cloudflare tutti i record dell'email di Aruba (MX, SPF, DKIM e gli altri), poi si prova a inviare e ricevere. Non si attiva l'inoltro email di Cloudflare, che prenderebbe il posto di Aruba.
 - **Attenzione al nome**: "Aprilia" è anche il marchio delle moto. Usarlo per la città è un uso descrittivo, ma niente loghi o riferimenti alle moto. È una valutazione, non un parere legale.
 
 ### 6.2 Farsi trovare su Google
@@ -254,5 +254,6 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | Voce | Costo |
 |---|---|
 | Dominio | circa 9-15 € l'anno, IVA compresa |
-| Hosting, pannello, email inoltrata | 0 € |
+| Email su Aruba | da leggere nel carrello, guardando il rinnovo |
+| Hosting e pannello | 0 € |
 | Verifica sviluppatore Google (facoltativa) | 25 dollari, una volta sola |
