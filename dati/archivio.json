@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "95d1d0907891",
+   "titolo": "La Vigilia ad Aprilia tra aperitivi itineranti, brindisi e vecchi amici",
+   "sottotitolo": "Ad Aprilia il Natale non inizia a mezzanotte, ma molto prima: inizia la mattina del 24...",
+   "link": "https://www.aprilianews.it/attualita/la-vigilia-ad-aprilia-tra-aperitivi-itineranti-brindisi-e-vecchi-amici/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/articolo-vigilia-natale2-aprilianews-2026-749x500.jpg",
+   "data": "2026-12-24T15:11:00.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"natale\" nel sottotitolo (1 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/articolo-vigilia-natale2-aprilianews-2026-749x500.jpg"
+  },
+  {
    "id": "a3a7ebaec6c1",
    "titolo": "SIPOD APS chiude un 2026 di grande impegno",
    "sottotitolo": "«Grazie a chi ha fatto squadra per la...",
@@ -16,7 +34,8 @@
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"squadra\" nel sottotitolo (1 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screneeng-Media-E-Morante-may-2026-2-750x422.jpeg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screneeng-Media-E-Morante-may-2026-2-750x422.jpeg",
+   "immagineVerificata": true
   },
   {
    "id": "c8ed5b872000",
@@ -34,7 +53,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"concert\" nel titolo, \"natale\" nel titolo, \"concert\" nel sottotitolo, \"musical\" nel sottotitolo, \"musica\" nel sottotitolo, \"natale\" nel sottotitolo (28 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Musicale1.jpeg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Musicale1.jpeg",
+   "immagineVerificata": true
   },
   {
    "id": "12d563d26155",
