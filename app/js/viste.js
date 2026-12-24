@@ -4,6 +4,7 @@ import { tempoFa, urlSicuro, fotoDaProvare, scegliStorie, limitaScheda, oraAggio
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati } from './meteo.js';
 import { VERSIONE_APP } from './config.js';
 import { riscaricaApp } from './aggiornamento.js';
+import { storiaVersioni } from './novita.js';
 import { STILI, trovaStile } from './stili.js';
 import { sceltaBarra } from './viste-barra.js';
 import { alternaScelta } from './barra.js';
@@ -30,7 +31,7 @@ function apriFoglio(s, ctx) {
   document.getElementById('app').append(foglio);
 }
 
-const meta = (s, ctx) => {
+export const meta = (s, ctx) => {
   const piu = s.altreFonti?.length ?? 0;
   const apri = (e) => { e.stopPropagation(); e.preventDefault(); apriFoglio(s, ctx); };
   return h('div', { class: 'meta' }, `${s.fonte} · ${tempoFa(s.data)}`, piu > 0 && [' · ',
@@ -54,13 +55,13 @@ const ICONE_CATEGORIA = {
   altro: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5'
 };
 // Notizia senza foto: un riquadro colorato con l'icona della categoria, al posto del buco
-function segnaposto(categoria, classe = '') {
+export function segnaposto(categoria, classe = '') {
   return h('div', { class: `segnaposto ${classe}`.trim(), 'data-cat': categoria, 'aria-hidden': 'true' }, icona(ICONE_CATEGORIA[categoria] ?? ICONE_CATEGORIA.altro));
 }
 
 // Foto della notizia: se non si carica (sito che la blocca, indirizzo rotto, rete) prova le foto degli altri
 // articoli dello stesso gruppo (altreFoto, una dopo l'altra) e solo alla fine mette il segnaposto.
-function immagine(s, classe, sostituisci) {
+export function immagine(s, classe, sostituisci) {
   const lista = fotoDaProvare(s).map(urlSicuro).filter(Boolean);
   if (!lista.length) return null;
   let i = 0;
@@ -68,7 +69,7 @@ function immagine(s, classe, sostituisci) {
     onerror: (e) => { if (++i < lista.length) e.target.src = lista[i]; else e.target.replaceWith(sostituisci()); } });
 }
 
-const nomeCat = (ctx, id) => ctx.dati.categorie.nomi[id] ?? id;
+export const nomeCat = (ctx, id) => ctx.dati.categorie.nomi[id] ?? id;
 // Etichetta della categoria. Nello stile "Colori" prende il colore della sua categoria (--cat-<categoria>, da stili.js).
 const etichettaCat = (s, ctx) => h('div', { class: 'etichetta-cat', style: `--cat: var(--cat-${String(s.categoria).replace(/[^a-z]/g, '')})` }, nomeCat(ctx, s.categoria));
 
@@ -82,7 +83,7 @@ function stella(s, ctx) {
 function condividiBtn(s, ctx) {
   return h('button', { type: 'button', class: 'condividi', 'aria-label': `Condividi: ${s.titolo}`, onclick: () => ctx.condividi(s) }, icona(ICONE.condividi));
 }
-const azioni = (s, ctx) => h('div', { class: 'azioni' }, condividiBtn(s, ctx), stella(s, ctx));
+export const azioni = (s, ctx) => h('div', { class: 'azioni' }, condividiBtn(s, ctx), stella(s, ctx));
 
 function cartaGrande(s, ctx) {
   const img = immagine(s, '', () => segnaposto(s.categoria, 'seg-grande'));
@@ -207,6 +208,9 @@ export function vistaImpostazioni(ctx) {
       h('button', { type: 'button', class: 'interruttore', 'data-fuoco': id, role: 'switch', 'aria-checked': String(!!imp[chiave]), 'aria-labelledby': id, onclick: () => ctx.cambiaImpostazioni({ [chiave]: !imp[chiave] }) }));
   };
   const voce = (titolo, valore, ...dentro) => h('details', { class: 'voce-altro' }, h('summary', {}, h('span', {}, titolo), valore && h('span', { class: 'valore' }, valore)), h('div', { class: 'dentro' }, ...dentro));
+  const storia = storiaVersioni();
+  const voceNovita = voce('Novità dell\'app', null, storia.spazio);
+  voceNovita.addEventListener('toggle', () => { if (voceNovita.open) storia.apri(); });
   return [
     h('h1', { class: 'titolo-vista' }, 'Impostazioni'),
     h('section', { class: 'gruppo' },
@@ -221,12 +225,12 @@ export function vistaImpostazioni(ctx) {
       interruttore('contrastoAlto', 'Contrasto alto', 'Colori più netti, testo più facile da leggere'),
       interruttore('tastiGrandi', 'Tasti più grandi', 'Più facili da toccare')
     ),
-    h('section', { class: 'gruppo' },
+    !ctx.largo && h('section', { class: 'gruppo' }, // su computer il menù è in alto
       h('h3', {}, 'Barra in basso'),
       h('p', { class: 'nota' }, 'Nel menù, scegli le tre sezioni che vuoi sempre a un tocco. Le altre le trovi in "Altro". Dentro ogni scheda, la barra ha i tasti di quella scheda.'),
       h('div', { class: 'pillole' }, sceltaBarra(ctx, alternaScelta))
     ),
-    h('section', { class: 'gruppo' },
+    !ctx.largo && h('section', { class: 'gruppo' },
       h('h3', {}, "All'apertura"),
       h('div', { class: 'blocco' }, h('span', { id: 'etichetta-apri' }, 'L\'app si apre su'),
         h('div', { class: 'segmenti larghi', role: 'group', 'aria-labelledby': 'etichetta-apri' },
@@ -250,6 +254,7 @@ export function vistaImpostazioni(ctx) {
         h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: (e) => riscaricaApp(e.currentTarget) }, "Riscarica l'app da capo"),
         h('p', { class: 'nota' }, 'Se qualcosa non va o l\'app sembra vecchia, tocca il pulsante: cancella le copie salvate e riscarica tutto. Preferenze e notizie salvate restano.')
       ),
+      voceNovita,
       voce('Informazioni', null,
         h('p', { class: 'nota' }, 'Aprilia Live raccoglie i titoli, i sottotitoli e le immagini di anteprima dei siti di notizie locali e ti porta sempre all\'articolo originale. Gli articoli appartengono ai rispettivi giornali.')
       )
@@ -269,7 +274,7 @@ function iconaSole(sale) {
 }
 
 // Le allerte della Protezione civile NON sono ancora automatiche: c'è un riquadro che manda ai canali ufficiali.
-const LINK_ALLERTE = [
+export const LINK_ALLERTE = [
   ['Regione Lazio', 'Protezione civile Regione Lazio', 'https://protezionecivile.regione.lazio.it/'],
   ['Italia', 'Allerte meteo nazionali', 'https://rischi.protezionecivile.gov.it/it/approfondimento/rischio-meteo-idro-lallertamento']
 ];
@@ -278,7 +283,7 @@ const senzaZero = (hhmm) => String(hhmm).replace(/^0/, '');
 
 // Finestra dal basso con i dettagli di un giorno (si apre toccando la riga in "Prossimi giorni").
 const dataLunga = (data) => new Date(`${data}T12:00:00Z`).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-function apriDettaglioGiorno(g, oggi, ctx) {
+export function apriDettaglioGiorno(g, oggi, ctx) {
   chiudiFoglio();
   const nome = nomeGiorno(g.data, oggi);
   const { testo, simbolo } = descrizioneMeteo(g.codice);

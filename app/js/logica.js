@@ -1,5 +1,8 @@
 // Logica senza grafica: facile da provare con `node --test`.
 
+/** L'indirizzo (#...) di ogni pagina. */
+export const INDIRIZZI = { menu: '', home: 'notizie', oggi: 'meteo', bus: 'trasporti', farmacie: 'farmacie', rifiuti: 'rifiuti', necrologi: 'necrologi', numeri: 'numeri', cerca: 'cerca', salvate: 'salvate', impostazioni: 'impostazioni', elezioni: 'elezioni' };
+
 /** Accetta solo indirizzi https (le notizie arrivano da siti esterni: mai fidarsi). */
 export function urlSicuro(url) {
   try {
@@ -15,6 +18,21 @@ export function urlSicuro(url) {
 // (campo altreFoto scritto dal raccoglitore). Senza doppioni e senza voci vuote.
 export function fotoDaProvare(storia) {
   return [...new Set([storia?.immagine, ...(storia?.altreFoto ?? [])].filter(Boolean))];
+}
+
+/**
+ * Un titolo scritto TUTTO IN MAIUSCOLO diventa normale. I nomi propri si riconoscono dagli altri testi della stessa notizia
+ * (sottotitolo e titoli degli altri siti), dove hanno la maiuscola in mezzo alla frase. Gli altri titoli restano come sono.
+ */
+export function titoloLeggibile(s) {
+  const titolo = s?.titolo ?? '';
+  const lettere = titolo.replace(/[^\p{L}]/gu, '');
+  if (lettere.length < 8 || lettere.replace(/[^\p{Lu}]/gu, '').length < lettere.length * 0.7) return titolo;
+  const nomi = new Map([['aprilia', 'Aprilia'], ['pontina', 'Pontina'], ['nettunense', 'Nettunense'], ['roma', 'Roma'], ['latina', 'Latina'], ['toscanini', 'Toscanini']]);
+  for (const testo of [s.sottotitolo, ...(s.altreFonti ?? []).map((x) => x.titolo)]) {
+    for (const [, prima, parola] of String(testo ?? '').matchAll(/([\p{Ll}\d,’'"“]\s?|\s[’'"“(])(\p{Lu}\p{Ll}+(?:\s\p{Lu}\p{Ll}+)*)/gu)) if (prima) for (const nome of parola.split(/\s/)) nomi.set(nome.toLowerCase(), nome);
+  }
+  return titolo.toLowerCase().replace(/\p{L}+/gu, (p, i, tutto) => nomi.get(p) ?? (i === 0 || /[.!?]\s*[“"«]?$/.test(tutto.slice(0, i)) ? p[0].toUpperCase() + p.slice(1) : p));
 }
 
 export function tempoFa(dataIso, adesso = Date.now()) {

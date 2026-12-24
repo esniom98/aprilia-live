@@ -1,8 +1,8 @@
 # Pannello admin, versione desktop, hosting, dominio e APK
 
-> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: niente è ancora costruito.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store. disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. **Da approvare: le schermate delle schede e la nuova finestra di aggiornamento.**
+> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: versione per computer e finestra con le novità costruite nella 0.20.0 (24/12), da pubblicare con il sì di Simone; il resto è da costruire.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store, disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. Schermate delle schede e della finestra approvate il 24/12: "Sul telefono lascia così com'è. Procediamo".
 > Collegato a [PROGETTO.md](PROGETTO.md) (sezioni 5.8, 6, 7 e 9).
-> Schermate di esempio nella cartella del progetto: `app-prove/desktop-e-admin/` (`schede/` la versione scelta, `desktop/` le proposte, `pannello/`, `aggiornamenti/`).
+> Schermate di esempio nella cartella del progetto: `app-prove/desktop-e-admin/` (`versione-0.20.0/` le schermate vere, `schede/` la bozza scelta, `desktop/` le proposte, `pannello/`, `aggiornamenti/`).
 
 ## 1. In breve
 
@@ -16,7 +16,7 @@
 
 | Cosa | Oggi |
 |---|---|
-| Sul computer | L'app si apre, ma come una colonna stretta al centro dello schermo |
+| Sul computer | Fino alla 0.19.2 una colonna stretta al centro; dalla 0.20.0 pagine fatte per il computer |
 | Pannello | Non esiste. Il raccoglitore però legge già `dati/config/correzioni.json`: categoria, notizia nascosta, in evidenza, ultim'ora manuale |
 | Hosting | GitHub Pages, gratuito, senza dominio proprio |
 | Raccoglitore | GitHub Actions, acceso quasi tutto il giorno (aspetta 13 minuti tra un giro e l'altro) |
@@ -90,9 +90,18 @@ Stesso codice dell'app: su schermi larghi cambia la disposizione. Ogni scheda ha
 
 La ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno con il tasto per chiamare (`desktop/9-ricerca-aperta-chiaro.png`).
 
-Le previsioni ora per ora chiedono una modifica al raccoglitore: oggi salva una fascia ogni due ore e senza vento (`raccoglitore/src/meteo.mjs`).
+### 4.1 Come è costruita (0.20.0)
 
-"Più cercati" e "Le più raccontate" sono da costruire: il primo aspetta il conteggio delle ricerche (sezione 3.1), fino ad allora l'elenco è scritto a mano.
+- **Quando compare**: da 1024 punti di larghezza in su. Sotto resta l'app del telefono, uguale a prima; `pc.js` si scarica solo sui computer.
+- **File**: `app/js/pc.js` (menù, fascia, piè di pagina, scelta della pagina), `pc-home.js` (Home, Notizie, Cerca), `pc-servizi.js` (Farmacie, Rifiuti, Meteo, Necrologi, Numeri), `pc-bus.js` (Trasporti), `pc-pezzi.js` (pezzi comuni), `css/pc.css`. Impostazioni e Salvate riusano le pagine del telefono.
+- **Ricerca unica** (`app/js/ricerca.js`): pagine, farmacie, numeri, oggetti da buttare, posti da raggiungere, annunci e notizie.
+- **Cosa butto?**: 223 oggetti dall'elenco ufficiale di Progetto Ambiente, in `dati/cosa-butto.json`. È una copia a mano: va ricontrollata ogni tanto.
+- **Meteo ora per ora**: il raccoglitore salva `oraPerOra` (24 ore con pioggia e vento). Il telefono continua a usare le fasce di due ore. Finché il file non ha ancora questo campo, il computer mostra le fasce di due ore.
+- **Indirizzi**: per ora `#farmacie`, `#rifiuti`... con il tasto Indietro del browser che funziona. Gli indirizzi veri per Google arrivano con il dominio (6.2).
+- **"App sul telefono"**: istruzioni e codice da inquadrare (`app/icone/qr.svg`), perché l'APK non c'è ancora. **Il codice va rifatto quando cambia l'indirizzo.**
+- **"Più cercati"** è scritto a mano fino al conteggio delle ricerche (3.1). **"Le più raccontate"** ordina per numero di giornali che ne parlano.
+- **Titoli tutti in maiuscolo**: sul computer diventano normali (`titoloLeggibile` in `logica.js`).
+- **Prove**: `app/test/ricerca.test.mjs`, `app/test/novita.test.mjs`, `raccoglitore/test/meteo.test.mjs`.
 
 **Scartata:** la 10, la 4 unita alla 8 (`desktop/confronto-9-10.png`).
 
@@ -221,7 +230,7 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 
 **Cosa decide Simone dal pannello**: titolo, messaggio, voci (aggiungere, togliere, riordinare, etichetta, simbolo), colore della testata, simbolo o foto, scritta del tasto, obbligatorio o no, avviso anche sul sito, a chi e quando. L'anteprima del telefono cambia mentre scrive. Le voci arrivano già scritte da Claude insieme alla versione.
 
-**Come si realizza.** `dati/versione.json` avrà anche `novita` (elenco di tipo, scheda, titolo e testo), `colore`, `simbolo` e `tasto`. Se mancano, la finestra resta quella di oggi, quindi le app già installate continuano a funzionare. La storia delle versioni sta in un file a parte.
+**Costruita nella 0.20.0** (`app/js/novita.js`, `aggiornamento.js`), tranne foto, avviso sul sito, scelta di chi la riceve e orario, che arrivano con il pannello. `dati/versione.json` può avere `novita` (elenco di `tipo`, `sezione`, `titolo`, `testo`), `colore`, `simbolo` e `tasto`; le istruzioni sono nel file. Senza `novita` compare la finestra semplice di prima. La storia delle versioni sta in `dati/novita.json` e si legge in Impostazioni, alla voce "Novità dell'app". La finestra resta spenta finché `versione` non supera quella dell'app.
 
 **Limiti da tenere**: al massimo cinque voci e testi brevi, così il tasto si vede senza scorrere sui telefoni comuni; con testi grandi scorre solo l'elenco e il tasto resta fermo in basso.
 
@@ -229,9 +238,9 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 
 | # | Passo | Chi |
 |---|---|---|
-| 1 | Approvare le schermate delle schede e della finestra con le novità (disposizione già scelta: 9) | Simone |
+| 1 ✅ | Approvare le schermate delle schede e della finestra con le novità (disposizione già scelta: 9) | Simone |
 | 2 | Comprare `aprilialive.it` e aprire un conto Cloudflare gratuito | Simone, con guida |
-| 3 | Costruire la versione desktop e la finestra con le novità, con una pagina vera per ogni servizio, titoli e mappa del sito | Claude |
+| 3 | ✅ Versione desktop e finestra con le novità (0.20.0). Da fare con il dominio: una pagina vera per ogni servizio, titoli e mappa del sito | Claude |
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
 | 5 | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
 | 6 | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
@@ -239,8 +248,6 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
 | 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |
 | 10 | Decidere sulla verifica sviluppatore Google, poi uscita pubblica | Simone |
-
-Il passo 3 può partire subito dopo l'approvazione, senza aspettare il dominio.
 
 ## 9. Costo totale con la strada consigliata
 

@@ -128,3 +128,20 @@ export function dateDelTipo(dati, zona, oggi, tipo, quante = 8, entro = 120) {
   }
   return out;
 }
+
+// ---------- Cosa butto? (dati/cosa-butto.json, dall'Ecoglossario di Progetto Ambiente) ----------
+export const cosaButtoValido = (d) => Array.isArray(d?.voci) && d.voci.length > 0 && d.voci.every((v) => typeof v?.nome === 'string' && Array.isArray(v.dove) && v.dove.length > 0);
+const senzaSegni = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** Gli oggetti che contengono tutte le parole scritte: prima quelli che cominciano così. "bicchieri" trova anche "bicchiere". */
+export function cercaOggetto(dati, testo, quanti = 8) {
+  const parole = senzaSegni(testo).split(/[^a-z0-9]+/).filter((p) => p.length > 1 && !['di', 'del', 'della', 'il', 'la', 'da', 'per', 'un', 'una'].includes(p));
+  if (!cosaButtoValido(dati) || !parole.length) return [];
+  const radici = parole.map((p) => (p.length > 3 ? p.replace(/[aeio]$/, '') : p)); // singolare e plurale
+  const trovati = [];
+  for (const v of dati.voci) {
+    const nome = senzaSegni(v.nome), pezzi = nome.split(/[^a-z0-9]+/);
+    if (radici.every((r) => pezzi.some((x) => x.startsWith(r)))) trovati.push([nome.startsWith(radici[0]) ? 0 : 1, v]);
+  }
+  return trovati.sort((a, b) => a[0] - b[0]).slice(0, quanti).map(([, v]) => v);
+}

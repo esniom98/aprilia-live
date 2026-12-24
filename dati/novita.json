@@ -1,0 +1,102 @@
+{
+  "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri o computer. Al massimo cinque voci per versione.",
+  "versioni": [
+    {
+      "versione": "0.20.0",
+      "data": "2026-12-24",
+      "titolo": "Aprilia Live anche sul computer",
+      "voci": [
+        {
+          "tipo": "novita",
+          "sezione": "computer",
+          "titolo": "Pagine fatte per il computer",
+          "testo": "Notizie, farmacie, trasporti, rifiuti e meteo su tutto lo schermo."
+        },
+        {
+          "tipo": "novita",
+          "sezione": "rifiuti",
+          "titolo": "Cosa butto?",
+          "testo": "Sul computer scrivi un oggetto e vedi dove va."
+        },
+        {
+          "tipo": "novita",
+          "sezione": "meteo",
+          "titolo": "Meteo ora per ora",
+          "testo": "Sul computer le prossime 24 ore, con pioggia e vento."
+        },
+        {
+          "tipo": "novita",
+          "sezione": "notizie",
+          "titolo": "Novità dell'app",
+          "testo": "Qui trovi sempre cosa cambia a ogni versione."
+        }
+      ]
+    },
+    {
+      "versione": "0.19.2",
+      "data": "2026-12-24",
+      "voci": [
+        {
+          "tipo": "corretto",
+          "sezione": "rifiuti",
+          "titolo": "Scelta della zona",
+          "testo": "I nomi delle località non escono più dai riquadri."
+        },
+        {
+          "tipo": "corretto",
+          "sezione": "farmacie",
+          "titolo": "Orari a inizio anno",
+          "testo": "Le farmacie dicono se sono aperte anche dopo il primo gennaio."
+        }
+      ]
+    },
+    {
+      "versione": "0.19.1",
+      "data": "2026-12-23",
+      "voci": [
+        {
+          "tipo": "migliorato",
+          "sezione": "necrologi",
+          "titolo": "Più annunci",
+          "testo": "Ci sono anche quelli di Carosi Funeral Service."
+        }
+      ]
+    },
+    {
+      "versione": "0.19.0",
+      "data": "2026-12-23",
+      "voci": [
+        {
+          "tipo": "migliorato",
+          "sezione": "trasporti",
+          "titolo": "Trasporti con la mappa",
+          "testo": "Scegli da dove parti e tocca i posti più utili di Aprilia."
+        }
+      ]
+    },
+    {
+      "versione": "0.18.0",
+      "data": "2026-12-23",
+      "voci": [
+        {
+          "tipo": "migliorato",
+          "sezione": "trasporti",
+          "titolo": "Viaggi più chiari",
+          "testo": "L'ora accanto a ogni passo e una guida un passo alla volta."
+        }
+      ]
+    },
+    {
+      "versione": "0.17.0",
+      "data": "2026-12-23",
+      "voci": [
+        {
+          "tipo": "novita",
+          "sezione": "trasporti",
+          "titolo": "Autobus, Cotral e treni",
+          "testo": "Scrivi dove vuoi andare e vedi il primo che parte."
+        }
+      ]
+    }
+  ]
+}
