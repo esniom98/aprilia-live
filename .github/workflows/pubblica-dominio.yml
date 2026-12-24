@@ -51,3 +51,15 @@ jobs:
       - name: Pubblica su Cloudflare
         if: steps.pronto.outputs.si
         run: npx --yes wrangler@4 deploy --config sito/wrangler.jsonc
+      # Dopo ogni pubblicazione: il sito risponde, la pagina ha il suo titolo e la posta di Aruba è ancora collegata.
+      - name: Controlla il sito e l'email
+        if: steps.pronto.outputs.si
+        run: |
+          controlla() { curl -fsSL --retry 8 --retry-delay 15 --retry-all-errors --max-time 20 "https://aprilialive.it$1" | grep -q "$2" && echo "bene: $1" || { echo "::error::$1 non risponde come dovrebbe"; return 1; }; }
+          controlla / '<title>Aprilia Live - Tutto sulla città di Aprilia</title>'
+          controlla /farmacie '<title>Farmacia di turno oggi ad Aprilia'
+          controlla /js/main.js 'import'
+          controlla /sitemap.xml '/rifiuti/zona-1'
+          dig +short MX aprilialive.it @1.1.1.1 | grep -q 'mx.aprilialive.it' && echo "bene: posta" || { echo "::error::Manca il collegamento della posta (MX)"; exit 1; }
+          dig +short TXT a1._domainkey.aprilialive.it @1.1.1.1 | grep -q DKIM1 && echo "bene: firma della posta"
+          echo "www: $(curl -sIo /dev/null -w '%{http_code}' https://www.aprilialive.it/ || true), pagina che non esiste: $(curl -so /dev/null -w '%{http_code}' https://aprilialive.it/xyz || true), http: $(curl -sIo /dev/null -w '%{http_code}' http://aprilialive.it/ || true)"
