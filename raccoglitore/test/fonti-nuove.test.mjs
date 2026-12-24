@@ -34,9 +34,13 @@ test('Mondoreale: entra la notizia di Aprilia, resta fuori quella di Latina che 
 
 test('le fonti nuove sono in siti.json, attive e prima di Google Notizie', () => {
   const ids = siti.map((s) => s.id);
-  for (const id of ['mondoreale', 'latinanews', 'latinacorriere', 'laprovincialatina', 'ilclandestino', 'telegolfo']) {
+  for (const id of ['mondoreale', 'latinanews', 'latinacorriere', 'laprovincialatina', 'ilclandestino', 'telegolfo', 'lunanotizie', 'news24it', 'gazzettinodelgolfo']) {
     const s = siti.find((x) => x.id === id);
     assert.ok(s?.attivo && s.soloAprilia === true && s.ambito === 'provincia', id);
     assert.ok(ids.indexOf(id) < ids.indexOf('googlenews'), id);
   }
+});
+
+test('Google Notizie serve solo a scoprire nuovi siti: spenta come fonte (scelta di Simone, 24/12)', () => {
+  assert.equal(siti.find((s) => s.id === 'googlenews').attivo, false);
 });

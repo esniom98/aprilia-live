@@ -210,6 +210,33 @@
     "ambito": "provincia"
   },
   {
+    "id": "lunanotizie",
+    "nome": "Luna Notizie",
+    "sito": "https://www.radioluna.it/news/",
+    "feed": "https://www.radioluna.it/news/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
+    "id": "news24it",
+    "nome": "news-24.it",
+    "sito": "https://www.news-24.it",
+    "feed": "https://www.news-24.it/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
+    "id": "gazzettinodelgolfo",
+    "nome": "Gazzettino del Golfo",
+    "sito": "https://www.gazzettinodelgolfo.it",
+    "feed": "https://www.gazzettinodelgolfo.it/feed/",
+    "soloAprilia": true,
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
     "id": "googlenews",
     "nome": "Google Notizie",
     "sito": "https://news.google.com",
