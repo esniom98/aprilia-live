@@ -280,7 +280,7 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | 2 (dominio ed email comprati il 24/12) | Comprare `aprilialive.it` e aprire un conto Cloudflare gratuito | Simone, con guida |
 | 3 | ✅ Versione desktop e finestra con le novità (0.20.0). ✅ Una pagina vera per ogni servizio, titoli e mappa del sito (6.3) | Claude |
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
-| 5 (pagine pronte il 24/12, 0.21.0, da approvare: serve la casella email) | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
+| 5 (pagine approvate il 24/12, 0.21.0) | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
 | 6 (online dal 24/12: 3.2) | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
 | 7 | APK: chiave di firma, creazione automatica, aggiornamenti leggeri e completi, pagina `/scarica` (rifacendo la PR 36), prova su un telefono vero | Claude, chiave a Simone |
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
