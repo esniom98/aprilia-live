@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "12d563d26155",
+   "titolo": "Meteo Aprilia, 25 dicembre 2026: Natale tra nuvole e schiarite",
+   "sottotitolo": "Ad Aprilia il 25 dicembre 2026 le nuvole cambieranno nel corso della giornata: ecco temperature, venti e possibilità di pioggia.",
+   "link": "https://www.studio93.it/meteo-aprilia-25-dicembre-2026-natale-tra-nuvole-e-schiarite",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/3IvaHiegibp8uZm4b8ASlVxfcirgdr5miJbWLgu9.jpg",
+   "data": "2026-12-24T14:00:13.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "3fbf42cdcf0d",
    "titolo": "Aprilia, degrado e buche in via del Giglio: il Codacons presenta istanza d’intervento urgente al Comune",
    "sottotitolo": "Nel mirino dell’associazione dei consumatori c’è via del Giglio, arteria strategica per il collegamento con la frazione di Campoverde e per il tessuto agricolo e commerciale del…",
