@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "37e0e9e4a989",
+   "titolo": "Aprilia: Cade e batte la testa in via dei Lauri, ragazzo in ospedale",
+   "sottotitolo": "APRILIA – Cade in via dei Lauri e batte violentemente la testa. È accaduto ieri sera...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-cade-e-sbatte-la-testa-in-via-dei-lauri-ragazzo-in-ospedale/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261224_093828-scaled.jpg",
+   "data": "2026-12-24T08:52:22.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261224_093828-scaled.jpg"
+  },
+  {
    "id": "c401da1ca16d",
    "titolo": "Aprilia - Cambia la Commissione Straordinaria: Caporale designata a Rieti",
    "sottotitolo": "Sarà ora sempre il Consiglio dei Ministri a dover designare un sostituto. La formazione dovrà rimanere a tre, come prevede la Legge.",
@@ -17,6 +35,23 @@
    "categoria": "annunci",
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
+   "immagineVerificata": true
+  },
+  {
+   "id": "a18790ce4a11",
+   "titolo": "Investito sulla Pontina ad Aprilia: pedone grave al Goretti",
+   "sottotitolo": "Il tutto negli stessi istanti in cui la Polizia Stradale di Aprilia inseguiva un'auto rubata tra Castel Romano e Ardea",
+   "link": "https://www.latinacorriere.it/investito-sulla-pontina-ad-aprilia-pedone-grave-al-goretti/",
+   "immagine": "https://www.latinacorriere.it/uploads/wp/2018/04/scooter-ambulanza-2.jpg",
+   "data": "2026-12-24T08:45:10.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"investito\" nel titolo, \"rubat\" nel sottotitolo (12 punti)",
    "immagineVerificata": true
   },
   {
