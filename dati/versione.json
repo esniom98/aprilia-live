@@ -1,5 +1,5 @@
 {
-  "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android.",
+  "_aiuto": "Messaggio di aggiornamento. Se 'versione' è più alta di quella dell'app, compare la finestra. 'obbligatoria': true = non si può chiudere. 'apk' è il link al file per Android. Facoltativi: 'novita' (al massimo cinque voci con tipo, sezione, titolo e testo, come in novita.json: senza, compare la finestra semplice), 'colore' della testata (blu, verde, petrolio, viola, rosso), 'simbolo' (il nome di una sezione; senza, una stella), 'tasto' (la scritta del pulsante).",
   "versione": "0.1.42",
   "obbligatoria": false,
   "titolo": "Nuova versione disponibile",

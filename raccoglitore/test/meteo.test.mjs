@@ -45,6 +45,16 @@ test('le fasce orarie vanno di 2 ore in 2 ore', () => {
   for (let i = 1; i < ore.length; i++) assert.equal((ore[i] - ore[i - 1] + 24) % 24, 2);
 });
 
+test('ora per ora: 24 ore di fila con il vento, e le fasce del telefono restano uguali', () => {
+  const m = normalizzaMeteo({ ...risposta, hourly: { ...risposta.hourly, wind_speed_10m: risposta.hourly.time.map(() => 7.6) } }, ADESSO);
+  assert.equal(m.oraPerOra.length, 24);
+  m.oraPerOra.forEach((o, i) => i && assert.equal((Number(o.ora.slice(11, 13)) - Number(m.oraPerOra[i - 1].ora.slice(11, 13)) + 24) % 24, 1));
+  assert.ok(m.oraPerOra.every((o) => o.vento === 8));
+  assert.deepEqual(m.ore, normalizzaMeteo(risposta, ADESSO).ore);
+  assert.equal(normalizzaMeteo(risposta, ADESSO).oraPerOra[0].vento, null); // senza il vento restano le altre previsioni
+  assert.ok(indirizzoMeteo().includes('wind_speed_10m%2Cis_day'));
+});
+
 test('risposte incomplete: niente meteo a metà', () => {
   assert.equal(normalizzaMeteo(null), null);
   assert.equal(normalizzaMeteo({}), null);

@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.19.2';
+export const VERSIONE_APP = '0.20.0';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -37,6 +37,12 @@ export const URL_NUMERI = [
   './dati/numeri.json'
 ];
 
+// "Cosa butto?" (dati/cosa-butto.json, dall'Ecoglossario di Progetto Ambiente): lo usa solo la versione per computer.
+export const URL_COSA_BUTTO = [
+  'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/cosa-butto.json',
+  './dati/cosa-butto.json'
+];
+
 // Orari dei bus urbani (dati/bus.json, lo scrive il raccoglitore dal GTFS di Astral): prima GitHub, poi la copia pubblicata con l'app.
 const URL_RETE = (nome) => [`https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/${nome}.json`, `./dati/${nome}.json`];
 // Bus urbani, bus Cotral e treni: tre file, uno per fonte (app/js/bus.js li unisce)
@@ -66,6 +72,12 @@ export const URL_VERSIONE = [
   'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/versione.json'
 ];
 
+// Storia delle versioni ("Novità dell'app" nelle Impostazioni): la versione in uso è sempre la prima dell'elenco.
+export const URL_NOVITA = [
+  './dati/novita.json',
+  'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/novita.json'
+];
+
 // Indirizzo pubblico dell'app: va nei messaggi del tasto "Condividi" ("Letta su Aprilia LIVE" + questo link).
 // Se un giorno cambia il dominio (es. aprilialive.it), basta cambiarlo qui.
 export const INDIRIZZO_APP = 'https://esniom98.github.io/aprilia-live/';
@@ -74,4 +86,4 @@ export const INDIRIZZO_APP = 'https://esniom98.github.io/aprilia-live/';
 export const MINUTI_RICONTROLLO = 5;
 
 // File dell'app: servono per l'aggiornamento (si riscaricano tutti, saltando la memoria del telefono).
-export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'font/manrope.woff2', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/bus.js', 'js/viaggio.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/config.js'];
+export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'css/pc.css', 'font/manrope.woff2', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/novita.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/bus.js', 'js/viaggio.js', 'js/mappa.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/ricerca.js', 'js/pc.js', 'js/pc-pezzi.js', 'js/pc-home.js', 'js/pc-servizi.js', 'js/pc-bus.js', 'icone/qr.svg', 'js/config.js'];

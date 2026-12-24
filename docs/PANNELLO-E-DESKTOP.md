@@ -1,0 +1,259 @@
+# Pannello admin, versione desktop, hosting, dominio e APK
+
+> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: versione per computer e finestra con le novità nella 0.20.0 (24/12), approvate e pubblicate all'indirizzo di oggi; il resto è da costruire.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store, disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. Schermate delle schede e della finestra approvate il 24/12: "Sul telefono lascia così com'è. Procediamo".
+> Collegato a [PROGETTO.md](PROGETTO.md) (sezioni 5.8, 6, 7 e 9).
+> Schermate di esempio nella cartella del progetto: `app-prove/desktop-e-admin/` (`versione-0.20.0/` le schermate vere, `schede/` la bozza scelta, `desktop/` le proposte, `pannello/`, `aggiornamenti/`).
+
+## 1. In breve
+
+- **Un solo indirizzo per tutto**: `aprilialive.it`. Sul telefono si vede l'app, sul computer la versione desktop, su `/scarica` l'APK e su `admin.aprilialive.it` il pannello, che apre solo Simone.
+- **Titolo del sito**: "Aprilia Live - Tutto sulla città di Aprilia".
+- **Hosting: Cloudflare, piano gratuito.** Si paga solo il dominio, circa 9-15 euro l'anno IVA compresa.
+- **Prima il dominio, poi il resto**: l'indirizzo finisce su Google, dentro l'APK e nelle app installate.
+- **Niente Play Store**: l'APK si scarica dal sito.
+
+## 2. Com'è oggi
+
+| Cosa | Oggi |
+|---|---|
+| Sul computer | Fino alla 0.19.2 una colonna stretta al centro; dalla 0.20.0 pagine fatte per il computer |
+| Pannello | Non esiste. Il raccoglitore però legge già `dati/config/correzioni.json`: categoria, notizia nascosta, in evidenza, ultim'ora manuale |
+| Hosting | GitHub Pages, gratuito, senza dominio proprio |
+| Raccoglitore | GitHub Actions, acceso quasi tutto il giorno (aspetta 13 minuti tra un giro e l'altro) |
+| APK | Non esiste ancora. La pagina di download è nella PR 36, preparata per l'indirizzo di oggi |
+
+**Un rischio da togliere.** Le [regole di GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) dicono che un uso eccessivo delle macchine gratuite può portare a limitazioni. Il nostro raccoglitore ne tiene accesa una quasi sempre, per lo più ferma ad aspettare. Con questo piano si accende solo per il tempo del giro.
+
+## 3. Il pannello: cosa si gestisce
+
+Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il 24/12 su richiesta di Simone). I numeri di Installazioni, Utilizzo, Aggiornamenti, Segnalazioni e Google nelle schermate sono di esempio.
+
+| Sezione | Cosa fa Simone | Quando |
+|---|---|---|
+| **Riepilogo** | Numeri del giorno, cosa richiede attenzione, cosa scade o è in programma, stato dei servizi, "Vedi come cittadino" | Prima parte |
+| **Notizie** | Cambia categoria, mette in evidenza, nasconde, separa o unisce due notizie | Prima parte |
+| **Fonti** | Aggiunge, mette in pausa o toglie un sito; approva o scarta quelli trovati | Prima parte |
+| **Google** | Scrive titolo e descrizione di ogni pagina, vede l'anteprima e quali pagine sono su Google | Prima parte |
+| **Avvisi** | Scrive un avviso con fonte, inizio e scadenza automatica, usa modelli pronti (strada chiusa, scuole chiuse, allerta meteo), sceglie l'importanza | Seconda parte |
+| **Menù e aspetto** | Accende, spegne, riordina e rinomina le schede (anche Elezioni ed Eventi); messaggio di benvenuto con date; anteprima sul telefono | Seconda parte |
+| **Aggiornamenti app** | Scrive l'avviso con le novità voce per voce e l'anteprima accanto (sezione 7.3), lo prova sul suo telefono, lo pubblica subito o a un'ora scelta, vede quanti hanno aggiornato, torna indietro (sezione 7.2) | Seconda parte |
+| **Servizi** | Corregge numeri utili e farmacie (anche le ferie), carica il PDF dei turni e vede cosa cambia prima di confermare | Seconda parte |
+| **Storico e copie** | Vede chi ha cambiato cosa, torna indietro con un tocco, scarica una copia di tutto | Seconda parte |
+| **Eventi** | Calendario di feste, mercati e spettacoli: aggiunti a mano o proposti dalle notizie; spariscono da soli quando finiscono | Terza parte |
+| **Installazioni** | Su quanti dispositivi è l'app, di che tipo, quanti nuovi (sezione 3.1) | Prima parte |
+| **Utilizzo** | Persone al giorno, alla settimana e al mese, schede più aperte, orari, visite ai giornali, ricerche senza risultato (sezione 3.1) | Prima parte |
+| **Segnalazioni** | Legge gli errori e le idee dei cittadini, apre la scheda da correggere, risponde | Terza parte |
+| **Collaboratori** | Invita una persona, sceglie cosa può fare, approva quello che scrive prima che esca | Terza parte |
+| **Notifiche** | Manda un avviso importante ai telefoni con l'APK che lo permettono | Terza parte |
+
+**Cosa c'è già sotto.** Il raccoglitore legge già `correzioni.json` (categoria, nascosta, in evidenza, ultim'ora manuale); esistono già `siti.json`, `siti-ignorati.json`, `stato.json` e `versione.json`. Il resto è da costruire.
+
+**Privacy.** Statistiche, segnalazioni e notifiche partono solo insieme all'informativa privacy. Nelle segnalazioni l'email è facoltativa.
+
+Resta fuori la modifica di parole chiave e pesi dell'algoritmo: un numero sbagliato sposta tante notizie, quindi si continua con le prove automatiche.
+
+**Come si entra.** Simone scrive la sua email e riceve un codice. Nessuna password e nessuna registrazione aperta. Ogni salvataggio viene controllato prima di essere scritto, così un errore non blocca l'app.
+
+**Quando si vede una modifica.** Oggi un cambio aspetta il giro successivo: fino a 15 minuti di giorno e circa un'ora di notte. Il pannello farà partire subito un giro.
+
+### 3.1 Come si contano installazioni e utilizzo
+
+Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
+
+- **Come funziona.** La prima volta che si apre in un giorno, l'app manda un segnale: tipo (APK, iPhone, Android da Chrome, computer, sito), versione, e se è la prima apertura in assoluto, della settimana o del mese. Il telefono sa da solo se è già stato contato, quindi **non serve un codice che identifichi la persona o il dispositivo**. Sul server si salvano solo totali.
+- **Installazioni da sempre**: prime aperture dell'app installata.
+- **Usate questo mese**: dispositivi che l'hanno aperta almeno una volta nel mese. **È il numero più affidabile.**
+- **Utilizzo**: totali di schede aperte, fasce orarie, articoli aperti per giornale. Per le ricerche senza risultato si salvano solo le parole cercate da più persone.
+
+**Limiti.**
+- La disinstallazione non si può vedere: quel dispositivo smette solo di comparire.
+- Chi reinstalla o cancella i dati viene contato di nuovo; chi usa sito e app conta due volte.
+- Si conta da quando la funzione è attiva: il passato non si recupera. Per questo è nella prima parte.
+- Se un domani si aggiungesse un codice per dispositivo cambierebbero gli obblighi sulla privacy. Anche per il conteggio così com'è, il testo dell'informativa va controllato prima dell'uscita.
+
+## 4. La versione desktop
+
+**Scelta il 24/12: la proposta 9, "la 4 migliorata"**, con il meteo ben visibile. Schermate: `schede/tutte-chiaro.png` e `schede/tutte-scuro.png`, più una per scheda.
+
+Stesso codice dell'app: su schermi larghi cambia la disposizione. Ogni scheda ha in alto una fascia del suo colore (gli stessi dell'app), il menù, la temperatura e "Scarica l'app".
+
+| Scheda | Cosa si vede sul computer |
+|---|---|
+| **Home** | Ricerca al centro con i "più cercati"; fascia del meteo con adesso, prossime ore e tre giorni; cinque riquadri che danno già la risposta; notizie con le categorie |
+| **Notizie** | Notizia principale, griglia con foto, "Le più raccontate", scelta delle categorie |
+| **Farmacie** | Di turno adesso in grande, turni di domani, elenco di quelle aperte con telefono e mappa |
+| **Trasporti** | Parto da e vado a, passaggi numerati, percorso sulla mappa, alternative, partenze verso Roma, linee urbane |
+| **Rifiuti** | Zona, ritiro di oggi, prossimi giorni, calendario di quattro settimane a colori, "Cosa butto?", ecocentro ed eco sportello |
+| **Meteo** | Adesso, previsioni ora per ora per le prossime 24 ore (simbolo, gradi, descrizione, pioggia, vento: richiesta di Simone, 24/12), sette giorni, vento, umidità, raggi UV, aria, tramonto |
+| **Necrologi** | Prossimi funerali per giorno, annunci recenti, ricerca, contatto per i familiari. Fuori da Google |
+| **Numeri utili** | 112 in alto, poi Salute, Comune, Rifiuti e Guasti |
+
+La ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno con il tasto per chiamare (`desktop/9-ricerca-aperta-chiaro.png`).
+
+### 4.1 Come è costruita (0.20.0)
+
+- **Quando compare**: da 1024 punti di larghezza in su. Sotto resta l'app del telefono, uguale a prima; `pc.js` si scarica solo sui computer.
+- **File**: `app/js/pc.js` (menù, fascia, piè di pagina, scelta della pagina), `pc-home.js` (Home, Notizie, Cerca), `pc-servizi.js` (Farmacie, Rifiuti, Meteo, Necrologi, Numeri), `pc-bus.js` (Trasporti), `pc-pezzi.js` (pezzi comuni), `css/pc.css`. Impostazioni e Salvate riusano le pagine del telefono.
+- **Ricerca unica** (`app/js/ricerca.js`): pagine, farmacie, numeri, oggetti da buttare, posti da raggiungere, annunci e notizie.
+- **Cosa butto?**: 223 oggetti dall'elenco ufficiale di Progetto Ambiente, in `dati/cosa-butto.json`. È una copia a mano: va ricontrollata ogni tanto.
+- **Meteo ora per ora**: il raccoglitore salva `oraPerOra` (24 ore con pioggia e vento). Il telefono continua a usare le fasce di due ore. Finché il file non ha ancora questo campo, il computer mostra le fasce di due ore.
+- **Indirizzi**: per ora `#farmacie`, `#rifiuti`... con il tasto Indietro del browser che funziona. Gli indirizzi veri per Google arrivano con il dominio (6.2).
+- **"App sul telefono"**: istruzioni e codice da inquadrare (`app/icone/qr.svg`), perché l'APK non c'è ancora. **Il codice va rifatto quando cambia l'indirizzo.**
+- **"Più cercati"** è scritto a mano fino al conteggio delle ricerche (3.1). **"Le più raccontate"** ordina per numero di giornali che ne parlano.
+- **Titoli tutti in maiuscolo**: sul computer diventano normali (`titoloLeggibile` in `logica.js`).
+- **Prove**: `app/test/ricerca.test.mjs`, `app/test/novita.test.mjs`, `raccoglitore/test/meteo.test.mjs`.
+
+**Scartata:** la 10, la 4 unita alla 8 (`desktop/confronto-9-10.png`).
+
+### Primo giro: otto proposte
+
+Schermate in `desktop/`: `confronto.png` (1-3) e `confronto-4-8.png` (4-8), tutte scure e chiare. Gli elementi si possono mischiare.
+
+| Proposta | Pro | Contro |
+|---|---|---|
+| **1. Menù a sinistra** | Notizie e servizi insieme; stessa forma del pannello | Su portatili piccoli la colonna di destra va sotto |
+| **2. Come un giornale** | Notizie in grande, servizi in una fila | Necrologi e numeri utili solo nel menù |
+| **3. Riquadri colorati** | La più simile all'app | Meno notizie visibili |
+| **4. Cerca al centro** (scelta, poi migliorata) | Si capisce subito a cosa serve, anche per chi arriva da Google | Le notizie partono a metà pagina; serve una ricerca unica su tutto |
+| **5. Mappa della città** | Diversa da tutti i siti locali | La più lunga da fare: mancano le coordinate di farmacie e uffici |
+| **6. Colonne affiancate** | Tutto a colpo d'occhio, ognuno sceglie le colonne | Fitta; meno adatta a chi usa poco il computer |
+| **7. Foto a tutto schermo** | Molto d'effetto | Dipende dalla foto: molte sono piccole o sono locandine |
+| **8. Prima pagina** | La più comoda per leggere | Sembra un giornale più che un servizio per la città |
+
+## 5. Hosting: tre strade
+
+Prezzi letti il 24 dicembre 2026 su pagine di confronto e listini, da ricontrollare al momento dell'acquisto. IVA al 22% dove indicato.
+
+| | **A. Cloudflare gratuito** (scelto) | **B. Server proprio** (es. Hetzner CX23) | **C. Hosting italiano** (es. Aruba Linux) |
+|---|---|---|---|
+| Costo l'anno | 0 € più il dominio | circa 88 € IVA compresa, più il dominio | circa 40-73 € IVA compresa al rinnovo, dominio incluso |
+| Sito desktop e app | Sì | Sì | Sì |
+| Pannello | Sì, accesso con codice via email incluso | Sì, accesso da costruire | Sì, da scrivere in PHP |
+| Raccoglitore | Resta su GitHub, che Cloudflare avvia ogni 15 minuti | Gira sul server | Resta su GitHub |
+| Manutenzione | Nessuna | Aggiornamenti di sicurezza e copie, a carico nostro | Poca |
+| Punto debole | Limiti del piano gratuito, oggi larghi per noi | Se si blocca, qualcuno deve intervenire | Si paga senza avere più di A |
+
+**Scelta A il 24/12.** Fa tutto quello che serve e non ha un server da curare. Le pagine e i file del sito hanno [richieste gratuite e senza limite](https://developers.cloudflare.com/workers/platform/pricing/); le operazioni del pannello stanno nelle 100.000 al giorno incluse; l'accesso protetto è gratuito [fino a 50 persone](https://www.cloudflare.com/plans/sase-zero-trust/).
+
+**Quando passare a B.** Se arrivano gli account degli utenti, le notifiche a molti telefoni o se si vuole lasciare GitHub. Il dominio resta lo stesso, quindi chi usa l'app non se ne accorge.
+
+**Codice privato.** Il piano già scelto (`docs/piano-codice-privato.md` nella cartella del progetto) resta valido e si fa nello stesso passaggio. Con la strada A il sito non è più su GitHub Pages: il repository pubblico serve solo al raccoglitore e ai dati.
+
+**Da provare prima di spostare tutto:** pubblicazione dei dati ogni 15 minuti su Cloudflare e app già installate che continuano a ricevere le notizie dal vecchio indirizzo.
+
+Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al mese più IVA, indirizzo IPv4 compreso), [Aruba hosting](https://supporthost.com/it/rinnovo-aruba/) (32,99-59,99 € più IVA al rinnovo).
+
+## 6. Dominio e Google
+
+### 6.1 Comprare aprilialive.it
+
+- **Prima cosa: controllare che sia libero**, scrivendolo nella ricerca di chi vende domini. Da qui non è stato possibile verificarlo.
+- **Dove**: Cloudflare [non vende i domini .it](https://www.cloudflare.com/tld-policies), quindi si compra altrove e si collega a Cloudflare. Consigliato **Aruba**: azienda italiana, rinnovo di [11,99 € più IVA a luglio 2026](https://www.danielechiuri.it/aruba-dominio-it-prezzo-rinnovo-2026/), circa 14,63 € l'anno.
+- **Cosa comprare**: dominio ed email su Aruba (scelta di Simone, 24/12), intestati a lui. Niente hosting o altre aggiunte.
+- **Dopo l'acquisto**: aprire un conto Cloudflare gratuito e cambiare i "nameserver" su Aruba, con la guida di Claude.
+- **Email**: `info@aprilialive.it` su Aruba. **Prima di cambiare i nameserver** si copiano su Cloudflare tutti i record dell'email di Aruba (MX, SPF, DKIM e gli altri), poi si prova a inviare e ricevere. Non si attiva l'inoltro email di Cloudflare, che prenderebbe il posto di Aruba.
+- **Attenzione al nome**: "Aprilia" è anche il marchio delle moto. Usarlo per la città è un uso descrittivo, ma niente loghi o riferimenti alle moto. È una valutazione, non un parere legale.
+
+### 6.2 Farsi trovare su Google
+
+**Il problema di oggi.** L'app è una pagina sola che si riempie con un programma: farmacie, rifiuti e trasporti non hanno un indirizzo proprio, quindi Google non può proporli. [Google consiglia](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) indirizzi veri, titoli diversi per ogni pagina e testo già pronto.
+
+**Cosa si fa**
+
+1. **Una pagina vera per ogni servizio**, con il testo già dentro, rifatta quando cambiano i dati:
+
+| Indirizzo | Titolo |
+|---|---|
+| `/` | Aprilia Live - Tutto sulla città di Aprilia |
+| `/farmacie` | Farmacia di turno oggi ad Aprilia - Aprilia Live |
+| `/rifiuti` e `/rifiuti/zona-1` ... `zona-6` | Calendario rifiuti Aprilia, zona 1 - Aprilia Live |
+| `/trasporti` | Autobus e treni ad Aprilia: orari - Aprilia Live |
+| `/meteo` | Meteo Aprilia oggi e domani - Aprilia Live |
+| `/numeri-utili` | Numeri utili di Aprilia - Aprilia Live |
+| `/notizie` e una per categoria | Notizie di Aprilia oggi - Aprilia Live |
+
+2. **Descrizione** per ogni pagina e immagine per quando si condivide il link.
+3. **Mappa del sito** (`sitemap.xml`), `robots.txt` e dati strutturati con nome e logo.
+4. **Google Search Console** e Bing Webmaster Tools: si registra il sito e si vede cosa funziona.
+5. **Un indirizzo solo**: quello vecchio su GitHub e `www` portano ad `aprilialive.it`, così Google non vede doppioni.
+6. **Velocità**: pagine leggere e foto della misura giusta.
+7. **Link da altri siti**: giornali, associazioni e Comune, chiedendolo.
+
+**Cosa non finisce su Google.** Il pannello, le ricerche interne e la pagina dei necrologi, per rispetto delle famiglie. Per le singole notizie non si creano pagine nostre: il testo è dei giornali e Google [penalizza chi ripubblica contenuti altrui](https://developers.google.com/search/docs/essentials/spam-policies) senza aggiungere niente.
+
+**Cosa aspettarsi.** Nessuno può garantire una posizione. La parola "Aprilia" da sola è dominata dalle moto; le ricerche utili sono "farmacia di turno Aprilia", "calendario rifiuti Aprilia zona 1", "autobus Aprilia". Un sito nuovo può impiegare settimane o mesi.
+
+## 7. APK Android e aggiornamenti
+
+### 7.1 L'APK
+
+- **Niente Play Store** (scelta di Simone, 24/12): si scarica da `aprilialive.it/scarica`.
+- L'app di oggi viene "impacchettata" con Capacitor e firmata da GitHub a ogni versione. Il file sta su `/scarica` e il link va in `versione.json`: la finestra di aggiornamento lo propone da sola.
+- L'APK contiene l'app, quindi si apre anche con rete debole. Dati e aggiornamenti leggeri arrivano da internet.
+- **Chiave di firma**: si crea una volta e si conserva in due posti. Se si perde, tutti devono disinstallare e reinstallare.
+- **Regola nuova di Google, che vale anche fuori dal Play Store.** Dal 2027 la verifica degli sviluppatori si estende [a tutto il mondo](https://android-developers.googleblog.com/2026/06/android-developer-verification.html), senza una data precisa per l'Italia. Senza verifica, chi installa deve attivare la modalità sviluppatore e aspettare un giorno. Il conto completo costa [25 dollari](https://developer.android.com/developer-verification/guides/faq?hl=en) e chiede un documento d'identità. Quello gratuito non basta: vale per pochi dispositivi (20 o 50, le due pagine di Google non coincidono).
+- **iPhone**: resta l'app web da aggiungere alla schermata Home.
+
+### 7.2 Come arrivano gli aggiornamenti
+
+Schema: `app-prove/desktop-e-admin/aggiornamenti/come-funzionano.png`.
+
+| Tipo | Quando | Cosa fa chi usa l'app |
+|---|---|---|
+| **Notizie e dati** | Ogni 15 minuti; comprende avvisi, orari e quello che si cambia nel pannello | Niente |
+| **Aggiornamento leggero** | Quasi sempre: grafica, schede nuove, correzioni. Android, iPhone e computer | Tocca "Aggiorna ora" e l'app si riapre nuova |
+| **Aggiornamento completo** | Poche volte, solo Android: funzioni che toccano il telefono, come le notifiche | Tocca "Scarica e installa", poi conferma quando lo chiede Android |
+
+Il sito si aggiorna da solo: chi lo apre vede già la versione nuova.
+
+**Dalla richiesta all'uscita**
+1. Simone chiede una modifica; Claude la costruisce e la prova.
+2. La versione nuova esce prima **solo sul telefono di Simone**.
+3. Nel pannello Simone corregge l'elenco delle novità (sezione 7.3), sceglie se è obbligatoria e quando, e tocca **Pubblica**.
+4. La finestra compare a tutti alla prima apertura. Il pannello mostra quanti hanno aggiornato.
+5. **Se qualcosa va storto**, "Torna a questa" ripubblica la versione di prima con un numero più alto, perché Android non permette di installare un numero più basso.
+
+**Prima volta con un aggiornamento completo**: Android chiede di permettere le installazioni da questa app. L'app lo spiega e porta all'interruttore. Preferenze e notizie salvate restano.
+
+**Come si realizza.** Gli aggiornamenti leggeri nell'APK usano [capacitor-updater](https://www.npmjs.com/package/%40capgo%2Fcapacitor-updater), gratuito e con codice aperto, con i file sul nostro sito. Se la versione nuova non parte, torna da sola a quella che funzionava. Da provare su un telefono vero prima dell'uscita.
+
+**Oggi** esiste già la finestra per l'app web (`app/js/aggiornamento.js`), comandata da `dati/versione.json`. Prova su un solo telefono, percentuali e ritorno indietro sono da costruire.
+
+### 7.3 La finestra con le novità
+
+Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, per il pannello, `pannello/08-aggiornamenti-app-*.png` e `pannello/08b-versioni-e-dispositivi-*.png`.
+
+**Cosa vede il cittadino**
+- **L'avviso**: testata colorata con versione e titolo, messaggio, elenco "Cosa è cambiato". Ogni voce ha il simbolo della scheda e un'etichetta: **Novità**, **Migliorato** o **Corretto**.
+- **Lo scaricamento**: percentuale e fasi. Se la connessione cade, resta la versione di prima.
+- **"Novità dell'app"**, dentro Altro: la storia di tutte le versioni, sempre leggibile.
+
+**Cosa decide Simone dal pannello**: titolo, messaggio, voci (aggiungere, togliere, riordinare, etichetta, simbolo), colore della testata, simbolo o foto, scritta del tasto, obbligatorio o no, avviso anche sul sito, a chi e quando. L'anteprima del telefono cambia mentre scrive. Le voci arrivano già scritte da Claude insieme alla versione.
+
+**Costruita nella 0.20.0** (`app/js/novita.js`, `aggiornamento.js`), tranne foto, avviso sul sito, scelta di chi la riceve e orario, che arrivano con il pannello. `dati/versione.json` può avere `novita` (elenco di `tipo`, `sezione`, `titolo`, `testo`), `colore`, `simbolo` e `tasto`; le istruzioni sono nel file. Senza `novita` compare la finestra semplice di prima. La storia delle versioni sta in `dati/novita.json` e si legge in Impostazioni, alla voce "Novità dell'app". La finestra resta spenta finché `versione` non supera quella dell'app.
+
+**Limiti da tenere**: al massimo cinque voci e testi brevi, così il tasto si vede senza scorrere sui telefoni comuni; con testi grandi scorre solo l'elenco e il tasto resta fermo in basso.
+
+## 8. Passi, in ordine
+
+| # | Passo | Chi |
+|---|---|---|
+| 1 ✅ | Approvare le schermate delle schede e della finestra con le novità (disposizione già scelta: 9) | Simone |
+| 2 | Comprare `aprilialive.it` e aprire un conto Cloudflare gratuito | Simone, con guida |
+| 3 | ✅ Versione desktop e finestra con le novità (0.20.0). Da fare con il dominio: una pagina vera per ogni servizio, titoli e mappa del sito | Claude |
+| 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
+| 5 | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
+| 6 | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
+| 7 | APK: chiave di firma, creazione automatica, aggiornamenti leggeri e completi, pagina `/scarica` (rifacendo la PR 36), prova su un telefono vero | Claude, chiave a Simone |
+| 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
+| 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |
+| 10 | Decidere sulla verifica sviluppatore Google, poi uscita pubblica | Simone |
+
+## 9. Costo totale con la strada consigliata
+
+| Voce | Costo |
+|---|---|
+| Dominio | circa 9-15 € l'anno, IVA compresa |
+| Email su Aruba | da leggere nel carrello, guardando il rinnovo |
+| Hosting e pannello | 0 € |
+| Verifica sviluppatore Google (facoltativa) | 25 dollari, una volta sola |

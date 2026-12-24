@@ -176,6 +176,23 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .barra-avanzamento { height: 8px; border-radius: 4px; background: var(--sfondo); overflow: hidden; }
 .barra-avanzamento > div { height: 100%; background: var(--accento); }
 
+/* finestra di aggiornamento con le novità, e storia delle versioni nelle Impostazioni */
+.nov-finestra { padding: 0; gap: 0; overflow: hidden; max-height: calc(100dvh - 44px); }
+.nov-testata { --a: #2E6FD0; --b: #7A4FDC; position: relative; flex: none; overflow: hidden; padding: 20px 104px 18px 22px; background: linear-gradient(125deg, var(--a), var(--b)); color: #FFFFFF; font-size: calc(14px * var(--scala-testo)); font-weight: 700; }
+.nov-testata[data-colore="verde"] { --a: #10854F; --b: #0A5E3D; } .nov-testata[data-colore="petrolio"] { --a: #0B7F86; --b: #09566B; } .nov-testata[data-colore="viola"] { --a: #7A4FDC; --b: #4F2D9E; } .nov-testata[data-colore="rosso"] { --a: #C7432E; --b: #94281D; }
+.nov-segno { position: absolute; right: -14px; top: -4px; opacity: .3; } .nov-segno svg { display: block; width: 112px; height: 112px; stroke-width: 1.6; }
+.nov-corpo { display: flex; flex-direction: column; gap: 12px; padding: 16px 22px; } .nov-corpo.scorre { min-height: 0; overflow-y: auto; } .nov-corpo h3 { margin: 0; font-size: calc(14px * var(--scala-testo)); color: var(--secondario); }
+.nov-fondo { flex: none; gap: 8px; padding-top: 6px; } .nov-fondo .nota { text-align: center; }
+.nov-voci, .nov-passi { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.nov-voci li { display: flex; gap: 12px; } .nov-voci li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.3; font-size: calc(15.5px * var(--scala-testo)); overflow-wrap: anywhere; } .nov-testo { font-size: calc(14px * var(--scala-testo)); color: var(--secondario); }
+.nov-simbolo { --a: #2E6FD0; --b: #2757A4; flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(145deg, var(--a), var(--b)); color: #FFFFFF; } .nov-simbolo svg { width: 23px; height: 23px; }
+.nov-simbolo[data-sezione="farmacie"] { --a: #10854F; --b: #0A5E3D; } .nov-simbolo[data-sezione="trasporti"] { --a: #0B7F86; --b: #09566B; } .nov-simbolo[data-sezione="rifiuti"] { --a: #7A4FDC; --b: #4F2D9E; } .nov-simbolo[data-sezione="numeri"] { --a: #C7432E; --b: #94281D; } .nov-simbolo[data-sezione="necrologi"] { --a: #5E6B8C; --b: #3F4964; }
+.nov-tipo { padding: 1px 8px; border-radius: 7px; background: #C6F432; color: #0B1220; font-size: calc(12px * var(--scala-testo)); font-weight: 700; } .nov-tipo.migliorato { background: #8DB9FF; } .nov-tipo.corretto { background: #FFC76B; }
+.nov-scarico { display: flex; justify-content: space-between; gap: 12px; }
+.nov-passi li { display: flex; align-items: center; gap: 12px; color: var(--secondario); } .nov-passi svg { width: 22px; height: 22px; } .nov-passi :is(.fatto, .ora) { color: var(--testo); font-weight: 600; }
+.nov-storia { display: flex; flex-direction: column; gap: 16px; } .nov-storia section { display: flex; flex-direction: column; gap: 10px; } .nov-storia section + section { padding-top: 16px; border-top: 1px solid var(--linea); }
+.nov-versione { display: flex; justify-content: space-between; gap: 12px; } .nov-versione span { color: var(--secondario); } .nov-versione .nov-in-uso { color: var(--etichetta); font-weight: 700; }
+
 .banner { flex: none; display: flex; flex-direction: column; gap: 10px; background: var(--scheda); border: 2px solid var(--accento); border-radius: var(--raggio); padding: 12px 14px; }
 .banner-testo { display: flex; flex-direction: column; gap: 2px; font-size: calc(14px * var(--scala-testo)); }
 .banner-testo span { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); }

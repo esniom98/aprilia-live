@@ -1,10 +1,10 @@
 // Avvio dell'app: carica le notizie, disegna le schermate, gestisce stile e tema, salvate e aggiornamenti.
 import { h } from './dom.js';
-import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
+import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_COSA_BUTTO, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheNecrologi, cacheNumeri, cacheReti, cacheElezioni, cacheElNotizie } from './memoria.js';
 import { meteoValido } from './meteo.js';
-import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
+import { INDIRIZZI, ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
 import { attivaScorrimento } from './scorri.js';
@@ -22,7 +22,7 @@ import { busValidi, unisciReti } from './bus.js';
 import { chiudiMappa } from './mappa.js';
 import { vistaElezioni } from './viste-elezioni.js';
 import { elezioniValide } from './elezioni.js';
-import { rifiutiValidi, oggiIso } from './rifiuti.js';
+import { rifiutiValidi, cosaButtoValido, oggiIso } from './rifiuti.js';
 import { farmacieValide } from './farmacie.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { chiudiBanner } from './installa.js';
@@ -31,6 +31,11 @@ import { condividi } from './condividi.js';
 
 const $ = (id) => document.getElementById(id);
 const contenuto = $('contenuto');
+
+// Schermo largo (computer): si usano le pagine di pc.js, scaricate solo in quel caso. Sul telefono non cambia niente.
+const schermoLargo = matchMedia('(min-width: 1024px)');
+const largo = schermoLargo.matches;
+let pc = null, senzaPc = !largo; // senzaPc: le pagine larghe non servono o non si sono caricate
 
 const ctx = {
   dati: { storie: [], categorie: { ordine: [], nomi: {} }, ultimora: null, aggiornato: null },
@@ -49,6 +54,8 @@ const ctx = {
   scegliZonaRifiuti: false,
   farmacie: null,
   farmacieErrore: false,
+  largo, // true su computer
+  cosaButto: null, // solo su computer
   vista: 'menu', // si apre sul menù (o sulle notizie, se l'utente lo sceglie nelle Impostazioni)
   categoria: 'top',
   ricerca: '',
@@ -184,6 +191,7 @@ function anteprimaCategoria(categoria) {
 }
 
 function disegna(pezzi) {
+  if (!pc && !senzaPc) return; // su computer si aspetta pc.js, sotto la schermata di avvio
   // la categoria aperta non ha più notizie (es. dopo un aggiornamento): si torna a Top PRIMA di disegnare la lista,
   // altrimenti si vedeva "Nessuna notizia per ora" con la scheda Top accesa
   if (ctx.vista === 'home' && !pezzi && !schedeAttuali().includes(ctx.categoria)) ctx.categoria = 'top';
@@ -196,7 +204,7 @@ function disegna(pezzi) {
   if (ctx.vista !== 'elezioni') Object.assign(ctx, { elStrumento: 'candidati', elCandidato: null, elSolo: null });
   if (ctx.vista !== 'numeri') ctx.numCerca = ''; // uscendo dalla pagina la ricerca dei numeri si azzera
   if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli
-  contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
+  contenuto.replaceChildren(...(pezzi ?? (pc ? pc.disegnaPc(ctx, vista) : vista(ctx))));
   $('app').dataset.vista = ctx.vista; // il menù ha il cielo dietro la testata (stile.css)
   contenuto.scrollTop = posizione; // si resta dove si era (cambiando schermata ci pensa vai() a tornare in cima)
   disegnaSchede();
@@ -210,6 +218,9 @@ function disegna(pezzi) {
   disegnaBarra(ctx); // la barra in basso: il tasto acceso dice dove si è
 }
 
+const NOMI_INDIRIZZO = { ...Object.fromEntries(Object.entries(INDIRIZZI).map(([vista, nome]) => [nome || 'menu', vista])), menu: 'menu' };
+const vistaDaIndirizzo = () => NOMI_INDIRIZZO[location.hash.slice(1)] ?? (location.hash.slice(1) || 'menu');
+
 function vai(vista) {
   chiudiMappa();
   chiudiFoglio();
@@ -222,6 +233,7 @@ function vai(vista) {
   if (vista === 'elezioni') caricaElezioni();
   if (vista !== 'cerca') ctx.ricerca = ''; // lasciando "Cerca" il testo e i risultati si svuotano
   ctx.vista = vista;
+  if (largo && vistaDaIndirizzo() !== vista) history.pushState(null, '', `#${INDIRIZZI[vista]}`); // l'indirizzo segue la pagina: Indietro del browser funziona
   disegna();
   contenuto.scrollTop = 0;
   if (vista === 'cerca') $('ricerca')?.focus();
@@ -230,7 +242,7 @@ function vai(vista) {
 function usaDati(dati) {
   if (!dati?.storie) return;
   ctx.dati = dati;
-  disegna();
+  if (!(largo && stoScrivendo())) disegna();
 }
 
 function mostraAvviso(testo, durataMs = 2200) {
@@ -279,7 +291,7 @@ async function caricaMeteo() {
     if (ctx.meteo && Date.parse(meteo.aggiornato) < Date.parse(ctx.meteo.aggiornato)) return; // copia di riserva più vecchia: si tiene la più nuova
     ctx.meteo = meteo;
     cacheMeteo.scrivi(meteo);
-    disegna();
+    if (!(largo && stoScrivendo())) disegna();
   } catch { /* senza rete resta l'ultimo meteo, finché non diventa troppo vecchio */ }
 }
 
@@ -319,6 +331,15 @@ async function caricaNumeri() {
     cacheNumeri.scrivi(dati);
     if (ctx.vista === 'numeri' && !stoScrivendo()) disegna();
   } catch { /* senza rete restano gli ultimi numeri visti */ }
+}
+
+// "Cosa butto?" (dati/cosa-butto.json): serve solo alla versione per computer, basta una volta.
+async function caricaCosaButto() {
+  if (!largo || ctx.cosaButto) return;
+  try {
+    const dati = await scaricaJson(URL_COSA_BUTTO);
+    if (cosaButtoValido(dati)) { ctx.cosaButto = dati; if (ctx.vista === 'rifiuti' && !stoScrivendo()) disegna(); }
+  } catch { /* senza il file il riquadro non compare */ }
 }
 
 // Orari di bus urbani, Cotral e treni: tre file, ognuno per conto suo. Un file non valido si ignora: restano gli ultimi orari visti, finché coprono il giorno.
@@ -383,7 +404,6 @@ matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applica
 document.addEventListener('al-installabile', () => { if (ctx.vista === 'impostazioni') disegna(); });
 
 // collegamenti diretti, es. #cerca, #rifiuti, #meteo; senza collegamento si apre il menù (o le notizie, se l'utente l'ha scelto)
-const NOMI_INDIRIZZO = { notizie: 'home', meteo: 'oggi', menu: 'menu' };
 const daIndirizzo = NOMI_INDIRIZZO[location.hash.slice(1)] ?? location.hash.slice(1);
 if (ctx.impostazioni.apriSu === 'notizie') ctx.vista = 'home';
 if (['menu', 'home', 'cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie', 'rifiuti', 'necrologi', 'numeri', 'bus', 'elezioni'].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'numeri') caricaNumeri(); if (daIndirizzo === 'necrologi') caricaNecrologi(); if (daIndirizzo === 'rifiuti') caricaRifiuti(); if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
@@ -414,7 +434,9 @@ ctx.turno = cacheTurno.leggi(); // la data si controlla quando si disegna: un tu
 disegna();
 // All'avvio si scaricano insieme meteo, rifiuti, farmacie e notizie: la schermata di avvio (con la rotellina se serve) resta
 // finché il menù è completo, poi sparisce. Se la rete è lenta si parte comunque dopo 1,5 secondi (3 la prima volta) con quello che c'è.
-Promise.allSettled([caricaMeteo(), caricaRifiuti(), caricaFarmacie(), caricaNecrologi(), caricaNumeri(), caricaBus(), caricaElezioni(), caricaNotizie()]).then(chiudiAvvio);
+// Su computer si aggiungono le pagine larghe: finché non arrivano resta la schermata di avvio.
+const preparaPc = !largo ? null : import('./pc.js').then((m) => { pc = m; document.documentElement.setAttribute('data-largo', ''); disegna(); }).catch(() => { senzaPc = true; disegna(); /* senza rete resta la versione del telefono */ });
+Promise.allSettled([preparaPc, caricaCosaButto(), caricaMeteo(), caricaRifiuti(), caricaFarmacie(), caricaNecrologi(), caricaNumeri(), caricaBus(), caricaElezioni(), caricaNotizie()]).then(chiudiAvvio);
 const copieComplete = !!(ctx.dati.storie.length && ctx.meteo && ctx.rifiuti && ctx.farmacie && ctx.necrologi);
 setTimeout(chiudiAvvio, copieComplete ? 1500 : 3000); // con le ultime copie sul telefono basta poco (si vede già un menù pieno); la prima volta fino a 3 secondi
 controllaAggiornamento($('aggiornamento'));
@@ -437,7 +459,10 @@ function chiudiSceltaZona() {
   ctx.scegliZonaRifiuti = false; disegna(); contenuto.scrollTop = 0;
   return true;
 }
-attivaIndietro({
+if (largo) {
+  // computer: i collegamenti hanno un indirizzo (#farmacie) e Avanti / Indietro sono quelli del browser
+  window.addEventListener('hashchange', () => { const v = vistaDaIndirizzo(); if (v !== ctx.vista && ['menu', ...SEZIONI, 'cerca', 'salvate', 'impostazioni'].includes(v)) vai(v); });
+} else attivaIndietro({
   chiudiSovrapposto: () => chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
   siTrovaInTop: () => ctx.vista === 'menu' && contenuto.scrollTop < 40, // dal menù Indietro esce dall'app; da ogni altra schermata torna al menù
   vaiInTop: () => { ctx.ricerca = ''; if (ctx.vista === 'home' && ctx.categoria !== 'top') { ctx.categoria = 'top'; vai('home'); $('schede').scrollLeft = 0; } else vai('menu'); },
@@ -445,11 +470,14 @@ attivaIndietro({
   avvisa: mostraAvviso
 });
 scivolaA = attivaScorrimento(contenuto, {
-  abilitato: () => ctx.vista === 'home' && $('aggiornamento').hidden && contenuto.style.transform === '',
+  abilitato: () => !largo && ctx.vista === 'home' && $('aggiornamento').hidden && contenuto.style.transform === '',
   vicina: (direzione) => { const c = categoriaVicina(schedeAttuali(), ctx.categoria, direzione); return c === ctx.categoria ? null : c; },
   anteprima: anteprimaCategoria,
   alCambio: mostraCategoria
 });
-attivaTira(contenuto, $('tira'), () => { caricaMeteo(); return caricaNotizie({ conAvviso: true }); });
+if (!largo) attivaTira(contenuto, $('tira'), () => { caricaMeteo(); return caricaNotizie({ conAvviso: true }); });
+
+// Se la finestra diventa larga o stretta si riparte con la versione giusta, sulla stessa pagina
+schermoLargo.addEventListener?.('change', () => { history.replaceState(null, '', `#${INDIRIZZI[ctx.vista]}`); location.reload(); });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});

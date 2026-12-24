@@ -13,7 +13,7 @@ export function indirizzoMeteo() {
     timezone: 'Europe/Rome',
     forecast_days: '7',
     current: 'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day',
-    hourly: 'temperature_2m,weather_code,precipitation_probability,is_day',
+    hourly: 'temperature_2m,weather_code,precipitation_probability,wind_speed_10m,is_day',
     daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max,sunrise,sunset'
   });
   return `https://api.open-meteo.com/v1/forecast?${p}`;
@@ -50,7 +50,7 @@ export function affinaConModelli(meteo, r) {
     return x;
   }).filter((x) => typeof x === 'number' && Number.isFinite(x));
   const tempi = new Map(r.hourly.time.map((t, i) => [t, i]));
-  for (const o of meteo.ore) {
+  for (const o of [...meteo.ore, ...(meteo.oraPerOra ?? [])]) {
     const v = per(r.hourly, 'temperature_2m', tempi.get(o.ora));
     if (v.length >= 2) o.temp = Math.round(mediana(v));
   }
@@ -92,9 +92,17 @@ export function normalizzaMeteo(r, adesso = new Date(), aria = null) {
 
   // prossime 12 fasce, ogni 2 ore (24 ore), a partire dall'ora piena successiva a quella attuale
   const ore = [];
+  // le stesse 24 ore, ma una per una e con il vento: le usa solo la pagina Meteo su computer (sul telefono restano le fasce di 2 ore)
+  const oraPerOra = [];
   const h = r.hourly;
   if (h && Array.isArray(h.time)) {
     const dopo = h.time.findIndex((t) => t > c.time);
+    for (let i = dopo; i >= 0 && i < h.time.length && oraPerOra.length < 24; i++) {
+      const t = intero(h.temperature_2m?.[i]);
+      const codice = numero(h.weather_code?.[i]);
+      if (t === null || codice === null) continue;
+      oraPerOra.push({ ora: h.time[i], temp: t, codice, giorno: h.is_day?.[i] !== 0, pioggia: intero(h.precipitation_probability?.[i]), vento: intero(h.wind_speed_10m?.[i]) });
+    }
     for (let i = dopo; i >= 0 && i < h.time.length && ore.length < 12; i += 2) {
       const t = intero(h.temperature_2m?.[i]);
       const codice = numero(h.weather_code?.[i]);
@@ -134,6 +142,7 @@ export function normalizzaMeteo(r, adesso = new Date(), aria = null) {
     oraLocale: c.time,
     adesso: { temp: gradi, percepita: intero(c.apparent_temperature), umidita: intero(c.relative_humidity_2m), vento: intero(c.wind_speed_10m), direzione: intero(c.wind_direction_10m), raffiche: intero(c.wind_gusts_10m), codice: c.weather_code, giorno: c.is_day !== 0 },
     ore,
+    oraPerOra,
     giorni,
     aria: normalizzaAria(aria),
     fonte: { nome: 'Open-Meteo.com', link: 'https://open-meteo.com/', licenza: 'CC BY 4.0' }

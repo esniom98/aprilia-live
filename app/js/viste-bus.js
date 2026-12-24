@@ -15,7 +15,7 @@ import { miniMappa } from './mappa.js';
 
 // Simbolo della sezione (un autobus visto davanti, a linee)
 export const AUTOBUS = 'M6 3h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 11h16M4 6.5h16M7.5 14.5h.01M16.5 14.5h.01M7 18v2.5M17 18v2.5';
-const SIMBOLI = {
+export const SIMBOLI = {
   salute: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
   medico: 'M6 3v5a4 4 0 0 0 8 0V3M10 12v3a5 5 0 0 0 9 3M19 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   treno: 'M7 3h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM5 10h14M9 13.5h.01M15 13.5h.01M8 21l2-4M16 21l-2-4',
@@ -41,9 +41,9 @@ const cambia = (ctx, parziale) => { Object.assign(ctx.busStato, parziale); ctx.r
 const vaiA = (ctx, parziale) => { cambia(ctx, { cerca: '', tuttiPosti: false, ...parziale }); inCima(); };
 
 const giornoLungo = (g) => new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${g}T12:00:00Z`));
-const giornoCorto = (g) => new Intl.DateTimeFormat('it-IT', { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${g}T12:00:00Z`));
-const quale = (g, oggi) => (g === oggi ? 'oggi' : g === piuGiorni(oggi, 1) ? 'domani' : giornoLungo(g));
-const durata = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
+export const giornoCorto = (g) => new Intl.DateTimeFormat('it-IT', { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${g}T12:00:00Z`));
+export const quale = (g, oggi) => (g === oggi ? 'oggi' : g === piuGiorni(oggi, 1) ? 'domani' : giornoLungo(g));
+export const durata = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
 const minuti = (m) => (m === 1 ? '1 minuto' : `${m} minuti`);
 
 /** Riquadro colorato con la sigla della linea (colore della linea, scritta bianca). */
@@ -66,7 +66,7 @@ const chiusura = (ctx, reti) => [h('p', { class: 'nota' }, 'Sono gli orari previ
 
 // Cercare un viaggio costa: lo stesso risultato vale per un minuto, finché non arrivano orari nuovi
 let conti = { bus: null, minuto: 0, fatti: new Map() };
-function unaVolta(ctx, quando, chiave, calcola) {
+export function unaVolta(ctx, quando, chiave, calcola) {
   const minuto = Math.floor(quando.getTime() / 60_000);
   if (conti.bus !== ctx.bus || conti.minuto !== minuto) conti = { bus: ctx.bus, minuto, fatti: new Map() };
   if (!conti.fatti.has(chiave)) conti.fatti.set(chiave, calcola());
@@ -74,7 +74,7 @@ function unaVolta(ctx, quando, chiave, calcola) {
 }
 
 /** Avvisi in alto: giorni di festa senza bus, scioperi e deviazioni presi dalle notizie. */
-function avvisi(ctx, quando) {
+export function avvisi(ctx, quando) {
   const fermi = giorniSenzaBus(ctx.bus, quando);
   const pezzi = avvisiBus(ctx.dati?.storie, quando).map((a) => h('button', { type: 'button', class: 'bus-notizia', onclick: () => ctx.apri({ link: a.link }) },
     h('span', {}, h('b', {}, a.titolo), h('small', {}, `Dalle notizie · ${tempoFa(a.data, quando.getTime())}`)), h('i', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗')));
@@ -91,12 +91,12 @@ function avvisi(ctx, quando) {
 // ---------- posti ----------
 
 /** Un posto da cui partire o in cui arrivare: { id, nome, punti }. "qui" = la posizione del telefono. null se non si conosce. */
-function luogo(ctx, o, id) {
+export function luogo(ctx, o, id) {
   if (id === 'qui') return ctx.busStato.posizione && { id, nome: 'Dove sono ora', punti: [ctx.busStato.posizione] };
   const m = metaDi(o, id);
   return m && { id, nome: m.nome, arrivi: m.arrivi, punti: m.punto ? [{ lat: m.punto[0], lon: m.punto[1], raggio: m.raggio }] : m.fermate.map((f) => fermata(o, f)).filter(Boolean) };
 }
-const chiaveLuogo = (l) => `${l.id}:${l.punti.map((p) => `${p.lat},${p.lon}`).join(';')}`;
+export const chiaveLuogo = (l) => `${l.id}:${l.punti.map((p) => `${p.lat},${p.lon}`).join(';')}`;
 
 /** Il campo dove si scrive un posto e, sotto, i posti da toccare: i più cercati ad Aprilia e fuori e, a richiesta, tutti gli altri. { campo, lista } */
 function sceltaPosto(ctx, o, { etichetta, invito, senza, scegli }) {
@@ -130,7 +130,7 @@ function sceltaPosto(ctx, o, { etichetta, invito, senza, scegli }) {
 // ---------- posizione ----------
 
 /** Chiede la posizione una volta e poi fa quello che serve; se non si può, S.gps spiega perché. */
-function trovaPosizione(ctx, poi) {
+export function trovaPosizione(ctx, poi) {
   const S = ctx.busStato;
   S.trovata = poi;
   if (S.gps === 'cerco') return; // la si sta già cercando: cambia solo cosa fare dopo
@@ -253,7 +253,7 @@ const primaDiScendere = (o, t) => t.prima && `La fermata prima è ${nomeChiaro(o
  * Le cose da fare, in ordine: [{ ora, titolo, nome (di fermata o posto, in evidenza), righe, consigli (solo nella guida), punto (sulla mappa), aPiedi }].
  * Valgono sia per l'elenco sia per la guida un passo alla volta.
  */
-function passiDa(o, a, v) {
+export function passiDa(o, a, v) {
   const passi = [];
   v.tratti.forEach((t, k) => {
     const prima = v.tratti[k - 1], treno = mezzo(t) === 'treno', posto = treno ? 'stazione' : 'fermata';
@@ -306,8 +306,8 @@ function mappaViaggio(o, da, a, v) {
   });
 }
 
-const chiaveCorsa = (v) => `${v.tratti[0].linea}-${v.tratti[0].parte}-${v.tratti.length}`;
-const mezzi = (v) => h('span', { class: 'bus-mezzi' }, ...v.tratti.flatMap((t, k) => [k > 0 && h('i', {}, 'poi'), sigla(t.linea, t.colore)]));
+export const chiaveCorsa = (v) => `${v.tratti[0].linea}-${v.tratti[0].parte}-${v.tratti.length}`;
+export const mezzi = (v) => h('span', { class: 'bus-mezzi' }, ...v.tratti.flatMap((t, k) => [k > 0 && h('i', {}, 'poi'), sigla(t.linea, t.colore)]));
 
 /** Per un comune con più arrivi (Roma Termini, Laurentina...): un riquadro per ognuno. */
 function modi(ctx, o, da, a, quando) {
@@ -321,7 +321,7 @@ function modi(ctx, o, da, a, quando) {
 }
 
 /** I viaggi da mostrare: del giorno scelto in "Altri orari", altrimenti i prossimi. */
-function viaggiScelti(ctx, da, a, quando) {
+export function viaggiScelti(ctx, da, a, quando) {
   const S = ctx.busStato, oggi = oggiIso(quando), chiave = `${chiaveLuogo(da)}>${chiaveLuogo(a)}`;
   const prossimi = unaVolta(ctx, quando, chiave, () => cercaViaggi(ctx.bus, da.punti, a.punti, quando));
   if (!S.giorno || S.giorno === prossimi.giorno) return prossimi;
@@ -330,7 +330,7 @@ function viaggiScelti(ctx, da, a, quando) {
 }
 
 /** Il viaggio di cui si parla: quello scelto in "Altri orari", altrimenti il primo. */
-const viaggioScelto = (ctx, viaggi) => viaggi.find((x) => chiaveCorsa(x) === ctx.busStato.corsa) ?? viaggi[0];
+export const viaggioScelto = (ctx, viaggi) => viaggi.find((x) => chiaveCorsa(x) === ctx.busStato.corsa) ?? viaggi[0];
 
 /** Tutti i passi del viaggio in una pagina. */
 function tuttiPassi(ctx, o, quando) {

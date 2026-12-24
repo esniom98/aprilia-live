@@ -25,7 +25,7 @@ const ICONE_MENU = {
 };
 
 /** "Lunedì 21 dicembre" (data di oggi in Italia). */
-function dataDiOggi(quando) {
+export function dataDiOggi(quando) {
   const t = dataEstesa(oggiIso(quando));
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
@@ -201,7 +201,7 @@ export function schedeMenu(ctx, quando = new Date()) {
 
 // Card speciale delle elezioni, in cima finché la sezione è accesa: la scheda entra nell'urna e le frasi si alternano.
 // Con "meno animazioni" sta ferma (stile.css). Niente foto: nessun candidato in evidenza.
-function cardElezioni(ctx) {
+export function cardElezioni(ctx) {
   const frasi = frasiCard(ctx.elezioni);
   return h('button', { type: 'button', class: 'spec', 'data-vista': 'elezioni', 'aria-label': `Elezioni 2027. ${frasi[0]}. ${frasi[2]}`, onclick: () => ctx.vai('elezioni') },
     h('span', { class: 'spec-ic', 'aria-hidden': 'true' }, h('span', { class: 'spec-fessura' }, h('span', { class: 'spec-voto' }, '✓')), icona('M4 12h16v9H4zM8 16.5h8')),

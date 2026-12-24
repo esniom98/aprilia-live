@@ -3,6 +3,7 @@ import { h, icona, ICONE } from './dom.js';
 import { VERSIONE_APP, URL_VERSIONE, FILE_APP } from './config.js';
 import { scaricaJson } from './dati.js';
 import { serveAggiornamento, urlSicuro } from './logica.js';
+import { vociNovita, elencoNovita, testataNovita } from './novita.js';
 
 const eAndroidApp = () => window.Capacitor?.getPlatform?.() === 'android';
 
@@ -12,7 +13,7 @@ const eAndroidApp = () => window.Capacitor?.getPlatform?.() === 'android';
 // 2. spegne il service worker e cancella tutte le copie (cache) dell'app;
 // 3. riscarica tutti i file saltando la memoria del telefono;
 // 4. riapre l'app con un parametro unico anti-cache.
-async function aggiornaPwa(pulsante, nota, info) {
+async function aggiornaPwa(pulsante, nota, info, avanti = () => {}) {
   pulsante.disabled = true;
   pulsante.textContent = 'Aggiorno…';
   const tentativi = Number(sessionStorage.getItem('al_tentativi') || 0) + 1;
@@ -33,9 +34,12 @@ async function aggiornaPwa(pulsante, nota, info) {
     await Promise.all(registrazioni.map((r) => r.unregister()));
     for (const nome of (await caches?.keys?.()) ?? []) await caches.delete(nome);
   } catch { /* si va avanti */ }
+  let fatti = 0;
+  const conta = () => avanti(++fatti / (FILE_APP.length * 2));
+  avanti(0);
   await Promise.all(FILE_APP.flatMap((f) => [
-    fetch(f, { cache: 'reload' }).catch(() => null),
-    fetch(`${f}${f.includes('?') ? '&' : '?'}r=${ts}`, { cache: 'no-store' }).catch(() => null)
+    fetch(f, { cache: 'reload' }).catch(() => null).then(conta),
+    fetch(`${f}${f.includes('?') ? '&' : '?'}r=${ts}`, { cache: 'no-store' }).catch(() => null).then(conta)
   ]));
   if (tentativi >= 2) nota.textContent = 'Se la finestra torna ancora: chiudi del tutto l\'app (toglila dalle app recenti) e riaprila. Se non basta, cancella i dati del sito dalle impostazioni del browser e riapri il link.';
   location.replace(`./?aggiornato=${ts}`);
@@ -54,7 +58,26 @@ function apri(url) {
   else window.open(sicuro, '_blank', 'noopener');
 }
 
+// Mentre si scarica: quanto manca, al posto dell'elenco delle novità.
+function mostraScaricamento(finestra, info, nota) {
+  const barra = h('div');
+  const quanto = h('strong', {}, '0%');
+  const passo = (segno, testo, classe) => h('li', { class: classe }, icona(segno), testo);
+  finestra.replaceChildren(testataNovita(info, 'Sto aggiornando…'), h('div', { class: 'nov-corpo' },
+    h('div', { class: 'nov-scarico' }, h('strong', {}, 'Scarico la versione nuova'), quanto),
+    h('div', { class: 'barra-avanzamento', role: 'progressbar', 'aria-label': 'Scaricamento' }, barra),
+    h('ul', { class: 'nov-passi' }, passo('M5 12.5l4.5 4.5L19 7.5', 'Versione controllata', 'fatto'), passo(ICONE.scarica, 'Sto scaricando', 'ora'), passo('M4 11l8-7 8 7v9h-5v-6H9v6H4z', 'Poi l\'app si riapre da sola')),
+    nota));
+  return (parte) => {
+    const n = Math.round(parte * 100);
+    quanto.textContent = `${n}%`;
+    barra.style.width = `${n}%`;
+    barra.parentElement.setAttribute('aria-valuenow', String(n));
+  };
+}
+
 export function mostraFinestra(velo, info) {
+  const voci = vociNovita(info.novita);
   const android = eAndroidApp();
   // nell'app Android senza un link valido al file APK il tasto non potrebbe fare niente:
   // la finestra non blocca l'app (resta "Più tardi"), così nessuno resta chiuso fuori
@@ -62,16 +85,21 @@ export function mostraFinestra(velo, info) {
   const nota = h('p', { class: 'nota' }, 'Le tue preferenze e le notizie salvate restano.');
   const pulsante = h('button', {
     type: 'button', class: 'pulsante',
-    onclick: () => (android ? apri(info.apk) : aggiornaPwa(pulsante, nota, info))
-  }, android ? 'Scarica e installa' : 'Aggiorna ora');
-  velo.replaceChildren(
+    onclick: () => (android ? apri(info.apk) : aggiornaPwa(pulsante, nota, info, voci.length ? (parte) => { avanza ??= mostraScaricamento(velo.firstElementChild, info, nota); avanza(parte); } : undefined))
+  }, info.tasto || (android ? 'Scarica e installa' : 'Aggiorna ora'));
+  let avanza = null;
+  const piuTardi = !obbligatoria && h('button', { type: 'button', class: 'pulsante secondario', onclick: () => { sessionStorage.setItem('al_rimanda', info.versione); velo.hidden = true; } }, 'Più tardi');
+  velo.replaceChildren(voci.length ? h('div', { class: 'finestra nov-finestra', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'agg-titolo' },
+    testataNovita(info, info.titolo || 'Aprilia Live si aggiorna'),
+    h('div', { class: 'nov-corpo scorre', tabindex: '0' }, info.messaggio && h('p', {}, info.messaggio), h('h3', {}, 'Cosa è cambiato'), elencoNovita(voci)),
+    h('div', { class: 'nov-corpo nov-fondo' }, pulsante, piuTardi, nota)) :
     h('div', { class: 'finestra', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'agg-titolo' },
       h('div', { class: 'icona-grande' }, icona(ICONE.scarica)),
       h('div', { class: 'etichetta-cat' }, `Nuova versione ${info.versione}`),
       h('h2', { id: 'agg-titolo' }, info.titolo || 'Aggiorna per continuare'),
       h('p', {}, info.messaggio || 'È disponibile una nuova versione di Aprilia Live. Aggiorna per continuare a leggere le notizie.'),
       pulsante,
-      !obbligatoria && h('button', { type: 'button', class: 'pulsante secondario', onclick: () => { sessionStorage.setItem('al_rimanda', info.versione); velo.hidden = true; } }, 'Più tardi'),
+      piuTardi,
       nota,
       h('p', { class: 'nota versione-attuale' }, `La tua versione: ${VERSIONE_APP} · nuova: ${info.versione}`)
     )

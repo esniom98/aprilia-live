@@ -68,6 +68,15 @@ export function miniMappa({ punti, linee, vedi, altezza = 180, voce, grande }) {
     h('button', { type: 'button', class: 'mappa-apri', 'aria-label': voce ?? 'Apri la mappa grande', 'data-fuoco': 'mappa' }, 'Ingrandisci'), fonte());
 }
 
+/** La mappa accanto al percorso (versione per computer): prende la misura del suo riquadro, si sposta e si ingrandisce aprendola. */
+export function mappaLarga({ punti, linee, voce, classe = '' }) {
+  const box = h('div', { class: 'mappa-foglio' }), tutti = [...punti, ...(linee ?? []).flatMap((l) => l.punti)];
+  const el = h('div', { class: `mappa ${classe}`.trim(), onclick: () => apriMappa({ punti, linee }) }, box, h('button', { type: 'button', class: 'mappa-apri', 'aria-label': voce ?? 'Apri la mappa grande', 'data-fuoco': 'mappa' }, 'Ingrandisci'), fonte());
+  const mostra = () => { const { clientWidth: larghezza, clientHeight: altezza } = el; if (larghezza && altezza) disegna(box, { ...inquadra(tutti, larghezza, altezza, 70), larghezza, altezza, punti, linee }); };
+  new ResizeObserver(mostra).observe(el); // parte da solo appena il riquadro ha una misura
+  return el;
+}
+
 let aperta = null;
 /** Chiude la mappa grande. Dice se era aperta. */
 export function chiudiMappa() {
