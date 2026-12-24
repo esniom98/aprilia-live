@@ -1,6 +1,63 @@
 {
  "articoli": [
   {
+   "id": "12d563d26155",
+   "titolo": "Meteo Aprilia, 25 dicembre 2026: Natale tra nuvole e schiarite",
+   "sottotitolo": "Ad Aprilia il 25 dicembre 2026 le nuvole cambieranno nel corso della giornata: ecco temperature, venti e possibilità di pioggia.",
+   "link": "https://www.studio93.it/meteo-aprilia-25-dicembre-2026-natale-tra-nuvole-e-schiarite",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/3IvaHiegibp8uZm4b8ASlVxfcirgdr5miJbWLgu9.jpg",
+   "data": "2026-12-24T14:00:13.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "3fbf42cdcf0d",
+   "titolo": "Aprilia, degrado e buche in via del Giglio: il Codacons presenta istanza d’intervento urgente al Comune",
+   "sottotitolo": "Nel mirino dell’associazione dei consumatori c’è via del Giglio, arteria strategica per il collegamento con la frazione di Campoverde e per il tessuto agricolo e commerciale del…",
+   "link": "https://www.studio93.it/aprilia-degrado-e-buche-in-via-del-giglio-il-codacons-presenta-istanza-dintervento-urgente-al-comune",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/T5vuUJf11SVKpwOwpTzp9LdbDKtR6ZLdqr9Y7JDT.jpg",
+   "data": "2026-12-24T12:58:24.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "viabilita",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"buche\" nel titolo (6 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "b470a4e4b4b6",
+   "titolo": "INVESTITO SULLA SS PONTINA: GRAVE UN UOMO",
+   "sottotitolo": "È grave l’uomo che, ieri pomeriggio, sulla Pontina, all’altezza di Aprilia, è stato investito dopo aver scavalcato il new jersey. Di origine straniera, l’uomo si trova…",
+   "link": "https://latinatu.it/investito-sulla-ss-pontina-grave-un-uomo/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/04/118-1.jpg",
+   "data": "2026-12-24T11:56:12.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#incidente"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"investito\" nel titolo, \"investito\" nel sottotitolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/04/118-1.jpg",
+   "immagineVerificata": true
+  },
+  {
    "id": "18071bb1b40c",
    "titolo": "Aprilia, oltre 582mila euro per la manutenzione delle scuole",
    "sottotitolo": "Dopo le criticità su riscaldamenti e impianti, arrivano nuovi interventi. Episodi diversi che dimostrano la necessità degli interventi L'articolo Aprilia, oltre 582mila euro per…",

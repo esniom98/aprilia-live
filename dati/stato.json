@@ -1,10 +1,10 @@
 {
-  "aggiornato": "2026-12-24T11:52:14.548Z",
+  "aggiornato": "2026-12-24T14:30:44.012Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
@@ -13,7 +13,7 @@
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,27 +31,27 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
-      "lette": 10,
+      "lette": 9,
       "nuove": 0
     },
     "studio93": {
       "nome": "Studio 93",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-24T11:37:24.783Z",
-      "errore": "https://www.studio93.it/feed/: risposta 500 | https://www.studio93.it/rss/: risposta 500 | https://www.studio93.it/rss.xml: risposta 520 | https://www.studio93.it/index.xml: risposta 500 | https://studio93.it/feed/: risposta 500",
-      "feedUsato": null,
-      "lette": 0,
-      "nuove": 0
+      "ok": true,
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
+      "errore": null,
+      "feedUsato": "https://www.studio93.it/feed/",
+      "lette": 20,
+      "nuove": 14
     },
     "latinatoday": {
       "nome": "LatinaToday",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-24T11:37:24.783Z",
-      "errore": "https://www.latinatoday.it/rss/: risposta 403 | https://www.latinatoday.it/rss: risposta 403 | https://www.latinatoday.it/feed/: risposta 404 | https://www.latinatoday.it/rss.xml: risposta 403 | https://www.latinatoday.it/index.xml: risposta 404 | https://latinatoday.it/rss/: risposta 403",
-      "feedUsato": null,
+      "ok": true,
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
+      "errore": null,
+      "feedUsato": "https://www.latinatoday.it/rss",
       "lette": 0,
       "nuove": 0
     },
@@ -67,10 +67,10 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
-      "lette": 0,
+      "lette": 1,
       "nuove": 0
     },
     "ilcorrieredilatina": {
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 1,
@@ -94,7 +94,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 2,
@@ -103,7 +103,7 @@
     "ansalazio": {
       "nome": "ANSA Lazio",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.ansa.it/lazio/notizie/lazio_rss.xml",
       "lette": 0,
@@ -112,7 +112,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -130,7 +130,7 @@
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -139,16 +139,16 @@
     "latinanews": {
       "nome": "LatinaNews",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.latinanews.eu/feed/",
-      "lette": 2,
+      "lette": 1,
       "nuove": 0
     },
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 2,
@@ -157,7 +157,7 @@
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://laprovincialatina.it/feed/",
       "lette": 0,
@@ -166,7 +166,7 @@
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 0,
@@ -175,7 +175,7 @@
     "telegolfo": {
       "nome": "Telegolfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.telegolfo.com/feed/",
       "lette": 0,
@@ -184,7 +184,7 @@
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 0,
@@ -193,7 +193,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 0,
@@ -202,16 +202,16 @@
     "lunanotizie": {
       "nome": "Luna Notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.radioluna.it/news/feed/",
-      "lette": 1,
+      "lette": 0,
       "nuove": 0
     },
     "news24it": {
       "nome": "news-24.it",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.news-24.it/feed/",
       "lette": 0,
@@ -220,7 +220,7 @@
     "gazzettinodelgolfo": {
       "nome": "Gazzettino del Golfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-24T11:52:14.548Z",
+      "ultimoSuccesso": "2026-12-24T14:30:44.012Z",
       "errore": null,
       "feedUsato": "https://www.gazzettinodelgolfo.it/feed/",
       "lette": 2,
@@ -228,7 +228,7 @@
     }
   },
   "raggruppamento": {
-    "testiLetti": 201,
+    "testiLetti": 196,
     "giudice": "spento (scelta dell'admin)",
     "domandeGiudice": 0
   },
