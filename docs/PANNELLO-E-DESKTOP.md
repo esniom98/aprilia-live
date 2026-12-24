@@ -75,7 +75,7 @@ Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
 
 Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sei pagine: Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo; chiaro e scuro seguono il computer, sul telefono il menù sta in alto.
 
-- **Accesso** (`server/accesso.mjs`): lo fa Cloudflare (codice via email); il pannello ricontrolla a ogni richiesta firma, scadenza ed email. Se manca un'impostazione non entra nessuno. Il piano gratuito [chiede una carta](https://developers.cloudflare.com/cloudflare-one/setup) senza addebiti: se Simone non vuole metterla, si cambia solo questo file.
+- **Accesso** (`server/accesso.mjs`, `accesso.sql`): email `info@aprilialive.it` e password, scelto da Simone il 24/12 al posto del codice via email di Cloudflare, che chiede una carta. La password (almeno 14 caratteri) sta solo nei segreti. Si resta dentro 30 giorni per dispositivo. Dopo 5 tentativi dalla stessa rete ci si ferma 15 minuti. Cambiando la password si chiudono tutti gli accessi. Se manca un'impostazione non entra nessuno. Più avanti si può aggiungere un secondo codice dal telefono.
 - **Salvataggi** (`server/modifiche.mjs`, `archivio.mjs`): il pannello manda un'operazione ("nascondi questa notizia"), il server la controlla e la scrive su GitHub. Ogni modifica resta nella storia, firmata "Pannello Aprilia Live", senza l'email di Simone.
 - **Notizie**: categoria, in evidenza, nascosta con tutte le fonti (anche quelle che arrivano dopo), separa, unisci, annulla. Le regole sono in `gruppiCorretti` (`raccoglitore/src/classifica.mjs`). Le correzioni si cancellano dopo 60 giorni.
 - **Modifiche rapide**: `raccogli.yml`, mentre aspetta il giro successivo, guarda ogni 20 secondi se `dati/config` è cambiato.
@@ -83,7 +83,13 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sei pagin
 - **Google**: titoli e descrizioni in `dati/config/pagine-google.json`, usati da `sito/genera.mjs`. Lo stato delle pagine su Google si guarda in Search Console, non nel pannello.
 - **Conteggi** (`app/js/conta.js`, `server/conta.mjs`, `totali.mjs`): programma separato e pubblico su `conta.aprilialive.it`, che può solo aggiungere numeri. **Spento** finché `INDIRIZZO_CONTEGGIO` in `app/js/config.js` è vuoto: si accende con l'informativa privacy. Chi ha chiesto al browser di non essere seguito non viene contato.
 
-**Per metterlo online**, dopo il passaggio del dominio: archivio D1 (`server/conteggi.sql`, numero nei due `wrangler*.jsonc`), accesso Cloudflare per `admin.aprilialive.it`, chiave GitHub limitata a questo progetto, segreti elencati in `admin/wrangler.jsonc`, pubblicazione automatica.
+**Per metterlo online** pensa a tutto `pubblica-pannello.yml`: prove, archivio D1 (creato la prima volta), segreti, pubblicazione e controllo che chi non è entrato non veda niente. Finché mancano i segreti non pubblica. Li mette Simone in GitHub, Settings > Secrets and variables > Actions:
+
+1. `PANNELLO_PASSWORD`: la password, almeno 14 caratteri, non usata altrove.
+2. `PANNELLO_GITHUB_TOKEN`: chiave "fine-grained" limitata a questo progetto, permesso Contents in lettura e scrittura. Scade: va rifatta alla data scelta, altrimenti il pannello non legge e non salva più.
+3. Il token di Cloudflare già in uso deve avere anche il permesso D1 > Edit.
+
+Il programma dei conteggi (`wrangler-conta.jsonc`) si pubblica a parte, insieme all'informativa privacy.
 
 ## 4. La versione desktop
 
@@ -142,12 +148,12 @@ Prezzi letti il 24 dicembre 2026 su pagine di confronto e listini, da ricontroll
 |---|---|---|---|
 | Costo l'anno | 0 € più il dominio | circa 88 € IVA compresa, più il dominio | circa 40-73 € IVA compresa al rinnovo, dominio incluso |
 | Sito desktop e app | Sì | Sì | Sì |
-| Pannello | Sì, accesso con codice via email incluso | Sì, accesso da costruire | Sì, da scrivere in PHP |
+| Pannello | Sì, accesso con email e password costruito da noi | Sì, accesso da costruire | Sì, da scrivere in PHP |
 | Raccoglitore | Resta su GitHub, che Cloudflare avvia ogni 15 minuti | Gira sul server | Resta su GitHub |
 | Manutenzione | Nessuna | Aggiornamenti di sicurezza e copie, a carico nostro | Poca |
 | Punto debole | Limiti del piano gratuito, oggi larghi per noi | Se si blocca, qualcuno deve intervenire | Si paga senza avere più di A |
 
-**Scelta A il 24/12.** Fa tutto quello che serve e non ha un server da curare. Le pagine e i file del sito hanno [richieste gratuite e senza limite](https://developers.cloudflare.com/workers/platform/pricing/); le operazioni del pannello stanno nelle 100.000 al giorno incluse; l'accesso protetto è gratuito [fino a 50 persone](https://www.cloudflare.com/plans/sase-zero-trust/).
+**Scelta A il 24/12.** Fa tutto quello che serve e non ha un server da curare. Le pagine e i file del sito hanno [richieste gratuite e senza limite](https://developers.cloudflare.com/workers/platform/pricing/); le operazioni del pannello stanno nelle 100.000 al giorno incluse.
 
 **Quando passare a B.** Se arrivano gli account degli utenti, le notifiche a molti telefoni o se si vuole lasciare GitHub. Il dominio resta lo stesso, quindi chi usa l'app non se ne accorge.
 

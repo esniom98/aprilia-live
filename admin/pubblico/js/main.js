@@ -23,7 +23,7 @@ function disegna() {
   const quanti = { notizie: ctx.notizie.filter(FILTRI.dubbie[1]).length, fonti: fontiRotte(dati).length };
   document.getElementById('menu').replaceChildren(h('div', { class: 'logo' }, 'Aprilia ', h('i', {}, 'LIVE')), h('div', { class: 'chi' }, 'Pannello di Simone'),
     ...GRUPPI.flatMap(([gruppo, voci]) => [gruppo && h('div', { class: 'gruppo' }, gruppo), ...voci.map((p) => h('a', { href: `#${p}`, 'aria-current': p === ctx.pagina.nome ? 'page' : null }, icona(PAGINE[p][1]), PAGINE[p][0], quanti[p] > 0 && h('span', { class: 'quanti', 'aria-label': `${quanti[p]} da guardare` }, quanti[p])))]).filter(Boolean),
-    h('div', { class: 'spazio' }), h('a', { href: 'https://aprilialive.it', target: '_blank', rel: 'noopener' }, icona('occhio'), 'Apri il sito'), h('a', { href: '/cdn-cgi/access/logout' }, icona('esci'), 'Esci'));
+    h('div', { class: 'spazio' }), h('a', { href: 'https://aprilialive.it', target: '_blank', rel: 'noopener' }, icona('occhio'), 'Apri il sito'), h('form', { method: 'post', action: '/esci' }, h('button', {}, icona('esci'), 'Esci')));
   document.title = `${PAGINE[ctx.pagina.nome][0]} - Pannello Aprilia Live`;
   const voce = document.querySelector('#menu [aria-current]'); voce.parentNode.scrollLeft = voce.offsetLeft - (voce.parentNode.clientWidth - voce.offsetWidth) / 2; // sul telefono il menù scorre di lato
   pagina.replaceChildren(...PAGINE[ctx.pagina.nome][2](ctx).filter(Boolean));

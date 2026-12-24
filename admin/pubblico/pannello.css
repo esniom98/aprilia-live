@@ -29,8 +29,9 @@ small, .sotto { color: var(--secondario); font-size: 14px; }
 .logo i { font-style: normal; font-size: 20px; background: #C6F432; color: #0A0F1E; border-radius: 7px; padding: 1px 8px; }
 #menu .chi { color: var(--secondario); font-weight: 700; padding: 2px 2px 8px; }
 #menu .gruppo { font-size: 13px; font-weight: 700; color: var(--secondario); padding: 10px 12px 2px; }
-#menu a { display: flex; gap: 12px; align-items: center; min-height: 40px; padding: 8px 12px; border-radius: 13px; font-weight: 700; color: var(--secondario); text-decoration: none; white-space: nowrap; }
-#menu a:hover { color: var(--testo); }
+#menu a, #menu button { display: flex; gap: 12px; align-items: center; min-height: 40px; padding: 8px 12px; border-radius: 13px; font-weight: 700; color: var(--secondario); text-decoration: none; white-space: nowrap; }
+#menu button { width: 100%; border: 0; background: none; }
+#menu a:hover, #menu button:hover { color: var(--testo); }
 #menu a[aria-current] { background: var(--scheda); color: var(--testo); }
 #menu a[aria-current] svg { color: var(--acceso); }
 #menu .spazio { flex: 1; min-height: 12px; }
@@ -141,7 +142,7 @@ small, .sotto { color: var(--secondario); font-size: 14px; }
   body { display: block; }
   #menu { position: sticky; z-index: 5; height: auto; width: auto; flex-direction: row; gap: 4px; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--linea); background: var(--sfondo); overflow-x: auto; scrollbar-width: none; }
   #menu .chi, #menu .gruppo, #menu .spazio, #menu .logo { display: none; }
-  #menu a { min-height: 44px; }
+  #menu a, #menu button { min-height: 44px; }
   .quanti { margin-left: 0; }
   #pagina { padding: 18px 14px 60px; }
   .griglia { gap: 12px; }
@@ -162,3 +163,9 @@ small, .sotto { color: var(--secondario); font-size: 14px; }
   .fonti .quali { width: 220px; flex: none; } .fonti .come-va { width: 240px; flex: none; } .fonti .leva { width: 56px; flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Pagina per entrare */
+.entra { align-items: center; justify-content: center; padding: 20px; }
+.entra form { width: 100%; max-width: 380px; margin: 0 auto; padding: 28px; border-radius: 22px; background: var(--scheda); display: flex; flex-direction: column; gap: 16px; }
+.entra p { margin: 0; color: var(--secondario); font-weight: 700; }
+.entra .errore { color: var(--male); }
