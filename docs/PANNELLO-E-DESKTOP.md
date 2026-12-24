@@ -1,6 +1,6 @@
 # Pannello admin, versione desktop, hosting, dominio e APK
 
-> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: versione per computer e finestra con le novità nella 0.20.0 (24/12), approvate e pubblicate all'indirizzo di oggi; il resto è da costruire.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store, disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. Schermate delle schede e della finestra approvate il 24/12: "Sul telefono lascia così com'è. Procediamo".
+> Piano del 24 dicembre 2026, richiesta di Simone. **Stato: versione per computer e finestra con le novità nella 0.20.0 (24/12), approvate e pubblicate all'indirizzo di oggi; pagine per Google e pubblicazione su Cloudflare preparate (6.3), in attesa del collegamento del dominio; il resto è da costruire.** Scelte del 24/12: dominio `aprilialive.it`, hosting Cloudflare gratuito (Simone ha lasciato la scelta a Claude), APK fuori dal Play Store, disposizione desktop 9 ("la 4 migliorata") con il meteo in evidenza. Schermate delle schede e della finestra approvate il 24/12: "Sul telefono lascia così com'è. Procediamo".
 > Collegato a [PROGETTO.md](PROGETTO.md) (sezioni 5.8, 6, 7 e 9).
 > Schermate di esempio nella cartella del progetto: `app-prove/desktop-e-admin/` (`versione-0.20.0/` le schermate vere, `schede/` la bozza scelta, `desktop/` le proposte, `pannello/`, `aggiornamenti/`).
 
@@ -97,7 +97,7 @@ La ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno c
 - **Ricerca unica** (`app/js/ricerca.js`): pagine, farmacie, numeri, oggetti da buttare, posti da raggiungere, annunci e notizie.
 - **Cosa butto?**: 223 oggetti dall'elenco ufficiale di Progetto Ambiente, in `dati/cosa-butto.json`. È una copia a mano: va ricontrollata ogni tanto.
 - **Meteo ora per ora**: il raccoglitore salva `oraPerOra` (24 ore con pioggia e vento). Il telefono continua a usare le fasce di due ore. Finché il file non ha ancora questo campo, il computer mostra le fasce di due ore.
-- **Indirizzi**: per ora `#farmacie`, `#rifiuti`... con il tasto Indietro del browser che funziona. Gli indirizzi veri per Google arrivano con il dominio (6.2).
+- **Indirizzi**: su GitHub Pages `#farmacie`, `#rifiuti`...; sul dominio indirizzi veri, `/farmacie` (6.3). Nomi, titoli e descrizioni stanno in `app/js/indirizzi.js`.
 - **"App sul telefono"**: istruzioni e codice da inquadrare (`app/icone/qr.svg`), perché l'APK non c'è ancora. **Il codice va rifatto quando cambia l'indirizzo.**
 - **"Più cercati"** è scritto a mano fino al conteggio delle ricerche (3.1). **"Le più raccontate"** ordina per numero di giornali che ne parlano.
 - **Titoli tutti in maiuscolo**: sul computer diventano normali (`titoloLeggibile` in `logica.js`).
@@ -183,6 +183,21 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 **Cosa aspettarsi.** Nessuno può garantire una posizione. La parola "Aprilia" da sola è dominata dalle moto; le ricerche utili sono "farmacia di turno Aprilia", "calendario rifiuti Aprilia zona 1", "autobus Aprilia". Un sito nuovo può impiegare settimane o mesi.
 
+### 6.3 Come è fatto il sito per il dominio (24/12)
+
+- **`sito/genera.mjs`** (senza librerie) prende l'app e i dati e scrive in `_sito/` una pagina per ogni indirizzo della tabella qui sopra, più `sitemap.xml`, `robots.txt` e `404.html`. I testi sono in `sito/pagine.mjs` e usano le stesse regole dell'app, quindi non possono dire cose diverse.
+- Nella pagina il testo c'è subito (farmacia di turno, ritiri, meteo, numeri, titoli delle notizie); poi l'app prende il suo posto. Necrologi, Cerca, Salvate e Impostazioni hanno `noindex` e sono fuori dalla mappa del sito; nella pagina dei necrologi non è scritto nessun nome.
+- **`.github/workflows/pubblica-dominio.yml`** la pubblica su Cloudflare (`sito/wrangler.jsonc`) a ogni modifica e **ogni ora**. Finché mancano `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` nei segreti di GitHub, o finché il dominio non usa i nameserver di Cloudflare, non fa niente; poi parte da sola.
+- Immagine per i link condivisi: `app/icone/condividi.png`. Prove: `app/test/sito.test.mjs`.
+
+**Impostazioni dell'email (24/12).** Cloudflare aveva copiato le voci di Aruba con il "proxy" acceso (la posta non passa) e senza la firma DKIM `a1._domainkey`. Il file giusto, 37 voci tutte "DNS only", è `dominio/dns-email-aprilialive.txt` nella cartella del progetto. Restano fuori apposta `www`, `ftp`, `localhost`, `admin`, `_domainconnect` e l'indirizzo principale: quelli del sito li crea la pubblicazione. Nameserver di Cloudflare: `adaline.ns.cloudflare.com` e `jacob.ns.cloudflare.com`.
+
+**Quando il dominio funziona, in ordine:**
+1. In Cloudflare, regola che porta `www` all'indirizzo senza `www`.
+2. `INDIRIZZO_APP` in `app/js/config.js` e codice da inquadrare `app/icone/qr.svg` con il nuovo indirizzo.
+3. Il vecchio indirizzo su GitHub avvisa e porta al nuovo. **Attenzione:** preferenze, zona e notizie salvate stanno nel browser e non passano da sole da un indirizzo all'altro; chi ha l'app installata va accompagnato, non spostato di colpo.
+4. Google Search Console e Bing: registrare il sito e inviare la mappa.
+
 ## 7. APK Android e aggiornamenti
 
 ### 7.1 L'APK
@@ -239,8 +254,8 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | # | Passo | Chi |
 |---|---|---|
 | 1 ✅ | Approvare le schermate delle schede e della finestra con le novità (disposizione già scelta: 9) | Simone |
-| 2 | Comprare `aprilialive.it` e aprire un conto Cloudflare gratuito | Simone, con guida |
-| 3 | ✅ Versione desktop e finestra con le novità (0.20.0). Da fare con il dominio: una pagina vera per ogni servizio, titoli e mappa del sito | Claude |
+| 2 (dominio ed email comprati il 24/12) | Comprare `aprilialive.it` e aprire un conto Cloudflare gratuito | Simone, con guida |
+| 3 | ✅ Versione desktop e finestra con le novità (0.20.0). ✅ Una pagina vera per ogni servizio, titoli e mappa del sito (6.3) | Claude |
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
 | 5 | Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
 | 6 | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |

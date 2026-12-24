@@ -1,6 +1,7 @@
 // Versione per computer: i pezzi usati da tutte le pagine (collegamenti, riquadri, simboli, campo di ricerca, finestre).
 import { h, icona } from './dom.js';
-import { urlSicuro, INDIRIZZI } from './logica.js';
+import { urlSicuro } from './logica.js';
+import { indirizzo } from './indirizzi.js';
 import { copia } from './viste-numeri.js';
 
 export const SEGNI = {
@@ -42,7 +43,7 @@ export function tempo(codice, giorno = true) {
 }
 
 /** Collegamento a un'altra pagina: ha un indirizzo vero, così valgono anche il tasto centrale e Indietro. */
-export const vai = (vista, attrs, ...figli) => h('a', { ...attrs, href: `#${INDIRIZZI[vista]}` }, ...figli);
+export const vai = (vista, attrs, ...figli) => h('a', { ...attrs, href: indirizzo(vista), 'data-vai': vista }, ...figli);
 
 /** Collegamento a un sito esterno, in una scheda nuova. */
 export const fuori = (link, attrs, ...figli) => h('a', { ...attrs, href: urlSicuro(link), target: '_blank', rel: 'noopener' }, ...figli);

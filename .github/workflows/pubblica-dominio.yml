@@ -1,0 +1,53 @@
+name: Pubblica sul dominio
+
+# Prepara il sito per aprilialive.it (sito/genera.mjs) e lo mette su Cloudflare. Riparte ogni ora perché il testo delle pagine
+# (farmacia di turno, rifiuti, meteo, notizie) sia sempre di oggi anche per Google.
+# Servono due valori in Settings > Secrets and variables > Actions: CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. Finché mancano, o finché il dominio non è
+# passato a Cloudflare, non pubblica niente e non dà errore.
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'sito/**', 'dati/versione.json', 'dati/novita.json', 'dati/cosa-butto.json', '.github/workflows/pubblica-dominio.yml']
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dominio
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - name: Cloudflare è collegato?
+        id: pronto
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "Manca CLOUDFLARE_API_TOKEN: non pubblico niente."; exit 0; fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Manca CLOUDFLARE_ACCOUNT_ID: non pubblico niente."; exit 0; fi
+          server=$(dig +short NS aprilialive.it @1.1.1.1 || true)
+          echo "Nameserver del dominio: $(echo $server)"
+          if echo "$server" | grep -q 'ns\.cloudflare\.com'; then echo "si=si" >> "$GITHUB_OUTPUT"; else echo "Il dominio non è ancora passato a Cloudflare: riprovo al prossimo giro."; fi
+      - uses: actions/checkout@v4
+        if: steps.pronto.outputs.si
+      - uses: actions/setup-node@v4
+        if: steps.pronto.outputs.si
+        with:
+          node-version: 22
+      - name: Prove dell'app e delle pagine
+        if: steps.pronto.outputs.si
+        run: npm test --prefix app
+      - name: Prepara le pagine
+        if: steps.pronto.outputs.si
+        run: node sito/genera.mjs
+      - name: Pubblica su Cloudflare
+        if: steps.pronto.outputs.si
+        run: npx --yes wrangler@4 deploy --config sito/wrangler.jsonc

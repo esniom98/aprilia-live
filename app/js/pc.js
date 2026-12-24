@@ -5,6 +5,7 @@ import { descrizioneMeteo, meteoValido } from './meteo.js';
 import { chiudiFoglio } from './viste.js';
 import { elezioniVisibili } from './elezioni.js';
 import { INDIRIZZO_APP } from './config.js';
+import { PAGINE as INFO, titoloCompleto } from './indirizzi.js';
 import { home, notizie, cerca } from './pc-home.js';
 import { farmacie, rifiuti, meteo, necrologi, numeri } from './pc-servizi.js';
 import { trasporti } from './pc-bus.js';
@@ -14,7 +15,6 @@ const PAGINE = { menu: home, home: notizie, farmacie, rifiuti, oggi: meteo, necr
 // Le pagine uguali al telefono (Salvate, Impostazioni, Elezioni): dentro la cornice del computer, in una colonna
 const SEMPLICI = { salvate: 'Notizie salvate', impostazioni: 'Impostazioni', elezioni: 'Elezioni comunali' };
 const MENU = [['home', 'Notizie'], ['farmacie', 'Farmacie'], ['bus', 'Trasporti'], ['rifiuti', 'Rifiuti'], ['oggi', 'Meteo'], ['necrologi', 'Necrologi'], ['numeri', 'Numeri utili']];
-const TITOLO = 'Aprilia Live - Tutto sulla città di Aprilia';
 
 const marchio = () => vai('menu', { class: 'pc-logo', 'aria-label': 'Aprilia Live, pagina iniziale' }, 'Aprilia', h('span', {}, 'LIVE'));
 const accese = (ctx) => MENU.concat(elezioniVisibili(ctx.elezioni) ? [['elezioni', 'Elezioni']] : []);
@@ -49,6 +49,8 @@ function piede(ctx) {
 
 /** I pezzi della pagina da mettere in #contenuto; aggiorna anche il menù in alto e il titolo della scheda. */
 export function disegnaPc(ctx, vistaTelefono) {
+  // sul dominio la pagina appena aperta ha già il suo titolo, più preciso ("Calendario rifiuti Aprilia, zona 3")
+  const titoloGiusto = ctx.pcVista === ctx.vista || (!ctx.pcVista && !location.hash && document.querySelector('meta[name="al-pagine"]'));
   if (ctx.pcVista !== ctx.vista) Object.assign(ctx, { pcVista: ctx.vista, pcCercaNotizie: '', pcCercaNec: '', ...(ctx.vista !== 'farmacie' && { pcFarmacie: null }), ...(ctx.vista !== 'rifiuti' && { pcOggetto: '' }) });
   const p = PAGINE[ctx.vista] ? PAGINE[ctx.vista](ctx) : { titolo: SEMPLICI[ctx.vista], id: 'notizie', corpo: [h('div', { class: 'pc-riga-sola' }, ...vistaTelefono(ctx))] };
   let testa = document.getElementById('pc-testa');
@@ -57,7 +59,7 @@ export function disegnaPc(ctx, vistaTelefono) {
   testa.replaceChildren(...testata(ctx));
   if (fuoco) testa.querySelector(`[href="${fuoco}"]`)?.focus({ preventScroll: true });
   document.getElementById('app').dataset.fascia = p.id;
-  document.title = p.titolo ? `${p.titolo} · Aprilia Live` : TITOLO;
+  if (!titoloGiusto) document.title = titoloCompleto(INFO[ctx.vista].titolo);
   return [p.testa ? h('div', { class: 'pc-fascia' }, p.testa) : h('div', { class: 'pc-fascia' }, h('div', { class: 'pc-fascia-dentro' }, h('div', {}, h('h1', {}, p.titolo), p.sotto && h('p', {}, p.sotto)), p.destra)),
     h('div', { class: 'pc-corpo' }, ...p.corpo.flat().filter(Boolean),
       ctx.vista === 'menu' && h('section', { class: 'pc-riquadro pc-porta', 'aria-label': 'Sul telefono' }, h('span', { class: 'pc-bollo lime', 'aria-hidden': 'true' }, icona(SEGNI.cellulare)), h('div', { class: 'pc-testi' }, h('b', {}, 'Porta Aprilia Live sul telefono'), h('span', { class: 'pc-sotto' }, 'Un\'icona nella schermata Home, per Android e iPhone. Gratis e senza pubblicità.')), h('button', { type: 'button', class: 'pc-bottone', onclick: sulTelefono }, 'Come si fa')),
