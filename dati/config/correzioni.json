@@ -1,5 +1,12 @@
 {
+  "ultimora": {
+    "manuale": null
+  },
   "_aiuto": "Il pannello admin scrive qui. Per ogni notizia (id): categoria, evidenza, nascondi (solo quell'articolo), nascondiStoria (la storia con tutte le fonti), separata (l'articolo sta da solo), unitaA (id: le due storie diventano una), quando.",
-  "notizie": {},
-  "ultimora": { "manuale": null }
+  "notizie": {
+    "5f8f667241de": {
+      "evidenza": true,
+      "quando": "2026-12-24T15:46:48.625Z"
+    }
+  }
 }
