@@ -84,11 +84,13 @@ Stesso codice dell'app: su schermi larghi cambia la disposizione. Ogni scheda ha
 | **Farmacie** | Di turno adesso in grande, turni di domani, elenco di quelle aperte con telefono e mappa |
 | **Trasporti** | Parto da e vado a, passaggi numerati, percorso sulla mappa, alternative, partenze verso Roma, linee urbane |
 | **Rifiuti** | Zona, ritiro di oggi, prossimi giorni, calendario di quattro settimane a colori, "Cosa butto?", ecocentro ed eco sportello |
-| **Meteo** | Adesso, prossime ore in un grafico, sette giorni, vento, umidità, raggi UV, aria, tramonto |
+| **Meteo** | Adesso, previsioni ora per ora per le prossime 24 ore (simbolo, gradi, descrizione, pioggia, vento: richiesta di Simone, 24/12), sette giorni, vento, umidità, raggi UV, aria, tramonto |
 | **Necrologi** | Prossimi funerali per giorno, annunci recenti, ricerca, contatto per i familiari. Fuori da Google |
 | **Numeri utili** | 112 in alto, poi Salute, Comune, Rifiuti e Guasti |
 
 La ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno con il tasto per chiamare (`desktop/9-ricerca-aperta-chiaro.png`).
+
+Le previsioni ora per ora chiedono una modifica al raccoglitore: oggi salva una fascia ogni due ore e senza vento (`raccoglitore/src/meteo.mjs`).
 
 "Più cercati" e "Le più raccontate" sono da costruire: il primo aspetta il conteggio delle ricerche (sezione 3.1), fino ad allora l'elenco è scritto a mano.
 
