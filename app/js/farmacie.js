@@ -40,9 +40,19 @@ function inFerie(f, data) {
   return (f.ferie ?? []).find(([da, a]) => oggi >= da && oggi <= a) ?? null;
 }
 
+/**
+ * Per quella data gli orari valgono? 'certi' = anno del PDF; 'soliti' = anno nuovo, PDF nuovo non ancora uscito
+ * (fino a 'prorogaFino' in farmacie.json): si mostrano quelli dell'anno prima dicendo "di solito"; null = non si dice nulla.
+ */
+const VALIDITA = { validoAnno: 2026 };
+export function validita(data, { validoAnno, prorogaFino } = VALIDITA) {
+  if (data.y === validoAnno) return 'certi';
+  return data.y === validoAnno + 1 && prorogaFino && `${data.y}-${mmdd(data)}` <= prorogaFino ? 'soliti' : null;
+}
+
 /** Fasce di apertura (in minuti) di una farmacia in un giorno. Vuoto = chiusa; null = non lo sappiamo. */
-export function fasce(f, data, validoAnno) {
-  if (!f.orari || f.statoAffidabile === false || data.y !== validoAnno) return null;
+export function fasce(f, data, dati = VALIDITA) {
+  if (!f.orari || f.statoAffidabile === false || !validita(data, dati)) return null;
   if (eFestivo(data) || inFerie(f, data)) return [];
   const gs = giornoSettimana(data);
   let lista = (gs === 6 && f.sabato) || f.orari[stagione(data)];
@@ -57,24 +67,26 @@ export function fasce(f, data, validoAnno) {
  * Stato di una farmacia adesso: { tipo: 'aperta' | 'chiusa' | 'festivo' | 'ferie', testo } oppure null se non siamo sicuri.
  * Nei festivi c'è solo la farmacia di turno, che non conosciamo: per questo nessuna è mai "aperta" in un festivo.
  */
-export function statoFarmacia(f, quando = new Date(), validoAnno = 2026) {
+export function statoFarmacia(f, quando = new Date(), dati = VALIDITA) {
   const ora = adessoAprilia(quando);
-  if (!f.orari || f.statoAffidabile === false || ora.y !== validoAnno) return null;
+  const valgono = validita(ora, dati);
+  if (!f.orari || f.statoAffidabile === false || !valgono) return null;
+  const [APERTA, CHIUSA] = valgono === 'soliti' ? ['Di solito aperta', 'Di solito chiusa'] : ['Aperta', 'Chiusa'];
   if (eFestivo(ora)) return { tipo: 'festivo', testo: 'Oggi festivo: aperta solo la farmacia di turno' };
   const ferie = inFerie(f, ora);
   if (ferie) return { tipo: 'ferie', testo: `In ferie fino al ${Number(ferie[1].slice(3))}/${Number(ferie[1].slice(0, 2))}` };
-  const oggi = fasce(f, ora, validoAnno) ?? [];
+  const oggi = fasce(f, ora, dati) ?? [];
   const dentro = oggi.find(([da, a]) => ora.minuti >= da && ora.minuti < a);
-  if (dentro) return { tipo: 'aperta', testo: `Aperta fino alle ${aOra(dentro[1])}` };
+  if (dentro) return { tipo: 'aperta', testo: `${APERTA} fino alle ${aOra(dentro[1])}` };
   const dopo = oggi.find(([da]) => da > ora.minuti);
-  if (dopo) return { tipo: 'chiusa', testo: `Chiusa · riapre alle ${aOra(dopo[0])}` };
+  if (dopo) return { tipo: 'chiusa', testo: `${CHIUSA} · riapre alle ${aOra(dopo[0])}` };
   for (let i = 1; i <= 8; i++) { // prossima apertura: salta festivi, ferie e giorni senza orario
     const giorno = piuGiorni(ora, i);
-    if (giorno.y !== validoAnno) return { tipo: 'chiusa', testo: 'Chiusa' };
-    const lista = fasce(f, giorno, validoAnno);
-    if (lista?.length) return { tipo: 'chiusa', testo: `Chiusa · riapre ${i === 1 ? 'domani' : GIORNI[giornoSettimana(giorno)]} alle ${aOra(lista[0][0])}` };
+    if (validita(giorno, dati) !== valgono) return { tipo: 'chiusa', testo: CHIUSA };
+    const lista = fasce(f, giorno, dati);
+    if (lista?.length) return { tipo: 'chiusa', testo: `${CHIUSA} · riapre ${i === 1 ? 'domani' : GIORNI[giornoSettimana(giorno)]} alle ${aOra(lista[0][0])}` };
   }
-  return { tipo: 'chiusa', testo: 'Chiusa' };
+  return { tipo: 'chiusa', testo: CHIUSA };
 }
 
 /** Riga di orari per la scheda, nella stagione di oggi: "8:30–13:00 · 16:00–19:30". */
@@ -100,11 +112,11 @@ export function filtraFarmacie(elenco, { zona = 'tutte', cerca = '' } = {}) {
 }
 
 /** Gruppi per la lista: aperte adesso, chiuse adesso, e quelle di cui non siamo sicuri (in ordine alfabetico dentro ogni gruppo). */
-export function raggruppa(elenco, quando = new Date(), validoAnno = 2026) {
+export function raggruppa(elenco, quando = new Date(), dati = VALIDITA) {
   const g = { aperte: [], chiuse: [], incerte: [] };
   const alfabetico = [...elenco].sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
   for (const f of alfabetico) {
-    const stato = statoFarmacia(f, quando, validoAnno);
+    const stato = statoFarmacia(f, quando, dati);
     (!stato ? g.incerte : stato.tipo === 'aperta' ? g.aperte : g.chiuse).push({ f, stato });
   }
   return g;

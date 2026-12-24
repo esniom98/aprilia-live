@@ -14,7 +14,7 @@ import { vietato } from './robots.mjs';
 import { eAprilia, ammessa, soloComeFonte, cittaCerta } from './omonimie.mjs';
 import { luogoPrincipale } from './rilevanza.mjs';
 import { leggiRisultatiGoogle } from './scopri-siti.mjs';
-import { trovaFotoMancanti, controllaFoto, togliPubblicita } from './immagini.mjs';
+import { trovaFotoMancanti, controllaFoto, togliPubblicita, alleggerisciFoto } from './immagini.mjs';
 import { trovaOriginaliGoogle } from './originali-google.mjs';
 import { pulisciPrefissoTitolo } from './testo.mjs';
 import { leggiTesti, potaTesti, pulisciTesto } from './lettura.mjs';
@@ -228,10 +228,12 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   // 2) banner pubblicitari presi per foto: si tolgono (anche dall'archivio)
   // 3) foto delle notizie nuove: si controlla che l'indirizzo funzioni, quelle rotte si tolgono
   // 4) notizie ancora senza foto: si legge la foto di anteprima dalla pagina dell'articolo
+  // 5) foto troppo pesanti: la stessa foto nella misura da telefono, se il sito ce l'ha già pronta
   await trovaOriginaliGoogle(articoli, { fetchFn, adesso }).catch(() => null);
   togliPubblicita(articoli);
   await controllaFoto(articoli, { fetchFn, adesso }).catch(() => null);
   await trovaFotoMancanti(articoli, { fetchFn, adesso }).catch(() => null);
+  await alleggerisciFoto(articoli, { fetchFn, adesso }).catch(() => null);
   // lettura degli articoli: testo delle notizie recenti che non l'hanno ancora (poche pagine per giro, robots.txt rispettato)
   await leggiTesti(articoli, testi, { fetchFn, adesso }).catch(() => null);
   const recenti = articoli.filter((a) => new Date(a.data).getTime() >= adesso - giorniInFeed * GIORNO);

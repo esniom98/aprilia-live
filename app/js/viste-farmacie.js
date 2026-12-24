@@ -1,6 +1,6 @@
 // Schermata "Farmacie": elenco con orari, aperta/chiusa adesso, chiama e mappe. Si apre dal tasto Farmacie della Home.
 import { h } from './dom.js';
-import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, turniAdesso, orarioTurno, quandoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia } from './farmacie.js';
+import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, turniAdesso, orarioTurno, quandoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, validita } from './farmacie.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 function disegno(viewBox, percorso, classe) {
@@ -108,13 +108,15 @@ export function vistaFarmacie(ctx) {
     slotTurno.replaceChildren(...(visibili.length ? [strisciaTurno(ctx, adesso, visibili)] : []));
     const inTurno = new Set(visibili.map((t) => t.f?.id).filter(Boolean));
     const trovate = filtraFarmacie(dati.farmacie, { cerca: stato.cerca }).filter((f) => !inTurno.has(f.id));
-    const g = raggruppa(trovate, quando, dati.validoAnno);
+    const g = raggruppa(trovate, quando, dati);
     const ora = adessoAprilia(quando);
     const hhmm = `${Math.floor(ora.minuti / 60)}:${String(ora.minuti % 60).padStart(2, '0')}`;
     const sezione = (titolo, voci) => voci.length ? [h('h2', { class: 'farmacie-sezione' }, titolo), ...voci.map(({ f, stato: s }) => scheda(f, s, quando))] : [];
     const festivo = g.chiuse.some(({ stato: s }) => s.tipo === 'festivo');
-    const parti = [...sezione(`Aperte adesso (${hhmm})`, g.aperte),
-      ...sezione(festivo ? 'Oggi festivo' : `Chiuse adesso (${hhmm})`, g.chiuse),
+    const soliti = validita(ora, dati) === 'soliti'; // anno nuovo, calendario nuovo non ancora uscito
+    const parti = [...(soliti && trovate.length ? [h('p', { class: 'nota' }, `Orari del ${dati.validoAnno}: il calendario ${ora.y} non è ancora nell'app. Prima di andare, chiama.`)] : []),
+      ...sezione(soliti ? `Di solito aperte a quest'ora (${hhmm})` : `Aperte adesso (${hhmm})`, g.aperte),
+      ...sezione(festivo ? 'Oggi festivo' : soliti ? `Di solito chiuse a quest'ora (${hhmm})` : `Chiuse adesso (${hhmm})`, g.chiuse),
       ...sezione(g.aperte.length || g.chiuse.length ? 'Orari da controllare' : 'Farmacie', g.incerte)];
     lista.replaceChildren(...(parti.length ? parti : [h('p', { class: 'vuoto' }, 'Nessuna farmacia trovata.')]));
     // altezza della barra fissa (cambia se la striscia di turno compare o sparisce): tiene sotto di lei i titoli "Aperte adesso" / "Chiuse adesso"

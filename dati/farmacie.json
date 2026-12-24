@@ -1,6 +1,7 @@
 {
-  "_aiuto": "Elenco delle farmacie di Aprilia. L'app mostra il tasto chiama solo se c'è 'telefono' (dato confermato) e il tasto mappa solo se 'indirizzoSicuro' è true: Google Maps cerca il nome della farmacia (es. 'Farmacia Dr Max') insieme all'indirizzo; 'cercaMaps' (facoltativo) cambia il nome da cercare. 'telefonoDaConfermare' e 'note' NON si mostrano. Orari: dal PDF di Federfarma Latina e Asl Latina (2026). 'validoAnno': dopo quell'anno l'app non dice più aperta/chiusa. Dr Max via dei Lauri: telefono dal sito ufficiale.",
+  "_aiuto": "Elenco delle farmacie di Aprilia. L'app mostra il tasto chiama solo se c'è 'telefono' (dato confermato) e il tasto mappa solo se 'indirizzoSicuro' è true: Google Maps cerca il nome della farmacia (es. 'Farmacia Dr Max') insieme all'indirizzo; 'cercaMaps' (facoltativo) cambia il nome da cercare. 'telefonoDaConfermare' e 'note' NON si mostrano. Orari: dal PDF di Federfarma Latina e Asl Latina (2026). 'validoAnno': anno del PDF. 'prorogaFino': dopo il 31 dicembre, fino a questa data, l'app usa ancora questi orari ma scrive 'di solito aperta/chiusa'; poi non dice più niente. Quando esce il PDF nuovo: aggiornare orari, 'validoAnno' e 'prorogaFino'. Dr Max via dei Lauri: telefono dal sito ufficiale.",
   "validoAnno": 2026,
+  "prorogaFino": "2027-02-28",
   "controllato": "2026-12-21",
   "fonti": [
     {
