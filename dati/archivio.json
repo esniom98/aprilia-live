@@ -692,7 +692,7 @@
    "titolo": "Aprilia, Europa Verde: «L’incidente di venerdì in Via Scrivia conferma ciò che denunciamo da tempo. Ora blocco immediato ai mezzi pesanti e messa in sicurezza»",
    "sottotitolo": "Quanto accaduto nel pomeriggio di venerdì 18 dicembre in via Scrivia – con un camion a pieno carico diretto verso la discarica finito fuori strada e rimasto miracolosamente in…",
    "link": "https://inliberauscita.it/attualita/210328/aprilia-europa-verde-lincidente-di-venerdi-in-via-scrivia-conferma-cio-che-denunciamo-da-tempo-ora-blocco-immediato-ai-mezzi-pesanti-e-messa-in-sicurezza/",
-   "immagine": "https://inliberauscita.it/wp-content/uploads/2026/12/Screenshot_20261223_084610_com_facebook_katana_BrowserLiteDIActivity-1024x761.jpg",
+   "immagine": null,
    "data": "2026-12-23T07:46:42.000Z",
    "sezioniSito": [
     "attualità"
@@ -1271,7 +1271,7 @@
    "titolo": "Aprilia, Sinistra Italiana: Colpire chi aiuta è ferire l’intera comunità. Piena vicinanza al Banco Alimentare e alla C.B. Rondine",
    "sottotitolo": "È difficile trovare le parole di fronte ai gravi episodi che hanno colpito in queste ore il Banco Alimentare del Lazio e la protezione civile C.B. Rondine al Polo Cultura Aprilia.…",
    "link": "https://inliberauscita.it/attualita/210262/aprilia-sinistra-italiana-colpire-chi-aiuta-e-ferire-lintera-comunita-piena-vicinanza-al-banco-alimentare-e-alla-c-b-rondine/",
-   "immagine": "https://inliberauscita.it/wp-content/uploads/2026/12/Screenshot_20261222_073748_com_android_chrome_CustomTabActivity.jpg",
+   "immagine": null,
    "data": "2026-12-22T06:39:59.000Z",
    "sezioniSito": [
     "attualità"
@@ -4775,22 +4775,6 @@
    "immagineVerificata": true
   },
   {
-   "id": "bfadad4c94a9",
-   "titolo": "Dissequestrato kartodromo di Ferrara, in inchiesta Dda anche Acerra e Aprilia",
-   "sottotitolo": "I sigilli erano scattati a ottobre, ridimensionate le contestazioni",
-   "link": "https://www.ansa.it/lazio/notizie/2026/12/16/dissequestrato-kartodromo-di-ferrara-in-inchiesta-dda-anche-acerra-e-aprilia_73d0ed23-46f4-485b-ad31-7ee2fb1f3425.html",
-   "immagine": "https://www.ansa.it/webimages/img_984x656/2026/12/16/ee4604e1bb6ee923146e16f166241d75.webp",
-   "data": "2026-12-16T15:21:31.000Z",
-   "sezioniSito": [],
-   "fonte": "ANSA Lazio",
-   "fonteId": "ansalazio",
-   "categoria": "cronaca",
-   "categoriaCertezza": "parole",
-   "categoriaMotivo": "\"dda\" nel titolo, \"dissequestr\" nel titolo, \"inchiesta\" nel titolo, \"sigilli\" nel sottotitolo (13 punti)",
-   "immagineProvata": true,
-   "immagineVerificata": true
-  },
-  {
    "id": "1d9c48d37b8d",
    "titolo": "APRILIA: Grande successo per il Natale di Kite Schools insieme ad Antonino e centinaia di bambini",
    "sottotitolo": "Aprilia – Una giornata di musica, emozioni e solidarietà quella di martedì 15 dicembre al Teatro...",
@@ -5409,7 +5393,7 @@
    "titolo": "Nettuno, tentato omicidio della notte di Halloween arrestato dai Carabinieri il quinto presunto responsabile, un 20enne di Aprilia",
    "sottotitolo": "IN CARCERE UN 20ENNE DI APRILIA. COMPLETATO IL QUADRO INDIZIARIO SULL’AGGRESSIONE DI PIAZZA MARCANTONIO COLONNA NETTUNO (RM) – Prosegue senza sosta l’attività investigativa dei…",
    "link": "https://inliberauscita.it/cronoca/209937/nettuno-tentato-omicidio-della-notte-di-halloween-arrestato-dai-carabinieri-il-quinto-presunto-responsabile-un-20enne-di-aprilia/",
-   "immagine": "https://inliberauscita.it/wp-content/uploads/2026/12/ANZIO-I-Carabinieri-della-compagnia-di-Anzio-1024x683.jpg",
+   "immagine": null,
    "data": "2026-12-15T15:16:49.000Z",
    "sezioniSito": [
     "cronaca"
@@ -5703,7 +5687,7 @@
    "titolo": "Cinema lux Aprilia, i film in programma dal 16 dicembre al 22 dicembre",
    "sottotitolo": "La programmazione per la settimana fornita dal cinema SOLO 16 DICEMBRE AVENGERS DOOMSDAY DOLBY ATMOS 00:01 03:10 3:20 06:20 6:30 9:00 9:15 09:30 12:15 12:30 12:45 15:30 15:45…",
    "link": "https://inliberauscita.it/rubriche/cinema/209910/cinema-lux-aprilia-i-film-in-programma-dal-16-dicembre-al-22-dicembre/",
-   "immagine": "https://inliberauscita.it/wp-content/uploads/2024/01/cinema-Lux-Aprilia-1024x1022.jpg",
+   "immagine": null,
    "data": "2026-12-15T08:25:55.000Z",
    "sezioniSito": [
     "cinema",
