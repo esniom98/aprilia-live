@@ -17,6 +17,8 @@
 
 **Se scrive un giornale:** toglierlo = `"attivo": false`; senza foto = `"senzaFoto": true` in `dati/config/siti.json`. Il cambio vale dal giro dopo.
 
+**Prova sui siti veri (24/12, "Controlla foto" su GitHub):** `robots.txt` va bene per tutti i siti accesi; La Voce di Aprilia non risponde, ma il suo indirizzo non esisteva già prima. Le foto provate si caricano tutte. In Libera Uscita al posto della foto manda un'immagine segnaposto: vale come un no, quindi è `senzaFoto`.
+
 ## 2. Registro dei trattamenti
 
 Titolare: Simone Tedeschi, info@aprilialive.it.
