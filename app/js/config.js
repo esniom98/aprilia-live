@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.21.0';
+export const VERSIONE_APP = '0.21.1';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -82,8 +82,8 @@ export const URL_NOVITA = [
 // Se cambia, va rifatto anche il codice da inquadrare (icone/qr.svg).
 export const INDIRIZZO_APP = 'https://aprilialive.it/';
 
-// Dove si mandano i conteggi anonimi (js/conta.js, admin/server/conta.mjs). Vuoto = spento: si accende insieme all'informativa privacy.
-export const INDIRIZZO_CONTEGGIO = '';
+// Dove si mandano i conteggi anonimi (js/conta.js, admin/server/conta.mjs). Acceso dal 24/12/2026. Vuoto = spento: anche la pagina Privacy cambia da sola.
+export const INDIRIZZO_CONTEGGIO = 'https://conta.aprilialive.it/';
 
 // Ogni quanti minuti l'app ricontrolla le notizie mentre è aperta.
 export const MINUTI_RICONTROLLO = 5;

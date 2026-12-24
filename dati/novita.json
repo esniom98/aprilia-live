@@ -2,6 +2,18 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.21.1",
+      "data": "2026-12-24",
+      "titolo": "Statistiche anonime",
+      "voci": [
+        {
+          "tipo": "novita",
+          "titolo": "Contiamo solo i totali",
+          "testo": "Ci aiutano a migliorare l'app, senza sapere chi sei. Le spegni in Impostazioni, alla voce Privacy."
+        }
+      ]
+    },
+    {
       "versione": "0.21.0",
       "data": "2026-12-24",
       "titolo": "Privacy, contatti e fonti",
