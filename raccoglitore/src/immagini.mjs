@@ -1,4 +1,4 @@
-// Foto delle notizie. Tre lavori, tutti con poche richieste per giro e rispettando robots.txt:
+// Foto delle notizie. Quattro lavori, tutti con poche richieste per giro e rispettando robots.txt:
 // (Le foto scritte nei feed si leggono in rss.mjs; normalizzaImmagine porta http → https e completa gli indirizzi.)
 // 1. trovaFotoMancanti: per le notizie recenti senza foto si apre la pagina dell'articolo e si legge l'immagine
 //    di anteprima (og:image), la stessa che usano WhatsApp e Facebook per l'anteprima di un link.
@@ -10,6 +10,8 @@
 //    può essere un blocco per i programmi automatici che sul telefono non c'è (l'app ha comunque le riserve).
 // 3. togliPubblicita: i banner pubblicitari presi per foto (anche nelle notizie già in archivio) si tolgono
 //    e si cerca la foto della pagina dell'articolo.
+// 4. alleggerisciFoto: se la foto pesa troppo e il sito è fatto con WordPress, si prende la stessa foto nella misura
+//    da telefono che il sito ha già pronta (es. 74 KB invece di 703 KB).
 import { vietato } from './robots.mjs';
 import { decodifica, ePubblicita, normalizzaImmagine } from './rss.mjs';
 
@@ -197,4 +199,50 @@ export async function controllaFoto(articoli, { fetchFn, adesso, massimo = 15, g
     }
   }
   return { controllate: candidati.length, rotte };
+}
+
+const PESO_MASSIMO = 200 * 1024;
+const LARGHEZZA_MINIMA = 700; // sotto, sulla scheda grande la foto si vedrebbe sgranata
+
+/** Tra le misure pronte di una foto (elenco pubblico dei media di WordPress) la più piccola larga almeno 700 punti e più leggera dell'originale. */
+export function misuraLeggera(media, urlFoto, peso = Infinity) {
+  const voce = (Array.isArray(media) ? media : []).find((m) => m?.source_url === urlFoto);
+  return Object.values(voce?.media_details?.sizes ?? {})
+    .filter((m) => m.width >= LARGHEZZA_MINIMA && m.source_url !== urlFoto && /^https:\/\//.test(m.source_url ?? '') && m.filesize > 0 && m.filesize < peso)
+    .sort((a, b) => a.width - b.width)[0]?.source_url ?? null;
+}
+
+/**
+ * Sostituisce le foto pesanti (oltre 200 KB) delle notizie recenti con la misura da telefono dello stesso sito.
+ * Ogni foto si prova una volta (`immaginePesata`), al massimo `massimo` per giro; se qualcosa non va resta l'originale.
+ */
+export async function alleggerisciFoto(articoli, { fetchFn, adesso, massimo = 10, giorni = 3 } = {}) {
+  const limite = adesso - giorni * 24 * 3600e3;
+  const candidati = articoli
+    .filter((a) => a.immagine && a.immaginePesata !== a.immagine && /^https:\/\/[^?]+\/wp-content\/uploads\//.test(a.immagine) && new Date(a.data).getTime() >= limite)
+    .sort((a, b) => new Date(b.data) - new Date(a.data))
+    .slice(0, massimo);
+  const permesso = controlloRobots(fetchFn);
+  const esiti = new Map();
+  let alleggerite = 0;
+  for (const a of candidati) {
+    const originale = a.immagine;
+    if (!esiti.has(originale)) {
+      let leggera = null;
+      try {
+        const { esito, peso } = await provaFoto(fetchFn, originale);
+        const elenco = new URL(`${originale.split('/wp-content/')[0]}/wp-json/wp/v2/media`);
+        if (esito === 'ok' && peso > PESO_MASSIMO && await permesso(elenco.href)) {
+          const nome = decodeURIComponent(originale.split('/').pop()).replace(/\.[a-z0-9]+$/i, '').replace(/-scaled$/, '');
+          elenco.search = new URLSearchParams({ search: nome, per_page: '5', _fields: 'source_url,media_details' });
+          leggera = misuraLeggera(JSON.parse(await scarica(fetchFn, elenco.href)), originale, peso);
+        }
+      } catch { /* sito senza elenco pubblico o che non risponde: resta l'originale */ }
+      esiti.set(originale, leggera);
+    }
+    const leggera = esiti.get(originale);
+    if (leggera) { a.immagine = leggera; alleggerite++; }
+    a.immaginePesata = a.immagine;
+  }
+  return { provate: candidati.length, alleggerite };
 }

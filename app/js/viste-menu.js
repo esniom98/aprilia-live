@@ -38,6 +38,7 @@ function foto(lista = []) {
     onerror: (e) => { if (++i < lista.length) e.target.src = lista[i]; else e.target.remove(); } });
 }
 
+// Le foto si scaricano solo quando servono: quella che si vede e la prossima (una foto di giornale può pesare centinaia di KB).
 // Le ultime notizie a scorrimento: cambiano da sole ogni 6 secondi spostandosi verso sinistra; i pallini permettono di sceglierle.
 const SECONDI_NOTIZIA = 6;
 let notiziaCorrente = 0;
@@ -46,13 +47,23 @@ function carosello(ctx, voci) {
   const n = voci.length;
   const riduci = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const slide = (x, copia) => h('button', { type: 'button', class: 'menu-notizia', tabindex: '-1', 'aria-hidden': copia ? 'true' : null, onclick: () => ctx.apri({ link: x.link }) },
-    foto(x.foto), h('span', { class: 'testi' }, x.meta && h('span', { class: 'meta' }, x.meta), h('span', { class: 'titolo' }, x.titolo)));
+    h('span', { class: 'testi' }, x.meta && h('span', { class: 'meta' }, x.meta), h('span', { class: 'titolo' }, x.titolo)));
   const track = h('div', { class: 'menu-track' }, ...voci.map((x) => slide(x, false)), slide(voci[0], true)); // la copia della prima chiude il giro senza salti
+  const caricate = new Set();
+  const carica = (i) => {
+    const k = (i + n + 1) % (n + 1); // le posizioni sono n + 1: l'ultima è la copia della prima
+    if (caricate.has(k)) return;
+    caricate.add(k);
+    const img = foto(voci[k % n].foto);
+    if (img) track.children[k].prepend(img);
+  };
   const pallini = voci.map((_, i) => h('button', { type: 'button', class: 'menu-pallino', 'aria-label': `Notizia ${i + 1} di ${n}`, onclick: () => { mostra(i); riparti(); } }));
   const mostra = (i, anima = true) => {
     track.style.transition = anima && !riduci ? '' : 'none';
     track.style.transform = `translateX(${-100 * i}%)`;
     notiziaCorrente = i % n;
+    carica(i);
+    if (i < n) carica(i + 1);
     pallini.forEach((p, k) => { p.classList.toggle('attivo', k === notiziaCorrente); if (k === notiziaCorrente) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
     [...track.children].forEach((el, k) => { el.tabIndex = k === notiziaCorrente ? 0 : -1; });
   };
@@ -73,7 +84,7 @@ function carosello(ctx, voci) {
   };
   const finestra = h('div', { class: 'menu-finestra' }, track);
   let inizio = null, trascinato = false;
-  finestra.addEventListener('pointerdown', (e) => { inizio = { x: e.clientX, y: e.clientY, i: notiziaCorrente, largo: finestra.clientWidth || 1 }; trascinato = false; });
+  finestra.addEventListener('pointerdown', (e) => { inizio = { x: e.clientX, y: e.clientY, i: notiziaCorrente, largo: finestra.clientWidth || 1 }; trascinato = false; if (notiziaCorrente > 0) carica(notiziaCorrente - 1); });
   finestra.addEventListener('pointermove', (e) => {
     if (!inizio) return;
     const dx = e.clientX - inizio.x;

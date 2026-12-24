@@ -95,6 +95,18 @@ test('farmacie con dati incerti: mai "aperta" o "chiusa"', () => {
   assert.equal(testoOrari(per('toscanini')), 'Orari da controllare');
 });
 
+test('anno nuovo senza calendario nuovo: fino a prorogaFino si dice "di solito", poi niente', () => {
+  const d = { validoAnno: 2026, prorogaFino: '2027-02-28' };
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-30', '10:00'), d).testo, 'Aperta fino alle 13:00');
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-31', '23:00'), d).testo, 'Chiusa'); // niente promesse sicure sull'anno nuovo
+  assert.equal(statoFarmacia(per('asole'), alle('2027-01-01', '10:00'), d).tipo, 'festivo');
+  assert.deepEqual(statoFarmacia(per('asole'), alle('2027-01-04', '10:00'), d), { tipo: 'aperta', testo: 'Di solito aperta fino alle 13:00' });
+  assert.equal(statoFarmacia(per('asole'), alle('2027-01-04', '14:00'), d).testo, 'Di solito chiusa · riapre alle 16:00');
+  assert.equal(statoFarmacia(per('asole'), alle('2027-03-01', '10:00'), d), null);
+  assert.equal(statoFarmacia(per('asole'), alle('2028-01-04', '10:00'), d), null);
+  assert.equal(raggruppa(dati.farmacie, alle('2027-01-04', '10:00'), dati).incerte.length, raggruppa(dati.farmacie, alle('2026-12-16', '10:00'), dati).incerte.length);
+});
+
 test('fuori dall\'anno dei dati (2026) non si dice nulla', () => {
   assert.equal(statoFarmacia(per('asole'), alle('2027-01-12', '10:00')), null);
   assert.equal(statoFarmacia(per('asole'), alle('2026-12-31', '23:00')).tipo, 'chiusa'); // 31/12 è ancora 2026

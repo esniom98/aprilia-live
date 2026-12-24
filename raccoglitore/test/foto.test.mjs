@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { leggiFeed, ePubblicita } from '../src/rss.mjs';
-import { immagineDaPagina, versioneLeggera, trovaFotoMancanti, controllaFoto, togliPubblicita } from '../src/immagini.mjs';
+import { immagineDaPagina, versioneLeggera, trovaFotoMancanti, controllaFoto, togliPubblicita, alleggerisciFoto } from '../src/immagini.mjs';
 import { trovaNelFeed, trovaOriginaliGoogle, indirizzoRicerca } from '../src/originali-google.mjs';
 import { costruisciStorie } from '../src/classifica.mjs';
 
@@ -229,4 +229,34 @@ test('Google Notizie: se l\'articolo non è più nel feed (solo le ultime notizi
   assert.equal(arts[0].immagine, 'https://g.test/up/caligola.jpg');
   assert.equal(arts[1].link, 'https://news.google.com/rss/articles/B');
   assert.ok(!chiamate.some((u) => u.startsWith('https://nocerca.test/?s=')));
+});
+
+test('foto pesanti: si prende la misura da telefono già pronta sul sito; leggere, altri siti ed errori restano come sono', async () => {
+  const su = (n) => `https://s.test/wp-content/uploads/2026/12/${n}`;
+  const arts = [
+    { id: 'p', data: oreFa(1), immagine: su('grande-scaled.jpg') },
+    { id: 'l', data: oreFa(2), immagine: su('leggera.jpg') },
+    { id: 's', data: oreFa(3), immagine: su('senza-misure.jpg') },
+    { id: 'r', data: oreFa(4), immagine: 'https://rotto.test/wp-content/uploads/a.jpg' },
+    { id: 'c', data: oreFa(5), immagine: 'https://cdn.test/foto.jpg' }
+  ];
+  const chieste = [];
+  const fetchFn = async (url, opz = {}) => {
+    chieste.push(url);
+    if (opz.method === 'HEAD') { const r = risposta('', { tipo: 'image/jpeg' }); r.headers.set('content-length', url.includes('leggera') ? '90000' : '700000'); return r; }
+    if (url.endsWith('/robots.txt')) return nonTrovato();
+    if (url.startsWith('https://s.test/wp-json/') && url.includes('search=grande&')) return risposta(JSON.stringify([
+      { source_url: su('grande-altra.jpg'), media_details: { sizes: { large: { width: 750, filesize: 1000, source_url: su('sbagliata.jpg') } } } },
+      { source_url: su('grande-scaled.jpg'), media_details: { sizes: {
+        medium: { width: 200, filesize: 7000, source_url: su('grande-200x150.jpg') },
+        enorme: { width: 1536, filesize: 285000, source_url: su('grande-1536x1152.jpg') },
+        large: { width: 750, filesize: 74000, source_url: su('grande-750x563.jpg') } } } }]));
+    if (url.startsWith('https://s.test/wp-json/')) return risposta('[]');
+    return risposta('', { status: 500 });
+  };
+  assert.deepEqual(await alleggerisciFoto(arts, { fetchFn, adesso: ADESSO }), { provate: 4, alleggerite: 1 });
+  assert.deepEqual(arts.map((a) => a.immagine), [su('grande-750x563.jpg'), su('leggera.jpg'), su('senza-misure.jpg'), 'https://rotto.test/wp-content/uploads/a.jpg', 'https://cdn.test/foto.jpg']);
+  const quante = chieste.length;
+  await alleggerisciFoto(arts, { fetchFn, adesso: ADESSO }); // ogni foto si prova una volta sola
+  assert.equal(chieste.length, quante);
 });

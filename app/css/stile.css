@@ -458,7 +458,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .rif-legenda { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
 .rif-leg { display: flex; align-items: center; gap: 10px; font-size: calc(14px * var(--scala-testo)); font-weight: 600; }
 .rif-eco { gap: 4px; padding: 12px; }
-.rif-zona-btn { display: flex; align-items: center; gap: 14px; width: 100%; min-height: calc(64px * var(--scala-testo)); padding: 8px 12px; border: 2px solid transparent; border-radius: var(--raggio); background: var(--scheda); color: var(--testo); font: inherit; text-align: left; }
+.rif-zona-btn { flex: none; display: flex; align-items: center; gap: 14px; width: 100%; min-height: calc(64px * var(--scala-testo)); padding: 8px 12px; border: 2px solid transparent; border-radius: var(--raggio); background: var(--scheda); color: var(--testo); font: inherit; text-align: left; }
 .rif-zona-btn[aria-pressed="true"] { border-color: var(--c-rifiuti); }
 .rif-zona-num { flex: none; width: calc(44px * var(--scala-testo)); height: calc(44px * var(--scala-testo)); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--c-rifiuti); color: var(--sfondo); font-weight: 800; font-size: calc(20px * var(--scala-testo)); }
 .rif-zona-testi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
