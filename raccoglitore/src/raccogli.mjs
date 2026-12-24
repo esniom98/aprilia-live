@@ -10,7 +10,7 @@ import { costruisciStorie, trovaUltimaOra } from './classifica.mjs';
 import { elencoDubbie, controlliDaGuardare } from './coerenza.mjs';
 import { suggerisciSezioni, casiDaImparare, AIUTO_SUGGERIMENTI } from './impara.mjs';
 import { scegliTop, ordinaConTop } from './top.mjs';
-import { vietato, leggiRobots, USER_AGENT } from './robots.mjs';
+import { vietato, leggiRobots, ricordaRobots, USER_AGENT } from './robots.mjs';
 import { eAprilia, ammessa, soloComeFonte, cittaCerta } from './omonimie.mjs';
 import { luogoPrincipale } from './rilevanza.mjs';
 import { leggiRisultatiGoogle } from './scopri-siti.mjs';
@@ -146,6 +146,8 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   // I testi sono dei giornali: NON vanno nel repository (che è pubblico). Stanno in .cache/ (cache di GitHub Actions, non salvata con git).
   const testiFile = path.join(radice, '.cache', 'testi.json');
   const giudiziFile = path.join(cartellaDati, 'giudizi.json');
+  const robotsFile = path.join(radice, '.cache', 'robots.json');
+  const robotsLetti = ricordaRobots(await leggiJson(robotsFile, {}));
   const testi = new Map(Object.entries((await leggiJson(testiFile, { testi: {} })).testi ?? {}));
   const giudizi = new Map(Object.entries((await leggiJson(giudiziFile, { giudizi: {} })).giudizi ?? {}));
 
@@ -270,6 +272,7 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   await writeFile(archivioFile, JSON.stringify({ articoli }, null, 1));
   await writeFile(statoFile, JSON.stringify(stato, null, 2));
   await mkdir(path.dirname(testiFile), { recursive: true });
+  await writeFile(robotsFile, JSON.stringify(robotsLetti) + '\n');
   await writeFile(testiFile, JSON.stringify({ _aiuto: 'Testo degli articoli (prime righe), letto dal feed o dalla pagina del giornale (raccoglitore/src/lettura.mjs). Serve solo al raggruppamento; non si salva nel repository.', testi: Object.fromEntries([...testi].sort(([x], [y]) => x.localeCompare(y))) }) + '\n');
   // risposte del giudice: si tengono 30 giorni
   for (const [k, g] of giudizi) if (Date.parse(g.quando ?? 0) < adesso - 30 * GIORNO) giudizi.delete(k);

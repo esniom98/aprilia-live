@@ -4,20 +4,32 @@
 //  - vale il gruppo scritto per il nostro programma (AprilialiveBot), se c'è; altrimenti quello per tutti ("*");
 //  - tra Allow e Disallow vince la regola più lunga (più precisa); a parità vince Allow;
 //  - "*" vale qualsiasi testo, "$" in fondo vuol dire "finisce qui".
-//  - se robots.txt non c'è (risposta 4xx) si può leggere; se il sito non risponde o ha un guasto (5xx, 429) non si legge, si riprova al giro dopo.
+//  - se robots.txt non c'è (risposta 4xx) si può leggere; se il sito non risponde o ha un guasto (5xx, 429) vale la copia delle ultime 24 ore; senza copia non si legge, si riprova al giro dopo.
 
 /** Come si presenta il nostro programma ai siti: nome vero e pagina che spiega cosa fa. */
 export const USER_AGENT = 'AprilialiveBot/0.1 (+https://aprilialive.it/fonti)';
 
+// Gli ultimi robots.txt letti ({ origine: { testo, letto } }): lo standard (RFC 9309) permette di usare una copia fino a 24 ore.
+// Così non si chiede lo stesso file a ogni giro, e un sito che per un momento non risponde si legge con le regole che ha scritto lui.
+const ORA = 3600e3;
+let memoria = null;
+/** Accende la memoria (raccogli.mjs, dati in .cache/robots.json) e la restituisce, da salvare a fine giro. */
+export function ricordaRobots(salvati = {}) { memoria = salvati; return memoria; }
+
 /** Legge robots.txt di un sito: il testo, '' se non c'è, null se non si riesce a sapere (vietato() lo tratta come un no). */
-export async function leggiRobots(fetchFn, origine) {
+export async function leggiRobots(fetchFn, origine, adesso = Date.now()) {
+  const copia = memoria?.[origine];
+  if (copia && adesso - copia.letto < ORA) return copia.testo;
   try {
     const r = await fetchFn(`${origine}/robots.txt`, { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(20000), redirect: 'follow' });
-    if (r.ok) return await r.text();
-    return r.status >= 400 && r.status < 500 && r.status !== 429 ? '' : null;
-  } catch {
-    return null;
-  }
+    // 202 = pagina di controllo anti-robot, non il file vero
+    const testo = r.status === 202 ? null : r.ok ? await r.text() : r.status >= 400 && r.status < 500 && r.status !== 429 ? '' : null;
+    if (testo !== null) {
+      if (memoria) memoria[origine] = { testo, letto: adesso };
+      return testo;
+    }
+  } catch { /* non risponde: vale la copia, se c'è */ }
+  return copia && adesso - copia.letto < 24 * ORA ? copia.testo : null;
 }
 
 const NOSTRO = /apriliabot|aprilialive/i;

@@ -10,7 +10,7 @@
 | Titolo, nome del giornale, collegamento ed estratto di 140 caratteri al massimo | `MASSIMO_ESTRATTO` in `raccogli.mjs` | [Art. 43-bis, legge 633/1941](https://www.brocardi.it/legge-diritto-autore/titolo-i/capo-iv/sezione-ii/art43bis.html), commi 6 e 7: collegamenti ed estratti molto brevi sono liberi se non sostituiscono la lettura |
 | L'articolo si legge sul sito del giornale | app | Come sopra |
 | Foto mai copiate, chieste dicendo che arriviamo da aprilialive.it; con 401 o 403 si tolgono | `immagini.mjs`, `viste.js` | Corte UE, C-392/19: se il sito blocca l'uso su altre pagine serve il permesso |
-| `robots.txt` rispettato; se il sito è guasto o non risponde non si legge | `robots.mjs` | Il dubbio vale come un no |
+| `robots.txt` rispettato; se il sito non risponde vale la copia letta nelle ultime 24 ore, come permette lo standard (RFC 9309); senza copia non si legge | `robots.mjs` | Il dubbio vale come un no |
 | Testo degli articoli solo per raggruppare, mai pubblicato; non si legge se c'è il segnale `tdm-reservation` | `lettura.mjs` | [Art. 70-quater](https://www.brocardi.it/legge-diritto-autore/titolo-i/capo-v/sezione-i/art70quater.html): analisi permessa se il titolare non se la riserva |
 | Nessun blocco aggirato; il programma si chiama AprilialiveBot e rimanda alla pagina Fonti | `robots.mjs` | Trasparenza |
 | Siti con condizioni che vietano la raccolta: spenti (ANSA, [punto 10.3](https://www.ansa.it/sito/static/condizioni_generali_di_servizio.html)) | `siti.json` | Contratto d'uso |
