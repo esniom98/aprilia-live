@@ -1,6 +1,61 @@
 {
  "articoli": [
   {
+   "id": "0eb2936ed130",
+   "titolo": "Meteo Aprilia, 26 dicembre 2026: schiarite e qualche nube nel giorno di Santo Stefano",
+   "sottotitolo": "Ad Aprilia, il 26 dicembre 2026 si preannuncia asciutto: ecco come cambieranno cielo, temperature e venti durante la giornata.",
+   "link": "https://www.studio93.it/meteo-aprilia-26-dicembre-2026-schiarite-e-qualche-nube-nel-giorno-di-santo-stefano",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/2nan0Q4ga42I8WN2ZMxPmeHjyqTtPZp9rB6SvM2A.jpg",
+   "data": "2026-12-25T14:00:06.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "a4a8ab37dc4e",
+   "titolo": "Damacar vi augura buon Natale e serene feste",
+   "sottotitolo": "APRILIA – Tutto il team di Damacar desidera ringraziare gli automobilisti ed i partner per la...",
+   "link": "https://www.aprilianews.it/attualita/damacar-vi-augura-buon-natale-e-serene-feste/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261225-WA0014-750x422.jpg",
+   "data": "2026-12-25T12:59:01.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"natale\" nel titolo (2 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261225-WA0014-750x422.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "bd087832c12d",
+   "titolo": "Aprilia: Incidente in via dei Rutuli, auto finisce contro il palo della luce",
+   "sottotitolo": "APRILIA – Auto esce fuori strada e travolge il palo della luce. Incidente ieri sera in...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-incidente-in-via-dei-rutuli-auto-finisce-contro-il-palo-della-luce/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261225-WA0002.jpg",
+   "data": "2026-12-25T11:36:38.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"incidente\" nel titolo, \"incidente\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261225-WA0002.jpg",
+   "immagineVerificata": true
+  },
+  {
    "id": "402e7b9b96fa",
    "titolo": "Aprilia, cosa si aspettano i cittadini dal 2027? Il sondaggio rivela le paure e le speranze degli apriliani",
    "sottotitolo": "Il 2026 è ormai agli sgoccioli. Un anno ricco di avvenimenti per la città di Aprilia, che si prepara a salutare gli ultimi giorni dell’anno per dare il benvenuto al 2027. Tra le…",
