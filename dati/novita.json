@@ -2,6 +2,18 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.21.2",
+      "data": "2026-12-25",
+      "titolo": "Nuova icona",
+      "voci": [
+        {
+          "tipo": "novita",
+          "titolo": "Le cinque rondini",
+          "testo": "L'icona è verde lime con le rondini di Aprilia, più facile da trovare sul telefono."
+        }
+      ]
+    },
+    {
       "versione": "0.21.1",
       "data": "2026-12-24",
       "titolo": "Statistiche anonime",
