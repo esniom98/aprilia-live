@@ -64,6 +64,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const esiti = await aggiorna(await apriArchivio('aprilia-live-conteggi', accesso), [
     env.COPIA_FATTA === 'si' && ['copia', async () => ({ esito: 'data', data: oggiRoma(adesso) })],
     env.PANNELLO_GITHUB_TOKEN && ['github', () => chiaveGithub(env.PANNELLO_GITHUB_TOKEN, env.GITHUB_REPOSITORY)],
+    // chiave che collega il codice privato ai dati pubblici (docs/piano-codice-privato.md): c'è solo dopo la divisione
+    env.CHIAVE_PONTE && ['ponte', () => chiaveGithub(env.CHIAVE_PONTE, env.GITHUB_REPOSITORY)],
     ['cloudflare', () => tokenCloudflare(accesso)],
     ['dominio', () => dominio(DOMINIO)]
   ].filter(Boolean), adesso);

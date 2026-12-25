@@ -21,6 +21,9 @@ concurrency:
 
 jobs:
   pubblica:
+    # Dopo la divisione (docs/piano-codice-privato.md) questo lavoro lo fa il repository pubblico
+    # (repo-pubblico/.github/workflows/pubblica-dominio.yml): qui non parte più.
+    if: github.repository == 'esniom98/aprilia-live'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

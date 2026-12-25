@@ -1,0 +1,10 @@
+# File di dati/ scritti a mano (da Claude nelle modifiche approvate da Simone).
+# Si cambiano SOLO nel repository privato del codice: avvisa-pubblico.yml li copia in quello pubblico.
+# Tutti gli altri file di dati/ (tranne dati/config/ e suggerimenti-siti.json, che restano privati)
+# li scrive il raccoglitore e stanno SOLO nel repository pubblico.
+farmacie.json
+numeri.json
+cosa-butto.json
+novita.json
+elezioni.json
+versione.json

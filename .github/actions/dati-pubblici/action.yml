@@ -1,0 +1,32 @@
+name: Dati pubblici
+description: >
+  Mette in dati/ i file scritti dal raccoglitore, presi dal repository pubblico esniom98/aprilia-live.
+  Serve quando il codice viene dal repository privato (aprilia-live-codice), che non li contiene.
+  I file scritti a mano (a-mano.txt) e dati/config/ restano quelli del codice.
+  Se il codice e i dati sono ancora nello stesso repository (prima della divisione) non fa niente.
+runs:
+  using: composite
+  steps:
+    - name: Serve?
+      id: serve
+      shell: bash
+      run: |
+        if git remote get-url origin | grep -q 'aprilia-live-codice'; then echo "si=si" >> "$GITHUB_OUTPUT"; else echo "Codice e dati nello stesso repository: niente da fare."; fi
+    - uses: actions/checkout@v4
+      if: steps.serve.outputs.si
+      with:
+        repository: esniom98/aprilia-live
+        ref: main
+        path: _pubblico
+    - name: Copia i dati del raccoglitore
+      if: steps.serve.outputs.si
+      shell: bash
+      run: |
+        mano=$(grep -v '^#' "${{ github.action_path }}/a-mano.txt")
+        n=0
+        for f in _pubblico/dati/*.json; do
+          b=$(basename "$f")
+          if echo "$mano" | grep -qx "$b"; then continue; fi
+          cp "$f" "dati/$b"; n=$((n+1))
+        done
+        echo "Copiati $n file di dati dal repository pubblico."

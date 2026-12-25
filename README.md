@@ -13,6 +13,8 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`, `rifiuti.json`, `necrologi.json`, `bus.json`: orari dei bus urbani (Astral), `cotral.json` e `treni.json`: bus Cotral e treni che passano da Aprilia, `numeri.json`: scritto a mano con fonte e data di ogni numero, `elezioni.json`: candidati scritti a mano, `elezioni-notizie.json`: notizie sul voto) e impostazioni modificabili (`config/`) |
 | `docs/` | Documenti del progetto (regole su giornali e privacy in [NORME-E-PRIVACY.md](docs/NORME-E-PRIVACY.md)) |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
+| `.github/actions/dati-pubblici/` | Prende i dati del raccoglitore dal repository pubblico (dopo la divisione: [docs/piano-codice-privato.md](docs/piano-codice-privato.md)); `a-mano.txt` elenca i file di `dati/` scritti a mano |
+| `repo-pubblico/` | Cosa va nel repository pubblico `esniom98/aprilia-live` (README e operazioni automatiche che girano lì: raccoglitore e pubblicazioni). Si modifica qui: `avvisa-pubblico.yml` lo copia |
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
 | `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio (per Google) |
 | `admin/` | Il pannello admin (`pubblico/`: pagine, `server/`: accesso, salvataggi e conteggi anonimi). Online su `admin.aprilialive.it` con `pubblica-pannello.yml` |

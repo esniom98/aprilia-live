@@ -31,6 +31,8 @@ Regola di GitHub su `main`: vietato cancellare il ramo e riscrivere la cronologi
 
 **Stato: da attivare.** Claude non può creare questa regola, serve Simone. GitHub la applica gratis solo sui repository pubblici, quindi si attiva una volta sola, sul repository pubblico che nasce quando il codice diventa privato. Sul repository privato la difesa è la copia giornaliera.
 
+Questi passi sono anche il passo 7 di `docs/piano-codice-privato.md`, così si fanno insieme alla divisione.
+
 Passi, nel repository pubblico: Settings > Rules > Rulesets > New ruleset > New branch ruleset. Nome "Proteggi main", Enforcement "Active", Add target > Include default branch, spuntare solo "Restrict deletions" e "Block force pushes", Create. Le altre voci restano spente: fermerebbero i salvataggi automatici.
 
 ## 3. Scadenze
@@ -38,7 +40,8 @@ Passi, nel repository pubblico: Settings > Rules > Rulesets > New ruleset > New 
 | Cosa | Come si legge la data | Se scade |
 |---|---|---|
 | Chiave GitHub del pannello (`PANNELLO_GITHUB_TOKEN`) | la dice GitHub quando si usa la chiave | il pannello non legge e non salva |
-| Token di Cloudflare (`CLOUDFLARE_API_TOKEN`) | la dice Cloudflare | si fermano pubblicazione e copie |
+| Chiave tra codice e dati (`CHIAVE_PONTE`, solo dopo la divisione: `docs/piano-codice-privato.md`) | la dice GitHub quando si usa la chiave | si fermano raccoglitore e pubblicazioni; si rinnova nel repository del codice e la copia nel pubblico `collega-pubblico.yml` |
+| Token di Cloudflare (`CLOUDFLARE_API_TOKEN`) | la dice Cloudflare | si fermano pubblicazione e copie; dopo la divisione, se cambia, si rilancia `collega-pubblico.yml` per copiarlo nel pubblico |
 | Dominio `aprilialive.it` | registro dei domini .it | si spengono sito, pannello ed email |
 
 - Le date vanno nell'archivio del pannello (tabella `sicurezza`), mai le chiavi. Se una lettura fallisce resta la data di prima.

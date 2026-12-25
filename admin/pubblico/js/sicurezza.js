@@ -23,11 +23,17 @@ const PASSI = {
     ['Apri ', via('i segreti del progetto', `${p}/settings/secrets/actions`), ', tocca la matita accanto a PANNELLO_GITHUB_TOKEN, incolla e salva.'],
     ['Apri ', via('Pubblica il pannello', `${p}/actions/workflows/pubblica-pannello.yml`), ' e tocca "Run workflow".'],
     ['Dopo due minuti ricarica il pannello: se le notizie si vedono, è a posto.']] },
+  ponte: { senza: 'Le notizie non si aggiornano più e le novità non arrivano sul sito. Quello che è già online resta.', passi: (p) => [
+    ['Apri ', via('le tue chiavi su GitHub', 'https://github.com/settings/personal-access-tokens'), ' e tocca quella chiamata "aprilia-live-ponte".'],
+    ['Tocca "Regenerate token", scegli 366 giorni e copia la chiave nuova. Si vede una volta sola.'],
+    ['Apri ', via('i segreti del progetto', `${p}/settings/secrets/actions`), ', tocca la matita accanto a CHIAVE_PONTE, incolla e salva.'],
+    ['Apri ', via('Collega il repository pubblico', `${p}/actions/workflows/collega-pubblico.yml`), ' e tocca "Run workflow": copia la chiave anche nel repository dei dati.']] },
   cloudflare: { senza: 'Le novità non arrivano più sul sito e si ferma la copia di sicurezza. Quello che è già online resta.', passi: (p) => [
     ['Apri ', via('i tuoi token su Cloudflare', 'https://dash.cloudflare.com/profile/api-tokens'), ' e trova quello di Aprilia Live.'],
     ['Se non è ancora scaduto: tocca i tre puntini, "Edit", e sposta avanti la data in fondo (TTL). Hai finito: la chiave resta la stessa.'],
     ['Se è già scaduto: tocca i tre puntini, "Roll", e copia il token nuovo.'],
-    ['Solo in questo caso apri ', via('i segreti del progetto', `${p}/settings/secrets/actions`), ', tocca la matita accanto a CLOUDFLARE_API_TOKEN, incolla e salva.']] },
+    ['Solo in questo caso apri ', via('i segreti del progetto', `${p}/settings/secrets/actions`), ', tocca la matita accanto a CLOUDFLARE_API_TOKEN, incolla e salva.'],
+    ['Se il progetto è già diviso in codice e dati, apri anche ', via('Collega il repository pubblico', `${p}/actions/workflows/collega-pubblico.yml`), ' e tocca "Run workflow": copia il token nel repository dei dati.']] },
   dominio: { senza: 'Si spengono il sito, l\'app per chi la apre da aprilialive.it, il pannello e l\'email info@aprilialive.it.', passi: () => [
     ['Entra nell\'', via('area clienti di Aruba', 'https://admin.aruba.it'), '.'],
     ['Apri il dominio aprilialive.it e controlla che il rinnovo automatico sia acceso e che la carta sia valida.'],

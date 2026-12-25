@@ -1,0 +1,60 @@
+name: Avvisa il repository pubblico
+
+# Solo nel repository privato del codice (esniom98/aprilia-live-codice), dopo la divisione (docs/piano-codice-privato.md).
+# A ogni modifica approvata su main:
+#  1. copia nel repository pubblico esniom98/aprilia-live i file di dati scritti a mano (.github/actions/dati-pubblici/a-mano.txt)
+#     e le operazioni automatiche che girano lì (cartella repo-pubblico/);
+#  2. se è cambiata l'app o il sito, fa ripartire lì la pubblicazione (aprilialive.it e esniom98.github.io/aprilia-live).
+# Dura meno di un minuto: i minuti gratuiti dei repository privati sono pochi (2.000 al mese).
+# Serve il segreto CHIAVE_PONTE (vedi docs/piano-codice-privato.md, passo 5).
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'sito/**', 'dati/*.json', 'dati/config/pagine-google.json', 'repo-pubblico/**', '.github/actions/**', '.github/workflows/avvisa-pubblico.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avvisa-pubblico
+  cancel-in-progress: false
+
+jobs:
+  avvisa:
+    if: github.repository == 'esniom98/aprilia-live-codice'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.CHIAVE_PONTE }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/checkout@v4
+        with:
+          repository: esniom98/aprilia-live
+          token: ${{ secrets.CHIAVE_PONTE }}
+          ref: main
+          path: _pubblico
+      - name: Copia file scritti a mano e operazioni automatiche
+        run: |
+          for b in $(grep -v '^#' .github/actions/dati-pubblici/a-mano.txt); do cp "dati/$b" "_pubblico/dati/$b"; done
+          cp -r repo-pubblico/. _pubblico/
+          cd _pubblico
+          git config user.name "aprilia-live-bot"
+          git config user.email "aprilia-live-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Niente da copiare."; else
+            git commit -m "Dal codice: $(git -C .. log -1 --format=%s | head -c 100)"
+            git pull --rebase --autostash
+            git push
+          fi
+      - name: Fa ripartire la pubblicazione
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && git diff --quiet HEAD~1 HEAD -- app sito dati/versione.json dati/novita.json dati/cosa-butto.json dati/config/pagine-google.json 2>/dev/null; then
+            echo "L'app e il sito non sono cambiati: niente da pubblicare."; exit 0
+          fi
+          for w in pubblica-sito.yml pubblica-dominio.yml; do
+            gh api -X POST "repos/esniom98/aprilia-live/actions/workflows/$w/dispatches" -f ref=main && echo "Partito $w"
+          done
