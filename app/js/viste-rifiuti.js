@@ -1,5 +1,6 @@
 // Schermata "Rifiuti": scelta della zona (la prima volta) e poi oggi, domani e i prossimi giorni. Si apre dalla scheda Rifiuti del menù.
-import { h, icona } from './dom.js';
+import { h, icona, collegamento } from './dom.js';
+import { indirizzo } from './indirizzi.js';
 import { TIPI, NOMI, ZONE, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, prossimiGiorni, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno, nomeGiornoBreve, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi } from './rifiuti.js';
 
 // Un simbolo per rifiuto, scelto per riconoscerlo a colpo d'occhio (e il nome è sempre scritto accanto: il colore da solo non basta).
@@ -32,7 +33,7 @@ function sceltaZona(ctx, haZona) {
   return [
     h('h1', { class: 'titolo-vista' }, 'In quale zona abiti?'),
     h('p', { class: 'nota' }, 'Lo scegli una volta sola. La zona resta solo sul tuo telefono.'),
-    ...ZONE.map((z) => h('button', { type: 'button', class: 'rif-zona-btn', 'data-fuoco': `zona-${z.n}`, 'aria-pressed': String(attuale === z.n), 'aria-label': `Zona ${z.n}: ${z.luoghi}`, onclick: () => scegli(z.n) },
+    ...ZONE.map((z) => collegamento(`${indirizzo('rifiuti')}/zona-${z.n}`, { class: 'rif-zona-btn', 'data-fuoco': `zona-${z.n}`, 'aria-current': String(attuale === z.n), 'aria-label': `Zona ${z.n}: ${z.luoghi}` }, () => scegli(z.n),
       h('span', { class: 'rif-zona-num', 'aria-hidden': 'true' }, String(z.n)),
       h('span', { class: 'rif-zona-testi', 'aria-hidden': 'true' }, h('strong', {}, `Zona ${z.n}`), h('span', {}, z.luoghi)),
       h('span', { class: 'rif-vai', 'aria-hidden': 'true' }, '›'))),

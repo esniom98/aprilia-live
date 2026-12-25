@@ -1,5 +1,6 @@
 // Prepara il sito per il dominio: l'app più una pagina vera per ogni servizio, la mappa del sito e robots.txt.
 // Uso: node sito/genera.mjs (scrive nella cartella _sito, che non va nel repository)
+import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,12 +11,26 @@ export const DOMINIO = 'https://aprilialive.it';
 const RADICE = fileURLToPath(new URL('..', import.meta.url));
 // I dati che l'app legge (gli altri file di dati/ servono solo al raccoglitore)
 const DATI = ['notizie', 'versione', 'novita', 'meteo', 'farmacie', 'turno', 'rifiuti', 'cosa-butto', 'necrologi', 'numeri', 'bus', 'cotral', 'treni', 'elezioni', 'elezioni-notizie'];
+const STATO_MAPPA = 'mappa-stato.json'; // pubblicato con il sito: per ogni pagina l'impronta del testo e quando è cambiato
+const NOMI_BREVI = { menu: 'Aprilia Live', home: 'Notizie', farmacie: 'Farmacie', bus: 'Trasporti', rifiuti: 'Rifiuti', oggi: 'Meteo', numeri: 'Numeri utili' };
 const VIE_MENU = ['menu', 'home', 'farmacie', 'bus', 'rifiuti', 'oggi', 'numeri', 'fonti', 'contatti', 'privacy'];
 
 const cambia = (testo, cerca, nuovo) => {
   if (testo.split(cerca).length !== 2) throw new Error(`index.html è cambiato: non trovo una volta sola ${cerca}`);
   return testo.replace(cerca, () => nuovo);
 };
+
+// I dati strutturati (schema.org): nome e logo del sito nella pagina iniziale, il percorso ("Aprilia Live > Rifiuti > Zona 1") nelle altre.
+const nomeBreve = (x) => x.breve ?? NOMI_BREVI[x.vista] ?? x.titolo;
+function datiStrutturati(pagina, tutte) {
+  const home = `${DOMINIO}/`;
+  if (pagina.vista === 'menu') return { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', '@id': `${home}#sito`, name: 'Aprilia Live', alternateName: [NOME_SITO, 'aprilialive.it'], url: home, inLanguage: 'it', publisher: { '@id': `${home}#chi` } },
+    { '@type': 'Organization', '@id': `${home}#chi`, name: 'Aprilia Live', url: home, logo: `${DOMINIO}/icone/icona-512.png`, description: PAGINE.menu.descrizione }] };
+  const sezione = tutte.find((x) => x.vista === pagina.vista); // la prima pagina di una sezione è quella principale (/rifiuti, /notizie)
+  const passi = [tutte.find((x) => x.vista === 'menu'), sezione, sezione.via !== pagina.via && pagina].filter(Boolean);
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: passi.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: nomeBreve(x), item: DOMINIO + x.via })) };
+}
 
 /** La pagina completa, partendo da app/index.html. */
 export function paginaHtml(modello, pagina, tutte, scritte = {}) {
@@ -27,19 +42,50 @@ export function paginaHtml(modello, pagina, tutte, scritte = {}) {
     pagina.google ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">',
     ...Object.entries({ 'og:type': 'website', 'og:site_name': 'Aprilia Live', 'og:locale': 'it_IT', 'og:title': titolo, 'og:description': descrizione, 'og:url': url, 'og:image': `${DOMINIO}/icone/condividi.png` }).map(([k, v]) => `<meta property="${k}" content="${sicuro(v)}">`),
     '<meta name="twitter:card" content="summary_large_image">',
-    pagina.vista === 'menu' && `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Aprilia Live', alternateName: NOME_SITO, url: `${DOMINIO}/`, inLanguage: 'it' })}</script>`,
+    pagina.google && `<script type="application/ld+json">${JSON.stringify(datiStrutturati(pagina, tutte)).replace(/</g, '\\u003c')}</script>`,
     '<style>.testo-pagina { max-width: 760px; margin: 0 auto; padding: 24px 18px; line-height: 1.5; } .testo-pagina a { color: inherit; }</style>'
   ].filter(Boolean).join('\n');
-  const menu = VIE_MENU.map((v) => tutte.find((x) => x.vista === v)).map((x) => `<a href="${x.via}">${sicuro(x.vista === 'menu' ? 'Aprilia Live' : x.titolo)}</a>`).join(' · ');
-  let html = cambia(modello, '<meta charset="utf-8">', `<meta charset="utf-8">\n${testa}`);
+  const menu = VIE_MENU.map((v) => tutte.find((x) => x.vista === v)).map((x) => `<a href="${x.via}">${sicuro(nomeBreve(x))}</a>`).join(' · ');
+  // app/index.html, per l'indirizzo di riserva su GitHub, indica come pagina principale il dominio: qui ogni pagina ha la sua
+  const senza = cambia(modello, `<link rel="canonical" href="${DOMINIO}/">\n`, '');
+  let html = cambia(senza, '<meta charset="utf-8">', `<meta charset="utf-8">\n${testa}`);
   html = cambia(html, vecchi[0], `<title>${sicuro(titolo)}</title>`);
   html = cambia(html, vecchi[1], `<meta name="description" content="${sicuro(descrizione)}">`);
   return cambia(html, 'tabindex="-1"></main>', `tabindex="-1"><div class="testo-pagina"><h1>${sicuro(pagina.titolo)}</h1>${pagina.testo}<nav>${menu}</nav></div></main>`);
 }
 
-export const mappaDelSito = (pagine, giorno) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pagine.filter((x) => x.google).map((x) => `<url><loc>${DOMINIO}${x.via}</loc><lastmod>${giorno}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+// Impronta di quello che si legge nella pagina. Le voci degli elenchi si mettono in ordine: se le stesse notizie cambiano solo posto, la pagina non è "nuova".
+const impronta = (x) => createHash('sha256').update([x.titolo, x.descrizione, ...x.testo.split(/(?=<li>)|(?<=<\/li>)/).sort()].join('\n')).digest('hex').slice(0, 16);
 
-export async function genera(uscita, quando = new Date()) {
+/**
+ * Quando è cambiata davvero ogni pagina: { via: { impronta, data } }. Google usa la data della mappa (lastmod) solo se è sempre vera.
+ * prima: lo stato dell'ultima pubblicazione; {} se non c'è ancora; null se non si è riusciti a leggerlo: allora la data resta vuota finché la pagina non cambia.
+ */
+export function dateDellePagine(pagine, prima, quando) {
+  const adesso = `${quando.toISOString().slice(0, 19)}Z`;
+  return Object.fromEntries(pagine.filter((x) => x.google).map((x) => {
+    const firma = impronta(x), vecchia = prima?.[x.via];
+    return [x.via, { impronta: firma, data: vecchia?.impronta === firma ? vecchia.data : prima ? adesso : null }];
+  }));
+}
+
+/** La mappa del sito. Una pagina rimasta senza dati (es. una categoria senza notizie) non si propone. */
+export const mappaDelSito = (pagine, date = {}) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pagine.filter((x) => x.google && x.testo).map((x) => `<url><loc>${DOMINIO}${x.via}</loc>${date[x.via]?.data ? `<lastmod>${date[x.via].data}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
+
+/** Lo stato pubblicato l'ultima volta (vedi dateDellePagine). Un errore non ferma mai la pubblicazione. */
+export async function statoPubblicato(scarica = fetch) {
+  for (let giro = 0; giro < 3; giro++) {
+    try {
+      const r = await scarica(`${DOMINIO}/${STATO_MAPPA}`, { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
+      if (r.status === 404) return {};
+      const stato = r.ok && await r.json();
+      if (stato && typeof stato === 'object' && !Array.isArray(stato)) return stato;
+    } catch { /* si riprova */ }
+  }
+  return null;
+}
+
+export async function genera(uscita, quando = new Date(), prima = null) {
   await rm(uscita, { recursive: true, force: true });
   await mkdir(join(uscita, 'dati'), { recursive: true });
   for (const nome of await readdir(join(RADICE, 'app'))) if (!['test', 'package.json', 'index.html'].includes(nome)) await cp(join(RADICE, 'app', nome), join(uscita, nome), { recursive: true });
@@ -59,11 +105,15 @@ export async function genera(uscita, quando = new Date()) {
   }
   await writeFile(join(uscita, '404.html'), `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Pagina non trovata - Aprilia Live</title><body style="font-family:system-ui,sans-serif;background:#0E1A33;color:#fff;display:grid;place-content:center;min-height:90vh;text-align:center;padding:20px"><h1>Questa pagina non c'è</h1><p><a href="/" style="color:#C6F432">Vai ad Aprilia Live</a></p></body></html>\n`);
   await writeFile(join(uscita, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${DOMINIO}/sitemap.xml\n`);
-  await writeFile(join(uscita, 'sitemap.xml'), mappaDelSito(pagine, quando.toISOString().slice(0, 10)));
+  const date = dateDellePagine(pagine, prima, quando);
+  await writeFile(join(uscita, 'sitemap.xml'), mappaDelSito(pagine, date));
+  await writeFile(join(uscita, STATO_MAPPA), `${JSON.stringify(date)}\n`);
   return pagine;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const pagine = await genera(join(RADICE, '_sito'));
+  const prima = await statoPubblicato();
+  if (!prima) console.log('Non riesco a leggere le date dell\'ultima pubblicazione: le pagine non cambiate restano senza data.');
+  const pagine = await genera(join(RADICE, '_sito'), new Date(), prima);
   console.log(`Pagine scritte: ${pagine.length}, di cui per Google: ${pagine.filter((x) => x.google).length}`);
 }

@@ -1,5 +1,5 @@
 // Avvio dell'app: carica le notizie, disegna le schermate, gestisce stile e tema, salvate e aggiornamenti.
-import { h } from './dom.js';
+import { h, collegamento } from './dom.js';
 import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_COSA_BUTTO, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheNecrologi, cacheNumeri, cacheReti, cacheElezioni, cacheElNotizie } from './memoria.js';
@@ -163,8 +163,8 @@ function disegnaSchede() {
   if (nav.hidden) return;
   const ordine = schedeAttuali();
   if (ctx.dati.storie.length && !ordine.includes(ctx.categoria)) ctx.categoria = 'top';
-  nav.replaceChildren(...ordine.map((c) => h('button', { type: 'button', class: 'scheda-btn', 'aria-current': String(c === ctx.categoria),
-    onclick: () => { cambiaCategoria(c); } }, c === 'top' ? [h('span', { class: 'coppa-top', 'aria-hidden': 'true' }, '🏆'), 'Top'] : ctx.dati.categorie.nomi[c] ?? c)));
+  nav.replaceChildren(...ordine.map((c) => collegamento(c === 'top' ? indirizzo('home') : `${indirizzo('home')}/${c}`, { class: 'scheda-btn', 'aria-current': String(c === ctx.categoria) }, () => cambiaCategoria(c),
+    c === 'top' ? [h('span', { class: 'coppa-top', 'aria-hidden': 'true' }, '🏆'), 'Top'] : ctx.dati.categorie.nomi[c] ?? c)));
   // la scheda attiva resta sempre visibile al centro del menu
   const attiva = nav.querySelector('[aria-current="true"]');
   if (attiva) nav.scrollLeft = attiva.offsetLeft - (nav.clientWidth - attiva.offsetWidth) / 2;

@@ -22,6 +22,7 @@
 html, body { margin: 0; height: 100%; overscroll-behavior: none; background: var(--sfondo); color: var(--testo); font-family: var(--font); -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
+.come-tasto { text-decoration: none; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } /* collegamenti che si usano come tasti (dom.js) */
 :focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; }
 #app { position: relative; overflow: hidden; display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 640px; margin: 0 auto; padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -476,7 +477,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .rif-leg { display: flex; align-items: center; gap: 10px; font-size: calc(14px * var(--scala-testo)); font-weight: 600; }
 .rif-eco { gap: 4px; padding: 12px; }
 .rif-zona-btn { flex: none; display: flex; align-items: center; gap: 14px; width: 100%; min-height: calc(64px * var(--scala-testo)); padding: 8px 12px; border: 2px solid transparent; border-radius: var(--raggio); background: var(--scheda); color: var(--testo); font: inherit; text-align: left; }
-.rif-zona-btn[aria-pressed="true"] { border-color: var(--c-rifiuti); }
+.rif-zona-btn[aria-current="true"] { border-color: var(--c-rifiuti); }
 .rif-zona-num { flex: none; width: calc(44px * var(--scala-testo)); height: calc(44px * var(--scala-testo)); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--c-rifiuti); color: var(--sfondo); font-weight: 800; font-size: calc(20px * var(--scala-testo)); }
 .rif-zona-testi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .rif-zona-testi span { font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }

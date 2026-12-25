@@ -52,13 +52,19 @@ const trasporti = () => p('Autobus urbani AP, autobus Cotral e treni insieme, co
   + `<h2>Dove puoi andare</h2>${lista(METE.map((m) => sicuro(m.nome)))}`;
 
 // Solo titolo, giornale e collegamento all'articolo: il testo resta dei giornali
-function notizie({ notizie: n }, quando, { categoria = 'top' } = {}) {
-  const storie = limitaScheda(scegliStorie(n?.storie ?? [], { categoria }), categoria, n?.limiti);
-  return lista(storie.filter((s) => urlSicuro(s.link)).map((s) => `${legame(urlSicuro(s.link), titoloLeggibile(s))} (${sicuro(s.fonte)})`));
+function titoli({ notizie: n }, categoria = 'top') {
+  const storie = limitaScheda(scegliStorie(n?.storie ?? [], { categoria }), categoria, n?.limiti).filter((s) => urlSicuro(s.link));
+  return storie.length ? lista(storie.map((s) => `${legame(urlSicuro(s.link), titoloLeggibile(s))} (${sicuro(s.fonte)})`)) : '';
+}
+// La pagina Notizie porta a tutte le categorie che hanno notizie, e ogni categoria riporta alle Notizie
+function notizie(dati, quando, { categoria } = {}) {
+  if (categoria) { const t = titoli(dati, categoria); return t && t + p(legame('/notizie', 'Tutte le notizie di Aprilia')); }
+  const { ordine = [], nomi = {} } = dati.notizie?.categorie ?? {}, piene = ordine.filter((c) => titoli(dati, c));
+  return titoli(dati) + (piene.length ? `<h2>Per argomento</h2>${lista(piene.map((c) => legame(`/notizie/${c}`, nomi[c])))}` : '');
 }
 
-const benvenuto = (dati, quando) => p(sicuro(PAGINE.menu.descrizione)) + lista(VIE.map((v) => legame(indirizzo(v, true), PAGINE[v].titolo)))
-  + `<h2>Notizie di oggi</h2>${notizie(dati, quando)}`;
+const benvenuto = (dati) => p(sicuro(PAGINE.menu.descrizione)) + lista(VIE.map((v) => legame(indirizzo(v, true), PAGINE[v].titolo)))
+  + `<h2>Notizie di oggi</h2>${titoli(dati)}`;
 
 // Privacy, Contatti e Fonti: gli stessi testi dell'app
 const parole = (testo) => [testo].flat().map((t) => (typeof t === 'string' ? sicuro(t) : legame(t.link ?? indirizzo(t.vista, true), t.nome))).join('');
@@ -75,13 +81,24 @@ const info = (vista) => ({ notizie: n }) => pezziDi(vista, { giornali: n?.fonti 
 
 const TESTI = { ...Object.fromEntries(VISTE_INFO.map((v) => [v, info(v)])), menu: benvenuto, home: notizie, farmacie, rifiuti, oggi: meteo, numeri, bus: trasporti };
 
+// Cosa si trova in ogni categoria, per la descrizione su Google; una categoria nuova usa una frase semplice
+const DESCRIZIONI = {
+  cronaca: 'Cronaca di Aprilia (LT): incidenti, interventi delle forze dell\'ordine e fatti del giorno, dai giornali locali.',
+  politica: 'Politica ad Aprilia (LT): Comune, giunta, consiglio comunale e partiti, con le ultime notizie dai giornali locali.',
+  sport: 'Sport ad Aprilia (LT): squadre, partite e risultati della città, con le ultime notizie dai giornali locali.',
+  ambiente: 'Ambiente ad Aprilia (LT): rifiuti, discariche, aria, acqua e verde, con le ultime notizie dai giornali locali.',
+  eventi: 'Eventi e cultura ad Aprilia (LT): concerti, spettacoli, mostre, feste e incontri in città, dai giornali locali.',
+  viabilita: 'Viabilità ad Aprilia (LT): strade chiuse, lavori, traffico sulla Pontina e sulla Nettunense, treni e autobus.',
+  annunci: 'Info utili per chi vive ad Aprilia (LT): avvisi, servizi, scadenze e bandi, dai giornali locali.'
+};
+
 /** Tutte le pagine da scrivere, con i titoli e le descrizioni scritti dal pannello (scritte, da dati/config/pagine-google.json): { via, vista, titolo, descrizione, testo, google }. Google falso: la pagina esiste ma resta fuori dai motori di ricerca. */
 export function tutteLePagine(dati, quando = new Date(), scritte = {}) {
   const pagina = (vista, altro = {}, scelta) => ({ vista, via: indirizzo(vista, true), ...PAGINE[vista], ...scritte[vista], google: !!TESTI[vista], testo: TESTI[vista]?.(dati, quando, scelta) ?? '', ...altro });
   const nomi = dati.notizie?.categorie?.nomi ?? {};
   return [
     ...['menu', ...VIE, 'necrologi', 'cerca', 'salvate', 'impostazioni', ...VISTE_INFO].map((v) => pagina(v)),
-    ...ZONE.map((z) => pagina('rifiuti', { via: `/rifiuti/zona-${z.n}`, titolo: `Calendario rifiuti Aprilia, zona ${z.n}`, descrizione: `Raccolta differenziata ad Aprilia, zona ${z.n} (${z.luoghi}): cosa si ritira oggi e nei prossimi giorni.` }, { zona: z.n })),
-    ...(dati.notizie?.categorie?.ordine ?? []).map((c) => pagina('home', { via: `/notizie/${c}`, titolo: `${nomi[c]}: notizie di Aprilia`, descrizione: `${nomi[c]} ad Aprilia (LT): le ultime notizie dai giornali locali.` }, { categoria: c }))
+    ...ZONE.map((z) => pagina('rifiuti', { via: `/rifiuti/zona-${z.n}`, breve: `Zona ${z.n}`, titolo: `Calendario rifiuti Aprilia, zona ${z.n}`, descrizione: `Cosa si ritira oggi e nei prossimi giorni nella zona ${z.n} di Aprilia: ${z.luoghi}.` }, { zona: z.n })),
+    ...(dati.notizie?.categorie?.ordine ?? []).map((c) => pagina('home', { via: `/notizie/${c}`, breve: nomi[c], titolo: `${nomi[c]}: notizie di Aprilia`, descrizione: DESCRIZIONI[c] ?? `${nomi[c]} ad Aprilia (LT): le ultime notizie dai giornali locali.` }, { categoria: c }))
   ];
 }
