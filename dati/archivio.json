@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "0eb2936ed130",
+   "titolo": "Meteo Aprilia, 26 dicembre 2026: schiarite e qualche nube nel giorno di Santo Stefano",
+   "sottotitolo": "Ad Aprilia, il 26 dicembre 2026 si preannuncia asciutto: ecco come cambieranno cielo, temperature e venti durante la giornata.",
+   "link": "https://www.studio93.it/meteo-aprilia-26-dicembre-2026-schiarite-e-qualche-nube-nel-giorno-di-santo-stefano",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/2nan0Q4ga42I8WN2ZMxPmeHjyqTtPZp9rB6SvM2A.jpg",
+   "data": "2026-12-25T14:00:06.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "a4a8ab37dc4e",
    "titolo": "Damacar vi augura buon Natale e serene feste",
    "sottotitolo": "APRILIA – Tutto il team di Damacar desidera ringraziare gli automobilisti ed i partner per la...",
