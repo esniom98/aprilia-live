@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "bd087832c12d",
+   "titolo": "Aprilia: Incidente in via dei Rutuli, auto finisce contro il palo della luce",
+   "sottotitolo": "APRILIA – Auto esce fuori strada e travolge il palo della luce. Incidente ieri sera in...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-incidente-in-via-dei-rutuli-auto-finisce-contro-il-palo-della-luce/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261225-WA0002.jpg",
+   "data": "2026-12-25T11:36:38.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"incidente\" nel titolo, \"incidente\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261225-WA0002.jpg"
+  },
+  {
    "id": "402e7b9b96fa",
    "titolo": "Aprilia, cosa si aspettano i cittadini dal 2027? Il sondaggio rivela le paure e le speranze degli apriliani",
    "sottotitolo": "Il 2026 è ormai agli sgoccioli. Un anno ricco di avvenimenti per la città di Aprilia, che si prepara a salutare gli ultimi giorni dell’anno per dare il benvenuto al 2027. Tra le…",
