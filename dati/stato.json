@@ -1,19 +1,19 @@
 {
-  "aggiornato": "2026-12-25T13:25:48.175Z",
+  "aggiornato": "2026-12-25T13:43:35.901Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
-      "nuove": 2
+      "nuove": 3
     },
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,7 +31,7 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
       "lette": 9,
@@ -40,7 +40,7 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
@@ -49,7 +49,7 @@
     "latinatoday": {
       "nome": "LatinaToday",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.latinatoday.it/rss",
       "lette": 0,
@@ -67,7 +67,7 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 1,
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 1,
@@ -94,7 +94,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 1,
@@ -103,7 +103,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -112,7 +112,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -130,7 +130,7 @@
     "latinanews": {
       "nome": "LatinaNews",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.latinanews.eu/feed/",
       "lette": 2,
@@ -139,7 +139,7 @@
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 1,
@@ -148,7 +148,7 @@
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://laprovincialatina.it/feed/",
       "lette": 0,
@@ -157,7 +157,7 @@
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 0,
@@ -166,7 +166,7 @@
     "telegolfo": {
       "nome": "Telegolfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.telegolfo.com/feed/",
       "lette": 0,
@@ -175,7 +175,7 @@
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 0,
@@ -184,7 +184,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 0,
@@ -194,7 +194,7 @@
       "nome": "Luna Notizie",
       "ok": false,
       "ultimoSuccesso": "2026-12-25T13:10:39.711Z",
-      "errore": "https://www.radioluna.it/news/feed/: tempo scaduto (20 s) | https://www.radioluna.it/feed/: tempo scaduto (20 s) | https://www.radioluna.it/rss/: tempo scaduto (20 s) | https://www.radioluna.it/rss.xml: risposta 404 | https://www.radioluna.it/index.xml: risposta 404 | https://radioluna.it/news/feed/: tempo scaduto (20 s)",
+      "errore": "https://www.radioluna.it/news/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.radioluna.it/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.radioluna.it/rss/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.radioluna.it/rss.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.radioluna.it/index.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://radioluna.it/news/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "feedUsato": null,
       "lette": 0,
       "nuove": 0
@@ -202,7 +202,7 @@
     "news24it": {
       "nome": "news-24.it",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.news-24.it/feed/",
       "lette": 0,
@@ -211,7 +211,7 @@
     "gazzettinodelgolfo": {
       "nome": "Gazzettino del Golfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-25T13:25:48.175Z",
+      "ultimoSuccesso": "2026-12-25T13:43:35.901Z",
       "errore": null,
       "feedUsato": "https://www.gazzettinodelgolfo.it/feed/",
       "lette": 2,
@@ -219,7 +219,7 @@
     }
   },
   "raggruppamento": {
-    "testiLetti": 181,
+    "testiLetti": 177,
     "giudice": "spento (scelta dell'admin)",
     "domandeGiudice": 0
   },
@@ -295,24 +295,6 @@
       "messaIn": "annunci",
       "scartata": "cronaca",
       "motivo": "indizi troppo deboli (cronaca 1; cronaca senza parole forti)"
-    },
-    {
-      "id": "ec56786fd564",
-      "titolo": "Disabilità e matrimonio, Valentina Tartaglia chiede di superare il cumulo",
-      "fonte": "Sfera Magazine",
-      "link": "https://www.sferamagazine.it/aprilia/sociale/disabilita-e-matrimonio-valentina-tartaglia-chiede-di-superare-il-cumulo/",
-      "messaIn": "annunci",
-      "scartata": "cronaca",
-      "motivo": "indizi troppo deboli (cronaca 1; cronaca senza parole forti)"
-    },
-    {
-      "id": "2b6928aa2da1",
-      "titolo": "Da Aprilia una nuova sfida al digitale internazionale: nasce l'app Diascroll",
-      "fonte": "LatinaToday",
-      "link": "https://www.latinatoday.it/attualita/aprilia-applicazione-diascroll.html",
-      "messaIn": "annunci",
-      "scartata": "eventi",
-      "motivo": "indizi troppo deboli (eventi 1, viabilita 1)"
     }
   ],
   "controlloCategorie": {
@@ -457,10 +439,6 @@
       },
       {
         "sezione": "videosorveglianza",
-        "volte": 1
-      },
-      {
-        "sezione": "sociale",
         "volte": 1
       }
     ]
