@@ -3,5 +3,10 @@
     "manuale": null
   },
   "_aiuto": "Il pannello admin scrive qui. Per ogni notizia (id): categoria, evidenza, nascondi (solo quell'articolo), nascondiStoria (la storia con tutte le fonti), separata (l'articolo sta da solo), unitaA (id: le due storie diventano una), quando.",
-  "notizie": {}
+  "notizie": {
+    "37e0e9e4a989": {
+      "categoria": "cronaca",
+      "quando": "2026-12-25T09:38:12.758Z"
+    }
+  }
 }
