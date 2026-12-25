@@ -49,7 +49,7 @@ Tutte le operazioni nuove partono solo nel repository giusto (controllano il pro
 2. Nella stessa pagina, in fondo (Danger Zone) → Change repository visibility → Private → confermare. Da qui alle fine del passo 6 le notizie restano ferme: l'app mostra l'ultima copia pubblicata su `aprilialive.it`.
 3. Creare il repository nuovo: [github.com/new](https://github.com/new) → nome `aprilia-live`, **Public**, senza README né altro → Create repository.
 4. Accesso di Claude: [applicazioni installate](https://github.com/settings/installations) → Claude → Configure. Se c'è "Only select repositories", aggiungere `aprilia-live` (il nuovo) → Save. Poi nelle Impostazioni del progetto → Risorse aggiungere `esniom98/aprilia-live-codice`.
-5. Chiave ponte: [nuova chiave](https://github.com/settings/personal-access-tokens/new) → nome `aprilia-live-ponte`, scadenza **366 giorni**, Repository access "Only select repositories": `aprilia-live-codice` e `aprilia-live`. Permissions → Repository: **Actions, Contents, Pages, Secrets, Workflows** su "Read and write" → Generate token → copiare. Poi nei [segreti del codice](https://github.com/esniom98/aprilia-live-codice/settings/secrets/actions/new): Name `CHIAVE_PONTE`, incollare → Add secret.
+5. Chiave ponte: [nuova chiave](https://github.com/settings/personal-access-tokens/new) → nome `aprilia-live-ponte`, scadenza **366 giorni**, Repository access "Only select repositories": `aprilia-live-codice` e `aprilia-live`. Permissions → Repository: **Actions, Contents, Pages, Secrets, Workflows** su "Read and write" → Generate token → copiare. È una chiave nuova e diversa da quella del pannello (`PANNELLO_GITHUB_TOKEN`), che non si tocca e va rinnovata a parte entro il 23/01/2027. Poi nei [segreti del codice](https://github.com/esniom98/aprilia-live-codice/settings/secrets/actions/new): Name `CHIAVE_PONTE`, incollare → Add secret.
 6. Aprire [Collega il repository pubblico](https://github.com/esniom98/aprilia-live-codice/actions/workflows/collega-pubblico.yml) → Run workflow → Run. Dopo 2-3 minuti deve essere verde. Scrivere "fatto" a Claude.
 7. Blocco della cronologia sul nuovo pubblico: [regole](https://github.com/esniom98/aprilia-live/settings/rules) → New ruleset → New branch ruleset. Nome "Proteggi main", Enforcement "Active", Add target → Include default branch, spuntare solo "Restrict deletions" e "Block force pushes" → Create.
 
@@ -62,7 +62,7 @@ Tutte le operazioni nuove partono solo nel repository giusto (controllano il pro
 2. `aprilialive.it` e `esniom98.github.io/aprilia-live` si aprono e mostrano notizie fresche (prova nel browser, anche con l'app già installata);
 3. il pannello legge le notizie e salva una prova (poi annullata);
 4. `github.com/esniom98/aprilia-live-codice` non si vede senza accesso;
-5. il raccoglitore gira ogni 15 minuti per un giorno; la copia di sicurezza del giorno dopo è verde.
+5. il raccoglitore gira ogni 15 minuti per un giorno; `proteggi.yml` fa un giro riuscito nel privato (le copie sono divise per nome del repository: con il nome nuovo ripartono da zero, le vecchie restano finché non si tolgono a mano).
 
 **Pulizia dopo le prove** (una modifica piccola da approvare): togliere dal privato le vecchie operazioni ricorrenti (ferme) e i file di dati scritti dal raccoglitore (ormai solo nel pubblico, con un comando per scaricarli quando servono alle prove).
 
