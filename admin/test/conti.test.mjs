@@ -1,7 +1,7 @@
 // I calcoli delle pagine del pannello.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { elencoNotizie, FILTRI, scadenze, servizi, conteggi, erroreFonte } from '../pubblico/js/conti.js';
+import { elencoNotizie, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte } from '../pubblico/js/conti.js';
 
 const art = (id, altro) => ({ id, link: `https://x.it/${id}`, titolo: id, fonte: 'X', categoria: 'cronaca', ...altro });
 const NOTIZIE = { aggiornato: '2026-12-24T14:00:00Z', limiti: { top: 1 }, storie: [{ ...art('a'), altreFonti: [{ fonte: 'Y', link: 'https://x.it/b' }, { fonte: 'Z', link: 'https://x.it/manca' }] }, { ...art('c'), altreFonti: [] }] };
@@ -40,4 +40,11 @@ test('errori delle fonti in parole semplici', () => {
   assert.equal(erroreFonte('fetch failed (ENOTFOUND)'), 'Sito irraggiungibile');
   assert.equal(erroreFonte('risposta 404 | x'), 'Pagina non trovata');
   assert.equal(erroreFonte(), 'Non si riesce a leggere');
+});
+test('chiavi e dominio: si avvisa un mese prima, o se una chiave non funziona o la copia è ferma', () => {
+  const ADESSO = Date.parse('2026-12-25T10:00:00Z'), riga = (cosa, esito, data = null) => ({ cosa, esito, data, controllato: ADESSO });
+  const urgenti = (...righe) => scadenzeAccessi({ righe }, ADESSO).filter((s) => s.urgente).map((s) => s.cosa);
+  assert.deepEqual(urgenti(riga('github', 'data', '2027-01-24'), riga('dominio', 'data', '2027-01-25'), riga('cloudflare', 'mai'), riga('copia', 'data', '2026-12-23')), ['github']);
+  assert.deepEqual(urgenti(riga('github', 'rifiutata'), riga('copia', 'data', '2026-12-22')), ['github', 'copia']);
+  assert.deepEqual([urgenti(), scadenzeAccessi(null, ADESSO)], [[], []]);
 });

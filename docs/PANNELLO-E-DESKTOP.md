@@ -42,6 +42,7 @@ Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il
 | **Eventi** | Calendario di feste, mercati e spettacoli: aggiunti a mano o proposti dalle notizie; spariscono da soli quando finiscono | Terza parte |
 | **Installazioni** | Su quanti dispositivi è l'app, di che tipo, quanti nuovi (sezione 3.1) | Prima parte |
 | **Utilizzo** | Persone al giorno, alla settimana e al mese, schede più aperte, orari, visite ai giornali (sezione 3.1) | Prima parte |
+| **Sicurezza** | Quando scadono chiave GitHub, token di Cloudflare e dominio, con i passi per rinnovare; ultima copia di sicurezza. Da un mese prima compare anche nel Riepilogo (`docs/SICUREZZA.md`) | Fatta il 25/12 |
 | **Segnalazioni** | Legge gli errori e le idee dei cittadini, apre la scheda da correggere, risponde | Terza parte |
 | **Collaboratori** | Invita una persona, sceglie cosa può fare, approva quello che scrive prima che esca | Terza parte |
 | **Notifiche** | Manda un avviso importante ai telefoni con l'APK che lo permettono | Terza parte |
@@ -74,7 +75,7 @@ Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
 
 ### 3.2 La prima parte, come è costruita (24/12)
 
-Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sei pagine: Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo; chiaro e scuro seguono il computer, sul telefono il menù sta in alto.
+Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sette pagine: Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo e, dal 25/12, Sicurezza; chiaro e scuro seguono il computer, sul telefono il menù sta in alto.
 
 - **Accesso** (`server/accesso.mjs`, `accesso.sql`): email `info@aprilialive.it` e password, scelto da Simone il 24/12 al posto del codice via email di Cloudflare, che chiede una carta. La password (almeno 14 caratteri) sta solo nei segreti. Si resta dentro 30 giorni per dispositivo. Dopo 5 tentativi dalla stessa rete ci si ferma 15 minuti. Cambiando la password si chiudono tutti gli accessi. Se manca un'impostazione non entra nessuno. Più avanti si può aggiungere un secondo codice dal telefono.
 - **Salvataggi** (`server/modifiche.mjs`, `archivio.mjs`): il pannello manda un'operazione ("nascondi questa notizia"), il server la controlla e la scrive su GitHub. Ogni modifica resta nella storia, firmata "Pannello Aprilia Live", senza l'email di Simone.
@@ -87,7 +88,7 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sei pagin
 **Online dal 24/12 su https://admin.aprilialive.it.** Alla pubblicazione pensa `pubblica-pannello.yml`: prove, archivio D1 (creato la prima volta), segreti, pubblicazione e controllo che chi non è entrato non veda niente. Finché mancano i segreti non pubblica. Li mette Simone in GitHub, Settings > Secrets and variables > Actions:
 
 1. `PANNELLO_PASSWORD`: la password, almeno 14 caratteri, non usata altrove.
-2. `PANNELLO_GITHUB_TOKEN`: chiave "fine-grained" limitata a questo progetto, permesso Contents in lettura e scrittura. Scade: va rifatta alla data scelta, altrimenti il pannello non legge e non salva più.
+2. `PANNELLO_GITHUB_TOKEN`: chiave "fine-grained" limitata a questo progetto, permesso Contents in lettura e scrittura. Scade: la data e i passi per rifarla sono nella pagina Sicurezza (`docs/SICUREZZA.md`).
 3. Il token di Cloudflare già in uso deve avere anche il permesso D1 > Edit.
 
 Il programma dei conteggi (`wrangler-conta.jsonc`) si pubblica a parte, insieme all'informativa privacy.

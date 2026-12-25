@@ -14,9 +14,10 @@ async function chiedi(via, altro) {
 }
 
 export async function carica(nomi = FILE) {
-  const esiti = await Promise.allSettled([...nomi.map((n) => chiedi(`/api/file/${n}`)), chiedi('/api/conteggi')]);
+  const esiti = await Promise.allSettled([...nomi.map((n) => chiedi(`/api/file/${n}`)), chiedi('/api/conteggi'), chiedi('/api/sicurezza')]);
   nomi.forEach((n, i) => { if (esiti[i].status === 'fulfilled') dati[n] = esiti[i].value; });
-  dati.conteggi = esiti.at(-1).value ?? dati.conteggi ?? null;
+  dati.conteggi = esiti.at(-2).value ?? dati.conteggi ?? null;
+  dati.sicurezza = esiti.at(-1).value ?? dati.sicurezza ?? null;
   const manca = NECESSARI.findIndex((n) => !dati[n]);
   if (manca >= 0) throw esiti[nomi.indexOf(NECESSARI[manca])].reason;
 }
