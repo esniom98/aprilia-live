@@ -225,11 +225,15 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 - **Descrizioni.** Una scritta apposta per ogni categoria di notizie; nelle zone dei rifiuti prima cosa si trova, poi le località.
 - **Indirizzo di riserva su GitHub.** `app/index.html` indica come pagina principale `https://aprilialive.it/`, così Google non vede un doppione.
 
+**Controllo del 25/12, ore 12.** Titoli e descrizioni delle 23 pagine riletti online: tutti diversi e della misura giusta, nessuna correzione. Le date della mappa si muovono solo dove cambia il testo (Notizie e Meteo sì, Privacy e Numeri utili no). La ripubblicazione fatta partire dal raccoglitore funziona, a distanza di circa un'ora. L'indirizzo di riserva su GitHub indica `aprilialive.it` come principale. `www` e l'indirizzo senza https portano già a quello giusto.
+
+**Icona accanto ai risultati (25/12, segnalazione di Simone: su Google si vedeva un globo).** Il sito dichiarava l'icona solo in SVG, formato che [Google non elenca tra quelli accettati](https://developers.google.com/search/docs/appearance/favicon-in-search). Ora dichiara `icone/favicon.png` (192x192) e pubblica anche `/favicon.ico`, che `genera.mjs` ricava da quel PNG se in `app/` non ce n'è uno fatto a mano. Su Google l'icona è minuscola, quindi `favicon.png` può essere una versione semplice, senza scritte. **Per cambiarla basta sostituire il file**, sempre quadrato da 192, allo stesso indirizzo. Google può metterci da qualche giorno ad alcune settimane.
+
 **Cosa resta, in ordine:**
-1. In Cloudflare (Simone): "Always Use HTTPS" acceso e regola che porta `www` all'indirizzo senza `www`. Prova di invio e ricezione di un'email.
+1. ✅ In Cloudflare: https sempre e `www` che porta all'indirizzo senza `www`. Resta la prova di invio e ricezione di un'email.
 2. ✅ `INDIRIZZO_APP` in `app/js/config.js` e codice da inquadrare `app/icone/qr.svg` con il nuovo indirizzo.
 3. Il vecchio indirizzo su GitHub avvisa e porta al nuovo. **Attenzione:** preferenze, zona e notizie salvate stanno nel browser e non passano da sole da un indirizzo all'altro; chi ha l'app installata va accompagnato, non spostato di colpo.
-4. Google Search Console e Bing: registrare il sito e inviare la mappa.
+4. ✅ Google Search Console (25/12): dominio verificato con Cloudflare da Simone, mappa inviata e leggibile da Google. Resta Bing Webmaster Tools, facoltativo.
 
 ## 7. APK Android e aggiornamenti
 
