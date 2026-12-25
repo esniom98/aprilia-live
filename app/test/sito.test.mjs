@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { indirizzo, leggiIndirizzo, titoloCompleto, NOME_SITO } from '../js/indirizzi.js';
 import { tutteLePagine, sicuro } from '../../sito/pagine.mjs';
-import { paginaHtml, mappaDelSito, dateDellePagine, statoPubblicato } from '../../sito/genera.mjs';
+import { paginaHtml, mappaDelSito, dateDellePagine, statoPubblicato, icoDaPng } from '../../sito/genera.mjs';
 
 const qui = (pathname, hash = '') => ({ pathname, hash });
 const vuoto = { zona: null, categoria: null };
@@ -121,4 +121,11 @@ test('stato dell\'ultima pubblicazione: 404 vuoto, errori null dopo tre tentativ
   assert.deepEqual(await statoPubblicato(async () => ({ status: 200, ok: true, json: async () => ({ '/': {} }) })), { '/': {} });
   assert.equal(await statoPubblicato(async () => { volte++; throw new Error('rete'); }), null);
   assert.equal(volte, 3);
+});
+
+test('icona per Google: PNG quadrato con lato multiplo di 48, dichiarato nella pagina, e favicon.ico fatto da lui', () => {
+  const png = readFileSync(new URL('../icone/icona-192.png', import.meta.url)), lato = png.readUInt32BE(16), ico = icoDaPng(png);
+  assert.ok(lato === png.readUInt32BE(20) && lato >= 48 && lato % 48 === 0);
+  assert.deepEqual(modello.match(/<link rel="icon"[^>]*>/g), ['<link rel="icon" href="icone/icona-192.png" type="image/png" sizes="192x192">']);
+  assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4), ico[6], ico.readUInt32LE(14), ico.length], [1, 1, lato, png.length, png.length + 22]);
 });

@@ -32,6 +32,15 @@ function datiStrutturati(pagina, tutte) {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: passi.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: nomeBreve(x), item: DOMINIO + x.via })) };
 }
 
+/** favicon.ico è un contenitore con dentro il PNG dell'icona: si fa da app/icone/icona-192.png, così cambiando l'icona cambia da solo. */
+export function icoDaPng(png) {
+  const testa = Buffer.alloc(22);
+  testa.writeUInt16LE(1, 2); testa.writeUInt16LE(1, 4); // tipo icona, una immagine
+  testa[6] = png.readUInt32BE(16) % 256; testa[7] = png.readUInt32BE(20) % 256; // larghezza e altezza (0 = 256)
+  testa.writeUInt16LE(1, 10); testa.writeUInt16LE(32, 12); testa.writeUInt32LE(png.length, 14); testa.writeUInt32LE(22, 18);
+  return Buffer.concat([testa, png]);
+}
+
 /** La pagina completa, partendo da app/index.html. */
 export function paginaHtml(modello, pagina, tutte, scritte = {}) {
   const titolo = titoloCompleto(pagina.titolo), url = DOMINIO + pagina.via, descrizione = pagina.descrizione ?? PAGINE.menu.descrizione;
@@ -104,6 +113,7 @@ export async function genera(uscita, quando = new Date(), prima = null) {
     await writeFile(file, paginaHtml(modello, x, pagine, scritte));
   }
   await writeFile(join(uscita, '404.html'), `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Pagina non trovata - Aprilia Live</title><body style="font-family:system-ui,sans-serif;background:#0E1A33;color:#fff;display:grid;place-content:center;min-height:90vh;text-align:center;padding:20px"><h1>Questa pagina non c'è</h1><p><a href="/" style="color:#C6F432">Vai ad Aprilia Live</a></p></body></html>\n`);
+  await writeFile(join(uscita, 'favicon.ico'), icoDaPng(await readFile(join(RADICE, 'app', 'icone', 'icona-192.png'))));
   await writeFile(join(uscita, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${DOMINIO}/sitemap.xml\n`);
   const date = dateDellePagine(pagine, prima, quando);
   await writeFile(join(uscita, 'sitemap.xml'), mappaDelSito(pagine, date));
