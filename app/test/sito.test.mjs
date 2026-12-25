@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { indirizzo, leggiIndirizzo, titoloCompleto, NOME_SITO } from '../js/indirizzi.js';
 import { tutteLePagine, sicuro } from '../../sito/pagine.mjs';
-import { paginaHtml, mappaDelSito } from '../../sito/genera.mjs';
+import { paginaHtml, mappaDelSito, dateDellePagine, statoPubblicato } from '../../sito/genera.mjs';
 
 const qui = (pathname, hash = '') => ({ pathname, hash });
 const vuoto = { zona: null, categoria: null };
@@ -57,10 +57,11 @@ test('pagina completa: titolo, indirizzo principale; necrologi e pagine personal
   const f = paginaHtml(modello, trova('/farmacie'), pagine);
   assert.match(f, /<title>Farmacia di turno oggi ad Aprilia - Aprilia Live<\/title>/);
   assert.match(f, /<link rel="canonical" href="https:\/\/aprilialive\.it\/farmacie">/);
+  assert.equal(f.match(/rel="canonical"/g).length, 1); // quello di app/index.html è stato sostituito
   assert.equal(f.match(/<title>/g).length, 1);
   assert.equal(f.match(/name="description"/g).length, 1);
   assert.ok(!f.includes('noindex'));
-  const mappa = mappaDelSito(pagine, '2026-12-24');
+  const mappa = mappaDelSito(pagine);
   assert.ok(mappa.includes('<loc>https://aprilialive.it/rifiuti/zona-1</loc>'));
   for (const via of ['/necrologi', '/cerca', '/salvate', '/impostazioni']) {
     assert.match(paginaHtml(modello, trova(via), pagine), /name="robots" content="noindex"/);
@@ -77,4 +78,47 @@ test('titolo e descrizione scritti dal pannello: valgono nella pagina e nell\'ap
   assert.ok(f.includes('<meta name="al-titoli" content="{&quot;rifiuti&quot;:&quot;Rifiuti \\&quot;Aprilia\\&quot;&quot;}">'));
   assert.match(cerca('/rifiuti/zona-2').titolo, /zona 2/);
   assert.ok(!paginaHtml(modello, trova('/rifiuti'), pagine).includes('al-titoli'));
+});
+
+const dati = (via) => JSON.parse(paginaHtml(modello, trova(via), pagine).match(/ld\+json">(.*?)<\/script>/)[1]);
+test('dati strutturati: nome e logo nella pagina iniziale, il percorso nelle altre', () => {
+  assert.deepEqual(dati('/')['@graph'].map((x) => x['@type']), ['WebSite', 'Organization']);
+  assert.deepEqual(dati('/farmacie').itemListElement.map((x) => [x.position, x.name, x.item]), [[1, 'Aprilia Live', 'https://aprilialive.it/'], [2, 'Farmacie', 'https://aprilialive.it/farmacie']]);
+  assert.deepEqual(dati('/rifiuti/zona-3').itemListElement.map((x) => x.item), ['https://aprilialive.it/', 'https://aprilialive.it/rifiuti', 'https://aprilialive.it/rifiuti/zona-3']);
+  assert.ok(!paginaHtml(modello, trova('/necrologi'), pagine).includes('ld+json'));
+});
+
+test('mappa del sito: la data cambia solo se cambia il testo della pagina', () => {
+  const ore = (h) => new Date(`2026-12-24T${h}:00:00Z`), storie = DATI.notizie.storie;
+  const altra = { titolo: 'Seconda', link: 'https://esempio.it/2', fonte: 'x', categoria: 'cronaca', data: '2026-12-24T09:00:00Z' };
+  const con = (...s) => tutteLePagine({ ...DATI, notizie: { ...DATI.notizie, storie: s } }, QUANDO);
+  const a = dateDellePagine(con(storie[0], altra), {}, ore(11)); // la prima volta
+  assert.equal(a['/privacy'].data, '2026-12-24T11:00:00Z');
+  const b = dateDellePagine(con(altra, storie[0]), a, ore(12)); // stesse notizie in un altro ordine
+  assert.deepEqual(b, a);
+  const c = dateDellePagine(con(storie[0]), b, ore(13)); // una notizia in meno
+  assert.equal(c['/notizie/cronaca'].data, '2026-12-24T13:00:00Z');
+  assert.equal(c['/privacy'].data, '2026-12-24T11:00:00Z');
+  assert.match(mappaDelSito(pagine, c), /cronaca<\/loc><lastmod>2026-12-24T13:00:00Z<\/lastmod>/);
+  assert.ok(!('/necrologi' in c));
+  // stato non leggibile: nessuna data inventata, nemmeno al giro dopo, finché la pagina non cambia
+  const d = dateDellePagine(con(storie[0]), null, ore(14));
+  assert.equal(d['/privacy'].data, null);
+  assert.equal(dateDellePagine(con(storie[0]), d, ore(15))['/privacy'].data, null);
+  assert.ok(!mappaDelSito(pagine, d).includes('lastmod'));
+});
+
+test('mappa del sito: una categoria senza notizie non si propone e non ha collegamenti', () => {
+  const tutte = tutteLePagine({ ...DATI, notizie: { ...DATI.notizie, categorie: { ordine: ['cronaca', 'sport'], nomi: { cronaca: 'Cronaca', sport: 'Sport' } } } }, QUANDO);
+  assert.ok(mappaDelSito(tutte).includes('/notizie/cronaca<') && !mappaDelSito(tutte).includes('/notizie/sport<'));
+  const n = tutte.find((x) => x.via === '/notizie').testo;
+  assert.ok(n.includes('href="/notizie/cronaca"') && !n.includes('/notizie/sport'));
+});
+
+test('stato dell\'ultima pubblicazione: 404 vuoto, errori null dopo tre tentativi', async () => {
+  let volte = 0;
+  assert.deepEqual(await statoPubblicato(async () => ({ status: 404, ok: false })), {});
+  assert.deepEqual(await statoPubblicato(async () => ({ status: 200, ok: true, json: async () => ({ '/': {} }) })), { '/': {} });
+  assert.equal(await statoPubblicato(async () => { volte++; throw new Error('rete'); }), null);
+  assert.equal(volte, 3);
 });

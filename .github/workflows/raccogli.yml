@@ -117,6 +117,18 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
+      # il cron orario di pubblica-dominio.yml salta spesso (il 25/12: 2 giri in 11 ore), quindi il sito per Google lo fa ripartire questo giro,
+      # se l'ultima pubblicazione è di almeno 50 minuti fa
+      - name: Aggiorna le pagine di aprilialive.it
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ultima=$(gh api "repos/${{ github.repository }}/actions/workflows/pubblica-dominio.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // "2000-01-01T00:00:00Z"')
+          eta=$(( ($(date +%s) - $(date -d "$ultima" +%s)) / 60 ))
+          echo "Ultima pubblicazione: $eta minuti fa"
+          if [ "$eta" -ge 50 ]; then gh api -X POST "repos/${{ github.repository }}/actions/workflows/pubblica-dominio.yml/dispatches" -f ref=main; fi
       - name: Metti in coda il giro successivo e aspetta
         if: always() && steps.serve.outputs.fare == 'si'
         env:

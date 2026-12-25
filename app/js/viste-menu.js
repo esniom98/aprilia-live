@@ -1,7 +1,8 @@
 // Menù iniziale: il meteo sul cielo, la foto grande delle notizie e le card a colori pieni con un simbolo grande nell'angolo.
 // Il simbolo ha sempre uno spazio tutto suo (stile.css): non può mai finire sopra le scritte, su nessuno schermo.
 // Meglio niente che un dato sbagliato: un dettaglio compare solo se ha dati veri e recenti; senza dati la scheda resta, con una frase semplice.
-import { h, icona } from './dom.js';
+import { h, icona, collegamento } from './dom.js';
+import { indirizzo } from './indirizzi.js';
 import { descrizioneMeteo, meteoValido, frasePerLettore } from './meteo.js';
 import { turniAdesso, orarioTurno, adessoAprilia } from './farmacie.js';
 import { croceFarmacia } from './viste-farmacie.js';
@@ -215,7 +216,7 @@ const segno = (id) => h('span', { class: 'menu-segno', 'aria-hidden': 'true' }, 
 export function vistaMenu(ctx) {
   ctx.testaFarmacie([h('span', { class: 'menu-data' }, dataDiOggi(new Date()))]);
   const s = schedeMenu(ctx);
-  const tasto = (vista, classe, voce, ...figli) => h('button', { type: 'button', class: classe, 'data-vista': vista, 'aria-label': voce, onclick: () => ctx.vai(vista) }, ...figli);
+  const tasto = (vista, classe, voce, ...figli) => collegamento(indirizzo(vista), { class: classe, 'data-vista': vista, 'aria-label': voce }, () => ctx.vai(vista), ...figli);
   const card = (id, forma, voce, ...testi) => tasto(id, `menu-card ${forma}`, voce,
     h('span', { class: 'menu-testi', 'aria-hidden': 'true' }, ...testi), segno(id));
   const nome = (v) => h('span', { class: 'menu-nome' }, v);

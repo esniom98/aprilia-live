@@ -17,6 +17,10 @@ export function h(tag, attrs = {}, ...figli) {
   return el;
 }
 
+/** Un tasto che porta a una pagina: è un collegamento vero (lo segue anche Google e si può aprire in una scheda nuova), ma toccandolo fa "azione" senza ricaricare. */
+export const collegamento = (href, attrs, azione, ...figli) => h('a', { ...attrs, class: `${attrs.class} come-tasto`, href, draggable: 'false',
+  onclick: (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); azione(); } }, ...figli);
+
 export function icona(percorso) {
   const s = document.createElementNS(SVG, 'svg');
   s.setAttribute('viewBox', '0 0 24 24');

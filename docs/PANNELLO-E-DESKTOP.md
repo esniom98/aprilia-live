@@ -216,6 +216,15 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 **Online dal 24/12, ore 16:20.** `https://aprilialive.it` risponde, le pagine per Google anche, e i collegamenti della posta di Aruba ci sono. A ogni pubblicazione si controlla da solo il registro .it, poi le pagine e la posta.
 
+**Mappa del sito e segnali per Google (25/12, richiesta di Simone: "professionale, utilissima a Google").**
+- **Date vere.** Prima ogni pagina aveva sempre la data di oggi, anche se non era cambiata. Google [usa la data (`lastmod`) solo se è sempre vera](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), altrimenti la ignora. Ora `genera.mjs` calcola un'impronta del testo di ogni pagina e la confronta con quella dell'ultima pubblicazione (`https://aprilialive.it/mappa-stato.json`, pubblicato insieme al sito): la data, con l'ora, cambia solo se cambia il testo. Le stesse notizie in un altro ordine non contano. Se lo stato non si riesce a leggere, la pubblicazione va avanti e la data manca finché la pagina non cambia: mai una data inventata.
+- **Aggiornamento davvero ogni ora.** Il cron di GitHub saltava quasi tutti i giri (tra il 24/12 sera e il 25/12 mattina ne sono partiti 2 in 11 ore). Ora la pubblicazione la fa ripartire `raccogli.yml`, che gira sempre, se l'ultima è di almeno 50 minuti fa; il cron resta di riserva.
+- **Cosa non c'è, apposta.** `priority` e `changefreq` (Google li ignora), i Necrologi e le pagine personali, le pagine rimaste senza dati (una categoria senza notizie). Niente "mappa notizie": serve a chi pubblica articoli propri.
+- **Collegamenti veri tra le pagine.** Google legge la versione per telefono, dove i tasti del menù, delle categorie e delle zone dei rifiuti non erano collegamenti: ne trovava zero. Ora lo sono (`collegamento` in `app/js/dom.js`), con lo stesso aspetto e lo stesso comportamento. La pagina Notizie porta a tutte le categorie.
+- **Dati strutturati.** Nome e logo nella pagina iniziale; nelle altre il percorso, per esempio "Aprilia Live > Rifiuti > Zona 1".
+- **Descrizioni.** Una scritta apposta per ogni categoria di notizie; nelle zone dei rifiuti prima cosa si trova, poi le località.
+- **Indirizzo di riserva su GitHub.** `app/index.html` indica come pagina principale `https://aprilialive.it/`, così Google non vede un doppione.
+
 **Cosa resta, in ordine:**
 1. In Cloudflare (Simone): "Always Use HTTPS" acceso e regola che porta `www` all'indirizzo senza `www`. Prova di invio e ricezione di un'email.
 2. ✅ `INDIRIZZO_APP` in `app/js/config.js` e codice da inquadrare `app/icone/qr.svg` con il nuovo indirizzo.
