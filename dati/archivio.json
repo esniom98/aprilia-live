@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "402e7b9b96fa",
+   "titolo": "Aprilia, cosa si aspettano i cittadini dal 2027? Il sondaggio rivela le paure e le speranze degli apriliani",
+   "sottotitolo": "Il 2026 è ormai agli sgoccioli. Un anno ricco di avvenimenti per la città di Aprilia, che si prepara a salutare gli ultimi giorni dell’anno per dare il benvenuto al 2027. Tra le…",
+   "link": "https://ilcaffe.tv/articolo/269257/aprilia-il-58-indica-la-criminalita-come-problema-da-risolvere-cosa-chiedono-e-sperano-i-cittadini-per-il-2027",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/05/comune-aprilia-piazzaroma.jpg",
+   "data": "2026-12-25T07:42:02.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "politica",
+    "cultura"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/05/comune-aprilia-piazzaroma.jpg"
+  },
+  {
    "id": "830b3879e721",
    "titolo": "Aprilia – Successo per la raccolta dolci per la Befana",
    "sottotitolo": "Aprilia -Stamattina si è conclusa la maratona di solidarietà per donare caramelle, cioccolatini e dolci. ...",
