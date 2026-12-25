@@ -46,5 +46,6 @@ jobs:
         if: always()
         env:
           PANNELLO_GITHUB_TOKEN: ${{ secrets.PANNELLO_GITHUB_TOKEN }}
+          CHIAVE_PONTE: ${{ secrets.CHIAVE_PONTE }}
           COPIA_FATTA: ${{ steps.copia.outputs.fatta }}
         run: node sicurezza/scadenze.mjs

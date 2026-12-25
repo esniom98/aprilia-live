@@ -11,8 +11,13 @@ const FIRMA = { name: 'Pannello Aprilia Live', email: 'aprilia-live-bot@users.no
 const inBase64 = (testo) => { let s = ''; for (const b of new TextEncoder().encode(testo)) s += String.fromCharCode(b); return btoa(s); };
 const daBase64 = (t) => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
 
+// Questi stanno nel repository privato del codice (GITHUB_REPO_CODICE, messo da pubblica-pannello.yml); gli altri in quello
+// pubblico dei dati (GITHUB_REPO). Prima della divisione (docs/piano-codice-privato.md) i due sono lo stesso repository.
+export const PRIVATI = new Set(['siti', 'siti-ignorati', 'correzioni', 'pagine-google', 'suggerimenti-siti']);
+const repository = (env, nome) => (PRIVATI.has(nome) && env.GITHUB_REPO_CODICE) || env.GITHUB_REPO;
+
 export function archivio(env, fetchFn = fetch) {
-  const chiedi = (nome, altro = {}, accetta = 'application/vnd.github+json') => fetchFn(`${API}/repos/${env.GITHUB_REPO}/contents/${FILE[nome]}${altro.method ? '' : '?ref=main'}`, {
+  const chiedi = (nome, altro = {}, accetta = 'application/vnd.github+json') => fetchFn(`${API}/repos/${repository(env, nome)}/contents/${FILE[nome]}${altro.method ? '' : '?ref=main'}`, {
     ...altro, headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: accetta, 'user-agent': 'aprilia-live-admin', 'x-github-api-version': '2022-11-28' }
   });
   return {

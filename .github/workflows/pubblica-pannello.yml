@@ -39,6 +39,9 @@ jobs:
           echo "si=si" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         if: steps.pronto.outputs.si
+      # dopo la divisione i dati scritti dal raccoglitore stanno nel repository pubblico: si prendono da lì
+      - uses: ./.github/actions/dati-pubblici
+        if: steps.pronto.outputs.si
       - uses: actions/setup-node@v4
         if: steps.pronto.outputs.si
         with:
@@ -65,7 +68,8 @@ jobs:
         run: |
           segreti="$RUNNER_TEMP/segreti.json"; trap 'rm -f "$segreti"' EXIT
           jq -n '{ADMIN_PASSWORD: env.PASSWORD, GITHUB_TOKEN: env.CHIAVE}' > "$segreti"
-          npx wrangler@4 deploy --config admin/wrangler.jsonc --secrets-file "$segreti"
+          # GITHUB_REPO_CODICE: dove stanno le impostazioni (dati/config). Prima della divisione è esniom98/aprilia-live, dopo aprilia-live-codice
+          npx wrangler@4 deploy --config admin/wrangler.jsonc --secrets-file "$segreti" --var "GITHUB_REPO_CODICE:${{ github.repository }}"
       - name: Pubblica il conteggio anonimo (programma pubblico, senza i segreti del pannello)
         if: steps.pronto.outputs.si
         run: npx wrangler@4 deploy --config admin/wrangler-conta.jsonc

@@ -2,6 +2,8 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
+> **Codice privato, dati pubblici (25/12, via libera di Simone; file pronti, mancano i suoi clic):** il repository di oggi diventerà `aprilia-live-codice`, privato; ne nascerà uno pubblico con il nome di oggi (`aprilia-live`) con solo `dati/` e le operazioni che girano spesso (raccoglitore, pubblicazioni), che prendono il codice dal privato con la chiave `CHIAVE_PONTE`. Indirizzi dei dati e del sito invariati: le app installate non se ne accorgono. Piano, passi di Simone e prove in `docs/piano-codice-privato.md`; nel codice: `repo-pubblico/`, `.github/actions/dati-pubblici/`, `avvisa-pubblico.yml`, `collega-pubblico.yml`, pannello con due repository (`PRIVATI` in `admin/server/archivio.mjs`), chiave ponte nelle scadenze. L'app non cambia.
+>
 > **Protezione del progetto (25/12, richiesta di Simone):** copia di sicurezza giornaliera fuori da GitHub, scadenze di chiavi e dominio lette da sole e pagina **Sicurezza** nel pannello con i passi per rinnovare (`docs/SICUREZZA.md`). L'app non cambia.
 >
 > **Versione 0.21.1 (24/12, approvata):** accese le **statistiche anonime** (`INDIRIZZO_CONTEGGIO` in `config.js`), dopo aver visto che `conta.aprilialive.it` risponde. Si vedono nel pannello, in Installazioni e Utilizzo.
@@ -420,7 +422,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 
 - **GitHub Pages**: gratis, nessun dominio da comprare. Indirizzo tipo `simone.github.io/aprilia-oggi`.
 - Pagina semplice con: logo, due righe di presentazione, tasto **Scarica per Android**, istruzioni con immagini per installare l'APK, istruzioni per iPhone ("Condividi → Aggiungi a schermata Home"), informativa privacy.
-- Per avere GitHub Pages gratis e le operazioni ogni 15 minuti senza limiti, il repository deve essere **pubblico**. Il codice sarà visibile a tutti; le chiavi segrete (firma APK, accessi) restano nascoste nei "Secrets" di GitHub.
+- Per avere GitHub Pages gratis e le operazioni ogni 15 minuti senza limiti, il repository che le fa girare deve essere **pubblico**. Per questo (25/12) il codice va in un repository privato e quello pubblico tiene solo dati e operazioni automatiche: vedi `docs/piano-codice-privato.md`. Le chiavi segrete (firma APK, accessi) restano nascoste nei "Secrets" di GitHub.
 
 ## 8. Rischi e come li gestiamo
 
@@ -575,6 +577,7 @@ La presenza e l'indirizzo dei feed RSS di ogni sito si verifica nel primo giro d
 
 ## 12. Documenti collegati
 
+- **Codice privato, dati pubblici** (16 e 25 dicembre): `docs/piano-codice-privato.md` (controllo dei permessi, cosa si rompe rendendo privato e basta, come sono divisi i due repository, passi di Simone, prove, come tornare indietro).
 - **Pannello admin, versione desktop, hosting, dominio e APK** (24 dicembre): `docs/PANNELLO-E-DESKTOP.md`; schermate di esempio in `app-prove/desktop-e-admin/` nella cartella del progetto (`desktop/confronto.png` e `desktop/confronto-4-8.png`: otto proposte del primo giro; `desktop/confronto-9-10.png`: le due finali; `schede/tutte-chiaro.png` e `tutte-scuro.png`: la versione scelta, tutte le schede; `aggiornamenti/finestra-novita-chiaro.png`: la finestra con le novità; `pannello/confronto-completo.png`: quattordici pagine del pannello; `aggiornamenti/come-funzionano.png`: come arriva un aggiornamento).
 - **Numeri utili: bozze e numeri controllati** (21 dicembre): cartella `app-prove/numeri-utili/` nella cartella del progetto: `confronto-A.png` ... `confronto-D.png` (le 4 bozze della pagina, ognuna scura, chiara e con testo molto grande; schermate singole `A-scuro-normale.png` ecc.), `confronto-menu-card.png` (la card nel menù) e `numeri-controllati.md` (ogni numero con fonte e data, quelli da confermare e quelli esclusi). Spiegazione in `docs/APP-MULTIFUNZIONE.md` 3.4. Sottocartella `A-migliorata/`: la bozza A scelta da Simone con farmacia di turno, Mappa, stato Aperto/Chiuso e copia del numero.
 - **Menù più moderno, tre bozze da scegliere** (23 dicembre): cartella `app-prove/menu-iniziale/ammodernamento/`; spiegazione in fondo a `docs/APP-MULTIFUNZIONE.md`.

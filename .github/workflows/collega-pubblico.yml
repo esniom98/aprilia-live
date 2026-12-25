@@ -1,0 +1,76 @@
+name: Collega il repository pubblico
+
+# Si lancia a mano nel repository privato del codice (esniom98/aprilia-live-codice): la prima volta subito dopo la divisione
+# (docs/piano-codice-privato.md, passo 6, con il repository pubblico esniom98/aprilia-live appena creato e vuoto), poi ogni volta
+# che si rinnova CHIAVE_PONTE o CLOUDFLARE_API_TOKEN: le chiavi si incollano solo qui e questo programma le copia nel pubblico.
+#  1. copia nel repository pubblico i segreti che servono lì (le chiavi non si possono leggere: le copia questo programma);
+#  2. ci mette i dati di oggi, le operazioni automatiche (repo-pubblico/) e lo spiega nel README;
+#  3. accende GitHub Pages (esniom98.github.io/aprilia-live) e fa partire pubblicazioni e primo giro del raccoglitore;
+#  4. ripubblica il pannello, che da ora legge le impostazioni nel repository del codice;
+#  5. controlla che gli indirizzi usati dalle app già installate rispondano.
+# Si può rilanciare quante volte si vuole: non cancella niente, e se un passo è già fatto lo salta.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  prepara:
+    if: github.repository == 'esniom98/aprilia-live-codice'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.CHIAVE_PONTE }}
+      PUBBLICO: esniom98/aprilia-live
+    steps:
+      - uses: actions/checkout@v4
+      - name: La chiave ponte funziona?
+        run: |
+          gh api "repos/$PUBBLICO" --jq '"Repository pubblico: \(.full_name), privato: \(.private)"' || { echo "::error::CHIAVE_PONTE manca o non vede $PUBBLICO"; exit 1; }
+          [ "$(gh api "repos/$PUBBLICO" --jq .private)" = false ] || { echo "::error::$PUBBLICO deve essere pubblico"; exit 1; }
+      - name: 1. Copia i segreti
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CHIAVE_PONTE: ${{ secrets.CHIAVE_PONTE }}
+        run: |
+          for nome in CHIAVE_PONTE ANTHROPIC_API_KEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            if [ -z "${!nome}" ]; then echo "::warning::$nome manca anche qui: non lo copio"; continue; fi
+            printf '%s' "${!nome}" | gh secret set "$nome" --repo "$PUBBLICO" && echo "copiato: $nome"
+          done
+      - name: 2. Dati di oggi e operazioni automatiche
+        run: |
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/$PUBBLICO.git" _pubblico
+          cd _pubblico
+          git checkout -q -B main
+          mkdir -p dati
+          for f in ../dati/*.json; do
+            b=$(basename "$f")
+            [ "$b" = suggerimenti-siti.json ] && continue   # resta privato (lo legge solo il pannello)
+            [ -f "dati/$b" ] || cp "$f" "dati/$b"            # se c'è già (secondo lancio) è più nuovo: non si tocca
+          done
+          cp -r ../repo-pubblico/. .
+          git config user.name "aprilia-live-bot"
+          git config user.email "aprilia-live-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Già fatto."; else git commit -qm "Dati e operazioni automatiche di Aprilia Live" && git push -q origin main && echo "caricati"; fi
+      - name: 3. Accende GitHub Pages e fa partire tutto
+        run: |
+          gh api "repos/$PUBBLICO/pages" > /dev/null 2>&1 && echo "Pages già acceso" || gh api -X POST "repos/$PUBBLICO/pages" -f build_type=workflow > /dev/null && echo "Pages acceso"
+          sleep 10
+          for w in raccogli.yml pubblica-sito.yml pubblica-dominio.yml; do gh api -X POST "repos/$PUBBLICO/actions/workflows/$w/dispatches" -f ref=main && echo "Partito $w"; done
+      - name: 4. Ripubblica il pannello
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/pubblica-pannello.yml/dispatches" -f ref=main && echo "Partito pubblica-pannello.yml"
+      - name: 5. Le app già installate trovano i dati?
+        run: |
+          ok=1
+          for nome in notizie versione meteo farmacie turno rifiuti necrologi numeri bus cotral treni elezioni elezioni-notizie cosa-butto novita; do
+            stato=$(curl -s -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/$PUBBLICO/main/dati/$nome.json")
+            echo "$nome.json: $stato"; [ "$stato" = 200 ] || ok=0
+          done
+          [ "$ok" = 1 ] && echo "bene: tutti i dati rispondono all'indirizzo di sempre" || { echo "::error::Qualche file non risponde (può servire un minuto: rilancia)"; exit 1; }

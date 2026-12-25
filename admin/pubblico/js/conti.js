@@ -39,13 +39,14 @@ export const scadenze = (d) => ({
   ...Object.fromEntries(['bus', 'cotral', 'treni'].map((r) => [r, fine((d[r]?.orari ?? []).map((o) => o.a))]))
 });
 
-const ACCESSI = { github: 'Chiave GitHub del pannello', cloudflare: 'Token di Cloudflare', dominio: 'Dominio aprilialive.it', copia: 'Copia di sicurezza' };
+const ACCESSI = { github: 'Chiave GitHub del pannello', ponte: 'Chiave tra codice e dati', cloudflare: 'Token di Cloudflare', dominio: 'Dominio aprilialive.it', copia: 'Copia di sicurezza' };
 export const GIORNI_ACCESSI = 30; // rinnovare richiede qualche passo: si avvisa un mese prima
 /** Chiavi, dominio e copia di sicurezza: [{ cosa, nome, esito, data, giorni, urgente, controllato }]. esito 'manca' = mai letta. */
 export function scadenzeAccessi(sicurezza, adesso) {
   if (!sicurezza) return [];
   const oggi = oggiRoma(adesso);
-  return Object.entries(ACCESSI).map(([cosa, nome]) => {
+  // la chiave ponte esiste solo dopo la divisione del progetto in codice privato e dati pubblici: prima non si mostra
+  return Object.entries(ACCESSI).filter(([cosa]) => cosa !== 'ponte' || sicurezza.righe.some((x) => x.cosa === 'ponte')).map(([cosa, nome]) => {
     const r = sicurezza.righe.find((x) => x.cosa === cosa) ?? { esito: 'manca', data: null, controllato: null };
     const giorni = r.data ? Math.round((Date.parse(r.data) - Date.parse(oggi)) / GIORNO) : null;
     // la copia è giornaliera: se l'ultima ha più di due giorni qualcosa non va

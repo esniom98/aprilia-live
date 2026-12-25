@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      # dopo la divisione i dati scritti dal raccoglitore stanno nel repository pubblico: si prendono da lì
+      - uses: ./.github/actions/dati-pubblici
       - uses: actions/setup-node@v4
         with:
           node-version: 22

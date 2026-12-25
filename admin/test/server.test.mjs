@@ -161,3 +161,16 @@ test('conteggi: solo dall\'app e dal sito, solo segnali piccoli e leggibili', as
   assert.equal(await manda('x'.repeat(3000), 'https://aprilialive.it'), 413);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM totali').first()).n, 1);
 });
+
+test('dopo la divisione: impostazioni nel repository del codice, dati in quello pubblico', async () => {
+  const visti = [];
+  const fetchFn = async (url) => { visti.push(url); return new Response('{}'); };
+  const { archivio } = await import('../server/archivio.mjs');
+  const a = archivio({ GITHUB_REPO: 'esniom98/aprilia-live', GITHUB_REPO_CODICE: 'esniom98/aprilia-live-codice', GITHUB_TOKEN: 't' }, fetchFn);
+  await a.leggi('correzioni'); await a.leggi('notizie'); await a.leggi('suggerimenti-siti');
+  assert.match(visti[0], /repos\/esniom98\/aprilia-live-codice\/contents\/dati\/config\/correzioni\.json/);
+  assert.match(visti[1], /repos\/esniom98\/aprilia-live\/contents\/dati\/notizie\.json/);
+  assert.match(visti[2], /repos\/esniom98\/aprilia-live-codice\/contents\/dati\/suggerimenti-siti\.json/);
+  const prima = []; await archivio({ GITHUB_REPO: 'x/y', GITHUB_TOKEN: 't' }, async (u) => { prima.push(u); return new Response('{}'); }).leggi('siti');
+  assert.match(prima[0], /repos\/x\/y\/contents\/dati\/config\/siti\.json/);
+});

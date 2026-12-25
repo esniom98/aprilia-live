@@ -159,7 +159,7 @@ Prezzi letti il 24 dicembre 2026 su pagine di confronto e listini, da ricontroll
 
 **Quando passare a B.** Se arrivano gli account degli utenti, le notifiche a molti telefoni o se si vuole lasciare GitHub. Il dominio resta lo stesso, quindi chi usa l'app non se ne accorge.
 
-**Codice privato.** Il piano già scelto (`docs/piano-codice-privato.md` nella cartella del progetto) resta valido e si fa nello stesso passaggio. Con la strada A il sito non è più su GitHub Pages: il repository pubblico serve solo al raccoglitore e ai dati.
+**Codice privato.** Piano aggiornato il 25/12 per Cloudflare, pannello e statistiche: [piano-codice-privato.md](piano-codice-privato.md). Il sito resta su Cloudflare; il repository pubblico tiene solo i dati e le operazioni che girano spesso (raccoglitore e pubblicazioni), che prendono il codice dal repository privato.
 
 **Da provare prima di spostare tutto:** pubblicazione dei dati ogni 15 minuti su Cloudflare e app già installate che continuano a ricevere le notizie dal vecchio indirizzo.
 

@@ -1,0 +1,162 @@
+name: Raccogli notizie
+
+# Gira nel repository PUBBLICO esniom98/aprilia-live (minuti gratis): prende il codice dal repository privato
+# esniom98/aprilia-live-codice con la chiave CHIAVE_PONTE e salva le notizie qui, nella cartella dati/.
+# Si modifica nel repository del codice, in repo-pubblico/.github/workflows/: avvisa-pubblico.yml lo copia qui.
+
+# I giri pianificati (cron) di GitHub non partono in modo affidabile: il 14/12 non ne è partito nemmeno uno.
+# Per questo il giro si rilancia da solo: a fine lavoro si mette in coda il giro successivo e poi
+# aspetta fino all'orario giusto (ogni ~15 minuti di giorno, ogni ~ora di notte, ore 0-6 italiane).
+# Il cron resta come riserva: se la catena si interrompe, riparte da lì. Un controllo salta i giri doppi.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+    - cron: "14,29,44,59 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: raccogli-notizie
+  cancel-in-progress: false
+
+jobs:
+  raccogli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      # codice dal repository privato. 'ref: main': il giro in coda era stato messo lì prima, ma deve usare le scelte del pannello arrivate intanto
+      - uses: actions/checkout@v4
+        with:
+          repository: esniom98/aprilia-live-codice
+          token: ${{ secrets.CHIAVE_PONTE }}
+          ref: main
+          persist-credentials: false
+      # i dati di questo repository vanno in _pubblico/ e da lì in dati/ (vedi .github/actions/dati-pubblici nel codice)
+      - uses: ./.github/actions/dati-pubblici
+      - name: Segna da dove si parte
+        id: partenza
+        env:
+          GH_TOKEN: ${{ secrets.CHIAVE_PONTE }}
+        run: echo "config=$(gh api 'repos/esniom98/aprilia-live-codice/commits?sha=main&path=dati/config&per_page=1' --jq '.[0].sha')" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Serve un nuovo giro?
+        id: serve
+        run: |
+          eta=$(node -e "const t=new Date(JSON.parse(require('fs').readFileSync('dati/notizie.json','utf8')).aggiornato).getTime();console.log(Math.round((Date.now()-t)/60000))" || echo 999)
+          ora=$(TZ=Europe/Rome date +%-H)
+          if [ "$ora" -lt 6 ]; then minimo=50; else minimo=10; fi
+          echo "Ultimo giro: $eta minuti fa (ora italiana $ora, minimo $minimo)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$eta" -lt "$minimo" ]; then echo "fare=no" >> "$GITHUB_OUTPUT"; else echo "fare=si" >> "$GITHUB_OUTPUT"; fi
+      # testo degli articoli già letti (raccoglitore/src/lettura.mjs): resta nella cache di GitHub tra un giro e l'altro,
+      # NON nel repository (è dei giornali e questo repository è pubblico). Se la cache si perde, i testi si rileggono.
+      - name: Testi degli articoli già letti
+        if: steps.serve.outputs.fare == 'si'
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: testi-articoli-${{ github.run_id }}
+          restore-keys: testi-articoli-
+      - name: Installa il pacchetto di Claude (giudice dei casi dubbi)
+        if: steps.serve.outputs.fare == 'si'
+        run: npm ci --prefix raccoglitore --no-audit --no-fund
+      - name: Prova rapida del raccoglitore
+        if: steps.serve.outputs.fare == 'si'
+        run: npm test --prefix raccoglitore
+      - name: Leggi i siti
+        if: steps.serve.outputs.fare == 'si'
+        # chiave di Claude per il giudice dei casi dubbi (Settings → Secrets → Actions). Se manca, il giudice resta spento.
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node raccoglitore/src/raccogli.mjs
+      - name: Leggi il meteo di Aprilia
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        run: node raccoglitore/src/aggiorna-meteo.mjs
+      - name: Leggi la farmacia di turno
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        run: node raccoglitore/src/aggiorna-turno.mjs
+      # necrologi (raccoglitore/src/necrologi.mjs e necrologi-carosi.mjs): annunci di Aprilia News e di Carosi degli ultimi 30 giorni, al massimo ogni ora.
+      # Se un sito non risponde o cambia forma, restano i suoi annunci già salvati.
+      - name: Leggi i necrologi
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        run: node raccoglitore/src/aggiorna-necrologi.mjs
+      # calendario della raccolta differenziata (raccoglitore/src/rifiuti.mjs): un controllo al giorno, ogni 3 ore se sta per finire.
+      # Se i PDF cambiano forma o c'è un errore, i giorni già salvati restano e l'errore si legge in dati/rifiuti.json ("controllo").
+      - name: Leggi il calendario dei rifiuti
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        run: |
+          command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+          node raccoglitore/src/aggiorna-rifiuti.mjs
+      # orari dei bus urbani (raccoglitore/src/bus.mjs): GTFS delle linee AP dal repository pubblico di Astral (astral-spa/UDR10),
+      # controllato una volta all'ora; si scaricano solo gli zip nuovi. Se qualcosa non torna restano gli orari di prima.
+      - name: Leggi gli orari dei bus
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node raccoglitore/src/aggiorna-bus.mjs
+      # elezioni comunali (raccoglitore/src/elezioni.mjs): notizie sul voto e segnalazioni di possibili nuovi candidati.
+      # I candidati (dati/elezioni.json) si scrivono solo a mano, dopo il sì di Simone.
+      - name: Raccogli le notizie sulle elezioni
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        run: node raccoglitore/src/aggiorna-elezioni.mjs
+      # bus Cotral e treni (raccoglitore/src/extraurbani.mjs): fonti ufficiali, controllate ogni 6 ore. Se una non va restano i suoi orari di prima.
+      - name: Leggi gli orari di Cotral e dei treni
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: node raccoglitore/src/aggiorna-extraurbani.mjs
+      - name: Salva i dati nuovi
+        if: steps.serve.outputs.fare == 'si'
+        working-directory: _pubblico
+        run: |
+          for f in dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/rifiuti.json dati/necrologi.json dati/bus.json dati/cotral.json dati/treni.json dati/elezioni-notizie.json; do cp "../$f" "$f"; done
+          git config user.name "aprilia-live-bot"
+          git config user.email "aprilia-live-bot@users.noreply.github.com"
+          git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/rifiuti.json dati/necrologi.json dati/bus.json dati/cotral.json dati/treni.json dati/elezioni-notizie.json
+          if git diff --cached --quiet; then
+            echo "Nessuna novità."
+          else
+            git commit -m "dati: aggiornamento notizie"
+            git pull --rebase --autostash
+            git push
+          fi
+      # il cron orario di pubblica-dominio.yml salta spesso (il 25/12: 2 giri in 11 ore), quindi il sito per Google lo fa ripartire questo giro,
+      # se l'ultima pubblicazione è di almeno 50 minuti fa
+      - name: Aggiorna le pagine di aprilialive.it
+        if: steps.serve.outputs.fare == 'si'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ultima=$(gh api "repos/${{ github.repository }}/actions/workflows/pubblica-dominio.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // "2000-01-01T00:00:00Z"')
+          eta=$(( ($(date +%s) - $(date -d "$ultima" +%s)) / 60 ))
+          echo "Ultima pubblicazione: $eta minuti fa"
+          if [ "$eta" -ge 50 ]; then gh api -X POST "repos/${{ github.repository }}/actions/workflows/pubblica-dominio.yml/dispatches" -f ref=main; fi
+      - name: Metti in coda il giro successivo e aspetta
+        if: always() && steps.serve.outputs.fare == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONFIG: ${{ steps.partenza.outputs.config }}
+          CHIAVE: ${{ secrets.CHIAVE_PONTE }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/raccogli.yml/dispatches" -f ref=main || echo "Non sono riuscito a mettere in coda il giro successivo (resta il cron di riserva)."
+          ora=$(TZ=Europe/Rome date +%-H)
+          if [ "$ora" -lt 6 ]; then attesa=3300; else attesa=780; fi
+          echo "Aspetto $attesa secondi prima di lasciare il posto al giro successivo."
+          # se intanto dal pannello cambia qualcosa (dati/config, nel repository del codice), il giro successivo parte subito
+          fine=$(( $(date +%s) + attesa ))
+          while [ "$(date +%s)" -lt "$fine" ]; do
+            sleep 20
+            ora_config=$(GH_TOKEN="$CHIAVE" gh api 'repos/esniom98/aprilia-live-codice/commits?sha=main&path=dati/config&per_page=1' --jq '.[0].sha' 2>/dev/null) || continue
+            if [ -n "$ora_config" ] && [ "$ora_config" != "$CONFIG" ]; then echo "Le impostazioni sono cambiate: tocca al giro successivo."; break; fi
+          done
