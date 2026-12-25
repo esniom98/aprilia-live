@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "a4a8ab37dc4e",
+   "titolo": "Damacar vi augura buon Natale e serene feste",
+   "sottotitolo": "APRILIA – Tutto il team di Damacar desidera ringraziare gli automobilisti ed i partner per la...",
+   "link": "https://www.aprilianews.it/attualita/damacar-vi-augura-buon-natale-e-serene-feste/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261225-WA0014-750x422.jpg",
+   "data": "2026-12-25T12:59:01.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"natale\" nel titolo (2 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261225-WA0014-750x422.jpg"
+  },
+  {
    "id": "bd087832c12d",
    "titolo": "Aprilia: Incidente in via dei Rutuli, auto finisce contro il palo della luce",
    "sottotitolo": "APRILIA – Auto esce fuori strada e travolge il palo della luce. Incidente ieri sera in...",
