@@ -60,7 +60,7 @@ test('senza accesso si vede solo la pagina per entrare', async () => {
   const gh = vuote(), e = conAccesso(), stato = async (via, method = 'GET') => (await rispondi(new Request(CASA + via, { method }), e, { fetchFn: gh.fetchFn })).status;
   assert.equal(await stato('/'), 303);
   for (const via of ['/entra', '/pannello.css', '/manrope.woff2', '/icona.png']) assert.equal(await stato(via), 200, via);
-  for (const [via, metodo] of [['/index.html'], ['/js/main.js'], ['/api/file/siti'], ['/api/conteggi'], ['/api/salva', 'POST'], ['/pannello.css', 'POST']]) assert.equal(await stato(via, metodo), 403, via);
+  for (const [via, metodo] of [['/index.html'], ['/js/main.js'], ['/api/file/siti'], ['/api/conteggi'], ['/api/sicurezza'], ['/api/salva', 'POST'], ['/pannello.css', 'POST']]) assert.equal(await stato(via, metodo), 403, via);
   assert.equal(gh.salvataggi.length, 0);
 });
 test('si leggono solo i file previsti, e si salva solo dalla pagina del pannello', async () => {

@@ -117,6 +117,10 @@ small, .sotto { color: var(--secondario); font-size: 14px; }
 .riga.pagina { cursor: pointer; width: 100%; background: none; border: 0; border-top: 1px solid var(--linea); text-align: left; }
 .riga.pagina > * { flex: 1; min-width: 0; }
 
+/* Sicurezza */
+summary { cursor: pointer; font-weight: 800; color: var(--acceso); padding: 8px 0; }
+details ol { padding-left: 22px; display: grid; gap: 10px; margin-top: 6px; }
+
 /* Grafici */
 .barre { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 14px; align-items: center; }
 .barre dt, .barre dd { font-weight: 600; }

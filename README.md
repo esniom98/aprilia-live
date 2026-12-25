@@ -16,6 +16,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
 | `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio (per Google) |
 | `admin/` | Il pannello admin (`pubblico/`: pagine, `server/`: accesso, salvataggi e conteggi anonimi). Online su `admin.aprilialive.it` con `pubblica-pannello.yml` |
+| `sicurezza/` | Copia di sicurezza del progetto fuori da GitHub e lettura delle scadenze di chiavi e dominio, una volta al giorno (`proteggi.yml`). Come si riprende una copia: [docs/SICUREZZA.md](docs/SICUREZZA.md) |
 
 ## Provare il raccoglitore
 

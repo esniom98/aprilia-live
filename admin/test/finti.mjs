@@ -29,12 +29,18 @@ export function githubFinto(altri = {}) {
 /** Il database D1 di Cloudflare, con lo stesso modo di usarlo. */
 export function databaseFinto() {
   const db = new DatabaseSync(':memory:');
-  for (const f of ['conteggi', 'accesso']) db.exec(readFileSync(new URL(`../server/${f}.sql`, import.meta.url), 'utf8'));
+  for (const f of ['conteggi', 'accesso', 'sicurezza']) db.exec(readFileSync(new URL(`../server/${f}.sql`, import.meta.url), 'utf8'));
   const prepara = (sql, valori = []) => ({
     bind: (...v) => prepara(sql, v), run: async () => db.prepare(sql).run(...valori),
     first: async () => db.prepare(sql).get(...valori) ?? null, all: async () => ({ results: db.prepare(sql).all(...valori) })
   });
   return { prepare: prepara, batch: (righe) => Promise.all(righe.map((r) => r.run())) };
+}
+
+/** Scadenze inventate: una vicina, una lontana, un token che non scade. */
+export async function scadenzeDiEsempio(db, adesso) {
+  const fra = (n) => new Date(adesso + n * 864e5).toISOString().slice(0, 10);
+  for (const r of [['copia', 'data', fra(0)], ['github', 'data', fra(12)], ['cloudflare', 'mai', null], ['dominio', 'data', fra(364)]]) await db.prepare('INSERT INTO sicurezza (cosa, esito, data, controllato) VALUES (?, ?, ?, ?)').bind(...r, adesso).run();
 }
 
 /** Sessanta giorni di numeri inventati, sempre uguali, per vedere come sono fatte le pagine. */

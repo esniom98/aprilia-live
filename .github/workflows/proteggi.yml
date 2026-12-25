@@ -1,0 +1,50 @@
+name: Copia di sicurezza e scadenze
+
+# Una volta al giorno: copia tutto il progetto, con la cronologia, in un archivio privato su Cloudflare (sicurezza/copia.mjs) e legge
+# quando scadono chiavi e dominio (sicurezza/scadenze.mjs), che si vedono nel pannello alla pagina Sicurezza.
+# Se diventa rosso: la copia non è riuscita, oppure una scadenza è vicina (il messaggio dice quale).
+on:
+  push:
+    branches: [main]
+    paths: ['sicurezza/**', '.github/workflows/proteggi.yml']
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proteggi
+  cancel-in-progress: false
+
+jobs:
+  proteggi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prove
+        run: npm test --prefix sicurezza
+      - name: Copia di sicurezza
+        id: copia
+        run: |
+          git fetch -q --update-head-ok origin '+refs/heads/*:refs/heads/*'
+          git bundle create "$RUNNER_TEMP/progetto.bundle" --branches --tags
+          git bundle verify -q "$RUNNER_TEMP/progetto.bundle"
+          node sicurezza/copia.mjs salva "$RUNNER_TEMP/progetto.bundle"
+          echo "fatta=si" >> "$GITHUB_OUTPUT"
+      - name: Scadenze
+        if: always()
+        env:
+          PANNELLO_GITHUB_TOKEN: ${{ secrets.PANNELLO_GITHUB_TOKEN }}
+          COPIA_FATTA: ${{ steps.copia.outputs.fatta }}
+        run: node sicurezza/scadenze.mjs

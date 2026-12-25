@@ -1,0 +1,9 @@
+{
+  "name": "aprilia-live-sicurezza",
+  "private": true,
+  "type": "module",
+  "description": "Copia di sicurezza del progetto fuori da GitHub e date di scadenza di chiavi e dominio: nessuna libreria.",
+  "scripts": {
+    "test": "node --test --disable-warning=ExperimentalWarning \"test/*.test.mjs\""
+  }
+}

@@ -39,6 +39,21 @@ export const scadenze = (d) => ({
   ...Object.fromEntries(['bus', 'cotral', 'treni'].map((r) => [r, fine((d[r]?.orari ?? []).map((o) => o.a))]))
 });
 
+const ACCESSI = { github: 'Chiave GitHub del pannello', cloudflare: 'Token di Cloudflare', dominio: 'Dominio aprilialive.it', copia: 'Copia di sicurezza' };
+export const GIORNI_ACCESSI = 30; // rinnovare richiede qualche passo: si avvisa un mese prima
+/** Chiavi, dominio e copia di sicurezza: [{ cosa, nome, esito, data, giorni, urgente, controllato }]. esito 'manca' = mai letta. */
+export function scadenzeAccessi(sicurezza, adesso) {
+  if (!sicurezza) return [];
+  const oggi = oggiRoma(adesso);
+  return Object.entries(ACCESSI).map(([cosa, nome]) => {
+    const r = sicurezza.righe.find((x) => x.cosa === cosa) ?? { esito: 'manca', data: null, controllato: null };
+    const giorni = r.data ? Math.round((Date.parse(r.data) - Date.parse(oggi)) / GIORNO) : null;
+    // la copia è giornaliera: se l'ultima ha più di due giorni qualcosa non va
+    const urgente = r.esito === 'rifiutata' || (giorni !== null && (cosa === 'copia' ? giorni < -2 : giorni <= GIORNI_ACCESSI));
+    return { cosa, nome, esito: r.esito, data: r.data, giorni, urgente, controllato: r.controllato };
+  });
+}
+
 /** I servizi e se vanno: [nome, va, spiegazione]. */
 export function servizi(d, adesso) {
   const oggi = oggiRoma(adesso), s = scadenze(d);
