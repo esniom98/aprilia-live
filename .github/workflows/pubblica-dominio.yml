@@ -1,7 +1,7 @@
 name: Pubblica sul dominio
 
 # Prepara il sito per aprilialive.it (sito/genera.mjs) e lo mette su Cloudflare. Riparte ogni ora perché il testo delle pagine
-# (farmacia di turno, rifiuti, meteo, notizie) sia sempre di oggi anche per Google.
+# (farmacia di turno, rifiuti, meteo, notizie) sia sempre di oggi anche per Google. Il cron salta spesso: lo fa ripartire raccogli.yml, il cron resta di riserva.
 # Servono due valori in Settings > Secrets and variables > Actions: CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. Finché mancano, o finché il dominio non è
 # passato a Cloudflare, non pubblica niente e non dà errore.
 on:
