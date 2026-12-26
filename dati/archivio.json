@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "29755d934fc3",
+   "titolo": "Meteo Aprilia, 27 dicembre 2026: dal sereno della notte a un cielo sempre più nuvoloso",
+   "sottotitolo": "Ad Aprilia il 27 dicembre 2026 la giornata inizierà con cielo sereno, poi aumenteranno le nubi: ecco le previsioni ora per ora.",
+   "link": "https://www.studio93.it/meteo-aprilia-27-dicembre-2026-dal-sereno-della-notte-a-un-cielo-sempre-piu-nuvoloso",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/drHFscDkDmXjosCJjNepYZt8sQ9exoj90MR8VlgE.jpg",
+   "data": "2026-12-26T14:00:11.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo, \"previsioni\" nel sottotitolo (15 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "45e11919a307",
    "titolo": "E’ venuto a mancare Giacomo Stradaioli",
    "sottotitolo": "Sabato 26 Dicembre 2026 , presso la propria abitazione in Via Isarco è venuto a mancare...",
