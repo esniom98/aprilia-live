@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "b674bbac7eb9",
+   "titolo": "Addio a Giacomo Stradaioli, l’uomo che ha fatto la storia di Aprilia e (cosa che molti non sanno) anche dell’Italia",
+   "sottotitolo": "di Stefano Carugno La città di Aprilia perde uno dei suoi più longevi e riconosciuti protagonisti. Si è spento nelle prime ore di questa mattina, sabato 26 dicembre, alle ore 4:20…",
+   "link": "https://ilcaffe.tv/articolo/269623/addio-a-giacomo-stradaioli-luomo-che-ha-fatto-la-storia-di-aprilia-e-cosa-che-molti-non-sanno-anche-dellitalia",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2022/10/giacomino-stradaioli1.jpg",
+   "data": "2026-12-26T11:39:44.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cronaca",
+    "politica"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2022/10/giacomino-stradaioli1.jpg"
+  },
+  {
    "id": "330e308b1613",
    "titolo": "Addio Stradaioli, sei stato davvero un ” Compagno ” speciale, l’ultimo dei pionieri di Aprilia",
    "sottotitolo": "E’ scomparso a 93 anni l’imprenditore, Giacomo Stradaioli fondatore di una delle realtà industriali più importanti del territorio ed esponente storico della sinistra apriliana. La…",
@@ -17,7 +38,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"scomparso\" nel sottotitolo, \"industria\" nel sottotitolo, \"industrial\" nel sottotitolo, \"imprenditor\" nel sottotitolo (6 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.news-24.it/wp-content/uploads/2026/12/IMG_1908-1798272534011.jpeg-aprilia__e_morto_a_93_anni_l_imprenditore_giacomo_stradaioli-911x800.webp"
+   "immaginePesata": "https://www.news-24.it/wp-content/uploads/2026/12/IMG_1908-1798272534011.jpeg-aprilia__e_morto_a_93_anni_l_imprenditore_giacomo_stradaioli-911x800.webp",
+   "immagineVerificata": true
   },
   {
    "id": "0c81f56b4861",
