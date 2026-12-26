@@ -96,3 +96,16 @@ export function applicaStile(radice, id, chiaro, contrastoAlto = false) {
   radice.dataset.stile = stile.id;
   return colori.sfondo;
 }
+
+/** Mette sulla pagina tema, stile e misure scelti nelle Impostazioni. */
+export function applicaTema(scelte) {
+  const chiaro = scelte.tema === 'chiaro' || (scelte.tema === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
+  const radice = document.documentElement;
+  radice.dataset.tema = chiaro ? 'chiaro' : 'scuro';
+  // Testo e tasti (accessibilità): le misure cambiano in stile.css in base a questi attributi
+  radice.dataset.testo = scelte.testo ?? 'normale';
+  radice.toggleAttribute('data-contrasto-alto', !!scelte.contrastoAlto);
+  radice.toggleAttribute('data-tasti-grandi', !!scelte.tastiGrandi);
+  const sfondo = applicaStile(radice, scelte.stile, chiaro, !!scelte.contrastoAlto);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', sfondo);
+}

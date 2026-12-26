@@ -1,6 +1,6 @@
 // Aiuta l'utente a mettere l'app nella schermata Home (iPhone e Android).
 let evento = null;
-window.addEventListener('beforeinstallprompt', (e) => {
+globalThis.addEventListener?.('beforeinstallprompt', (e) => {
   e.preventDefault(); // teniamo il messaggio del telefono per mostrarlo quando l'utente tocca il nostro tasto
   evento = e;
   document.dispatchEvent(new Event('al-installabile'));

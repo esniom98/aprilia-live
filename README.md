@@ -14,7 +14,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `docs/` | Documenti del progetto (regole su giornali e privacy in [NORME-E-PRIVACY.md](docs/NORME-E-PRIVACY.md)) |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
-| `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio (per Google) |
+| `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio, già disegnata per il computer (`computer.mjs`) e leggibile da Google |
 | `admin/` | Il pannello admin (`pubblico/`: pagine, `server/`: accesso, salvataggi e conteggi anonimi). Online su `admin.aprilialive.it` con `pubblica-pannello.yml` |
 | `sicurezza/` | Copia di sicurezza del progetto fuori da GitHub e lettura delle scadenze di chiavi e dominio, una volta al giorno (`proteggi.yml`). Come si riprende una copia: [docs/SICUREZZA.md](docs/SICUREZZA.md) |
 

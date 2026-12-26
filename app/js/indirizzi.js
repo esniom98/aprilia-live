@@ -20,8 +20,12 @@ export const PAGINE = {
 };
 export const titoloCompleto = (titolo) => (titolo === NOME_SITO ? titolo : `${titolo} - Aprilia Live`);
 
-/** Il titolo di una pagina: quello scritto dal pannello (sito/genera.mjs lo mette nella pagina) o quello di qui sopra. */
-export function titoloPagina(vista) {
+export const titoloZona = (n) => `Calendario rifiuti Aprilia, zona ${n}`;
+export const titoloCategoria = (nome) => `${nome}: notizie di Aprilia`;
+
+/** Il titolo di una pagina: quello scritto dal pannello (sito/genera.mjs lo mette nella pagina) o quello di qui sopra. categoria: il nome. */
+export function titoloPagina(vista, { zona, categoria } = {}) {
+  if (zona || categoria) return titoloCompleto(zona ? titoloZona(zona) : titoloCategoria(categoria));
   let scritti; try { scritti = JSON.parse(document.querySelector('meta[name="al-titoli"]').content); } catch { /* nessun titolo cambiato */ }
   return titoloCompleto(scritti?.[vista] ?? PAGINE[vista].titolo);
 }

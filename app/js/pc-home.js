@@ -8,6 +8,7 @@ import { elezioniVisibili } from './elezioni.js';
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale } from './meteo.js';
 import { turniAdesso, quandoTurno, statoFarmacia, adessoAprilia } from './farmacie.js';
 import { oggiIso } from './rifiuti.js';
+import { indirizzo } from './indirizzi.js';
 import { gruppiDi } from './numeri.js';
 import { elencoPerGiorno, rigaFunerale } from './necrologi.js';
 import { orarioDel } from './bus.js';
@@ -31,8 +32,10 @@ const scheda = (s, ctx) => h('article', { class: 'pc-notizia' }, apri(s, { class
 const inRiga = (s, ctx) => h('article', { class: 'pc-riga-notizia' }, apri(s, { class: 'pc-copri', 'aria-label': `Leggi: ${titoloLeggibile(s)}` }),
   h('div', {}, riga(s, ctx), h('h3', {}, titoloLeggibile(s))), foto(s, 'pc-foto'));
 
+const viaCategoria = (c) => (c === 'top' ? indirizzo('home') : `${indirizzo('home')}/${c}`);
+/** Le categorie: nella pagina Notizie ognuna ha il suo indirizzo, in quella iniziale cambiano solo le notizie in vista. */
 const categorie = (ctx) => h('div', { class: 'pc-pillole', role: 'group', 'aria-label': 'Categorie' }, ...ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie)
-  .map((c) => pillola(c === 'top' ? 'Top' : nomeCat(ctx, c), c === ctx.categoria, () => { ctx.categoria = c; ctx.ridisegna(); }, `cat-${c}`)));
+  .map((c) => { const nome = c === 'top' ? 'Top' : nomeCat(ctx, c), scelta = c === ctx.categoria; return ctx.vista === 'home' ? vai('home', { class: 'pc-pillola', href: viaCategoria(c), 'aria-current': scelta ? 'page' : null }, nome) : pillola(nome, scelta, () => { ctx.categoria = c; ctx.ridisegna(); }, `cat-${c}`); }));
 
 function storieDi(ctx, categoria = ctx.categoria) {
   return limitaScheda(scegliStorie(ctx.dati.storie, { categoria, nascondiAltriComuni: ctx.impostazioni.nascondiAltriComuni }), categoria, ctx.dati.limiti);
@@ -158,7 +161,7 @@ function fasciaMeteo(ctx) {
 /** Le cinque risposte: il dato che serve è già scritto, il collegamento porta alla pagina. */
 function risposte(ctx, s, quando) {
   const oggi = oggiIso(quando);
-  const carta = (vista, nome, forte, sotto, invito) => vai(vista, { class: 'pc-risposta' }, h('span', { class: 'pc-risposta-testa' }, bollo(vista), nome), h('strong', {}, ...[forte].flat()), sotto && h('span', { class: 'pc-sotto' }, sotto), h('span', { class: 'pc-avanti' }, `${invito} ›`));
+  const carta = (vista, nome, forte, sotto, invito) => vai(vista, { class: 'pc-risposta' }, h('span', { class: 'pc-risposta-testa' }, bollo(vista), nome), h('strong', {}, ...[forte].flat()), sotto && h('span', { class: 'pc-sotto' }, sotto), h('span', { class: 'pc-avanti' }, `${invito}\u00a0›`));
   const t = turniAdesso(ctx.turno, ctx.farmacie?.farmacie ?? [], quando), f = t.ora[0];
   const zona = ctx.impostazioni.zonaRifiuti, [r1, r2] = s.rifiuti.giorni;
   const funerali = ctx.necrologi ? elencoPerGiorno(ctx.necrologi, oggi, adessoAprilia(quando).minuti).funerali.find((g) => g.data === oggi)?.annunci : null;
@@ -178,7 +181,7 @@ export function home(ctx) {
     testa: h('div', { class: 'pc-eroe' }, h('h1', {}, 'Cosa ti serve oggi ad Aprilia?'), ricercaGrande(ctx),
       h('div', { class: 'pc-cercati' }, h('b', {}, 'Più cercati:'), ...PIU_CERCATI.map(([testo, vista, prima1]) => vai(vista, { class: 'pc-pillola', onclick: () => prima1?.(ctx) }, testo)))),
     corpo: [fasciaMeteo(ctx), risposte(ctx, s, quando), elezioniVisibili(ctx.elezioni) && cardElezioni(ctx),
-      h('div', { class: 'pc-testata-notizie' }, h('h2', {}, 'Notizie'), categorie(ctx), vai('home', { class: 'pc-avanti' }, 'Tutte ›')),
+      h('div', { class: 'pc-testata-notizie' }, h('h2', {}, 'Notizie'), categorie(ctx), vai('home', { class: 'pc-avanti', href: viaCategoria(ctx.categoria) }, 'Tutte ›')),
       prima ? h('div', { class: 'pc-prima-pagina' }, grande(prima, ctx), h('div', { class: 'pc-riquadro' }, ...altre.slice(0, 5).map((x) => inRiga(x, ctx)))) : niente(ctx),
       altre.length > 5 && h('div', { class: 'pc-quattro' }, ...altre.slice(5, 9).map((x) => scheda(x, ctx)))]
   };

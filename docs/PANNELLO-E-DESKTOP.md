@@ -112,10 +112,14 @@ Stesso codice dell'app: su schermi larghi cambia la disposizione. Ogni scheda ha
 
 La ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno con il tasto per chiamare (`desktop/9-ricerca-aperta-chiaro.png`).
 
-### 4.1 Come è costruita (0.20.0)
+### 4.1 Come è costruita (0.20.0, sito a sé dalla 0.22.0)
 
-- **Quando compare**: da 1024 punti di larghezza in su. Sotto resta l'app del telefono, uguale a prima; `pc.js` si scarica solo sui computer.
-- **File**: `app/js/pc.js` (menù, fascia, piè di pagina, scelta della pagina), `pc-home.js` (Home, Notizie, Cerca), `pc-servizi.js` (Farmacie, Rifiuti, Meteo, Necrologi, Numeri), `pc-bus.js` (Trasporti), `pc-pezzi.js` (pezzi comuni), `css/pc.css`. Impostazioni e Salvate riusano le pagine del telefono.
+- **Un sito a sé, separato dall'app (0.22.0, richiesta di Simone del 26/12: "deve agire come un vero e proprio sito web", con la grafica uguale a prima).** Niente finestra di caricamento: la pagina arriva già disegnata e completa, poi si aggiorna da sola. Scorre la pagina intera, menù e categorie sono collegamenti veri, Indietro torna al punto in cui si era. Il sito non si installa e non mostra la finestra di aggiornamento: quelle sono cose dell'app.
+- **Due programmi**: `app/js/sito.js` avvia il sito, `app/js/main.js` avvia l'app. Hanno in comune solo i dati e le regole. `index.html` sceglie quale caricare in base alla larghezza; se la finestra cambia da larga a stretta, o al contrario, la pagina si ricarica nell'altra versione.
+- **Pagine già disegnate**: `sito/computer.mjs` usa le stesse funzioni del sito (con `sito/dom-finto.mjs`, un piccolo sostituto del browser) e mette il risultato in ogni pagina. Necrologi, Cerca, Salvate, Impostazioni ed Elezioni arrivano con menù e titolo e si riempiono subito dopo: nessun nome di defunto è scritto nelle pagine. Sull'indirizzo di riserva di GitHub le pagine non sono già pronte e si disegnano appena arrivano i dati.
+
+- **Quando compare**: da 970 punti di larghezza in su (`SCHERMO_LARGO` in `index.html`). Prima erano 1024, ma un telefono in "modalità desktop" si presenta con 980 punti e riceveva l'app allargata. Sotto resta l'app del telefono, uguale a prima.
+- **File**: `app/js/sito.js` (avvio, dati, indirizzi), `pc-stato.js` (stato comune), `pc.js` (menù, fascia, piè di pagina, scelta della pagina), `pc-home.js` (Home, Notizie, Cerca), `pc-servizi.js` (Farmacie, Rifiuti, Meteo, Necrologi, Numeri), `pc-bus.js` (Trasporti), `pc-pezzi.js` (pezzi comuni), `css/pc.css`. Impostazioni e Salvate riusano le pagine del telefono.
 - **Ricerca unica** (`app/js/ricerca.js`): pagine, farmacie, numeri, oggetti da buttare, posti da raggiungere, annunci e notizie.
 - **Cosa butto?**: 223 oggetti dall'elenco ufficiale di Progetto Ambiente, in `dati/cosa-butto.json`. È una copia a mano: va ricontrollata ogni tanto.
 - **Meteo ora per ora**: il raccoglitore salva `oraPerOra` (24 ore con pioggia e vento). Il telefono continua a usare le fasce di due ore. Finché il file non ha ancora questo campo, il computer mostra le fasce di due ore.
@@ -208,7 +212,7 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 ### 6.3 Come è fatto il sito per il dominio (24/12)
 
 - **`sito/genera.mjs`** (senza librerie) prende l'app e i dati e scrive in `_sito/` una pagina per ogni indirizzo della tabella qui sopra, più `sitemap.xml`, `robots.txt` e `404.html`. I testi sono in `sito/pagine.mjs` e usano le stesse regole dell'app, quindi non possono dire cose diverse.
-- Nella pagina il testo c'è subito (farmacia di turno, ritiri, meteo, numeri, titoli delle notizie); poi l'app prende il suo posto. Necrologi, Cerca, Salvate e Impostazioni hanno `noindex` e sono fuori dalla mappa del sito; nella pagina dei necrologi non è scritto nessun nome.
+- Nella pagina il testo c'è subito (farmacia di turno, ritiri, meteo, numeri, titoli delle notizie); sul telefono poi l'app prende il suo posto, sul computer c'è la pagina già disegnata (4.1). Necrologi, Cerca, Salvate e Impostazioni hanno `noindex` e sono fuori dalla mappa del sito; nella pagina dei necrologi non è scritto nessun nome.
 - **`.github/workflows/pubblica-dominio.yml`** la pubblica su Cloudflare (`sito/wrangler.jsonc`) a ogni modifica e **ogni ora**. Finché mancano `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` nei segreti di GitHub, o finché il dominio non usa i nameserver di Cloudflare, non fa niente; poi parte da sola.
 - Immagine per i link condivisi: `app/icone/condividi.png`. Prove: `app/test/sito.test.mjs`.
 

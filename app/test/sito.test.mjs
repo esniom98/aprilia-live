@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { indirizzo, leggiIndirizzo, titoloCompleto, NOME_SITO } from '../js/indirizzi.js';
 import { tutteLePagine, sicuro } from '../../sito/pagine.mjs';
+import { paginaComputer } from '../../sito/computer.mjs';
 import { paginaHtml, mappaDelSito, dateDellePagine, statoPubblicato, icoDaPng } from '../../sito/genera.mjs';
 
 const qui = (pathname, hash = '') => ({ pathname, hash });
@@ -128,4 +129,26 @@ test('icona per Google: PNG quadrato con lato multiplo di 48, dichiarato nella p
   assert.ok(lato === png.readUInt32BE(20) && lato >= 48 && lato % 48 === 0);
   assert.deepEqual(modello.match(/<link rel="icon"[^>]*>/g), ['<link rel="icon" href="icone/favicon.png" type="image/png" sizes="192x192">']);
   assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4), ico[6], ico.readUInt32LE(14), ico.length], [1, 1, lato, png.length, png.length + 22]);
+});
+
+test('pagine per computer già disegnate: menù, contenuto e testi dei giornali senza codice', () => {
+  const casa = paginaComputer(DATI, '/'), f = paginaHtml(modello, trova('/'), pagine, {}, casa);
+  assert.match(casa, /^<template id="pagina-sito" data-fascia="home"><header id="pc-testa">.*Cosa ti serve oggi ad Aprilia\?.*<\/template>$/s);
+  assert.ok(!casa.includes('<script') && !casa.includes('javascript:') && casa.includes('Uno &amp; due'));
+  assert.ok(f.indexOf('<template') > f.indexOf('testo-pagina"') && f.indexOf('<template') < f.indexOf("getElementById('pagina-sito')")); // lo script che la mostra viene dopo
+  assert.equal(globalThis.document, undefined); // la pagina finta non resta in giro
+  assert.match(paginaComputer(DATI, '/notizie/cronaca'), /href="\/notizie\/cronaca" class="pc-pillola" aria-current="page"/);
+  for (const x of pagine) assert.match(paginaComputer(DATI, x.via), /class="pc-corpo"/, x.via);
+});
+
+test('pagine per computer: i nomi dei necrologi non si scrivono mai', () => {
+  const leggi = (n) => JSON.parse(readFileSync(new URL(`../../dati/${n}.json`, import.meta.url), 'utf8')), necrologi = leggi('necrologi');
+  const nomi = necrologi.annunci.map((a) => a.nome), quando = { ...DATI, necrologi };
+  assert.ok(nomi.length);
+  for (const via of ['/', '/necrologi', '/cerca']) { const pagina = paginaComputer(quando, via); assert.ok(!nomi.some((n) => pagina.includes(n)), via); }
+});
+
+test('sito e app partono dalla stessa misura dello schermo', () => {
+  assert.deepEqual([...new Set([...modello.matchAll(/min-width: ([\d.]+)px/g)].map((x) => x[1]))], ['970']);
+  assert.ok(!/1024px/.test(modello));
 });
