@@ -1,19 +1,19 @@
 {
-  "aggiornato": "2026-12-26T21:20:23.154Z",
+  "aggiornato": "2026-12-26T21:38:02.116Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
-      "ok": true,
+      "ok": false,
       "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
-      "errore": null,
-      "feedUsato": "https://www.aprilianews.it/feed/",
-      "lette": 10,
-      "nuove": 3
+      "errore": "https://www.aprilianews.it/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.aprilianews.it/rss/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.aprilianews.it/rss.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.aprilianews.it/index.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://aprilianews.it/feed/: robots.txt non risponde, si riprova al prossimo giro",
+      "feedUsato": null,
+      "lette": 0,
+      "nuove": 0
     },
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -32,7 +32,7 @@
       "nome": "Sfera Magazine",
       "ok": false,
       "ultimoSuccesso": "2026-12-26T21:04:39.397Z",
-      "errore": "https://www.sferamagazine.it/feed/: tempo scaduto (20 s) | https://www.sferamagazine.it/rss/: tempo scaduto (20 s) | https://www.sferamagazine.it/rss.xml: tempo scaduto (20 s) | https://www.sferamagazine.it/index.xml: tempo scaduto (20 s) | https://sferamagazine.it/feed/: tempo scaduto (20 s)",
+      "errore": "https://www.sferamagazine.it/feed/: fetch failed (ETIMEDOUT) | https://www.sferamagazine.it/rss/: fetch failed (ETIMEDOUT) | https://www.sferamagazine.it/rss.xml: fetch failed (ETIMEDOUT) | https://www.sferamagazine.it/index.xml: fetch failed (ETIMEDOUT) | https://sferamagazine.it/feed/: fetch failed (ETIMEDOUT)",
       "feedUsato": null,
       "lette": 0,
       "nuove": 0
@@ -40,7 +40,7 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
@@ -49,7 +49,7 @@
     "latinatoday": {
       "nome": "LatinaToday",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://www.latinatoday.it/rss",
       "lette": 2,
@@ -67,7 +67,7 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 0,
@@ -77,7 +77,7 @@
       "nome": "Il Corriere di Latina",
       "ok": false,
       "ultimoSuccesso": null,
-      "errore": "https://www.ilcorrieredilatina.it/feed/: nessuna notizia leggibile (inizio risposta: <!DOCTYPE html> <html lang=\"it-IT\" prefix=\"og: https://ogp.me/ns#\"> <head><meta charset=\"UTF-8\"> <!-- Set the viewport width to device width for mobile --> <met) | https://www.ilcorrieredilatina.it/rss/: nessuna notizia leggibile (inizio risposta: <!DOCTYPE html> <html lang=\"it-IT\" prefix=\"og: https://ogp.me/ns#\"> <head><meta charset=\"UTF-8\"> <!-- Set the viewport width to device width for mobile --> <met) | https://www.ilcorrieredilatina.it/rss.xml: risposta 404 | https://www.ilcorrieredilatina.it/index.xml: risposta 404 | https://ilcorrieredilatina.it/feed/: nessuna notizia leggibile (inizio risposta: <!DOCTYPE html> <html lang=\"it-IT\" prefix=\"og: https://ogp.me/ns#\"> <head><meta charset=\"UTF-8\"> <!-- Set the viewport width to device width for mobile --> <met)",
+      "errore": "https://www.ilcorrieredilatina.it/feed/: fetch failed (ETIMEDOUT) | https://www.ilcorrieredilatina.it/rss/: fetch failed (ETIMEDOUT) | https://www.ilcorrieredilatina.it/rss.xml: fetch failed (ETIMEDOUT) | https://www.ilcorrieredilatina.it/index.xml: fetch failed (ETIMEDOUT) | https://ilcorrieredilatina.it/feed/: fetch failed (ETIMEDOUT)",
       "feedUsato": null,
       "lette": 0,
       "nuove": 0
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 0,
@@ -93,17 +93,17 @@
     },
     "laspunta": {
       "nome": "La Spunta",
-      "ok": true,
+      "ok": false,
       "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
-      "errore": null,
-      "feedUsato": "https://www.laspunta.it/feed/",
+      "errore": "https://www.laspunta.it/feed/: fetch failed (ETIMEDOUT) | https://www.laspunta.it/rss/: fetch failed (ETIMEDOUT) | https://www.laspunta.it/rss.xml: fetch failed (ETIMEDOUT) | https://www.laspunta.it/index.xml: fetch failed (ETIMEDOUT) | https://laspunta.it/feed/: robots.txt non risponde, si riprova al prossimo giro",
+      "feedUsato": null,
       "lette": 0,
       "nuove": 0
     },
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -112,7 +112,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -129,17 +129,17 @@
     },
     "latinanews": {
       "nome": "LatinaNews",
-      "ok": true,
+      "ok": false,
       "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
-      "errore": null,
-      "feedUsato": "https://www.latinanews.eu/feed/",
-      "lette": 1,
+      "errore": "https://www.latinanews.eu/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.latinanews.eu/rss/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.latinanews.eu/rss.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.latinanews.eu/index.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://latinanews.eu/feed/: robots.txt non risponde, si riprova al prossimo giro",
+      "feedUsato": null,
+      "lette": 0,
       "nuove": 0
     },
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 1,
@@ -147,17 +147,17 @@
     },
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
-      "ok": true,
+      "ok": false,
       "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
-      "errore": null,
-      "feedUsato": "https://laprovincialatina.it/feed/",
+      "errore": "https://laprovincialatina.it/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://laprovincialatina.it/rss/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://laprovincialatina.it/rss.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://laprovincialatina.it/index.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.laprovincialatina.it/feed/: robots.txt non risponde, si riprova al prossimo giro",
+      "feedUsato": null,
       "lette": 0,
       "nuove": 0
     },
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 1,
@@ -165,17 +165,17 @@
     },
     "telegolfo": {
       "nome": "Telegolfo",
-      "ok": true,
+      "ok": false,
       "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
-      "errore": null,
-      "feedUsato": "https://www.telegolfo.com/feed/",
+      "errore": "https://www.telegolfo.com/feed/: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Ffeed%2F&y=ipc:3.42.157.169:1798321324.592\"></meta>) | https://www.telegolfo.com/rss/: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Frss%2F&y=ipc:3.42.157.169:1798321324.737\"></meta><) | https://www.telegolfo.com/rss.xml: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Frss.xml&y=ipc:3.42.157.169:1798321324.882\"></meta>) | https://www.telegolfo.com/index.xml: nessuna notizia leggibile (inizio risposta: <html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=%2Findex.xml&y=ipc:3.42.157.169:1798321325.027\"></met) | https://telegolfo.com/feed/: robots.txt non risponde, si riprova al prossimo giro",
+      "feedUsato": null,
       "lette": 0,
       "nuove": 0
     },
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 0,
@@ -184,7 +184,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 0,
@@ -193,7 +193,7 @@
     "lunanotizie": {
       "nome": "Luna Notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://www.radioluna.it/news/feed/",
       "lette": 0,
@@ -202,7 +202,7 @@
     "news24it": {
       "nome": "news-24.it",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://www.news-24.it/feed/",
       "lette": 1,
@@ -211,7 +211,7 @@
     "gazzettinodelgolfo": {
       "nome": "Gazzettino del Golfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T21:20:23.154Z",
+      "ultimoSuccesso": "2026-12-26T21:38:02.116Z",
       "errore": null,
       "feedUsato": "https://www.gazzettinodelgolfo.it/feed/",
       "lette": 0,
@@ -270,15 +270,6 @@
       "motivo": "indizi troppo deboli (sport 1)"
     },
     {
-      "id": "885465da3de6",
-      "titolo": "Il Vescovo Vincenzo Viva in visita pastorale nei territori",
-      "fonte": "Aprilia News",
-      "link": "https://www.aprilianews.it/diamo-voce/il-vescovo-vincenzo-viva-in-visita-pastorale-nei-territori/",
-      "messaIn": "annunci",
-      "scartata": "politica",
-      "motivo": "indizi troppo deboli (politica 1; politica senza parole forti)"
-    },
-    {
       "id": "b174ce021eaf",
       "titolo": "Aprilia, corrente staccata ma Nicolas respira grazie a un macchinario: i volontari salvano il piccolo di 8 anni",
       "fonte": "Studio 93",
@@ -286,6 +277,15 @@
       "messaIn": "annunci",
       "scartata": "cronaca",
       "motivo": "indizi troppo deboli (cronaca 1, eventi 1; cronaca senza parole forti)"
+    },
+    {
+      "id": "885465da3de6",
+      "titolo": "Il Vescovo Vincenzo Viva in visita pastorale nei territori",
+      "fonte": "Aprilia News",
+      "link": "https://www.aprilianews.it/diamo-voce/il-vescovo-vincenzo-viva-in-visita-pastorale-nei-territori/",
+      "messaIn": "annunci",
+      "scartata": "politica",
+      "motivo": "indizi troppo deboli (politica 1; politica senza parole forti)"
     },
     {
       "id": "d5cb7289c520",
