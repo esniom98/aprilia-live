@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "0c81f56b4861",
+   "titolo": "E' morto Giacomo Stradaioli, fondatore di un'impresa che ha fatto la storia di Aprilia",
+   "sottotitolo": "L'imprenditore aveva 93 anni. I funerali saranno celebrati lunedì 28 dicembre",
+   "link": "https://www.latinatoday.it/cronaca/giacomo-stradaioli-morto-imprenditore-aprilia.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/51833085047097/giacomo-stradaioli.jpg",
+   "data": "2026-12-26T10:05:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"morto\" nel titolo, \"impresa\" nel titolo, \"imprenditor\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "820863552970",
    "titolo": "Aprilia, si è spento a 93 anni Giacomo Stradaioli, imprenditore comunista",
    "sottotitolo": "Dall'arrivo dalla Romagna, quando aveva appena sei anni, alla carriera da imprenditore e dirigente del PCI, fino agli incarichi istituzionali L'articolo Aprilia, si è spento a 93…",
@@ -49,6 +66,27 @@
    "categoriaMotivo": "sezione del sito, \"natale\" nel titolo (8 punti)",
    "immagineVerificata": true,
    "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/08/foto_monica_T-241x300.jpeg"
+  },
+  {
+   "id": "049841acf032",
+   "titolo": "Aprilia, per i botti e fuochi d’artificio di Capodanno, quest’anno cambiano le regole: vietati solo in alcune zone",
+   "sottotitolo": "Un cambio di rotta rispetto agli anni passati. In vista del Capodanno 2027, il Comune di Aprilia ha disposto il divieto di accensione, lancio e sparo di fuochi d’artificio,…",
+   "link": "https://ilcaffe.tv/articolo/269560/aprilia-per-i-botti-e-fuochi-dartificio-di-capodanno-questanno-cambiano-le-regole-vietati-solo-in-alcune-zone",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Aprilia-notte-fuochi-artificio-750x536.webp",
+   "data": "2026-12-26T08:26:36.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cronaca",
+    "politica"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"comune di aprilia\" nel sottotitolo, \"il comune\" nel sottotitolo (8 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Aprilia-notte-fuochi-artificio-750x536.webp"
   },
   {
    "id": "3be25abf8b8a",
