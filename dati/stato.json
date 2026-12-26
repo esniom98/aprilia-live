@@ -1,10 +1,10 @@
 {
-  "aggiornato": "2026-12-26T14:13:03.152Z",
+  "aggiornato": "2026-12-26T14:27:59.424Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
@@ -13,7 +13,7 @@
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,7 +31,7 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
       "lette": 9,
@@ -40,16 +40,16 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
-      "nuove": 16
+      "nuove": 15
     },
     "latinatoday": {
       "nome": "LatinaToday",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.latinatoday.it/rss",
       "lette": 2,
@@ -67,7 +67,7 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 0,
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 0,
@@ -94,7 +94,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 0,
@@ -103,7 +103,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 0,
@@ -111,17 +111,17 @@
     },
     "repubblicaroma": {
       "nome": "Repubblica Roma",
-      "ok": false,
-      "ultimoSuccesso": "2026-12-26T13:57:53.669Z",
-      "errore": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml: risposta 403 | https://roma.repubblica.it/feed/: risposta 403 | https://roma.repubblica.it/rss/: risposta 403 | https://roma.repubblica.it/rss.xml: risposta 403 | https://roma.repubblica.it/index.xml: risposta 403 | https://www.roma.repubblica.it/rss/cronaca/rss2.0.xml: risposta 403",
-      "feedUsato": null,
+      "ok": true,
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
+      "errore": null,
+      "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
       "nuove": 0
     },
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -130,7 +130,7 @@
     "latinanews": {
       "nome": "LatinaNews",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.latinanews.eu/feed/",
       "lette": 1,
@@ -139,7 +139,7 @@
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 1,
@@ -148,7 +148,7 @@
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://laprovincialatina.it/feed/",
       "lette": 0,
@@ -157,7 +157,7 @@
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 0,
@@ -166,7 +166,7 @@
     "telegolfo": {
       "nome": "Telegolfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.telegolfo.com/feed/",
       "lette": 0,
@@ -175,7 +175,7 @@
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 0,
@@ -184,7 +184,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 0,
@@ -193,7 +193,7 @@
     "lunanotizie": {
       "nome": "Luna Notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.radioluna.it/news/feed/",
       "lette": 0,
@@ -202,7 +202,7 @@
     "news24it": {
       "nome": "news-24.it",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.news-24.it/feed/",
       "lette": 1,
@@ -211,7 +211,7 @@
     "gazzettinodelgolfo": {
       "nome": "Gazzettino del Golfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-26T14:13:03.152Z",
+      "ultimoSuccesso": "2026-12-26T14:27:59.424Z",
       "errore": null,
       "feedUsato": "https://www.gazzettinodelgolfo.it/feed/",
       "lette": 0,
@@ -225,19 +225,19 @@
   },
   "categorieDubbie": [
     {
-      "id": "a4a8ab37dc4e",
-      "titolo": "Damacar vi augura buon Natale e serene feste",
-      "fonte": "Aprilia News",
-      "link": "https://www.aprilianews.it/attualita/damacar-vi-augura-buon-natale-e-serene-feste/",
+      "id": "3be25abf8b8a",
+      "titolo": "Aprilia, un Natale di solidarietà per Nicolas: arriva in dono un generatore di corrente da un benefattore anonimo",
+      "fonte": "Studio 93",
+      "link": "https://www.studio93.it/aprilia-un-natale-di-solidarieta-per-nicolas-arriva-in-dono-un-generatore-di-corrente-da-un-benefattore-anonimo",
       "messaIn": "annunci",
       "scartata": "eventi",
       "motivo": "indizi troppo deboli (eventi 2)"
     },
     {
-      "id": "3be25abf8b8a",
-      "titolo": "Aprilia, un Natale di solidarietà per Nicolas: arriva in dono un generatore di corrente da un benefattore anonimo",
-      "fonte": "Studio 93",
-      "link": "https://www.studio93.it/aprilia-un-natale-di-solidarieta-per-nicolas-arriva-in-dono-un-generatore-di-corrente-da-un-benefattore-anonimo",
+      "id": "a4a8ab37dc4e",
+      "titolo": "Damacar vi augura buon Natale e serene feste",
+      "fonte": "Aprilia News",
+      "link": "https://www.aprilianews.it/attualita/damacar-vi-augura-buon-natale-e-serene-feste/",
       "messaIn": "annunci",
       "scartata": "eventi",
       "motivo": "indizi troppo deboli (eventi 2)"
