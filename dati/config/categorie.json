@@ -128,7 +128,13 @@
         "posto di lavoro",
         "squadra mobile",
         "svaligi",
-        "rubat"
+        "rubat",
+        "si e spento",
+        "si e spenta",
+        "venuto a mancare",
+        "venuta a mancare",
+        "e morto$",
+        "e morta$"
       ],
       "parole": [
         "incidente",
@@ -871,6 +877,9 @@
     "partita iva",
     "in corsa",
     "corsa contro il tempo",
-    "squadra di governo"
+    "squadra di governo",
+    "venuto a mancare il numero",
+    "si e spento il",
+    "si e spenta la"
   ]
 }

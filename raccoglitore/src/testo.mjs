@@ -131,6 +131,20 @@ export function nomiPropri(titolo, dizionario, { soloInMezzo = false, conLuoghi 
   return out;
 }
 
+/**
+ * Nome e cognome delle persone scritti di seguito con la maiuscola ("Giacomo Stradaioli" → "giacomo stradaioli").
+ * Almeno una delle due parole non deve mai comparire in minuscolo nei testi (così vale anche "Rosa Mancini").
+ */
+export function nomiECognomi(testo, dizionario) {
+  const out = new Set();
+  for (const m of String(testo ?? '').matchAll(/(?<![\p{L}\p{N}])(?=(\p{Lu}\p{Ll}{2,}) (\p{Lu}['’]?\p{L}*\p{Ll}{2,})(?![\p{L}\p{N}]))/gu)) {
+    const due = [normalizza(m[1]), normalizza(m[2])];
+    if (due.some((n) => NON_NOMI.has(n) || LUOGHI.has(n)) || due.every((n) => dizionario.has(n))) continue;
+    out.add(due.join(' '));
+  }
+  return out;
+}
+
 const MESI = /^(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)/;
 /**
  * I "dettagli" di un testo: nomi propri (anche di vie e posti) e numeri di almeno 2 cifre

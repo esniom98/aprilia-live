@@ -8,6 +8,8 @@
 //     - stesso comunicato: sottotitoli con 'paroleDiFila' parole di fila identiche (e almeno una parola in comune nei titoli);
 //     - stesso contenuto: titolo + sottotitolo con molte parole rare in comune ('sogliaContenuto'), stessa categoria
 //       e almeno un dettaglio in comune (nome, via, numero) senza dettagli che si contraddicono;
+//     - stesso lutto: tutti e due parlano della morte della stessa persona (nome e cognome), anche se i giornali l'hanno messa
+//       in categorie diverse (Stradaioli, 26/12: una storia in Cronaca, una in Politica e una in Info utili);
 //     - stesso protagonista raro per eventi e cultura (es. "Antonino" in pochi titoli), non per le scuole.
 //  2. INDIZI tra due storie già fatte: parole dei titoli che in quei giorni usano SOLO quelle due storie
 //     (es. "46enne" e "distributore"). Si contano le storie, non gli articoli: una notizia ripresa da 10 giornali conta una volta.
@@ -18,7 +20,7 @@
 //  4. ORDINE: si uniscono prima le coppie con la prova più forte, poi le altre. Il risultato non dipende dall'ordine
 //     in cui arrivano gli articoli (prima un articolo poteva finire in storie diverse a seconda di chi arrivava per primo).
 // Quanto è giusto si misura sul banco di prova: node strumenti/misura-raggruppamento.mjs
-import { parole, similarita, normalizza, trova, creaDizionario, nomiPropri, frasiTesto, pulisciSottotitolo, pesiParole, similaritaPesata, dettagli } from './testo.mjs';
+import { parole, similarita, normalizza, trova, creaDizionario, nomiPropri, nomiECognomi, frasiTesto, pulisciSottotitolo, pesiParole, similaritaPesata, dettagli } from './testo.mjs';
 import { nomiRari } from './categorie.mjs';
 import { schede, confronta, verdetto, rappresentante, improntaDi, VALORI_COLLEGAMENTI } from './collegamenti.mjs';
 import { chiaveCoppia } from './giudice.mjs';
@@ -67,6 +69,7 @@ const VALORI = {
   sogliaContenuto: 0.4,
   luoghi: [],
   protagonista: { categorie: ['eventi'], nonPer: [], massimoTitoli: 3 },
+  lutti: { frasi: [] },
   alias: [],
   modiDiDire: [],
   indizi: { minimo: 2, minimoTesto: 3, minimoConEta: 2, articoliSommati: 6, ore: 24, massimoStorieSettimana: 4, paroleGeneriche: [], luoghiValgonoMezzo: true },
@@ -76,7 +79,7 @@ const VALORI = {
 /** Le regole del raggruppamento, da ranking.json → raggruppamento (con i valori normali per quelle che mancano). */
 export function regole(cfg = {}) {
   const r = cfg.raggruppamento ?? {};
-  return { ...VALORI, ...r, protagonista: { ...VALORI.protagonista, ...(r.protagonista ?? {}) }, indizi: { ...VALORI.indizi, ...(r.indizi ?? {}) },
+  return { ...VALORI, ...r, protagonista: { ...VALORI.protagonista, ...(r.protagonista ?? {}) }, lutti: { ...VALORI.lutti, ...(r.lutti ?? {}) }, indizi: { ...VALORI.indizi, ...(r.indizi ?? {}) },
     collegamenti: { ...VALORI.collegamenti, ...(r.collegamenti ?? {}) } };
 }
 
@@ -150,6 +153,10 @@ function confrontatore(articoli, cfg, impronte = new Map(), contesto = articoli)
         ...(impronte.get(a.id)?.minuscole ?? []), ...(impronte.get(a.id)?.maiuscole ?? []), ...(impronte.get(a.id)?.numeri ?? []).map((x) => x.slice(1))]),
       _haSotto: normalizza(sotto).split(' ').length >= 5,
       _noNome: nonPerNome.some((f) => trova(` ${normalizza(tutto)} `, f)),
+      _lutto: (R.lutti.frasi ?? []).some((f) => trova(` ${normalizza(tutto)} `, f)),
+      _persone: nomiECognomi(tutto, dizionario),
+      _personeTitolo: nomiECognomi(a.titolo, dizionario),
+      _testoLungo: ` ${normalizza(tutto)} `,
       _eta: eta(tutto),
       _date: date(a.titolo ?? ''),
       _numeri: new Set(numeri(a.titolo ?? ''))
@@ -174,6 +181,20 @@ function confrontatore(articoli, cfg, impronte = new Map(), contesto = articoli)
   const frasiComuni = (a, b) => [...a._frasi].some((f) => b._frasi.has(f));
   const somiglianzaContenuto = (a, b) => similaritaPesata(a._contenuto, b._contenuto, pesi);
 
+  // stesso lutto: tutti e due parlano di una morte e hanno in comune nome e cognome di una persona, con il cognome in tutti e
+  // due i titoli. Se ogni titolo ha anche un'altra persona che nell'altro articolo non c'è, sono due morti diverse
+  // ("Addio a Mario Rossi, il cordoglio di Principi" e "Addio a Luigi Bianchi, il cordoglio di Principi").
+  const haPersona = (x, nome) => x._testoLungo.includes(` ${nome} `);
+  const stessoLutto = (a, b) => {
+    if (!a._lutto || !b._lutto) return false;
+    const inComune = [...a._persone, ...b._persone].some((nome) => {
+      const cognome = nome.split(' ').at(-1);
+      return haPersona(a, nome) && haPersona(b, nome) && a._tutte.has(cognome) && b._tutte.has(cognome);
+    });
+    const altra = (x, y) => [...x._personeTitolo].some((nome) => !haPersona(y, nome));
+    return inComune && !(altra(a, b) && altra(b, a));
+  };
+
   /**
    * La prova più forte che a e b sono lo stesso fatto: { forza (0-1), tipo } oppure null.
    * forza ≥ sogliaTitoli = abbastanza per unire.
@@ -186,6 +207,7 @@ function confrontatore(articoli, cfg, impronte = new Map(), contesto = articoli)
     if (sim >= R.sogliaTitoli && !soloGeneriche && (!stessaTestata(a, b) || jaccard(a._parole, b._parole) >= R.sogliaStessaTestata)) return { forza: sim, tipo: 'titoli simili' };
     if (sim <= 0) return null; // nessuna parola in comune nei titoli: servono gli indizi (seconda fase)
     if (frasiComuni(a, b)) return { forza: R.sogliaTitoli, tipo: 'stesso comunicato' };
+    if (stessoLutto(a, b)) return { forza: R.sogliaTitoli, tipo: 'stesso lutto' };
     if (R.sogliaContenuto > 0 && a._haSotto && b._haSotto && a.categoria && a.categoria === b.categoria
       && dettagliCompatibili(a, b) && somiglianzaContenuto(a, b) >= R.sogliaContenuto) return { forza: R.sogliaTitoli, tipo: 'stesso contenuto' };
     if (a.categoria && a.categoria === b.categoria && categoriePerNome.has(a.categoria) && !a._noNome && !b._noNome

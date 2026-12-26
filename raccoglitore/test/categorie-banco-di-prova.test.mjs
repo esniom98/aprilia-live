@@ -1,4 +1,4 @@
-// Le categorie sul banco di prova: 228 notizie vere dal 10 al 18/12 con la categoria giusta decisa a mano.
+// Le categorie sul banco di prova: 233 notizie vere dal 10 al 26/12 con la categoria giusta decisa a mano.
 // Restano solo gli errori conosciuti qui sotto: una modifica che ne aggiunge anche uno solo fa fallire la prova.
 import test from 'node:test';
 import assert from 'node:assert/strict';
