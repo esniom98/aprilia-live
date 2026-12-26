@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.22.0 (26/12, da approvare):** la versione per computer è un **sito a sé, separato dall'app**, con la stessa grafica: niente finestra di caricamento, pagine già pronte, collegamenti e scorrimento da sito vero, versione giusta anche dal telefono in "modalità desktop" (`docs/PANNELLO-E-DESKTOP.md` 4.1). L'app sul telefono non cambia.
+> **Versione 0.22.0 (26/12, approvata e unita):** la versione per computer è un **sito a sé, separato dall'app**, con la stessa grafica: niente finestra di caricamento, pagine già pronte, collegamenti e scorrimento da sito vero, versione giusta anche dal telefono in "modalità desktop" (`docs/PANNELLO-E-DESKTOP.md` 4.1). L'app sul telefono non cambia.
 >
 > **Protezione del progetto (25/12, richiesta di Simone):** copia di sicurezza giornaliera fuori da GitHub, scadenze di chiavi e dominio lette da sole e pagina **Sicurezza** nel pannello con i passi per rinnovare (`docs/SICUREZZA.md`). L'app non cambia.
 >
