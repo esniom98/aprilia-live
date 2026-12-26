@@ -2,6 +2,25 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.22.0",
+      "data": "2026-12-26",
+      "titolo": "Il sito per computer va da solo",
+      "voci": [
+        {
+          "tipo": "migliorato",
+          "sezione": "computer",
+          "titolo": "Pagine subito pronte",
+          "testo": "Dal computer non c'è più la schermata di caricamento."
+        },
+        {
+          "tipo": "corretto",
+          "sezione": "computer",
+          "titolo": "Modalità desktop sul telefono",
+          "testo": "Ora mostra il sito per computer, non più l'app allargata."
+        }
+      ]
+    },
+    {
       "versione": "0.21.1",
       "data": "2026-12-24",
       "titolo": "Statistiche anonime",

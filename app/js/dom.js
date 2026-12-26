@@ -36,3 +36,15 @@ export const ICONE = {
   scarica: 'M12 4v11M7 10l5 5 5-5M5 20h14',
   condividi: 'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4'
 };
+
+// La finestra passa da stretta a larga, o al contrario, e ci resta: si cambia versione (app o sito).
+// L'attesa serve perché stampa e foto della pagina cambiano la misura solo per un istante.
+export function seCambiaLarghezza(azione) {
+  const largo = matchMedia(window.SCHERMO_LARGO);
+  const prima = largo.matches;
+  let attesa;
+  largo.addEventListener?.('change', () => {
+    clearTimeout(attesa);
+    attesa = setTimeout(() => { if (largo.matches !== prima) azione(); }, 400);
+  });
+}

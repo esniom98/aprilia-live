@@ -43,7 +43,7 @@ export function tempo(codice, giorno = true) {
 }
 
 /** Collegamento a un'altra pagina: ha un indirizzo vero, così valgono anche il tasto centrale e Indietro. */
-export const vai = (vista, attrs, ...figli) => h('a', { ...attrs, href: indirizzo(vista), 'data-vai': vista }, ...figli);
+export const vai = (vista, attrs, ...figli) => h('a', { href: indirizzo(vista), ...attrs, 'data-vai': vista }, ...figli);
 
 /** Collegamento a un sito esterno, in una scheda nuova. */
 export const fuori = (link, attrs, ...figli) => h('a', { ...attrs, href: urlSicuro(link), target: '_blank', rel: 'noopener' }, ...figli);

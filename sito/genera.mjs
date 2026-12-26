@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { titoloCompleto, NOME_SITO, PAGINE } from '../app/js/indirizzi.js';
 import { tutteLePagine, sicuro } from './pagine.mjs';
+import { paginaComputer } from './computer.mjs';
 
 export const DOMINIO = 'https://aprilialive.it';
 const RADICE = fileURLToPath(new URL('..', import.meta.url));
@@ -42,8 +43,8 @@ export function icoDaPng(png) {
   return Buffer.concat([testa, png]);
 }
 
-/** La pagina completa, partendo da app/index.html. */
-export function paginaHtml(modello, pagina, tutte, scritte = {}) {
+/** La pagina completa, partendo da app/index.html. computer: la pagina per computer già disegnata (computer.mjs). */
+export function paginaHtml(modello, pagina, tutte, scritte = {}, computer = '') {
   const titolo = titoloCompleto(pagina.titolo), url = DOMINIO + pagina.via, descrizione = pagina.descrizione ?? PAGINE.menu.descrizione;
   const vecchi = [/<title>.*<\/title>/, /<meta name="description" content="[^"]*">/].map((r) => modello.match(r)?.[0] ?? '(titolo o descrizione)');
   const testa = [
@@ -61,7 +62,7 @@ export function paginaHtml(modello, pagina, tutte, scritte = {}) {
   let html = cambia(senza, '<meta charset="utf-8">', `<meta charset="utf-8">\n${testa}`);
   html = cambia(html, vecchi[0], `<title>${sicuro(titolo)}</title>`);
   html = cambia(html, vecchi[1], `<meta name="description" content="${sicuro(descrizione)}">`);
-  return cambia(html, 'tabindex="-1"></main>', `tabindex="-1"><div class="testo-pagina"><h1>${sicuro(pagina.titolo)}</h1>${pagina.testo}<nav>${menu}</nav></div></main>`);
+  return cambia(html, 'tabindex="-1"></main>', `tabindex="-1"><div class="testo-pagina"><h1>${sicuro(pagina.titolo)}</h1>${pagina.testo}<nav>${menu}</nav></div></main>${computer}`);
 }
 
 // Impronta di quello che si legge nella pagina. Le voci degli elenchi si mettono in ordine: se le stesse notizie cambiano solo posto, la pagina non è "nuova".
@@ -111,7 +112,7 @@ export async function genera(uscita, quando = new Date(), prima = null) {
   for (const x of pagine) {
     const file = join(uscita, x.via === '/' ? 'index.html' : `${x.via.slice(1)}.html`); // farmacie.html si apre come /farmacie
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, paginaHtml(modello, x, pagine, scritte));
+    await writeFile(file, paginaHtml(modello, x, pagine, scritte, paginaComputer(dati, x.via)));
   }
   await writeFile(join(uscita, '404.html'), `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Pagina non trovata - Aprilia Live</title><body style="font-family:system-ui,sans-serif;background:#0E1A33;color:#fff;display:grid;place-content:center;min-height:90vh;text-align:center;padding:20px"><h1>Questa pagina non c'è</h1><p><a href="/" style="color:#C6F432">Vai ad Aprilia Live</a></p></body></html>\n`);
   if (!existsSync(join(uscita, 'favicon.ico'))) await writeFile(join(uscita, 'favicon.ico'), icoDaPng(await readFile(join(RADICE, 'app', 'icone', 'favicon.png'))));

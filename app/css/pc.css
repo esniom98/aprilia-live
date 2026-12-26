@@ -1,14 +1,17 @@
-/* Versione per computer (schermi larghi almeno 1024 punti). Il file si scarica solo lì: il telefono usa soltanto stile.css.
-   Vale quando main.js mette data-largo sulla pagina. Colori e stili sono quelli scelti nelle Impostazioni; le misure in rem seguono "Dimensione del testo". */
+/* Il sito per computer (schermi larghi almeno 970 punti, quindi anche un telefono in modalità desktop). Il file si scarica solo lì: l'app usa soltanto stile.css.
+   Vale quando index.html mette data-largo sulla pagina. Colori e stili sono quelli scelti nelle Impostazioni; le misure in rem seguono "Dimensione del testo". */
 :root[data-largo] { font-size: calc(16px * var(--scala-testo)); --bordo: clamp(24px, 4vw, 60px); --lime: #C6F432; --su-lime: #0A0F1E; --verde: #7BE08A; --vuoto: color-mix(in srgb, var(--sfondo) 55%, var(--scheda)); }
 :root[data-largo][data-tema="chiaro"] { --verde: #12743A; }
 
 /* --- cornice: via i pezzi del telefono, menù in alto e contenuto a tutta larghezza --- */
-[data-largo] #app { max-width: none; padding: 0; }
+/* scorre la pagina intera, come in ogni sito, e non un riquadro dentro (come nell'app) */
+:root[data-largo], [data-largo] body { height: auto; overscroll-behavior: auto; } :root[data-largo] { scroll-padding-top: 90px; }
+[data-largo] #app { max-width: none; padding: 0; height: auto; min-height: 100vh; overflow: visible; }
+[data-largo] #avvio { display: none; }
 [data-largo] :is(.testata, .ultimora, .schede, .tira, .barra), [data-largo] #app::before { display: none !important; }
-[data-largo] #app .contenuto { position: relative; display: block; padding: 0; background: var(--sfondo); touch-action: auto; font-size: 1rem; line-height: 1.45; }
+[data-largo] #app .contenuto { position: relative; display: block; overflow: visible; padding: 0; background: var(--sfondo); touch-action: auto; font-size: 1rem; line-height: 1.45; }
 [data-largo] :is(#pc-testa, .pc-fascia) { --lato: max(var(--bordo), calc((100vw - 1320px) / 2)); padding-inline: var(--lato); color: #fff; }
-#pc-testa { flex: none; display: flex; align-items: center; gap: 14px; min-height: 76px; padding-block: 8px; background: var(--fa); position: relative; z-index: 5; }
+#pc-testa { flex: none; display: flex; align-items: center; gap: 14px; min-height: 76px; padding-block: 8px; background: var(--fa); position: sticky; top: 0; z-index: 10; }
 [data-largo] #app { --fa: #1F4C94; --fb: #16386F; }
 [data-fascia="home"] { --fa: #2E6FD0 !important; }
 [data-fascia="farmacie"] { --fa: #10854F !important; --fb: #0A5E3D !important; } [data-fascia="bus"] { --fa: #0B7F86 !important; --fb: #09566B !important; }
@@ -50,7 +53,7 @@ button.pc-riga:hover, .pc-voce:hover, .pc-voce:focus-visible { background: color
 .pc-chiama { background: #10854F; border-color: #10854F; color: #fff; } .pc-chiama:hover { background: #0D7344; } .pc-numero { border: 0; background: none; color: var(--testo); font-weight: 800; font-size: 1.28rem; white-space: nowrap; } .pc-numero:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pc-avanti { color: var(--etichetta); font-weight: 800; font-size: .97rem; white-space: nowrap; } a.pc-avanti:hover, a:hover > .pc-avanti { text-decoration: underline; text-underline-offset: 3px; }
 .pc-pillole { display: flex; flex-wrap: wrap; gap: 9px; } .pc-pillola { display: inline-flex; align-items: center; border: 0; border-radius: 13px; min-height: max(40px, var(--tocco) - 4px); padding: 0 15px; background: var(--scheda); color: var(--testo); font-weight: 700; font-size: .97rem; text-decoration: none; }
-.pc-riquadro .pc-pillola, .pc-finestra .pc-pillola { background: var(--vuoto); } .pc-pillola:hover { box-shadow: inset 0 0 0 2px var(--secondario); } .pc-pillola[aria-pressed="true"], .pc-riquadro .pc-pillola[aria-pressed="true"], .pc-finestra .pc-pillola[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); }
+.pc-riquadro .pc-pillola, .pc-finestra .pc-pillola { background: var(--vuoto); } .pc-pillola:hover { box-shadow: inset 0 0 0 2px var(--secondario); } .pc-pillola:is([aria-pressed="true"], [aria-current="page"]), .pc-riquadro .pc-pillola[aria-pressed="true"], .pc-finestra .pc-pillola[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); }
 .pc-nota { margin: 0; color: var(--secondario); font-size: .9rem; } .pc-stato { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .95rem; } .pc-stato.si { color: var(--verde); } .pc-stato.no { color: var(--secondario); } .pc-stato svg { width: 17px; height: 17px; stroke-width: 2.6; }
 .pc-allarme { display: flex; align-items: center; gap: 12px; margin: 0; padding: 13px 18px; border-radius: 18px; border: 2px solid #E0A33A; background: color-mix(in srgb, #E0A33A 10%, var(--scheda)); } .pc-allarme svg { flex: none; color: #E0A33A; } [data-tema="chiaro"] .pc-allarme svg { color: #9A6400; }
 .pc-corpo > .bus-notizia { width: 100%; }
@@ -139,4 +142,4 @@ button.pc-riga:hover, .pc-voce:hover, .pc-voce:focus-visible { background: color
 .pc-finestra { width: min(720px, 92vw); max-height: 86vh; padding: 0; border: 0; border-radius: 26px; background: var(--scheda); color: var(--testo); font-size: 1rem; line-height: 1.45; } .pc-finestra::backdrop { background: rgba(4, 9, 20, .7); } .pc-finestra-dentro { padding: 20px 26px 26px; display: flex; flex-direction: column; gap: 14px; } .pc-finestra p { margin: 0; } .pc-finestra-testa { display: flex; align-items: center; justify-content: space-between; } .pc-finestra-testa h2 { margin: 0; font-size: 1.45rem; } .pc-finestra ol { margin: 6px 0 0; padding-left: 22px; } .pc-finestra h3 { margin: 0; }
 .pc-telefono { display: flex; align-items: center; gap: 24px; } .pc-telefono img { border-radius: 16px; } .pc-indirizzo { font-weight: 800; font-size: 1.12rem; margin-top: 8px !important; overflow-wrap: anywhere; }
 .pc-piede { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 30px; margin-top: 16px; padding: 28px 0 34px; border-top: 1px solid var(--linea); } .pc-piede > div { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; } .pc-piede p { margin: 0; color: var(--secondario); } .pc-piede :is(a:not(.pc-logo), button) { border: 0; padding: 2px 0; background: none; color: var(--secondario); text-align: left; } .pc-piede :is(a, button):hover { color: var(--testo); text-decoration: underline; }
-[data-largo] .avviso { font-size: 1rem; }
+[data-largo] .avviso { font-size: 1rem; position: fixed; bottom: 40px; }

@@ -1,11 +1,10 @@
-// Versione per computer (schermi larghi almeno 1024 punti): menù in alto, fascia colorata della sezione, pagina, piè di pagina.
-// main.js carica questo file solo quando serve: sul telefono non cambia niente. Lo stile è in css/pc.css.
+// Il sito per computer: menù in alto, fascia colorata della sezione, pagina, piè di pagina. Lo stile è in css/pc.css.
+// Lo usano sito.js nel browser e sito/computer.mjs, che scrive le pagine già disegnate.
 import { h, icona } from './dom.js';
 import { descrizioneMeteo, meteoValido } from './meteo.js';
-import { chiudiFoglio } from './viste.js';
 import { elezioniVisibili } from './elezioni.js';
 import { INDIRIZZO_APP } from './config.js';
-import { titoloPagina } from './indirizzi.js';
+import { indirizzo } from './indirizzi.js';
 import { home, notizie, cerca } from './pc-home.js';
 import { farmacie, rifiuti, meteo, necrologi, numeri } from './pc-servizi.js';
 import { trasporti } from './pc-bus.js';
@@ -39,7 +38,7 @@ function testata(ctx) {
 }
 
 function piede(ctx) {
-  const categoria = (c, nome) => vai('home', { onclick: () => { ctx.categoria = c; if (ctx.vista === 'home') { ctx.ridisegna(); document.getElementById('contenuto').scrollTop = 0; } } }, nome);
+  const categoria = (c, nome) => vai('home', { href: `${indirizzo('home')}/${c}` }, nome);
   const gruppo = (nome, ...voci) => h('div', {}, h('b', {}, nome), ...voci);
   return h('footer', { class: 'pc-piede' }, h('div', {}, marchio(), h('p', {}, 'Tutto sulla città di Aprilia')),
     gruppo('Servizi', vai('farmacie', {}, 'Farmacia di turno'), vai('rifiuti', {}, 'Calendario rifiuti'), vai('bus', {}, 'Autobus e treni'), vai('oggi', {}, 'Meteo')),
@@ -47,24 +46,12 @@ function piede(ctx) {
     gruppo('Aprilia Live', vai('impostazioni', {}, 'Impostazioni, colori e testo'), h('button', { type: 'button', onclick: sulTelefono }, 'App sul telefono'), vai('fonti', {}, 'Fonti'), vai('contatti', {}, 'Contatti'), vai('privacy', {}, 'Privacy'), h('p', {}, 'Gli articoli sono dei rispettivi giornali.')));
 }
 
-/** I pezzi della pagina da mettere in #contenuto; aggiorna anche il menù in alto e il titolo della scheda. */
-export function disegnaPc(ctx, vistaTelefono) {
-  // sul dominio la pagina appena aperta ha già il suo titolo, più preciso ("Calendario rifiuti Aprilia, zona 3")
-  const titoloGiusto = ctx.pcVista === ctx.vista || (!ctx.pcVista && !location.hash && document.querySelector('meta[name="al-pagine"]'));
+/** Una pagina intera: { fascia, testata, pagina }. Il telefono presta le pagine a una colonna (vistaTelefono). */
+export function componi(ctx, vistaTelefono) {
   if (ctx.pcVista !== ctx.vista) Object.assign(ctx, { pcVista: ctx.vista, pcCercaNotizie: '', pcCercaNec: '', ...(ctx.vista !== 'farmacie' && { pcFarmacie: null }), ...(ctx.vista !== 'rifiuti' && { pcOggetto: '' }) });
   const p = PAGINE[ctx.vista] ? PAGINE[ctx.vista](ctx) : { titolo: SEMPLICI[ctx.vista], id: 'notizie', corpo: [h('div', { class: 'pc-riga-sola' }, ...vistaTelefono(ctx))] };
-  let testa = document.getElementById('pc-testa');
-  if (!testa) { testa = h('header', { id: 'pc-testa' }); document.getElementById('contenuto').before(testa); }
-  const fuoco = testa.contains(document.activeElement) ? document.activeElement.getAttribute('href') : null;
-  testa.replaceChildren(...testata(ctx));
-  if (fuoco) testa.querySelector(`[href="${fuoco}"]`)?.focus({ preventScroll: true });
-  document.getElementById('app').dataset.fascia = p.id;
-  if (!titoloGiusto) document.title = titoloPagina(ctx.vista);
-  return [p.testa ? h('div', { class: 'pc-fascia' }, p.testa) : h('div', { class: 'pc-fascia' }, h('div', { class: 'pc-fascia-dentro' }, h('div', {}, h('h1', {}, p.titolo), p.sotto && h('p', {}, p.sotto)), p.destra)),
+  return { fascia: p.id, testata: testata(ctx), pagina: [p.testa ? h('div', { class: 'pc-fascia' }, p.testa) : h('div', { class: 'pc-fascia' }, h('div', { class: 'pc-fascia-dentro' }, h('div', {}, h('h1', {}, p.titolo), p.sotto && h('p', {}, p.sotto)), p.destra)),
     h('div', { class: 'pc-corpo' }, ...p.corpo.flat().filter(Boolean),
       ctx.vista === 'menu' && h('section', { class: 'pc-riquadro pc-porta', 'aria-label': 'Sul telefono' }, h('span', { class: 'pc-bollo lime', 'aria-hidden': 'true' }, icona(SEGNI.cellulare)), h('div', { class: 'pc-testi' }, h('b', {}, 'Porta Aprilia Live sul telefono'), h('span', { class: 'pc-sotto' }, 'Un\'icona nella schermata Home, per Android e iPhone. Gratis e senza pubblicità.')), h('button', { type: 'button', class: 'pc-bottone', onclick: sulTelefono }, 'Come si fa')),
-      piede(ctx))];
+      piede(ctx))] };
 }
-
-// Esc chiude i pannelli (fonti di una notizia, dettagli di un giorno) come la ✕
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') chiudiFoglio(); });

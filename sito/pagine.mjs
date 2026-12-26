@@ -1,6 +1,6 @@
 // Il testo delle pagine del sito, scritto con i dati di oggi: serve a Google e a chi apre il sito prima che l'app sia pronta.
 // Usa le stesse regole dell'app (app/js), così pagina e app dicono sempre la stessa cosa. Un dato vecchio o mancante non si scrive.
-import { PAGINE, indirizzo } from '../app/js/indirizzi.js';
+import { PAGINE, indirizzo, titoloZona, titoloCategoria } from '../app/js/indirizzi.js';
 import { urlSicuro, scegliStorie, limitaScheda, titoloLeggibile } from '../app/js/logica.js';
 import { turniAdesso, quandoTurno, orarioTurno, farmacieValide, testoOrari, testoChiusura, numeroLeggibile } from '../app/js/farmacie.js';
 import { ZONE, NOMI, ECO_SPORTELLO, prossimiGiorni, oggiIso, dataEstesa } from '../app/js/rifiuti.js';
@@ -97,8 +97,8 @@ export function tutteLePagine(dati, quando = new Date(), scritte = {}) {
   const pagina = (vista, altro = {}, scelta) => ({ vista, via: indirizzo(vista, true), ...PAGINE[vista], ...scritte[vista], google: !!TESTI[vista], testo: TESTI[vista]?.(dati, quando, scelta) ?? '', ...altro });
   const nomi = dati.notizie?.categorie?.nomi ?? {};
   return [
-    ...['menu', ...VIE, 'necrologi', 'cerca', 'salvate', 'impostazioni', ...VISTE_INFO].map((v) => pagina(v)),
-    ...ZONE.map((z) => pagina('rifiuti', { via: `/rifiuti/zona-${z.n}`, breve: `Zona ${z.n}`, titolo: `Calendario rifiuti Aprilia, zona ${z.n}`, descrizione: `Cosa si ritira oggi e nei prossimi giorni nella zona ${z.n} di Aprilia: ${z.luoghi}.` }, { zona: z.n })),
-    ...(dati.notizie?.categorie?.ordine ?? []).map((c) => pagina('home', { via: `/notizie/${c}`, breve: nomi[c], titolo: `${nomi[c]}: notizie di Aprilia`, descrizione: DESCRIZIONI[c] ?? `${nomi[c]} ad Aprilia (LT): le ultime notizie dai giornali locali.` }, { categoria: c }))
+    ...['menu', ...VIE, 'necrologi', 'cerca', 'salvate', 'impostazioni', 'elezioni', ...VISTE_INFO].map((v) => pagina(v)),
+    ...ZONE.map((z) => pagina('rifiuti', { via: `/rifiuti/zona-${z.n}`, breve: `Zona ${z.n}`, titolo: titoloZona(z.n), descrizione: `Cosa si ritira oggi e nei prossimi giorni nella zona ${z.n} di Aprilia: ${z.luoghi}.` }, { zona: z.n })),
+    ...(dati.notizie?.categorie?.ordine ?? []).map((c) => pagina('home', { via: `/notizie/${c}`, breve: nomi[c], titolo: titoloCategoria(nomi[c]), descrizione: DESCRIZIONI[c] ?? `${nomi[c]} ad Aprilia (LT): le ultime notizie dai giornali locali.` }, { categoria: c }))
   ];
 }
