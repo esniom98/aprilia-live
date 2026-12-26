@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "45e11919a307",
+   "titolo": "E’ venuto a mancare Giacomo Stradaioli",
+   "sottotitolo": "Sabato 26 Dicembre 2026 , presso la propria abitazione in Via Isarco è venuto a mancare...",
+   "link": "https://www.aprilianews.it/attualita/e-venuto-a-mancare-giacomo-stradaioli/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261226_131542_Chrome.jpg",
+   "data": "2026-12-26T12:38:13.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261226_131542_Chrome.jpg"
+  },
+  {
    "id": "b674bbac7eb9",
    "titolo": "Addio a Giacomo Stradaioli, l’uomo che ha fatto la storia di Aprilia e (cosa che molti non sanno) anche dell’Italia",
    "sottotitolo": "di Stefano Carugno La città di Aprilia perde uno dei suoi più longevi e riconosciuti protagonisti. Si è spento nelle prime ore di questa mattina, sabato 26 dicembre, alle ore 4:20…",
@@ -39,6 +57,24 @@
    "categoriaMotivo": "\"scomparso\" nel sottotitolo, \"industria\" nel sottotitolo, \"industrial\" nel sottotitolo, \"imprenditor\" nel sottotitolo (6 punti)",
    "immagineProvata": true,
    "immaginePesata": "https://www.news-24.it/wp-content/uploads/2026/12/IMG_1908-1798272534011.jpeg-aprilia__e_morto_a_93_anni_l_imprenditore_giacomo_stradaioli-911x800.webp",
+   "immagineVerificata": true
+  },
+  {
+   "id": "6d1b55615791",
+   "titolo": "Botti di Capodanno: scattano i divieti per San Silvestro ad Aprilia",
+   "sottotitolo": "L’ordinanza della commissione straordinaria valida per le giornate del 31 dicembre e del primo gennaio",
+   "link": "https://www.latinatoday.it/attualita/capodanno-2026-divieto-botti-aprilia.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/24150673384576/botti_capodanno-4-2.jpg",
+   "data": "2026-12-26T11:18:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "politica"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
    "immagineVerificata": true
   },
   {
