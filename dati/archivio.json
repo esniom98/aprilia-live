@@ -16,7 +16,8 @@
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261226_131542_Chrome.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261226_131542_Chrome.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "b674bbac7eb9",
