@@ -1,6 +1,33 @@
 {
  "articoli": [
   {
+   "id": "d14ff07fcc7b",
+   "titolo": "Aprilia, si lavora per la riapertura del “Quinto Ricci”: oltre 2,5 milioni dalla Regione",
+   "sottotitolo": "Importanti novità per il futuro dello stadio “Quinto Ricci” di Aprilia, chiuso ormai da circa tre anni. La Commissione straordinaria del Comune ha approvato il progetto di…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/251923/aprilia-si-lavora-per-la-riapertura-del-quinto-ricci-oltre-25-milioni-dalla-regione/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2024/08/PHOTO-2024-08-26-11-43-57-1024x758.jpg",
+   "data": "2026-12-26T16:03:28.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "attualità",
+    "notizie",
+    "politica",
+    "primo piano",
+    "sport",
+    "ultime notizie",
+    "finanziamento",
+    "regione lazio",
+    "stadio \"quinto ricci\""
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"del comune\" nel sottotitolo (7 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2024/08/PHOTO-2024-08-26-11-43-57-1024x758.jpg"
+  },
+  {
    "id": "29755d934fc3",
    "titolo": "Meteo Aprilia, 27 dicembre 2026: dal sereno della notte a un cielo sempre più nuvoloso",
    "sottotitolo": "Ad Aprilia il 27 dicembre 2026 la giornata inizierà con cielo sereno, poi aumenteranno le nubi: ecco le previsioni ora per ora.",
