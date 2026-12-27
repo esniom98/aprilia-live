@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "d383c76851b8",
+   "titolo": "Aprilia piange Giacomo Stradaioli, aveva 93 anni",
+   "sottotitolo": "Imprenditore e uomo politico, “Giacomino” si è spento sabato nella sua abitazione: funerali lunedì alle 15 nella chiesa di piazza Roma",
+   "link": "https://www.latinacorriere.it/aprilia-piange-giacomo-stradaioli-aveva-93-anni/",
+   "immagine": "https://www.latinacorriere.it/uploads/435d26d4-d9a4-4d60-b8a5-f671b36e1ef4.webp",
+   "data": "2026-12-27T08:08:38.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"si e spento\" nel sottotitolo, \"imprenditor\" nel sottotitolo (7 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "2d700a1aefdf",
    "titolo": "È MORTO L’IMPRENDITORE GIACOMO STRADAIOLI",
    "sottotitolo": "Giacomo Stradaioli, imprenditore ed esponente politico storico di Aprilia, è morto a 93 anni sabato 26 dicembre 2026 nella sua abitazione in via Isarco. I funerali si terranno…",
