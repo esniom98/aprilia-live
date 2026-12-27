@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "d133c54cae4d",
+   "titolo": "Capodanno al Teatro Europa di Aprilia: il 31 dicembre arriva “Biagio Izzo One Man Show & Canta Napoli Band”",
+   "sottotitolo": "A pochi giorni dall’evento si viaggia verso il sold out totale per la serata-evento firmata dalla direzione artistica di Bruno Jorillo, con brindisi e panettone di mezzanotte per…",
+   "link": "https://inliberauscita.it/attualita/210463/capodanno-al-teatro-europa-di-aprilia-il-31-dicembre-arriva-biagio-izzo-one-man-show-canta-napoli-band/",
+   "immagine": null,
+   "data": "2026-12-27T06:46:50.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "In Libera Uscita",
+   "fonteId": "inliberauscita",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"canta\" nel titolo, \"band\" nel titolo, \"capodanno\" nel titolo, \"teatro\" nel titolo, \"evento\" nel sottotitolo, \"serata\" nel sottotitolo, \"artisti\" nel sottotitolo (11 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "d14ff07fcc7b",
    "titolo": "Aprilia, si lavora per la riapertura del “Quinto Ricci”: oltre 2,5 milioni dalla Regione",
    "sottotitolo": "Importanti novità per il futuro dello stadio “Quinto Ricci” di Aprilia, chiuso ormai da circa tre anni. La Commissione straordinaria del Comune ha approvato il progetto di…",
