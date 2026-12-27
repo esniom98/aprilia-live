@@ -1,6 +1,44 @@
 {
  "articoli": [
   {
+   "id": "82ee8811a625",
+   "titolo": "Aprilia – Via Di Vittorio al buio",
+   "sottotitolo": "Aprilia- Da alcuni giorni via Di Vittorio, zona quartiere Grattacielo, si trova al buio. “Siamo senza...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-via-di-vittorio-al-buio/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2023/03/Schermata-2023-03-02-alle-11.09.00.png",
+   "data": "2026-12-27T08:53:37.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/03/Schermata-2023-03-02-alle-11.09.00.png"
+  },
+  {
+   "id": "9a9caadd8331",
+   "titolo": "Aprilia, matrimoni: rito civile o religioso? E meglio i giorni feriali o festivi? Le scelte degli apriliani indicano una preferenza netta",
+   "sottotitolo": "Ad Aprilia il matrimonio civile è ormai la scelta più frequente tra le coppie che decidono di sposarsi. I dati ISTAT degli ultimi anni restituiscono un quadro piuttosto chiaro: il…",
+   "link": "https://ilcaffe.tv/articolo/269489/aprilia-matrimoni-rito-civile-o-religioso-e-meglio-i-giorni-feriali-o-festivi-le-scelte-degli-apriliani-indicano-una-preferenza-netta",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/sindaco-matrimonio-civile-1140x815.webp",
+   "data": "2026-12-27T08:53:31.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cultura"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/sindaco-matrimonio-civile-1140x815.webp"
+  },
+  {
    "id": "436c1dcbb8db",
    "titolo": "APRILIA: Al via i lavori di riqualificazione dello stadio Quinto Ricci",
    "sottotitolo": "APRILIA – C’è una luce in fondo al tunnel per lo stadio Quinto Ricci di Aprilia....",
@@ -16,7 +54,8 @@
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Aprilia, si lavora per la riapertura del “Quinto Ricci”: olt\"",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "d383c76851b8",
