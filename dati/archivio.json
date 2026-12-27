@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "2d700a1aefdf",
+   "titolo": "È MORTO L’IMPRENDITORE GIACOMO STRADAIOLI",
+   "sottotitolo": "Giacomo Stradaioli, imprenditore ed esponente politico storico di Aprilia, è morto a 93 anni sabato 26 dicembre 2026 nella sua abitazione in via Isarco. I funerali si terranno…",
+   "link": "https://latinatu.it/e-morto-limprenditore-giacomo-stradaioli/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/Giacomo-Stradaioli-1024x576.jpg",
+   "data": "2026-12-27T07:28:53.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#edilizia",
+    "#lutto"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"e morto\" nel titolo, \"imprenditor\" nel titolo, \"e morto\" nel sottotitolo, \"imprenditor\" nel sottotitolo (15 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/Giacomo-Stradaioli-1024x576.jpg"
+  },
+  {
    "id": "d133c54cae4d",
    "titolo": "Capodanno al Teatro Europa di Aprilia: il 31 dicembre arriva “Biagio Izzo One Man Show & Canta Napoli Band”",
    "sottotitolo": "A pochi giorni dall’evento si viaggia verso il sold out totale per la serata-evento firmata dalla direzione artistica di Bruno Jorillo, con brindisi e panettone di mezzanotte per…",
