@@ -16,14 +16,15 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"rifiuti\" nel titolo, \"abbandonat\" nel titolo, \"rifiuti\" nel sottotitolo, \"abbandonat\" nel sottotitolo (12 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/20261225_130128-750x563.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/20261225_130128-750x563.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "3298e1cd88fa",
    "titolo": "Il diavolo sulle colline, la recensione del libro di Cesare Pavese",
    "sottotitolo": "Il diavolo sulle colline è una delle opere di Cesare Pavese edita da Einaudi nel 1949....",
    "link": "https://www.aprilianews.it/cultura/il-diavolo-sulle-colline-la-recensione-del-libro-di-cesare-pavese/",
-   "immagine": null,
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/01/images.jpeg",
    "data": "2026-12-27T08:56:55.000Z",
    "sezioniSito": [
     "cultura"
@@ -33,7 +34,9 @@
    "categoria": "eventi",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"libro\" nel titolo, \"recensione\" nel titolo (20 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 1,
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/01/images.jpeg"
   },
   {
    "id": "82ee8811a625",
