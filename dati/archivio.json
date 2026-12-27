@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "436c1dcbb8db",
+   "titolo": "APRILIA: Al via i lavori di riqualificazione dello stadio Quinto Ricci",
+   "sottotitolo": "APRILIA – C’è una luce in fondo al tunnel per lo stadio Quinto Ricci di Aprilia....",
+   "link": "https://www.aprilianews.it/attualita/aprilia-al-via-i-lavori-di-riqualificazione-dello-stadio-quinto-ricci/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg",
+   "data": "2026-12-27T08:30:37.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, si lavora per la riapertura del “Quinto Ricci”: olt\"",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg"
+  },
+  {
    "id": "d383c76851b8",
    "titolo": "Aprilia piange Giacomo Stradaioli, aveva 93 anni",
    "sottotitolo": "Imprenditore e uomo politico, “Giacomino” si è spento sabato nella sua abitazione: funerali lunedì alle 15 nella chiesa di piazza Roma",
