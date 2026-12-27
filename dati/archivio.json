@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "00eb5795f2bc",
+   "titolo": "Meteo Aprilia, 28 dicembre 2026: una giornata tra schiarite e aria fresca",
+   "sottotitolo": "Ad Aprilia il 28 dicembre 2026 le nubi lasceranno spazio al sereno: ecco temperature, venti e andamento della giornata.",
+   "link": "https://www.studio93.it/meteo-aprilia-28-dicembre-2026-una-giornata-tra-schiarite-e-aria-fresca",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/VL9m0cJDXrpBLOJBPHb51xbdZowRw6ISqTFjydKP.jpg",
+   "data": "2026-12-27T14:00:10.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "385cf8986ea0",
    "titolo": "Rifiuti abbandonati a Campo di Carne",
    "sottotitolo": "Aprilia- Ancora rifiuti abbandonati in zona Campo di Carne. Sacchetti abbandonati lungo le strade in via...",
