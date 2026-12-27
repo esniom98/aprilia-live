@@ -1,6 +1,41 @@
 {
  "articoli": [
   {
+   "id": "385cf8986ea0",
+   "titolo": "Rifiuti abbandonati a Campo di Carne",
+   "sottotitolo": "Aprilia- Ancora rifiuti abbandonati in zona Campo di Carne. Sacchetti abbandonati lungo le strade in via...",
+   "link": "https://www.aprilianews.it/attualita/rifiuti-abbandonati-a-campo-di-carne/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/20261225_130128-750x563.jpg",
+   "data": "2026-12-27T09:02:07.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"rifiuti\" nel titolo, \"abbandonat\" nel titolo, \"rifiuti\" nel sottotitolo, \"abbandonat\" nel sottotitolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/20261225_130128-750x563.jpg"
+  },
+  {
+   "id": "3298e1cd88fa",
+   "titolo": "Il diavolo sulle colline, la recensione del libro di Cesare Pavese",
+   "sottotitolo": "Il diavolo sulle colline è una delle opere di Cesare Pavese edita da Einaudi nel 1949....",
+   "link": "https://www.aprilianews.it/cultura/il-diavolo-sulle-colline-la-recensione-del-libro-di-cesare-pavese/",
+   "immagine": null,
+   "data": "2026-12-27T08:56:55.000Z",
+   "sezioniSito": [
+    "cultura"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"libro\" nel titolo, \"recensione\" nel titolo (20 punti)",
+   "immagineTentativi": 1
+  },
+  {
    "id": "82ee8811a625",
    "titolo": "Aprilia – Via Di Vittorio al buio",
    "sottotitolo": "Aprilia- Da alcuni giorni via Di Vittorio, zona quartiere Grattacielo, si trova al buio. “Siamo senza...",
@@ -16,7 +51,8 @@
    "categoriaCertezza": "predefinita",
    "categoriaMotivo": "nessun indizio",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/03/Schermata-2023-03-02-alle-11.09.00.png"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/03/Schermata-2023-03-02-alle-11.09.00.png",
+   "immagineVerificata": true
   },
   {
    "id": "9a9caadd8331",
@@ -36,7 +72,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito (6 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/sindaco-matrimonio-civile-1140x815.webp"
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/sindaco-matrimonio-civile-1140x815.webp",
+   "immagineVerificata": true
   },
   {
    "id": "436c1dcbb8db",
