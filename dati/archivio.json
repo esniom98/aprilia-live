@@ -36,7 +36,8 @@
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"libro\" nel titolo, \"recensione\" nel titolo (20 punti)",
    "immagineTentativi": 1,
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/01/images.jpeg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/01/images.jpeg",
+   "immagineVerificata": true
   },
   {
    "id": "82ee8811a625",
