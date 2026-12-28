@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "8d71ddd75c8b",
+   "titolo": "APRILIA: RUBANO UNA COLLANA CONTENENTE LE CENERI DEL FIGLIO, L’APPELLO AI LADRI",
+   "sottotitolo": "APRILIA – Entrano in casa e rubano una collana con dentro le ceneri del figlio. Tremendo...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-rubano-una-collana-contenente-le-ceneri-del-figlio-lappello-ai-ladri/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261228_100418-750x953.jpg",
+   "data": "2026-12-28T09:11:25.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"ladri\" nel titolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261228_100418-750x953.jpg"
+  },
+  {
    "id": "bc3fd24d171c",
    "titolo": "DOPO NATALE: COME TRASFORMARE GLI AVANZI IN SALUTE",
    "sottotitolo": "A cura della Prof.ssa Luigina De Chiara, biologa, socia volontaria SIPOD APS, e Alessandro Tempesta, Presidente...",
@@ -16,7 +34,8 @@
    "categoriaCertezza": "debole",
    "categoriaMotivo": "\"natale\" nel titolo (2 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/2-articolo-cucina-del-riuso-fpasta-fave-menta-28-12-26.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/2-articolo-cucina-del-riuso-fpasta-fave-menta-28-12-26.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "081424455440",
