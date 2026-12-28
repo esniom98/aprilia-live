@@ -22,7 +22,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"indagin\" nel titolo, \"in carcere\" nel sottotitolo, \"custodia cautelare\" nel sottotitolo (20 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/image001-300x199-1.jpg"
+   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/image001-300x199-1.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "73cef647e36a",
@@ -43,7 +44,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo (12 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2026/11/APRILIA_CONTROLLI-STRAORDINARI-DEL-TERRITORIO.-I-CARABINIERI-ESEGUONO-ARRESTI-DENUNCE-E-PROVVEDIMENTI-RESTRITTIVI-590x354.jpg"
+   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2026/11/APRILIA_CONTROLLI-STRAORDINARI-DEL-TERRITORIO.-I-CARABINIERI-ESEGUONO-ARRESTI-DENUNCE-E-PROVVEDIMENTI-RESTRITTIVI-590x354.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "7881354e5ea5",
