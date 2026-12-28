@@ -341,6 +341,8 @@ Il 1° di ogni mese (`.github/workflows/scopri-siti.yml`, `raccoglitore/src/scop
 
 **Parte in alto compatta (28/12).** Simone: i filtri di S1 e la testata occupano troppo spazio. Nuove bozze in `app-prove/farmacie/filtri-compatti-28-12/`: via "Aprilia LIVE" e il titolo (la sezione si vede già in basso), la freccia accanto a Elenco · Calendario · Mappa; **C1** ricerca e tasto filtro sulla stessa riga, **C2** filtri su una sola riga che scorre. In scelta.
 
+**Testata (28/12).** Simone: "Aprilia live e farmacie deve rimanere": C1 e C2 scartate. Nuove bozze in `app-prove/farmacie/testata-con-titolo-28-12/`, con il titolo al suo posto e senza i pulsanti dei servizi sempre aperti: **D1** linguette e poi ricerca + tasto filtro; **D2** linguette con lente e filtro sulla stessa riga. In scelta.
+
 **Prossimi passi.** (1) Allerte automatiche: trovare il file dei bollettini, capire la zona di Aprilia e mostrare la striscia gialla/arancione/rossa solo con allerta vera, con link al bollettino e ora di pubblicazione (proposta A2). (2) Numeri utili. (3) Farmacie: elenco con tasto chiama e richiesta a Federfarma Latina per il turno automatico.
 
 ### 5.5 Ranking della homepage (stile Google News)
