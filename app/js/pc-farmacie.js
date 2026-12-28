@@ -1,5 +1,5 @@
 // Versione per computer: Farmacie, tutto in una pagina. A sinistra il turno e il mese in piccolo, al centro l'elenco con i filtri,
-// a destra la mappa. Dal mese in piccolo si apre il calendario grande (da stampare); dal nome di una farmacia la sua scheda.
+// a destra la mappa: tutto in una schermata, scorre solo l'elenco. Dal mese in piccolo si apre il calendario grande (da stampare); dal nome di una farmacia la sua scheda.
 // I dati e i calcoli sono gli stessi del telefono (farmacie.js).
 import { h } from './dom.js';
 import { turniAdesso, quandoTurno, orarioTurno, filtraFarmacie, raggruppa, testoOrari, testoChiusura, statoFarmacia, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, validita, conOrariDiOggi,
@@ -7,9 +7,9 @@ import { turniAdesso, quandoTurno, orarioTurno, filtraFarmacie, raggruppa, testo
   distanzaKm, testoDistanza, messaggioTurno, messaggioSettimana, pulisciNome } from './farmacie.js';
 import { dataEstesa, oggiIso } from './rifiuti.js';
 import { gruppiDi, linkChiama as chiama } from './numeri.js';
-import { mappaViva } from './mappa.js';
+import { mappaViva, allarga } from './mappa.js';
 import { INDIRIZZO_APP } from './config.js';
-import { fuori, segno, pillola, riquadro, numero, mappa, campo, finestra, maiuscola, nota } from './pc-pezzi.js';
+import { fuori, segno, pillola, riquadro, numero, mappa, campo, finestra, maiuscola, nota, BORDI_MAPPA, vistePunti, tastiViste, versoIlPunto } from './pc-pezzi.js';
 
 const PAGINA_TURNO = 'https://www.farmaciediturno.org/comune.asp?cod=59001';
 const CENTRO = { lat: 41.5945, lon: 12.6505 };
@@ -87,7 +87,7 @@ function meseInPiccolo(ctx, dati) {
 // ---------- pagina ----------
 
 export function farmacie(ctx) {
-  const quando = new Date(), dati = ctx.farmacie, S = (ctx.pcFarmacie ??= { cerca: '', quali: 'aperte', mappa: { centro: { ...CENTRO }, zoom: 14 }, posizione: null });
+  const quando = new Date(), dati = ctx.farmacie, S = (ctx.pcFarmacie ??= { cerca: '', quali: 'aperte', mappa: { centro: { ...CENTRO }, zoom: 13, vedi: 'tutta' }, posizione: null, scelta: null });
   const base = { titolo: 'Farmacie', sotto: `${maiuscola(dataEstesa(oggiIso(quando)))}, ore ${adesso(quando)}`, id: 'farmacie' };
   if (!dati) return { ...base, corpo: [h('div', { class: 'pc-riquadro pc-imbottito' }, h('p', {}, ctx.farmacieErrore ? 'Non riesco a caricare l\'elenco delle farmacie. Controlla la connessione e riprova.' : 'Carico l\'elenco delle farmacie…'), h('div', { class: 'pc-tasti' }, ctx.farmacieErrore && h('button', { type: 'button', class: 'pc-tasto', onclick: () => ctx.caricaFarmacie() }, 'Riprova'), fuori(PAGINA_TURNO, { class: 'pc-tasto' }, 'Farmacia di turno sul sito ↗')))] };
   const t = turniAdesso(ctx.turno, dati.farmacie, quando), guardia = gruppiDi(ctx.numeri).flatMap((g) => g.voci).find((v) => /guardia medica/i.test(v.nome));
@@ -106,36 +106,56 @@ export function farmacie(ctx) {
     return l;
   };
   let scelte = scegliibili();
-  const lista = h('div', { class: 'pc-riquadro' });
+  const lista = h('div', { class: 'pc-riquadro', 'data-scorre': `farmacie-${S.quali}` });
   const riga = (f, i) => {
     const s = stato.get(f.id), servizio = SERVIZI.some((x) => x.id === S.quali) && !S.cerca.trim();
     const km = S.posizione && testoDistanza(distanzaKm(S.posizione, f), f.posizioneIndicativa);
-    return h('article', { class: 'pc-riga pc-farm-riga' },
-      h('span', { class: `pc-farm-numero${diTurno.has(f.id) ? ' turno' : ''}`, 'aria-hidden': 'true' }, f.lat != null ? String(i + 1) : '–'),
+    return h('article', { class: `pc-riga pc-farm-riga${f.id === S.scelta ? ' scelto' : ''}`, 'data-id': f.id, onmouseenter: () => accendi(f.id, true), onmouseleave: () => accendi(f.id, false), onclick: (e) => { if (!e.target.closest('a, button')) scegliFarmacia(f.id); } },
+      h('span', { class: `pc-farm-numero${diTurno.has(f.id) ? ' turno' : ''}${s?.tipo === 'aperta' ? '' : ' chiusa'}`, 'aria-hidden': 'true' }, f.lat != null ? String(i + 1) : '–'),
       h('div', { class: 'pc-testi' },
-        h('button', { type: 'button', class: 'pc-farm-nome', 'data-fuoco': `farm-${f.id}`, onclick: () => scheda(ctx, f, conOggi) }, f.nome, diTurno.has(f.id) && ' · di turno'),
+        h('button', { type: 'button', class: 'pc-farm-nome', 'data-fuoco': `farm-${f.id}`, onclick: () => (f.lat != null ? scegliFarmacia(f.id) : scheda(ctx, f, conOggi)) }, f.nome, diTurno.has(f.id) && ' · di turno'),
         h('small', {}, [f.indirizzo ?? f.localita, km].filter(Boolean).join(' · ')),
         s && h('span', { class: `pc-stato ${s.tipo === 'aperta' ? 'si' : 'no'}` }, s.tipo === 'aperta' && segno('spunta'), s.testo),
-        s?.conferma && h('small', {}, 'Fonti non concordi: chiama per conferma'),
-        servizio ? h('small', {}, maiuscola(serviziDi(f, S.quali).join(', '))) : h('small', {}, [testoOrari(f, quando, conOggi), !s?.conferma && testoChiusura(f)].filter(Boolean).join(' · '))),
-      h('div', { class: 'pc-tasti' }, ...tasti(ctx, f)));
+        servizio && h('small', {}, maiuscola(serviziDi(f, S.quali).join(', ')))),
+      h('div', { class: 'pc-tasti' }, linkChiama(f) && numero(ctx, linkChiama(f), numeroLeggibile(f.telefono), f.nome), linkMappa(f) && mappa(linkMappa(f), f.nome, '')));
   };
-  // la mappa: le stesse farmacie dell'elenco, con gli stessi numeri
-  const segni = (dove) => [...scelte.map((f, i) => ({ f, i })).filter(({ f }) => f.lat != null).reverse().map(({ f, i }) => { const p = dove(f); return h('button', { type: 'button', class: `pc-farm-spillo${diTurno.has(f.id) ? ' turno' : ''}`, style: `left:${p.x}px;top:${p.y}px`, title: f.nome, 'aria-label': `${i + 1}: ${f.nome}`, onclick: () => scheda(ctx, f, conOggi) }, String(i + 1)); }),
-    S.posizione && h('span', { class: 'mappa-io', role: 'img', 'aria-label': 'Tu sei qui', style: `left:${dove(S.posizione).x}px;top:${dove(S.posizione).y}px` })].filter(Boolean);
+  // la mappa: le stesse farmacie dell'elenco, con gli stessi numeri. In centro sono vicine: si allargano, e una linea porta al punto vero
+  const segni = (dove) => {
+    const conPosto = scelte.map((f, i) => ({ f, i })).filter(({ f }) => f.lat != null), veri = conPosto.map(({ f }) => dove(f)), posti = allarga(veri, 36);
+    return [...conPosto.flatMap(({ f, i }, n) => {
+      const p = posti[n], v = veri[n], lungo = Math.hypot(p.x - v.x, p.y - v.y);
+      return [lungo > 12 && h('span', { class: 'pc-farm-filo', 'aria-hidden': 'true', style: `left:${v.x}px;top:${v.y}px;width:${lungo}px;transform:rotate(${Math.atan2(p.y - v.y, p.x - v.x)}rad)` }),
+        h('button', { type: 'button', 'data-id': f.id, class: `pc-farm-spillo${diTurno.has(f.id) ? ' turno' : ''}${stato.get(f.id)?.tipo === 'aperta' ? '' : ' chiusa'}${f.id === S.scelta ? ' scelto' : ''}`, style: `left:${p.x}px;top:${p.y}px`, title: f.nome, 'aria-label': `${i + 1}: ${f.nome}`, onmouseenter: () => accendi(f.id, true), onmouseleave: () => accendi(f.id, false), onclick: () => scegliFarmacia(f.id) }, String(i + 1))];
+    }), S.posizione && h('span', { class: 'mappa-io', role: 'img', 'aria-label': 'Tu sei qui', style: `left:${dove(S.posizione).x}px;top:${dove(S.posizione).y}px` })].filter(Boolean);
+  };
+  const accendi = (id, si) => document.querySelectorAll(`.pc-farm [data-id="${id}"]`).forEach((x) => x.classList.toggle('acceso', si));
+  const cartellino = h('div', { class: 'pc-cartellino', 'aria-live': 'polite' });
+  const mostraCartellino = () => {
+    const f = scelte.find((x) => x.id === S.scelta), s = f && stato.get(f.id);
+    cartellino.hidden = !f;
+    cartellino.replaceChildren(...(f ? [h('button', { type: 'button', class: 'pc-azzera', 'aria-label': 'Chiudi', onclick: () => scegliFarmacia(null) }, segno('chiudi')),
+      h('strong', {}, f.nome), h('small', {}, f.indirizzo ?? f.localita), s && h('span', { class: `pc-stato ${s.tipo === 'aperta' ? 'si' : 'no'}` }, s.testo), h('small', {}, testoOrari(f, quando, conOggi)),
+      h('div', { class: 'pc-tasti' }, linkChiama(f) && numero(ctx, linkChiama(f), numeroLeggibile(f.telefono), f.nome), linkMappa(f) && mappa(linkMappa(f), f.nome, 'Portami lì'), h('button', { type: 'button', class: 'pc-tasto', onclick: () => scheda(ctx, f, conOggi) }, 'Orari e servizi'))] : []));
+  };
+  function scegliFarmacia(id) {
+    S.scelta = id; versoIlPunto(S.mappa, scelte.find((f) => f.id === id));
+    mostra(); viva.mostra();
+    lista.querySelector('.scelto')?.scrollIntoView({ block: 'nearest' });
+  }
   const vicino = () => {
     const no = () => ctx.avviso('Non riesco a usare la posizione');
     if (!navigator.geolocation) return no();
-    navigator.geolocation.getCurrentPosition((p) => { S.posizione = { lat: p.coords.latitude, lon: p.coords.longitude }; S.mappa = { centro: { ...S.posizione }, zoom: 14 }; ctx.ridisegna(); }, no, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    navigator.geolocation.getCurrentPosition((p) => { S.posizione = { lat: p.coords.latitude, lon: p.coords.longitude }; S.mappa = { centro: { ...S.posizione }, zoom: 14, vedi: null }; ctx.ridisegna(); }, no, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   };
-  const viva = mappaViva({ stato: S.mappa, segni, io: vicino });
+  const viva = mappaViva({ stato: S.mappa, segni, io: vicino, bordi: BORDI_MAPPA, viste: vistePunti(() => (scelte.some((f) => f.lat != null) ? scelte : tutte)) });
   const mostra = () => {
     scelte = scegliibili();
     const vuoto = S.cerca.trim() ? 'Nessuna farmacia trovata.' : g.chiuse.some((x) => x.stato?.tipo === 'festivo') ? 'Oggi è festa: è aperta solo la farmacia di turno.' : t.ora.length ? 'In questo momento è aperta solo la farmacia di turno.' : 'In questo momento non risultano farmacie aperte.';
     lista.replaceChildren(...(scelte.length ? scelte.map(riga) : [h('p', { class: 'vuoto' }, vuoto)]));
+    mostraCartellino();
   };
   mostra();
-  const scegli = (quali) => () => { S.quali = quali; S.cerca = ''; ctx.ridisegna(); };
+  const scegli = (quali) => () => { S.quali = quali; S.cerca = ''; S.scelta = null; ctx.ridisegna(); };
   const filtro = (testo, quali) => pillola(testo, S.quali === quali && !S.cerca.trim(), scegli(quali), `filtro-${quali}`);
   return { ...base,
     destra: campo({ id: 'pc-cerca-farmacie', invito: 'Cerca farmacia o via', valore: S.cerca, cambia: (x) => { S.cerca = x; mostra(); viva.mostra(); } }),
@@ -148,7 +168,7 @@ export function farmacie(ctx) {
       h('div', { class: 'pc-colonna pc-farm-elenco' },
         h('div', { class: 'pc-pillole', role: 'group', 'aria-label': 'Quali farmacie' }, filtro(`${soliti ? 'Di solito aperte ora' : 'Aperte adesso'} (${aperte.length})`, 'aperte'), filtro(`Tutte e ${tutte.length}`, 'tutte'), ...SERVIZI.map((s) => filtro(`${s.simbolo} ${s.nome}`, s.id))),
         soliti && nota(`Orari del ${dati.validoAnno}: il calendario nuovo non è ancora uscito. Prima di andare, chiama.`),
-        lista,
-        nota('Turni da ', fuori(ctx.turno?.fonte?.link ?? PAGINA_TURNO, {}, ctx.turno?.fonte?.nome ?? 'farmaciediturno.org'), ', orari da Federfarma Latina. Le posizioni sulla mappa possono essere approssimative. Prima di partire conviene una telefonata. In emergenza 112.')),
-      h('aside', { class: 'carb-mappa pc-carb pc-farm-mappa' }, h('div', { class: 'carb-area' }, ...viva.elementi)))] };
+        lista),
+      h('aside', { class: 'carb-mappa pc-carb pc-farm-mappa' }, h('div', { class: 'carb-area' }, ...viva.elementi, tastiViste(S.mappa, viva), cartellino))),
+      nota('Turni da ', fuori(ctx.turno?.fonte?.link ?? PAGINA_TURNO, {}, ctx.turno?.fonte?.nome ?? 'farmaciediturno.org'), ', orari da Federfarma Latina. Le posizioni sulla mappa possono essere approssimative. Prima di partire conviene una telefonata. In emergenza 112.')] };
 }

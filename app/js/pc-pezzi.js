@@ -82,3 +82,22 @@ export function finestra(titolo, ...figli) {
 
 export const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 export const nota = (...figli) => h('p', { class: 'pc-nota' }, ...figli);
+
+// ---------- mappa grande di Farmacie e Carburanti ----------
+
+const CENTRO_CITTA = { lat: 41.5925, lon: 12.6535 }, RAGGIO_CENTRO = 2.3; // km
+const inCentro = (p) => Math.hypot((p.lat - CENTRO_CITTA.lat) * 111.2, (p.lon - CENTRO_CITTA.lon) * 83.2) <= RAGGIO_CENTRO;
+/** Le due inquadrature: tutti i punti dell'elenco, oppure solo quelli in centro. */
+export const vistePunti = (punti) => ({ tutta: () => punti().filter((p) => p.lat != null), centro: () => punti().filter((p) => p.lat != null && inCentro(p)) });
+/** Lo spazio da lasciare libero intorno ai segnaposto: ci stanno i tasti della mappa. */
+export const BORDI_MAPPA = { su: 74, giu: 44, sx: 46, dx: 96 };
+/** I tasti "Tutta Aprilia" e "Solo centro": nessuno dei due è acceso dopo che la mappa si è mossa a mano. */
+export function tastiViste(stato, viva) {
+  const tasto = (id, nome) => h('button', { type: 'button', 'data-vista': id, 'aria-pressed': String(stato.vedi === id), onclick: () => { stato.vedi = id; viva.mostra(); } }, nome);
+  const tasti = [tasto('tutta', 'Tutta Aprilia'), tasto('centro', 'Solo centro')];
+  const accendi = () => tasti.forEach((t) => t.setAttribute('aria-pressed', String(stato.vedi === t.dataset.vista)));
+  viva.dopo = accendi; // a ogni movimento della mappa
+  return h('div', { class: 'pc-viste-mappa', role: 'group', 'aria-label': 'Quanta mappa vedere' }, ...tasti);
+}
+/** Chi è scelto si deve vedere: se la mappa non mostra già tutto, ci si sposta sopra. */
+export function versoIlPunto(stato, p) { if (p?.lat != null && stato.vedi !== 'tutta') Object.assign(stato, { centro: { lat: p.lat, lon: p.lon }, vedi: null }); }

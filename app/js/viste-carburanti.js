@@ -86,7 +86,7 @@ export const segniPrezzi = ({ elenco, stato, scegli, sopra = 40 }) => (dove, { l
     const p = dove(x), scelto = x.id === stato.scelto, classe = fascia(x.prezzo, tutti);
     if (p.x < -40 || p.x > larghezza + 40 || p.y < -20 || p.y > altezza + 40) continue;
     const libero = p.y > sopra && !occupati.some((q) => Math.abs(q.x - p.x) < 62 && Math.abs(q.y - p.y) < 46);
-    const attributi = { type: 'button', style: `left:${p.x}px;top:${p.y}px`, 'aria-label': `${x.nome}, ${x.indirizzo}: ${euro(x.prezzo)} euro`, onclick: () => scegli(x.id) };
+    const attributi = { type: 'button', 'data-id': x.id, style: `left:${p.x}px;top:${p.y}px`, 'aria-label': `${x.nome}, ${x.indirizzo}: ${euro(x.prezzo)} euro`, onclick: () => scegli(x.id) };
     if (scelto || libero) {
       occupati.push(p);
       (scelto ? inCima : punti).push(h('button', { ...attributi, class: `carb-pin ${scelto ? 'scelto' : classe}` }, euro(x.prezzo), h('small', {}, x.nome)));

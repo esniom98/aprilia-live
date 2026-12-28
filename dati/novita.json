@@ -2,6 +2,16 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.30.0",
+      "data": "2026-12-28",
+      "titolo": "Mappe intere sul computer",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "farmacie", "titolo": "Tutto in una schermata", "testo": "Sul computer turno, elenco e mappa di tutta Aprilia si vedono insieme." },
+        { "tipo": "migliorato", "sezione": "carburanti", "titolo": "Il più economico in evidenza", "testo": "Sul computer c'è anche quanto risparmi e l'avviso se un prezzo è vecchio." },
+        { "tipo": "migliorato", "sezione": "computer", "titolo": "Pagine più larghe", "testo": "Il sito usa meglio lo spazio ai lati degli schermi grandi." }
+      ]
+    },
+    {
       "versione": "0.29.1",
       "data": "2026-12-28",
       "titolo": "App Android senza Chrome",

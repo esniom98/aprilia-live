@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { carburantiValidi, carburantiRecenti, classifica, piuVicini, fascia, risparmio, linkPortami, CENTRO } from '../js/carburanti.js';
+import { inquadraPrecisa, allarga, pixel } from '../js/mappa.js';
+import { BORDI_MAPPA } from '../js/pc-pezzi.js';
 
 const p = (prezzo, data = '2026-12-26') => ({ prezzo, self: true, data });
 const d = { estrazione: '2026-12-27', distributori: [
@@ -32,4 +34,21 @@ test('prezzi vecchi non si mostrano; il file pubblicato è valido', () => {
 test('Portami lì: con le coordinate va al punto, senza cerca l\'indirizzo', () => {
   assert.match(linkPortami(d.distributori[0]), /destination=41\.6,12\.65$/);
   assert.match(linkPortami(d.distributori[3]), /query=D%20w/);
+});
+
+test('la mappa del computer mostra tutti i punti dentro il riquadro, tasti esclusi', () => {
+  const punti = [{ lat: 41.523, lon: 12.703 }, { lat: 41.647, lon: 12.657 }, { lat: 41.62, lon: 12.564 }, { lat: 41.539, lon: 12.732 }];
+  for (const [l, a] of [[1242, 786], [451, 516], [648, 353]]) {
+    const { centro, zoom } = inquadraPrecisa(punti, l, a, BORDI_MAPPA), c = pixel(centro, zoom);
+    for (const p of punti) {
+      const q = pixel(p, zoom), x = q.x - c.x + l / 2, y = q.y - c.y + a / 2;
+      assert.ok(x > BORDI_MAPPA.sx - 1 && x < l - BORDI_MAPPA.dx + 1 && y > BORDI_MAPPA.su - 1 && y < a - BORDI_MAPPA.giu + 1, `${l}x${a}: ${x}, ${y}`);
+    }
+  }
+});
+
+test('i segnaposto vicini si allontanano, quelli lontani restano fermi', () => {
+  const q = allarga([{ x: 100, y: 100 }, { x: 104, y: 100 }, { x: 100, y: 100 }, { x: 400, y: 400 }], 36);
+  assert.deepEqual(q[3], { x: 400, y: 400 });
+  for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) assert.ok(Math.hypot(q[i].x - q[j].x, q[i].y - q[j].y) > 34);
 });
