@@ -1,5 +1,6 @@
 // Farmacie di Aprilia: logica senza grafica (facile da provare con `node --test`).
-// Gli orari sono quelli ORDINARI del PDF di Federfarma Latina e Asl Latina. Meglio dire meno che dire una cosa sbagliata:
+// Gli orari di oggi arrivano da farmaciediturno.org (turno.json); senza, quelli ORDINARI del PDF di Federfarma Latina e Asl Latina.
+// Se le due fonti non concordano su aperta/chiusa si scrive "chiama per conferma". Meglio dire meno che dire una cosa sbagliata:
 // nei festivi, in ferie, fuori dall'anno dei dati o per le farmacie con dati incerti l'app NON dice "aperta".
 
 const FUSO = 'Europe/Rome';
@@ -68,6 +69,33 @@ export function fasce(f, data, dati = VALIDITA) {
  * Nei festivi c'è solo la farmacia di turno, che non conosciamo: per questo nessuna è mai "aperta" in un festivo.
  */
 export function statoFarmacia(f, quando = new Date(), dati = VALIDITA) {
+  const vere = fasceVere(f, quando, dati.oggi);
+  if (!vere) return statoOrdinario(f, quando, dati);
+  const ora = adessoAprilia(quando);
+  const ordinario = statoOrdinario(f, quando, dati);
+  const dentro = vere.find(([da, a]) => ora.minuti >= da && ora.minuti < a);
+  // nei festivi l'elenco del sito non basta per promettere "aperta": resta il messaggio della farmacia di turno
+  if (eFestivo(ora) || ordinario?.tipo === 'ferie') return ordinario;
+  const conferma = !ordinario || (ordinario.tipo === 'aperta') !== Boolean(dentro);
+  const dopo = vere.find(([da]) => da > ora.minuti);
+  if (dentro) return { tipo: 'aperta', testo: `Aperta fino alle ${aOra(dentro[1])}`, conferma };
+  if (dopo) return { tipo: 'chiusa', testo: `Chiusa · riapre alle ${aOra(dopo[0])}`, conferma };
+  // per i giorni dopo valgono gli orari ordinari
+  const poi = conferma ? null : ordinario?.testo;
+  return { tipo: 'chiusa', testo: poi ?? 'Chiusa', conferma };
+}
+
+/** Fasce di oggi lette dal sito (in minuti), solo se sono proprio di oggi; altrimenti null. */
+export function fasceVere(f, quando, oggi) {
+  const a = adessoAprilia(quando);
+  const lista = oggi?.data === `${a.y}-${mmdd(a)}` ? oggi.orari?.[f?.id] : null;
+  return Array.isArray(lista) ? lista.map(([da, fine]) => [aMinuti(da), aMinuti(fine)]) : null;
+}
+
+/** I dati delle farmacie più gli orari di oggi presi da turno.json. */
+export const conOrariDiOggi = (dati, turno) => dati && { ...dati, oggi: turno?.orari ? { data: turno.data, orari: turno.orari } : null };
+
+function statoOrdinario(f, quando, dati) {
   const ora = adessoAprilia(quando);
   const valgono = validita(ora, dati);
   if (!f.orari || f.statoAffidabile === false || !valgono) return null;
@@ -89,8 +117,10 @@ export function statoFarmacia(f, quando = new Date(), dati = VALIDITA) {
   return { tipo: 'chiusa', testo: CHIUSA };
 }
 
-/** Riga di orari per la scheda, nella stagione di oggi: "8:30–13:00 · 16:00–19:30". */
-export function testoOrari(f, quando = new Date()) {
+/** Riga di orari per la scheda: quelli di oggi se li sappiamo, altrimenti quelli ordinari della stagione: "8:30–13:00 · 16:00–19:30". */
+export function testoOrari(f, quando = new Date(), dati = null) {
+  const vere = fasceVere(f, quando, dati?.oggi);
+  if (vere && !eFestivo(adessoAprilia(quando))) return vere.length ? `Oggi ${vere.map(([da, a]) => `${aOra(da)}–${aOra(a)}`).join(' · ')}` : 'Oggi chiusa';
   if (!f.orari) return 'Orari da controllare';
   const ora = adessoAprilia(quando);
   return f.orari[stagione(ora)].map(([da, a]) => `${aOra(aMinuti(da))}–${aOra(aMinuti(a))}`).join(' · ');
@@ -151,14 +181,25 @@ export function orarioTurno(t) {
   return fasce.map(([, da, a], i) => (a === '24:00' ? `dalle ${da} a mezzanotte` : da === '0:00' ? `fino alle ${a}` : i ? `${da}–${a}` : `dalle ${da} alle ${a}`)).join(' e ');
 }
 
-/** Riga sotto il nome nel riquadro di turno: fino a che ora è aperta ("Aperta tutta la notte, fino alle 8:30"). */
+/** Riga sotto il nome nel riquadro di turno. Di notte e nella pausa la farmacia di turno lavora "a chiamata" (Asl). */
 export function quandoTurno(adesso, voce) {
   if (!voce) return '';
   const fine = aOra(FINE_NOTTE);
-  if (/^STANOTTE/.test(adesso.titolo)) return `Aperta ora, fino alle ${fine}`;
-  if (eNotte(voce.turno)) return `Aperta tutta la notte, fino alle ${fine}`;
+  if (voce.chiamata) return /^STANOTTE/.test(adesso.titolo) ? `Di notte a chiamata, fino alle ${fine}: telefona prima` : 'Ora a chiamata: telefona prima di andare';
+  if (voce.finoA) return eNotte(voce.turno) ? `Aperta fino alle ${voce.finoA}, poi a chiamata` : `Aperta fino alle ${voce.finoA}`;
+  if (eNotte(voce.turno)) return `Di turno fino alle ${fine} di domani`;
   const o = orarioTurno(voce.turno);
   return o ? `Oggi ${o}` : '';
+}
+
+/** Per la farmacia di turno adesso: { chiamata } se è fuori dall'orario di apertura, { finoA } se la porta è aperta. */
+function aPorteAperte(voce, a, quando, oggi) {
+  let fasceDiOggi = voce.f && fasceVere(voce.f, quando, oggi);
+  // senza gli orari di oggi: quelli ordinari (la domenica e nei festivi la farmacia di turno fa l'orario normale)
+  if (!fasceDiOggi?.length && voce.f?.orari) fasceDiOggi = voce.f.orari[stagione(a)].map(([da, fine]) => [aMinuti(da), aMinuti(fine)]);
+  if (!fasceDiOggi) return a.minuti < FINE_NOTTE || a.minuti >= 20 * 60 ? { chiamata: true } : {};
+  const dentro = fasceDiOggi.find(([da, fine]) => a.minuti >= da && a.minuti < fine);
+  return dentro ? { finoA: aOra(dentro[1]) } : { chiamata: true };
 }
 
 const eNotte = (t) => /fino\s+a\s+domani/i.test(t ?? '');
@@ -172,6 +213,12 @@ const FINE_NOTTE = 8 * 60 + 30; // il turno della notte finisce alle 8:30 (da co
  *  Dati troppo vecchi o di un altro giorno: niente (la striscia sparisce, meglio che mostrare la farmacia sbagliata).
  *  Risultato: { ora: [{ nome, turno, f }], titolo, domani: [{ nome, turno, f }], etichettaDomani } */
 export function turniAdesso(turno, elenco, quando = new Date()) {
+  const r = turniDelMomento(turno, elenco, quando);
+  const a = adessoAprilia(quando), oggi = turno?.orari ? { data: turno.data, orari: turno.orari } : null;
+  return { ...r, ora: r.ora.map((v) => ({ ...v, ...aPorteAperte(v, a, quando, oggi) })) };
+}
+
+function turniDelMomento(turno, elenco, quando) {
   const vuoto = { ora: [], titolo: '', anche: [], etichettaAnche: '', domani: [], etichettaDomani: 'Domani' };
   if (!Array.isArray(turno?.turni) || !turno.turni.length) return vuoto;
   const a = adessoAprilia(quando);

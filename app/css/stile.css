@@ -389,6 +389,9 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .turno-titolo i { flex: none; width: calc(8px * var(--scala-testo)); height: calc(8px * var(--scala-testo)); border-radius: 50%; background: #128040; box-shadow: 0 0 0 3px rgba(18,128,64,.25); }
 .turno-testo strong { font-size: calc(17px * var(--scala-testo)); font-weight: 800; }
 .turno-quando { font-weight: 700; }
+.turno-riga.a-chiamata .turno-quando { font-weight: 800; }
+.turno-riga.a-chiamata .turno-tasto:first-child .tondo { width: max(52px, var(--tocco)); height: max(52px, var(--tocco)); box-shadow: 0 0 0 3px rgba(18,128,64,.3); }
+.farmacia-conferma { font-weight: 700; }
 .turno-azioni { flex: none; display: flex; gap: 6px; }
 .turno-tasto { display: flex; flex-direction: column; align-items: center; gap: 1px; color: #0A0F1E; text-decoration: none; font-size: calc(11px * var(--scala-testo)); font-weight: 700; }
 .turno-oggi .tondo { width: max(42px, var(--tocco)); height: max(42px, var(--tocco)); }

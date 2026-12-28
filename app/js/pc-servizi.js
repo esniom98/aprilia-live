@@ -1,6 +1,6 @@
 // Versione per computer: Farmacie, Rifiuti, Meteo, Necrologi e Numeri utili. I dati e i calcoli sono gli stessi del telefono.
 import { h, icona } from './dom.js';
-import { turniAdesso, quandoTurno, orarioTurno, filtraFarmacie, raggruppa, testoOrari, testoChiusura, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, validita } from './farmacie.js';
+import { turniAdesso, quandoTurno, orarioTurno, filtraFarmacie, raggruppa, testoOrari, testoChiusura, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, validita, conOrariDiOggi } from './farmacie.js';
 import { ZONE, TIPI, NOMI, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, piuGiorni, prossimiGiorni, tipoDelGiorno, tipoUsuale, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno as giornoSettimana, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi, cercaOggetto, cosaButtoValido } from './rifiuti.js';
 import { tessera } from './viste-rifiuti.js';
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati } from './meteo.js';
@@ -28,16 +28,17 @@ export function farmacie(ctx) {
   if (!dati) return { ...base, corpo: [h('div', { class: 'pc-riquadro pc-imbottito' }, h('p', {}, ctx.farmacieErrore ? 'Non riesco a caricare l\'elenco delle farmacie. Controlla la connessione e riprova.' : 'Carico l\'elenco delle farmacie…'), h('div', { class: 'pc-tasti' }, ctx.farmacieErrore && h('button', { type: 'button', class: 'pc-tasto', onclick: () => ctx.caricaFarmacie() }, 'Riprova'), fuori(PAGINA_TURNO, { class: 'pc-tasto' }, 'Farmacia di turno sul sito ↗')))] };
   const t = turniAdesso(ctx.turno, dati.farmacie, quando), guardia = voceUtile(ctx, /guardia medica/i);
   const tasti = (f) => [linkChiama(f) && numero(ctx, linkChiama(f), numeroLeggibile(f.telefono), f.nome), linkMappa(f) && mappa(linkMappa(f), f.nome)].filter(Boolean);
-  const turno = ({ nome, f, turno: orario }, i) => h('section', { class: 'pc-turno', 'aria-label': 'Farmacia di turno' }, h('small', {}, i ? 'Di turno' : 'Di turno adesso'), h('strong', {}, f?.nome ?? nome), f?.indirizzo && h('span', {}, f.indirizzo), h('b', {}, quandoTurno(t, { turno: orario })), f && h('div', { class: 'pc-tasti' }, ...tasti(f)));
+  const turno = (voce, i) => { const { nome, f } = voce; return h('section', { class: 'pc-turno', 'aria-label': 'Farmacia di turno' }, h('small', {}, i ? 'Di turno' : 'Di turno adesso'), h('strong', {}, f?.nome ?? nome), f?.indirizzo && h('span', {}, f.indirizzo), h('b', {}, quandoTurno(t, voce)), f && h('div', { class: 'pc-tasti' }, ...tasti(f))); };
   const dopo = (etichetta, elenco) => elenco.length > 0 && riquadro(maiuscola(etichetta.toLowerCase()), {}, ...elenco.map(({ nome, f, turno: orario }) => h('div', { class: 'pc-riga' }, h('div', { class: 'pc-testi' }, h('b', {}, f?.nome ?? nome), f?.indirizzo && h('small', {}, f.indirizzo)), h('span', { class: 'pc-orario' }, /fino a domani/i.test(orario) ? 'anche la notte' : orarioTurno(orario)))));
 
-  const g = raggruppa(dati.farmacie, quando, dati), soliti = validita(adessoAprilia(quando), dati) === 'soliti';
+  const conOggi = conOrariDiOggi(dati, ctx.turno);
+  const g = raggruppa(dati.farmacie, quando, conOggi), soliti = validita(adessoAprilia(quando), dati) === 'soliti';
   const aperte = g.aperte.map((x) => x.f.id), stato = new Map([...g.aperte, ...g.chiuse, ...g.incerte].map((x) => [x.f.id, x.stato]));
   const tutte = [...g.aperte, ...g.chiuse, ...g.incerte].map((x) => x.f);
   const lista = h('div', { class: 'pc-riquadro' });
   const riga = (f) => h('article', { class: 'pc-riga farmacia' },
     h('div', { class: 'pc-testi' }, h('b', {}, f.nome), h('small', {}, f.indirizzo ?? f.localita)),
-    h('div', { class: 'pc-testi' }, stato.get(f.id) && h('span', { class: `pc-stato ${stato.get(f.id).tipo === 'aperta' ? 'si' : 'no'}` }, stato.get(f.id).tipo === 'aperta' && segno('spunta'), stato.get(f.id).testo), h('small', {}, testoOrari(f, quando)), testoChiusura(f) && h('small', {}, testoChiusura(f))),
+    h('div', { class: 'pc-testi' }, stato.get(f.id) && h('span', { class: `pc-stato ${stato.get(f.id).tipo === 'aperta' ? 'si' : 'no'}` }, stato.get(f.id).tipo === 'aperta' && segno('spunta'), stato.get(f.id).testo), stato.get(f.id)?.conferma && h('small', {}, 'Fonti non concordi: chiama per conferma'), h('small', {}, testoOrari(f, quando, conOggi)), !stato.get(f.id)?.conferma && testoChiusura(f) && h('small', {}, testoChiusura(f))),
     h('div', { class: 'pc-tasti' }, ...tasti(f)));
   const mostra = () => {
     // cercando un nome si guarda in tutto l'elenco, non solo tra quelle aperte

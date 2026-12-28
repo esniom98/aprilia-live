@@ -2,6 +2,16 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.24.0",
+      "data": "2026-12-28",
+      "titolo": "Farmacie più precise",
+      "voci": [
+        { "tipo": "corretto", "sezione": "farmacie", "titolo": "Farmacia L'Orologio", "testo": "È la ex San Michele: ora ha indirizzo, telefono e mappa." },
+        { "tipo": "migliorato", "sezione": "farmacie", "titolo": "Di turno a chiamata", "testo": "Di notte e nella pausa l'app avvisa di telefonare prima di andare." },
+        { "tipo": "migliorato", "sezione": "farmacie", "titolo": "Orari di oggi", "testo": "Aperta o chiusa secondo gli orari del giorno. Se le fonti non concordano, te lo diciamo." }
+      ]
+    },
+    {
       "versione": "0.23.0",
       "data": "2026-12-28",
       "titolo": "Arrivano i carburanti",
