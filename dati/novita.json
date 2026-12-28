@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.28.0",
+      "data": "2026-12-28",
+      "titolo": "Meteo più chiaro sul computer",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "computer", "titolo": "Le prossime ore", "testo": "Quattro momenti della giornata in grande: un clic mostra le singole ore." }
+      ]
+    },
+    {
       "versione": "0.27.1",
       "data": "2026-12-28",
       "titolo": "Rifiuti più semplici",
