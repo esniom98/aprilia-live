@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { titoloCompleto, PAGINE } from '../app/js/indirizzi.js';
 import { tutteLePagine, sicuro } from './pagine.mjs';
 import { paginaComputer } from './computer.mjs';
+import { anteprima } from './anteprime.mjs';
 
 export const DOMINIO = 'https://aprilialive.it';
 const RADICE = fileURLToPath(new URL('..', import.meta.url));
@@ -46,12 +47,13 @@ export function icoDaPng(png) {
 /** La pagina completa, partendo da app/index.html. computer: la pagina per computer già disegnata (computer.mjs). */
 export function paginaHtml(modello, pagina, tutte, scritte = {}, computer = '') {
   const titolo = titoloCompleto(pagina.titolo), url = DOMINIO + pagina.via, descrizione = pagina.descrizione ?? PAGINE.menu.descrizione;
+  const link = anteprima(pagina) ?? { titolo, descrizione, immagine: '/icone/condividi.png' };
   const vecchi = [/<title>.*<\/title>/, /<meta name="description" content="[^"]*">/].map((r) => modello.match(r)?.[0] ?? '(titolo o descrizione)');
   const testa = [
     '<base href="/">', '<meta name="al-pagine" content="vere">',
     Object.keys(scritte).length && `<meta name="al-titoli" content="${sicuro(JSON.stringify(Object.fromEntries(Object.entries(scritte).map(([v, x]) => [v, x.titolo]))))}">`,
     pagina.google ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">',
-    ...Object.entries({ 'og:type': 'website', 'og:site_name': 'Aprilia Live', 'og:locale': 'it_IT', 'og:title': titolo, 'og:description': descrizione, 'og:url': url, 'og:image': `${DOMINIO}/icone/condividi.png` }).map(([k, v]) => `<meta property="${k}" content="${sicuro(v)}">`),
+    ...Object.entries({ 'og:type': 'website', 'og:site_name': 'Aprilia Live', 'og:locale': 'it_IT', 'og:title': link.titolo, 'og:description': link.descrizione, 'og:url': url, 'og:image': DOMINIO + link.immagine, 'og:image:width': '1200', 'og:image:height': '630' }).map(([k, v]) => `<meta property="${k}" content="${sicuro(v)}">`),
     '<meta name="twitter:card" content="summary_large_image">',
     pagina.google && `<script type="application/ld+json">${JSON.stringify(datiStrutturati(pagina, tutte)).replace(/</g, '\\u003c')}</script>`,
     '<style>.testo-pagina { max-width: 760px; margin: 0 auto; padding: 24px 18px; line-height: 1.5; } .testo-pagina a { color: inherit; }</style>'

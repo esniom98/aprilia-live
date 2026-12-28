@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "db68bd7334d5",
+   "titolo": "Meteo Aprilia, 29 dicembre 2026: sole protagonista e temperature in calo verso sera",
+   "sottotitolo": "Ad Aprilia il 29 dicembre 2026 si prospetta una giornata stabile: ecco quando arriveranno le poche nubi e come varieranno le temperature.",
+   "link": "https://www.studio93.it/meteo-aprilia-29-dicembre-2026-sole-protagonista-e-temperature-in-calo-verso-sera",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/FxIZvCMJQfoQFVxJjLRvydwmzOgsFo8y3D3sLdjD.jpg",
+   "data": "2026-12-28T14:00:10.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "21dbada02750",
    "titolo": "Capodanno senza botti: scattano i divieti a Latina e Aprilia",
    "sottotitolo": "Divieti attivi il 31 dicembre e il 1° gennaio. A Latina stop su tutto il territorio (multe fino a 500 €), ad Aprilia nelle aree sensibili.",

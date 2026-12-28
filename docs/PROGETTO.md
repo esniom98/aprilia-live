@@ -2,7 +2,9 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.29.1 (28/12, richiesta di Simone: "Non voglio che esegua su chrome"; da approvare):** app Android 1.1.0 in una finestra sua, senza Chrome, con la nostra barra sugli articoli. Chi ha la prima versione riceve l'invito a scaricarla. Vedi `docs/APP-ANDROID.md`.
+> **Versione 0.29.1 (28/12, richiesta di Simone: "Non voglio che esegua su chrome"; approvata il 28/12, PR 151):** app Android 1.1.0 in una finestra sua, senza Chrome, con la nostra barra sugli articoli. Chi ha la prima versione riceve l'invito a scaricarla. Vedi `docs/APP-ANDROID.md`.
+>
+> **Anteprime dei link condivisi (28/12, richiesta di Simone; l'app non cambia versione):** ogni sezione ha immagine, titolo e didascalia suoi quando si condivide il link (`sito/anteprime.mjs`, `app/icone/link/`; `docs/PANNELLO-E-DESKTOP.md` 6.3). In scelta: notizie condivise con un indirizzo di aprilialive.it, per far conoscere il sito e l'app (esempi in `app-prove/anteprime-link/notizie-condivise/`).
 >
 > **Versione 0.29.0 (28/12, richiesta di Simone: "Miglioriamo il download dell'app dal sito ... rendiamo più semplice l'installazione"; approvata e online dal 28/12, PR 150):** pagina `aprilialive.it/scarica` con i passi giusti per ogni telefono, app Android da scaricare (cartella `android/`) e striscia "Installa" nel menù. Tutto in `docs/APP-ANDROID.md`. Schermate in `app-prove/scarica/versione-0.29.0/`. Aggiunta lo stesso giorno ("dai qualche informazione in più ... affidabilità, professionalità"): dati di oggi, servizi, garanzie, scheda dell'app e domande frequenti, con i dati che si aggiornano da soli. Poi, su richiesta di Simone: un tasto solo per installare, tolte versione, data e novità dalla scheda, e invito a prendere il file nuovo quando cambia l'icona per chi ha l'APK.
 >
