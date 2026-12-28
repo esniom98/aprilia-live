@@ -1,0 +1,22 @@
+name: Controlla il calendario dei turni
+
+# Una volta a settimana (raccoglitore/strumenti/controlla-calendario.mjs): se diventa rosso è uscito il calendario nuovo
+# delle farmacie di turno (o la pagina è cambiata): il messaggio dice cosa fare. Non cambia nessun file.
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node raccoglitore/strumenti/controlla-calendario.mjs

@@ -250,3 +250,95 @@ function turniDelMomento(turno, elenco, quando) {
   }
   return vuoto;
 }
+
+// ---------- calendario dei turni (dati/calendario-turni.json) ----------
+
+export const isoDi = (d) => `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
+export const daIso = (iso) => { const [y, m, d] = iso.split('-').map(Number); return { y, m, d }; };
+export const oggiAprilia = (quando = new Date()) => isoDi(adessoAprilia(quando));
+export const spostaGiorni = (iso, n) => isoDi(piuGiorni(daIso(iso), n));
+/** 1 = lunedì ... 7 = domenica */
+export const settimanaDi = (iso) => giornoSettimana(daIso(iso)) || 7;
+export const nomeGiorno = (iso) => GIORNI[giornoSettimana(daIso(iso))];
+export const calendarioValido = (c) => Boolean(c?.giorni && Object.keys(c.giorni).length);
+
+/** Le farmacie che cominciano il turno quel giorno: prima turno.json (più fresco, se è di quel giorno), poi il calendario. */
+export function turniDelGiorno(calendario, turno, iso, elenco) {
+  const trova = (id) => elenco.find((f) => f.id === id);
+  const delFile = [turno?.data === iso ? turno.turni : null, turno?.domani?.data === iso ? turno.domani.turni : null]
+    .flatMap((l) => l ?? []).filter((t) => eNotte(t.turno) || /-24:00/.test(t.turno ?? '')).map((t) => trova(t.id)).filter(Boolean);
+  return delFile.length ? [...new Set(delFile)] : (calendario?.giorni?.[iso] ?? []).map(trova).filter(Boolean);
+}
+
+/** Il primo turno di una farmacia da oggi in poi: 'AAAA-MM-GG' oppure null. */
+export function prossimoTurno(calendario, turno, f, da, elenco) {
+  const date = [...new Set([...Object.keys(calendario?.giorni ?? {}), turno?.data, turno?.domani?.data])].filter((d) => d && d >= da).sort();
+  return date.find((d) => turniDelGiorno(calendario, turno, d, elenco).includes(f)) ?? null;
+}
+
+/** L'ultimo giorno di cui si conosce il turno. */
+export const ultimoGiorno = (calendario) => Object.keys(calendario?.giorni ?? {}).sort().at(-1) ?? null;
+
+/** Com'è una farmacia in un giorno della settimana: { stato: 'turno' | 'aperta' | 'chiusa' | '?', orari } */
+export function giornoFarmacia(f, iso, { dati, calendario, turno, elenco, quando = new Date() }) {
+  const vere = iso === oggiAprilia(quando) ? fasceVere(f, quando, dati.oggi) : null;
+  const lista = vere ?? fasce(f, daIso(iso), dati);
+  const orari = lista?.length ? lista.map(([da, a]) => `${aOra(da)}–${aOra(a)}`).join(' · ') : lista ? 'Chiusa' : 'Orari da controllare';
+  if (turniDelGiorno(calendario, turno, iso, elenco).includes(f)) return { stato: 'turno', orari: `Di turno, anche la notte${lista?.length ? ` · ${orari}` : ''}` };
+  return { stato: lista?.length ? 'aperta' : lista ? 'chiusa' : '?', orari };
+}
+
+// ---------- servizi ----------
+
+export const SERVIZI = [
+  { id: 'cuore', nome: 'Cuore', simbolo: '❤️', voci: { 'Elettrocardiogramma (ECG)': 'elettrocardiogramma', 'Holter cardiaco': 'holter cardiaco', 'Holter pressorio': 'holter della pressione', 'Misurazione pressione sanguigna': 'pressione' } },
+  { id: 'analisi', nome: 'Analisi e test', simbolo: '🩸', voci: { 'Analisi del sangue': 'analisi del sangue', 'Test diagnostici mediante prelievo di campione biologico a livello nasale, salivare orofaringeo': 'tamponi', 'Tampone rapido Covid-19': 'tampone Covid', 'Test per infezioni urinarie': 'infezioni urinarie', 'Screening colon-retto': 'screening del colon', Spirometria: 'spirometria', 'Analisi udito': 'udito' } },
+  { id: 'vaccini', nome: 'Vaccini', simbolo: '💉', voci: { 'Vaccinazione antinfluenzale': 'antinfluenzale', 'Vaccinazione anti Covid-19': 'anti Covid' } },
+  { id: 'cup', nome: 'Prenotazioni CUP', simbolo: '📅', voci: { 'Servizio CUP': 'CUP', 'Prenotazioni CUP': 'CUP' } },
+  { id: 'casa', nome: 'Consegna a casa', simbolo: '🛵', voci: { 'Consegna a domicilio': 'consegna a domicilio' } }
+];
+/** I servizi di una farmacia per un gruppo, in parole brevi: "holter cardiaco, pressione". */
+export function serviziDi(f, gruppo) {
+  const g = SERVIZI.find((s) => s.id === gruppo);
+  return g ? [...new Set((f.servizi ?? []).map((v) => g.voci[v]).filter(Boolean))] : [];
+}
+export const conServizio = (elenco, gruppo) => (gruppo ? elenco.filter((f) => serviziDi(f, gruppo).length) : elenco);
+
+// ---------- distanze ----------
+
+/** Chilometri in linea d'aria; null se la farmacia non ha una posizione. */
+export function distanzaKm(da, f) {
+  if (!da || typeof f.lat !== 'number' || typeof f.lon !== 'number') return null;
+  const r = Math.PI / 180, x = Math.sin(((f.lat - da.lat) * r) / 2) ** 2 + Math.cos(da.lat * r) * Math.cos(f.lat * r) * Math.sin(((f.lon - da.lon) * r) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+}
+export function testoDistanza(km, indicativa) {
+  if (km == null) return '';
+  const t = km < 1 ? `${Math.max(50, Math.round(km * 20) * 50)} m` : `${km.toFixed(1).replace('.', ',')} km`;
+  return indicativa ? `circa ${t}` : t;
+}
+export const piuVicine = (elenco, da) => [...elenco].sort((a, b) => (distanzaKm(da, a) ?? Infinity) - (distanzaKm(da, b) ?? Infinity));
+
+// ---------- messaggi da condividere ----------
+
+const dataParole = (iso) => `${nomeGiorno(iso)} ${daIso(iso).d} ${MESI[daIso(iso).m - 1]}`;
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+export { MESI, dataParole };
+
+export function messaggioTurno(farmacie, iso, indirizzoApp) {
+  const righe = ['💊 Farmacia di turno ad Aprilia', dataParole(iso).replace(/^./, (c) => c.toUpperCase()), ''];
+  for (const f of farmacie) righe.push([f.nome, f.indirizzo].filter(Boolean).join(', '), ...(linkChiama(f) ? [`📞 ${numeroLeggibile(f.telefono)}`] : []), '');
+  righe.push('Di notte e nella pausa è a chiamata: telefona prima.', '', `${indirizzoApp}farmacie`);
+  return { title: 'Farmacia di turno ad Aprilia', text: righe.join('\n') };
+}
+
+export function messaggioSettimana(calendario, turno, da, elenco, indirizzoApp) {
+  const righe = ['💊 Farmacie di turno ad Aprilia', ''];
+  for (let i = 0; i < 7; i++) {
+    const iso = spostaGiorni(da, i), di = turniDelGiorno(calendario, turno, iso, elenco);
+    if (di.length) righe.push(`${nomeGiorno(iso).slice(0, 3).replace(/^./, (c) => c.toUpperCase())} ${daIso(iso).d}: ${di.map((f) => [pulisciNome(f.nome), f.indirizzo].filter(Boolean).join(', ')).join(' e ')}`);
+  }
+  righe.push('', `${indirizzoApp}farmacie`);
+  return { title: 'Farmacie di turno ad Aprilia', text: righe.join('\n') };
+}
+export const pulisciNome = (nome) => nome.replace(/^Farmacia /i, '').replace(/\s*\(.*\)$/, '');

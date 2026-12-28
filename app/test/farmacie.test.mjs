@@ -210,3 +210,39 @@ test('orari di oggi dal sito: valgono solo oggi, e se non tornano con quelli Asl
   assert.equal(testoOrari(per('toscanini'), lunedi, d), 'Oggi chiusa');
   assert.equal(statoFarmacia(per('ratuis'), alle('2026-12-29', '10:00'), d).conferma, undefined, 'il giorno dopo gli orari vecchi non valgono');
 });
+
+test('calendario: turno del giorno (turno.json vince), prossimo turno, giorno di una farmacia', async () => {
+  const { turniDelGiorno, prossimoTurno, ultimoGiorno, giornoFarmacia, spostaGiorni, settimanaDi } = await import('../js/farmacie.js');
+  const calendario = JSON.parse(readFileSync(new URL('../../dati/calendario-turni.json', import.meta.url), 'utf8'));
+  const el = dati.farmacie, ids = (l) => l.map((f) => f.id);
+  assert.deepEqual(ids(turniDelGiorno(calendario, null, '2026-12-29', el)), ['dr-max-ponchielli']);
+  const turno = { data: '2026-12-29', turni: [{ id: 'savo', turno: '8:30 fino a domani' }, { id: 'asole', turno: '0:00-13:00 15:00-19:30' }] };
+  assert.deepEqual(ids(turniDelGiorno(calendario, turno, '2026-12-29', el)), ['savo'], 'la coda della notte non conta');
+  assert.equal(prossimoTurno(calendario, null, per('farma-aprilia'), '2026-12-28', el), '2026-12-30');
+  assert.equal(prossimoTurno(calendario, null, per('lupo'), '2026-12-28', el), null);
+  assert.equal(ultimoGiorno(calendario) >= '2026-12-31', true);
+  assert.equal(spostaGiorni('2026-12-31', 1), '2027-01-01');
+  assert.equal(settimanaDi('2026-12-28'), 1);
+  const ctx = { dati: { ...dati, oggi: null }, calendario, turno: null, elenco: el, quando: alle('2026-12-28', '10:00') };
+  assert.equal(giornoFarmacia(per('farma-aprilia'), '2026-12-30', ctx).stato, 'turno');
+  assert.equal(giornoFarmacia(per('farma-aprilia'), '2027-01-01', ctx).stato, 'chiusa');
+});
+
+test('servizi, distanze e messaggi da condividere', async () => {
+  const { conServizio, serviziDi, distanzaKm, testoDistanza, piuVicine, messaggioTurno, messaggioSettimana } = await import('../js/farmacie.js');
+  assert.ok(conServizio(dati.farmacie, 'cuore').length >= 5);
+  assert.deepEqual(serviziDi(per('nencini'), 'casa'), ['consegna a domicilio']);
+  assert.deepEqual(serviziDi(per('toscanini'), 'cuore'), []);
+  const centro = { lat: 41.5945, lon: 12.6505 };
+  assert.ok(distanzaKm(centro, per('nencini')) < 0.5);
+  assert.equal(distanzaKm(centro, per('toscanini')), null);
+  assert.equal(testoDistanza(0.34, false), '350 m');
+  assert.equal(testoDistanza(1.42, true), 'circa 1,4 km');
+  assert.equal(piuVicine(dati.farmacie, centro).at(-1).lat, undefined);
+  const t = messaggioTurno([per('san-michele')], '2026-12-28', 'https://aprilialive.it/');
+  assert.match(t.text, /Lunedì 28 dicembre/);
+  assert.match(t.text, /06 9258162/);
+  assert.match(t.text, /https:\/\/aprilialive\.it\/farmacie/);
+  const calendario = { giorni: { '2026-12-28': ['san-michele'], '2026-12-29': ['dr-max-ponchielli'] } };
+  assert.match(messaggioSettimana(calendario, null, '2026-12-28', dati.farmacie, 'https://aprilialive.it/').text, /Lun 28: .*Via Rossellini 55\nMar 29: /);
+});

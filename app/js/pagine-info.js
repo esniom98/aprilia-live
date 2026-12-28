@@ -49,7 +49,7 @@ function privacy({ conta }) {
         { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
         { nome: 'Per quanto', testo: 'Li conservano i fornitori, per i tempi scritti nelle loro informative' }] },
       { nome: 'Posizione', righe: [
-        { nome: 'A cosa serve', testo: 'A trovare le fermate vicine nei Trasporti e i distributori vicini nei Carburanti. Se dici di no, l\'app funziona lo stesso' },
+        { nome: 'A cosa serve', testo: 'A trovare le fermate vicine nei Trasporti, i distributori vicini nei Carburanti e le farmacie vicine. Se dici di no, l\'app funziona lo stesso' },
         { nome: 'Base giuridica', testo: 'Il tuo permesso, che puoi togliere quando vuoi dalle impostazioni del telefono' },
         { nome: 'Per quanto', testo: 'Non la riceviamo e non la salviamo' }] },
       { nome: 'Messaggi che ci scrivi', righe: [

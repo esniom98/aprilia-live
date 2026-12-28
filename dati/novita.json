@@ -2,6 +2,18 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.25.0",
+      "data": "2026-12-28",
+      "titolo": "Farmacie rinnovate",
+      "voci": [
+        { "tipo": "novita", "sezione": "farmacie", "titolo": "Calendario dei turni", "testo": "Scegli un giorno e vedi chi è di turno." },
+        { "tipo": "novita", "sezione": "farmacie", "titolo": "Mappa con le più vicine", "testo": "Le farmacie in ordine di distanza, con chiamata e indicazioni." },
+        { "tipo": "novita", "sezione": "farmacie", "titolo": "Cerca per servizio", "testo": "Cuore, analisi, vaccini, prenotazioni CUP e consegna a casa." },
+        { "tipo": "novita", "sezione": "farmacie", "titolo": "Scheda e condivisione", "testo": "Tocca una farmacia per la settimana e mandala su WhatsApp." },
+        { "tipo": "migliorato", "sezione": "farmacie", "titolo": "Menù in basso uguale ovunque", "testo": "Sempre Home, tre sezioni scelte da te e Sezioni." }
+      ]
+    },
+    {
       "versione": "0.24.0",
       "data": "2026-12-28",
       "titolo": "Farmacie più precise",

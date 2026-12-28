@@ -4,12 +4,13 @@ import { testoCondivisione } from './logica.js';
 import { INDIRIZZO_APP } from './config.js';
 
 // Restituisce cosa è successo: 'condivisa', 'annullata', 'copiata' o 'errore'.
-export async function condividi(storia) {
-  const { title, text } = testoCondivisione(storia, INDIRIZZO_APP);
+export const condividi = (storia) => condividiTesto(testoCondivisione(storia, INDIRIZZO_APP), 'Condividi la notizia');
+
+export async function condividiTesto({ title, text }, finestra = 'Condividi') {
   // App Android (Capacitor): il browser interno non ha il menu di condivisione, si usa il plugin
   const plugin = window.Capacitor?.Plugins?.Share;
   try {
-    if (plugin) { await plugin.share({ title, text, dialogTitle: 'Condividi la notizia' }); return 'condivisa'; }
+    if (plugin) { await plugin.share({ title, text, dialogTitle: finestra }); return 'condivisa'; }
     if (navigator.share && (!navigator.canShare || navigator.canShare({ title, text }))) { await navigator.share({ title, text }); return 'condivisa'; }
   } catch (e) {
     if (e?.name === 'AbortError' || /cancel/i.test(e?.message ?? '')) return 'annullata'; // chiuso il menu senza scegliere

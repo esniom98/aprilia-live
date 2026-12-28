@@ -31,6 +31,8 @@
 
 ## 1 bis. Barra in basso e menù (21/12, richiesta di Simone): scelta la bozza A, costruita nella 0.9.0
 
+> **Dalla 0.25.0 (28/12, richiesta di Simone: "Menù B")** la barra è **uguale in tutta l'app**: Home · tre sezioni scelte (di base Notizie, Farmacie, Rifiuti) · Sezioni. Gli "strumenti della scheda" non ci sono più: le viste di Trasporti, Carburanti ed Elezioni sono linguette in alto nella pagina, e nei Necrologi c'è il tasto "Cerca un nome". Quanto scritto sotto sugli strumenti è storia.
+
 Richiesta di Simone: "migliorare il menù in basso (quello della navigazione) mentre si è nelle varie schede, compreso il menù dell'app: attualmente non è molto funzionale". **Simone sceglie la bozza A e chiede di non far sovrapporre la pagina alla barra mentre si tira giù per aggiornare (versione 0.9.0).** Schermate in `app-prove/barra-navigazione/` (scuro, chiaro, testo molto grande; `confronto.png` mette la pagina Farmacie di oggi accanto alle 3 bozze).
 
 **Com'è oggi (`app-prove/barra-navigazione/com-e-ora/`).** La barra ha 4 tasti, Home, Cerca, Salvate, Impostazioni, uguali in tutte le pagine (`index.html`, `.barra`; accensione in `main.js`).

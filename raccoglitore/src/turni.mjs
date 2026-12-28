@@ -1,5 +1,6 @@
 // Farmacia di turno di Aprilia, letta da farmaciediturno.org (Media10).
-// Regole di buona educazione: DUE pagine (oggi e domani), poche volte al giorno (vedi serveAggiornare), robots.txt rispettato,
+// Regole di buona educazione: DUE pagine (oggi e domani) poche volte al giorno (vedi serveAggiornare), più una volta al giorno le pagine
+// orario delle farmacie di città per il calendario (una alla volta, con una pausa), robots.txt rispettato,
 // niente copia dell'elenco: si tiene solo "chi è di turno oggi" e gli orari di apertura di oggi, e si dà sempre il nome della fonte con il link.
 // Se la data della pagina non è quella di oggi, o la pagina cambia aspetto, non si scrive niente e l'app non mostra il turno.
 import { USER_AGENT } from './immagini.mjs';
@@ -57,6 +58,51 @@ export function costruisciTurno(html, oggi, adesso = new Date(), htmlDomani = nu
   const d = htmlDomani ? leggiTurni(htmlDomani) : null;
   const domani = d && d.data === giornoDopo(oggi) && d.turni.length ? { data: d.data, turni: d.turni } : null;
   return { data: r.data, controllato: adesso.toISOString(), turni: r.turni, orari: r.orari, domani, fonte: FONTE };
+}
+
+// ---- calendario: la pagina "orario" di ogni farmacia dice i turni dei prossimi 10 giorni (segnati con *) ----
+
+/** I giorni in cui quella farmacia COMINCIA il turno: ['2026-12-30']. Il "0:00-..." del giorno dopo è la coda della notte, non conta. */
+export function leggiGiorniDiTurno(html) {
+  const righe = String(html ?? '').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]*>/g, '\n').replace(/&nbsp;/g, ' ').split('\n').map((r) => r.trim()).filter(Boolean);
+  const giorni = [];
+  let data = null;
+  for (const r of righe) {
+    const d = /^\S+, (\d{2})\/(\d{2})\/(\d{2})$/.exec(r);
+    if (d) { data = `20${d[3]}-${d[2]}-${d[1]}`; continue; }
+    if (data && r.includes('*') && /\d{1,2}:\d{2}/.test(r)) { if (!/^0:00-/.test(r)) giorni.push(data); data = null; }
+  }
+  return giorni;
+}
+
+/** Aggiunge al calendario i turni letti dal sito (il sito vince sul vecchio valore di quel giorno). turni = { id: [date] } */
+export function unisciCalendario(calendario, turni) {
+  const nuovi = {};
+  for (const [id, date] of Object.entries(turni)) for (const d of date) (nuovi[d] ??= []).push(id);
+  const giorni = { ...calendario?.giorni, ...nuovi };
+  return { ...calendario, giorni: Object.fromEntries(Object.entries(giorni).sort(([a], [b]) => a.localeCompare(b))) };
+}
+
+/** Pagine "orario" delle farmacie elencate nella pagina del comune: [{ id, url }]. */
+export function pagineOrario(html) {
+  return String(html ?? '').split('class="farmacia-box"').slice(1).flatMap((p) => {
+    const id = NOMI[pulisci(/pharmacyname">([^<]*)</.exec(p)?.[1]).toUpperCase()], idf = /idf=(\d+)/.exec(p)?.[1];
+    return id && idf ? [{ id, url: `${ORIGINE}/orariofarmacia.asp?idf=${idf}` }] : [];
+  });
+}
+
+/** Una volta al giorno: legge i turni delle farmacie di città (quelle che fanno i turni), una pagina alla volta. */
+export async function scaricaCalendario({ soloId, fetchFn = fetch, pausa = 1500 } = {}) {
+  const opt = { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(60000) };
+  const robots = await leggiRobots(fetchFn, ORIGINE);
+  if (vietato(robots, '/comune.asp') || vietato(robots, '/orariofarmacia.asp')) throw new Error('robots.txt non permette la lettura');
+  const leggi = async (url) => { const r = await fetchFn(url, opt); if (!r.ok) throw new Error(`HTTP ${r.status}`); return new TextDecoder('iso-8859-1').decode(await r.arrayBuffer()); };
+  const turni = {};
+  for (const { id, url } of pagineOrario(await leggi(PAGINA)).filter((p) => soloId.includes(p.id))) {
+    await new Promise((ok) => setTimeout(ok, pausa));
+    turni[id] = leggiGiorniDiTurno(await leggi(url));
+  }
+  return turni;
 }
 
 export const dataItalia = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(d);

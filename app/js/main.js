@@ -1,8 +1,8 @@
 // Avvio dell'app del telefono (il sito per computer parte da sito.js): carica le notizie, disegna le schermate, gestisce stile e tema, salvate e aggiornamenti.
 import { h, collegamento, seCambiaLarghezza } from './dom.js';
-import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_CARBURANTI, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
+import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_CALENDARIO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_CARBURANTI, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
-import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheNecrologi, cacheNumeri, cacheCarburanti, cacheReti, cacheElezioni, cacheElNotizie } from './memoria.js';
+import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheCalendario, cacheNecrologi, cacheNumeri, cacheCarburanti, cacheReti, cacheElezioni, cacheElNotizie } from './memoria.js';
 import { meteoValido } from './meteo.js';
 import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
 import { indirizzo, leggiIndirizzo } from './indirizzi.js';
@@ -10,7 +10,8 @@ import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
 import { attivaScorrimento } from './scorri.js';
 import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni, vistaOggi, chiudiFoglio } from './viste.js';
-import { vistaFarmacie } from './viste-farmacie.js';
+import { vistaFarmacie, statoPaginaFarmacie } from './viste-farmacie.js';
+import { chiudiFoglioFarmacie } from './viste-farmacie-parti.js';
 import { vistaMenu } from './viste-menu.js';
 import { vistaRifiuti } from './viste-rifiuti.js';
 import { vistaNecrologi } from './viste-necrologi.js';
@@ -89,6 +90,8 @@ const ctx = {
   apriCandidato(id) { ctx.elCandidato = id; disegna(); contenuto.scrollTop = 0; },
   cercaNecrologi(aperta) { Object.assign(ctx, { necCercaAperta: aperta, necCerca: '' }); disegna(); contenuto.scrollTop = 0; },
   caricaFarmacie: () => caricaFarmacie(),
+  avvisa: (testo) => mostraAvviso(testo),
+  apriCalendario(giorno) { Object.assign(ctx.statoFarmacie ??= statoPaginaFarmacie(), { vista: 'calendario', giorno }); disegna(); contenuto.scrollTop = 0; },
   testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; }, // titolo delle pagine (Farmacie, Meteo, Rifiuti) e data del menù stanno in alto, accanto ad Aprilia LIVE
   vaiAInstallazione() { vai('impostazioni'); document.getElementById('installa')?.scrollIntoView({ block: 'start' }); },
   chiudiBannerInstalla() { chiudiBanner(); disegna(); }
@@ -194,7 +197,7 @@ function disegna(pezzi) {
   if (ctx.vista !== 'numeri') ctx.numCerca = ''; // uscendo dalla pagina la ricerca dei numeri si azzera
   if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli
   if (ctx.vista !== 'carburanti') ctx.carb = statoCarburanti(ctx.carb.posizione); // uscendo si riparte dalla classifica
-  $('app').dataset.mappa = String(ctx.vista === 'carburanti' && ctx.carb.modo === 'mappa'); // la mappa prende tutta la pagina (stile.css)
+  $('app').dataset.mappa = String((ctx.vista === 'carburanti' && ctx.carb.modo === 'mappa') || (ctx.vista === 'farmacie' && ctx.statoFarmacie?.vista === 'mappa' && !!ctx.farmacie)); // la mappa prende tutta la pagina (stile.css)
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
   $('app').dataset.vista = ctx.vista; // il menù ha il cielo dietro la testata (stile.css)
   contenuto.scrollTop = posizione; // si resta dove si era (cambiando schermata ci pensa vai() a tornare in cima)
@@ -210,6 +213,7 @@ function disegna(pezzi) {
 }
 
 function vai(vista) {
+  chiudiFoglioFarmacie();
   chiudiMappa();
   chiudiFoglio();
   chiudiAltro();
@@ -365,7 +369,9 @@ async function caricaElezioni() {
 async function caricaFarmacie() {
   ctx.farmacieErrore = false;
   // elenco e turno si scaricano insieme (prima uno dopo l'altro: il menù aspettava il doppio)
-  const [elenco, turno] = await Promise.allSettled([scaricaJson(URL_FARMACIE), scaricaJson(URL_TURNO)]);
+  const [elenco, turno, calendario] = await Promise.allSettled([scaricaJson(URL_FARMACIE), scaricaJson(URL_TURNO), scaricaJson(URL_CALENDARIO)]);
+  if (calendario.status === 'fulfilled' && calendario.value?.giorni) { ctx.calendario = calendario.value; cacheCalendario.scrivi(calendario.value); }
+  else ctx.calendario ??= null;
   if (elenco.status === 'fulfilled' && farmacieValide(elenco.value)) {
     ctx.farmacie = elenco.value;
     cacheFarmacie.scrivi(elenco.value);
@@ -430,6 +436,7 @@ ctx.bus = unisciReti(fileReti) ?? undefined;
 if (farmacieValide(cacheFarmacie.leggi())) ctx.farmacie = cacheFarmacie.leggi();
 if (elezioniValide(cacheElezioni.leggi())) ctx.elezioni = cacheElezioni.leggi();
 ctx.elNotizie = cacheElNotizie.leggi();
+ctx.calendario = cacheCalendario.leggi() ?? undefined;
 ctx.turno = cacheTurno.leggi(); // la data si controlla quando si disegna: un turno di ieri non si mostra
 disegna();
 // All'avvio si scaricano insieme meteo, rifiuti, farmacie e notizie: la schermata di avvio (con la rotellina se serve) resta
@@ -447,8 +454,9 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { ca
 // Indietro del telefono nella pagina Farmacie con la ricerca attiva: la azzera e mostra di nuovo tutte le farmacie
 function azzeraFarmacie() {
   const st = ctx.statoFarmacie;
-  if (ctx.vista !== 'farmacie' || !st || !st.cerca) return false;
-  st.cerca = ''; disegna(); contenuto.scrollTop = 0;
+  if (ctx.vista !== 'farmacie' || !st || !(st.cerca || st.servizio || st.vista !== 'elenco')) return false;
+  if (st.cerca || st.servizio) Object.assign(st, { cerca: '', servizio: null }); else st.vista = 'elenco';
+  disegna(); contenuto.scrollTop = 0;
   return true;
 }
 // Indietro durante la scelta della zona dei rifiuti (se ne ha già una): torna alla scheda
@@ -458,7 +466,7 @@ function chiudiSceltaZona() {
   return true;
 }
 attivaIndietro({
-  chiudiSovrapposto: () => chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
+  chiudiSovrapposto: () => chiudiFoglioFarmacie() || chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
   siTrovaInTop: () => ctx.vista === 'menu' && contenuto.scrollTop < 40, // dal menù Indietro esce dall'app; da ogni altra schermata torna al menù
   vaiInTop: () => { ctx.ricerca = ''; if (ctx.vista === 'home' && ctx.categoria !== 'top') { ctx.categoria = 'top'; vai('home'); $('schede').scrollLeft = 0; } else vai('menu'); },
   bloccato: () => !$('aggiornamento').hidden,

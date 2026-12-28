@@ -79,7 +79,9 @@ export function vistaElezioni(ctx) {
   testaElezioni(ctx);
   const d = ctx.elezioni;
   if (!elezioniVisibili(d)) return [h('p', { class: 'vuoto' }, d === undefined ? 'Carico le informazioni…' : 'La sezione Elezioni non è disponibile.')];
-  if (ctx.elStrumento === 'notizie') return notizie(ctx, d);
+  const viste = h('div', { class: 'segmenti larghi viste-pagina', role: 'group', 'aria-label': 'Che cosa vedere' },
+    ...[['candidati', 'Candidati'], ['notizie', 'Notizie']].map(([id, nome]) => h('button', { type: 'button', 'data-fuoco': `el-vista-${id}`, 'aria-pressed': String(ctx.elStrumento === id), onclick: () => ctx.mostraElezioni(id) }, nome)));
+  if (ctx.elStrumento === 'notizie') return [viste, notizie(ctx, d)].flat();
   const c = d.candidati.find((x) => x.id === ctx.elCandidato);
-  return c ? scheda(ctx, d, c) : elenco(ctx, d);
+  return c ? scheda(ctx, d, c) : [viste, elenco(ctx, d)].flat();
 }

@@ -1,5 +1,5 @@
 {
-  "_aiuto": "Elenco delle farmacie di Aprilia. L'app mostra il tasto chiama solo se c'è 'telefono' (dato confermato) e il tasto mappa solo se 'indirizzoSicuro' è true: Google Maps cerca il nome della farmacia (es. 'Farmacia Dr Max') insieme all'indirizzo; 'cercaMaps' (facoltativo) cambia il nome da cercare. 'telefonoDaConfermare' e 'note' NON si mostrano. Orari: dal PDF di Federfarma Latina e Asl Latina (2026). 'validoAnno': anno del PDF. 'prorogaFino': dopo il 31 dicembre, fino a questa data, l'app usa ancora questi orari ma scrive 'di solito aperta/chiusa'; poi non dice più niente. Quando esce il PDF nuovo: aggiornare orari, 'validoAnno' e 'prorogaFino'. Dr Max via dei Lauri: telefono dal sito ufficiale.",
+  "_aiuto": "Elenco delle farmacie di Aprilia. L'app mostra il tasto chiama solo se c'è 'telefono' (dato confermato) e il tasto mappa solo se 'indirizzoSicuro' è true: Google Maps cerca il nome della farmacia (es. 'Farmacia Dr Max') insieme all'indirizzo; 'cercaMaps' (facoltativo) cambia il nome da cercare. 'telefonoDaConfermare' e 'note' NON si mostrano. Orari: dal PDF di Federfarma Latina e Asl Latina (2026). 'validoAnno': anno del PDF. 'prorogaFino': dopo il 31 dicembre, fino a questa data, l'app usa ancora questi orari ma scrive 'di solito aperta/chiusa'; poi non dice più niente. Quando esce il PDF nuovo: aggiornare orari, 'validoAnno' e 'prorogaFino'. Dr Max via dei Lauri: telefono dal sito ufficiale. 'servizi': come li scrive farmaciediturno.org (letti il 28/12/2026; l'app scrive di prenotare per telefono). 'lat'/'lon': da OpenStreetMap; con 'posizioneIndicativa' il punto è la via, non la farmacia (l'app scrive 'circa').",
   "validoAnno": 2026,
   "prorogaFino": "2027-02-28",
   "controllato": "2026-12-21",
@@ -23,6 +23,10 @@
     {
       "nome": "farmaciediturno.org (solo per controllare indirizzi e numeri)",
       "link": "https://www.farmaciediturno.org/comune.asp?cod=59001"
+    },
+    {
+      "nome": "OpenStreetMap (posizioni sulla mappa)",
+      "link": "https://www.openstreetmap.org/copyright"
     }
   ],
   "turnoOggi": {
@@ -63,7 +67,13 @@
         "giorno": 3,
         "parte": "mattina"
       },
-      "telefonoFonte": "due elenchi concordano"
+      "telefonoFonte": "due elenchi concordano",
+      "servizi": [
+        "Consegna a domicilio",
+        "Prodotti veterinari"
+      ],
+      "lat": 41.59313,
+      "lon": 12.64869
     },
     {
       "id": "palmieri-dr-max-lauri",
@@ -98,7 +108,9 @@
         "giorno": 6,
         "parte": "pomeriggio"
       },
-      "telefonoFonte": "sito ufficiale Dr Max"
+      "telefonoFonte": "sito ufficiale Dr Max",
+      "lat": 41.59647,
+      "lon": 12.6503
     },
     {
       "id": "asole",
@@ -134,7 +146,17 @@
         "parte": "pomeriggio"
       },
       "note": "Numero civico da confermare: 25 o 29/30",
-      "telefonoFonte": "due elenchi concordano"
+      "telefonoFonte": "due elenchi concordano",
+      "servizi": [
+        "Holter cardiaco",
+        "Screening colon-retto",
+        "Test per infezioni urinarie",
+        "Test diagnostici mediante prelievo di campione biologico a livello nasale, salivare orofaringeo",
+        "Vaccinazione antinfluenzale"
+      ],
+      "lat": 41.59316,
+      "lon": 12.65323,
+      "posizioneIndicativa": true
     },
     {
       "id": "savo",
@@ -169,7 +191,22 @@
       "chiusura": {
         "giorno": 6,
         "parte": "pomeriggio"
-      }
+      },
+      "servizi": [
+        "Holter cardiaco",
+        "Holter pressorio",
+        "Analisi del sangue",
+        "Misurazione pressione sanguigna",
+        "Screening colon-retto",
+        "Test diagnostici mediante prelievo di campione biologico a livello nasale, salivare orofaringeo",
+        "Consulenze e Assistenza Personalizzata",
+        "Monitoraggio Aderenza Terapia",
+        "Prodotti omeopatici",
+        "Dermocosmesi"
+      ],
+      "lat": 41.59479,
+      "lon": 12.64688,
+      "posizioneIndicativa": true
     },
     {
       "id": "dr-max-ponchielli",
@@ -206,7 +243,10 @@
         "parte": "mattina"
       },
       "statoAffidabile": false,
-      "note": "Da confermare che sia la 'Dr Max Aprilia' del PDF Federfarma"
+      "note": "Da confermare che sia la 'Dr Max Aprilia' del PDF Federfarma",
+      "lat": 41.5905,
+      "lon": 12.65829,
+      "posizioneIndicativa": true
     },
     {
       "id": "ratuis",
@@ -241,7 +281,17 @@
         "giorno": 1,
         "parte": "mattina"
       },
-      "telefonoFonte": "due elenchi concordano"
+      "telefonoFonte": "due elenchi concordano",
+      "servizi": [
+        "Holter cardiaco",
+        "Holter pressorio",
+        "Analisi del sangue",
+        "Test diagnostici mediante prelievo di campione biologico a livello nasale, salivare orofaringeo",
+        "Monitoraggio Aderenza Terapia"
+      ],
+      "lat": 41.58507,
+      "lon": 12.64252,
+      "posizioneIndicativa": true
     },
     {
       "id": "farma-aprilia",
@@ -277,7 +327,19 @@
         "giorno": 3,
         "parte": "mattina"
       },
-      "note": "Indirizzo da confermare: via Inghilterra 108 o via Parigi 6 · indirizzo confermato da due elenchi (16/12)"
+      "note": "Indirizzo da confermare: via Inghilterra 108 o via Parigi 6 · indirizzo confermato da due elenchi (16/12)",
+      "servizi": [
+        "Elettrocardiogramma (ECG)",
+        "Holter cardiaco",
+        "Holter pressorio",
+        "Servizio CUP",
+        "Analisi del sangue",
+        "Screening colon-retto",
+        "Monitoraggio Aderenza Terapia"
+      ],
+      "lat": 41.57854,
+      "lon": 12.66858,
+      "posizioneIndicativa": true
     },
     {
       "id": "agroverde",
@@ -312,7 +374,17 @@
       "chiusura": {
         "giorno": 6,
         "parte": "pomeriggio"
-      }
+      },
+      "servizi": [
+        "Elettrocardiogramma (ECG)",
+        "Holter cardiaco",
+        "Holter pressorio",
+        "Analisi del sangue",
+        "Spirometria",
+        "Screening colon-retto"
+      ],
+      "lat": 41.58949,
+      "lon": 12.65123
     },
     {
       "id": "aprilia-nord",
@@ -347,7 +419,13 @@
       "chiusura": {
         "giorno": 6,
         "parte": "pomeriggio"
-      }
+      },
+      "servizi": [
+        "Consegna a domicilio"
+      ],
+      "lat": 41.59932,
+      "lon": 12.65084,
+      "posizioneIndicativa": true
     },
     {
       "id": "san-michele",
@@ -384,7 +462,10 @@
         "giorno": 6,
         "parte": "pomeriggio"
       },
-      "note": "Nel PDF Asl è ancora 'San Michele'. Via Rossellini 55 da farmaciediturno.org e dal registro del Ministero; Studio 93 (2023) scriveva via Carroceto 37"
+      "note": "Nel PDF Asl è ancora 'San Michele'. Via Rossellini 55 da farmaciediturno.org e dal registro del Ministero; Studio 93 (2023) scriveva via Carroceto 37",
+      "lat": 41.59484,
+      "lon": 12.66598,
+      "posizioneIndicativa": true
     },
     {
       "id": "toscanini",
@@ -436,7 +517,15 @@
           "08-10",
           "08-23"
         ]
-      ]
+      ],
+      "servizi": [
+        "Holter cardiaco",
+        "Holter pressorio",
+        "Screening colon-retto"
+      ],
+      "lat": 41.53966,
+      "lon": 12.72656,
+      "posizioneIndicativa": true
     },
     {
       "id": "fiorillo",
@@ -478,7 +567,16 @@
           "08-23"
         ]
       ],
-      "telefonoFonte": "due elenchi concordano"
+      "telefonoFonte": "due elenchi concordano",
+      "servizi": [
+        "Elettrocardiogramma (ECG)",
+        "Holter cardiaco",
+        "Holter pressorio",
+        "Servizio CUP",
+        "Tampone rapido Covid-19"
+      ],
+      "lat": 41.64853,
+      "lon": 12.65658
     },
     {
       "id": "arpaia",
@@ -521,7 +619,10 @@
           "08-22"
         ]
       ],
-      "note": "Indirizzo da confermare: via Nettunense 271 o via Genio Civile 473 · indirizzo confermato da due elenchi (16/12)"
+      "note": "Indirizzo da confermare: via Nettunense 271 o via Genio Civile 473 · indirizzo confermato da due elenchi (16/12)",
+      "lat": 41.57604,
+      "lon": 12.63682,
+      "posizioneIndicativa": true
     },
     {
       "id": "marcon",
@@ -566,7 +667,22 @@
           "08-10",
           "08-30"
         ]
-      ]
+      ],
+      "servizi": [
+        "Holter cardiaco",
+        "Analisi del sangue",
+        "Misurazione pressione sanguigna",
+        "Screening colon-retto",
+        "Analisi udito",
+        "Consegna a domicilio",
+        "Noleggio apparecchi elettromedicali",
+        "Monitoraggio Aderenza Terapia",
+        "Prodotti omeopatici",
+        "Consulenza Nutrizionale"
+      ],
+      "lat": 41.61513,
+      "lon": 12.57402,
+      "posizioneIndicativa": true
     },
     {
       "id": "gianni",
@@ -602,7 +718,19 @@
         "parte": "mattina"
       },
       "localita": "Carroceto",
-      "telefonoFonte": "due elenchi concordano"
+      "telefonoFonte": "due elenchi concordano",
+      "servizi": [
+        "Holter cardiaco",
+        "Holter pressorio",
+        "Servizio CUP",
+        "Analisi del sangue",
+        "Misurazione pressione sanguigna",
+        "Screening colon-retto",
+        "Test intolleranze alimentari",
+        "Test diagnostici mediante prelievo di campione biologico a livello nasale, salivare orofaringeo",
+        "Prenotazioni CUP",
+        "Preparazioni galeniche"
+      ]
     },
     {
       "id": "quarta",
@@ -638,7 +766,22 @@
         "parte": "mattina"
       },
       "localita": "Fossignano",
-      "note": "Indirizzo da confermare: via Aprilliana 2/4 o via Fossignano 78 · indirizzo confermato da due elenchi (16/12)"
+      "note": "Indirizzo da confermare: via Aprilliana 2/4 o via Fossignano 78 · indirizzo confermato da due elenchi (16/12)",
+      "servizi": [
+        "Elettrocardiogramma (ECG)",
+        "Holter cardiaco",
+        "Holter pressorio",
+        "Servizio CUP",
+        "Tampone rapido Covid-19",
+        "Analisi del sangue",
+        "Screening colon-retto",
+        "Test per infezioni urinarie",
+        "Test diagnostici mediante prelievo di campione biologico a livello nasale, salivare orofaringeo",
+        "Vaccinazione anti Covid-19"
+      ],
+      "lat": 41.60697,
+      "lon": 12.56931,
+      "posizioneIndicativa": true
     },
     {
       "id": "lilium",
@@ -684,7 +827,13 @@
           "16:00",
           "19:30"
         ]
-      ]
+      ],
+      "servizi": [
+        "Servizio CUP"
+      ],
+      "lat": 41.56103,
+      "lon": 12.60003,
+      "posizioneIndicativa": true
     },
     {
       "id": "del-campo",
@@ -717,7 +866,18 @@
         ]
       },
       "statoAffidabile": false,
-      "note": "Km sulla Pontina da confermare (50,700 o 50,850) e mezza giornata di chiusura non chiara nel PDF · indirizzo confermato da due elenchi (16/12)"
+      "note": "Km sulla Pontina da confermare (50,700 o 50,850) e mezza giornata di chiusura non chiara nel PDF · indirizzo confermato da due elenchi (16/12)",
+      "servizi": [
+        "Elettrocardiogramma (ECG)",
+        "Holter cardiaco",
+        "Holter pressorio",
+        "Tampone rapido Covid-19",
+        "Analisi del sangue",
+        "Screening colon-retto",
+        "Test diagnostici mediante prelievo di campione biologico a livello nasale, salivare orofaringeo",
+        "Vaccinazione antinfluenzale",
+        "Monitoraggio Aderenza Terapia"
+      ]
     }
   ]
 }

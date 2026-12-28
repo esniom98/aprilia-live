@@ -454,7 +454,9 @@ export function vistaBus(ctx) {
   if (['risposta', 'orari', 'passi'].includes(S.passo) && !luogo(ctx, o, S.da)) S.passo = 'da';
   const corpo = ctx.busStrumento === 'fermate' ? fermate(ctx, o, quando)
     : S.passo === 'cerco' ? cerco(ctx) : S.passo === 'da' ? scelta(ctx, o, quando, 'da') : S.passo === 'passi' ? tuttiPassi(ctx, o, quando) : S.passo === 'guida' && S.guida ? guida(ctx, o, quando) : S.passo === 'orari' ? altriOrari(ctx, o, quando) : S.passo === 'risposta' ? risposta(ctx, o, quando) : scelta(ctx, o, quando, 'a');
-  return [h('div', { class: 'bus-pagina' }, ...corpo.filter(Boolean))];
+  const viste = h('div', { class: 'segmenti larghi viste-pagina', role: 'group', 'aria-label': 'Che cosa vedere' },
+    ...[['viaggio', 'Viaggio'], ['fermate', 'Fermate']].map(([id, nome]) => h('button', { type: 'button', 'data-fuoco': `bus-vista-${id}`, 'aria-pressed': String(ctx.busStrumento === id), onclick: () => ctx.mostraBus(id) }, nome)));
+  return [h('div', { class: 'bus-pagina' }, viste, ...corpo.filter(Boolean))];
 }
 
 /** Indietro del telefono: un passo alla volta. Dice se c'era qualcosa da chiudere. */
