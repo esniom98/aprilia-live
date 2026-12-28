@@ -7,13 +7,12 @@ import { PERCORSI } from './viste-barra.js';
 import { elezioniVisibili } from './elezioni.js';
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale } from './meteo.js';
 import { turniAdesso, quandoTurno, statoFarmacia, adessoAprilia, conOrariDiOggi } from './farmacie.js';
-import { oggiIso } from './rifiuti.js';
+import { oggiIso, doveVa } from './rifiuti.js';
 import { indirizzo } from './indirizzi.js';
 import { gruppiDi } from './numeri.js';
 import { elencoPerGiorno, rigaFunerale } from './necrologi.js';
 import { orarioDel } from './bus.js';
 import { cercaTutto, quanteRisposte, paroleDi } from './ricerca.js';
-import { doveVa } from './pc-servizi.js';
 import { vai, fuori, tempo, pillola, riquadro, campo } from './pc-pezzi.js';
 
 // ---------- notizie ----------
@@ -90,7 +89,7 @@ function righe(ctx, domanda) {
   const s = r.pagine.length ? schedeMenu(ctx, quando) : null, minuti = adessoAprilia(quando).minuti;
   return { quante: quanteRisposte(r), righe: [
     ...r.pagine.slice(0, 2).map((v) => ({ gruppo: 'Pagine', vista: v, titolo: PAGINE[v][0], sotto: PAGINE[v][1](s), va: v })),
-    ...r.oggetti.map((o) => ({ gruppo: 'Dove si butta', vista: 'rifiuti', titolo: o.nome, sotto: doveVa(ctx, o), va: 'rifiuti', prima: () => { ctx.pcOggetto = o.nome; } })),
+    ...r.oggetti.map((o) => ({ gruppo: 'Dove si butta', vista: 'rifiuti', titolo: o.nome, sotto: doveVa(o, ctx.rifiuti, ctx.impostazioni.zonaRifiuti), va: 'rifiuti', prima: () => { ctx.pcOggetto = o.nome; } })),
     ...r.farmacie.map((f) => ({ gruppo: 'Farmacie', vista: 'farmacie', titolo: f.nome, sotto: [f.indirizzo, statoFarmacia(f, quando, conOrariDiOggi(ctx.farmacie, ctx.turno))?.testo].filter(Boolean).join(' · '), va: 'farmacie', prima: () => { ctx.pcFarmacie = { cerca: f.nome, quali: 'tutte' }; } })),
     ...r.numeri.map((v) => ({ gruppo: 'Numeri utili', vista: 'numeri', titolo: v.nome, sotto: v.descrizione ?? v.indirizzo, va: 'numeri', lato: v.numero })),
     ...r.posti.map((p) => ({ gruppo: 'Come arrivare', vista: 'bus', titolo: `Come arrivare: ${p.nome}`, sotto: 'Autobus, Cotral e treni', va: 'bus', prima: () => Object.assign(ctx.busStato, { a: p.id, corsa: null, giorno: null }) })),

@@ -1,7 +1,7 @@
 // Versione per computer: Rifiuti, Meteo, Necrologi e Numeri utili. I dati e i calcoli sono gli stessi del telefono.
 import { h, icona } from './dom.js';
 import { turniAdesso, quandoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, conOrariDiOggi } from './farmacie.js';
-import { ZONE, TIPI, NOMI, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, piuGiorni, prossimiGiorni, tipoDelGiorno, tipoUsuale, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno as giornoSettimana, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi, cercaOggetto, cosaButtoValido } from './rifiuti.js';
+import { ZONE, TIPI, NOMI, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, piuGiorni, prossimiGiorni, tipoDelGiorno, tipoUsuale, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno as giornoSettimana, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi, cercaOggetto, cosaButtoValido, doveVa } from './rifiuti.js';
 import { tessera } from './viste-rifiuti.js';
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati } from './meteo.js';
 import { apriDettaglioGiorno, LINK_ALLERTE } from './viste.js';
@@ -20,15 +20,7 @@ const cercaMappa = (posto) => `https://www.google.com/maps/search/?api=1&query=$
 
 // ---------- Rifiuti ----------
 
-/** Dove va un oggetto, in una frase: "Organico: prossimo ritiro sabato 26 dicembre", "Ecocentro, via Portogallo". */
-export function doveVa(ctx, oggetto) {
-  const zona = ctx.impostazioni.zonaRifiuti, oggi = oggiIso();
-  return oggetto.dove.map((d) => {
-    if (!TIPI.includes(d)) return d;
-    const prossima = zona && rifiutiValidi(ctx.rifiuti) ? dateDelTipo(ctx.rifiuti, zona, oggi, d, 1)[0] : null;
-    return `${NOMI[d]}${prossima ? `, ${prossima.giorni === 0 ? 'si ritira oggi' : prossima.giorni === 1 ? 'si ritira domani' : `prossimo ritiro ${dataEstesa(prossima.data)}`}` : ''}`;
-  }).join(' oppure ');
-}
+const dove = (ctx, o) => doveVa(o, ctx.rifiuti, ctx.impostazioni.zonaRifiuti);
 
 function cosaButto(ctx) {
   if (!cosaButtoValido(ctx.cosaButto)) return null;
@@ -36,7 +28,7 @@ function cosaButto(ctx) {
   const mostra = (t) => {
     ctx.pcOggetto = t;
     const trovati = cercaOggetto(ctx.cosaButto, t, 5);
-    esito.replaceChildren(...(!t.trim() ? [] : trovati.length ? trovati.map((o) => h('div', { class: 'pc-oggetto' }, TIPI.includes(o.dove[0]) ? tessera(o.dove[0], 'mini') : h('span', { class: 'rif-tessera mini rif-N', 'aria-hidden': 'true' }, segno('mappa')), h('div', { class: 'pc-testi' }, h('b', {}, o.nome), h('small', {}, doveVa(ctx, o))))) : [nota('Non lo trovo. Prova con un\'altra parola, o chiama il numero verde 800 066 006.')]));
+    esito.replaceChildren(...(!t.trim() ? [] : trovati.length ? trovati.map((o) => h('div', { class: 'pc-oggetto' }, TIPI.includes(o.dove[0]) ? tessera(o.dove[0], 'mini') : h('span', { class: 'rif-tessera mini rif-N', 'aria-hidden': 'true' }, segno('mappa')), h('div', { class: 'pc-testi' }, h('b', {}, o.nome), h('small', {}, dove(ctx, o))))) : [nota('Non lo trovo. Prova con un\'altra parola, o chiama il numero verde 800 066 006.')]));
   };
   mostra(ctx.pcOggetto ?? '');
   const esempi = ['Cartoni delle pizze', 'Pile', 'Olio'];

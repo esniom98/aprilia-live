@@ -2,6 +2,8 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
+> **Versione 0.27.0 (28/12, richiesta di Simone: "Deve essere utile ... facile", poi "Vai e unisci"):** Rifiuti sul telefono con due linguette, **Calendario** e **Cosa butto?** (223 oggetti dell'Ecoglossario, Ecocentro sotto), e **Domani in grande** con esempi e "Vedi tutto" (`app/js/viste-rifiuti.js`, `viste-rifiuti-butto.js`; `docs/APP-MULTIFUNZIONE.md` 3.1). Rimandati: calendario del mese, promemoria (da provare sul telefono), zona scritta per località. Schermate in `app-prove/rifiuti/versione-0.27.0/`.
+
 > **Versione 0.26.0 (28/12, richiesta di Simone: "Miglioriamo anche per desktop", scelta "Unione delle due"):** sul computer le Farmacie sono in una pagina sola (turno e mese in piccolo, elenco con filtri per servizio, mappa), con il mese grande da stampare e la scheda di ogni farmacia (`docs/PANNELLO-E-DESKTOP.md` 4.1). Schermate in `app-prove/desktop-e-admin/versione-0.26.0/`.
 
 > **Versione 0.25.0 (28/12, richiesta di Simone: "Menù B", "Ok D1. Vai unisci tutto"):** Farmacie in tre viste (Elenco, Calendario, Mappa), ricerca per servizio, scheda della farmacia, condivisione su WhatsApp, avviso per il calendario 2027 (sezione 5.11). Barra in basso uguale in tutta l'app, con le viste di Trasporti, Carburanti ed Elezioni come linguette in alto (`docs/APP-MULTIFUNZIONE.md` 1 bis).
