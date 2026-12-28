@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "1731e33629a7",
+   "titolo": "Aprilia, due rapine alle farmacie: nuovo arresto per un 41enne già in carcere",
+   "sottotitolo": "L’uomo, originario di Roma, è ritenuto gravemente indiziato di aver partecipato a due colpi messi a segno il 23 ottobre 2024 L'articolo Aprilia, due rapine alle farmacie: nuovo…",
+   "link": "https://www.latinanews.eu/aprilia-due-rapine-alle-farmacie-nuovo-arresto-per-un-41enne-gia-in-carcere/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2025/06/Aprilia-Carabinieri-22-e1751733546723.jpg",
+   "data": "2026-12-28T11:38:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "carabinieri",
+    "farmacie",
+    "topnews"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"in carcere\" nel titolo (18 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2025/06/Aprilia-Carabinieri-22-e1751733546723.jpg"
+  },
+  {
    "id": "e9854f7060f3",
    "titolo": "APRILIA: FUOCHI D’ARTIFICIO E PETARDI VIETATI A CAPODANNO",
    "sottotitolo": "APRILIA – La Commissione Straordinaria ha firmato l’ordinanza numero 21 del 24 dicembre che dispone il...",
@@ -16,7 +38,8 @@
    "categoriaCertezza": "contesto",
    "categoriaMotivo": "contesto: titolo simile con \"Aprilia, per i botti e fuochi d’artificio di Capodanno, ques\"; indizi deboli: \"capodanno\" nel titolo (2 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2019/12/fuochi-d-artificio-generiche-555161.610x431-650x366.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2019/12/fuochi-d-artificio-generiche-555161.610x431-650x366.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "d04ec0e27b9d",
@@ -34,7 +57,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"differenziata\" nel titolo, \"differenziata\" nel sottotitolo, \"ambiente\" nel sottotitolo (10 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261228_115704.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261228_115704.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "c9dc41932d6b",
