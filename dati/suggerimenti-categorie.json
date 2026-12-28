@@ -57,6 +57,17 @@
       ]
     },
     {
+      "sezione": "farmacie",
+      "categoria": "cronaca",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Rapine in due farmacie di Aprilia, arrestato 41enne romano",
+        "Aprilia, due rapine alle farmacie: nuovo arresto per un 41enne già in carcere",
+        "Aprilia, arrestato pregiudicato per commissione di due rapine in farmacie"
+      ]
+    },
+    {
       "sezione": "contromano",
       "categoria": "viabilita",
       "notizie": 3,

@@ -1,6 +1,29 @@
 {
  "articoli": [
   {
+   "id": "e3dc29b5a5ee",
+   "titolo": "Rapine in due farmacie di Aprilia, arrestato 41enne romano",
+   "sottotitolo": "Nella giornata del 22 dicembre i carabinieri della Sezione Operativa del Reparto Territoriale di Aprilia hanno eseguito un’ordinanza di custodia cautelare in carcere nei confronti…",
+   "link": "https://www.h24notizie.com/2026/12/28/rapine-in-due-farmacie-di-aprilia-arrestato-41enne-romano/",
+   "immagine": null,
+   "data": "2026-12-28T15:21:52.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "lazio",
+    "prima pagina",
+    "farmacie",
+    "rapine",
+    "roma"
+   ],
+   "fonte": "h24 notizie",
+   "fonteId": "h24notizie",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"custodia cautelare\" nel sottotitolo (18 punti)",
+   "immagineTentativi": 1
+  },
+  {
    "id": "587e60799b67",
    "titolo": "“SPAZIO alla Musica”: cinque domeniche tra note, parole e arte",
    "sottotitolo": "Al via a Spazio47 “SPAZIO alla Musica”: 5 concerti tra classica, opera e racconto per rendere la musica un bene comune, tra le note del duo Querini-Berti e gli acquerelli di Rosa…",
