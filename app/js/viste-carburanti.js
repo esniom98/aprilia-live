@@ -1,9 +1,9 @@
 // Schermata "Carburanti": la classifica dal più economico e la mappa con i prezzi. La logica è in carburanti.js.
 // La posizione si chiede solo toccando "Vicino a me" o ◎: resta sul telefono e non si salva.
 import { h, icona } from './dom.js';
-import { TIPI_CARBURANTE, CENTRO, LITRI_PIENO, tipoValido, nomeTipo, carburantiValidi, carburantiRecenti, euro, giornoMese, classifica, piuVicini, fascia, risparmio, testoKm, linkPortami } from './carburanti.js';
+import { TIPI_CARBURANTE, CENTRO, LITRI_PIENO, tipoValido, nomeTipo, carburantiValidi, carburantiRecenti, quandoLetti, euro, giornoMese, classifica, piuVicini, fascia, risparmio, testoKm, linkPortami } from './carburanti.js';
 import { mappaViva } from './mappa.js';
-import { oggiIso, dataEstesa } from './rifiuti.js';
+import { oggiIso } from './rifiuti.js';
 
 export const POMPA = 'M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3.5 21h13M7.5 7h5v4h-5zM15 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3';
 const OSSERVATORIO = 'https://carburanti.mise.gov.it/ospzSearch/home';
@@ -57,7 +57,7 @@ function riga(x, posto, tipo) {
     fuori(linkPortami(x), { class: 'tondo mappa', 'aria-label': `Portami da ${x.nome}, ${x.indirizzo}` }, segnaPosto()));
 }
 
-const fonte = (d) => h('p', { class: 'nota carb-fonte' }, 'Prezzi in vigore alle 8 di ', dataEstesa(d.estrazione), ', comunicati dai distributori al ', fuori(d.fonte?.link ?? OSSERVATORIO, {}, 'Ministero delle Imprese'), ' (IODL 2.0). Alla pompa fa fede il prezzo esposto.');
+const fonte = (d) => h('p', { class: 'nota carb-fonte' }, quandoLetti(d), ', comunicati dai distributori al ', fuori(d.fonte?.link ?? OSSERVATORIO, {}, 'Ministero delle Imprese'), ' (IODL 2.0). Alla pompa fa fede il prezzo esposto.');
 
 function prezzi(ctx, tipo) {
   const S = ctx.carb, elenco = classifica(ctx.carburanti, tipo, S.posizione);

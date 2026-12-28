@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { carburantiValidi, carburantiRecenti, classifica, piuVicini, fascia, risparmio, linkPortami, CENTRO } from '../js/carburanti.js';
+import { carburantiValidi, carburantiRecenti, quandoLetti, classifica, piuVicini, fascia, risparmio, linkPortami, CENTRO } from '../js/carburanti.js';
 import { inquadraPrecisa, allarga, pixel } from '../js/mappa.js';
 import { BORDI_MAPPA } from '../js/pc-pezzi.js';
 
@@ -51,4 +51,11 @@ test('i segnaposto vicini si allontanano, quelli lontani restano fermi', () => {
   const q = allarga([{ x: 100, y: 100 }, { x: 104, y: 100 }, { x: 100, y: 100 }, { x: 400, y: 400 }], 36);
   assert.deepEqual(q[3], { x: 400, y: 400 });
   for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) assert.ok(Math.hypot(q[i].x - q[j].x, q[i].y - q[j].y) > 34);
+});
+
+test('con la lettura in tempo reale conta quella, e si scrive l\'ora di Roma', () => {
+  const v = { ...d, vivo: '2026-12-30T18:00:00.000Z' };
+  assert.equal(carburantiRecenti(v, '2027-01-02'), true);
+  assert.equal(quandoLetti(v), 'Prezzi letti il 30 dicembre alle 19:00');
+  assert.equal(quandoLetti(d), 'Prezzi in vigore alle 8 del 27 dicembre');
 });

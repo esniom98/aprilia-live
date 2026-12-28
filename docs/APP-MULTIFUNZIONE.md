@@ -374,10 +374,13 @@ Schermate con dati veri in `app-prove/carburanti/` (`confronto-card.png`, `confr
 - **Posizione:** si chiede solo con "Vicino a me" o ◎, resta sul dispositivo. Senza posizione le distanze si misurano dal centro.
 
 **Dati** (`raccoglitore/src/carburanti.mjs`, `dati/carburanti.json`)
-- Si scaricano una volta al giorno (prima si controlla il `robots.txt`); si usano solo i carburanti normali, il self se c'è.
+- **Tempo reale (0.30.1, scelta di Simone, 28/12):** ai file si aggiunge la ricerca dell'Osservaprezzi del Ministero (`carburanti.mise.gov.it/ospzApi/search/zone`), riletta ogni ora; per ogni distributore e carburante vince il dato più recente. Se non risponde restano i file. Per questa ricerca non ci sono regole di riuso scritte (non trovate il 28/12): se il Ministero la chiude o lo chiede, si toglie.
+- I file si scaricano insieme alla ricerca (prima si controlla il `robots.txt`); si usano solo i carburanti normali, il self se c'è.
 - Si scartano i prezzi più vecchi di 8 giorni e quelli lontani dalla media (sotto 0,75 o sopra 1,3 volte). Se il file del Ministero è rotto restano i dati di prima.
-- Se l'ultima estrazione ha più di 3 giorni, app e sito non mostrano i prezzi.
+- Se l'ultima lettura ha più di 3 giorni, app e sito non mostrano i prezzi.
 - **Correzioni** (`dati/config/carburanti.json`, dal pannello): nascondere un distributore, cambiare nome, via o posizione. Due distributori sulla Pontina (km 42,236 e km 38+405) hanno nei dati quasi le stesse coordinate: uno è da correggere.
+
+**Altre fonti, valutate il 28/12:** Prezzibenzina vieta di copiare i prezzi senza permesso scritto (info@prezzibenzina.it); i dati di Google sono a pagamento e non si possono mostrare con una mappa non di Google; gli altri siti ripubblicano il Ministero. Il distributore deve comunicare il prezzo a ogni cambio e almeno ogni settimana, anche se non cambia.
 
 Schermate dell'app finita: `app-prove/carburanti/versione-0.23.0/`.
 

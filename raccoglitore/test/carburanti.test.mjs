@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { costruisci, leggiCsv, pulisciVia, serveAggiornare, impronta } from '../src/carburanti.mjs';
+import { costruisci, leggiCsv, pulisciVia, serveAggiornare, impronta, scarica } from '../src/carburanti.mjs';
 
 const TESTA = 'Estrazione del 2026-12-27\n';
 const impianti = TESTA + 'idImpianto|Gestore|Bandiera|Tipo Impianto|Nome Impianto|Indirizzo|Comune|Provincia|Latitudine|Longitudine\n'
@@ -34,11 +34,34 @@ test('indirizzi ripuliti', () => {
   assert.equal(pulisciVia('VIA DEI CINQUE ARCHI SNC 04011'), 'Via dei Cinque Archi');
 });
 
-test('si riscarica solo se serve', () => {
+test('si rilegge ogni ora o quando il pannello cambia', () => {
   const ora = Date.parse('2026-12-28T10:00:00Z');
-  const file = { distributori: [], estrazione: '2026-12-27', correzioni: impronta({}), controllato: '2026-12-28T08:00:00Z' };
+  const file = { distributori: [], correzioni: impronta({}), controllato: '2026-12-28T09:30:00Z' };
   assert.equal(serveAggiornare(file, {}, ora), false);
   assert.equal(serveAggiornare(file, { 1: { nascosto: true } }, ora), true);
-  assert.equal(serveAggiornare({ ...file, estrazione: '2026-12-25' }, {}, ora), true);
+  assert.equal(serveAggiornare({ ...file, controllato: '2026-12-28T09:00:00Z' }, {}, ora), true);
   assert.equal(serveAggiornare(null, {}, ora), true);
+});
+
+const vivo = (id, prezzo, insertDate, name = 'Benzina', isSelf = true) => ({ id, insertDate, fuels: [{ name, price: prezzo, isSelf }] });
+const adesso = new Date('2026-12-28T18:00:00Z');
+
+test('tempo reale: vince la lettura più recente, il resto rimane dal file', () => {
+  const d = costruisci(impianti, prezzi(riga(1, 'GPL', '0.790')), { adesso, vivo: [
+    vivo(1, 1.77, '2026-12-28T18:26:16+01:00'), vivo(2, 1.5, '2026-12-20T10:00:00+01:00'), vivo(9, 1.82, '2026-12-28T08:00:00+01:00'), vivo(99, 1.2, '2026-12-28T08:00:00+01:00'), vivo(3, 1.7, '2026-12-28T08:00:00+01:00', 'Blue Super')] });
+  assert.ok(d.vivo);
+  assert.deepEqual(d.distributori[0].prezzi.benzina, { prezzo: 1.77, self: true, data: '2026-12-28' });
+  assert.equal(d.distributori[0].prezzi.gpl.prezzo, 0.79);
+  assert.equal(d.distributori[1].prezzi.benzina.prezzo, 1.81); // la ricerca era più vecchia del file
+  assert.equal(d.distributori.at(-1).prezzi.benzina.prezzo, 1.82); // nel file non c'era
+});
+
+test('se la ricerca non risponde restano i file', async () => {
+  const avvisi = [];
+  const fetchFn = async (url) => (String(url).includes('mise.gov.it/ospzApi') ? new Response('', { status: 503 })
+    : new Response(String(url).includes('anagrafica') ? impianti : String(url).includes('prezzo') ? prezzi() : '', { status: String(url).endsWith('robots.txt') ? 404 : 200 }));
+  const d = await scarica({ fetchFn, adesso, pausa: 0, avvisa: (m) => avvisi.push(m) });
+  assert.equal(d.vivo, undefined);
+  assert.equal(d.distributori.length, 6);
+  assert.deepEqual(avvisi, ['HTTP 503']);
 });

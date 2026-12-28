@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.30.1",
+      "data": "2026-12-28",
+      "titolo": "Prezzi dei carburanti più freschi",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "carburanti", "titolo": "Aggiornati ogni ora", "testo": "I cambi di prezzo arrivano in giornata, non più il giorno dopo." }
+      ]
+    },
+    {
       "versione": "0.30.0",
       "data": "2026-12-28",
       "titolo": "Mappe intere sul computer",

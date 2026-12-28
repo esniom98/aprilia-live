@@ -1,11 +1,11 @@
 // Carburanti: cosa vede l'app dei distributori di Aprilia; qui si nasconde un distributore o si correggono nome, via e posizione.
 // I prezzi arrivano dal Ministero (dati/carburanti.json) e non si cambiano a mano. Le correzioni stanno in dati/config/carburanti.json.
-import { h, testa, scheda, stato, levetta, tasto, campo, dataLunga } from './pezzi.js';
+import { h, testa, scheda, stato, levetta, tasto, campo, dataLunga, ora } from './pezzi.js';
 import { salva } from './dati.js';
 
 const NOMI = { benzina: 'benzina', gasolio: 'gasolio', gpl: 'GPL', metano: 'metano' };
 /** Il Ministero pubblica ogni mattina: dopo tre giorni senza dati nuovi l'app non mostra più i prezzi. */
-export const carburantiFermi = (d, adesso = Date.now()) => !!d.carburanti && (adesso - Date.parse(d.carburanti.estrazione)) / 864e5 > 3;
+export const carburantiFermi = (d, adesso = Date.now()) => !!d.carburanti && (adesso - Date.parse(d.carburanti.vivo ?? d.carburanti.estrazione)) / 864e5 > 3;
 
 export function carburanti(ctx) {
   const d = ctx.dati.carburanti, correzioni = ctx.dati.distributori?.distributori ?? {};
@@ -33,7 +33,7 @@ export function carburanti(ctx) {
   };
   const elenco = [...d.distributori].sort((a, b) => a.nome.localeCompare(b.nome) || a.indirizzo.localeCompare(b.indirizzo));
   return [
-    testa('Carburanti', [`Prezzi del Ministero in vigore il ${dataLunga(d.estrazione)}`, ...(carburantiFermi(ctx.dati) ? [stato('male', 'Sono fermi da più di tre giorni: l\'app non li mostra. Chiedi a Claude di controllare')] : [])]),
+    testa('Carburanti', [d.vivo ? `Prezzi del Ministero letti il ${dataLunga(d.vivo.slice(0, 10))} alle ${ora(d.vivo)}` : `Prezzi del Ministero in vigore il ${dataLunga(d.estrazione)}`, ...(carburantiFermi(ctx.dati) ? [stato('male', 'Sono fermi da più di tre giorni: l\'app non li mostra. Chiedi a Claude di controllare')] : [])]),
     scheda(`Distributori (${elenco.length})`, { class: 'piena' }, ...elenco.map(riga))
   ];
 }
