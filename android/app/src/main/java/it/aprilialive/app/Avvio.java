@@ -10,6 +10,7 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.SystemClock;
 import android.view.View;
 import android.webkit.GeolocationPermissions;
 import android.webkit.RenderProcessGoneDetail;
@@ -26,11 +27,13 @@ import android.widget.Toast;
  */
 public class Avvio extends Activity {
     private static final int RICHIESTA_POSIZIONE = 1;
+    private static final long DOPO_UN_RIFIUTO = 3000; // millesimi di secondo
 
     private WebView pagina;
     private View senzaRete;
     private String origineInAttesa;
     private GeolocationPermissions.Callback rispostaInAttesa;
+    private long ultimoRifiuto = -DOPO_UN_RIFIUTO;
 
     @Override
     protected void onCreate(Bundle stato) {
@@ -80,7 +83,7 @@ public class Avvio extends Activity {
 
     @Override
     protected void onPause() {
-        pagina.onPause();
+        if (rispostaInAttesa == null) pagina.onPause(); // mentre il telefono chiede la posizione la pagina aspetta, altrimenti la richiede da capo
         super.onPause();
     }
 
@@ -149,7 +152,8 @@ public class Avvio extends Activity {
     private class Permessi extends WebChromeClient {
         @Override
         public void onGeolocationPermissionsShowPrompt(String origine, GeolocationPermissions.Callback risposta) {
-            if (!Finestre.eNostro(Uri.parse(origine))) {
+            boolean appenaRifiutata = SystemClock.elapsedRealtime() - ultimoRifiuto < DOPO_UN_RIFIUTO; // un "no" vale: non si insiste
+            if (!Finestre.eNostro(Uri.parse(origine)) || appenaRifiutata) {
                 risposta.invoke(origine, false, false);
             } else if (haPosizione()) {
                 risposta.invoke(origine, true, false);
@@ -170,6 +174,7 @@ public class Avvio extends Activity {
     public void onRequestPermissionsResult(int richiesta, String[] permessi, int[] esiti) {
         super.onRequestPermissionsResult(richiesta, permessi, esiti);
         if (richiesta != RICHIESTA_POSIZIONE || rispostaInAttesa == null) return;
+        if (!haPosizione()) ultimoRifiuto = SystemClock.elapsedRealtime();
         rispostaInAttesa.invoke(origineInAttesa, haPosizione(), false);
         rispostaInAttesa = null;
     }
