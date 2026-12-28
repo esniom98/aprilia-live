@@ -339,6 +339,8 @@ Il 1° di ogni mese (`.github/workflows/scopri-siti.yml`, `raccoglitore/src/scop
 
 **Servizi, WhatsApp e turni 2027 (28/12).** Simone: la ricerca per servizio e il condividi su WhatsApp vanno sviluppati; il messaggio alle 19 farmacie salta; il calendario 2027 è importante. Bozze in `app-prove/farmacie/servizi-condividi-28-12/` (S1 pulsanti sopra l'elenco, S2 riquadri a comparsa; W1 testo, W2 immagine, W3 turni della settimana), in scelta. I servizi arrivano da farmaciediturno.org (14 farmacie su 18, da presentare come "chiama per prenotare"). Fonti dei turni: farmaciediturno.org (giorno per giorno, oggi arriva al 31/12), PDF annuale Asl pubblicato da [Federfarma Latina](https://www.federfarmalatina.it/farmacie-di-turno) e dall'[Ordine dei farmacisti di Latina](https://www.ordinefarmacistilatina.it/wp-content/uploads/farmacie-di-turno/Aprilia.pdf) (il 2026 è uscito il 2 febbraio). Da fare: controllo automatico settimanale di quelle pagine e richiesta del calendario all'Asl.
 
+**Parte in alto compatta (28/12).** Simone: i filtri di S1 e la testata occupano troppo spazio. Nuove bozze in `app-prove/farmacie/filtri-compatti-28-12/`: via "Aprilia LIVE" e il titolo (la sezione si vede già in basso), la freccia accanto a Elenco · Calendario · Mappa; **C1** ricerca e tasto filtro sulla stessa riga, **C2** filtri su una sola riga che scorre. In scelta.
+
 **Prossimi passi.** (1) Allerte automatiche: trovare il file dei bollettini, capire la zona di Aprilia e mostrare la striscia gialla/arancione/rossa solo con allerta vera, con link al bollettino e ora di pubblicazione (proposta A2). (2) Numeri utili. (3) Farmacie: elenco con tasto chiama e richiesta a Federfarma Latina per il turno automatico.
 
 ### 5.5 Ranking della homepage (stile Google News)
