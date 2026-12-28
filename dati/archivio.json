@@ -1,6 +1,43 @@
 {
  "articoli": [
   {
+   "id": "081424455440",
+   "titolo": "Oggi ad Aprilia i funerali dello storico imprenditore Giacomo Stradaioli",
+   "sottotitolo": "Giacomo Stradaioli, storico imprenditore ed esponente politico di Aprilia, è morto a 93 anni sabato 26 dicembre 2026 nella sua abitazione in città; i funerali si tengono oggi,…",
+   "link": "https://inliberauscita.it/attualita/210479/oggi-ad-aprilia-i-funerali-dello-storico-imprenditore-giacomo-stradaioli/",
+   "immagine": null,
+   "data": "2026-12-28T06:56:30.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "In Libera Uscita",
+   "fonteId": "inliberauscita",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"imprenditor\" nel titolo, \"e morto\" nel sottotitolo, \"imprenditor\" nel sottotitolo (6 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "ac77e09e62f1",
+   "titolo": "Furto in casa ad Aprilia la notte di Natale: i ladri rubano anche la collana con le ceneri del figlio. L’appello",
+   "sottotitolo": "Aprilia, nella notte di Natale in una casa di campagna nella zona di Fossignano è avvenuto un furto che ha provocato una ferita profonda per un’intera famiglia di Aprilia. Alcuni…",
+   "link": "https://ilcaffe.tv/articolo/269673/furto-in-casa-ad-aprilia-la-notte-di-natale-i-ladri-rubano-anche-la-collana-con-le-ceneri-del-figlio-lappello",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Collana-ceneri-Aprilia-1140x815.webp",
+   "data": "2026-12-28T06:42:59.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cronaca"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"furto\" nel titolo, \"ladri\" nel titolo, \"furto\" nel sottotitolo, \"ferita\" nel sottotitolo (19 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Collana-ceneri-Aprilia-1140x815.webp"
+  },
+  {
    "id": "79cb692bfffd",
    "titolo": "Aprilia, Enza Caporale nominata Prefetto di Rieti",
    "sottotitolo": "La componente della Commissione Straordinaria era arrivata nell’aprile 2025 dopo lo scioglimento per infiltrazioni mafiose L'articolo Aprilia, Enza Caporale nominata Prefetto di…",
