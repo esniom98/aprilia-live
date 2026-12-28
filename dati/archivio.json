@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "d20e4c8f76ec",
+   "titolo": "Il Comune di Aprilia ora si affida alle immagini di Google street view per contestare la Tari",
+   "sottotitolo": "Per chiedere quasi 17mila euro di Tari a una società, il Comune di Aprilia ha pensato di affidarsi anche a Google Street View, il servizio che permette di osservare strade ed…",
+   "link": "https://ilcaffe.tv/articolo/269555/il-comune-di-aprilia-ora-si-affida-alle-immagini-di-google-street-view-per-contestare-la-tari",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Aprilia-Ufficio-Tributi-Tari-Anagrafe-1140x815.webp",
+   "data": "2026-12-28T17:13:27.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cronaca",
+    "politica"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"comune di aprilia\" nel titolo, \"il comune\" nel titolo, \"comune di aprilia\" nel sottotitolo, \"il comune\" nel sottotitolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Aprilia-Ufficio-Tributi-Tari-Anagrafe-1140x815.webp"
+  },
+  {
    "id": "84de1d3fb6d4",
    "titolo": "Officina Dem, ad Aprilia la prima tappa per i politici di domani",
    "sottotitolo": "I giovani di sinistra al lavoro nella ricerca di competenze che possano essere messe al servizio della comunità L'articolo Officina Dem, ad Aprilia la prima tappa per i politici…",
@@ -60,7 +81,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"incendio\" nel titolo, \"incendio\" nel sottotitolo (9 punti)",
-   "immagineTentativi": 2
+   "immagineTentativi": 3,
+   "immagineProvata": true
   },
   {
    "id": "9047f5dd1bb4",
