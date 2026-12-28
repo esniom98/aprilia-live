@@ -18,7 +18,7 @@ if (mio === 'computer') $('altri').firstElementChild.textContent = 'I passi per 
 if (dentroUnApp && mio !== 'computer') { mostra(`dentro-${mio}`); mostra(mio, false); }
 if (mio !== 'android') { mostra('installa', false); mostra('nota-installa', false); mostra('android-altrove'); }
 
-const finito = () => { mostra('fatto'); for (const id of ['android', 'iphone', 'computer', 'altri']) mostra(id, false); scrollTo(0, 0); };
+const finito = () => { mostra('fatto'); for (const id of ['android', 'iphone', 'computer', 'altri', 'dentro-android', 'dentro-iphone']) mostra(id, false); scrollTo(0, 0); };
 if (installata()) finito();
 addEventListener('appinstalled', finito);
 

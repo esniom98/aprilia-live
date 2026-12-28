@@ -4,9 +4,11 @@
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
 > **Versione 0.30.0 (28/12, richiesta di Simone; da approvare):** le notizie si condividono con un indirizzo di aprilialive.it, con la foto e la fascia "Condivisa con Aprilia LIVE" (`sito/condivise.mjs`; `docs/PANNELLO-E-DESKTOP.md` 6.3).
 >
+> **Versione 0.29.1 (28/12, richiesta di Simone: "Non voglio che esegua su chrome"; approvata il 28/12, PR 151):** app Android 1.1.0 in una finestra sua, senza Chrome, con la nostra barra sugli articoli. Chi ha la prima versione riceve l'invito a scaricarla. Vedi `docs/APP-ANDROID.md`.
+>
 > **Anteprime dei link condivisi (28/12, richiesta di Simone; l'app non cambia versione):** ogni sezione ha immagine, titolo e didascalia suoi quando si condivide il link (`sito/anteprime.mjs`, `app/icone/link/`; `docs/PANNELLO-E-DESKTOP.md` 6.3).
 >
-> **Versione 0.29.0 (28/12, richiesta di Simone: "Miglioriamo il download dell'app dal sito ... rendiamo più semplice l'installazione"; da approvare):** pagina `aprilialive.it/scarica` con i passi giusti per ogni telefono, app Android da scaricare (cartella `android/`) e striscia "Installa" nel menù. Tutto in `docs/APP-ANDROID.md`. Schermate in `app-prove/scarica/versione-0.29.0/`. Aggiunta lo stesso giorno ("dai qualche informazione in più ... affidabilità, professionalità"): dati di oggi, servizi, garanzie, scheda dell'app e domande frequenti, con i dati che si aggiornano da soli. Poi, su richiesta di Simone: un tasto solo per installare, tolte versione, data e novità dalla scheda, e invito a prendere il file nuovo quando cambia l'icona per chi ha l'APK.
+> **Versione 0.29.0 (28/12, richiesta di Simone: "Miglioriamo il download dell'app dal sito ... rendiamo più semplice l'installazione"; approvata e online dal 28/12, PR 150):** pagina `aprilialive.it/scarica` con i passi giusti per ogni telefono, app Android da scaricare (cartella `android/`) e striscia "Installa" nel menù. Tutto in `docs/APP-ANDROID.md`. Schermate in `app-prove/scarica/versione-0.29.0/`. Aggiunta lo stesso giorno ("dai qualche informazione in più ... affidabilità, professionalità"): dati di oggi, servizi, garanzie, scheda dell'app e domande frequenti, con i dati che si aggiornano da soli. Poi, su richiesta di Simone: un tasto solo per installare, tolte versione, data e novità dalla scheda, e invito a prendere il file nuovo quando cambia l'icona per chi ha l'APK.
 >
 > **Versione 0.28.0 (28/12, Simone: sul computer il meteo orario "non si capisce niente", sceglie "Quattro momenti della giornata" e chiede di unire):** nella pagina Meteo del computer i 24 riquadrini diventano quattro momenti in grande, con le ore di quello scelto sotto (`docs/PANNELLO-E-DESKTOP.md` 4.1). Il telefono non cambia. Schermate in `app-prove/meteo/ore-computer-2026-12-28/`.
 >
@@ -147,7 +149,7 @@ Categorie in più, **approvate da Simone** (le potrà modificare dal pannello ad
 L'app si scrive **una volta sola** come app web (HTML, CSS, JavaScript, con un framework leggero come Svelte o Vue).
 
 - Per **iPhone** si pubblica così com'è come PWA su GitHub Pages.
-- Per **Android** la cartella `android/` contiene un'app che apre aprilialive.it a tutto schermo (Trusted Web Activity, dal 28/12; prima era previsto Capacitor). Dettagli in `docs/APP-ANDROID.md`.
+- Per **Android** la cartella `android/` contiene un'app che mostra aprilialive.it in una finestra sua, senza passare da Chrome (dal 28/12; prima era previsto Capacitor). Dettagli in `docs/APP-ANDROID.md`.
 
 Vantaggio: ogni modifica vale per entrambe le versioni.
 
@@ -561,7 +563,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 
 **Fase 5: pubblicazione**
 16. 🟡 App Android firmata (28/12, cartella `android/`) e copia di sicurezza della chiave.
-17. 🟡 Pagina per scaricare con le istruzioni (0.29.0, `app/scarica/`); informativa privacy già online.
+17. ✅ Pagina per scaricare con le istruzioni (0.29.0, online dal 28/12; da provare su un telefono vero, `app/scarica/`); informativa privacy già online.
 18. Prova con pochi utenti (amici, famiglia), correzioni.
 19. Uscita pubblica.
 

@@ -20,7 +20,7 @@
 | Pannello | Non esiste. Il raccoglitore però legge già `dati/config/correzioni.json`: categoria, notizia nascosta, in evidenza, ultim'ora manuale |
 | Hosting | GitHub Pages, gratuito, senza dominio proprio |
 | Raccoglitore | GitHub Actions, acceso quasi tutto il giorno (aspetta 13 minuti tra un giro e l'altro) |
-| APK | Costruito il 28/12, con la pagina `/scarica` (0.29.0) |
+| APK | Online dal 28/12, con la pagina `/scarica` (0.29.0) |
 
 **Un rischio da togliere.** Le [regole di GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) dicono che un uso eccessivo delle macchine gratuite può portare a limitazioni. Il nostro raccoglitore ne tiene accesa una quasi sempre, per lo più ferma ad aspettare. Con questo piano si accende solo per il tempo del giro.
 
@@ -240,6 +240,8 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 **Controllo del 25/12, ore 12.** Titoli e descrizioni delle 23 pagine riletti online: tutti diversi e della misura giusta, nessuna correzione. Le date della mappa si muovono solo dove cambia il testo (Notizie e Meteo sì, Privacy e Numeri utili no). La ripubblicazione fatta partire dal raccoglitore funziona, a distanza di circa un'ora. L'indirizzo di riserva su GitHub indica `aprilialive.it` come principale. `www` e l'indirizzo senza https portano già a quello giusto.
 
+**Nome accanto ai risultati (28/12, segnalazione di Simone: si leggeva "aprilialive.it").** [Google sceglie il nome da solo](https://developers.google.com/search/docs/appearance/site-names). Tolto l'indirizzo dai nomi alternativi nei dati strutturati e messo "Aprilia Live" anche nel manifest (prima "Aprilia Live News"). Dopo la pubblicazione Simone chiede l'indicizzazione della pagina principale; possono volerci settimane. La scritta "3 giorni fa" e il menù sotto il risultato li decide Google e non si possono impostare.
+
 **Icona accanto ai risultati (25/12, segnalazione di Simone: su Google si vedeva un globo).** Il sito dichiarava l'icona solo in SVG, formato che [Google non elenca tra quelli accettati](https://developers.google.com/search/docs/appearance/favicon-in-search). Ora dichiara `icone/favicon.png` (192x192) e pubblica anche `/favicon.ico`, che `genera.mjs` ricava da quel PNG se in `app/` non ce n'è uno fatto a mano. Su Google l'icona è minuscola, quindi `favicon.png` può essere una versione semplice, senza scritte. **Per cambiarla basta sostituire il file**, sempre quadrato da 192, allo stesso indirizzo. Google può metterci da qualche giorno ad alcune settimane.
 
 **Cosa resta, in ordine:**
@@ -311,7 +313,7 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
 | 5 | ✅ (24/12, 0.21.1) Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
 | 6 (online dal 24/12: 3.2) | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
-| 7 (costruita il 28/12, da approvare) | APK e pagina `/scarica`: [APP-ANDROID.md](APP-ANDROID.md) | Claude |
+| 7 (✅ online dal 28/12) | APK e pagina `/scarica`: [APP-ANDROID.md](APP-ANDROID.md) | Claude |
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
 | 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |
 | 10 | Decidere sulla verifica sviluppatore Google, poi uscita pubblica | Simone |

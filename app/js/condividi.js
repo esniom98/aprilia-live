@@ -2,9 +2,10 @@
 // Dove il menu non c'è (quasi tutti i computer) copia il testo e lo dice con un avviso.
 import { testoCondivisione } from './logica.js';
 import { INDIRIZZO_APP } from './config.js';
+import { nellApp } from './installa.js';
 
 // Restituisce cosa è successo: 'condivisa', 'annullata', 'copiata' o 'errore'.
-export const condividi = async (storia) => condividiTesto(testoCondivisione(storia, INDIRIZZO_APP, await paginaNotizia(storia?.id)), 'Condividi la notizia');
+export const condividi = async (storia) => condividiTesto(testoCondivisione(storia, INDIRIZZO_APP, await paginaNotizia(storia?.id)));
 
 // La pagina della notizia su aprilialive.it (sito/condivise.mjs), con foto e fascia "Condivisa con Aprilia LIVE". Se non c'è ancora,
 // o non risponde subito, si condivide il link del giornale: il telefono apre il menu solo poco dopo il tocco, non si può aspettare.
@@ -14,11 +15,10 @@ async function paginaNotizia(id) {
   try { return (await fetch(indirizzo, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(1500) })).ok ? indirizzo : null; } catch { return null; }
 }
 
-export async function condividiTesto({ title, text }, finestra = 'Condividi') {
-  // App Android (Capacitor): il browser interno non ha il menu di condivisione, si usa il plugin
-  const plugin = window.Capacitor?.Plugins?.Share;
+export async function condividiTesto({ title, text }) {
+  // Nell'app Android navigator.share non c'è: il menu lo apre l'app (Avvio.java)
+  if (nellApp()) { location.href = `aprilialive:condividi?titolo=${encodeURIComponent(title ?? '')}&testo=${encodeURIComponent(text)}`; return 'condivisa'; }
   try {
-    if (plugin) { await plugin.share({ title, text, dialogTitle: finestra }); return 'condivisa'; }
     if (navigator.share && (!navigator.canShare || navigator.canShare({ title, text }))) { await navigator.share({ title, text }); return 'condivisa'; }
   } catch (e) {
     if (e?.name === 'AbortError' || /cancel/i.test(e?.message ?? '')) return 'annullata'; // chiuso il menu senza scegliere

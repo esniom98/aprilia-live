@@ -2,6 +2,7 @@
 // la foto del giornale con sotto la fascia "Condivisa con Aprilia LIVE" o, senza foto, il titolo in grande.
 // Le chat leggono la pagina per l'anteprima ma non eseguono lo script; chi tocca il link arriva dritto sul sito del giornale.
 // Il rinvio è con lo script e non con una risposta 301 o un meta refresh: quelli alcune chat li seguono e mostrerebbero l'anteprima del giornale.
+// Nell'app Android l'articolo si apre in una finestra sopra: sotto, al posto di questa pagina, si mettono le Notizie.
 // Uso, dopo genera.mjs: node sito/condivise.mjs. Le immagini già fatte stanno in .cache/condivise e non si rifanno.
 import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readFile, readdir, rm, writeFile, appendFile } from 'node:fs/promises';
@@ -46,7 +47,10 @@ ${Object.entries(meta).map(([k, v]) => `<meta property="${k}" content="${sicuro(
 <body>
 <p>${sicuro(x.titolo)}</p>
 <p><a href="${sicuro(x.link)}">Leggi l'articolo su ${sicuro(x.fonte)}</a></p>
-<script>location.replace(document.querySelector('a').href);</script>
+<script>
+location.replace(document.querySelector('a').href);
+if (/ApriliaLive\\//.test(navigator.userAgent)) setTimeout(() => location.replace('/notizie'), 800);
+</script>
 </body>
 </html>
 `;
