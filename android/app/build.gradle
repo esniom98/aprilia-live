@@ -1,0 +1,47 @@
+// L'app Android di Aprilia Live: apre https://aprilialive.it a tutto schermo ("Trusted Web Activity").
+plugins {
+    id 'com.android.application' version '8.13.0'
+}
+
+// Icona e schermata di avvio sono quelle di app/icone: se cambia l'icona, cambia anche qui al prossimo file.
+def immagini = layout.buildDirectory.dir('immagini')
+def copiaIcone = tasks.register('copiaIcone', Copy) {
+    from('../../app/icone') {
+        include 'icona-512.png', 'icona-maskable-512.png'
+        rename 'icona-512.png', 'avvio.png'
+        rename 'icona-maskable-512.png', 'icona_piena.png'
+    }
+    into immagini.map { it.dir('drawable-nodpi') }
+}
+
+android {
+    namespace 'it.aprilialive.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'it.aprilialive.app' // dopo il primo caricamento sul Play Store non si può più cambiare
+        minSdk 26 // Android 8
+        targetSdk 36 // Android 16, richiesto dal Play Store dal 31 agosto 2026
+        versionCode Integer.parseInt(versioneCodice)
+        versionName versioneNome
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.res.srcDir immagini
+}
+
+preBuild.dependsOn copiaIcone
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+    implementation 'com.google.androidbrowserhelper:locationdelegation:1.1.2'
+}

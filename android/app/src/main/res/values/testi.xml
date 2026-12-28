@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nome">Aprilia Live</string>
+    <string name="indirizzo" translatable="false">https://aprilialive.it/</string>
+    <string name="legame_con_il_sito" translatable="false">
+        [{ \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+           \"target\": { \"namespace\": \"web\", \"site\": \"https://aprilialive.it\" } }]
+    </string>
+    <color name="sfondo">#0E1A33</color>
+</resources>

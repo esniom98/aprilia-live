@@ -10,3 +10,12 @@ node_modules/
 _sito/
 # pannello pronto da pubblicare (admin/prepara.mjs)
 _admin/
+# costruzione dell'app Android
+.gradle/
+android/build/
+android/app/build/
+local.properties
+# file pronti e chiavi: vanno solo nella cartella del progetto, mai qui
+*.p12
+*.aab
+*.apk
