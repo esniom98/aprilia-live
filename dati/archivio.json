@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "a1bebed50be0",
+   "titolo": "Aprilia, due rapine in farmacia con il fucile: un arresto",
+   "sottotitolo": "I colpi risalgono al 23 ottobre 2024. I Carabinieri hanno eseguito una nuova ordinanza di custodia cautelare in carcere nei confronti dell’uomo, un 41enne di Roma",
+   "link": "https://www.studio93.it/aprilia-due-rapine-in-farmacia-con-il-fucile-un-arresto",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/nBf9I12xRjWuQQVm8vpIuFG29ZtKeIligNiyO1yM.jpg",
+   "data": "2026-12-28T09:27:57.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano",
+    "rapina"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"custodia cautelare\" nel sottotitolo (18 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "8d71ddd75c8b",
    "titolo": "APRILIA: RUBANO UNA COLLANA CONTENENTE LE CENERI DEL FIGLIO, L’APPELLO AI LADRI",
    "sottotitolo": "APRILIA – Entrano in casa e rubano una collana con dentro le ceneri del figlio. Tremendo...",
