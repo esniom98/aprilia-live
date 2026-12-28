@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "e9854f7060f3",
+   "titolo": "APRILIA: FUOCHI D’ARTIFICIO E PETARDI VIETATI A CAPODANNO",
+   "sottotitolo": "APRILIA – La Commissione Straordinaria ha firmato l’ordinanza numero 21 del 24 dicembre che dispone il...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-fuochi-dartificio-e-petardi-vietati-a-capodanno/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2019/12/fuochi-d-artificio-generiche-555161.610x431-650x366.jpg",
+   "data": "2026-12-28T11:18:55.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, per i botti e fuochi d’artificio di Capodanno, ques\"; indizi deboli: \"capodanno\" nel titolo (2 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2019/12/fuochi-d-artificio-generiche-555161.610x431-650x366.jpg"
+  },
+  {
+   "id": "d04ec0e27b9d",
+   "titolo": "APRILIA: RACCOLTA DIFFERENZIATA, IL CALENDARIO FINO AL 9 GENNAIO",
+   "sottotitolo": "APRILIA – La progetto ambiente ha diramato il calendario della raccolta differenziata per i prossimi giorni....",
+   "link": "https://www.aprilianews.it/info/aprilia-raccolta-differenziata-il-calendario-fino-al-9-gennaio/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261228_115704.jpg",
+   "data": "2026-12-28T10:57:46.000Z",
+   "sezioniSito": [
+    "info"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"differenziata\" nel titolo, \"differenziata\" nel sottotitolo, \"ambiente\" nel sottotitolo (10 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261228_115704.jpg"
+  },
+  {
    "id": "c9dc41932d6b",
    "titolo": "Aprilia, l'appello di Luana per le ceneri del fratello",
    "sottotitolo": "L'appello di Luana: nella notte di Natale i ladri sono entrati in casa e tra le cose portate via anche una collana con le ceneri",
