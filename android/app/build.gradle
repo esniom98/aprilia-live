@@ -25,6 +25,7 @@ android {
         versionCode Integer.parseInt(versioneCodice)
         versionName versioneNome
     }
+    buildFeatures { buildConfig true } // il numero dell'app serve in Avvio.java
     buildTypes {
         release {
             minifyEnabled true

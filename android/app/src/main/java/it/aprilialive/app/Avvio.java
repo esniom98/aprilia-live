@@ -1,6 +1,7 @@
 package it.aprilialive.app;
 
 import android.content.pm.ActivityInfo;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -15,5 +16,12 @@ public class Avvio extends LauncherActivity {
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.O) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT);
         }
+    }
+
+    /** Dice al sito il numero di questa app: se è vecchia, il sito propone il file nuovo (aggiornamento.js). */
+    @Override
+    protected Uri getLaunchingUrl() {
+        return super.getLaunchingUrl().buildUpon()
+                .appendQueryParameter("apk", String.valueOf(BuildConfig.VERSION_CODE)).build();
     }
 }

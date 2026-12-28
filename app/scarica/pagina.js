@@ -1,8 +1,8 @@
-// La pagina Scarica: mostra i passi del telefono che la apre e riempie da sola versione, date e dati di oggi.
+// La pagina Scarica: fa vedere i passi del telefono che la apre e i dati di oggi.
 import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa } from '../js/installa.js';
 import { h, icona } from '../js/dom.js';
-import { VERSIONE_APP, URL_NOVITA, URL_NOTIZIE, URL_METEO, URL_TURNO, URL_FARMACIE, URL_CARBURANTI } from '../js/config.js';
-import { SIMBOLI_SEZIONI, dataVersione } from '../js/novita.js';
+import { URL_NOTIZIE, URL_METEO, URL_TURNO, URL_FARMACIE, URL_CARBURANTI } from '../js/config.js';
+import { SIMBOLI_SEZIONI } from '../js/novita.js';
 import { scaricaJson } from '../js/dati.js';
 
 const $ = (id) => document.getElementById(id);
@@ -16,14 +16,29 @@ if (mio !== 'computer') mostra('computer', false);
 mostra('altri');
 if (mio === 'computer') $('altri').firstElementChild.textContent = 'I passi per Android e iPhone';
 if (dentroUnApp && mio !== 'computer') { mostra(`dentro-${mio}`); mostra(mio, false); }
-if (mio !== 'android') { mostra('installa', false); mostra('nota-installa', false); } // l'installazione con un tocco vale solo per il dispositivo che si ha in mano
+if (mio !== 'android') { mostra('installa', false); mostra('nota-installa', false); mostra('android-altrove'); }
 
 const finito = () => { mostra('fatto'); for (const id of ['android', 'iphone', 'computer', 'altri']) mostra(id, false); scrollTo(0, 0); };
 if (installata()) finito();
 addEventListener('appinstalled', finito);
 
-$('installa').onclick = async () => { if (puoInstallareConUnTocco()) await installa(); else scopri('passi-chrome'); };
-$('apk').addEventListener('click', () => scopri('passi-apk'));
+// Un tasto solo. Il browser che sa installare lo fa con un tocco; gli altri scaricano il file, e compaiono i passi per aprirlo.
+const tasto = $('installa');
+const pronto = new Promise((ok) => { document.addEventListener('al-installabile', ok, { once: true }); setTimeout(ok, 2500); }); // il permesso di installare può arrivare un attimo dopo la pagina
+let scarica = false;
+tasto.addEventListener('click', async (e) => {
+  if (scarica) { scopri('passi-apk'); return; }
+  e.preventDefault();
+  tasto.textContent = 'Un attimo…';
+  await pronto;
+  tasto.textContent = 'Installa l\'app';
+  if (puoInstallareConUnTocco()) { await installa(); return; }
+  scarica = true;
+  tasto.click();
+});
+// Chi ha già l'app e torna qui dal browser non deve installarla due volte
+navigator.getInstalledRelatedApps?.().then((app) => { if (app.length) finito(); }).catch(() => {});
+
 const suComputer = () => mostra('installa-computer', mio === 'computer' && puoInstallareConUnTocco());
 suComputer();
 document.addEventListener('al-installabile', suComputer);
@@ -34,13 +49,6 @@ $('copia').onclick = async (e) => { try { await navigator.clipboard.writeText('h
 for (const li of document.querySelectorAll('.servizi li')) li.prepend(icona(SIMBOLI_SEZIONI[li.dataset.segno]));
 
 const leggi = (indirizzi) => scaricaJson(indirizzi).catch(() => null);
-const riga = (nome, testo) => { const el = document.querySelector(`[data-riga="${nome}"]`); el.lastElementChild.textContent = testo; el.hidden = !testo; };
-riga('versione', VERSIONE_APP);
-leggi(URL_NOVITA).then((d) => {
-  const v = d?.versioni?.find((x) => x.versione === VERSIONE_APP);
-  riga('data', dataVersione(v?.data));
-  riga('novita', v?.titolo ?? '');
-});
 
 // Le stesse frasi delle schede del menù, così app e pagina dicono la stessa cosa
 async function adesso() {

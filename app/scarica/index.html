@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- La pagina per installare l'app: prima i passi per il telefono che la apre, poi le informazioni sull'app.
-     Versione, date e "Adesso ad Aprilia" si aggiornano da sole (pagina.js). aprilia-live.apk è l'app Android firmata. Tutto in docs/APP-ANDROID.md. -->
+     "Adesso ad Aprilia" si aggiorna da sola (pagina.js). aprilia-live.apk è l'app Android firmata. Tutto in docs/APP-ANDROID.md. -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -37,9 +37,9 @@
 
     <!-- Dentro Facebook, Instagram e simili non si può installare niente: prima si esce nel browser vero -->
     <section id="dentro-android" hidden>
-      <h2>Prima apri la pagina in Chrome</h2>
+      <h2>Prima apri la pagina nel browser</h2>
       <p>Da qui dentro il telefono non fa installare le app.</p>
-      <a class="tasto" href="intent://aprilialive.it/scarica/#Intent;scheme=https;package=com.android.chrome;end">Apri in Chrome</a>
+      <a class="tasto" href="intent://aprilialive.it/scarica/#Intent;scheme=https;end">Apri nel browser</a>
     </section>
     <section id="dentro-iphone" hidden>
       <h2>Prima apri la pagina in Safari</h2>
@@ -50,17 +50,12 @@
 
     <section id="android">
       <h2>Android</h2>
-      <button type="button" class="tasto" id="installa">Installa l'app</button>
-      <p class="nota" id="nota-installa">Il modo più semplice: confermi e l'icona compare tra le tue app.</p>
-      <ol id="passi-chrome" hidden tabindex="-1">
-        <li><span>Tocca i <strong>tre puntini</strong> del browser, in alto a destra.</span></li>
-        <li><span>Tocca <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong>.</span></li>
-        <li><span>Conferma con <strong>Installa</strong>.</span></li>
-      </ol>
-      <a class="tasto secondo" id="apk" href="scarica/aprilia-live.apk" download="aprilia-live.apk" type="application/vnd.android.package-archive">Scarica il file APK</a>
-      <p class="nota">Per chi non usa Chrome o preferisce il file. Pesa meno di 1 MB, serve Android 8 o più recente.</p>
+      <p id="android-altrove" hidden>Apri <strong>aprilialive.it/scarica</strong> dal telefono Android e tocca <strong>Installa l'app</strong>.</p>
+      <!-- Un tasto solo: installa con un tocco se il browser sa farlo, altrimenti scarica il file (pagina.js) -->
+      <a class="tasto" id="installa" href="scarica/aprilia-live.apk" download="aprilia-live.apk" type="application/vnd.android.package-archive">Installa l'app</a>
+      <p class="nota" id="nota-installa">Bastano pochi secondi, con qualsiasi browser. Serve Android 8 o più recente.</p>
       <ol id="passi-apk" hidden tabindex="-1">
-        <li><span>Quando ha finito, tocca <strong>Apri</strong>, o la notifica del file scaricato.</span></li>
+        <li><span>Il file si sta scaricando. Quando ha finito, tocca <strong>Apri</strong>, o la notifica del file.</span></li>
         <li><span>Se il telefono chiede il permesso, tocca <strong>Impostazioni</strong>, accendi <strong>Consenti da questa fonte</strong> e torna indietro.</span></li>
         <li><span>Tocca <strong>Installa</strong>. Android può avvisarti che non conosce l'app: succede con quelle fuori dal Play Store.</span></li>
       </ol>
@@ -94,9 +89,6 @@
     <section id="scheda">
       <h2>Scheda dell'app</h2>
       <dl>
-        <div data-riga="versione" hidden><dt>Versione</dt><dd></dd></div>
-        <div data-riga="data" hidden><dt>Ultimo aggiornamento</dt><dd></dd></div>
-        <div data-riga="novita" hidden><dt>Ultima novità</dt><dd></dd></div>
         <div><dt>Prezzo</dt><dd>Gratis, senza acquisti nell'app</dd></div>
         <div><dt>Funziona su</dt><dd>Android, iPhone, iPad e computer</dd></div>
         <div><dt>Permessi</dt><dd>Solo la posizione, se vuoi usarla</dd></div>
@@ -132,9 +124,9 @@
 
     <section id="domande">
       <h2>Domande frequenti</h2>
-      <details><summary>Si aggiorna da sola?</summary><p>Sì. Notizie e servizi si aggiornano durante la giornata. Anche le funzioni nuove arrivano da sole: di solito non devi riscaricare niente.</p></details>
+      <details><summary>Si aggiorna da sola?</summary><p>Sì. Notizie e servizi si aggiornano durante la giornata. Anche le funzioni nuove arrivano da sole: non devi riscaricare niente. Se un giorno serve, per esempio per una nuova icona, te lo dice l'app.</p></details>
       <details><summary>Perché non è sul Play Store?</summary><p>Perché si installa direttamente da qui. Scaricala sempre e solo da aprilialive.it.</p></details>
-      <details><summary>Perché Android può mostrare un avviso?</summary><p>Lo fa con i file APK scaricati fuori dal Play Store. Con il tasto "Installa l'app" di Chrome di solito non compare.</p></details>
+      <details><summary>Perché Android può mostrare un avviso?</summary><p>Con alcuni browser l'app arriva come file, e Android avvisa sempre quando un file non viene dal Play Store.</p></details>
       <details><summary>Funziona senza internet?</summary><p>Si apre e mostra le ultime informazioni scaricate. Per quelle nuove serve la rete.</p></details>
       <details><summary>Come la tolgo?</summary><p>Come le altre app: tieni premuta l'icona e scegli "Disinstalla" o "Rimuovi".</p></details>
     </section>

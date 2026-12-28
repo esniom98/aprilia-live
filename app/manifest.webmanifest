@@ -29,5 +29,10 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "related_applications": [
+    { "platform": "webapp", "url": "https://aprilialive.it/manifest.webmanifest" },
+    { "platform": "play", "id": "it.aprilialive.app" }
+  ],
+  "prefer_related_applications": false
 }

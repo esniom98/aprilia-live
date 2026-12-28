@@ -83,6 +83,11 @@ export const URL_VERSIONE = [
   'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/versione.json'
 ];
 
+// L'app Android da scaricare (app/scarica/aprilia-live.apk): il suo numero, uguale a versioneCodice in android/gradle.properties.
+// Chi ha un APK con un numero più basso vede l'invito a prendere quello nuovo: è così che gli arriva l'icona nuova.
+export const APK_NUMERO = 2;
+export const APK_FILE = 'scarica/aprilia-live.apk';
+
 // Storia delle versioni ("Novità dell'app" nelle Impostazioni): la versione in uso è sempre la prima dell'elenco.
 export const URL_NOVITA = [
   './dati/novita.json',
