@@ -1,6 +1,50 @@
 {
  "articoli": [
   {
+   "id": "84de1d3fb6d4",
+   "titolo": "Officina Dem, ad Aprilia la prima tappa per i politici di domani",
+   "sottotitolo": "I giovani di sinistra al lavoro nella ricerca di competenze che possano essere messe al servizio della comunità L'articolo Officina Dem, ad Aprilia la prima tappa per i politici…",
+   "link": "https://www.latinanews.eu/officina-dem-ad-aprilia-la-prima-tappa-per-i-politici-di-domani/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/APRILIA_SCUOLA_POLITICA_APRILIA-e1797783835792.jpeg",
+   "data": "2026-12-28T16:39:00.000Z",
+   "sezioniSito": [
+    "politica",
+    "aprilia",
+    "formazione",
+    "giovani",
+    "pd",
+    "provinciale",
+    "scuola",
+    "tappa"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/APRILIA_SCUOLA_POLITICA_APRILIA-e1797783835792.jpeg"
+  },
+  {
+   "id": "0555105f07fd",
+   "titolo": "Aprilia, incendio ai capannoni della ex Freddindustria",
+   "sottotitolo": "In fiamme la struttura",
+   "link": "https://www.studio93.it/aprilia-incendio-alla-ex-dogana",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/m5x9Fh41Swti7PXq9IX8IxwbqINDd9yt36Pnbs7a.jpg",
+   "data": "2026-12-28T16:37:29.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"incendio\" nel titolo (5 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "9047f5dd1bb4",
    "titolo": "Capodanno al Teatro Europa con Biagio Izzo e Canta Napoli Band",
    "sottotitolo": "Capodanno di risate e grande musica al Teatro Europa di Aprilia: il 31 dicembre arriva “Biagio Izzo One Man Show & Canta Napoli Band” A pochi giorni dall’evento si viaggia verso…",
