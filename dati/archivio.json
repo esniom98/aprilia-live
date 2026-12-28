@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "8c63a39a738d",
+   "titolo": "BRUCIA DI NUOVO L’EX FREDDINDUSTRIA AD APRILIA",
+   "sottotitolo": "L’ex Freddindustria di Aprilia ha preso di nuovo fuoco. Un’alta e robusta colonna di fumo si è resa visibile da diversi chilometri. Sul posto sono intervenuti i Vigili del Fuoco.…",
+   "link": "https://latinatu.it/brucia-di-nuovo-lex-freddindustria-ad-aprilia/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/985547692_1751629906673025_7968744751624803058_n-1024x576.jpg",
+   "data": "2026-12-28T17:48:53.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#incendio"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/985547692_1751629906673025_7968744751624803058_n-1024x576.jpg"
+  },
+  {
    "id": "d20e4c8f76ec",
    "titolo": "Il Comune di Aprilia ora si affida alle immagini di Google street view per contestare la Tari",
    "sottotitolo": "Per chiedere quasi 17mila euro di Tari a una società, il Comune di Aprilia ha pensato di affidarsi anche a Google Street View, il servizio che permette di osservare strade ed…",
