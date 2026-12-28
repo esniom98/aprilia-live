@@ -17,6 +17,7 @@ const PAGINE = [
   ['bus', 'trasporti autobus bus pullman corriera cotral treno treni stazione fermata fermate orari linea linee percorso'],
   ['oggi', 'meteo tempo previsioni pioggia piove temperatura gradi vento sole neve temporale umidita'],
   ['necrologi', 'necrologi necrologio funerale funerali lutto lutti annunci esequie'],
+  ['carburanti', 'carburanti carburante benzina gasolio diesel gpl metano distributore distributori benzinaio prezzo prezzi'],
   ['numeri', 'numeri numero telefono telefoni utili emergenza emergenze'],
   ['home', 'notizie notizia giornale cronaca']
 ].map(([vista, parole]) => [vista, parole.split(' ')]);

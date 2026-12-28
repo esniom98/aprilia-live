@@ -6,14 +6,14 @@ import { elezioniVisibili } from './elezioni.js';
 import { INDIRIZZO_APP } from './config.js';
 import { indirizzo } from './indirizzi.js';
 import { home, notizie, cerca } from './pc-home.js';
-import { farmacie, rifiuti, meteo, necrologi, numeri } from './pc-servizi.js';
+import { farmacie, rifiuti, meteo, necrologi, numeri, carburanti } from './pc-servizi.js';
 import { trasporti } from './pc-bus.js';
 import { vai, segno, tempo, finestra, nota, SEGNI } from './pc-pezzi.js';
 
-const PAGINE = { menu: home, home: notizie, farmacie, rifiuti, oggi: meteo, necrologi, numeri, bus: trasporti, cerca };
+const PAGINE = { menu: home, home: notizie, farmacie, rifiuti, oggi: meteo, necrologi, numeri, carburanti, bus: trasporti, cerca };
 // Le pagine uguali al telefono (Salvate, Impostazioni, Elezioni, Privacy, Contatti, Fonti): dentro la cornice del computer, in una colonna
 const SEMPLICI = { salvate: 'Notizie salvate', impostazioni: 'Impostazioni', elezioni: 'Elezioni comunali', privacy: 'Informativa sulla privacy', contatti: 'Contatti', fonti: 'Fonti' };
-const MENU = [['home', 'Notizie'], ['farmacie', 'Farmacie'], ['bus', 'Trasporti'], ['rifiuti', 'Rifiuti'], ['oggi', 'Meteo'], ['necrologi', 'Necrologi'], ['numeri', 'Numeri utili']];
+const MENU = [['home', 'Notizie'], ['farmacie', 'Farmacie'], ['bus', 'Trasporti'], ['rifiuti', 'Rifiuti'], ['oggi', 'Meteo'], ['necrologi', 'Necrologi'], ['numeri', 'Numeri utili'], ['carburanti', 'Carburanti']];
 
 const marchio = () => vai('menu', { class: 'pc-logo', 'aria-label': 'Aprilia Live, pagina iniziale' }, 'Aprilia', h('span', {}, 'LIVE'));
 const accese = (ctx) => MENU.concat(elezioniVisibili(ctx.elezioni) ? [['elezioni', 'Elezioni']] : []);
@@ -41,7 +41,7 @@ function piede(ctx) {
   const categoria = (c, nome) => vai('home', { href: `${indirizzo('home')}/${c}` }, nome);
   const gruppo = (nome, ...voci) => h('div', {}, h('b', {}, nome), ...voci);
   return h('footer', { class: 'pc-piede' }, h('div', {}, marchio(), h('p', {}, 'Tutto sulla città di Aprilia')),
-    gruppo('Servizi', vai('farmacie', {}, 'Farmacia di turno'), vai('rifiuti', {}, 'Calendario rifiuti'), vai('bus', {}, 'Autobus e treni'), vai('oggi', {}, 'Meteo')),
+    gruppo('Servizi', vai('farmacie', {}, 'Farmacia di turno'), vai('rifiuti', {}, 'Calendario rifiuti'), vai('bus', {}, 'Autobus e treni'), vai('carburanti', {}, 'Prezzi carburanti'), vai('oggi', {}, 'Meteo')),
     gruppo('Notizie', categoria('cronaca', 'Cronaca'), categoria('politica', 'Politica'), categoria('sport', 'Sport'), vai('salvate', {}, 'Notizie salvate')),
     gruppo('Aprilia Live', vai('impostazioni', {}, 'Impostazioni, colori e testo'), h('button', { type: 'button', onclick: sulTelefono }, 'App sul telefono'), vai('fonti', {}, 'Fonti'), vai('contatti', {}, 'Contatti'), vai('privacy', {}, 'Privacy'), h('p', {}, 'Gli articoli sono dei rispettivi giornali.')));
 }

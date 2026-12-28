@@ -8,6 +8,9 @@ import { apriDettaglioGiorno, LINK_ALLERTE } from './viste.js';
 import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, rigaFunerale, rigaMorte, PAGINA_ANNUNCI, PAGINA_CAROSI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { CANDELA, TITOLO_RECENTI } from './viste-necrologi.js';
 import { gruppiDi, numeriValidi, statoVoce, corrisponde, semplice, linkChiama as chiama, linkMappa as mappaVoce } from './numeri.js';
+import { TIPI_CARBURANTE, CENTRO, tipoValido, nomeTipo, carburantiValidi, carburantiRecenti, euro, classifica, piuVicini, testoKm, linkPortami } from './carburanti.js';
+import { segniPrezzi, unita, sottoIlPrezzo, quando as aggiornato } from './viste-carburanti.js';
+import { mappaViva } from './mappa.js';
 import { fuori, segno, tempo, pillola, riquadro, numero, mappa, campo, maiuscola, nota } from './pc-pezzi.js';
 
 const adesso = (quando) => { const m = adessoAprilia(quando).minuti; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
@@ -202,4 +205,41 @@ export function numeri(ctx) {
     destra: campo({ id: 'pc-cerca-numeri', invito: 'Cerca: medico, rifiuti, gas…', valore: ctx.numCerca, cambia: (t) => { ctx.numCerca = t; mostra(); } }),
     corpo: [h('section', { class: 'pc-112', 'aria-label': 'Emergenze' }, h('span', { class: 'pc-bollo numeri' }, segno('telefono')), h('strong', {}, '112'), h('div', { class: 'pc-testi' }, h('b', {}, 'Emergenze'), h('span', {}, 'Ambulanza, Vigili del fuoco, Carabinieri, Polizia')), h('span', { class: 'pc-sotto' }, 'Chiama dal telefono, è gratis')),
       corpo, valido && nota(`Ultimo controllo: ${giornoEMese(ctx.numeri.controllato)} ${ctx.numeri.controllato.slice(0, 4)}, sui siti ufficiali.`)] };
+}
+
+// ---------- Carburanti ----------
+
+export function carburanti(ctx) {
+  const dati = ctx.carburanti, base = { titolo: 'Carburanti', sotto: 'Il prezzo più basso tra i distributori di Aprilia', id: 'carburanti' };
+  if (!carburantiValidi(dati) || !carburantiRecenti(dati, oggiIso())) return { ...base, corpo: [h('div', { class: 'pc-riquadro pc-imbottito' }, h('p', {}, dati ? 'I prezzi non sono aggiornati da alcuni giorni, quindi non li mostro.' : 'I prezzi non sono disponibili in questo momento.'), h('div', { class: 'pc-tasti' }, fuori('https://carburanti.mise.gov.it/ospzSearch/home', { class: 'pc-tasto' }, 'Osservatorio del Ministero ↗')))] };
+  const S = (ctx.pcCarb ??= { scelto: null, posizione: null, mappa: { centro: { ...CENTRO }, zoom: 13 } });
+  const tipo = tipoValido(ctx.impostazioni.carburante), elenco = () => classifica(dati, tipo, S.posizione);
+  const corpo = h('div', { class: 'pc-due carburanti' }), lista = h('section', { class: 'pc-riquadro', 'aria-label': `Prezzi ${nomeTipo(tipo)}` });
+  let viva = null;
+  const righe = () => {
+    const tutti = elenco(), voci = S.posizione ? piuVicini(tutti) : tutti;
+    lista.replaceChildren(h('h2', { class: 'pc-titolo' }, S.posizione ? 'Dal più vicino' : 'Dal più economico'), ...(voci.length ? voci.map((x) => h('div', { class: `pc-riga carb${x.id === S.scelto ? ' scelto' : ''}` },
+      h('button', { type: 'button', class: 'pc-testi', 'aria-label': `Mostra ${x.nome} sulla mappa`, onclick: () => scegli(x.id) }, h('b', {}, x.nome), h('small', {}, x.indirizzo), h('small', {}, [x.km != null && testoKm(x.km), aggiornato(x)].filter(Boolean).join(' · '))),
+      h('span', { class: 'pc-orario' }, h('b', {}, `${euro(x.prezzo)} ${unita(tipo)}`), h('small', {}, sottoIlPrezzo(x))),
+      mappa(linkPortami(x), x.nome, ''))) : [h('p', { class: 'vuoto' }, `Nessun distributore di Aprilia ha il prezzo di ${nomeTipo(tipo)} aggiornato.`)]));
+  };
+  function scegli(id) {
+    S.scelto = id;
+    const x = elenco().find((v) => v.id === id);
+    if (x?.lat != null) Object.assign(S.mappa, { centro: { lat: x.lat, lon: x.lon }, zoom: Math.max(S.mappa.zoom, 14) });
+    righe();
+    viva.mostra();
+  }
+  const vicino = () => {
+    const no = () => ctx.avviso('Non riesco a usare la posizione');
+    if (!navigator.geolocation) return no();
+    navigator.geolocation.getCurrentPosition((p) => { S.posizione = { lat: p.coords.latitude, lon: p.coords.longitude }; S.mappa = { centro: { ...S.posizione }, zoom: 14 }; ctx.ridisegna(); }, no, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  };
+  viva = mappaViva({ stato: S.mappa, segni: segniPrezzi({ elenco, stato: S, scegli }), io: vicino });
+  righe();
+  corpo.append(lista, h('aside', { class: 'carb-mappa pc-carb' }, h('div', { class: 'carb-area' }, ...viva.elementi,
+    h('div', { class: 'carb-sopra' }, h('p', { class: 'carb-legenda' }, ...['basso', 'medio', 'alto'].map((f) => h('span', {}, h('i', { class: f }), f)))))));
+  return { ...base,
+    destra: h('div', { class: 'pc-pillole', role: 'group', 'aria-label': 'Carburante' }, ...TIPI_CARBURANTE.map(([t, nome]) => pillola(nome, t === tipo, () => { S.scelto = null; ctx.cambiaImpostazioni({ carburante: t }); }, `carb-${t}`))),
+    corpo: [corpo, nota('Prezzi in vigore alle 8 di ', dataEstesa(dati.estrazione), ', comunicati dai distributori al ', fuori(dati.fonte?.link, {}, 'Ministero delle Imprese'), ' (IODL 2.0). Alla pompa fa fede il prezzo esposto. La posizione resta sul tuo computer.')] };
 }

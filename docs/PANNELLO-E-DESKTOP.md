@@ -33,6 +33,7 @@ Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il
 | **Riepilogo** | Numeri del giorno, cosa richiede attenzione, cosa scade o è in programma, stato dei servizi, "Vedi come cittadino" | Prima parte |
 | **Notizie** | Cambia categoria, mette in evidenza, nasconde, separa o unisce due notizie | Prima parte |
 | **Fonti** | Aggiunge, mette in pausa o toglie un sito; approva o scarta quelli trovati | Prima parte |
+| **Carburanti** (0.23.0) | Vede i distributori e i prezzi che mostra l'app, ne nasconde uno o corregge nome, via e posizione | Prima parte |
 | **Google** | Scrive titolo e descrizione di ogni pagina, vede l'anteprima e quali pagine sono su Google | Prima parte |
 | **Avvisi** | Scrive un avviso con fonte, inizio e scadenza automatica, usa modelli pronti (strada chiusa, scuole chiuse, allerta meteo), sceglie l'importanza | Seconda parte |
 | **Menù e aspetto** | Accende, spegne, riordina e rinomina le schede (anche Elezioni ed Eventi); messaggio di benvenuto con date; anteprima sul telefono | Seconda parte |
@@ -108,6 +109,7 @@ Stesso codice dell'app: su schermi larghi cambia la disposizione. Ogni scheda ha
 | **Rifiuti** | Zona, ritiro di oggi, prossimi giorni, calendario di quattro settimane a colori, "Cosa butto?", ecocentro ed eco sportello |
 | **Meteo** | Adesso, previsioni ora per ora per le prossime 24 ore (simbolo, gradi, descrizione, pioggia, vento: richiesta di Simone, 24/12), sette giorni, vento, umidità, raggi UV, aria, tramonto |
 | **Necrologi** | Prossimi funerali per giorno, annunci recenti, ricerca, contatto per i familiari. Fuori da Google |
+| **Carburanti** | Elenco dal più economico o dal più vicino, scelta del carburante, mappa dei prezzi accanto |
 | **Numeri utili** | 112 in alto, poi Salute, Comune, Rifiuti e Guasti |
 
 La ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno con il tasto per chiamare (`desktop/9-ricerca-aperta-chiaro.png`).

@@ -77,6 +77,54 @@ export function mappaLarga({ punti, linee, voce, classe = '' }) {
   return el;
 }
 
+/** Spostare con un dito, ingrandire con due dita o con la rotella. leggi() dà { centro, zoom }, scrivi() la cambia. */
+function gesti(area, leggi, scrivi, ingrandisci) {
+  const dita = new Map();
+  let distanza = 0;
+  const lontane = () => { const [a, b] = [...dita.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  const via = (e) => { dita.delete(e.pointerId); distanza = 0; };
+  area.addEventListener('pointerdown', (e) => { if (e.target.closest('button, a')) return; area.setPointerCapture(e.pointerId); dita.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (dita.size === 2) distanza = lontane(); });
+  area.addEventListener('pointermove', (e) => {
+    const prima = dita.get(e.pointerId);
+    if (!prima) return;
+    dita.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (dita.size === 1) {
+      const vista = leggi(), c = pixel(vista.centro, vista.zoom);
+      scrivi({ ...vista, centro: coordinate({ x: c.x - (e.clientX - prima.x), y: c.y - (e.clientY - prima.y) }, vista.zoom) });
+    } else if (dita.size === 2 && distanza) {
+      const r = lontane() / distanza;
+      if (r > 1.5 || r < 0.67) { distanza = lontane(); ingrandisci(r > 1 ? 1 : -1); }
+    }
+  });
+  area.addEventListener('pointerup', via);
+  area.addEventListener('pointercancel', via);
+  area.addEventListener('wheel', (e) => { e.preventDefault(); if (Math.abs(e.deltaY) > 20) ingrandisci(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+  // il dito sulla mappa non deve far partire il "tira per aggiornare" della pagina
+  for (const tipo of ['touchstart', 'touchmove']) area.addEventListener(tipo, (e) => e.stopPropagation(), { passive: true });
+}
+
+/**
+ * Una mappa dentro la pagina, che si sposta e si ingrandisce sul posto (Carburanti).
+ * stato = { centro, zoom } e si aggiorna mentre ci si muove; segni(dove, misura) dà gli elementi da mettere sopra,
+ * con dove(punto) = posizione in pixel. io() = la propria posizione, per il tasto ◎.
+ */
+export function mappaViva({ stato, segni, io }) {
+  const box = h('div', { class: 'mappa-foglio' }), area = h('div', { class: 'mappa-area' }, box);
+  const mostra = () => {
+    const larghezza = area.clientWidth, altezza = area.clientHeight;
+    if (!larghezza || !altezza) return;
+    disegna(box, { ...stato, larghezza, altezza, punti: [], linee: [] });
+    const c = pixel(stato.centro, stato.zoom);
+    box.append(...segni((p) => { const q = pixel(p, stato.zoom); return { x: q.x - c.x + larghezza / 2, y: q.y - c.y + altezza / 2 }; }, { larghezza, altezza }));
+  };
+  const ingrandisci = (passo) => { stato.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, stato.zoom + passo)); mostra(); };
+  gesti(area, () => stato, (v) => { Object.assign(stato, v); mostra(); }, ingrandisci);
+  new ResizeObserver(mostra).observe(area);
+  const tasto = (testo, voce, azione) => h('button', { type: 'button', class: 'mappa-tasto', 'aria-label': voce, onclick: azione }, testo);
+  const tasti = h('div', { class: 'mappa-tasti' }, tasto('+', 'Ingrandisci', () => ingrandisci(1)), tasto('−', 'Rimpicciolisci', () => ingrandisci(-1)), tasto('◎', 'La mia posizione', io));
+  return { elementi: [area, tasti, fonte()], mostra };
+}
+
 let aperta = null;
 /** Chiude la mappa grande. Dice se era aperta. */
 export function chiudiMappa() {
@@ -99,28 +147,8 @@ export function apriMappa({ punti, linee }) {
   const io = punti.find((p) => p.tipo === 'io');
   const tasto = (testo, voce, azione) => h('button', { type: 'button', class: 'mappa-tasto', 'aria-label': voce, onclick: azione }, testo);
 
-  const dita = new Map();
-  let distanza = 0;
-  const lontane = () => { const [a, b] = [...dita.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-  const via = (e) => { dita.delete(e.pointerId); distanza = 0; };
-  const area = h('div', { class: 'mappa-area',
-    onpointerdown: (e) => { if (e.target.closest('button, a')) return; area.setPointerCapture(e.pointerId); dita.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (dita.size === 2) distanza = lontane(); },
-    onpointermove: (e) => {
-      const prima = dita.get(e.pointerId);
-      if (!prima) return;
-      dita.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (dita.size === 1) {
-        const c = pixel(vista.centro, vista.zoom);
-        vista = { ...vista, centro: coordinate({ x: c.x - (e.clientX - prima.x), y: c.y - (e.clientY - prima.y) }, vista.zoom) };
-        mostra();
-      } else if (dita.size === 2 && distanza) {
-        const r = lontane() / distanza;
-        if (r > 1.5 || r < 0.67) { distanza = lontane(); ingrandisci(r > 1 ? 1 : -1); }
-      }
-    },
-    onpointerup: via, onpointercancel: via,
-    onwheel: (e) => { e.preventDefault(); if (Math.abs(e.deltaY) > 20) ingrandisci(e.deltaY < 0 ? 1 : -1); }
-  }, box);
+  const area = h('div', { class: 'mappa-area' }, box);
+  gesti(area, () => vista, (v) => { vista = v; mostra(); }, ingrandisci);
   const chiudi = h('button', { type: 'button', class: 'mappa-chiudi', onclick: chiudiMappa }, '✕ Chiudi la mappa');
   const finestra = h('div', { class: 'mappa-grande', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Mappa', onkeydown: (e) => { if (e.key === 'Escape') chiudiMappa(); } }, area, chiudi,
     h('div', { class: 'mappa-tasti' }, tasto('+', 'Ingrandisci', () => ingrandisci(1)), tasto('−', 'Rimpicciolisci', () => ingrandisci(-1)), io && tasto('◎', 'Torna alla mia posizione', () => { vista = { zoom: Math.max(vista.zoom, 16), centro: io }; mostra(); })), fonte());

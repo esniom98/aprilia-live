@@ -4,7 +4,7 @@ import { barre, linea } from './grafici.js';
 import { sposta } from './conti.js';
 
 const TIPI = { apk: 'Android, APK', iphone: 'iPhone', android: 'Android, da Chrome', computer: 'Computer' };
-const SCHEDE = { menu: 'Home', home: 'Notizie', farmacie: 'Farmacie', rifiuti: 'Rifiuti', bus: 'Trasporti', oggi: 'Meteo', necrologi: 'Necrologi', numeri: 'Numeri utili', elezioni: 'Elezioni', cerca: 'Cerca', salvate: 'Salvate' };
+const SCHEDE = { menu: 'Home', home: 'Notizie', farmacie: 'Farmacie', rifiuti: 'Rifiuti', bus: 'Trasporti', oggi: 'Meteo', necrologi: 'Necrologi', numeri: 'Numeri utili', carburanti: 'Carburanti', elezioni: 'Elezioni', cerca: 'Cerca', salvate: 'Salvate' };
 const FASCE = { mattina: 'Mattina, 6-13', pomeriggio: 'Pomeriggio, 13-19', sera: 'Sera, 19-24', notte: 'Notte, 0-6' };
 const stretto = () => (innerWidth < 700 ? 420 : 900);
 const conNomi = (voci, nomi) => voci.filter(([k]) => nomi[k]).map(([k, n]) => [nomi[k], n]);

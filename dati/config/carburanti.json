@@ -1,0 +1,14 @@
+{
+  "_aiuto": "Correzioni dei distributori, per numero del Ministero: nascosto, nome, indirizzo, lat, lon. Le scrive il pannello admin.",
+  "distributori": {
+    "46297": {
+      "indirizzo": "Pontina km 42,2, direzione Roma"
+    },
+    "5951": {
+      "indirizzo": "Via Nettunense km 26,3, Campo di Carne"
+    },
+    "11631": {
+      "indirizzo": "Via della Riserva Nuova, centro commerciale"
+    }
+  }
+}

@@ -1,6 +1,25 @@
 {
-  "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri o computer. Al massimo cinque voci per versione.",
+  "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
+    {
+      "versione": "0.23.0",
+      "data": "2026-12-28",
+      "titolo": "Arrivano i carburanti",
+      "voci": [
+        {
+          "tipo": "novita",
+          "sezione": "carburanti",
+          "titolo": "Il prezzo più basso",
+          "testo": "Benzina, gasolio, GPL e metano dei distributori di Aprilia, dal più economico."
+        },
+        {
+          "tipo": "novita",
+          "sezione": "carburanti",
+          "titolo": "La mappa dei prezzi",
+          "testo": "Guarda dove costa meno vicino a te e fatti portare lì."
+        }
+      ]
+    },
     {
       "versione": "0.22.0",
       "data": "2026-12-26",

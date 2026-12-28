@@ -6,6 +6,7 @@ import { turniAdesso, quandoTurno, orarioTurno, farmacieValide, testoOrari, test
 import { ZONE, NOMI, ECO_SPORTELLO, prossimiGiorni, oggiIso, dataEstesa } from '../app/js/rifiuti.js';
 import { meteoValido, descrizioneMeteo, nomeGiorno } from '../app/js/meteo.js';
 import { gruppiDi } from '../app/js/numeri.js';
+import { TIPI_CARBURANTE, carburantiValidi, carburantiRecenti, classifica, euro } from '../app/js/carburanti.js';
 import { pezziDi, VISTE_INFO } from '../app/js/pagine-info.js';
 import { METE } from '../app/js/bus.js';
 
@@ -13,7 +14,7 @@ export const sicuro = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': 
 const p = (...x) => `<p>${x.join('')}</p>`;
 const lista = (voci) => `<ul>${voci.map((v) => `<li>${v}</li>`).join('')}</ul>`;
 const legame = (link, testo) => `<a href="${sicuro(link)}">${sicuro(testo)}</a>`;
-const VIE = ['home', 'farmacie', 'bus', 'rifiuti', 'oggi', 'numeri'];
+const VIE = ['home', 'farmacie', 'bus', 'rifiuti', 'oggi', 'numeri', 'carburanti'];
 
 const riga = (f) => [f.indirizzo, f.telefono && `tel. ${numeroLeggibile(f.telefono)}`].filter(Boolean).map(sicuro).join(', ');
 const diTurno = (voci, frase) => voci.map((t) => `<strong>${sicuro(t.f?.nome ?? t.nome)}</strong>${t.f ? `, ${riga(t.f)}` : ''}${frase(t) ? `. ${sicuro(frase(t))}.` : ''}`);
@@ -48,6 +49,12 @@ function meteo({ meteo: m }, quando) {
 const numeri = ({ numeri: dati }) => (gruppiDi(dati).length ? p(`<strong>${sicuro(dati.emergenza.nome)}: ${sicuro(dati.emergenza.numero)}</strong>`) : '')
   + gruppiDi(dati).map((g) => `<h2>${sicuro(g.nome)}</h2>${lista(g.voci.map((v) => `<strong>${sicuro(v.nome)}</strong>${v.numero ? `: ${sicuro(v.numero)}` : ''}${v.descrizione ? `. ${sicuro(v.descrizione)}` : ''}`))}`).join('');
 
+function carburanti({ carburanti: dati }, quando) {
+  if (!carburantiValidi(dati) || !carburantiRecenti(dati, oggiIso(quando))) return p('I prezzi di benzina, gasolio, GPL e metano dei distributori di Aprilia, dal più economico.');
+  return p(`Prezzi in vigore alle 8 di ${sicuro(dataEstesa(dati.estrazione))}, fonte Ministero delle Imprese e del Made in Italy (IODL 2.0).`)
+    + TIPI_CARBURANTE.map(([tipo, nome]) => { const voci = classifica(dati, tipo); return voci.length ? `<h2>${sicuro(nome)}</h2>${lista(voci.map((x) => `<strong>${euro(x.prezzo)} €</strong> ${sicuro(x.nome)}, ${sicuro(x.indirizzo)}`))}` : ''; }).join('');
+}
+
 const trasporti = () => p('Autobus urbani AP, autobus Cotral e treni insieme, con gli orari previsti e il percorso passo per passo.')
   + `<h2>Dove puoi andare</h2>${lista(METE.map((m) => sicuro(m.nome)))}`;
 
@@ -79,7 +86,7 @@ const pezzoInfo = (x) => {
 };
 const info = (vista) => ({ notizie: n }) => pezziDi(vista, { giornali: n?.fonti }).map(pezzoInfo).join('');
 
-const TESTI = { ...Object.fromEntries(VISTE_INFO.map((v) => [v, info(v)])), menu: benvenuto, home: notizie, farmacie, rifiuti, oggi: meteo, numeri, bus: trasporti };
+const TESTI = { ...Object.fromEntries(VISTE_INFO.map((v) => [v, info(v)])), menu: benvenuto, home: notizie, farmacie, rifiuti, oggi: meteo, numeri, carburanti, bus: trasporti };
 
 // Cosa si trova in ogni categoria, per la descrizione su Google; una categoria nuova usa una frase semplice
 const DESCRIZIONI = {

@@ -16,7 +16,7 @@
 [data-fascia="home"] { --fa: #2E6FD0 !important; }
 [data-fascia="farmacie"] { --fa: #10854F !important; --fb: #0A5E3D !important; } [data-fascia="bus"] { --fa: #0B7F86 !important; --fb: #09566B !important; }
 [data-fascia="rifiuti"] { --fa: #7A4FDC !important; --fb: #4F2D9E !important; } [data-fascia="numeri"] { --fa: #C7432E !important; --fb: #94281D !important; }
-[data-fascia="necrologi"] { --fa: #5E6B8C !important; --fb: #3F4964 !important; } [data-fascia="meteo"] { --fa: #2E6FD0 !important; --fb: #1F4C94 !important; }
+[data-fascia="carburanti"] { --fa: #B45F0B !important; --fb: #7E3F07 !important; } [data-fascia="necrologi"] { --fa: #5E6B8C !important; --fb: #3F4964 !important; } [data-fascia="meteo"] { --fa: #2E6FD0 !important; --fb: #1F4C94 !important; }
 .pc-logo { display: inline-flex; align-items: center; gap: 8px; font-size: 1.6rem; font-weight: 800; letter-spacing: -.5px; text-decoration: none; }
 .pc-logo span { background: var(--lime); color: var(--su-lime); border-radius: 8px; padding: 0 8px; font-size: 1.25rem; letter-spacing: 0; }
 #pc-testa nav { flex: 1; display: flex; flex-wrap: wrap; gap: 2px clamp(12px, 1.5vw, 21px); margin-left: 10px; }
@@ -59,7 +59,7 @@ button.pc-riga:hover, .pc-voce:hover, .pc-voce:focus-visible { background: color
 .pc-corpo > .bus-notizia { width: 100%; }
 .pc-tempo { color: #C9D8FF; } .pc-tempo.sole { color: #FFD166; } [data-tema="chiaro"] :is(.pc-ore, .pc-giornata) .pc-tempo { color: #55719F; } [data-tema="chiaro"] :is(.pc-ore, .pc-giornata) .pc-tempo.sole { color: #B87500; }
 .pc-bollo { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #fff; background: #1F4C94; } .pc-bollo svg { width: 22px; height: 22px; }
-.pc-bollo.farmacie { background: #10854F; } .pc-bollo.rifiuti { background: #7A4FDC; } .pc-bollo.bus { background: #0B7F86; } .pc-bollo.necrologi { background: #5E6B8C; } .pc-bollo.numeri { background: #C7432E; } .pc-bollo.meteo { background: #2E6FD0; } .pc-bollo.lime { background: var(--lime); color: var(--su-lime); width: 54px; height: 54px; border-radius: 17px; }
+.pc-bollo.farmacie { background: #10854F; } .pc-bollo.rifiuti { background: #7A4FDC; } .pc-bollo.bus { background: #0B7F86; } .pc-bollo.necrologi { background: #5E6B8C; } .pc-bollo.numeri { background: #C7432E; } .pc-bollo.meteo { background: #2E6FD0; } .pc-bollo.carburanti { background: #B45F0B; } .pc-bollo.lime { background: var(--lime); color: var(--su-lime); width: 54px; height: 54px; border-radius: 17px; }
 
 /* --- ricerca --- */
 .pc-campo { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 8px 0 18px; border-radius: 17px; background: var(--scheda); color: var(--testo); } .pc-imbottito .pc-campo { background: var(--vuoto); }
@@ -82,7 +82,7 @@ button.pc-riga:hover, .pc-voce:hover, .pc-voce:focus-visible { background: color
 .pc-meteo-ore { list-style: none; margin: 0; padding: 4px clamp(8px, 1.6vw, 24px); display: flex; justify-content: space-between; border-inline: 1px solid rgba(255,255,255,.3); } .pc-meteo-ore li { display: flex; flex-direction: column; align-items: center; gap: 4px; } .pc-meteo-ore svg { width: 28px; height: 28px; } .pc-meteo-ore b { font-size: 1.12rem; }
 .pc-meteo-giorni { display: flex; flex-direction: column; gap: 6px; min-width: 200px; } .pc-meteo-giorni p { display: grid; grid-template-columns: 1fr 24px 76px; align-items: center; gap: 10px; margin: 0; } .pc-meteo-giorni svg { width: 21px; height: 21px; } .pc-meteo-giorni p > span { text-align: right; } .pc-meteo .pc-avanti { color: #fff; }
 @media (max-width: 1180px) { .pc-meteo-ore li:nth-child(n+5) { display: none; } } .pc-meteo-ore { gap: 12px; } @media (max-width: 1400px) { :root:is([data-testo="grande"], [data-testo="molto-grande"]) .pc-meteo-ore li:nth-child(n+4) { display: none; } }
-.pc-risposte-home { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; } .pc-risposta { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 15px 16px; border-radius: calc(var(--raggio) + 4px); background: var(--scheda); color: var(--testo); } .pc-risposta:hover { box-shadow: 0 0 0 2px var(--secondario); }
+.pc-risposte-home { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; } .pc-risposta { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 15px 16px; border-radius: calc(var(--raggio) + 4px); background: var(--scheda); color: var(--testo); } .pc-risposta:hover { box-shadow: 0 0 0 2px var(--secondario); }
 .pc-risposta-testa { display: flex; align-items: center; gap: 10px; color: var(--secondario); font-weight: 600; font-size: .97rem; line-height: 1.2; margin-bottom: 5px; } .pc-risposta strong { font-size: 1.12rem; line-height: 1.25; overflow-wrap: break-word; } .pc-risposta .pc-avanti { margin-top: auto; padding-top: 12px; white-space: normal; }
 .pc-testata-notizie { display: flex; align-items: center; gap: 18px; margin-top: 8px; } .pc-testata-notizie h2 { margin: 0; font-size: 1.5rem; font-family: var(--font-titoli); } .pc-testata-notizie .pc-pillole { flex: 1; }
 .pc-prima-pagina { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; } .pc-prima-pagina .pc-grande { height: 100%; min-height: 400px; } .pc-quattro { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -143,3 +143,14 @@ button.pc-riga:hover, .pc-voce:hover, .pc-voce:focus-visible { background: color
 .pc-telefono { display: flex; align-items: center; gap: 24px; } .pc-telefono img { border-radius: 16px; } .pc-indirizzo { font-weight: 800; font-size: 1.12rem; margin-top: 8px !important; overflow-wrap: anywhere; }
 .pc-piede { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 30px; margin-top: 16px; padding: 28px 0 34px; border-top: 1px solid var(--linea); } .pc-piede > div { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; } .pc-piede p { margin: 0; color: var(--secondario); } .pc-piede :is(a:not(.pc-logo), button) { border: 0; padding: 2px 0; background: none; color: var(--secondario); text-align: left; } .pc-piede :is(a, button):hover { color: var(--testo); text-decoration: underline; }
 [data-largo] .avviso { font-size: 1rem; position: fixed; bottom: 40px; }
+
+/* --- carburanti --- */
+.pc-due.carburanti { grid-template-columns: minmax(360px, 40%) 1fr; }
+.pc-riga.carb button.pc-testi { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; }
+.pc-riga.carb.scelto { background: color-mix(in srgb, var(--accento) 22%, transparent); }
+.pc-riga.carb .pc-orario { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+.pc-riga.carb .pc-orario b { font-size: 1.25rem; } .pc-riga.carb .pc-orario small { font-weight: 600; color: var(--secondario); }
+.carb-mappa.pc-carb { position: sticky; top: 90px; height: calc(100vh - 120px); min-height: 420px; }
+.pc-carb .carb-area { border-radius: calc(var(--raggio) + 4px); }
+@media (max-width: 1240px) { .pc-risposte-home { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1100px) { #pc-testa nav { gap: 2px 9px; margin-left: 0; font-size: .88rem; } }

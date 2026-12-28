@@ -10,6 +10,7 @@ export const SEZIONI_BARRA = [
   { id: 'bus', nome: 'Trasporti', breve: 'Trasporti', vista: 'bus' },
   { id: 'necrologi', nome: 'Necrologi', breve: 'Necrologi', vista: 'necrologi' },
   { id: 'numeri', nome: 'Numeri utili', breve: 'Numeri', vista: 'numeri' },
+  { id: 'carburanti', nome: 'Carburanti', breve: 'Benzina', vista: 'carburanti' },
   { id: 'elezioni', nome: 'Elezioni', breve: 'Elezioni', vista: 'elezioni' } // solo nei mesi prima del voto
 ];
 export const BARRA_PREDEFINITA = ['notizie', 'meteo', 'rifiuti'];
@@ -47,6 +48,7 @@ export const STRUMENTI = {
   rifiuti: [{ id: 'oggi', nome: 'Oggi' }, { id: 'calendario', nome: 'Calendario' }, { id: 'cosa', nome: 'Cosa butto?' }],
   necrologi: [{ id: 'recenti', nome: 'Recenti' }, { id: 'funerali', nome: 'Funerali' }, { id: 'cerca', nome: 'Cerca' }],
   numeri: [{ id: '112', nome: '112' }, { id: 'salute', nome: 'Salute' }, { id: 'comune', nome: 'Comune' }],
+  carburanti: [{ id: 'prezzi', nome: 'Prezzi' }, { id: 'vicino', nome: 'Vicino a me' }, { id: 'mappa', nome: 'Mappa' }],
   bus: [{ id: 'viaggio', nome: 'Viaggio' }, { id: 'fermate', nome: 'Fermate' }],
   elezioni: [{ id: 'candidati', nome: 'Candidati' }, { id: 'voto', nome: 'Notizie' }]
 };
@@ -64,6 +66,7 @@ export function tastiBarra(vista, scelte, altroAperto = false, stato = {}) {
     if (vista === 'home' && acceso !== 'cerca') acceso = stato.categoriaTop === false ? 'categorie' : 'top';
     if (vista === 'necrologi') acceso = stato.necCercaAperta ? 'cerca' : stato.strumento === 'funerali' ? 'funerali' : 'recenti';
     if (vista === 'bus') acceso = strumenti.some((t) => t.id === stato.busStrumento) ? stato.busStrumento : 'viaggio';
+    if (vista === 'carburanti') acceso = stato.carbModo === 'mappa' ? 'mappa' : stato.carbOrdine === 'vicino' ? 'vicino' : 'prezzi';
     if (vista === 'elezioni') acceso = stato.elStrumento === 'notizie' ? 'voto' : 'candidati';
     return [
       { id: 'menu', tipo: 'home', nome: 'Home', vista: 'menu', acceso: false },

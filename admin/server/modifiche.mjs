@@ -4,7 +4,7 @@ export class Errore extends Error {}
 const serve = (condizione, frase) => { if (!condizione) throw new Errore(frase); };
 
 const CATEGORIE = ['cronaca', 'politica', 'sport', 'ambiente', 'eventi', 'viabilita', 'annunci'];
-export const PAGINE_GOOGLE = ['menu', 'home', 'farmacie', 'bus', 'rifiuti', 'oggi', 'numeri'];
+export const PAGINE_GOOGLE = ['menu', 'home', 'farmacie', 'bus', 'rifiuti', 'oggi', 'numeri', 'carburanti'];
 const GIORNI_CORREZIONE = 60; // poi la notizia non c'è più nemmeno in archivio
 const idNotizia = (x) => typeof x === 'string' && /^[0-9a-f]{12}$/.test(x);
 const testo = (x, massimo, nome) => {
@@ -92,6 +92,16 @@ export const OPERAZIONI = {
     serve(typeof d === 'string' && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d), 'Sito non riconosciuto');
     return { file: 'siti-ignorati', frase: `scartato il sito ${d}`, modifica: (f) => ({ ...f, domini: [...new Set([...(f?.domini ?? []), d])] }) };
   },
+  // Correzioni di un distributore: i campi vuoti tornano al dato del Ministero. Il raccoglitore le applica al giro dopo
+  distributore({ id, nascosto, nome, indirizzo: via, posizione }) {
+    serve(typeof id === 'string' && /^\d{1,9}$/.test(id), 'Distributore non riconosciuto');
+    serve(typeof nascosto === 'boolean', 'Scelta non valida');
+    const voce = { ...(nascosto && { nascosto }), ...(nome && { nome: testo(nome, 40, 'il nome') }), ...(via && { indirizzo: testo(via, 90, 'la via') }), ...(posizione && punto(posizione)) };
+    return { file: 'distributori', frase: nascosto ? 'distributore nascosto' : 'distributore corretto', modifica: (f) => {
+      const { [id]: _, ...altri } = f?.distributori ?? {};
+      return { ...f, distributori: { ...altri, ...(Object.keys(voce).length && { [id]: voce }) } };
+    } };
+  },
   // Titolo e descrizione per Google; vuoti = si torna a quelli dell'app
   google({ pagina, titolo, descrizione }) {
     serve(PAGINE_GOOGLE.includes(pagina), 'Pagina sconosciuta');
@@ -102,6 +112,12 @@ export const OPERAZIONI = {
     } };
   }
 };
+/** "41.59460, 12.65420" come si copia da Google Maps; solo punti attorno ad Aprilia. */
+function punto(x) {
+  const [lat, lon, ...altro] = String(x).split(/[,; ]+/).filter(Boolean).map(Number);
+  serve(!altro.length && lat > 41.4 && lat < 41.75 && lon > 12.4 && lon < 12.9, 'Posizione non valida: copia da Google Maps due numeri come 41.59460, 12.65420, nella zona di Aprilia');
+  return { lat, lon };
+}
 const AIUTO_GOOGLE = 'Titoli e descrizioni per Google scritti dal pannello admin. Le pagine che non ci sono usano quelli di app/js/indirizzi.js.';
 const QUALI = { tutte: false, aprilia: true, nazionale: 'nazionale' };
 function qualiNotizie(x) { serve(typeof x === 'string' && Object.hasOwn(QUALI, x), 'Scegli quali notizie prendere'); return QUALI[x]; }

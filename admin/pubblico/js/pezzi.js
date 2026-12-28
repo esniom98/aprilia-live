@@ -3,6 +3,7 @@ import { h, icona as disegno } from './app/dom.js';
 export { h };
 
 const SEGNI = {
+  pompa: 'M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3.5 21h13M7.5 7h5v4h-5zM15 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3',
   scudo: 'M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6zM9 12l2 2 4-4', casa: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', notizie: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4',
   fonti: 'M5 19a1 1 0 1 0 0-.1M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16', cerca: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
   telefono: 'M7 2h10v20H7zM11 18.5h2', grafico: 'M4 20V10m6 10V4m6 16v-7m4 7H2', esci: 'M10 4H4v16h6M14 8l4 4-4 4M18 12H9',

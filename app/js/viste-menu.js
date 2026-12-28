@@ -16,12 +16,15 @@ import { elezioniVisibili, frasiCard } from './elezioni.js';
 import { AUTOBUS, riassuntoBus, sigla } from './viste-bus.js';
 import { tra, ora } from './bus.js';
 import { necrologiValidi, riassuntoNecrologi } from './necrologi.js';
+import { carburantiRecenti, classifica, tipoValido, nomeTipo, euro } from './carburanti.js';
+import { POMPA } from './viste-carburanti.js';
 
 const ICONE_MENU = {
   notizie: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4',
   rifiuti: BIDONE,
   necrologi: CANDELA,
   numeri: CORNETTA,
+  carburanti: POMPA,
   bus: AUTOBUS
 };
 
@@ -197,7 +200,13 @@ export function schedeMenu(ctx, quando = new Date()) {
   // Numeri utili: sempre uguali, niente dati da aspettare
   const numeri = { nome: 'Numeri utili', evidenza: '112 e altri', voce: 'Numeri utili: 112, guardia medica e altri' };
 
-  return { notizie, meteo, farmacie, rifiuti, bus, necrologi, numeri };
+  // Carburanti: il prezzo più basso di oggi per il carburante scelto; senza dati recenti solo l'invito
+  const tipo = tipoValido(ctx.impostazioni.carburante);
+  const min = carburantiRecenti(ctx.carburanti, oggi) ? classifica(ctx.carburanti, tipo)[0] : null;
+  const carburanti = { nome: 'Carburanti', evidenza: min ? `da ${euro(min.prezzo)} €` : 'Prezzi', sotto: min ? nomeTipo(tipo) : '',
+    voce: min ? `Carburanti: ${nomeTipo(tipo)} da ${euro(min.prezzo)} euro, ${min.nome}, ${min.indirizzo}` : 'Carburanti: i prezzi di Aprilia' };
+
+  return { notizie, meteo, farmacie, rifiuti, bus, necrologi, numeri, carburanti };
 }
 
 // Card speciale delle elezioni, in cima finché la sezione è accesa: la scheda entra nell'urna e le frasi si alternano.
@@ -246,5 +255,5 @@ export function vistaMenu(ctx) {
   return [h('div', { class: 'menu-schede' }, cielo, elezioni && cardElezioni(ctx), notizie,
     h('div', { class: 'menu-coppia alta' }, semplice('farmacie', 'alta', s.farmacie), semplice('bus', 'alta', s.bus)),
     rifiuti,
-    h('div', { class: 'menu-coppia' }, semplice('necrologi', 'larga', s.necrologi), semplice('numeri', 'larga', s.numeri)))];
+    h('div', { class: 'menu-coppia tre' }, semplice('necrologi', 'larga', s.necrologi), semplice('numeri', 'larga', s.numeri), semplice('carburanti', 'larga', s.carburanti)))];
 }
