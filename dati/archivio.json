@@ -23,7 +23,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito (6 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/APRILIA_SCUOLA_POLITICA_APRILIA-e1797783835792.jpeg"
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/APRILIA_SCUOLA_POLITICA_APRILIA-e1797783835792.jpeg",
+   "immagineVerificata": true
   },
   {
    "id": "0555105f07fd",
@@ -43,6 +44,23 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"incendio\" nel titolo (5 punti)",
    "immagineVerificata": true
+  },
+  {
+   "id": "f773e94814b7",
+   "titolo": "APRILIA: MAXI INCENDIO ALL’EX FREDDINDUSTRIA",
+   "sottotitolo": "APRILIA – Maxi incendio all’ex Freddindustria di Aprilia. Ancora fiamme e fumo nel cuore della città....",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-maxi-incendio-allex-freddindustria/",
+   "immagine": null,
+   "data": "2026-12-28T16:32:49.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"incendio\" nel titolo, \"incendio\" nel sottotitolo (9 punti)",
+   "immagineTentativi": 1
   },
   {
    "id": "9047f5dd1bb4",
