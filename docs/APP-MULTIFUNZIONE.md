@@ -344,6 +344,22 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 
 **Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
+### 3.6 Carburanti: proposte (28/12, da scegliere)
+
+**Dati:** file aperti del Ministero delle Imprese (MIMIT, licenza IODL 2.0): prezzi e anagrafica dei distributori, separatore `|`, prezzi delle 8 del giorno prima. Il 27/12 ad Aprilia: 42 distributori, 34 con un prezzo. Vanno scartati i prezzi oltre 8 giorni e quelli impossibili, e controllate le posizioni. Piano completo (carburanti, poi cinema): documento "Piano: carburanti e cinema in Aprilia Live" nel progetto. Nessun cambio all'app.
+
+Schermate con dati veri in `app-prove/carburanti/` (`confronto-card.png`, `confronto-pagina.png`).
+
+**Card nel menù** (colore arancione):
+
+| | Dove | Pro | Contro |
+|---|---|---|---|
+| A | Striscia intera sopra Rifiuti | Prezzo e distributore ben leggibili | Il menù si allunga: con la zona rifiuti scelta bisogna scorrere |
+| B | Metà riga accanto a Rifiuti | Card grande | Con la zona scelta il testo dei rifiuti si taglia e il menù scorre |
+| **C (consigliata)** | Terza card in basso con Necrologi e Numeri utili | Il menù resta alto uguale e nulla si sposta | Card piccola: solo il prezzo più basso |
+
+**Pagina:** 1 Classifica (consigliata: riquadro del più economico e poi l'elenco), 2 Mappa con i prezzi, 3 Tabella con benzina, gasolio e GPL insieme. In basso in tutte: Home, Prezzi, Vicino a me, Mappa, Sezioni. La mappa della 2 si può aggiungere alla 1 con il tasto "Mappa".
+
 ## 4. Altre funzioni utili, in ordine
 
 Utilità per i cittadini e fatica per farle (dati da verificare prima di ogni sezione).
