@@ -1,14 +1,13 @@
-// L'app Android di Aprilia Live: apre https://aprilialive.it a tutto schermo ("Trusted Web Activity").
+// L'app Android di Aprilia Live: mostra https://aprilialive.it in una finestra sua (WebView), senza passare da Chrome. Nessuna libreria esterna.
 plugins {
     id 'com.android.application' version '8.13.0'
 }
 
-// Icona e schermata di avvio sono quelle di app/icone: se cambia l'icona, cambia anche qui al prossimo file.
+// L'icona è quella di app/icone: se cambia l'icona, cambia anche qui al prossimo file.
 def immagini = layout.buildDirectory.dir('immagini')
 def copiaIcone = tasks.register('copiaIcone', Copy) {
     from('../../app/icone') {
-        include 'icona-512.png', 'icona-maskable-512.png'
-        rename 'icona-512.png', 'avvio.png'
+        include 'icona-maskable-512.png'
         rename 'icona-maskable-512.png', 'icona_piena.png'
     }
     into immagini.map { it.dir('drawable-nodpi') }
@@ -41,8 +40,3 @@ android {
 }
 
 preBuild.dependsOn copiaIcone
-
-dependencies {
-    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
-    implementation 'com.google.androidbrowserhelper:locationdelegation:1.1.2'
-}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tutto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sfondo">
+
+    <WebView
+        android:id="@+id/pagina"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Solo la prima volta senza internet: poi il sito si apre anche da solo -->
+    <LinearLayout
+        android:id="@+id/senza_rete"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/sfondo"
+        android:clickable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/senza_rete"
+            android:textColor="@color/scritte"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/riprova"
+            style="@style/Tasto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/riprova" />
+    </LinearLayout>
+</FrameLayout>

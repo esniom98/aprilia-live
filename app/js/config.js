@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.29.0';
+export const VERSIONE_APP = '0.29.1';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -84,8 +84,9 @@ export const URL_VERSIONE = [
 ];
 
 // L'app Android da scaricare (app/scarica/aprilia-live.apk): il suo numero, uguale a versioneCodice in android/gradle.properties.
-// Chi ha un APK con un numero più basso vede l'invito a prendere quello nuovo: è così che gli arriva l'icona nuova.
-export const APK_NUMERO = 2;
+// Chi ha un APK con un numero più basso vede l'invito a prendere quello nuovo, con queste parole.
+export const APK_NUMERO = 3;
+export const APK_NOVITA = { titolo: 'C\'è la nuova app', testo: 'Si apre da sola, senza passare da Chrome, e gli articoli hanno un tasto per chiuderli.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate vanno scelte di nuovo, solo per questa volta.' };
 export const APK_FILE = 'scarica/aprilia-live.apk';
 
 // Storia delle versioni ("Novità dell'app" nelle Impostazioni): la versione in uso è sempre la prima dell'elenco.

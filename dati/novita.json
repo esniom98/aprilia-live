@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.29.1",
+      "data": "2026-12-28",
+      "titolo": "App Android senza Chrome",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "computer", "titolo": "Si apre da sola", "testo": "L'app Android non passa più da Chrome e gli articoli si chiudono con la X." }
+      ]
+    },
+    {
       "versione": "0.29.0",
       "data": "2026-12-28",
       "titolo": "Installare l'app è più facile",

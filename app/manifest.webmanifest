@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Aprilia Live News",
+  "name": "Aprilia Live",
   "short_name": "Aprilia Live",
-  "description": "Le notizie di Aprilia (LT) da tutti i siti locali, in un solo posto.",
+  "description": "Tutto sulla città di Aprilia (LT): notizie, farmacia di turno, autobus e treni, raccolta differenziata, meteo, necrologi e numeri utili.",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
