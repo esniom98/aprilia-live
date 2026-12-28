@@ -20,7 +20,7 @@
 | Pannello | Non esiste. Il raccoglitore però legge già `dati/config/correzioni.json`: categoria, notizia nascosta, in evidenza, ultim'ora manuale |
 | Hosting | GitHub Pages, gratuito, senza dominio proprio |
 | Raccoglitore | GitHub Actions, acceso quasi tutto il giorno (aspetta 13 minuti tra un giro e l'altro) |
-| APK | Costruito il 28/12, con la pagina `/scarica` (0.29.0) |
+| APK | Online dal 28/12, con la pagina `/scarica` (0.29.0) |
 
 **Un rischio da togliere.** Le [regole di GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) dicono che un uso eccessivo delle macchine gratuite può portare a limitazioni. Il nostro raccoglitore ne tiene accesa una quasi sempre, per lo più ferma ad aspettare. Con questo piano si accende solo per il tempo del giro.
 
@@ -306,7 +306,7 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
 | 5 | ✅ (24/12, 0.21.1) Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
 | 6 (online dal 24/12: 3.2) | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
-| 7 (costruita il 28/12, da approvare) | APK e pagina `/scarica`: [APP-ANDROID.md](APP-ANDROID.md) | Claude |
+| 7 (✅ online dal 28/12) | APK e pagina `/scarica`: [APP-ANDROID.md](APP-ANDROID.md) | Claude |
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
 | 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |
 | 10 | Decidere sulla verifica sviluppatore Google, poi uscita pubblica | Simone |
