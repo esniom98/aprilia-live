@@ -335,6 +335,8 @@ Il 1° di ogni mese (`.github/workflows/scopri-siti.yml`, `raccoglitore/src/scop
 
 **Unita la 0.24.0 (28/12, Simone: "Ok unisci la 144").** Le seconde bozze di calendario, mappa e scheda piacciono a Simone. Il menù in basso "trae in inganno" (i tasti Di turno, Aperte ora, Vicino a me sembrano pagine ma scorrono soltanto): due proposte in `app-prove/farmacie/menu-28-12/`, in scelta. **A:** in basso le tre pagine vere Elenco, Calendario, Mappa. **B:** in basso sempre le stesse sezioni (Home, Notizie, Farmacie, Rifiuti, Sezioni) e le tre pagine in alto.
 
+**Scelta del menù (28/12): B.** In basso sempre le stesse sezioni, in alto nella pagina Farmacie Elenco · Calendario · Mappa (da costruire con calendario, mappa e scheda). Idee proposte in più, in attesa della scelta di Simone: tasto "Mi serve adesso", ricerca per servizio, turno su WhatsApp, dati confermati dalle farmacie, calendario 2027.
+
 **Prossimi passi.** (1) Allerte automatiche: trovare il file dei bollettini, capire la zona di Aprilia e mostrare la striscia gialla/arancione/rossa solo con allerta vera, con link al bollettino e ora di pubblicazione (proposta A2). (2) Numeri utili. (3) Farmacie: elenco con tasto chiama e richiesta a Federfarma Latina per il turno automatico.
 
 ### 5.5 Ranking della homepage (stile Google News)
