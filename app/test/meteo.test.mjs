@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, frasePerLettore, MINUTI_METEO_VECCHIO } from '../js/meteo.js';
+import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, frasePerLettore, MINUTI_METEO_VECCHIO, momentiDelleOre, riassuntoOre, ventoAParole } from '../js/meteo.js';
 
 const meteo = JSON.parse(readFileSync(new URL('../../dati/meteo.json', import.meta.url), 'utf8')); // il file vero scritto dal raccoglitore
 const ORA = Date.parse(meteo.aggiornato);
@@ -70,4 +70,32 @@ test('modelli usati: solo quelli noti, nel loro ordine', () => {
   assert.deepEqual(modelliUsati({ modelli: ['icon_eu', 'sconosciuto', 'italia_meteo_arpae_icon_2i'] }), ['ICON-2I (ItaliaMeteo-Arpae)', 'ICON-EU (DWD)']);
   assert.deepEqual(modelliUsati({}), []);
   assert.deepEqual(modelliUsati(null), []);
+});
+
+// ore di fila a partire da `inizio` del 28/12, per le prove dei momenti
+const oreDa = (inizio, quante, cambia = () => ({})) => Array.from({ length: quante }, (_, i) => {
+  const h = inizio + i;
+  return { ora: `2026-12-${28 + Math.floor(h / 24)}T${String(h % 24).padStart(2, '0')}:00`, temp: 10, codice: 1, giorno: true, pioggia: 0, vento: 5, ...cambia(h % 24, i) };
+});
+
+test('le ore si dividono in quattro momenti con un nome chiaro', () => {
+  const m = momentiDelleOre(oreDa(12, 24), '2026-12-28');
+  assert.deepEqual(m.map((x) => x.nome), ['Oggi pomeriggio', 'Stasera', 'Stanotte', 'Domani mattina']);
+  assert.deepEqual(m.map((x) => [x.dalle, x.alle]), [[12, 18], [18, 24], [0, 6], [6, 12]]);
+  assert.deepEqual(momentiDelleOre(oreDa(17, 24), '2026-12-28').map((x) => x.ore.length), [1, 6, 6, 6]);
+  assert.deepEqual(momentiDelleOre(oreDa(2, 24), '2026-12-28').map((x) => x.nome), ['Stanotte', 'Stamattina', 'Oggi pomeriggio', 'Stasera']);
+  assert.equal(new Set(m.map((x) => x.chiave)).size, 4); // la scelta resta sul momento giusto anche quando cambiano le ore
+});
+
+test('nel momento piovoso si vede la pioggia', () => {
+  const [x] = momentiDelleOre(oreDa(12, 6, (h) => (h === 15 ? { codice: 63, pioggia: 70, temp: 13, vento: 25 } : {})), '2026-12-28');
+  assert.deepEqual([x.codice, x.pioggia, x.min, x.max, ventoAParole(x.vento)], [63, 70, 10, 13, 'moderato']);
+});
+
+test('la frase dice quando piove, con l\'italiano giusto', () => {
+  const piove = (...quali) => (h, i) => (quali.includes(i) ? { pioggia: 60 } : {});
+  assert.equal(riassuntoOre(oreDa(12, 24), '2026-12-28').pioggia, 'Niente pioggia in vista fino alle 12 di domani.');
+  assert.equal(riassuntoOre(oreDa(12, 24, piove(3, 4)), '2026-12-28').pioggia, 'Pioggia probabile dalle 15 alle 17.');
+  assert.equal(riassuntoOre(oreDa(12, 24, piove(12, 13, 22, 23)), '2026-12-28').pioggia, 'Pioggia probabile da mezzanotte di domani alle 2 e dalle 10 di domani in poi.');
+  assert.equal(riassuntoOre(oreDa(12, 24, piove(13)), '2026-12-28').pioggia, "Pioggia probabile dall'una di domani alle 2.");
 });

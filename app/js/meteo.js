@@ -106,3 +106,64 @@ export function modelliUsati(meteo) {
   const usati = Array.isArray(meteo?.modelli) ? meteo.modelli : [];
   return Object.keys(NOMI_MODELLI).filter((k) => usati.includes(k)).map((k) => NOMI_MODELLI[k]);
 }
+
+// ---------- Ore raccontate a momenti (pagina Meteo su computer) ----------
+
+const oraNum = (o) => Number(o.ora.slice(11, 13));
+const giornoDi = (o) => o.ora.slice(0, 10);
+export const PIOGGIA_PROBABILE = 30;
+
+/** Il vento a parole. */
+export const ventoAParole = (kmh) => (kmh < 20 ? 'debole' : kmh < 39 ? 'moderato' : 'forte');
+
+function nomeMomento(o, oggi) {
+  const parte = Math.floor(oraNum(o) / 6), giorno = nomeGiorno(giornoDi(o), oggi);
+  if (giorno === 'Oggi') return ['Stanotte', 'Stamattina', 'Oggi pomeriggio', 'Stasera'][parte];
+  if (parte === 0) return giorno === 'Domani' ? 'Stanotte' : `Notte di ${giorno.toLowerCase()}`;
+  return `${giorno} ${['', 'mattina', 'pomeriggio', 'sera'][parte]}`;
+}
+
+/** Il tempo che rappresenta un gruppo di ore: se la pioggia è probabile il più brutto, altrimenti il più frequente. */
+function tempoDelGruppo(ore, pioggia) {
+  const bagnate = ore.filter((o) => o.codice >= 51);
+  if (pioggia >= PIOGGIA_PROBABILE && bagnate.length) return bagnate.reduce((a, o) => (o.codice > a.codice ? o : a)).codice;
+  const volte = (c) => ore.filter((o) => o.codice === c).length;
+  return ore.reduce((a, o) => (volte(o.codice) > volte(a) ? o.codice : a), ore[0].codice);
+}
+
+/** Le ore (in ordine) divise nei primi quattro momenti: notte 0-6, mattina 6-12, pomeriggio 12-18, sera 18-24. */
+export function momentiDelleOre(ore, oggi) {
+  const gruppi = [];
+  for (const o of ore) {
+    const chiave = `${giornoDi(o)}-${Math.floor(oraNum(o) / 6)}`;
+    if (gruppi.at(-1)?.chiave !== chiave) gruppi.push({ chiave, ore: [] });
+    gruppi.at(-1).ore.push(o);
+  }
+  return gruppi.slice(0, 4).map(({ chiave, ore: sue }) => {
+    const massimo = (campo) => { const v = sue.map((o) => o[campo]).filter((x) => x != null); return v.length ? Math.max(...v) : null; };
+    const gradi = sue.map((o) => o.temp), pioggia = massimo('pioggia'), parte = Math.floor(oraNum(sue[0]) / 6);
+    return { chiave, ore: sue, nome: nomeMomento(sue[0], oggi), dalle: oraNum(sue[0]), alle: oraNum(sue.at(-1)) + 1,
+      min: Math.min(...gradi), max: Math.max(...gradi), pioggia, vento: massimo('vento'), codice: tempoDelGruppo(sue, pioggia), giorno: parte === 1 || parte === 2 };
+  });
+}
+
+const dalleOre = (h) => (h === 0 ? 'da mezzanotte' : h === 1 ? "dall'una" : `dalle ${h}`);
+const alleOre = (h) => (h === 0 ? 'a mezzanotte' : h === 1 ? "all'una" : `alle ${h}`);
+
+/** La frase in cima alle ore: quando piove, quando fa più caldo e più freddo. */
+export function riassuntoOre(ore, oggi) {
+  const diGiorno = (o) => (giornoDi(o) === oggi ? '' : ` di ${nomeGiorno(giornoDi(o), oggi).toLowerCase()}`);
+  const piogge = [];
+  ore.forEach((o, i) => {
+    if (!(o.pioggia >= PIOGGIA_PROBABILE)) return;
+    if (piogge.at(-1)?.b === i - 1) piogge.at(-1).b = i; else piogge.push({ a: i, b: i });
+  });
+  const ultima = ore.at(-1), fine = (oraNum(ultima) + 1) % 24;
+  const tratto = ({ a, b }) => (b === ore.length - 1 ? `${dalleOre(oraNum(ore[a]))}${diGiorno(ore[a])} in poi`
+    : `${dalleOre(oraNum(ore[a]))}${diGiorno(ore[a])} ${alleOre((oraNum(ore[b]) + 1) % 24)}`);
+  const pioggia = piogge.length ? `Pioggia probabile ${piogge.slice(0, 2).map(tratto).join(' e ')}${piogge.length > 2 ? ', e altre volte' : ''}.`
+    : `Niente pioggia in vista fino ${alleOre(fine)}${diGiorno(ultima)}.`;
+  const caldo = ore.reduce((a, o) => (o.temp > a.temp ? o : a)), freddo = ore.reduce((a, o) => (o.temp < a.temp ? o : a));
+  const quando = (o) => `${giornoDi(o) === oggi ? '' : `${nomeGiorno(giornoDi(o), oggi).toLowerCase()} `}${alleOre(oraNum(o))}`;
+  return { pioggia, gradi: `Il momento più caldo è ${quando(caldo)} (${caldo.temp}°), il più freddo ${quando(freddo)} (${freddo.temp}°).` };
+}

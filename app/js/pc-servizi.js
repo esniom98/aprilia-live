@@ -3,7 +3,7 @@ import { h, icona } from './dom.js';
 import { turniAdesso, quandoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, conOrariDiOggi } from './farmacie.js';
 import { ZONE, TIPI, NOMI, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, piuGiorni, prossimiGiorni, tipoDelGiorno, tipoUsuale, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno as giornoSettimana, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi, cercaOggetto, cosaButtoValido, doveVa } from './rifiuti.js';
 import { tessera } from './viste-rifiuti.js';
-import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati } from './meteo.js';
+import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati, momentiDelleOre, riassuntoOre, ventoAParole, PIOGGIA_PROBABILE } from './meteo.js';
 import { apriDettaglioGiorno, LINK_ALLERTE } from './viste.js';
 import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, rigaFunerale, rigaMorte, PAGINA_ANNUNCI, PAGINA_CAROSI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { CANDELA, TITOLO_RECENTI } from './viste-necrologi.js';
@@ -82,6 +82,27 @@ export function oreDaMostrare(m, quando = new Date()) {
   return (m.oraPerOra?.length ? m.oraPerOra : m.ore).filter((o) => o.ora >= ora).slice(0, 24);
 }
 
+const scrittaPioggia = (p) => (p < 10 ? 'Niente pioggia' : `Pioggia ${p}%`);
+const classePioggia = (p, base) => `${base}${p >= PIOGGIA_PROBABILE ? ' piove' : ''}`;
+
+/** Quattro momenti della giornata; sotto, le ore di quello scelto. La scelta resta anche quando la pagina si ridisegna. */
+function prossimeOre(ctx, ore, oggi) {
+  const momenti = momentiDelleOre(ore, oggi), frase = riassuntoOre(momenti.flatMap((x) => x.ore), oggi);
+  const dettaglio = h('div', { class: 'pc-dettaglio-ore' });
+  const scelto = momenti.find((x) => x.chiave === ctx.pcMomento) ?? momenti[0]; // il momento già passato lascia il posto al primo
+  const mostra = (x) => dettaglio.replaceChildren(h('h3', {}, `${x.nome}, ora per ora`), h('ul', {}, ...x.ore.map((o) =>
+    h('li', {}, h('b', {}, `Ore ${Number(o.ora.slice(11, 13))}`), tempo(o.codice, o.giorno), h('strong', {}, `${o.temp}°`), o.pioggia != null && h('span', { class: classePioggia(o.pioggia, '') }, scrittaPioggia(o.pioggia).toLowerCase())))));
+  const tasti = momenti.map((x) => h('button', { type: 'button', class: 'pc-momento', 'aria-pressed': String(x === scelto), 'data-fuoco': `momento-${x.chiave}`,
+    onclick: () => { ctx.pcMomento = x.chiave; tasti.forEach((t, i) => t.setAttribute('aria-pressed', String(momenti[i] === x))); mostra(x); } },
+    h('span', { class: 'pc-momento-nome' }, h('b', {}, x.nome), h('small', {}, `${x.dalle}-${x.alle}`)),
+    h('span', { class: 'pc-momento-gradi' }, tempo(x.codice, x.giorno), h('strong', {}, x.min === x.max ? `${x.max}°` : `${x.min}-${x.max}°`)),
+    h('b', {}, descrizioneMeteo(x.codice, x.giorno).testo),
+    x.pioggia != null && h('span', { class: classePioggia(x.pioggia, 'pc-momento-dato') }, segno('goccia'), scrittaPioggia(x.pioggia)),
+    x.vento != null && h('span', { class: 'pc-momento-dato' }, segno('vento'), `Vento ${ventoAParole(x.vento)}`)));
+  mostra(scelto);
+  return riquadro('Le prossime ore', { class: 'pc-imbottito pc-ore' }, h('p', { class: 'pc-frase' }, h('b', {}, frase.pioggia), ` ${frase.gradi}`), h('div', { class: 'pc-momenti' }, ...tasti), dettaglio);
+}
+
 export function meteo(ctx) {
   const m = ctx.meteo, quando = new Date(), base = { titolo: 'Meteo ad Aprilia', sotto: dataEOra(quando), id: 'meteo' };
   const allerte = riquadro('Allerte meteo', { class: 'pc-imbottito' }, h('p', { class: 'pc-sotto' }, 'Non sono automatiche: con il maltempo controlla i siti della Protezione civile.'), h('div', { class: 'pc-tasti' }, ...LINK_ALLERTE.map(([, nome, link]) => fuori(link, { class: 'pc-tasto' }, `${nome} ↗`))));
@@ -89,12 +110,7 @@ export function meteo(ctx) {
   const oggi = dataLocale(m), g = m.giorni.find((x) => x.data === oggi), a = m.adesso, uv = livelloUv(g?.uv), aria = livelloAria(m.aria?.aqi), vento = direzioneVento(a.direzione);
   const senzaZero = (t) => String(t).replace(/^0/, '');
   const pioggia = g?.pioggia == null ? null : g.pioggia >= 30 ? `Pioggia al ${g.pioggia}%` : 'Pioggia poco probabile';
-  const ore = oreDaMostrare(m, quando), unaPerUna = ore.length > 12;
-  const carta = (o, i) => {
-    const d = descrizioneMeteo(o.codice, o.giorno), cambia = i > 0 && o.ora.slice(0, 10) !== ore[i - 1].ora.slice(0, 10);
-    return h('li', { class: cambia ? 'domani' : null }, h('b', {}, senzaZero(oraDi(o.ora)), cambia && h('em', {}, ` ${nomeGiorno(o.ora.slice(0, 10), oggi)}`)), tempo(o.codice, o.giorno), h('strong', {}, `${o.temp}°`), h('span', { class: 'pc-ora-testo' }, d.testo),
-      o.pioggia != null && h('span', { title: 'Probabilità di pioggia' }, segno('goccia'), `${o.pioggia}%`), o.vento != null && h('span', { title: 'Vento' }, segno('vento'), `${o.vento} km/h`));
-  };
+  const ore = oreDaMostrare(m, quando);
   const min = Math.min(...m.giorni.map((x) => x.min)), max = Math.max(...m.giorni.map((x) => x.max)), scala = Math.max(1, max - min);
   const modelli = modelliUsati(m);
   return { ...base, corpo: [
@@ -102,7 +118,7 @@ export function meteo(ctx) {
       h('section', { class: 'pc-meteo adesso', 'aria-label': 'Adesso' }, h('div', { class: 'pc-meteo-ora' }, tempo(a.codice, a.giorno), h('strong', {}, `${a.temp}°`), h('div', {}, h('b', {}, descrizioneMeteo(a.codice, a.giorno).testo), a.percepita != null && h('span', {}, `Se ne sentono ${a.percepita}°`), g && h('span', {}, `Massima ${g.max}°, minima ${g.min}°`), pioggia && h('em', {}, pioggia)))),
       h('div', { class: 'pc-dati' }, g?.pioggia != null && riquadroMeteo('Pioggia', 'goccia', `${g.pioggia}%`, g.mm >= 1 ? `${Math.round(g.mm)} mm oggi` : 'per tutto il giorno'), a.vento != null && riquadroMeteo('Vento', 'vento', `${a.vento} km/h`, [vento && `da ${vento.nome}`, a.raffiche >= 20 && `raffiche a ${a.raffiche}`].filter(Boolean).join(', ')), a.umidita != null && riquadroMeteo('Umidità', 'goccia', `${a.umidita}%`),
         uv && riquadroMeteo('Raggi UV', 'sole', String(g.uv).replace('.', ','), `${uv.testo.toLowerCase()}, massimo di oggi`), aria && riquadroMeteo('Aria', 'foglia', aria.testo, `indice ${m.aria.aqi}`), g?.tramonto && riquadroMeteo('Tramonto', 'luna', senzaZero(g.tramonto), g.alba && `alba alle ${senzaZero(g.alba)}`))),
-    ore.length > 0 && riquadro('Le prossime ore', { class: 'pc-imbottito', aLato: h('small', {}, segno('goccia'), 'probabilità di pioggia') }, h('ul', { class: `pc-ore${unaPerUna ? '' : ' poche'}` }, ...ore.map(carta))),
+    ore.length > 0 && prossimeOre(ctx, ore, oggiIso(quando)),
     riquadro(`I prossimi ${m.giorni.length} giorni`, {}, ...m.giorni.map((x) => h('button', { type: 'button', class: 'pc-riga pc-giornata', title: 'Vedi i dettagli', onclick: () => apriDettaglioGiorno(x, oggi, ctx) },
       h('b', {}, nomeGiorno(x.data, oggi)), h('span', { class: 'pc-sotto' }, giornoEMese(x.data)), tempo(x.codice), h('span', { class: 'pc-testi' }, descrizioneMeteo(x.codice).testo), h('span', { class: 'pc-min' }, `${x.min}°`),
       h('span', { class: 'pc-barretta', 'aria-hidden': 'true' }, h('i', { style: `left:${((x.min - min) / scala) * 100}%;right:${((max - x.max) / scala) * 100}%` })), h('b', { class: 'pc-max' }, `${x.max}°`), h('span', { class: 'pc-goccia' }, segno('goccia'), x.pioggia != null ? `${x.pioggia}%` : '')))),
