@@ -1,7 +1,8 @@
 // Schermata "Rifiuti": scelta della zona (la prima volta) e poi oggi, domani e i prossimi giorni. Si apre dalla scheda Rifiuti del menù.
 import { h, icona, collegamento } from './dom.js';
 import { indirizzo } from './indirizzi.js';
-import { TIPI, NOMI, ZONE, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, prossimiGiorni, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno, nomeGiornoBreve, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi } from './rifiuti.js';
+import { TIPI, NOMI, ZONE, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, prossimiGiorni, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno, nomeGiornoBreve, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi, ESEMPI } from './rifiuti.js';
+import { cosaButto } from './viste-rifiuti-butto.js';
 
 // Un simbolo per rifiuto, scelto per riconoscerlo a colpo d'occhio (e il nome è sempre scritto accanto: il colore da solo non basta).
 export const GLIFI = {
@@ -55,8 +56,26 @@ function grande(tipo, etichetta, data) {
     h('div', { 'aria-hidden': 'true' }, h('span', { class: 'rif-etichetta' }, `${etichetta}, ${nomeGiorno(data)} ${numeroGiorno(data)}`), h('strong', {}, niente ? `${etichetta === 'OGGI' ? 'Oggi' : 'Domani'} non c'è raccolta` : NOMI[tipo]), niente && h('span', { class: 'rif-niente-sotto' }, 'Non esporre nulla')));
 }
 
+// Domani in grande, con qualche esempio di cosa ci va: è quello che si mette fuori.
+function domaniGrande(ctx, tipo, data) {
+  if (tipo === '-') return grande(tipo, 'DOMANI', data);
+  return h('section', { class: `rif-domani rif-${tipo}`, 'aria-label': `Domani, ${dataEstesa(data)}: ${NOMI[tipo]}` },
+    h('div', { class: 'rif-domani-testa' }, tessera(tipo, 'tess-domani'),
+      h('div', {}, h('span', { class: 'rif-etichetta' }, `DOMANI, ${nomeGiorno(data)} ${numeroGiorno(data)}`), h('strong', {}, NOMI[tipo]))),
+    h('div', { class: 'rif-esempi' }, ...ESEMPI[tipo].map((e) => h('span', {}, e)),
+      h('button', { type: 'button', onclick: () => { Object.assign(ctx, { rifScheda: 'butto', rifTipo: tipo, rifCerca: '' }); ctx.ridisegna(); ctx.inCima(); } }, 'Vedi tutto ›')));
+}
+
+const linguette = (ctx) => h('div', { class: 'segmenti larghi rif-linguette', role: 'group', 'aria-label': 'Che cosa vedere' },
+  ...[['calendario', 'Calendario'], ['butto', 'Cosa butto?']].map(([id, nome]) => h('button', { type: 'button', 'data-fuoco': `rif-${id}`, 'aria-pressed': String((ctx.rifScheda ?? 'calendario') === id),
+    onclick: () => { Object.assign(ctx, { rifScheda: id, rifCerca: '', rifTipo: null }); ctx.ridisegna(); ctx.inCima(); } }, nome)));
+
 export function vistaRifiuti(ctx) {
   testaRifiuti(ctx);
+  return [linguette(ctx), ...(ctx.rifScheda === 'butto' ? cosaButto(ctx) : calendarioZona(ctx))];
+}
+
+function calendarioZona(ctx) {
   const zona = ctx.impostazioni.zonaRifiuti;
   if (!zona || ctx.scegliZonaRifiuti) return sceltaZona(ctx, !!zona);
   const dati = ctx.rifiuti;
@@ -89,8 +108,8 @@ export function vistaRifiuti(ctx) {
     h('div', { class: 'rif-zonabar' },
       h('span', { class: 'rif-chip' }, `Zona ${zona}`, h('small', {}, luoghiBrevi(zona))),
       h('button', { type: 'button', class: 'rif-cambia', onclick: () => { ctx.scegliZonaRifiuti = true; ctx.ridisegna(); }, 'aria-label': `Cambia zona: ora è la zona ${zona}` }, 'Cambia')),
+    domani && domaniGrande(ctx, domani.tipo, domani.data),
     grande(giorni[0].tipo, 'OGGI', giorni[0].data),
-    domani && grande(domani.tipo, 'DOMANI', domani.data),
     h('h2', { class: 'rif-sezione' }, filtro ? `${NOMI[filtro]}: prossime date` : 'I prossimi giorni'),
     h('div', { class: 'rif-filtri', role: 'group', 'aria-label': 'Mostra un solo rifiuto' }, chip(null), ...TIPI.map(chip)),
     h('ul', { class: 'rif-giorni scheda-oggi' }, ...(filtro ? dateDelTipo(dati, zona, oggi, filtro).map(rigaData) : giorni.map(riga))),

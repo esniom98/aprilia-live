@@ -1011,3 +1011,27 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   #pc-stampa table { width: 100%; border-collapse: collapse; }
   #pc-stampa th, #pc-stampa td { border: 1px solid #999; padding: 1.5pt 5pt; text-align: left; line-height: 1.25; }
 }
+
+/* ===== Rifiuti 0.27.0: linguette, "Domani" in grande, Cosa butto? ===== */
+.rif-linguette { flex: none; background: var(--scheda); }
+.rif-linguette button { color: var(--testo); min-height: max(38px, var(--tocco)); }
+.rif-linguette button[aria-pressed="true"] { color: var(--su-accento); }
+.rif-domani { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--raggio); background: var(--t); color: var(--su-t); }
+.rif-domani-testa { display: flex; align-items: center; gap: 14px; } .rif-domani-testa > div { display: flex; flex-direction: column; min-width: 0; }
+.rif-domani strong { font-size: calc(25px * var(--scala-testo)); line-height: 1.15; }
+.rif-domani .rif-etichetta { color: inherit; text-transform: uppercase; }
+.rif-domani .rif-tessera.tess-domani { width: 60px; height: 60px; border-radius: 17px; background: var(--su-t); color: var(--t); }
+.rif-domani .tess-domani svg { width: 34px; height: 34px; }
+.rif-esempi { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rif-esempi > * { padding: 6px 11px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--su-t) 16%, transparent); color: inherit; font: inherit; font-size: calc(13px * var(--scala-testo)); font-weight: 700; }
+.rif-esempi button { background: var(--su-t); color: var(--t); min-height: var(--tocco); }
+.butto-cerca { flex: none; }
+.butto-esito { flex: none; display: flex; flex-direction: column; gap: 10px; }
+.butto-lista { list-style: none; margin: 0; padding: 4px 12px; }
+.butto-riga { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--linea); } .butto-riga:first-child { border-top: 0; }
+.butto-testi { display: flex; flex-direction: column; min-width: 0; } .butto-testi small { color: var(--secondario); }
+.butto-spesso { display: flex; flex-wrap: wrap; gap: 8px; }
+.butto-chip { min-height: max(40px, var(--tocco)); padding: 0 15px; border: 0; border-radius: 999px; background: var(--scheda); color: var(--testo); font: inherit; font-weight: 700; }
+.butto-eco { flex: none; gap: 4px; padding: 12px; }
+.butto-eco .scheda-tasti { margin: 8px 0 0; }
+.butto-stato { font-weight: 800; } .butto-stato.si { color: #2FBF71; } :root[data-tema="chiaro"] .butto-stato.si { color: #146C3D; } .butto-stato.no { color: var(--secondario); }

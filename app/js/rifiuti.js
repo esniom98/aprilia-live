@@ -145,3 +145,23 @@ export function cercaOggetto(dati, testo, quanti = 8) {
   }
   return trovati.sort((a, b) => a[0] - b[0]).slice(0, quanti).map(([, v]) => v);
 }
+
+/** Dove va un oggetto, in una frase: "Organico, prossimo ritiro sabato 26 dicembre", "Ecocentro, via Portogallo". */
+export function doveVa(oggetto, rifiuti, zona, oggi = oggiIso()) {
+  return oggetto.dove.map((d) => {
+    if (!TIPI.includes(d)) return d;
+    const prossima = zona && rifiutiValidi(rifiuti) ? dateDelTipo(rifiuti, zona, oggi, d, 1)[0] : null;
+    return `${NOMI[d]}${prossima ? `, ${prossima.giorni === 0 ? 'si ritira oggi' : prossima.giorni === 1 ? 'si ritira domani' : `prossimo ritiro ${dataEstesa(prossima.data)}`}` : ''}`;
+  }).join(' oppure ');
+}
+
+// Pochi oggetti tipici di ogni rifiuto, mostrati sotto "Domani". I nomi per esteso stanno in dati/cosa-butto.json.
+export const ESEMPI = {
+  O: ['Avanzi di cibo', 'Frutta e verdura', 'Fondi di caffè', 'Tovaglioli usati'],
+  C: ['Giornali', 'Scatole di cartone', 'Quaderni', 'Tetra Pak'],
+  PM: ['Bottiglie di plastica', 'Lattine', 'Vaschette', 'Flaconi', 'Vasetti dello yogurt'],
+  V: ['Bottiglie (senza tappo)', 'Vasetti', 'Bicchieri di vetro'],
+  SR: ['Pannolini', 'Scontrini', 'Spazzolini', 'Mozziconi', 'Carta da forno']
+};
+/** Tutti gli oggetti di un rifiuto, per "vedi tutto". */
+export const oggettiDelTipo = (dati, tipo) => (cosaButtoValido(dati) ? dati.voci.filter((v) => v.dove.includes(tipo)) : []);

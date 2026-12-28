@@ -2,6 +2,15 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.27.0",
+      "data": "2026-12-28",
+      "titolo": "Rifiuti più chiari",
+      "voci": [
+        { "tipo": "novita", "sezione": "rifiuti", "titolo": "Cosa butto?", "testo": "Scrivi un oggetto e scopri in quale contenitore va. Sotto c'è l'Ecocentro." },
+        { "tipo": "migliorato", "sezione": "rifiuti", "titolo": "Domani in grande", "testo": "Vedi subito cosa si raccoglie domani, con qualche esempio." }
+      ]
+    },
+    {
       "versione": "0.26.0",
       "data": "2026-12-28",
       "titolo": "Farmacie sul computer",
