@@ -16,7 +16,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"sport\" nel sottotitolo (13 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/PARTENZA26-750x500.jpeg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/PARTENZA26-750x500.jpeg",
+   "immagineVerificata": true
   },
   {
    "id": "e3dc29b5a5ee",
@@ -39,7 +40,8 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"custodia cautelare\" nel sottotitolo (18 punti)",
-   "immagineTentativi": 2
+   "immagineTentativi": 3,
+   "immagineProvata": true
   },
   {
    "id": "587e60799b67",
