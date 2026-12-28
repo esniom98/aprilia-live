@@ -1,10 +1,10 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
-const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', necrologi: 'al_necrologi', numeri: 'al_numeri', carburanti: 'al_carburanti', bus: 'al_bus', cotral: 'al_cotral', treni: 'al_treni', elezioni: 'al_elezioni', elNotizie: 'al_elezioni_notizie' };
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', calendario: 'al_calendario', necrologi: 'al_necrologi', numeri: 'al_numeri', carburanti: 'al_carburanti', bus: 'al_bus', cotral: 'al_cotral', treni: 'al_treni', elezioni: 'al_elezioni', elNotizie: 'al_elezioni_notizie' };
 // apriSu: 'menu' | 'notizie'; zonaRifiuti: numero 1-6 scelto dall'utente; barra: le tre sezioni nella barra in basso (Impostazioni > Barra in basso)
 // ultimoViaggioBus: { da, a } (id dei posti, mai la posizione)
 // conteggio: false = niente statistiche anonime (js/conta.js)
 // testo: 'normale' | 'grande' | 'molto-grande'; contrastoAlto e tastiGrandi: Impostazioni > Testo e tasti
-const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null, carburante: 'benzina', barra: ['notizie', 'meteo', 'rifiuti'], ultimoViaggioBus: null, conteggio: true };
+const PREDEFINITE = { stile: 'live', tema: 'scuro', preferite: [], nascondiAltriComuni: true, testo: 'normale', contrastoAlto: false, tastiGrandi: false, apriSu: 'menu', zonaRifiuti: null, carburante: 'benzina', barra: ['notizie', 'farmacie', 'rifiuti'], ultimoViaggioBus: null, miaFarmacia: null, conteggio: true };
 
 function leggi(chiave, predefinito) {
   try {
@@ -98,4 +98,8 @@ export const cacheElezioni = {
 export const cacheElNotizie = {
   leggi: () => leggi(CHIAVI.elNotizie, null),
   scrivi: (v) => scrivi(CHIAVI.elNotizie, v)
+};
+export const cacheCalendario = {
+  leggi: () => leggi(CHIAVI.calendario, null),
+  scrivi: (v) => scrivi(CHIAVI.calendario, v)
 };

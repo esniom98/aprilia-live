@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { leggiTurni, leggiFasce, costruisciTurno, serveAggiornare } from '../src/turni.mjs';
+import { leggiTurni, leggiFasce, leggiGiorniDiTurno, unisciCalendario, costruisciTurno, serveAggiornare } from '../src/turni.mjs';
 
 const html = new TextDecoder('iso-8859-1').decode(readFileSync(new URL('./fixture/farmaciediturno.html', import.meta.url)));
 // la pagina vera ha 19 farmacie: la prova ne usa 3, quindi duplichiamo i blocchi per arrivare a 5
@@ -60,4 +60,19 @@ test('legge gli orari di apertura di oggi e riconosce L\'Orologio', () => {
   assert.deepEqual(leggiFasce('Chiusa'), []);
   assert.equal(leggiFasce('boh'), null);
   assert.equal(leggiTurni(html5.replace(/>ASOLE</g, ">L'OROLOGIO<")).turni[0].id, 'san-michele');
+});
+
+test('calendario: dai turni segnati con * si prende il giorno di inizio, non la coda della notte', () => {
+  const h = '<td>lunedì, 28/12/26</td><td>8:30-13:00</td><td>0:00-13:00, 15:00-19:30*</td><td>martedì, 29/12/26</td><td>8:30-13:00&nbsp;e&nbsp;16:00-19:30</td><td>8:30-24:00*</td>';
+  assert.deepEqual(leggiGiorniDiTurno(h), ['2026-12-29']);
+  const c = unisciCalendario({ fonte: 1, giorni: { '2027-01-01': ['a'], '2026-12-29': ['b'] } }, { savo: ['2026-12-29'] });
+  assert.deepEqual(c.giorni, { '2026-12-29': ['savo'], '2027-01-01': ['a'] });
+  assert.equal(c.fonte, 1);
+});
+
+test('controllo del calendario nuovo: trova il PDF di Aprilia', async () => {
+  const { linkCalendario, GIA_LETTO } = await import('../strumenti/controlla-calendario.mjs');
+  assert.equal(linkCalendario(`<a href="${GIA_LETTO}">Aprilia</a>`), GIA_LETTO);
+  assert.equal(linkCalendario('<a href="/media/attachments/2027/01/20/aprilia-2027.pdf">'), '/media/attachments/2027/01/20/aprilia-2027.pdf');
+  assert.equal(linkCalendario('<a href="/media/latina.pdf">'), null);
 });

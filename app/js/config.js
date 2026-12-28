@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.24.0';
+export const VERSIONE_APP = '0.25.0';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -65,6 +65,11 @@ export const URL_ELEZIONI_NOTIZIE = [
 ];
 
 // Farmacia di turno di oggi (dati/turno.json, lo scrive il raccoglitore): prima GitHub, poi la copia pubblicata con l'app.
+// Farmacia di turno giorno per giorno (dati/calendario-turni.json).
+export const URL_CALENDARIO = [
+  'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/calendario-turni.json',
+  './dati/calendario-turni.json'
+];
 export const URL_TURNO = [
   'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/turno.json',
   './dati/turno.json'
@@ -95,4 +100,4 @@ export const INDIRIZZO_CONTEGGIO = 'https://conta.aprilialive.it/';
 export const MINUTI_RICONTROLLO = 5;
 
 // File dell'app: servono per l'aggiornamento (si riscaricano tutti, saltando la memoria del telefono).
-export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'css/pc.css', 'font/manrope.woff2', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/indirizzi.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/novita.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/conta.js', 'js/pagine-info.js', 'js/viste-info.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/carburanti.js', 'js/viste-carburanti.js', 'js/bus.js', 'js/viaggio.js', 'js/mappa.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/ricerca.js', 'js/pc.js', 'js/pc-stato.js', 'js/sito.js', 'js/pc-pezzi.js', 'js/pc-home.js', 'js/pc-servizi.js', 'js/pc-bus.js', 'icone/qr.svg', 'js/config.js'];
+export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'css/pc.css', 'font/manrope.woff2', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/dom.js', 'js/logica.js', 'js/indirizzi.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/novita.js', 'js/installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/conta.js', 'js/pagine-info.js', 'js/viste-info.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/viste-farmacie-parti.js', 'js/viste-farmacie-mappa.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/carburanti.js', 'js/viste-carburanti.js', 'js/bus.js', 'js/viaggio.js', 'js/mappa.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/ricerca.js', 'js/pc.js', 'js/pc-stato.js', 'js/sito.js', 'js/pc-pezzi.js', 'js/pc-home.js', 'js/pc-servizi.js', 'js/pc-bus.js', 'icone/qr.svg', 'js/config.js'];

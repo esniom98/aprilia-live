@@ -27,7 +27,7 @@ export function doveSono(ctx, poi) {
     no, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
 }
 
-/** I tre strumenti della barra in basso. */
+/** Le tre viste della pagina (linguette in alto): prezzi, vicino a me, mappa. */
 export function usaCarburanti(ctx, id) {
   const S = ctx.carb;
   if (id === 'mappa') { S.modo = 'mappa'; ctx.ridisegna(); return; }
@@ -39,6 +39,12 @@ export function usaCarburanti(ctx, id) {
     document.getElementById('contenuto').scrollTop = 0;
   });
 }
+
+const viste = (ctx) => {
+  const S = ctx.carb, ora = S.modo === 'mappa' ? 'mappa' : S.ordine === 'vicino' ? 'vicino' : 'prezzi';
+  return h('div', { class: 'segmenti larghi viste-pagina', role: 'group', 'aria-label': 'Che cosa vedere' },
+    ...[['prezzi', 'Prezzi'], ['vicino', 'Vicino a me'], ['mappa', 'Mappa']].map(([id, nome]) => h('button', { type: 'button', 'data-fuoco': `carb-vista-${id}`, 'aria-pressed': String(id === ora), onclick: () => usaCarburanti(ctx, id) }, nome)));
+};
 
 const scelta = (ctx, tipo, cambia) => h('div', { class: 'segmenti larghi', role: 'group', 'aria-label': 'Carburante' },
   ...TIPI_CARBURANTE.map(([t, nome]) => h('button', { type: 'button', 'data-fuoco': `carb-${t}`, 'aria-pressed': String(t === tipo), onclick: () => { cambia?.(); ctx.cambiaImpostazioni({ carburante: t }); } }, nome)));
@@ -62,7 +68,7 @@ function prezzi(ctx, tipo) {
     h('div', {}, h('small', {}, 'IL PIÙ ECONOMICO'), h('strong', {}, primo.nome), h('span', {}, primo.indirizzo), h('span', {}, [primo.km != null && testoKm(primo.km), quando(primo)].filter(Boolean).join(' · '))),
     h('div', { class: 'carb-primo-destra' }, h('b', {}, `${euro(primo.prezzo)} ${unita(tipo)}`), fuori(linkPortami(primo), { class: 'carb-portami' }, 'Portami lì')));
   return [h('div', { class: 'carb-pagina' },
-    scelta(ctx, tipo),
+    viste(ctx), scelta(ctx, tipo),
     !lista.length && h('p', { class: 'vuoto' }, `Nessun distributore di Aprilia ha il prezzo di ${nomeTipo(tipo)} aggiornato.`),
     vicino && h('h2', { class: 'farmacie-sezione' }, 'Dal più vicino (in linea d\'aria)'),
     cima,
@@ -116,6 +122,7 @@ function mappa(ctx, tipo) {
   viva = mappaViva({ stato: S.mappa, segni, io: () => usaCarburanti(ctx, 'vicino') });
   sotto();
   return [h('div', { class: 'carb-mappa' },
+    viste(ctx),
     h('div', { class: 'carb-area' }, ...viva.elementi,
       h('div', { class: 'carb-sopra' }, scelta(ctx, tipo, () => { S.scelto = null; }),
         h('p', { class: 'carb-legenda' }, ...['basso', 'medio', 'alto'].map((f) => h('span', {}, h('i', { class: f }), f))))),

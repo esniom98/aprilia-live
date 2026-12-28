@@ -26,7 +26,7 @@ Titolare: Simone Tedeschi, info@aprilialive.it.
 | Dato | Scopo | Base (GDPR, art. 6) | Durata | Chi lo riceve |
 |---|---|---|---|---|
 | Indirizzo di rete | Far arrivare l'app, sicurezza | Legittimo interesse | Tempi dei fornitori | Cloudflare, GitHub, OpenStreetMap, siti delle foto |
-| Posizione | Fermate e distributori vicini | Permesso | Mai ricevuta | Nessuno |
+| Posizione | Fermate, distributori e farmacie vicini | Permesso | Mai ricevuta | Nessuno |
 | Email ricevute | Rispondere | Legittimo interesse | Al massimo 12 mesi | Aruba |
 | Persone nelle notizie e nei necrologi | Informare la città | Legittimo interesse, art. 85 | Notizie 7 giorni in vista e 30 in archivio, necrologi 30 | Pubblico |
 | Statistiche | Capire quanto si usa l'app | Legittimo interesse | Solo totali anonimi | Cloudflare |

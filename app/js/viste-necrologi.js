@@ -99,6 +99,7 @@ export function vistaNecrologi(ctx) {
   const passati = ctx.necTutti ? svolti : svolti.slice(0, GRUPPO);
   const giornoScelto = funerali.length > 1 && funerali.some((g) => g.data === ctx.necGiorno) ? ctx.necGiorno : null; // un giorno ormai passato torna a "Tutti"
   return [
+    h('button', { type: 'button', class: 'turno-link nec-cerca-tasto', onclick: () => { ctx.cercaNecrologi(true); document.querySelector('#contenuto .nec-cerca input')?.focus(); } }, lente(), h('span', {}, 'Cerca un nome')),
     h('p', { class: 'nec-guida' }, "Tocca un nome per leggere l'annuncio."),
     ...(recenti.length ? [titolo(TITOLO_RECENTI), foglio(...recenti.flatMap((g) => [giorno(...giornoDecesso(g.data, oggi)), ...g.annunci.map((a) => riga(ctx, a, oggi, minuti, 'recente'))]))] : []),
     ...(funerali.length ? [titolo('Prossimi funerali'), ...[sceltaGiorno(ctx, funerali, giornoScelto, oggi)].filter(Boolean)] : []),

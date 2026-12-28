@@ -2,6 +2,8 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
+> **Versione 0.25.0 (28/12, richiesta di Simone: "Menù B", "Ok D1. Vai unisci tutto"):** Farmacie in tre viste (Elenco, Calendario, Mappa), ricerca per servizio, scheda della farmacia, condivisione su WhatsApp, avviso per il calendario 2027 (sezione 5.11). Barra in basso uguale in tutta l'app, con le viste di Trasporti, Carburanti ed Elezioni come linguette in alto (`docs/APP-MULTIFUNZIONE.md` 1 bis).
+
 > **Versione 0.24.0 (28/12, richiesta di Simone: "Ok 1 e 2 ... ok anche alla correzione della farmacia l'orologio"):** Farmacie: L'Orologio collegata alla ex San Michele (via Rossellini 55, 06 9258162), farmacia di turno "a chiamata" fuori orario, orari di oggi dal sito con "chiama per conferma" (sezione 5.11). Schermate di calendario turni, distanze e scheda farmacia in `app-prove/farmacie/proposte-28-12/`, da scegliere.
 >
 > **Versione 0.23.0 (28/12, richiesta di Simone: "vai procedi, fai le prove e unisci"):** nuova sezione **Carburanti** (card C e classifica, con mappa dei prezzi), su telefono, computer, pagina per Google (`/carburanti`) e pannello admin. Prezzi dai file aperti del Ministero (`docs/APP-MULTIFUNZIONE.md` 3.6).
@@ -333,7 +335,26 @@ Il 1° di ogni mese (`.github/workflows/scopri-siti.yml`, `raccoglitore/src/scop
 
 **Calendario, mappa e scheda (28/12, in scelta).** Prime bozze in `app-prove/farmacie/proposte-28-12/`; risposta di Simone: 3 = un calendario, ibrido tra elenco e mese; 4 = piace la mappa, carina anche l'elenco; 5 = la scheda che si apre dal basso (A). Seconde bozze in `app-prove/farmacie/proposte-28-12-bis/`: calendario "settimana che si apre in mese", mappa con elenco che si tira su, scheda a comparsa con stato grande, prossimo turno e settimana. "Turni" si chiama "Calendario turni". Per la mappa servono le posizioni vere delle 19 farmacie (le distanze nelle bozze sono di esempio).
 
+**Unita la 0.24.0 (28/12, Simone: "Ok unisci la 144").** Le seconde bozze di calendario, mappa e scheda piacciono a Simone. Il menù in basso "trae in inganno" (i tasti Di turno, Aperte ora, Vicino a me sembrano pagine ma scorrono soltanto): due proposte in `app-prove/farmacie/menu-28-12/`, in scelta. **A:** in basso le tre pagine vere Elenco, Calendario, Mappa. **B:** in basso sempre le stesse sezioni (Home, Notizie, Farmacie, Rifiuti, Sezioni) e le tre pagine in alto.
+
+**Scelta del menù (28/12): B.** In basso sempre le stesse sezioni, in alto nella pagina Farmacie Elenco · Calendario · Mappa (da costruire con calendario, mappa e scheda). Idee proposte in più, in attesa della scelta di Simone: tasto "Mi serve adesso", ricerca per servizio, turno su WhatsApp, dati confermati dalle farmacie, calendario 2027.
+
+**Servizi, WhatsApp e turni 2027 (28/12).** Simone: la ricerca per servizio e il condividi su WhatsApp vanno sviluppati; il messaggio alle 19 farmacie salta; il calendario 2027 è importante. Bozze in `app-prove/farmacie/servizi-condividi-28-12/` (S1 pulsanti sopra l'elenco, S2 riquadri a comparsa; W1 testo, W2 immagine, W3 turni della settimana), in scelta. I servizi arrivano da farmaciediturno.org (14 farmacie su 18, da presentare come "chiama per prenotare"). Fonti dei turni: farmaciediturno.org (giorno per giorno, oggi arriva al 31/12), PDF annuale Asl pubblicato da [Federfarma Latina](https://www.federfarmalatina.it/farmacie-di-turno) e dall'[Ordine dei farmacisti di Latina](https://www.ordinefarmacistilatina.it/wp-content/uploads/farmacie-di-turno/Aprilia.pdf) (il 2026 è uscito il 2 febbraio). Da fare: controllo automatico settimanale di quelle pagine e richiesta del calendario all'Asl.
+
+**Parte in alto compatta (28/12).** Simone: i filtri di S1 e la testata occupano troppo spazio. Nuove bozze in `app-prove/farmacie/filtri-compatti-28-12/`: via "Aprilia LIVE" e il titolo (la sezione si vede già in basso), la freccia accanto a Elenco · Calendario · Mappa; **C1** ricerca e tasto filtro sulla stessa riga, **C2** filtri su una sola riga che scorre. In scelta.
+
+**Testata (28/12).** Simone: "Aprilia live e farmacie deve rimanere": C1 e C2 scartate. Nuove bozze in `app-prove/farmacie/testata-con-titolo-28-12/`, con il titolo al suo posto e senza i pulsanti dei servizi sempre aperti: **D1** linguette e poi ricerca + tasto filtro; **D2** linguette con lente e filtro sulla stessa riga. In scelta.
+
 **Prossimi passi.** (1) Allerte automatiche: trovare il file dei bollettini, capire la zona di Aprilia e mostrare la striscia gialla/arancione/rossa solo con allerta vera, con link al bollettino e ora di pubblicazione (proposta A2). (2) Numeri utili. (3) Farmacie: elenco con tasto chiama e richiesta a Federfarma Latina per il turno automatico.
+
+**Farmacie 0.25.0 (28/12).**
+- **Viste** (`app/js/viste-farmacie.js`): Elenco, Calendario, Mappa. Restano in testata "Aprilia LIVE" e "Farmacie". Nell'elenco: ricerca e tasto **Servizi** (bozza D1); il riquadro di turno scorre con la lista e si nasconde quando si filtra per servizio.
+- **Scheda, fogli e condivisione** (`viste-farmacie-parti.js`): stato di oggi, Chiama, Portami lì, Condividi, prossimo turno, settimana, servizi, "La mia farmacia" (salvata sul telefono). Si condividono il turno del giorno e la settimana.
+- **Mappa** (`viste-farmacie-mappa.js`): elenco per distanza. La posizione resta sul telefono. Posizioni ricavate dall'indirizzo con OpenStreetMap: esatte solo per 4 farmacie, per le altre "circa" (`posizioneIndicativa`); 4 farmacie non hanno ancora la posizione.
+- **Calendario** (`dati/calendario-turni.json`): dicembre 2026 dal PDF Asl; il raccoglitore aggiunge una volta al giorno i giorni nuovi pubblicati da farmaciediturno.org.
+- **Servizi**: campo `servizi` in `dati/farmacie.json`, letto da farmaciediturno.org il 28/12, aggiornato a mano.
+- **2027**: `.github/workflows/controlla-calendario.yml` ogni lunedì diventa rosso (email di GitHub) quando Federfarma Latina pubblica un PDF nuovo; lettera per la Asl in `docs/RICHIESTA-ASL.md` (da spedire a cura di Simone).
+- Il sito per computer mantiene la sua pagina Farmacie di prima.
 
 ### 5.5 Ranking della homepage (stile Google News)
 Ogni storia (una o più notizie dello stesso fatto) ha un punteggio:
@@ -587,6 +608,9 @@ Per i siti di provincia si leggono solo le notizie con "Aprilia" nel titolo o ne
 La presenza e l'indirizzo dei feed RSS di ogni sito si verifica nel primo giro del raccoglitore (da qui non è stato possibile provarli). Altri siti si aggiungono dal pannello admin.
 
 ## 12. Documenti collegati
+
+- **Richiesta del calendario turni 2027**: `docs/RICHIESTA-ASL.md`.
+- **Schermate della 0.25.0**: `app-prove/farmacie/versione-0.25.0/` nella cartella del progetto.
 
 - **Pannello admin, versione desktop, hosting, dominio e APK** (24 dicembre): `docs/PANNELLO-E-DESKTOP.md`; schermate di esempio in `app-prove/desktop-e-admin/` nella cartella del progetto (`desktop/confronto.png` e `desktop/confronto-4-8.png`: otto proposte del primo giro; `desktop/confronto-9-10.png`: le due finali; `schede/tutte-chiaro.png` e `tutte-scuro.png`: la versione scelta, tutte le schede; `aggiornamenti/finestra-novita-chiaro.png`: la finestra con le novità; `pannello/confronto-completo.png`: quattordici pagine del pannello; `aggiornamenti/come-funzionano.png`: come arriva un aggiornamento).
 - **Numeri utili: bozze e numeri controllati** (21 dicembre): cartella `app-prove/numeri-utili/` nella cartella del progetto: `confronto-A.png` ... `confronto-D.png` (le 4 bozze della pagina, ognuna scura, chiara e con testo molto grande; schermate singole `A-scuro-normale.png` ecc.), `confronto-menu-card.png` (la card nel menù) e `numeri-controllati.md` (ogni numero con fonte e data, quelli da confermare e quelli esclusi). Spiegazione in `docs/APP-MULTIFUNZIONE.md` 3.4. Sottocartella `A-migliorata/`: la bozza A scelta da Simone con farmacia di turno, Mappa, stato Aperto/Chiuso e copia del numero.
