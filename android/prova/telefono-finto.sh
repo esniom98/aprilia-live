@@ -37,7 +37,7 @@ sleep 23; foto 2-menu; controlla 'Menù nella nostra finestra' "$NOSTRA"; contro
 
 apri farmacie; foto 3-farmacie
 apri carburanti
-if tocca '[Vv]icin'; then sleep 4; foto 4-posizione; controlla 'Chiede la posizione' 'permissioncontroller'; adb shell input keyevent BACK; sleep 2; else esito=1; fi
+if tocca '[Vv]icin'; then sleep 4; foto 4-posizione; controlla 'Chiede la posizione' 'permissioncontroller'; tocca 'permission_deny_button' || esito=1; sleep 4; controlla 'Senza permesso si va avanti' 'Dal più vicino|Vicino a me'; else esito=1; fi
 
 apri notizie; foto 5-notizie; controlla 'Notizie' "$NOSTRA"
 for y in 1280 1500 1050 800; do # il titolo di una notizia
