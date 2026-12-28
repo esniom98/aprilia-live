@@ -1,7 +1,7 @@
 name: App Android
 
-# Costruisce l'app Android (cartella android/) quando cambia, o a mano: il file per il Play Store (.aab) e l'APK.
-# Escono SENZA firma: la chiave di caricamento non sta su GitHub (docs/PLAY-STORE.md, sezione 3).
+# Costruisce l'app Android (cartella android/) quando cambia, o a mano: l'APK e il file .aab (servirebbe solo per il Play Store).
+# Escono SENZA firma: la chiave di caricamento non sta su GitHub (docs/APP-ANDROID.md, sezione 5).
 on:
   push:
     paths: ['android/**', '.github/workflows/android.yml']

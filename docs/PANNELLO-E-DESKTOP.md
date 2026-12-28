@@ -10,7 +10,7 @@
 - **Titolo del sito**: "Aprilia Live - Tutto sulla città di Aprilia".
 - **Hosting: Cloudflare, piano gratuito.** Si paga solo il dominio, circa 9-15 euro l'anno IVA compresa.
 - **Prima il dominio, poi il resto**: l'indirizzo finisce su Google, dentro l'APK e nelle app installate.
-- **App Android sul Play Store** (Simone, 28/12; prima era un APK dal sito): [PLAY-STORE.md](PLAY-STORE.md).
+- **Niente Play Store**: l'app si installa da `aprilialive.it/scarica` ([APP-ANDROID.md](APP-ANDROID.md)).
 
 ## 2. Com'è oggi
 
@@ -20,7 +20,7 @@
 | Pannello | Non esiste. Il raccoglitore però legge già `dati/config/correzioni.json`: categoria, notizia nascosta, in evidenza, ultim'ora manuale |
 | Hosting | GitHub Pages, gratuito, senza dominio proprio |
 | Raccoglitore | GitHub Actions, acceso quasi tutto il giorno (aspetta 13 minuti tra un giro e l'altro) |
-| APK | Non esiste ancora. La pagina di download è nella PR 36, preparata per l'indirizzo di oggi |
+| APK | Costruito il 28/12, con la pagina `/scarica` (0.29.0) |
 
 **Un rischio da togliere.** Le [regole di GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) dicono che un uso eccessivo delle macchine gratuite può portare a limitazioni. Il nostro raccoglitore ne tiene accesa una quasi sempre, per lo più ferma ad aspettare. Con questo piano si accende solo per il tempo del giro.
 
@@ -128,7 +128,7 @@ La ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno c
 - **Meteo, le prossime ore (0.28.0, 28/12, Simone: "non si capisce niente"; scelta "Quattro momenti della giornata"):** in cima una frase (quando piove, quando fa più caldo e più freddo), poi quattro riquadri (notte 0-6, mattina 6-12, pomeriggio 12-18, sera 18-24, a partire da quello in corso) con simbolo, gradi, cielo, pioggia e vento a parole; sotto, le ore del riquadro scelto. **Un solo riquadro colorato alla volta** (richiesta di Simone: prima il riquadro "Domani" sembrava bloccato): segue il clic, resta quando la pagina si aggiorna e, se il suo momento è passato, torna al primo. Calcoli in `app/js/meteo.js` (`momentiDelleOre`, `riassuntoOre`), provati in `app/test/meteo.test.mjs`. Scartati il grafico dei gradi e l'elenco a righe (`app-prove/meteo/ore-computer-2026-12-28/`).
 - **Meteo ora per ora**: il raccoglitore salva `oraPerOra` (24 ore con pioggia e vento). Il telefono continua a usare le fasce di due ore. Finché il file non ha ancora questo campo, il computer mostra le fasce di due ore.
 - **Indirizzi**: su GitHub Pages `#farmacie`, `#rifiuti`...; sul dominio indirizzi veri, `/farmacie` (6.3). Nomi, titoli e descrizioni stanno in `app/js/indirizzi.js`.
-- **"App sul telefono"**: istruzioni e codice da inquadrare (`app/icone/qr.svg`), perché l'APK non c'è ancora. **Il codice va rifatto quando cambia l'indirizzo.**
+- **"App sul telefono"**: codice da inquadrare (`app/icone/qr.svg`) che apre `/scarica`, dalla 0.29.0. **Il codice va rifatto quando cambia l'indirizzo.**
 - **"Più cercati"** è scritto a mano: le ricerche non si contano (3.1). **"Le più raccontate"** ordina per numero di giornali che ne parlano.
 - **Titoli tutti in maiuscolo**: sul computer diventano normali (`titoloLeggibile` in `logica.js`).
 - **Prove**: `app/test/ricerca.test.mjs`, `app/test/novita.test.mjs`, `raccoglitore/test/meteo.test.mjs`.
@@ -245,7 +245,7 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 ## 7. APK Android e aggiornamenti
 
-> **Cambiato il 28/12:** l'app esce sul Play Store e apre aprilialive.it a tutto schermo. Vale [PLAY-STORE.md](PLAY-STORE.md); qui sotto resta il piano di prima. Restano validi gli aggiornamenti leggeri, che arrivano dal sito.
+> **Costruita il 28/12 in modo diverso da questo piano:** l'app Android apre aprilialive.it a tutto schermo, quindi tutti gli aggiornamenti normali arrivano dal sito. Vale [APP-ANDROID.md](APP-ANDROID.md); qui sotto resta il piano di prima.
 
 ### 7.1 L'APK
 
@@ -306,10 +306,10 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
 | 5 | ✅ (24/12, 0.21.1) Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
 | 6 (online dal 24/12: 3.2) | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
-| 7 (in corso dal 28/12) | App per il Play Store: [PLAY-STORE.md](PLAY-STORE.md) | Claude, account e tester a Simone |
+| 7 (costruita il 28/12, da approvare) | APK e pagina `/scarica`: [APP-ANDROID.md](APP-ANDROID.md) | Claude |
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
 | 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |
-| 10 | Uscita pubblica sul Play Store, dopo il test chiuso | Simone |
+| 10 | Decidere sulla verifica sviluppatore Google, poi uscita pubblica | Simone |
 
 ## 9. Costo totale con la strada consigliata
 
@@ -318,4 +318,4 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | Dominio | circa 9-15 € l'anno, IVA compresa |
 | Email su Aruba | da leggere nel carrello, guardando il rinnovo |
 | Hosting e pannello | 0 € |
-| Account Play Console | 25 dollari, una volta sola |
+| Verifica sviluppatore Google (facoltativa) | 25 dollari, una volta sola |

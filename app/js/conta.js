@@ -3,7 +3,7 @@
 // della persona o del dispositivo. Chi ha chiesto al browser di non essere seguito, o spegne le statistiche, non viene contato.
 // Mai testo scritto dalle persone (ricerche): potrebbe contenere nomi.
 import { INDIRIZZO_CONTEGGIO, VERSIONE_APP } from './config.js';
-import { installata, eIos, eAndroid } from './installa.js';
+import { installata, eIos, eAndroid, daApk } from './installa.js';
 
 const CHIAVE = 'al_conta';
 const PAUSA = 30 * 60e3; // tornare dopo mezz'ora vale come una nuova apertura
@@ -27,7 +27,7 @@ const piu = (gruppo, chiave) => { if (attivo && chiave) conto[gruppo][chiave] = 
 export const contaScheda = (vista) => piu('schede', vista);
 export const contaGiornale = (link, storie) => piu('giornali', attivo && nomeTestata(link, storie));
 
-const tipo = () => (globalThis.Capacitor?.isNativePlatform?.() ? 'apk' : installata() ? (eIos() ? 'iphone' : eAndroid() ? 'android' : 'computer') : eIos() || eAndroid() ? 'sito-telefono' : 'sito-computer');
+const tipo = () => (daApk() ? 'apk' : installata() ? (eIos() ? 'iphone' : eAndroid() ? 'android' : 'computer') : eIos() || eAndroid() ? 'sito-telefono' : 'sito-computer');
 function manda() {
   if (!conto.aperture && !Object.keys(conto.schede).length && !Object.keys(conto.giornali).length) return;
   let ultima = null; try { ultima = localStorage.getItem(CHIAVE); } catch { return; /* senza memoria si conterebbe ogni volta la stessa persona */ }

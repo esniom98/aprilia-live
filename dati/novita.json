@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.29.0",
+      "data": "2026-12-28",
+      "titolo": "Installare l'app è più facile",
+      "voci": [
+        { "tipo": "novita", "sezione": "computer", "titolo": "Scarica l'app", "testo": "Una pagina con i passi giusti per il tuo telefono e l'app Android da scaricare." }
+      ]
+    },
+    {
       "versione": "0.28.0",
       "data": "2026-12-28",
       "titolo": "Meteo più chiaro sul computer",

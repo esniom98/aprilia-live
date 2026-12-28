@@ -18,6 +18,7 @@ import { tra, ora } from './bus.js';
 import { necrologiValidi, riassuntoNecrologi } from './necrologi.js';
 import { carburantiRecenti, classifica, tipoValido, nomeTipo, euro } from './carburanti.js';
 import { POMPA } from './viste-carburanti.js';
+import { bannerInstalla } from './viste-installa.js';
 
 const ICONE_MENU = {
   notizie: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4',
@@ -252,7 +253,7 @@ export function vistaMenu(ctx) {
       : evidenza(s.rifiuti.evidenza));
 
   const elezioni = elezioniVisibili(ctx.elezioni);
-  return [h('div', { class: 'menu-schede' }, cielo, elezioni && cardElezioni(ctx), notizie,
+  return [h('div', { class: 'menu-schede' }, bannerInstalla(ctx), cielo, elezioni && cardElezioni(ctx), notizie,
     h('div', { class: 'menu-coppia alta' }, semplice('farmacie', 'alta', s.farmacie), semplice('bus', 'alta', s.bus)),
     rifiuti,
     h('div', { class: 'menu-coppia tre' }, semplice('necrologi', 'larga', s.necrologi), semplice('numeri', 'larga', s.numeri), semplice('carburanti', 'larga', s.carburanti)))];

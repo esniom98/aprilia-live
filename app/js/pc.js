@@ -4,6 +4,7 @@ import { h, icona } from './dom.js';
 import { descrizioneMeteo, meteoValido } from './meteo.js';
 import { elezioniVisibili } from './elezioni.js';
 import { INDIRIZZO_APP } from './config.js';
+import { PAGINA_SCARICA } from './viste-installa.js';
 import { indirizzo } from './indirizzi.js';
 import { home, notizie, cerca } from './pc-home.js';
 import { rifiuti, meteo, necrologi, numeri, carburanti } from './pc-servizi.js';
@@ -19,12 +20,11 @@ const MENU = [['home', 'Notizie'], ['farmacie', 'Farmacie'], ['bus', 'Trasporti'
 const marchio = () => vai('menu', { class: 'pc-logo', 'aria-label': 'Aprilia Live, pagina iniziale' }, 'Aprilia', h('span', {}, 'LIVE'));
 const accese = (ctx) => MENU.concat(elezioniVisibili(ctx.elezioni) ? [['elezioni', 'Elezioni']] : []);
 
-/** Come mettere Aprilia Live sul telefono. L'app da scaricare (APK) non c'è ancora: per ora si aggiunge dal browser. */
+/** Come mettere Aprilia Live sul telefono: il codice apre scarica/, che mostra i passi giusti per quel telefono. */
 function sulTelefono() {
-  const passi = (nome, ...righe) => h('div', {}, h('h3', {}, nome), h('ol', {}, ...righe.map((r) => h('li', {}, r))));
-  finestra('Aprilia Live sul telefono', h('div', { class: 'pc-telefono' }, h('img', { src: 'icone/qr.svg', width: 190, height: 190, alt: `Codice da inquadrare: apre ${INDIRIZZO_APP}` }),
-    h('div', {}, h('p', {}, 'Inquadra il codice con la fotocamera del telefono, oppure scrivi questo indirizzo nel browser:'), h('p', { class: 'pc-indirizzo' }, INDIRIZZO_APP.replace(/^https:\/\/|\/$/g, '')))),
-  h('div', { class: 'pc-due uguali' }, passi('Android', 'Apri la pagina con Chrome', 'Tocca i tre puntini in alto a destra', 'Tocca "Installa app"'), passi('iPhone', 'Apri la pagina con Safari', 'Tocca Condividi, il quadrato con la freccia', 'Tocca "Aggiungi alla schermata Home"')),
+  finestra('Aprilia Live sul telefono', h('div', { class: 'pc-telefono' }, h('img', { src: 'icone/qr.svg', width: 190, height: 190, alt: `Codice da inquadrare: apre ${INDIRIZZO_APP}${PAGINA_SCARICA}` }),
+    h('div', {}, h('p', {}, 'Inquadra il codice con la fotocamera del telefono: trovi il tasto per installarla su Android e i passi per iPhone.'), h('p', {}, 'Oppure scrivi questo indirizzo nel browser del telefono:'),
+      h('p', { class: 'pc-indirizzo' }, `${INDIRIZZO_APP}${PAGINA_SCARICA}`.replace(/^https:\/\/|\/$/g, '')))),
   nota('È gratis e senza pubblicità.'));
 }
 const tastoTelefono = () => h('button', { type: 'button', class: 'pc-bottone', 'aria-label': 'App sul telefono', onclick: sulTelefono }, segno('cellulare'), h('span', {}, 'App sul telefono'));

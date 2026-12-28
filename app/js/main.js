@@ -29,7 +29,6 @@ import { elezioniValide } from './elezioni.js';
 import { rifiutiValidi, cosaButtoValido, oggiIso } from './rifiuti.js';
 import { farmacieValide } from './farmacie.js';
 import { controllaAggiornamento } from './aggiornamento.js';
-import { chiudiBanner } from './installa.js';
 import { applicaTema } from './stili.js';
 import { VISTE_INFO } from './pagine-info.js';
 import { condividi } from './condividi.js';
@@ -96,8 +95,6 @@ const ctx = {
   avvisa: (testo) => mostraAvviso(testo),
   apriCalendario(giorno) { Object.assign(ctx.statoFarmacie ??= statoPaginaFarmacie(), { vista: 'calendario', giorno }); disegna(); contenuto.scrollTop = 0; },
   testaFarmacie(nodi) { const el = $('testa-farmacie'); el.replaceChildren(...nodi); el.hidden = !nodi.length; }, // titolo delle pagine (Farmacie, Meteo, Rifiuti) e data del menù stanno in alto, accanto ad Aprilia LIVE
-  vaiAInstallazione() { vai('impostazioni'); document.getElementById('installa')?.scrollIntoView({ block: 'start' }); },
-  chiudiBannerInstalla() { chiudiBanner(); disegna(); }
 };
 
 // Articolo originale: nell'app Android si apre nel browser integrato, su iPhone nella finestra di Safari dentro l'app.

@@ -1,9 +1,9 @@
 # Aprilia Live
 
 App gratuita per i cittadini di Aprilia (LT): notizie dai siti locali, meteo, farmacie e altri servizi utili con menù iniziale a schede e calendario della raccolta differenziata per zona e annunci dei necrologi con le esequie e numeri utili di Aprilia e trasporti (bus urbani, bus Cotral e treni): si dice dove si va, l'app parte da dove si è e mostra i passi da fare con una mini mappa, più le fermate vicine e i loro orari.
-Android (Play Store, in preparazione) e iPhone (app web installabile). Italiano, senza pubblicità.
+Si installa da aprilialive.it/scarica: Android (un tocco da Chrome o file APK) e iPhone (app web). Italiano, senza pubblicità.
 
-Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md). Piano dell'app multifunzione: [docs/APP-MULTIFUNZIONE.md](docs/APP-MULTIFUNZIONE.md). Piano di pannello admin, versione desktop e hosting: [docs/PANNELLO-E-DESKTOP.md](docs/PANNELLO-E-DESKTOP.md). Uscita sul Play Store: [docs/PLAY-STORE.md](docs/PLAY-STORE.md)
+Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md). Piano dell'app multifunzione: [docs/APP-MULTIFUNZIONE.md](docs/APP-MULTIFUNZIONE.md). Piano di pannello admin, versione desktop e hosting: [docs/PANNELLO-E-DESKTOP.md](docs/PANNELLO-E-DESKTOP.md). App Android e installazione: [docs/APP-ANDROID.md](docs/APP-ANDROID.md)
 
 ## Cartelle
 
@@ -14,7 +14,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `docs/` | Documenti del progetto (regole su giornali e privacy in [NORME-E-PRIVACY.md](docs/NORME-E-PRIVACY.md)) |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; è la stessa che si vede nell'app Android) |
-| `android/` | L'app per il Play Store: apre aprilialive.it a tutto schermo. La costruisce `android.yml`; `negozio/` fa le immagini della scheda, `prova/` la apre su un telefono finto |
+| `android/` | L'app Android: apre aprilialive.it a tutto schermo. La costruisce `android.yml`; `prova/` la apre su un telefono finto. Il file firmato sta in `app/scarica/` |
 | `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio, già disegnata per il computer (`computer.mjs`) e leggibile da Google |
 | `admin/` | Il pannello admin (`pubblico/`: pagine, `server/`: accesso, salvataggi e conteggi anonimi). Online su `admin.aprilialive.it` con `pubblica-pannello.yml` |
 | `sicurezza/` | Copia di sicurezza del progetto fuori da GitHub e lettura delle scadenze di chiavi e dominio, una volta al giorno (`proteggi.yml`). Come si riprende una copia: [docs/SICUREZZA.md](docs/SICUREZZA.md) |

@@ -23,6 +23,9 @@ adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run 
 adb shell am set-debug-app --persistent com.android.chrome
 adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS || true
 
+# Gli avvisi di altre app lente del telefono finto ("Pixel Launcher non risponde") coprirebbero la nostra
+adb shell settings put global hide_error_dialogs 1
+
 adb logcat -c
 adb shell am start -W -n it.aprilialive.app/.Avvio
 sleep 2; foto 1-avvio

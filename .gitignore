@@ -19,3 +19,4 @@ local.properties
 *.p12
 *.aab
 *.apk
+!app/scarica/aprilia-live.apk

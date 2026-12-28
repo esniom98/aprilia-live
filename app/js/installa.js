@@ -7,6 +7,13 @@ globalThis.addEventListener?.('beforeinstallprompt', (e) => {
 });
 
 export const installata = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true || window.Capacitor?.isNativePlatform?.() === true;
+// L'app Android (APK) apre il sito e lo dice nella provenienza, ma solo alla prima pagina: si ricorda finché resta aperta.
+export function daApk() {
+  try {
+    if (document.referrer.startsWith('android-app://it.aprilialive.app')) sessionStorage.setItem('al_apk', '1');
+    return sessionStorage.getItem('al_apk') === '1';
+  } catch { return false; }
+}
 export const eIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 export const eAndroid = () => /android/i.test(navigator.userAgent);
 export const puoInstallareConUnTocco = () => evento !== null;
