@@ -1,7 +1,7 @@
 // Indirizzi delle pagine e sito per il dominio (sito/).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { indirizzo, leggiIndirizzo, titoloCompleto, NOME_SITO } from '../js/indirizzi.js';
 import { tutteLePagine, sicuro } from '../../sito/pagine.mjs';
 import { paginaComputer } from '../../sito/computer.mjs';
@@ -151,4 +151,16 @@ test('pagine per computer: i nomi dei necrologi non si scrivono mai', () => {
 test('sito e app partono dalla stessa misura dello schermo', () => {
   assert.deepEqual([...new Set([...modello.matchAll(/min-width: ([\d.]+)px/g)].map((x) => x[1]))], ['970']);
   assert.ok(!/1024px/.test(modello));
+});
+
+test('link condivisi: ogni sezione ha la sua immagine e testi corti, quelli per Google non cambiano', () => {
+  const tutte = tutteLePagine(DATI, QUANDO), html = (via) => paginaHtml(modello, tutte.find((x) => x.via === via), tutte);
+  const vie = ['/farmacie', '/meteo', '/carburanti', '/rifiuti', '/trasporti', '/notizie', '/numeri-utili', '/necrologi'];
+  const immagini = vie.map((via) => html(via).match(/property="og:image" content="https:\/\/aprilialive\.it(\/[^"]+)"/)[1]);
+  assert.equal(new Set(immagini).size, vie.length);
+  for (const x of immagini) assert.ok(existsSync(new URL(`..${x}`, import.meta.url)), x);
+  assert.match(html('/farmacie'), /property="og:title" content="Farmacia di turno ad Aprilia"/);
+  assert.match(html('/farmacie'), /<title>Farmacia di turno oggi ad Aprilia - Aprilia Live<\/title>/);
+  assert.match(html('/rifiuti/zona-1'), /property="og:title" content="Calendario rifiuti Aprilia, zona 1"/);
+  assert.match(html('/'), /icone\/condividi\.png/);
 });
