@@ -18,7 +18,9 @@ test('le notizie nascoste dal pannello e i link non sicuri non hanno una pagina'
 test('la pagina: titolo, giornale, collegamento all\'articolo, fuori da Google e senza codice dei giornali', () => {
   const [x] = notizieCondivise({ archivio: { articoli: [nota('a1', { titolo: 'Strada <script>chiusa' })] } });
   const html = paginaNotizia(x, '/n/a1.jpg');
-  assert.ok(!html.includes('<script>'));
+  assert.ok(!html.includes('<script>chiusa'));
+  assert.match(html, /location\.replace\(/); // apre subito l'articolo
+  assert.ok(!/installa|http-equiv/i.test(html));
   assert.match(html, /og:description" content="Da Giornale · Condivisa con Aprilia Live"/);
   assert.match(html, /og:image" content="https:\/\/aprilialive\.it\/n\/a1\.jpg"/);
   assert.match(html, /href="https:\/\/giornale\.test\/a1">Leggi l'articolo su Giornale/);

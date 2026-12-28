@@ -6,7 +6,7 @@
       "data": "2026-12-28",
       "titolo": "Condividi le notizie",
       "voci": [
-        { "tipo": "novita", "sezione": "notizie", "titolo": "Notizie condivise", "testo": "Chi riceve una notizia vede la foto con il nome di Aprilia Live e il tasto per leggere l'articolo." }
+        { "tipo": "novita", "sezione": "notizie", "titolo": "Notizie condivise", "testo": "Chi riceve una notizia vede la foto con il nome di Aprilia Live e con un tocco apre l'articolo." }
       ]
     },
     {

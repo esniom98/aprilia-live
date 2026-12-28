@@ -1,13 +1,13 @@
-// Le notizie condivise: per ogni notizia dell'archivio (30 giorni) una pagina breve, /n/<id>, e un'immagine per l'anteprima nelle chat:
+// Le notizie condivise: per ogni notizia dell'archivio (30 giorni) un indirizzo, /n/<id>, che apre subito l'articolo, e un'immagine per l'anteprima nelle chat:
 // la foto del giornale con sotto la fascia "Condivisa con Aprilia LIVE" o, senza foto, il titolo in grande.
-// L'articolo resta sul sito del giornale: qui ci sono solo titolo, nome del giornale e collegamento.
+// Le chat leggono la pagina per l'anteprima ma non eseguono lo script; chi tocca il link arriva dritto sul sito del giornale.
+// Il rinvio è con lo script e non con una risposta 301 o un meta refresh: quelli alcune chat li seguono e mostrerebbero l'anteprima del giornale.
 // Uso, dopo genera.mjs: node sito/condivise.mjs. Le immagini già fatte stanno in .cache/condivise e non si rifanno.
 import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readFile, readdir, rm, writeFile, appendFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { urlSicuro, titoloLeggibile } from '../app/js/logica.js';
-import { dataEstesa, oggiIso } from '../app/js/rifiuti.js';
 import { sicuro } from './pagine.mjs';
 
 const DOMINIO = 'https://aprilialive.it';
@@ -21,15 +21,14 @@ export function notizieCondivise({ archivio, notizie, correzioni }) {
   const schede = new Map((notizie?.storie ?? []).map((s) => [s.id, s]));
   return (archivio?.articoli ?? []).map((a) => ({ ...a, ...schede.get(a.id) }))
     .filter((x) => /^[a-z0-9]+$/.test(x.id) && x.titolo && urlSicuro(x.link) && !correzioni?.notizie?.[x.id]?.nascondi && !correzioni?.notizie?.[x.id]?.nascondiStoria)
-    .map((x) => ({ id: x.id, titolo: titoloLeggibile(x), fonte: x.fonte, link: urlSicuro(x.link), data: x.data,
+    .map((x) => ({ id: x.id, titolo: titoloLeggibile(x), fonte: x.fonte, link: urlSicuro(x.link),
       foto: x.immagineRotta ? [] : [x.immagine, ...(x.altreFoto ?? [])].map((f) => f && urlSicuro(f)).filter(Boolean).slice(0, 3) }));
 }
 
-/** La pagina che si apre dal link condiviso. Fuori da Google: la pagina giusta da trovare è quella del giornale. */
+/** La pagina del link condiviso: rimanda all'articolo, e senza JavaScript ha il collegamento. Fuori da Google: la pagina giusta è quella del giornale. */
 export function paginaNotizia(x, immagine) {
   const url = `${DOMINIO}/n/${x.id}`, da = `Da ${x.fonte} · Condivisa con Aprilia Live`;
   const meta = { 'og:type': 'website', 'og:site_name': 'Aprilia Live', 'og:locale': 'it_IT', 'og:title': x.titolo, 'og:description': da, 'og:url': url, 'og:image': DOMINIO + immagine, 'og:image:width': LARGA, 'og:image:height': ALTA };
-  const giorno = Number.isNaN(Date.parse(x.data)) ? '' : ` · ${dataEstesa(oggiIso(new Date(x.data)))}`;
   return `<!doctype html>
 <html lang="it">
 <head>
@@ -42,24 +41,12 @@ export function paginaNotizia(x, immagine) {
 ${Object.entries(meta).map(([k, v]) => `<meta property="${k}" content="${sicuro(v)}">`).join('\n')}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icone/favicon.png">
-<link rel="stylesheet" href="/n/pagina.css">
+<style>body { font: 18px/1.5 system-ui, sans-serif; background: #0E1A33; color: #EEF3FF; padding: 24px; } a { color: #C6F432; }</style>
 </head>
 <body>
-<header><a href="/">Aprilia <b>LIVE</b></a></header>
-<main>
-<article>
-<img src="${sicuro(immagine)}" alt="" width="${LARGA}" height="${ALTA}">
-<h1>${sicuro(x.titolo)}</h1>
-<p class="fonte">${sicuro(x.fonte)}${sicuro(giorno)}</p>
-<a class="tasto" href="${sicuro(x.link)}">Leggi l'articolo su ${sicuro(x.fonte)}</a>
-</article>
-<section>
-<h2>Tutta Aprilia in un'app</h2>
-<p>Notizie, farmacia di turno, meteo, rifiuti, autobus e prezzi della benzina. Gratis.</p>
-<a class="tasto secondo" href="/scarica/">Installa l'app</a>
-<a class="altro" href="/notizie">Altre notizie di Aprilia</a>
-</section>
-</main>
+<p>${sicuro(x.titolo)}</p>
+<p><a href="${sicuro(x.link)}">Leggi l'articolo su ${sicuro(x.fonte)}</a></p>
+<script>location.replace(document.querySelector('a').href);</script>
 </body>
 </html>
 `;
@@ -116,7 +103,6 @@ export async function generaCondivise(uscita, dati, { sharp, cartella, scarica =
   const voci = notizieCondivise(dati), usate = new Set();
   await mkdir(join(uscita, 'n'), { recursive: true });
   await mkdir(cartella, { recursive: true });
-  await copyFile(FILE('pagina.css'), join(uscita, 'n', 'pagina.css'));
   const pronte = new Set(await readdir(cartella)), fila = [...voci];
   let nuove = 0;
   const lavora = async () => {
