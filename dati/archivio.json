@@ -17,7 +17,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"inquinamento\" nel titolo (6 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.news-24.it/wp-content/uploads/2026/12/INCENDIO-FREDDINDUSTRIA-265x198.jpg"
+   "immaginePesata": "https://www.news-24.it/wp-content/uploads/2026/12/INCENDIO-FREDDINDUSTRIA-265x198.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "afd159f0ab62",
@@ -40,7 +41,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo (9 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://laprovincialatina.it/wp-content/uploads/2024/05/carabinieri.png"
+   "immaginePesata": "https://laprovincialatina.it/wp-content/uploads/2024/05/carabinieri.png",
+   "immagineVerificata": true
   },
   {
    "id": "7bde1520b8db",
