@@ -154,3 +154,38 @@ button.pc-riga:hover, .pc-voce:hover, .pc-voce:focus-visible { background: color
 .pc-carb .carb-area { border-radius: calc(var(--raggio) + 4px); }
 @media (max-width: 1240px) { .pc-risposte-home { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 1100px) { #pc-testa nav { gap: 2px 9px; margin-left: 0; font-size: .88rem; } }
+
+/* --- farmacie: tutto in una pagina --- */
+.pc-farm { display: grid; grid-template-columns: minmax(270px, 300px) minmax(0, 1fr) minmax(320px, 400px); gap: 18px; align-items: start; }
+.pc-farm > * { min-width: 0; }
+.carb-mappa.pc-farm-mappa { top: 16px; height: calc(100vh - 32px); }
+.pc-farm-riga { align-items: flex-start; } .pc-farm-riga > .pc-testi { flex: 1; min-width: 0; } .pc-farm-riga > .pc-tasti { flex: none; flex-direction: column; align-items: stretch; margin: 0; }
+.pc-farm-numero { flex: none; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; background: #10854F; color: #fff; text-align: center; font-weight: 800; font-size: .85rem; }
+.pc-farm-numero.turno, .pc-farm-spillo.turno { background: #C6F432; color: #0A0F1E; }
+.pc-farm-nome { align-self: flex-start; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-align: left; cursor: pointer; } .pc-farm-nome:hover { text-decoration: underline; }
+.pc-farm-spillo { position: absolute; z-index: 1; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #10854F; color: #fff; font-weight: 800; cursor: pointer; }
+.pc-farm-spillo.turno { z-index: 2; }
+.pc-farm-link { border: 0; background: none; color: var(--etichetta); font: inherit; font-size: .95rem; font-weight: 800; cursor: pointer; }
+.pc-farm-mini { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.pc-farm-mini span { color: var(--secondario); font-size: .85rem; font-weight: 700; }
+.pc-farm-mini button { min-height: 32px; padding: 0; border: 0; border-radius: 9px; background: var(--vuoto); color: var(--testo); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.pc-farm-mini button.oggi { background: var(--lime); color: var(--su-lime); } .pc-farm-mini button:disabled { opacity: .35; cursor: default; }
+.pc-finestra.larga { width: min(1100px, 94vw); max-height: 92vh; }
+.pc-farm-cal { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.pc-farm-mese-testa { display: flex; align-items: center; justify-content: space-between; } .pc-farm-mese-testa h3 { margin: 0; font-size: 1.3rem; }
+.pc-farm-mese { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.pc-farm-mese span { text-align: center; color: var(--secondario); font-weight: 700; font-size: .85rem; }
+.pc-farm-mese button { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: 78px; padding: 6px 8px; border: 2px solid transparent; border-radius: 12px; background: var(--vuoto); color: var(--testo); font: inherit; text-align: left; line-height: 1.2; overflow-wrap: break-word; cursor: pointer; }
+.pc-farm-mese button small { font-size: .78rem; font-weight: 600; } .pc-farm-mese button.oggi { border-color: var(--lime); }
+.pc-farm-mese button[aria-pressed="true"] { background: var(--lime); color: var(--su-lime); } .pc-farm-mese button:disabled { opacity: .35; cursor: default; }
+.pc-farm-prossimo { display: flex; flex-direction: column; width: 100%; margin-top: 10px; padding: 10px 14px; border: 0; border-radius: 13px; background: var(--lime); color: var(--su-lime); font: inherit; text-align: left; cursor: pointer; }
+.pc-farm-sett { list-style: none; margin: 0; padding: 0; } .pc-farm-sett li { display: flex; gap: 14px; padding: 6px 8px; border-radius: 9px; } .pc-farm-sett li b { min-width: 64px; } .pc-farm-sett li.turno { background: var(--lime); color: var(--su-lime); }
+.pc-farm-servizio { padding: 5px 11px; border-radius: 999px; background: var(--vuoto); font-weight: 700; font-size: .9rem; }
+/* sotto i 1280 punti la mappa passa sopra l'elenco */
+@media (max-width: 1279px) {
+  .pc-farm { grid-template-columns: minmax(270px, 300px) minmax(0, 1fr); }
+  .pc-farm > aside:first-child { grid-row: 1 / span 2; }
+  .carb-mappa.pc-farm-mappa { grid-column: 2; grid-row: 1; position: static; height: 340px; min-height: 0; }
+}
+.pc-turno .pc-tasto { color: inherit; border-color: currentColor; }
+.pc-finestra :is(a.pc-tasto, a.pc-mappa) { text-decoration: none; }

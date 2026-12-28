@@ -5,7 +5,7 @@ import { statoBus } from './viste-bus.js';
 /** azioni: quello che le pagine possono chiedere (vai, ridisegna, apri...). */
 export const statoSito = (azioni) => ({
   dati: { storie: [], categorie: { ordine: [], nomi: {} }, ultimora: null, aggiornato: null },
-  meteo: null, rifiuti: null, necrologi: null, numeri: null, carburanti: null, cosaButto: null, turno: null, farmacie: null, farmacieErrore: false,
+  meteo: null, rifiuti: null, necrologi: null, numeri: null, carburanti: null, cosaButto: null, turno: null, farmacie: null, farmacieErrore: false, calendario: undefined,
   bus: undefined, busStrumento: 'viaggio', busStato: statoBus(), // undefined = non ancora caricato; null = non disponibile
   elezioni: undefined, elNotizie: null, elStrumento: 'candidati', elCandidato: null, elSolo: null,
   largo: true, vista: 'menu', categoria: 'top', ricerca: '',

@@ -6,7 +6,8 @@ import { elezioniVisibili } from './elezioni.js';
 import { INDIRIZZO_APP } from './config.js';
 import { indirizzo } from './indirizzi.js';
 import { home, notizie, cerca } from './pc-home.js';
-import { farmacie, rifiuti, meteo, necrologi, numeri, carburanti } from './pc-servizi.js';
+import { rifiuti, meteo, necrologi, numeri, carburanti } from './pc-servizi.js';
+import { farmacie } from './pc-farmacie.js';
 import { trasporti } from './pc-bus.js';
 import { vai, segno, tempo, finestra, nota, SEGNI } from './pc-pezzi.js';
 

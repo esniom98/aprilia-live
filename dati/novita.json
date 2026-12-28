@@ -2,6 +2,15 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.26.0",
+      "data": "2026-12-28",
+      "titolo": "Farmacie sul computer",
+      "voci": [
+        { "tipo": "novita", "sezione": "computer", "titolo": "Tutto in una pagina", "testo": "Turno, elenco con filtri e mappa, uno accanto all'altro." },
+        { "tipo": "novita", "sezione": "computer", "titolo": "Calendario da stampare", "testo": "Il mese intero dei turni, su un foglio." }
+      ]
+    },
+    {
       "versione": "0.25.0",
       "data": "2026-12-28",
       "titolo": "Farmacie rinnovate",
