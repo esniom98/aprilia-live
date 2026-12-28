@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "db970a2b2613",
+   "titolo": "“DISPERATA OPERA COMICA”, Venerdì 8 gennaio 2027, ore 21:00, Spazio47",
+   "sottotitolo": "Aprilia – Venerdì 8 gennaio 2027, alle ore 21:00, Spazio47 ospiterà “DISPERATA OPERA COMICA”, il nuovo...",
+   "link": "https://www.aprilianews.it/eventi/disperata-opera-comica-venerdi-8-gennaio-2027-ore-2100-spazio47/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Gianni-Bernardo-750x1061.png",
+   "data": "2026-12-28T17:59:51.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Gianni-Bernardo-750x1061.png"
+  },
+  {
    "id": "8c63a39a738d",
    "titolo": "BRUCIA DI NUOVO L’EX FREDDINDUSTRIA AD APRILIA",
    "sottotitolo": "L’ex Freddindustria di Aprilia ha preso di nuovo fuoco. Un’alta e robusta colonna di fumo si è resa visibile da diversi chilometri. Sul posto sono intervenuti i Vigili del Fuoco.…",
@@ -18,7 +36,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/985547692_1751629906673025_7968744751624803058_n-1024x576.jpg"
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/985547692_1751629906673025_7968744751624803058_n-1024x576.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "d20e4c8f76ec",
