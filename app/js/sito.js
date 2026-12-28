@@ -108,7 +108,10 @@ function disegna() {
   testa.replaceChildren(...testata);
   if (fuoco) testa.querySelector(`[href="${fuoco}"]`)?.focus({ preventScroll: true });
   $('app').dataset.fascia = fascia;
+  // gli elenchi che scorrono nel loro riquadro restano dov'erano
+  const scorsi = [...contenuto.querySelectorAll('[data-scorre]')].map((x) => [x.dataset.scorre, x.scrollTop]);
   contenuto.replaceChildren(...pagina);
+  for (const [nome, su] of scorsi) { const x = su && contenuto.querySelector(`[data-scorre="${nome}"]`); if (x) x.scrollTop = su; }
   if (scrollY !== y) scrollTo(0, y);
 }
 

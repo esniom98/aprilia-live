@@ -2,6 +2,8 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
+> **Versione 0.30.0 (28/12, richiesta di Simone: "sistemiamo la mappa delle farmacie e dei carburanti nella versione desktop. risulta tagliata", "sfruttiamo di più gli spazi ai lati"; in attesa della sua scelta e del via libera):** sul computer Farmacie e Carburanti stanno in una schermata, con la mappa intera, e tutto il sito è più largo (`docs/PANNELLO-E-DESKTOP.md` 4.1). Il telefono non cambia. Proposte in `app-prove/desktop-e-admin/mappe-28-12/`.
+>
 > **Versione 0.29.1 (28/12, richiesta di Simone: "Non voglio che esegua su chrome"; approvata il 28/12, PR 151):** app Android 1.1.0 in una finestra sua, senza Chrome, con la nostra barra sugli articoli. Chi ha la prima versione riceve l'invito a scaricarla. Vedi `docs/APP-ANDROID.md`.
 >
 > **Anteprime dei link condivisi (28/12, richiesta di Simone; l'app non cambia versione):** ogni sezione ha immagine, titolo e didascalia suoi quando si condivide il link (`sito/anteprime.mjs`, `app/icone/link/`; `docs/PANNELLO-E-DESKTOP.md` 6.3). In scelta: notizie condivise con un indirizzo di aprilialive.it, per far conoscere il sito e l'app (esempi in `app-prove/anteprime-link/notizie-condivise/`).
