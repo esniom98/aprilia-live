@@ -1,6 +1,45 @@
 {
  "articoli": [
   {
+   "id": "7bde1520b8db",
+   "titolo": "Aprilia, rapine in due farmacie: custodia cautelare per un 41enne",
+   "sottotitolo": "Un 41enne originario di Roma, già detenuto a Velletri per altra causa, è stato raggiunto da una misura cautelare per due rapine in farmacia del 23 ottobre 2024 ad Aprilia. [Leggi…",
+   "link": "https://www.telegolfo.com/aprilia-rapine-farmacie-custodia-cautelare-41enne/",
+   "immagine": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-rapine-in-due-farmacie-custodia-cautelare-per-un-41enne-001-1200x675.webp",
+   "data": "2026-12-28T18:48:46.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "#velletri",
+    "carabinieri",
+    "procura di latina",
+    "rapine in farmacia"
+   ],
+   "fonte": "Telegolfo",
+   "fonteId": "telegolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"custodia cautelare\" nel titolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-rapine-in-due-farmacie-custodia-cautelare-per-un-41enne-001-1200x675.webp"
+  },
+  {
+   "id": "91b3ec2fbdfc",
+   "titolo": "Ancora un incendio all'ex Freddindustria: nuovo allarme ad Aprilia",
+   "sottotitolo": "Dalla zona si è alzata una colonna di fumo nero ben visibile anche a distanza. L'intervento dei vigili del fuoco fra i capannoni di via Enna",
+   "link": "https://www.latinatoday.it/cronaca/incendio-ex-freddindustria-aprilia-28-dicembre-2026.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/55018500591786/incendio-aprilia-ex-freddindustria.jpg",
+   "data": "2026-12-28T18:15:35.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"incendio\" nel titolo (8 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "db970a2b2613",
    "titolo": "“DISPERATA OPERA COMICA”, Venerdì 8 gennaio 2027, ore 21:00, Spazio47",
    "sottotitolo": "Aprilia – Venerdì 8 gennaio 2027, alle ore 21:00, Spazio47 ospiterà “DISPERATA OPERA COMICA”, il nuovo...",
