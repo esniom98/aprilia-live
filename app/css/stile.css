@@ -999,3 +999,15 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .viste-pagina button[aria-pressed="true"] { color: var(--su-accento); }
 .carb-mappa > .viste-pagina { margin: 6px 10px; }
 .nec-cerca-tasto svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+
+/* --- sito per computer: il foglio dei turni del mese (pc.css non vale in stampa) --- */
+#pc-stampa { display: none; }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  :root, body { background: #fff !important; min-height: 0 !important; height: auto !important; }
+  body > *:not(#pc-stampa) { display: none !important; }
+  #pc-stampa { display: block; color: #000; background: #fff; font-size: 9pt; }
+  #pc-stampa h1 { font-size: 15pt; margin: 0 0 6pt; }
+  #pc-stampa table { width: 100%; border-collapse: collapse; }
+  #pc-stampa th, #pc-stampa td { border: 1px solid #999; padding: 1.5pt 5pt; text-align: left; line-height: 1.25; }
+}

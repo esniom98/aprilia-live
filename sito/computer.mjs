@@ -17,7 +17,7 @@ export function paginaComputer(dati, via) {
   const reti = Object.fromEntries([['urbani', dati.bus], ['cotral', dati.cotral], ['treni', dati.treni]].filter(([, d]) => d));
   return senzaBrowser(() => {
     const ctx = statoSito({});
-    Object.assign(ctx, { vista, categoria: categoria ?? 'top', dati: dati.notizie ?? ctx.dati, meteo: dati.meteo, rifiuti: dati.rifiuti, necrologi: dati.necrologi, numeri: dati.numeri, carburanti: dati.carburanti, cosaButto: dati['cosa-butto'], turno: dati.turno, farmacie: dati.farmacie, elezioni: dati.elezioni, elNotizie: dati['elezioni-notizie'], bus: unisciReti(reti) });
+    Object.assign(ctx, { vista, categoria: categoria ?? 'top', dati: dati.notizie ?? ctx.dati, meteo: dati.meteo, rifiuti: dati.rifiuti, necrologi: dati.necrologi, numeri: dati.numeri, carburanti: dati.carburanti, cosaButto: dati['cosa-butto'], turno: dati.turno, farmacie: dati.farmacie, calendario: dati['calendario-turni'], elezioni: dati.elezioni, elNotizie: dati['elezioni-notizie'], bus: unisciReti(reti) });
     if (zona) ctx.impostazioni.zonaRifiuti = zona;
     const vuota = DOPO.includes(vista);
     if (vuota) Object.assign(ctx, { necrologi: null });

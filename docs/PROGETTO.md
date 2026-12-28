@@ -2,6 +2,8 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
+> **Versione 0.26.0 (28/12, richiesta di Simone: "Miglioriamo anche per desktop", scelta "Unione delle due"):** sul computer le Farmacie sono in una pagina sola (turno e mese in piccolo, elenco con filtri per servizio, mappa), con il mese grande da stampare e la scheda di ogni farmacia (`docs/PANNELLO-E-DESKTOP.md` 4.1). Schermate in `app-prove/desktop-e-admin/versione-0.26.0/`.
+
 > **Versione 0.25.0 (28/12, richiesta di Simone: "Menù B", "Ok D1. Vai unisci tutto"):** Farmacie in tre viste (Elenco, Calendario, Mappa), ricerca per servizio, scheda della farmacia, condivisione su WhatsApp, avviso per il calendario 2027 (sezione 5.11). Barra in basso uguale in tutta l'app, con le viste di Trasporti, Carburanti ed Elezioni come linguette in alto (`docs/APP-MULTIFUNZIONE.md` 1 bis).
 
 > **Versione 0.24.0 (28/12, richiesta di Simone: "Ok 1 e 2 ... ok anche alla correzione della farmacia l'orologio"):** Farmacie: L'Orologio collegata alla ex San Michele (via Rossellini 55, 06 9258162), farmacia di turno "a chiamata" fuori orario, orari di oggi dal sito con "chiama per conferma" (sezione 5.11). Schermate di calendario turni, distanze e scheda farmacia in `app-prove/farmacie/proposte-28-12/`, da scegliere.
@@ -354,7 +356,7 @@ Il 1° di ogni mese (`.github/workflows/scopri-siti.yml`, `raccoglitore/src/scop
 - **Calendario** (`dati/calendario-turni.json`): dicembre 2026 dal PDF Asl; il raccoglitore aggiunge una volta al giorno i giorni nuovi pubblicati da farmaciediturno.org.
 - **Servizi**: campo `servizi` in `dati/farmacie.json`, letto da farmaciediturno.org il 28/12, aggiornato a mano.
 - **2027**: `.github/workflows/controlla-calendario.yml` ogni lunedì diventa rosso (email di GitHub) quando Federfarma Latina pubblica un PDF nuovo; lettera per la Asl in `docs/RICHIESTA-ASL.md` (da spedire a cura di Simone).
-- Il sito per computer mantiene la sua pagina Farmacie di prima.
+- Il sito per computer ha la sua pagina (`app/js/pc-farmacie.js`, dalla 0.26.0).
 
 ### 5.5 Ranking della homepage (stile Google News)
 Ogni storia (una o più notizie dello stesso fatto) ha un punteggio:

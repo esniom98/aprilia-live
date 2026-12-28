@@ -1,7 +1,7 @@
 // Avvio del sito per computer. È separato dall'app (main.js): index.html sceglie quale dei due caricare.
 // La pagina arriva già disegnata dal server (sito/computer.mjs): qui si aggiornano i dati e si fanno funzionare ricerca, scelte e collegamenti.
 import { seCambiaLarghezza } from './dom.js';
-import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_CARBURANTI, URL_COSA_BUTTO, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
+import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_CALENDARIO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_CARBURANTI, URL_COSA_BUTTO, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate } from './memoria.js';
 import { statoSito } from './pc-stato.js';
@@ -67,6 +67,7 @@ const FILE = {
   carburanti: uno('carburanti', URL_CARBURANTI, carburantiValidi),
   cosaButto: async () => { ctx.cosaButto ??= await scaricaJson(URL_COSA_BUTTO).then((d) => (cosaButtoValido(d) ? d : null)); },
   turno: uno('turno', URL_TURNO, Boolean),
+  calendario: uno('calendario', URL_CALENDARIO, (d) => Boolean(d?.giorni)),
   farmacie: async () => { ctx.farmacieErrore = false; await uno('farmacie', URL_FARMACIE, farmacieValide)().catch(() => {}); ctx.farmacieErrore = !ctx.farmacie; },
   elezioni: async () => { await Promise.allSettled([uno('elezioni', URL_ELEZIONI, elezioniValide)(), uno('elNotizie', URL_ELEZIONI_NOTIZIE, (d) => Array.isArray(d?.notizie))()]); ctx.elezioni ??= null; },
   bus: async () => {
@@ -76,7 +77,7 @@ const FILE = {
 };
 // Gli orari di bus e treni sono i file più grandi: solo la pagina Trasporti li aspetta
 const SUBITO = Object.keys(FILE).filter((f) => f !== 'bus');
-const firma = () => JSON.stringify([ctx.dati, ctx.meteo, ctx.rifiuti, ctx.necrologi, ctx.numeri, ctx.carburanti, ctx.turno, ctx.farmacie, ctx.elezioni, ctx.elNotizie, ctx.bus].map((x) => x && (x.aggiornato ?? x.data ?? true)).concat(!!ctx.cosaButto, ctx.farmacieErrore));
+const firma = () => JSON.stringify([ctx.dati, ctx.meteo, ctx.rifiuti, ctx.necrologi, ctx.numeri, ctx.carburanti, ctx.turno, ctx.farmacie, ctx.calendario, ctx.elezioni, ctx.elNotizie, ctx.bus].map((x) => x && (x.aggiornato ?? x.data ?? true)).concat(!!ctx.cosaButto, ctx.farmacieErrore));
 /** Scarica i file e ridisegna solo se è arrivato qualcosa di nuovo. Un file che non si scarica lascia quello di prima. */
 async function carica(...nomi) {
   const prima = firma();
@@ -127,7 +128,7 @@ function apri(url, nuova = true) {
   if (nuova) {
     if (new URL(url, document.baseURI).href !== location.href) { ricorda(); history.pushState(null, '', new URL(url, document.baseURI.replace(/#.*/, ''))); }
   }
-  chiudiMappa(); chiudiFoglio();
+  chiudiMappa(); chiudiFoglio(); document.querySelectorAll('dialog.pc-finestra').forEach((d) => d.close());
   document.querySelectorAll('dialog').forEach((d) => d.close());
   if (!leggiPagina()) { location.reload(); return; }
   if (ctx.vista !== 'cerca') ctx.ricerca = '';

@@ -1,6 +1,6 @@
-// Versione per computer: Farmacie, Rifiuti, Meteo, Necrologi e Numeri utili. I dati e i calcoli sono gli stessi del telefono.
+// Versione per computer: Rifiuti, Meteo, Necrologi e Numeri utili. I dati e i calcoli sono gli stessi del telefono.
 import { h, icona } from './dom.js';
-import { turniAdesso, quandoTurno, orarioTurno, filtraFarmacie, raggruppa, testoOrari, testoChiusura, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, validita, conOrariDiOggi } from './farmacie.js';
+import { turniAdesso, quandoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, conOrariDiOggi } from './farmacie.js';
 import { ZONE, TIPI, NOMI, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, piuGiorni, prossimiGiorni, tipoDelGiorno, tipoUsuale, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno as giornoSettimana, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi, cercaOggetto, cosaButtoValido } from './rifiuti.js';
 import { tessera } from './viste-rifiuti.js';
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati } from './meteo.js';
@@ -17,50 +17,6 @@ const adesso = (quando) => { const m = adessoAprilia(quando).minuti; return `${M
 const dataEOra = (quando) => `${maiuscola(dataEstesa(oggiIso(quando)))}, ore ${adesso(quando)}`;
 const voceUtile = (ctx, regola) => gruppiDi(ctx.numeri).flatMap((g) => g.voci).find((v) => regola.test(v.nome));
 const cercaMappa = (posto) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${posto}, Aprilia LT`)}`;
-
-// ---------- Farmacie ----------
-
-const PAGINA_TURNO = 'https://www.farmaciediturno.org/comune.asp?cod=59001';
-
-export function farmacie(ctx) {
-  const quando = new Date(), dati = ctx.farmacie, S = (ctx.pcFarmacie ??= { cerca: '', quali: 'aperte' });
-  const base = { titolo: 'Farmacie', sotto: dataEOra(quando), id: 'farmacie' };
-  if (!dati) return { ...base, corpo: [h('div', { class: 'pc-riquadro pc-imbottito' }, h('p', {}, ctx.farmacieErrore ? 'Non riesco a caricare l\'elenco delle farmacie. Controlla la connessione e riprova.' : 'Carico l\'elenco delle farmacie…'), h('div', { class: 'pc-tasti' }, ctx.farmacieErrore && h('button', { type: 'button', class: 'pc-tasto', onclick: () => ctx.caricaFarmacie() }, 'Riprova'), fuori(PAGINA_TURNO, { class: 'pc-tasto' }, 'Farmacia di turno sul sito ↗')))] };
-  const t = turniAdesso(ctx.turno, dati.farmacie, quando), guardia = voceUtile(ctx, /guardia medica/i);
-  const tasti = (f) => [linkChiama(f) && numero(ctx, linkChiama(f), numeroLeggibile(f.telefono), f.nome), linkMappa(f) && mappa(linkMappa(f), f.nome)].filter(Boolean);
-  const turno = (voce, i) => { const { nome, f } = voce; return h('section', { class: 'pc-turno', 'aria-label': 'Farmacia di turno' }, h('small', {}, i ? 'Di turno' : 'Di turno adesso'), h('strong', {}, f?.nome ?? nome), f?.indirizzo && h('span', {}, f.indirizzo), h('b', {}, quandoTurno(t, voce)), f && h('div', { class: 'pc-tasti' }, ...tasti(f))); };
-  const dopo = (etichetta, elenco) => elenco.length > 0 && riquadro(maiuscola(etichetta.toLowerCase()), {}, ...elenco.map(({ nome, f, turno: orario }) => h('div', { class: 'pc-riga' }, h('div', { class: 'pc-testi' }, h('b', {}, f?.nome ?? nome), f?.indirizzo && h('small', {}, f.indirizzo)), h('span', { class: 'pc-orario' }, /fino a domani/i.test(orario) ? 'anche la notte' : orarioTurno(orario)))));
-
-  const conOggi = conOrariDiOggi(dati, ctx.turno);
-  const g = raggruppa(dati.farmacie, quando, conOggi), soliti = validita(adessoAprilia(quando), dati) === 'soliti';
-  const aperte = g.aperte.map((x) => x.f.id), stato = new Map([...g.aperte, ...g.chiuse, ...g.incerte].map((x) => [x.f.id, x.stato]));
-  const tutte = [...g.aperte, ...g.chiuse, ...g.incerte].map((x) => x.f);
-  const lista = h('div', { class: 'pc-riquadro' });
-  const riga = (f) => h('article', { class: 'pc-riga farmacia' },
-    h('div', { class: 'pc-testi' }, h('b', {}, f.nome), h('small', {}, f.indirizzo ?? f.localita)),
-    h('div', { class: 'pc-testi' }, stato.get(f.id) && h('span', { class: `pc-stato ${stato.get(f.id).tipo === 'aperta' ? 'si' : 'no'}` }, stato.get(f.id).tipo === 'aperta' && segno('spunta'), stato.get(f.id).testo), stato.get(f.id)?.conferma && h('small', {}, 'Fonti non concordi: chiama per conferma'), h('small', {}, testoOrari(f, quando, conOggi)), !stato.get(f.id)?.conferma && testoChiusura(f) && h('small', {}, testoChiusura(f))),
-    h('div', { class: 'pc-tasti' }, ...tasti(f)));
-  const mostra = () => {
-    // cercando un nome si guarda in tutto l'elenco, non solo tra quelle aperte
-    const scelte = S.cerca.trim() ? filtraFarmacie(tutte, { cerca: S.cerca }) : S.quali === 'aperte' ? tutte.filter((f) => aperte.includes(f.id)) : tutte;
-    const vuoto = S.cerca.trim() ? 'Nessuna farmacia trovata.' : g.chiuse.some((x) => x.stato?.tipo === 'festivo') ? 'Oggi è festa: è aperta solo la farmacia di turno.' : t.ora.length ? 'In questo momento è aperta solo la farmacia di turno.' : 'In questo momento non risultano farmacie aperte.';
-    lista.replaceChildren(...(scelte.length ? scelte.map(riga) : [h('p', { class: 'vuoto' }, vuoto)]));
-  };
-  mostra();
-  const scegli = (quali) => () => { S.quali = quali; S.cerca = ''; ctx.ridisegna(); };
-  return { ...base,
-    destra: campo({ id: 'pc-cerca-farmacie', invito: 'Cerca farmacia o via', valore: S.cerca, cambia: (x) => { S.cerca = x; mostra(); } }),
-    corpo: [h('div', { class: 'pc-due farmacie' },
-      h('aside', { class: 'pc-colonna' },
-        ...(t.ora.length ? t.ora.map(turno) : [h('section', { class: 'pc-turno' }, h('small', {}, 'Di turno oggi'), h('strong', {}, 'Guarda chi è di turno'), h('div', { class: 'pc-tasti' }, fuori(PAGINA_TURNO, { class: 'pc-mappa' }, 'Apri il sito ↗')))]),
-        dopo(t.etichettaAnche || 'Anche', t.anche), dopo(t.etichettaDomani, t.domani),
-        guardia && h('section', { class: 'pc-riquadro pc-riga' }, segno('telefono'), h('div', { class: 'pc-testi' }, h('b', {}, 'Serve un medico?'), h('small', {}, 'Guardia medica')), numero(ctx, chiama(guardia.telefono), guardia.numero, guardia.nome, 'pc-numero'))),
-      h('div', { class: 'pc-colonna' },
-        h('div', { class: 'pc-pillole', role: 'group', 'aria-label': 'Quali farmacie' }, pillola(`${soliti ? 'Di solito aperte ora' : 'Aperte adesso'} (${aperte.length})`, S.quali === 'aperte', scegli('aperte'), 'aperte'), pillola(`Tutte e ${tutte.length}`, S.quali === 'tutte', scegli('tutte'), 'tutte'), fuori('https://www.google.com/maps/search/farmacia+vicino+a+me', { class: 'pc-pillola' }, 'Vicino a me ↗')),
-        soliti && nota(`Orari del ${dati.validoAnno}: il calendario nuovo non è ancora uscito. Prima di andare, chiama.`),
-        lista,
-        nota('Turni da ', fuori(ctx.turno?.fonte?.link ?? PAGINA_TURNO, {}, ctx.turno?.fonte?.nome ?? 'farmaciediturno.org'), ', orari da Federfarma Latina. Prima di partire conviene una telefonata. In emergenza 112.')))] };
-}
 
 // ---------- Rifiuti ----------
 
