@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { titoloCompleto, NOME_SITO, PAGINE } from '../app/js/indirizzi.js';
+import { titoloCompleto, PAGINE } from '../app/js/indirizzi.js';
 import { tutteLePagine, sicuro } from './pagine.mjs';
 import { paginaComputer } from './computer.mjs';
 
@@ -22,12 +22,12 @@ const cambia = (testo, cerca, nuovo) => {
   return testo.replace(cerca, () => nuovo);
 };
 
-// I dati strutturati (schema.org): nome e logo del sito nella pagina iniziale, il percorso ("Aprilia Live > Rifiuti > Zona 1") nelle altre.
+// I dati strutturati (schema.org): nome e logo del sito nella pagina iniziale (l'indirizzo non si mette tra i nomi, così Google non lo preferisce ad "Aprilia Live"), il percorso ("Aprilia Live > Rifiuti > Zona 1") nelle altre.
 const nomeBreve = (x) => x.breve ?? NOMI_BREVI[x.vista] ?? x.titolo;
 function datiStrutturati(pagina, tutte) {
   const home = `${DOMINIO}/`;
   if (pagina.vista === 'menu') return { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebSite', '@id': `${home}#sito`, name: 'Aprilia Live', alternateName: [NOME_SITO, 'aprilialive.it'], url: home, inLanguage: 'it', publisher: { '@id': `${home}#chi` } },
+    { '@type': 'WebSite', '@id': `${home}#sito`, name: 'Aprilia Live', alternateName: ['ApriliaLive'], url: home, inLanguage: 'it', publisher: { '@id': `${home}#chi` } },
     { '@type': 'Organization', '@id': `${home}#chi`, name: 'Aprilia Live', url: home, logo: `${DOMINIO}/icone/icona-512.png`, description: PAGINE.menu.descrizione }] };
   const sezione = tutte.find((x) => x.vista === pagina.vista); // la prima pagina di una sezione è quella principale (/rifiuti, /notizie)
   const passi = [tutte.find((x) => x.vista === 'menu'), sezione, sezione.via !== pagina.via && pagina].filter(Boolean);
