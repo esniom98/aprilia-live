@@ -3,41 +3,55 @@
 set -eu
 mkdir -p schermate
 foto() { adb exec-out screencap -p > "schermate/$1.png"; }
+schermo() { for _ in 1 2 3 4; do adb shell uiautomator dump /sdcard/schermo.xml > /dev/null 2>&1 && adb shell cat /sdcard/schermo.xml && return; sleep 3; done; echo 'schermo non letto'; }
 
-# La barra con l'indirizzo si vede? Nell'app non deve esserci, sull'articolo di un giornale sì (con la X per chiudere).
-schermo() { for _ in 1 2 3; do adb shell uiautomator dump /sdcard/schermo.xml > /dev/null 2>&1 && adb shell cat /sdcard/schermo.xml && return; sleep 3; done; echo 'schermo non letto'; }
-barra() { # $1: si o no; $2: dove siamo
-  local s; s=$(schermo)
-  local c=no; grep -q 'com.android.chrome:id/url_bar' <<< "$s" && c=si
-  if [ "$c" != "$1" ] || [[ "$s" == *'schermo non letto'* ]]; then
-    echo "::error::$2: barra dell'indirizzo = $c, doveva essere $1"
-    grep -o 'resource-id="[^"]\+"' <<< "$s" | sort -u | head -40 || true
-    esito=1
-  else echo "bene: $2"; fi
-}
 esito=0
+# controlla "dove siamo" "quello che si deve vedere". Chrome non deve comparire mai.
+controlla() {
+  local s; s=$(schermo)
+  if grep -q 'com.android.chrome' <<< "$s"; then echo "::error::$1: si vede Chrome"; esito=1; fi
+  if grep -qE "$2" <<< "$s"; then echo "bene: $1"; else
+    echo "::error::$1: non trovo $2"; esito=1
+    grep -oE '(text|content-desc|resource-id|package)="[^"]+"' <<< "$s" | sort -u | head -60 || true
+  fi
+}
+# Tocca il centro dell'elemento che contiene il testo; se non c'è non fa niente
+tocca() {
+  local b; b=$(schermo | tr '>' '\n' | grep -E "$1" | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ') || true
+  [ -n "$b" ] || { echo "non c'è da toccare: $1"; return 1; }
+  set -- $b
+  adb shell input tap $((($1 + $3) / 2)) $((($2 + $4) / 2))
+}
+NOSTRA='package="it.aprilialive.app"'
+apri() { adb shell am start -W -a android.intent.action.VIEW -d "https://aprilialive.it/$1" it.aprilialive.app > /dev/null; sleep 12; }
 
 adb install -r prova.apk
-# Senza la presentazione iniziale di Chrome, e fidandosi del sito anche se la firma di prova non è in assetlinks.json
-adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=https://aprilialive.it" > /data/local/tmp/chrome-command-line'
-adb shell am set-debug-app --persistent com.android.chrome
-adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS || true
-
 # Gli avvisi di altre app lente del telefono finto ("Pixel Launcher non risponde") coprirebbero la nostra
 adb shell settings put global hide_error_dialogs 1
-
 adb logcat -c
+
 adb shell am start -W -n it.aprilialive.app/.Avvio
 sleep 2; foto 1-avvio
-sleep 25; foto 2-menu
-adb shell am start -W -a android.intent.action.VIEW -d https://aprilialive.it/farmacie it.aprilialive.app
-sleep 15; foto 3-farmacie
-adb shell am start -W -a android.intent.action.VIEW -d https://aprilialive.it/notizie it.aprilialive.app
-sleep 15; foto 4-notizie; barra no 'Notizie a tutto schermo'
-adb shell input tap 436 1280 # il titolo della seconda notizia
-sleep 15; foto 5-articolo; barra si 'Articolo del giornale'
+sleep 23; foto 2-menu; controlla 'Menù nella nostra finestra' "$NOSTRA"; controlla 'Il menù è pieno' 'Farmaci'
+
+apri farmacie; foto 3-farmacie
+if tocca '[Vv]icin'; then sleep 4; foto 4-posizione; controlla 'Chiede la posizione' 'permissioncontroller'; adb shell input keyevent BACK; sleep 2; fi
+
+apri notizie; foto 5-notizie; controlla 'Notizie' "$NOSTRA"
+for y in 1280 1500 1050 800; do # il titolo di una notizia
+  adb shell input tap 436 $y; sleep 12
+  if schermo | grep -q 'it.aprilialive.app:id/chiudi'; then break; fi
+done
+foto 6-articolo; controlla 'Articolo con la nostra barra' 'it.aprilialive.app:id/chiudi'; controlla 'Tasto per il browser' 'Apri nel browser'
+if tocca 'id/chiudi'; then sleep 4; foto 7-chiuso; controlla 'La X torna alle notizie' 'it.aprilialive.app:id/pagina'; schermo | grep -q 'id/chiudi' && { echo '::error::la X non chiude'; esito=1; }; fi
+
+# Senza internet: l'app si apre lo stesso, con le ultime notizie scaricate
+adb shell svc wifi disable; adb shell svc data disable; sleep 3
+adb shell am force-stop it.aprilialive.app
+adb shell am start -W -n it.aprilialive.app/.Avvio
+sleep 12; foto 8-senza-rete; controlla 'Si apre senza internet' 'Farmaci'
 
 adb logcat -d > schermate/registro.txt
-if grep -A5 'FATAL EXCEPTION' schermate/registro.txt | grep -q 'it.aprilialive.app'; then echo '::error::L'"'"'app si è chiusa da sola'; exit 1; fi
+if grep -A8 'FATAL EXCEPTION' schermate/registro.txt | grep 'it.aprilialive.app'; then echo '::error::L'"'"'app si è chiusa da sola'; exit 1; fi
 adb shell pidof it.aprilialive.app
 exit $esito

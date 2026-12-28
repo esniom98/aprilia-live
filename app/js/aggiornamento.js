@@ -1,6 +1,6 @@
 // Finestra "Aggiorna per continuare": il messaggio lo scrive l'admin in dati/versione.json.
 import { h, icona, ICONE } from './dom.js';
-import { VERSIONE_APP, URL_VERSIONE, FILE_APP, APK_NUMERO, APK_FILE } from './config.js';
+import { VERSIONE_APP, URL_VERSIONE, FILE_APP, APK_NUMERO, APK_NOVITA, APK_FILE } from './config.js';
 import { scaricaJson } from './dati.js';
 import { serveAggiornamento, urlSicuro } from './logica.js';
 import { numeroApk } from './installa.js';
@@ -110,17 +110,17 @@ export function mostraFinestra(velo, info) {
   pulsante.focus();
 }
 
-// L'icona sta dentro il file APK e dal sito non si può cambiare: chi ne ha uno vecchio scarica quello nuovo e lo installa sopra.
+// Icona e finestre dell'app Android stanno nel file APK e dal sito non si possono cambiare: chi ne ha uno vecchio scarica quello nuovo e lo installa sopra.
 function finestraApk(velo) {
   const chiudi = h('button', { type: 'button', class: 'pulsante secondario', onclick: () => { velo.hidden = true; } }, 'Più tardi');
   const passi = h('p', { class: 'nota' }, 'Si installa sopra quella che hai: non perdi niente.');
   const scarica = h('a', { class: 'pulsante', href: APK_FILE, download: 'aprilia-live.apk', type: 'application/vnd.android.package-archive',
-    onclick: () => { passi.textContent = 'Quando ha finito, tocca "Apri" o la notifica del file, poi "Aggiorna".'; chiudi.textContent = 'Chiudi'; } }, 'Scarica la nuova icona');
+    onclick: () => { passi.textContent = 'Quando ha finito, tocca la notifica del file, poi "Aggiorna".'; chiudi.textContent = 'Chiudi'; } }, 'Scarica la nuova app');
   try { localStorage.setItem('al_apk_invito', oggiIso()); } catch { /* al massimo l'invito torna prima */ }
   velo.replaceChildren(h('div', { class: 'finestra', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'agg-titolo' },
     h('img', { src: 'icone/icona-192.png', alt: '', width: 88, height: 88 }),
-    h('h2', { id: 'agg-titolo' }, 'Aprilia Live ha una nuova icona'),
-    h('p', {}, 'Scaricala per vederla anche sul tuo telefono.'),
+    h('h2', { id: 'agg-titolo' }, APK_NOVITA.titolo),
+    h('p', {}, APK_NOVITA.testo),
     scarica, chiudi, passi));
   velo.hidden = false;
   scarica.focus();

@@ -1,27 +1,188 @@
 package it.aprilialive.app;
 
+import android.Manifest;
+import android.app.Activity;
+import android.app.DownloadManager;
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.view.View;
+import android.webkit.GeolocationPermissions;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
 
-import com.google.androidbrowserhelper.trusted.LauncherActivity;
+/**
+ * L'app: mostra aprilialive.it dentro una finestra sua, senza passare da Chrome.
+ * Gli articoli dei giornali si aprono in {@link Articolo}, mappe e telefonate nelle app del telefono.
+ */
+public class Avvio extends Activity {
+    private static final int RICHIESTA_POSIZIONE = 1;
 
-/** Apre aprilialive.it a tutto schermo. Le impostazioni sono in AndroidManifest.xml. */
-public class Avvio extends LauncherActivity {
+    private WebView pagina;
+    private View senzaRete;
+    private String origineInAttesa;
+    private GeolocationPermissions.Callback rispostaInAttesa;
+
     @Override
     protected void onCreate(Bundle stato) {
         super.onCreate(stato);
-        // Android 8.0 si blocca se una schermata trasparente decide l'orientamento
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.O) {
-            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT);
+        setContentView(R.layout.avvio);
+        Finestre.staDentroLeBarre(findViewById(R.id.tutto));
+        pagina = findViewById(R.id.pagina);
+        senzaRete = findViewById(R.id.senza_rete);
+        findViewById(R.id.riprova).setOnClickListener(v -> pagina.reload());
+
+        Finestre.prepara(pagina);
+        // Il sito riconosce l'app da qui, e dal numero capisce se è vecchia (numeroApk in app/js/installa.js)
+        pagina.getSettings().setUserAgentString(pagina.getSettings().getUserAgentString() + " ApriliaLive/" + BuildConfig.VERSION_CODE);
+        pagina.getSettings().setTextZoom(100); // la grandezza delle scritte si sceglie nelle Impostazioni dell'app
+        pagina.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        pagina.setWebViewClient(new Navigazione());
+        pagina.setWebChromeClient(new Permessi());
+        pagina.setDownloadListener((indirizzo, chi, disposizione, tipo, peso) -> scarica(Uri.parse(indirizzo), tipo));
+
+        if (stato == null || pagina.restoreState(stato) == null) pagina.loadUrl(daAprire(getIntent()));
+    }
+
+    /** L'indirizzo del collegamento toccato, se è del nostro sito; altrimenti il menù. */
+    private String daAprire(Intent richiesta) {
+        Uri dove = richiesta.getData();
+        return dove != null && Finestre.eNostro(dove) ? dove.toString() : getString(R.string.indirizzo);
+    }
+
+    @Override
+    protected void onNewIntent(Intent richiesta) {
+        super.onNewIntent(richiesta);
+        if (richiesta.getData() != null) pagina.loadUrl(daAprire(richiesta));
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle stato) {
+        super.onSaveInstanceState(stato);
+        pagina.saveState(stato);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        pagina.onResume();
+    }
+
+    @Override
+    protected void onPause() {
+        pagina.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        pagina.destroy();
+        super.onDestroy();
+    }
+
+    /** Il sito tiene il conto delle schermate (indietro.js): quando non c'è più niente dietro, l'app si chiude. */
+    @Override
+    public void onBackPressed() {
+        if (pagina.canGoBack()) pagina.goBack();
+        else super.onBackPressed();
+    }
+
+    private class Navigazione extends WebViewClient {
+        private boolean errore;
+
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView vista, WebResourceRequest richiesta) {
+            Uri dove = richiesta.getUrl();
+            if (!richiesta.isForMainFrame() || Finestre.eNostro(dove)) return false;
+            if ("aprilialive".equals(dove.getScheme())) condividi(dove);
+            else if (Finestre.eWeb(dove) && !Finestre.eDiUnaltraApp(dove)) startActivity(new Intent(Avvio.this, Articolo.class).setData(dove));
+            else Finestre.apriFuori(Avvio.this, dove);
+            return true;
+        }
+
+        @Override
+        public void onPageStarted(WebView vista, String indirizzo, Bitmap icona) {
+            errore = false;
+        }
+
+        @Override
+        public void onReceivedError(WebView vista, WebResourceRequest richiesta, WebResourceError problema) {
+            if (!richiesta.isForMainFrame()) return;
+            errore = true;
+            senzaRete.setVisibility(View.VISIBLE);
+        }
+
+        @Override
+        public void onPageFinished(WebView vista, String indirizzo) {
+            if (!errore) senzaRete.setVisibility(View.GONE);
+        }
+
+        /** Il telefono, a corto di memoria, ha chiuso la pagina: si riparte invece di chiudere l'app. */
+        @Override
+        public boolean onRenderProcessGone(WebView vista, RenderProcessGoneDetail dettaglio) {
+            recreate();
+            return true;
         }
     }
 
-    /** Dice al sito il numero di questa app: se è vecchia, il sito propone il file nuovo (aggiornamento.js). */
+    /** "aprilialive:condividi?titolo=...&testo=...": il menù di condivisione del telefono (condividi.js). */
+    private void condividi(Uri dati) {
+        Uri domanda = Uri.parse("https://aprilialive.it/?" + dati.toString().replaceFirst("^[^?]*\\?", "")); // così Android sa leggerne i pezzi
+        String testo = domanda.getQueryParameter("testo");
+        if (testo == null) return;
+        Intent invio = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, testo)
+                .putExtra(Intent.EXTRA_SUBJECT, domanda.getQueryParameter("titolo"));
+        startActivity(Intent.createChooser(invio, null));
+    }
+
+    private class Permessi extends WebChromeClient {
+        @Override
+        public void onGeolocationPermissionsShowPrompt(String origine, GeolocationPermissions.Callback risposta) {
+            if (!Finestre.eNostro(Uri.parse(origine))) {
+                risposta.invoke(origine, false, false);
+            } else if (haPosizione()) {
+                risposta.invoke(origine, true, false);
+            } else {
+                origineInAttesa = origine;
+                rispostaInAttesa = risposta;
+                requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, RICHIESTA_POSIZIONE);
+            }
+        }
+    }
+
+    /** Basta anche la posizione approssimativa. */
+    private boolean haPosizione() {
+        return checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
     @Override
-    protected Uri getLaunchingUrl() {
-        return super.getLaunchingUrl().buildUpon()
-                .appendQueryParameter("apk", String.valueOf(BuildConfig.VERSION_CODE)).build();
+    public void onRequestPermissionsResult(int richiesta, String[] permessi, int[] esiti) {
+        super.onRequestPermissionsResult(richiesta, permessi, esiti);
+        if (richiesta != RICHIESTA_POSIZIONE || rispostaInAttesa == null) return;
+        rispostaInAttesa.invoke(origineInAttesa, haPosizione(), false);
+        rispostaInAttesa = null;
+    }
+
+    /** Il file dell'app nuova: lo scarica il telefono, e la sua notifica apre l'installazione. */
+    private void scarica(Uri file, String tipo) {
+        if (!Finestre.eNostro(file)) return;
+        String nome = file.getLastPathSegment();
+        getSystemService(DownloadManager.class).enqueue(new DownloadManager.Request(file)
+                .setTitle(nome)
+                .setMimeType(nome != null && nome.endsWith(".apk") ? "application/vnd.android.package-archive" : tipo)
+                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                .setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, nome));
+        Toast.makeText(this, R.string.scarico, Toast.LENGTH_LONG).show();
     }
 }

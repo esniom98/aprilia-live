@@ -1,0 +1,61 @@
+package it.aprilialive.app;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.Insets;
+import android.net.Uri;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.widget.Toast;
+
+/** Quello che hanno in comune l'app e l'articolo. */
+final class Finestre {
+    private Finestre() { }
+
+    static boolean eNostro(Uri dove) {
+        return "https".equals(dove.getScheme()) && "aprilialive.it".equals(dove.getHost());
+    }
+
+    static boolean eWeb(Uri dove) {
+        return "https".equals(dove.getScheme()) || "http".equals(dove.getScheme());
+    }
+
+    /** Indirizzi web che è meglio aprire con la loro app: Google Maps e WhatsApp. */
+    static boolean eDiUnaltraApp(Uri dove) {
+        String sito = String.valueOf(dove.getHost()), pagina = String.valueOf(dove.getPath());
+        return sito.equals("wa.me") || sito.equals("maps.google.com") || sito.equals("maps.app.goo.gl")
+                || (sito.matches("(www\\.)?google\\.(com|it)") && pagina.startsWith("/maps"));
+    }
+
+    static void apriFuori(Activity da, Uri dove) {
+        if (!String.valueOf(dove.getScheme()).matches("https?|tel|mailto|sms|geo|whatsapp")) return;
+        try {
+            da.startActivity(new Intent(Intent.ACTION_VIEW, dove).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (ActivityNotFoundException | SecurityException e) {
+            Toast.makeText(da, R.string.nessuna_app, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    static void prepara(WebView pagina) {
+        WebSettings s = pagina.getSettings();
+        s.setJavaScriptEnabled(true); // senza, né il sito né i giornali funzionano
+        s.setDomStorageEnabled(true); // preferenze e notizie salvate
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        pagina.setBackgroundColor(pagina.getContext().getColor(R.color.sfondo));
+    }
+
+    /** Dalle ultime versioni di Android le app arrivano fin sotto l'ora e i tasti: qui si lascia lo spazio, anche per la tastiera. */
+    static void staDentroLeBarre(View tutto) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return; // prima ci pensa Android
+        tutto.setOnApplyWindowInsetsListener((v, spazi) -> {
+            Insets i = spazi.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            v.setPadding(i.left, i.top, i.right, i.bottom);
+            return WindowInsets.CONSUMED;
+        });
+    }
+}
