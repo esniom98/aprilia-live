@@ -1,6 +1,30 @@
 {
  "articoli": [
   {
+   "id": "587e60799b67",
+   "titolo": "“SPAZIO alla Musica”: cinque domeniche tra note, parole e arte",
+   "sottotitolo": "Al via a Spazio47 “SPAZIO alla Musica”: 5 concerti tra classica, opera e racconto per rendere la musica un bene comune, tra le note del duo Querini-Berti e gli acquerelli di Rosa…",
+   "link": "https://www.sferamagazine.it/aprilia/eventi/spazio-alla-musica-cinque-domeniche-tra-note-parole-e-arte/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/LOCANDINA-212x300.jpg",
+   "data": "2026-12-28T14:50:04.000Z",
+   "sezioniSito": [
+    "eventi",
+    "aprilia",
+    "barbara calandro",
+    "concerti",
+    "eventi",
+    "musica",
+    "spazio47"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"musica\" nel titolo, \"arte\" nel titolo, \"concert\" nel sottotitolo, \"musica\" nel sottotitolo (20 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/LOCANDINA-212x300.jpg"
+  },
+  {
    "id": "db68bd7334d5",
    "titolo": "Meteo Aprilia, 29 dicembre 2026: sole protagonista e temperature in calo verso sera",
    "sottotitolo": "Ad Aprilia il 29 dicembre 2026 si prospetta una giornata stabile: ecco quando arriveranno le poche nubi e come varieranno le temperature.",
@@ -15,6 +39,23 @@
    "categoria": "annunci",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "377000e20198",
+   "titolo": "Due rapine in farmacia in rapida successione: il malvivente imbracciava un fucile a canne mozze",
+   "sottotitolo": "Un 41enne è stato arrestato per i due colpi avvenuti ai danni di altrettanti esercizi della città di Aprilia. Decisive le immagini della videosorveglianza. Individuato anche il…",
+   "link": "https://www.latinatoday.it/cronaca/rapine-farmacie-aprilia-arrestato-28-dicembre-2026.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/54482080275822/farmacia_generica-2.jpg",
+   "data": "2026-12-28T14:00:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"arrest\" nel sottotitolo (9 punti)",
    "immagineVerificata": true
   },
   {
