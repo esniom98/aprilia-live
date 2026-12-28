@@ -158,9 +158,10 @@ export function decidiScorrimento({ dx, velocita = 0, larghezza }, { quota = 0.3
 }
 
 // Tasto "Condividi": si condivide il link all'articolo ORIGINALE (giusto verso il giornale),
-// con sotto "Letta su Aprilia LIVE" e il link per aprire o installare l'app.
+// con sotto "Letta su Aprilia LIVE" e il link dell'app. Con la pagina della notizia su aprilialive.it (linkNostro) basta quella.
 // Tutto nel testo (non nel campo "url"): così WhatsApp e Telegram lo mostrano sempre nello stesso ordine.
-export function testoCondivisione(storia, indirizzoApp) {
+export function testoCondivisione(storia, indirizzoApp, linkNostro) {
+  if (urlSicuro(linkNostro)) return { title: String(storia?.titolo ?? '').trim(), text: [String(storia?.titolo ?? '').trim(), linkNostro].filter(Boolean).join('\n') };
   const link = urlSicuro(storia?.link);
   const titolo = String(storia?.titolo ?? '').trim();
   const app = urlSicuro(indirizzoApp);

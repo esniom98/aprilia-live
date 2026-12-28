@@ -1,0 +1,8 @@
+{
+  "name": "aprilia-live-sito",
+  "private": true,
+  "type": "module",
+  "description": "Serve solo alle immagini delle notizie condivise (condivise.mjs): genera.mjs non usa librerie.",
+  "scripts": { "test": "node --test" },
+  "dependencies": { "sharp": "^0.35.6" }
+}

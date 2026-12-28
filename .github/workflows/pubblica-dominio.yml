@@ -1,6 +1,6 @@
 name: Pubblica sul dominio
 
-# Prepara il sito per aprilialive.it (sito/genera.mjs) e lo mette su Cloudflare. Riparte ogni ora perché il testo delle pagine
+# Prepara il sito per aprilialive.it (sito/genera.mjs) e lo mette su Cloudflare. Riparte ogni ora, e quando arriva una notizia nuova, perché il testo delle pagine
 # (farmacia di turno, rifiuti, meteo, notizie) sia sempre di oggi anche per Google. Il cron salta spesso: lo fa ripartire raccogli.yml, il cron resta di riserva.
 # Servono due valori in Settings > Secrets and variables > Actions: CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. Finché mancano, o finché il dominio non è
 # passato a Cloudflare, non pubblica niente e non dà errore.
@@ -49,6 +49,28 @@ jobs:
       - name: Prepara le pagine
         if: steps.pronto.outputs.si
         run: node sito/genera.mjs
+      # Le pagine /n/... delle notizie condivise, con la foto e la fascia (sito/condivise.mjs). Le immagini già fatte restano nella cache di GitHub.
+      # Se le librerie non si installano le pagine ci sono lo stesso, con l'immagine generale; se non riesce il resto, il sito esce comunque.
+      - uses: actions/cache/restore@v4
+        if: steps.pronto.outputs.si
+        with:
+          path: .cache/condivise
+          key: condivise-${{ github.run_id }}
+          restore-keys: condivise-
+      - name: Prepara le notizie da condividere
+        id: condivise
+        if: steps.pronto.outputs.si
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          npm ci --prefix sito --no-audit --no-fund || echo "::warning::sharp non installato"
+          npm test --prefix sito
+          node sito/condivise.mjs
+      - uses: actions/cache/save@v4
+        if: steps.pronto.outputs.si && steps.condivise.outputs.nuove > 0
+        with:
+          path: .cache/condivise
+          key: condivise-${{ github.run_id }}
       - name: Pubblica su Cloudflare
         if: steps.pronto.outputs.si
         run: npx --yes wrangler@4 deploy --config sito/wrangler.jsonc

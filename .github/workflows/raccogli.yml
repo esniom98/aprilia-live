@@ -111,8 +111,14 @@ jobs:
         timeout-minutes: 4
         run: node raccoglitore/src/aggiorna-carburanti.mjs
       - name: Salva i dati nuovi
+        id: salva
         if: steps.serve.outputs.fare == 'si'
         run: |
+          # notizie che prima non c'erano: servono subito le loro pagine da condividere (sito/condivise.mjs)
+          git show HEAD:dati/archivio.json > /tmp/archivio-prima.json
+          nuove=$(node -e 'const l = (f) => JSON.parse(require("fs").readFileSync(f, "utf8")).articoli.map((x) => x.id); const prima = new Set(l("/tmp/archivio-prima.json")); console.log(l("dati/archivio.json").filter((x) => !prima.has(x)).length)' || echo 0)
+          echo "Notizie nuove: $nuove"
+          echo "nuove=$nuove" >> "$GITHUB_OUTPUT"
           git config user.name "aprilia-live-bot"
           git config user.email "aprilia-live-bot@users.noreply.github.com"
           git add dati/archivio.json dati/notizie.json dati/stato.json dati/giudizi.json dati/suggerimenti-categorie.json dati/meteo.json dati/turno.json dati/calendario-turni.json dati/rifiuti.json dati/necrologi.json dati/bus.json dati/cotral.json dati/treni.json dati/elezioni-notizie.json
@@ -125,17 +131,18 @@ jobs:
             git push
           fi
       # il cron orario di pubblica-dominio.yml salta spesso (il 25/12: 2 giri in 11 ore), quindi il sito per Google lo fa ripartire questo giro,
-      # se l'ultima pubblicazione è di almeno 50 minuti fa
+      # se ci sono notizie nuove (la pagina per condividerle deve esserci subito) o se l'ultima pubblicazione è di almeno 50 minuti fa
       - name: Aggiorna le pagine di aprilialive.it
         if: steps.serve.outputs.fare == 'si'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          NUOVE: ${{ steps.salva.outputs.nuove }}
         run: |
           ultima=$(gh api "repos/${{ github.repository }}/actions/workflows/pubblica-dominio.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // "2000-01-01T00:00:00Z"')
           eta=$(( ($(date +%s) - $(date -d "$ultima" +%s)) / 60 ))
           echo "Ultima pubblicazione: $eta minuti fa"
-          if [ "$eta" -ge 50 ]; then gh api -X POST "repos/${{ github.repository }}/actions/workflows/pubblica-dominio.yml/dispatches" -f ref=main; fi
+          if [ "$eta" -ge 50 ] || [ "${NUOVE:-0}" -gt 0 ]; then gh api -X POST "repos/${{ github.repository }}/actions/workflows/pubblica-dominio.yml/dispatches" -f ref=main; fi
       - name: Metti in coda il giro successivo e aspetta
         if: always() && steps.serve.outputs.fare == 'si'
         env:
