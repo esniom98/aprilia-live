@@ -6,7 +6,7 @@ import { schedeMenu, cardElezioni } from './viste-menu.js';
 import { PERCORSI } from './viste-barra.js';
 import { elezioniVisibili } from './elezioni.js';
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale } from './meteo.js';
-import { turniAdesso, quandoTurno, statoFarmacia, adessoAprilia } from './farmacie.js';
+import { turniAdesso, quandoTurno, statoFarmacia, adessoAprilia, conOrariDiOggi } from './farmacie.js';
 import { oggiIso } from './rifiuti.js';
 import { indirizzo } from './indirizzi.js';
 import { gruppiDi } from './numeri.js';
@@ -91,7 +91,7 @@ function righe(ctx, domanda) {
   return { quante: quanteRisposte(r), righe: [
     ...r.pagine.slice(0, 2).map((v) => ({ gruppo: 'Pagine', vista: v, titolo: PAGINE[v][0], sotto: PAGINE[v][1](s), va: v })),
     ...r.oggetti.map((o) => ({ gruppo: 'Dove si butta', vista: 'rifiuti', titolo: o.nome, sotto: doveVa(ctx, o), va: 'rifiuti', prima: () => { ctx.pcOggetto = o.nome; } })),
-    ...r.farmacie.map((f) => ({ gruppo: 'Farmacie', vista: 'farmacie', titolo: f.nome, sotto: [f.indirizzo, statoFarmacia(f, quando, ctx.farmacie)?.testo].filter(Boolean).join(' · '), va: 'farmacie', prima: () => { ctx.pcFarmacie = { cerca: f.nome, quali: 'tutte' }; } })),
+    ...r.farmacie.map((f) => ({ gruppo: 'Farmacie', vista: 'farmacie', titolo: f.nome, sotto: [f.indirizzo, statoFarmacia(f, quando, conOrariDiOggi(ctx.farmacie, ctx.turno))?.testo].filter(Boolean).join(' · '), va: 'farmacie', prima: () => { ctx.pcFarmacie = { cerca: f.nome, quali: 'tutte' }; } })),
     ...r.numeri.map((v) => ({ gruppo: 'Numeri utili', vista: 'numeri', titolo: v.nome, sotto: v.descrizione ?? v.indirizzo, va: 'numeri', lato: v.numero })),
     ...r.posti.map((p) => ({ gruppo: 'Come arrivare', vista: 'bus', titolo: `Come arrivare: ${p.nome}`, sotto: 'Autobus, Cotral e treni', va: 'bus', prima: () => Object.assign(ctx.busStato, { a: p.id, corsa: null, giorno: null }) })),
     ...r.annunci.map((a) => ({ gruppo: 'Necrologi', vista: 'necrologi', titolo: a.nome, sotto: rigaFunerale(a, oggi, minuti), link: a.link })),

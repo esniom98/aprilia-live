@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { leggiTurni, costruisciTurno, serveAggiornare } from '../src/turni.mjs';
+import { leggiTurni, leggiFasce, costruisciTurno, serveAggiornare } from '../src/turni.mjs';
 
 const html = new TextDecoder('iso-8859-1').decode(readFileSync(new URL('./fixture/farmaciediturno.html', import.meta.url)));
 // la pagina vera ha 19 farmacie: la prova ne usa 3, quindi duplichiamo i blocchi per arrivare a 5
@@ -33,7 +33,7 @@ test('si rilegge la pagina solo se serve', () => {
   const adesso = Date.parse('2026-12-16T12:00:00Z');
   assert.equal(serveAggiornare(null, '2026-12-16', adesso), true);
   assert.equal(serveAggiornare({ data: '2026-12-15', controllato: '2026-12-16T11:59:00Z' }, '2026-12-16', adesso), true);
-  assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T11:00:00Z', domani: null }, '2026-12-16', adesso), false);
+  assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T11:00:00Z', domani: null, orari: {} }, '2026-12-16', adesso), false);
   assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T08:00:00Z', domani: null }, '2026-12-16', adesso), true);
   assert.equal(serveAggiornare({ data: '2026-12-16', controllato: '2026-12-16T11:59:00Z' }, '2026-12-16', adesso), true, 'file senza "domani": si rilegge una volta');
 });
@@ -51,4 +51,13 @@ test('la pagina di domani si legge e finisce in "domani"', () => {
 test('legge anche "Turno*:" con l\'asterisco e gli spazi &nbsp;', () => {
   const v = html5.replace(/Turno:/g, 'Turno*:').replace('8:30 fino a domani', '0:00-13:00&nbsp;&nbsp;&nbsp;15:00-19:30');
   assert.equal(leggiTurni(v).turni[0].turno, '0:00-13:00 15:00-19:30');
+});
+
+test('legge gli orari di apertura di oggi e riconosce L\'Orologio', () => {
+  const r = leggiTurni(html5);
+  assert.ok(Object.keys(r.orari).length > 0);
+  assert.deepEqual(leggiFasce('8:30-13:00 e 15:00-19:30 '), [['8:30', '13:00'], ['15:00', '19:30']]);
+  assert.deepEqual(leggiFasce('Chiusa'), []);
+  assert.equal(leggiFasce('boh'), null);
+  assert.equal(leggiTurni(html5.replace(/>ASOLE</g, ">L'OROLOGIO<")).turni[0].id, 'san-michele');
 });

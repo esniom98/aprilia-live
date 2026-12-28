@@ -351,11 +351,13 @@
     },
     {
       "id": "san-michele",
-      "nome": "Farmacia San Michele",
+      "nome": "Farmacia L'Orologio (ex San Michele)",
       "zona": "citta",
-      "indirizzo": null,
-      "indirizzoSicuro": false,
-      "telefono": null,
+      "indirizzo": "Via Rossellini 55",
+      "indirizzoSicuro": true,
+      "telefono": "069258162",
+      "telefonoFonte": "farmaciediturno.org e Studio 93 (stesso numero), controllato il 28/12",
+      "cercaMaps": "Farmacia L'Orologio",
       "orari": {
         "inverno": [
           [
@@ -382,7 +384,7 @@
         "giorno": 6,
         "parte": "pomeriggio"
       },
-      "note": "Indirizzo da confermare: via Rossellini o via Carroceto 37"
+      "note": "Nel PDF Asl è ancora 'San Michele'. Via Rossellini 55 da farmaciediturno.org e dal registro del Ministero; Studio 93 (2023) scriveva via Carroceto 37"
     },
     {
       "id": "toscanini",

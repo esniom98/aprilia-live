@@ -32,7 +32,8 @@ test('mai un numero o una mappa senza conferma', () => {
   assert.equal(nomeMaps({ nome: 'Farmacia Lupo · Campoverde' }), 'Farmacia Lupo');
   assert.equal(nomeMaps({ nome: 'Dr Max · via Ponchielli', cercaMaps: 'Dr Max Ponchielli' }), 'Dr Max Ponchielli');
   assert.match(linkMappa(per('farma-aprilia')), /Via%20Inghilterra%20108/, 'indirizzo confermato da due elenchi');
-  assert.equal(linkMappa(per('san-michele')), null, 'indirizzo in contrasto: niente mappa');
+  assert.equal(linkMappa(per('toscanini') && { ...per('toscanini'), indirizzoSicuro: false }), null, 'indirizzo incerto: niente mappa');
+  assert.equal(linkChiama(per('san-michele')), 'tel:069258162');
 });
 
 test('ora di Aprilia anche se il telefono ha un altro fuso', () => {
@@ -191,7 +192,21 @@ test('farmacia di turno: oggi, stanotte e domani', async () => {
   assert.equal(orarioTurno('8:30 fino a domani'), 'dalle 8:30, tutta la notte');
   assert.equal(orarioTurno(''), '');
   const { quandoTurno } = await import('../js/farmacie.js');
-  assert.equal(quandoTurno(sera, sera.ora[0]), 'Aperta tutta la notte, fino alle 8:30');
-  assert.equal(quandoTurno(notte, notte.ora[0]), 'Aperta ora, fino alle 8:30');
+  assert.equal(quandoTurno(sera, sera.ora[0]), 'Ora a chiamata: telefona prima di andare');
+  assert.equal(quandoTurno(notte, notte.ora[0]), 'Di notte a chiamata, fino alle 8:30: telefona prima');
+  assert.equal(quandoTurno(giorno, giorno.ora[0]), 'Aperta fino alle 13:00, poi a chiamata');
   assert.equal(quandoTurno(sera, null), '');
+});
+
+test('orari di oggi dal sito: valgono solo oggi, e se non tornano con quelli Asl si chiede conferma', async () => {
+  const { conOrariDiOggi } = await import('../js/farmacie.js');
+  const turno = { data: '2026-12-28', orari: { ratuis: [['8:30', '13:00'], ['15:30', '19:30']], asole: [['8:30', '13:00'], ['15:00', '19:30']], toscanini: [] } };
+  const d = conOrariDiOggi(dati, turno);
+  const lunedi = alle('2026-12-28', '10:00');
+  assert.deepEqual(statoFarmacia(per('ratuis'), lunedi, d), { tipo: 'aperta', testo: 'Aperta fino alle 13:00', conferma: true });
+  assert.deepEqual(statoFarmacia(per('asole'), lunedi, d), { tipo: 'aperta', testo: 'Aperta fino alle 13:00', conferma: false });
+  assert.equal(statoFarmacia(per('asole'), alle('2026-12-28', '14:00'), d).testo, 'Chiusa · riapre alle 15:00');
+  assert.equal(testoOrari(per('asole'), lunedi, d), 'Oggi 8:30–13:00 · 15:00–19:30');
+  assert.equal(testoOrari(per('toscanini'), lunedi, d), 'Oggi chiusa');
+  assert.equal(statoFarmacia(per('ratuis'), alle('2026-12-29', '10:00'), d).conferma, undefined, 'il giorno dopo gli orari vecchi non valgono');
 });

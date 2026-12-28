@@ -1,6 +1,6 @@
 // Farmacia di turno di Aprilia, letta da farmaciediturno.org (Media10).
 // Regole di buona educazione: DUE pagine (oggi e domani), poche volte al giorno (vedi serveAggiornare), robots.txt rispettato,
-// niente copia dell'elenco: si tiene solo "chi è di turno oggi" e si dà sempre il nome della fonte con il link.
+// niente copia dell'elenco: si tiene solo "chi è di turno oggi" e gli orari di apertura di oggi, e si dà sempre il nome della fonte con il link.
 // Se la data della pagina non è quella di oggi, o la pagina cambia aspetto, non si scrive niente e l'app non mostra il turno.
 import { USER_AGENT } from './immagini.mjs';
 import { vietato, leggiRobots } from './robots.mjs';
@@ -15,28 +15,35 @@ export const NOMI = {
   'NENCINI': 'nencini', 'COMUNALE AGROVERDE': 'agroverde', 'SAVO': 'savo', 'RATUIS': 'ratuis', 'ASOLE': 'asole',
   'DR MAX STADIO': 'palmieri-dr-max-lauri', 'COMUNALE APRILIA NORD': 'aprilia-nord', 'DR MAX': 'dr-max-ponchielli',
   'FARMA APRILIA': 'farma-aprilia', "SANT'ANTONIO": 'gianni', 'ARPAIA': 'arpaia', 'DEL CAMPO': 'del-campo',
-  'FIORILLO': 'fiorillo', 'LILIUM': 'lilium', 'SAN GIUSEPPE': 'marcon', 'LUPO': 'lupo', 'QUARTA': 'quarta'
+  'FIORILLO': 'fiorillo', 'LILIUM': 'lilium', 'SAN GIUSEPPE': 'marcon', 'LUPO': 'lupo', 'QUARTA': 'quarta', "L'OROLOGIO": 'san-michele'
 };
 
 const pulisci = (t) => String(t ?? '').replace(/&nbsp;/g, ' ').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
-/** Legge la pagina (di oggi o di domani): { data: 'AAAA-MM-GG', turni: [{ nome, id, turno }] } oppure null se non riconosce la pagina. */
+/** "8:30-13:00 e 15:00-19:30" -> [['8:30','13:00'], ['15:00','19:30']]; "Chiusa" -> []; testo non riconosciuto -> null. */
+export function leggiFasce(testo) {
+  const t = pulisci(testo);
+  const fasce = [...t.matchAll(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/g)].map((m) => [m[1], m[2]]);
+  return fasce.length ? fasce : /^chius/i.test(t) ? [] : null;
+}
+
+/** Legge la pagina (di oggi o di domani): { data: 'AAAA-MM-GG', turni: [{ nome, id, turno }], orari: { id: fasce } } oppure null se non riconosce la pagina. */
 export function leggiTurni(html) {
   const dm = /di (?:oggi|domani) (\d{2})\/(\d{2})\/(\d{4})/.exec(String(html ?? ''));
   if (!dm) return null;
   const parti = String(html).split('class="farmacia-box"').slice(1);
   if (parti.length < 5) return null; // Aprilia ne ha 19: meno di 5 vuol dire che la pagina è cambiata
-  const turni = [];
+  const turni = [], orari = {};
   for (const p of parti) {
     const nome = /pharmacyname">([^<]*)</.exec(p)?.[1];
     if (!nome) return null;
+    const id = NOMI[pulisci(nome).toUpperCase()] ?? null;
     const t = /Turno\*?:\s*([^<]*)/.exec(p)?.[1];
-    if (t) {
-      const nomePulito = pulisci(nome).toUpperCase();
-      turni.push({ nome: pulisci(nome), id: NOMI[nomePulito] ?? null, turno: pulisci(t) });
-    }
+    if (t) turni.push({ nome: pulisci(nome), id, turno: pulisci(t) });
+    const fasce = id && leggiFasce(/Apertura:\s*([^<]*)/.exec(p)?.[1]);
+    if (fasce) orari[id] = fasce;
   }
-  return { data: `${dm[3]}-${dm[2]}-${dm[1]}`, turni };
+  return { data: `${dm[3]}-${dm[2]}-${dm[1]}`, turni, orari };
 }
 
 /** Giorno dopo una data 'AAAA-MM-GG'. */
@@ -49,7 +56,7 @@ export function costruisciTurno(html, oggi, adesso = new Date(), htmlDomani = nu
   if (!r || r.data !== oggi) return null;
   const d = htmlDomani ? leggiTurni(htmlDomani) : null;
   const domani = d && d.data === giornoDopo(oggi) && d.turni.length ? { data: d.data, turni: d.turni } : null;
-  return { data: r.data, controllato: adesso.toISOString(), turni: r.turni, domani, fonte: FONTE };
+  return { data: r.data, controllato: adesso.toISOString(), turni: r.turni, orari: r.orari, domani, fonte: FONTE };
 }
 
 export const dataItalia = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(d);
@@ -57,7 +64,7 @@ export const dataItalia = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', {
 /** Per non disturbare il sito: si rilegge solo se il file non è di oggi o l'ultimo controllo ha più di 3 ore. */
 export function serveAggiornare(attuale, oggi, adesso = Date.now()) {
   if (!attuale || attuale.data !== oggi) return true;
-  if (attuale.domani === undefined) return true; // file del vecchio formato: una volta sola per aggiungere "domani"
+  if (attuale.domani === undefined || attuale.orari === undefined) return true; // file del vecchio formato: una volta sola per aggiungere "domani" e "orari"
   const t = Date.parse(attuale.controllato);
   return !Number.isFinite(t) || adesso - t > 3 * 3600_000;
 }

@@ -1,6 +1,6 @@
 // Schermata "Farmacie": elenco con orari, aperta/chiusa adesso, chiama e mappe. Si apre dal tasto Farmacie della Home.
 import { h } from './dom.js';
-import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, turniAdesso, orarioTurno, quandoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, validita } from './farmacie.js';
+import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, turniAdesso, orarioTurno, quandoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, validita, conOrariDiOggi } from './farmacie.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 function disegno(viewBox, percorso, classe) {
@@ -23,16 +23,18 @@ export const telefono = () => disegno('0 0 24 24', 'M6.6 10.8a15 15 0 0 0 6.6 6.
 export const posizione = () => disegno('0 0 24 24', 'M12 2a7 7 0 0 0-7 7c0 5.200 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z');
 export const lente = () => disegno('0 0 24 24', 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5');
 
-function scheda(f, stato, quando) {
+function scheda(f, stato, quando, dati) {
   const chiama = linkChiama(f);
   const mappa = linkMappa(f);
-  const chiusura = testoChiusura(f);
+  // con gli orari di oggi diversi da quelli ordinari, la mezza giornata di chiusura non si scrive (si contraddirebbe)
+  const chiusura = stato?.conferma ? null : testoChiusura(f);
   return h('article', { class: `scheda-farmacia${stato && stato.tipo !== 'aperta' ? ' chiusa' : ''}` },
     h('div', { class: 'farmacia-testo' },
       h('h3', {}, f.nome),
       stato && h('p', { class: `farmacia-stato ${stato.tipo === 'aperta' ? 'si' : 'no'}` }, h('i', { 'aria-hidden': 'true' }), stato.testo),
       (f.indirizzo || f.localita) && h('p', { class: 'farmacia-indirizzo' }, f.indirizzo ?? f.localita),
-      h('p', { class: 'farmacia-orari' }, testoOrari(f, quando)),
+      stato?.conferma && h('p', { class: 'farmacia-conferma' }, 'Fonti non concordi: chiama per conferma'),
+      h('p', { class: 'farmacia-orari' }, testoOrari(f, quando, dati)),
       chiusura && h('p', { class: 'farmacia-chiusura' }, chiusura),
       chiama && h('p', { class: 'farmacia-numero' }, numeroLeggibile(f.telefono))),
     (chiama || mappa) && h('div', { class: 'farmacia-azioni' },
@@ -52,11 +54,12 @@ function strisciaTurno(ctx, adesso, visibili) {
     return h('div', { class: 'turno-dopo' }, h('span', { class: 'turno-etichetta' }, etichetta), h('span', { class: 'turno-dopo-testo' }, h('strong', {}, pulisci(f?.nome ?? nome)), orario && ` · ${orario}`));
   });
   return h('section', { class: 'turno-oggi', 'aria-label': 'Farmacia di turno' },
-    ...visibili.map(({ nome, f, turno }, i) => {
+    ...visibili.map((voce, i) => {
+      const { nome, f } = voce;
       const chiama = f && linkChiama(f);
       const mappa = f && linkMappa(f);
-      const quando = quandoTurno(adesso, { turno });
-      return h('div', { class: 'turno-riga' },
+      const quando = quandoTurno(adesso, voce);
+      return h('div', { class: `turno-riga${voce.chiamata ? ' a-chiamata' : ''}` },
         h('div', { class: 'turno-testo' },
           h('span', { class: 'turno-titolo' }, h('i', { 'aria-hidden': 'true' }), i === 0 ? 'DI TURNO ADESSO' : 'DI TURNO'),
           h('strong', {}, f?.nome ?? nome),
@@ -87,6 +90,7 @@ export function vistaFarmacie(ctx) {
   }
   const quando = new Date();
   const adesso = turniAdesso(ctx.turno, dati.farmacie, quando);
+  const conOggi = conOrariDiOggi(dati, ctx.turno);
   const turni = adesso.ora;
   const rifai = () => ctx.ridisegna();
   ctx.testaFarmacie([titolo]);
@@ -108,10 +112,10 @@ export function vistaFarmacie(ctx) {
     slotTurno.replaceChildren(...(visibili.length ? [strisciaTurno(ctx, adesso, visibili)] : []));
     const inTurno = new Set(visibili.map((t) => t.f?.id).filter(Boolean));
     const trovate = filtraFarmacie(dati.farmacie, { cerca: stato.cerca }).filter((f) => !inTurno.has(f.id));
-    const g = raggruppa(trovate, quando, dati);
+    const g = raggruppa(trovate, quando, conOggi);
     const ora = adessoAprilia(quando);
     const hhmm = `${Math.floor(ora.minuti / 60)}:${String(ora.minuti % 60).padStart(2, '0')}`;
-    const sezione = (titolo, voci) => voci.length ? [h('h2', { class: 'farmacie-sezione' }, titolo), ...voci.map(({ f, stato: s }) => scheda(f, s, quando))] : [];
+    const sezione = (titolo, voci) => voci.length ? [h('h2', { class: 'farmacie-sezione' }, titolo), ...voci.map(({ f, stato: s }) => scheda(f, s, quando, conOggi))] : [];
     const festivo = g.chiuse.some(({ stato: s }) => s.tipo === 'festivo');
     const soliti = validita(ora, dati) === 'soliti'; // anno nuovo, calendario nuovo non ancora uscito
     const parti = [...(soliti && trovate.length ? [h('p', { class: 'nota' }, `Orari del ${dati.validoAnno}: il calendario ${ora.y} non è ancora nell'app. Prima di andare, chiama.`)] : []),
