@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.29.0 (28/12, richiesta di Simone: "Miglioriamo il download dell'app dal sito ... rendiamo più semplice l'installazione"; da approvare):** pagina `aprilialive.it/scarica` con i passi giusti per ogni telefono, app Android da scaricare (cartella `android/`) e striscia "Installa" nel menù. Tutto in `docs/APP-ANDROID.md`. Schermate in `app-prove/scarica/versione-0.29.0/`. Aggiunta lo stesso giorno ("dai qualche informazione in più ... affidabilità, professionalità"): dati di oggi, servizi, garanzie, scheda dell'app e domande frequenti, con versione e dati che si aggiornano da soli.
+> **Versione 0.29.0 (28/12, richiesta di Simone: "Miglioriamo il download dell'app dal sito ... rendiamo più semplice l'installazione"; da approvare):** pagina `aprilialive.it/scarica` con i passi giusti per ogni telefono, app Android da scaricare (cartella `android/`) e striscia "Installa" nel menù. Tutto in `docs/APP-ANDROID.md`. Schermate in `app-prove/scarica/versione-0.29.0/`. Aggiunta lo stesso giorno ("dai qualche informazione in più ... affidabilità, professionalità"): dati di oggi, servizi, garanzie, scheda dell'app e domande frequenti, con i dati che si aggiornano da soli. Poi, su richiesta di Simone: un tasto solo per installare, tolte versione, data e novità dalla scheda, e invito a prendere il file nuovo quando cambia l'icona per chi ha l'APK.
 >
 > **Versione 0.28.0 (28/12, Simone: sul computer il meteo orario "non si capisce niente", sceglie "Quattro momenti della giornata" e chiede di unire):** nella pagina Meteo del computer i 24 riquadrini diventano quattro momenti in grande, con le ore di quello scelto sotto (`docs/PANNELLO-E-DESKTOP.md` 4.1). Il telefono non cambia. Schermate in `app-prove/meteo/ore-computer-2026-12-28/`.
 >
@@ -64,7 +64,7 @@ Un'app gratuita che raccoglie in un solo posto le notizie su Aprilia (LT) prese 
 
 **Dal 21 dicembre 2026 diventa un'app multifunzione** per i cittadini: un menù iniziale a schede porta a Notizie, Meteo, Farmacie, Rifiuti, Necrologi, Numeri utili e, Trasporti e, in arrivo, altri servizi (sezione 13 e `docs/APP-MULTIFUNZIONE.md`).
 
-- **Android**: si installa da `aprilialive.it/scarica`, con un tocco da Chrome o con il file APK (niente Play Store). Vedi `docs/APP-ANDROID.md`.
+- **Android**: si installa da `aprilialive.it/scarica`, con un tasto solo (niente Play Store). Vedi `docs/APP-ANDROID.md`.
 - **iPhone/iPad**: versione web installabile ("Aggiungi a schermata Home"), detta PWA. Si usa come un'app, con la sua icona.
 - **Gratuita per i cittadini**, senza pubblicità. Dal 24/12 Simone vuole un dominio proprio e una versione desktop (`docs/PANNELLO-E-DESKTOP.md`).
 - **Lingua**: italiano.
@@ -73,7 +73,7 @@ Un'app gratuita che raccoglie in un solo posto le notizie su Aprilia (LT) prese 
 
 | Tema | Decisione |
 |---|---|
-| Distribuzione Android | Dal sito, pagina `aprilialive.it/scarica`: un tocco da Chrome o file APK (`docs/APP-ANDROID.md`) |
+| Distribuzione Android | Dal sito, pagina `aprilialive.it/scarica`, un tasto solo (`docs/APP-ANDROID.md`) |
 | Distribuzione iOS | PWA aggiungibile alla Home dal sito |
 | Contenuto mostrato | Solo immagine (se c'è), titolo, sottotitolo e link all'articolo originale |
 | Apertura articolo | Dentro l'app, con barra in alto: "chiudi" e "apri nel browser" |
@@ -479,7 +479,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 | **GitHub salta i giri automatici** | Il 14/12 i giri pianificati ai minuti tondi non sono mai partiti e le notizie sono rimaste ferme. | Il giro si rilancia da solo (catena) con il cron come riserva; di notte meno spesso; l'app mostra pallino grigio e "Dati fermi dalle…" se i dati hanno più di 45 minuti (versione 0.1.6). |
 | **Storico GitHub che cresce** | Il raccoglitore salva i dati con un salvataggio (commit) ogni volta che c'è una novità: circa 50-90 al giorno. Il repository pesa poco ma la cronologia diventa lunga. | Si può passare più avanti a un ramo `dati` ripulito periodicamente. Non è urgente. |
 | **Raccoglitore fermo** | GitHub ferma le operazioni pianificate di un repository pubblico dopo 60 giorni senza attività. | Il raccoglitore salva i dati nel repository a ogni giro, quindi c'è sempre attività. Il pannello admin mostra l'ora dell'ultimo aggiornamento. |
-| **Installazione APK** | Android avvisa che l'app "non viene dal Play Store" e alcuni utenti si spaventano. | Il primo tasto della pagina installa da Chrome, senza avvisi; per l'APK ci sono i passi. |
+| **Installazione APK** | Android avvisa che l'app "non viene dal Play Store" e alcuni utenti si spaventano. | Il tasto unico installa dal browser, senza avvisi, quando può; altrimenti scarica l'APK e mostra i passi. |
 | **Progetto cancellato o accesso rubato** | Chi entra nell'account GitHub può eliminare tutto. | Verifica in due passaggi, copia giornaliera fuori da GitHub, avvisi prima delle scadenze (`docs/SICUREZZA.md`). |
 | **Perdita della chiave di firma** | Senza chiave non si possono pubblicare aggiornamenti installabili sopra. | Copia di sicurezza in due posti. |
 | **Nome "Aprilia"** | "Aprilia" è anche un marchio registrato di moto. Usarlo per il nome della città è normale, ma il logo non deve ricordare quello delle moto. | Logo con elementi della città (es. stemma stilizzato, colori propri), mai simile al marchio delle moto. Prima della scelta finale: controllo veloce che il nome non sia già usato da un'altra app o sito. |

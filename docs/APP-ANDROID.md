@@ -6,10 +6,10 @@
 ## 1. In breve
 
 - **Pagina unica: `aprilialive.it/scarica`.** Riconosce il telefono e mostra solo i passi che servono.
-- **Android:** un tasto installa l'app con un tocco (da Chrome, senza avvisi). Sotto c'è il file APK, per chi non usa Chrome o preferisce il file.
+- **Android: un tasto solo, "Installa l'app"** (deciso da Simone il 28/12: "un solo modo per scaricarla"). Se il browser sa installare, basta un tocco. Con gli altri lo stesso tasto scarica il file APK e mostra i passi.
 - **iPhone:** si aggiunge alla schermata Home da Safari, in tre passi.
 - **Computer:** un codice da inquadrare porta alla pagina giusta sul telefono.
-- **Aggiornamenti:** le modifiche normali arrivano dal sito, in tutti i casi. Nessuno deve riscaricare niente.
+- **Aggiornamenti:** le modifiche normali arrivano dal sito, in tutti i casi. Nessuno deve riscaricare niente, tranne chi ha l'APK quando cambia l'icona: glielo dice l'app (sezione 4).
 
 ## 2. La pagina per scaricare (`app/scarica/`)
 
@@ -20,19 +20,17 @@
 | Si aggiorna da solo | Da dove |
 |---|---|
 | Meteo, farmacia di turno, numero di notizie, prezzo più basso | gli stessi dati e le stesse frasi del menù (`schedeMenu`); se mancano, il riquadro non si vede |
-| Versione | `app/js/config.js` |
-| Data e ultima novità | `dati/novita.json` |
 
 Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sezione.** Niente nomi di persone: chi scrive usa info@aprilialive.it.
 
 | Chi la apre | Cosa vede |
 |---|---|
-| Android | "Installa l'app". Se il browser non permette il tocco unico, compaiono i tre passi dal menù. Poi "Scarica il file APK", con i passi che compaiono dopo il tocco |
-| Android, dentro Facebook, Instagram e simili | "Apri in Chrome": lì dentro non si può installare |
+| Android | "Installa l'app": un tocco se il browser lo permette, altrimenti il file APK e i passi per aprirlo |
+| Android, dentro Facebook, Instagram e simili | "Apri nel browser" (quello scelto sul telefono): lì dentro non si può installare |
 | iPhone | I tre passi con i simboli da cercare |
 | iPhone, dentro Facebook, Instagram e simili | "Copia l'indirizzo", da aprire in Safari |
 | Computer | Il codice (`app/icone/qr.svg`) e, con Chrome o Edge, "Installa su questo computer" |
-| Chi l'ha già installata | "L'app è installata" |
+| Chi l'ha già installata | "L'app è installata", anche se torna dal browser (`related_applications` nel manifest) |
 
 **Nel sito:** una striscia "Installa" in cima al menù e alle Notizie, solo sul telefono e solo a chi non ha l'app. Si chiude con la X e non torna. In Impostazioni resta "Installa l'app". Codice in `app/js/viste-installa.js` e `installa.js`.
 
@@ -46,18 +44,28 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 | Serve un browser | Chrome o un altro compatibile | È lui che disegna le pagine |
 | Posizione | la chiede l'app, solo quando si tocca "vicino a me" | Da provare su un telefono vero |
 | Notifiche | non ci sono ancora | Serviranno un file nuovo |
-| Icona | presa da `app/icone/` | Se cambia, chi ha l'APK deve riscaricarlo per vederla |
+| Icona | presa da `app/icone/` | Sta dentro il file: non può cambiare da sola, serve il file nuovo (sezione 4) |
 
 - **Legame con il sito:** `app/.well-known/assetlinks.json` contiene l'impronta della nostra chiave. Senza, in alto compare la barra con l'indirizzo. Fa anche aprire nell'app i collegamenti ad aprilialive.it.
 - **Statistiche:** chi usa l'APK è contato come "Android, APK" nel pannello.
 
-## 4. Fare un APK nuovo
+## 4. Fare un APK nuovo (per esempio quando cambia l'icona)
+
+**Cosa vede chi ha l'app quando cambia l'icona:**
+
+| Installata con | Cosa succede |
+|---|---|
+| Un tocco dal browser | Di solito cambia da sola in qualche giorno; Chrome può chiedere conferma |
+| File APK | All'apertura compare "Aprilia Live ha una nuova icona", al massimo una volta al giorno. Scarica il file e lo installa sopra: non perde niente |
+| iPhone | Va tolta e rimessa sulla schermata Home |
+
+L'app apre il sito con il suo numero (`?apk=2`); se è più basso di `APK_NUMERO`, compare l'invito (`aggiornamento.js`). `npm test` si ferma se l'icona è cambiata senza un APK nuovo.
 
 Serve solo per icona, notifiche, permessi o versioni nuove di Android.
 
-1. Alzare `versioneCodice` e `versioneNome` in `android/gradle.properties`.
+1. In `android/gradle.properties` alzare `versioneCodice` e `versioneNome`, e aggiornare `improntaIcona`. Mettere lo stesso numero in `APK_NUMERO` (`app/js/config.js`). Se il motivo non è l'icona, cambiare il testo dell'invito in `aggiornamento.js`.
 2. `android.yml` lo costruisce da solo, senza firma, e lo prova su un telefono finto: tutto schermo e apertura degli articoli.
-3. Claude scarica il file, lo firma con `zipalign` e `apksigner` e lo mette in `app/scarica/aprilia-live.apk`.
+3. Claude scarica il file, lo firma con `zipalign` e `apksigner` e lo mette in `app/scarica/aprilia-live.apk`. File e numero vanno online insieme.
 
 ## 5. La chiave di firma
 
@@ -66,5 +74,5 @@ Serve solo per icona, notifiche, permessi o versioni nuove di Android.
 
 ## 6. Regole di Google (lette il 28/12/2026)
 
-- **Fuori dallo store, dal 2027:** Google comincia a [controllare chi pubblica le app](https://developer.android.com/blog/posts/android-developer-verification-2027) anche per gli APK, un po' alla volta in tutti i Paesi. Per l'Italia non c'è una data. Quando arriva, o Simone si fa verificare da Google con un documento, o chi installa l'APK deve fare passi in più. **Per questo il primo tasto della pagina installa da Chrome.**
+- **Fuori dallo store, dal 2027:** Google comincia a [controllare chi pubblica le app](https://developer.android.com/blog/posts/android-developer-verification-2027) anche per gli APK, un po' alla volta in tutti i Paesi. Per l'Italia non c'è una data. Quando arriva, o Simone si fa verificare da Google con un documento, o chi installa l'APK deve fare passi in più. **Per questo il tasto usa il file solo se il browser non sa installare da solo.**
 - **Play Store, se un giorno si cambia idea:** con un account personale servono [12 tester per 14 giorni](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en), 25 dollari e il [nome legale visibile](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en). Con un'associazione comparirebbe il nome dell'associazione, che deve avere un [codice D-U-N-S](https://support.google.com/googleplay/android-developer/answer/13634885). L'app è già costruita secondo le regole tecniche dello store.

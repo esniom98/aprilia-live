@@ -1,7 +1,7 @@
 # Aprilia Live
 
 App gratuita per i cittadini di Aprilia (LT): notizie dai siti locali, meteo, farmacie e altri servizi utili con menù iniziale a schede e calendario della raccolta differenziata per zona e annunci dei necrologi con le esequie e numeri utili di Aprilia e trasporti (bus urbani, bus Cotral e treni): si dice dove si va, l'app parte da dove si è e mostra i passi da fare con una mini mappa, più le fermate vicine e i loro orari.
-Si installa da aprilialive.it/scarica: Android (un tocco da Chrome o file APK) e iPhone (app web). Italiano, senza pubblicità.
+Si installa da aprilialive.it/scarica: Android (un tasto solo) e iPhone (app web). Italiano, senza pubblicità.
 
 Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md). Piano dell'app multifunzione: [docs/APP-MULTIFUNZIONE.md](docs/APP-MULTIFUNZIONE.md). Piano di pannello admin, versione desktop e hosting: [docs/PANNELLO-E-DESKTOP.md](docs/PANNELLO-E-DESKTOP.md). App Android e installazione: [docs/APP-ANDROID.md](docs/APP-ANDROID.md)
 
