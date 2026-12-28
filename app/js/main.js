@@ -193,7 +193,7 @@ function disegna(pezzi) {
   const vista = { menu: vistaMenu, home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi, farmacie: vistaFarmacie, rifiuti: vistaRifiuti, necrologi: vistaNecrologi, numeri: vistaNumeri, carburanti: vistaCarburanti, bus: vistaBus, elezioni: vistaElezioni, privacy: vistaPrivacy, contatti: vistaContatti, fonti: vistaFonti }[ctx.vista];
   const posizione = contenuto.scrollTop;
   if (!['farmacie', 'oggi', 'rifiuti', 'necrologi', 'numeri', 'carburanti', 'bus', 'elezioni', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
-  if (ctx.vista !== 'rifiuti') { Object.assign(ctx, { scegliZonaRifiuti: false, rifFiltro: null, rifScheda: 'calendario', rifCerca: '', rifTipo: null }); } // uscendo dalla pagina, la scelta della zona si chiude
+  if (ctx.vista !== 'rifiuti') { Object.assign(ctx, { scegliZonaRifiuti: false, rifFiltro: null, rifScheda: 'calendario', rifCerca: '' }); } // uscendo dalla pagina, la scelta della zona si chiude
   if (ctx.vista !== 'necrologi') { ctx.necCercaAperta = false; ctx.necCerca = ''; ctx.necTutti = false; ctx.necGiorno = null; } // uscendo dai necrologi la ricerca e l'elenco lungo si chiudono
   if (ctx.vista !== 'bus') Object.assign(ctx, { busStrumento: 'viaggio', busStato: statoBus() }); // uscendo dalla pagina dei bus si riparte da "Dove vuoi andare?"
   if (ctx.vista !== 'elezioni') Object.assign(ctx, { elStrumento: 'candidati', elCandidato: null, elSolo: null });
@@ -474,7 +474,7 @@ function azzeraFarmacie() {
 // Indietro da "Cosa butto?": torna al calendario
 function chiudiCosaButto() {
   if (ctx.vista !== 'rifiuti' || ctx.rifScheda !== 'butto') return false;
-  Object.assign(ctx, { rifScheda: 'calendario', rifCerca: '', rifTipo: null }); disegna(); contenuto.scrollTop = 0;
+  Object.assign(ctx, { rifScheda: 'calendario', rifCerca: '' }); disegna(); contenuto.scrollTop = 0;
   return true;
 }
 // Indietro durante la scelta della zona dei rifiuti (se ne ha già una): torna alla scheda

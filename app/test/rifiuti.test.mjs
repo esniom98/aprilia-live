@@ -57,12 +57,10 @@ test('filtro per un solo rifiuto: solo quel rifiuto, in ordine, dentro il calend
   assert.deepEqual(dateDelTipo(dati, 4, '2099-01-01', 'O'), []);
 });
 
-test('doveVa ed esempi sotto "Domani": contenitore, prossimo ritiro, oggetti di un tipo', async () => {
-  const { doveVa, ESEMPI, TIPI, oggettiDelTipo } = await import('../js/rifiuti.js');
+test('doveVa: contenitore e prossimo ritiro', async () => {
+  const { doveVa } = await import('../js/rifiuti.js');
   const rifiuti = { aggiornato: '2026-12-28T00:00:00Z', zone: { 1: { giorni: { '2026-12-28': 'C', '2026-12-29': 'PM' } } } };
   assert.equal(doveVa({ dove: ['PM'] }, rifiuti, 1, '2026-12-28'), 'Plastica e metalli, si ritira domani');
   assert.equal(doveVa({ dove: ['PM'] }, null, null, '2026-12-28'), 'Plastica e metalli');
   assert.equal(doveVa({ dove: ['Ecocentro, via Portogallo'] }, rifiuti, 1, '2026-12-28'), 'Ecocentro, via Portogallo');
-  assert.deepEqual(TIPI.filter((t) => !ESEMPI[t]?.length), []);
-  assert.deepEqual(oggettiDelTipo({ voci: [{ nome: 'Pane', dove: ['O'] }, { nome: 'Lattine', dove: ['PM'] }] }, 'O').map((v) => v.nome), ['Pane']);
 });

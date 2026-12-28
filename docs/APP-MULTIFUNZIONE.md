@@ -79,7 +79,7 @@ Simone sceglie **C1 · Elenco a righe**. **I bus urbani si tolgono per ora** (tr
 
 ### 3.1 Raccolta differenziata (rifiuti)
 
-> **Dalla 0.27.0 (28/12):** la pagina ha due linguette, **Calendario** (Domani in grande con pochi esempi e "Vedi tutto", poi Oggi e i prossimi giorni) e **Cosa butto?** (ricerca sugli oggetti di `dati/cosa-butto.json`, "Si cercano spesso", Ecocentro con aperto/chiuso). Indietro dalla seconda torna al calendario. L'orario ufficiale per esporre i sacchi non l'abbiamo trovato, quindi l'app non lo scrive. Da valutare più avanti: promemoria nel calendario del telefono.
+> **Dalla 0.27.0 (28/12):** la pagina ha due linguette, **Calendario** (Oggi, Domani e i prossimi giorni; il "Domani in grande" della 0.27.0 è stato tolto nella 0.27.1 perché confondeva) e **Cosa butto?** (ricerca sugli oggetti di `dati/cosa-butto.json`, "Si cercano spesso", Ecocentro con aperto/chiuso). Indietro dalla seconda torna al calendario. L'orario ufficiale per esporre i sacchi non l'abbiamo trovato, quindi l'app non lo scrive. Da valutare più avanti: promemoria nel calendario del telefono.
 
 **Cosa c'è (controllato il 21/12/2026 su [progettoambientespa.it/zone](https://www.progettoambientespa.it/zone/)).** Il servizio è di Progetto Ambiente. Aprilia ha **6 zone**:
 - Zona 1: Bellavista, Campoleone, Casalazzara, Colli del Sole, Poggio, Sassi Rossi, Torre Bruna, Tre Colli, Tufello, Vallelata, via Apriliana.

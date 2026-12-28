@@ -2,6 +2,8 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
+> **Versione 0.27.1 (28/12, Simone: Domani in grande "mi sembra un po' confusionario", sceglie "Come prima"):** Rifiuti: di nuovo Oggi e poi Domani con due riquadri uguali, senza esempi. Resta "Cosa butto?".
+
 > **Versione 0.27.0 (28/12, richiesta di Simone: "Deve essere utile ... facile", poi "Vai e unisci"):** Rifiuti sul telefono con due linguette, **Calendario** e **Cosa butto?** (223 oggetti dell'Ecoglossario, Ecocentro sotto), e **Domani in grande** con esempi e "Vedi tutto" (`app/js/viste-rifiuti.js`, `viste-rifiuti-butto.js`; `docs/APP-MULTIFUNZIONE.md` 3.1). Rimandati: calendario del mese, promemoria (da provare sul telefono), zona scritta per località. Schermate in `app-prove/rifiuti/versione-0.27.0/`.
 
 > **Versione 0.26.0 (28/12, richiesta di Simone: "Miglioriamo anche per desktop", scelta "Unione delle due"):** sul computer le Farmacie sono in una pagina sola (turno e mese in piccolo, elenco con filtri per servizio, mappa), con il mese grande da stampare e la scheda di ogni farmacia (`docs/PANNELLO-E-DESKTOP.md` 4.1). Schermate in `app-prove/desktop-e-admin/versione-0.26.0/`.

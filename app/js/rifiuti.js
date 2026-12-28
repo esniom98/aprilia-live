@@ -154,14 +154,3 @@ export function doveVa(oggetto, rifiuti, zona, oggi = oggiIso()) {
     return `${NOMI[d]}${prossima ? `, ${prossima.giorni === 0 ? 'si ritira oggi' : prossima.giorni === 1 ? 'si ritira domani' : `prossimo ritiro ${dataEstesa(prossima.data)}`}` : ''}`;
   }).join(' oppure ');
 }
-
-// Pochi oggetti tipici di ogni rifiuto, mostrati sotto "Domani". I nomi per esteso stanno in dati/cosa-butto.json.
-export const ESEMPI = {
-  O: ['Avanzi di cibo', 'Frutta e verdura', 'Fondi di caffè', 'Tovaglioli usati'],
-  C: ['Giornali', 'Scatole di cartone', 'Quaderni', 'Tetra Pak'],
-  PM: ['Bottiglie di plastica', 'Lattine', 'Vaschette', 'Flaconi', 'Vasetti dello yogurt'],
-  V: ['Bottiglie (senza tappo)', 'Vasetti', 'Bicchieri di vetro'],
-  SR: ['Pannolini', 'Scontrini', 'Spazzolini', 'Mozziconi', 'Carta da forno']
-};
-/** Tutti gli oggetti di un rifiuto, per "vedi tutto". */
-export const oggettiDelTipo = (dati, tipo) => (cosaButtoValido(dati) ? dati.voci.filter((v) => v.dove.includes(tipo)) : []);

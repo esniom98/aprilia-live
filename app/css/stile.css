@@ -1012,19 +1012,10 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   #pc-stampa th, #pc-stampa td { border: 1px solid #999; padding: 1.5pt 5pt; text-align: left; line-height: 1.25; }
 }
 
-/* ===== Rifiuti 0.27.0: linguette, "Domani" in grande, Cosa butto? ===== */
+/* ===== Rifiuti 0.27.0: linguette e Cosa butto? ===== */
 .rif-linguette { flex: none; background: var(--scheda); }
 .rif-linguette button { color: var(--testo); min-height: max(38px, var(--tocco)); }
 .rif-linguette button[aria-pressed="true"] { color: var(--su-accento); }
-.rif-domani { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--raggio); background: var(--t); color: var(--su-t); }
-.rif-domani-testa { display: flex; align-items: center; gap: 14px; } .rif-domani-testa > div { display: flex; flex-direction: column; min-width: 0; }
-.rif-domani strong { font-size: calc(25px * var(--scala-testo)); line-height: 1.15; }
-.rif-domani .rif-etichetta { color: inherit; text-transform: uppercase; }
-.rif-domani .rif-tessera.tess-domani { width: 60px; height: 60px; border-radius: 17px; background: var(--su-t); color: var(--t); }
-.rif-domani .tess-domani svg { width: 34px; height: 34px; }
-.rif-esempi { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.rif-esempi > * { padding: 6px 11px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--su-t) 16%, transparent); color: inherit; font: inherit; font-size: calc(13px * var(--scala-testo)); font-weight: 700; }
-.rif-esempi button { background: var(--su-t); color: var(--t); min-height: var(--tocco); }
 .butto-cerca { flex: none; }
 .butto-esito { flex: none; display: flex; flex-direction: column; gap: 10px; }
 .butto-lista { list-style: none; margin: 0; padding: 4px 12px; }

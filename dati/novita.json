@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.27.1",
+      "data": "2026-12-28",
+      "titolo": "Rifiuti più semplici",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "rifiuti", "titolo": "Oggi, poi Domani", "testo": "Di nuovo in ordine, con due riquadri uguali." }
+      ]
+    },
+    {
       "versione": "0.27.0",
       "data": "2026-12-28",
       "titolo": "Rifiuti più chiari",
