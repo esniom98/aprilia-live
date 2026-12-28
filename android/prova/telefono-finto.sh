@@ -18,7 +18,7 @@ adb shell am start -W -a android.intent.action.VIEW -d https://aprilialive.it/fa
 sleep 15; foto 3-farmacie
 adb shell am start -W -a android.intent.action.VIEW -d https://aprilialive.it/notizie it.aprilialive.app
 sleep 15; foto 4-notizie
-adb shell input tap 540 1000
+adb shell input tap 436 1280 # il titolo della seconda notizia
 sleep 15; foto 5-articolo
 
 adb logcat -d > schermate/registro.txt
