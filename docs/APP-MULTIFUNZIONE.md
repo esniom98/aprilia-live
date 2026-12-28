@@ -344,7 +344,7 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 
 **Passi dopo la scelta.** 1) `dati/elezioni.json` e controlli; 2) pagina e card; 3) notizie sulle elezioni con archivio proprio; 4) aggiornamenti a ogni tappa. Dopo il voto la sezione resta con i risultati e poi si toglie dal menù.
 
-### 3.6 Carburanti: proposte (28/12, da scegliere)
+### 3.6 Carburanti (28/12): scelte card C e pagina 1
 
 **Dati:** file aperti del Ministero delle Imprese (MIMIT, licenza IODL 2.0): prezzi e anagrafica dei distributori, separatore `|`, prezzi delle 8 del giorno prima. Il 27/12 ad Aprilia: 42 distributori, 34 con un prezzo. Vanno scartati i prezzi oltre 8 giorni e quelli impossibili, e controllate le posizioni. Piano completo (carburanti, poi cinema): documento "Piano: carburanti e cinema in Aprilia Live" nel progetto. Nessun cambio all'app.
 
@@ -359,6 +359,11 @@ Schermate con dati veri in `app-prove/carburanti/` (`confronto-card.png`, `confr
 | **C (consigliata)** | Terza card in basso con Necrologi e Numeri utili | Il menù resta alto uguale e nulla si sposta | Card piccola: solo il prezzo più basso |
 
 **Pagina:** 1 Classifica (consigliata: riquadro del più economico e poi l'elenco), 2 Mappa con i prezzi, 3 Tabella con benzina, gasolio e GPL insieme. In basso in tutte: Home, Prezzi, Vicino a me, Mappa, Sezioni. La mappa della 2 si può aggiungere alla 1 con il tasto "Mappa".
+
+**Scelta di Simone (28/12): card C e pagina 1.** Ha chiesto di migliorare la mappa: proposta in `app-prove/carburanti/confronto-mappa.png`, **da approvare**.
+- Mappa a tutto schermo, carburante e legenda in alto; cartellini con prezzo e marchio, colorati per fascia (verde, arancione, rosso); dove si affollano restano pallini, che si aprono ingrandendo.
+- In basso i tre più economici entro 3 km (distanza in linea d'aria). Toccando un distributore: prezzo, via, distanza, data, risparmio su 50 litri rispetto al più caro, "Portami lì" (navigatore) e "Tutti i prezzi".
+- La posizione resta sul telefono. La mappa usa `app/js/mappa.js` (OpenStreetMap), già nell'app.
 
 ## 4. Altre funzioni utili, in ordine
 
