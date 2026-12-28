@@ -62,7 +62,7 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 | Installata con | Cosa succede |
 |---|---|
 | Un tocco dal browser | Di solito cambia da sola in qualche giorno; Chrome può chiedere conferma |
-| File APK | All'apertura compare un invito, al massimo una volta al giorno. Scarica il file e lo installa sopra: non perde niente |
+| File APK | All'apertura compare un invito, al massimo una volta al giorno. Scarica il file e lo installa sopra: le preferenze restano |
 | iPhone | Va tolta e rimessa sulla schermata Home |
 
 Se il numero dell'app è più basso di `APK_NUMERO`, compare l'invito (`aggiornamento.js`). `npm test` si ferma se l'icona è cambiata senza un APK nuovo.

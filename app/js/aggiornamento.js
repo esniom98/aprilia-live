@@ -113,7 +113,7 @@ export function mostraFinestra(velo, info) {
 // Icona e finestre dell'app Android stanno nel file APK e dal sito non si possono cambiare: chi ne ha uno vecchio scarica quello nuovo e lo installa sopra.
 function finestraApk(velo) {
   const chiudi = h('button', { type: 'button', class: 'pulsante secondario', onclick: () => { velo.hidden = true; } }, 'Più tardi');
-  const passi = h('p', { class: 'nota' }, 'Si installa sopra quella che hai: non perdi niente.');
+  const passi = h('p', { class: 'nota' }, APK_NOVITA.nota);
   const scarica = h('a', { class: 'pulsante', href: APK_FILE, download: 'aprilia-live.apk', type: 'application/vnd.android.package-archive',
     onclick: () => { passi.textContent = 'Quando ha finito, tocca la notifica del file, poi "Aggiorna".'; chiudi.textContent = 'Chiudi'; } }, 'Scarica la nuova app');
   try { localStorage.setItem('al_apk_invito', oggiIso()); } catch { /* al massimo l'invito torna prima */ }
