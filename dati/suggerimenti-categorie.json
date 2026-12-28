@@ -57,6 +57,17 @@
       ]
     },
     {
+      "sezione": "rapine",
+      "categoria": "cronaca",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Due rapine in farmacia col fucile ad Aprilia: arrestato un 41enne, identificato il complice",
+        "Rapine in due farmacie di Aprilia, arrestato 41enne romano",
+        "Aprilia, arrestato pregiudicato per commissione di due rapine in farmacie"
+      ]
+    },
+    {
       "sezione": "farmacie",
       "categoria": "cronaca",
       "notizie": 3,
