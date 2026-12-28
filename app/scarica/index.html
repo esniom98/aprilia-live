@@ -1,140 +1,147 @@
 <!doctype html>
-<!-- La pagina per installare l'app: mostra solo quello che serve al telefono che la apre. aprilia-live.apk è l'app Android firmata (docs/APP-ANDROID.md). -->
+<!-- La pagina per installare l'app: prima i passi per il telefono che la apre, poi le informazioni sull'app.
+     Versione, date e "Adesso ad Aprilia" si aggiornano da sole (pagina.js). aprilia-live.apk è l'app Android firmata. Tutto in docs/APP-ANDROID.md. -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../">
 <title>Scarica l'app di Aprilia - Aprilia Live</title>
 <meta name="description" content="Installa Aprilia Live sul telefono, Android o iPhone: notizie, farmacie di turno, rifiuti, bus e meteo di Aprilia. Gratis e senza pubblicità.">
 <link rel="canonical" href="https://aprilialive.it/scarica/">
-<link rel="manifest" href="../manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="../icone/favicon.png">
-<link rel="apple-touch-icon" href="../icone/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icone/favicon.png">
+<link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Aprilia Live">
 <meta name="theme-color" content="#0E1A33">
 <meta property="og:title" content="Scarica l'app Aprilia Live">
 <meta property="og:description" content="Tutta Aprilia in un'app. Gratis e senza pubblicità.">
 <meta property="og:image" content="https://aprilialive.it/icone/condividi.png">
-<style>
-@font-face { font-family: Manrope; src: url(../font/manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; font: 500 17px/1.45 Manrope, system-ui, sans-serif; color: #EEF3FF; background: linear-gradient(#2C6BD1, #0E1A33 420px) #0E1A33; }
-main { max-width: 520px; margin: 0 auto; padding: 28px 20px 40px; display: grid; gap: 16px; }
-main > *, section > * { margin: 0; min-width: 0; }
-[hidden] { display: none !important; }
-header { text-align: center; display: grid; justify-items: center; gap: 10px; }
-header img { width: 104px; height: 104px; border-radius: 24px; }
-h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
-h1 span { background: #C6F432; color: #0A0F1E; border-radius: 9px; padding: 0 9px; }
-header p { margin: 0; }
-section { background: #16264A; border-radius: 22px; padding: 18px; display: grid; gap: 14px; }
-h2 { font-size: 20px; font-weight: 800; line-height: 1.2; }
-.tasto { display: grid; place-items: center; min-height: 60px; width: 100%; padding: 8px 16px; border: 0; border-radius: 16px; background: #C6F432; color: #0A0F1E; font: 800 20px/1.2 Manrope, system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
-.tasto.secondo { background: #2A4072; color: #EEF3FF; font-size: 17px; min-height: 54px; }
-.nota { color: #B9C6E2; font-size: 15px; }
-ol { list-style: none; padding: 0; display: grid; gap: 12px; counter-reset: passo; }
-li { counter-increment: passo; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
-li::before { content: counter(passo); display: grid; place-items: center; height: 34px; border-radius: 50%; background: #C6F432; color: #0A0F1E; font-weight: 800; }
-li > span { padding-top: 4px; }
-li svg { width: 24px; height: 24px; vertical-align: -6px; fill: none; stroke: #8DB8FF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.qr { width: 190px; border-radius: 16px; justify-self: center; }
-details { background: #16264A; border-radius: 18px; }
-summary { padding: 16px 18px; font-weight: 700; cursor: pointer; }
-details section { padding-top: 0; background: none; }
-footer { text-align: center; } a { color: inherit; }
-:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-</style>
+<link rel="stylesheet" href="scarica/pagina.css">
 </head>
 <body>
 <main>
   <header>
-    <img src="../icone/icona-192.png" alt="" width="104" height="104">
+    <img src="icone/icona-192.png" alt="" width="104" height="104">
     <h1>Aprilia <span>LIVE</span></h1>
-    <p>Tutta Aprilia in un'app. Gratis, senza pubblicità e senza registrazione.</p>
+    <p>Tutta Aprilia in un'app, aggiornata tutto il giorno.</p>
+    <ul class="pregi"><li>Gratis</li><li>Senza pubblicità</li><li>Senza registrazione</li></ul>
   </header>
 
-  <section id="fatto" hidden aria-live="polite">
-    <h2>L'app è installata</h2>
-    <p>La trovi tra le tue app, con questa icona.</p>
-    <a class="tasto" href="../">Vai ad Aprilia Live</a>
-  </section>
+  <div class="colonna">
+    <section id="fatto" hidden aria-live="polite">
+      <h2>L'app è installata</h2>
+      <p>La trovi tra le tue app, con questa icona.</p>
+      <a class="tasto" href="./">Vai ad Aprilia Live</a>
+    </section>
 
-  <!-- Dentro Facebook, Instagram e simili non si può installare niente: prima si esce nel browser vero -->
-  <section id="dentro-android" hidden>
-    <h2>Prima apri la pagina in Chrome</h2>
-    <p>Da qui dentro il telefono non fa installare le app.</p>
-    <a class="tasto" href="intent://aprilialive.it/scarica/#Intent;scheme=https;package=com.android.chrome;end">Apri in Chrome</a>
-  </section>
-  <section id="dentro-iphone" hidden>
-    <h2>Prima apri la pagina in Safari</h2>
-    <p>Da qui dentro l'iPhone non fa installare le app. Copia l'indirizzo e incollalo in Safari.</p>
-    <button type="button" class="tasto" id="copia">Copia l'indirizzo</button>
-    <p class="nota">aprilialive.it/scarica</p>
-  </section>
+    <!-- Dentro Facebook, Instagram e simili non si può installare niente: prima si esce nel browser vero -->
+    <section id="dentro-android" hidden>
+      <h2>Prima apri la pagina in Chrome</h2>
+      <p>Da qui dentro il telefono non fa installare le app.</p>
+      <a class="tasto" href="intent://aprilialive.it/scarica/#Intent;scheme=https;package=com.android.chrome;end">Apri in Chrome</a>
+    </section>
+    <section id="dentro-iphone" hidden>
+      <h2>Prima apri la pagina in Safari</h2>
+      <p>Da qui dentro l'iPhone non fa installare le app. Copia l'indirizzo e incollalo in Safari.</p>
+      <button type="button" class="tasto" id="copia">Copia l'indirizzo</button>
+      <p class="nota">aprilialive.it/scarica</p>
+    </section>
 
-  <section id="android">
-    <h2>Android</h2>
-    <button type="button" class="tasto" id="installa">Installa l'app</button>
-    <p class="nota" id="nota-installa">Il modo più semplice: confermi e l'icona compare tra le tue app.</p>
-    <ol id="passi-chrome" hidden tabindex="-1">
-      <li><span>Tocca i <strong>tre puntini</strong> del browser, in alto a destra.</span></li>
-      <li><span>Tocca <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong>.</span></li>
-      <li><span>Conferma con <strong>Installa</strong>.</span></li>
-    </ol>
-    <a class="tasto secondo" id="apk" href="aprilia-live.apk" download="aprilia-live.apk" type="application/vnd.android.package-archive">Scarica il file APK</a>
-    <p class="nota">Per chi non usa Chrome o preferisce il file. Pesa meno di 1 MB, serve Android 8 o più recente.</p>
-    <ol id="passi-apk" hidden tabindex="-1">
-      <li><span>Quando ha finito, tocca <strong>Apri</strong>, o la notifica del file scaricato.</span></li>
-      <li><span>Se il telefono chiede il permesso, tocca <strong>Impostazioni</strong>, accendi <strong>Consenti da questa fonte</strong> e torna indietro.</span></li>
-      <li><span>Tocca <strong>Installa</strong>. Android può avvisarti che non conosce l'app: succede con quelle fuori dal Play Store.</span></li>
-    </ol>
-  </section>
+    <section id="android">
+      <h2>Android</h2>
+      <button type="button" class="tasto" id="installa">Installa l'app</button>
+      <p class="nota" id="nota-installa">Il modo più semplice: confermi e l'icona compare tra le tue app.</p>
+      <ol id="passi-chrome" hidden tabindex="-1">
+        <li><span>Tocca i <strong>tre puntini</strong> del browser, in alto a destra.</span></li>
+        <li><span>Tocca <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong>.</span></li>
+        <li><span>Conferma con <strong>Installa</strong>.</span></li>
+      </ol>
+      <a class="tasto secondo" id="apk" href="scarica/aprilia-live.apk" download="aprilia-live.apk" type="application/vnd.android.package-archive">Scarica il file APK</a>
+      <p class="nota">Per chi non usa Chrome o preferisce il file. Pesa meno di 1 MB, serve Android 8 o più recente.</p>
+      <ol id="passi-apk" hidden tabindex="-1">
+        <li><span>Quando ha finito, tocca <strong>Apri</strong>, o la notifica del file scaricato.</span></li>
+        <li><span>Se il telefono chiede il permesso, tocca <strong>Impostazioni</strong>, accendi <strong>Consenti da questa fonte</strong> e torna indietro.</span></li>
+        <li><span>Tocca <strong>Installa</strong>. Android può avvisarti che non conosce l'app: succede con quelle fuori dal Play Store.</span></li>
+      </ol>
+    </section>
 
-  <section id="iphone">
-    <h2>iPhone e iPad</h2>
-    <ol>
-      <li><span>In Safari tocca <strong>Condividi</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>. Se non lo vedi, è dentro i <strong>tre puntini</strong>.</span></li>
-      <li><span>Scorri e tocca <strong>Aggiungi alla schermata Home</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg>.</span></li>
-      <li><span>Tocca <strong>Aggiungi</strong>, in alto a destra.</span></li>
-    </ol>
-  </section>
+    <section id="iphone">
+      <h2>iPhone e iPad</h2>
+      <ol>
+        <li><span>In Safari tocca <strong>Condividi</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>. Se non lo vedi, è dentro i <strong>tre puntini</strong>.</span></li>
+        <li><span>Scorri e tocca <strong>Aggiungi alla schermata Home</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg>.</span></li>
+        <li><span>Tocca <strong>Aggiungi</strong>, in alto a destra.</span></li>
+      </ol>
+    </section>
 
-  <section id="computer">
-    <h2>Dal computer</h2>
-    <p>Inquadra il codice con la fotocamera del telefono: si apre questa pagina.</p>
-    <img class="qr" src="../icone/qr.svg" width="190" height="190" alt="Codice da inquadrare: apre aprilialive.it/scarica">
-    <button type="button" class="tasto secondo" id="installa-computer" hidden>Installa su questo computer</button>
-  </section>
+    <section id="computer">
+      <h2>Dal computer</h2>
+      <p>Inquadra il codice con la fotocamera del telefono: si apre questa pagina.</p>
+      <img class="qr" src="icone/qr.svg" width="190" height="190" alt="Codice da inquadrare: apre aprilialive.it/scarica">
+      <button type="button" class="tasto secondo" id="installa-computer" hidden>Installa su questo computer</button>
+    </section>
 
-  <details id="altri" hidden><summary>Hai un altro telefono?</summary></details>
-  <footer class="nota"><a href="../">Usala senza installarla</a></footer>
+    <details id="altri" hidden><summary>Hai un altro telefono?</summary></details>
+
+    <!-- Compare solo se i dati di oggi arrivano -->
+    <section id="adesso" class="nuda" hidden>
+      <h2>Adesso ad Aprilia</h2>
+      <div class="adesso" id="adesso-schede"></div>
+      <p class="nota" id="adesso-ora"></p>
+    </section>
+
+    <section id="scheda">
+      <h2>Scheda dell'app</h2>
+      <dl>
+        <div data-riga="versione" hidden><dt>Versione</dt><dd></dd></div>
+        <div data-riga="data" hidden><dt>Ultimo aggiornamento</dt><dd></dd></div>
+        <div data-riga="novita" hidden><dt>Ultima novità</dt><dd></dd></div>
+        <div><dt>Prezzo</dt><dd>Gratis, senza acquisti nell'app</dd></div>
+        <div><dt>Funziona su</dt><dd>Android, iPhone, iPad e computer</dd></div>
+        <div><dt>Permessi</dt><dd>Solo la posizione, se vuoi usarla</dd></div>
+        <div><dt>Assistenza</dt><dd><a href="mailto:info@aprilialive.it">info@aprilialive.it</a></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <div class="colonna">
+    <section id="servizi">
+      <h2>Cosa trovi</h2>
+      <ul class="servizi">
+        <li data-segno="notizie"><strong>Notizie</strong><span>I titoli dei siti locali, in ordine di importanza</span></li>
+        <li data-segno="farmacie"><strong>Farmacie</strong><span>Di turno, aperte adesso e vicine a te</span></li>
+        <li data-segno="trasporti"><strong>Trasporti</strong><span>Bus urbani, Cotral e treni</span></li>
+        <li data-segno="rifiuti"><strong>Rifiuti</strong><span>Cosa esporre oggi e domani nella tua zona</span></li>
+        <li data-segno="meteo"><strong>Meteo</strong><span>Ora per ora e nei prossimi giorni</span></li>
+        <li data-segno="carburanti"><strong>Carburanti</strong><span>I distributori dal più economico</span></li>
+        <li data-segno="numeri"><strong>Numeri utili</strong><span>Emergenze, Comune e guasti</span></li>
+        <li data-segno="necrologi"><strong>Necrologi</strong><span>Annunci e orari dei funerali</span></li>
+      </ul>
+    </section>
+
+    <section id="fiducia">
+      <h2>Perché puoi fidarti</h2>
+      <ul class="fiducia">
+        <li><strong>Fonti sempre indicate</strong><span>Ogni notizia porta all'articolo originale. <a href="fonti">Vedi tutte le fonti</a></span></li>
+        <li><strong>Non ti chiediamo dati</strong><span>Niente nome, email o telefono. La posizione resta sul tuo telefono. <a href="privacy">Leggi la privacy</a></span></li>
+        <li><strong>Puoi scriverci</strong><span>Per segnalare un errore o far togliere una notizia. <a href="contatti">Vai ai contatti</a></span></li>
+        <li><strong>Indipendente</strong><span>È un progetto fatto per chi vive ad Aprilia. Non è il Comune e non lo rappresenta.</span></li>
+      </ul>
+    </section>
+
+    <section id="domande">
+      <h2>Domande frequenti</h2>
+      <details><summary>Si aggiorna da sola?</summary><p>Sì. Notizie e servizi si aggiornano durante la giornata. Anche le funzioni nuove arrivano da sole: di solito non devi riscaricare niente.</p></details>
+      <details><summary>Perché non è sul Play Store?</summary><p>Perché si installa direttamente da qui. Scaricala sempre e solo da aprilialive.it.</p></details>
+      <details><summary>Perché Android può mostrare un avviso?</summary><p>Lo fa con i file APK scaricati fuori dal Play Store. Con il tasto "Installa l'app" di Chrome di solito non compare.</p></details>
+      <details><summary>Funziona senza internet?</summary><p>Si apre e mostra le ultime informazioni scaricate. Per quelle nuove serve la rete.</p></details>
+      <details><summary>Come la tolgo?</summary><p>Come le altre app: tieni premuta l'icona e scegli "Disinstalla" o "Rimuovi".</p></details>
+    </section>
+  </div>
+
+  <footer class="nota"><a href="./">Usala senza installarla</a><nav aria-label="Informazioni"><a href="privacy">Privacy</a><a href="contatti">Contatti</a><a href="fonti">Fonti</a></nav></footer>
 </main>
-<script type="module">
-import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa } from '../js/installa.js';
-const $ = (id) => document.getElementById(id);
-const mostra = (id, si = true) => { $(id).hidden = !si; };
-const scopri = (id) => { mostra(id); $(id).focus({ preventScroll: true }); $(id).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
-
-const mio = eIos() ? 'iphone' : eAndroid() ? 'android' : 'computer';
-const dentroUnApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Twitter|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
-for (const id of ['android', 'iphone', 'computer']) if (id !== mio && id !== 'computer') $('altri').append($(id));
-if (mio !== 'computer') mostra('computer', false);
-mostra('altri');
-if (mio === 'computer') $('altri').firstElementChild.textContent = 'I passi per Android e iPhone';
-if (dentroUnApp && mio !== 'computer') { mostra(`dentro-${mio}`); mostra(mio, false); }
-if (mio !== 'android') { mostra('installa', false); mostra('nota-installa', false); } // l'installazione con un tocco vale solo per il dispositivo che si ha in mano
-
-const finito = () => { mostra('fatto'); for (const id of ['android', 'iphone', 'computer', 'altri']) mostra(id, false); scrollTo(0, 0); };
-if (installata()) finito();
-addEventListener('appinstalled', finito);
-
-$('installa').onclick = async () => { if (puoInstallareConUnTocco()) await installa(); else scopri('passi-chrome'); };
-$('apk').addEventListener('click', () => scopri('passi-apk'));
-const suComputer = () => mostra('installa-computer', mio === 'computer' && puoInstallareConUnTocco());
-suComputer();
-document.addEventListener('al-installabile', suComputer);
-$('installa-computer').onclick = async () => { await installa(); suComputer(); };
-$('copia').onclick = async (e) => { try { await navigator.clipboard.writeText('https://aprilialive.it/scarica/'); e.target.textContent = 'Copiato: ora apri Safari'; } catch { e.target.textContent = 'Tieni premuto l\'indirizzo qui sotto'; } };
-</script>
+<script type="module" src="scarica/pagina.js"></script>
 </body>
 </html>

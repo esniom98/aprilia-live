@@ -11,7 +11,19 @@
 - **Computer:** un codice da inquadrare porta alla pagina giusta sul telefono.
 - **Aggiornamenti:** le modifiche normali arrivano dal sito, in tutti i casi. Nessuno deve riscaricare niente.
 
-## 2. La pagina per scaricare (`app/scarica/index.html`)
+## 2. La pagina per scaricare (`app/scarica/`)
+
+`index.html` sono i testi, `pagina.css` l'aspetto, `pagina.js` i passi giusti per ogni telefono e i dati che si aggiornano.
+
+**Cosa c'è, in ordine:** installazione, "Adesso ad Aprilia", cosa trovi, perché puoi fidarti, scheda dell'app, domande frequenti. Sul computer sta su due colonne.
+
+| Si aggiorna da solo | Da dove |
+|---|---|
+| Meteo, farmacia di turno, numero di notizie, prezzo più basso | gli stessi dati e le stesse frasi del menù (`schedeMenu`); se mancano, il riquadro non si vede |
+| Versione | `app/js/config.js` |
+| Data e ultima novità | `dati/novita.json` |
+
+Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sezione.** Niente nomi di persone: chi scrive usa info@aprilialive.it.
 
 | Chi la apre | Cosa vede |
 |---|---|

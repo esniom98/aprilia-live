@@ -1,0 +1,66 @@
+/* La pagina Scarica (index.html) */
+@font-face { font-family: Manrope; src: url(../font/manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font: 500 17px/1.45 Manrope, system-ui, sans-serif; color: #EEF3FF; background: linear-gradient(#2C6BD1, #0E1A33 420px) #0E1A33; }
+main { max-width: 520px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-direction: column; gap: 16px; }
+/* Sul telefono una colonna sola: prima l'installazione, poi il resto in quest'ordine */
+.colonna { display: contents; }
+#adesso { order: 1; } #servizi { order: 2; } #fiducia { order: 3; } #scheda { order: 4; } #domande { order: 5; } footer { order: 6; }
+section > * { margin: 0; min-width: 0; }
+[hidden] { display: none !important; }
+header { text-align: center; display: grid; justify-items: center; gap: 10px; }
+header img { width: 104px; height: 104px; border-radius: 24px; }
+h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+h1 span { background: #C6F432; color: #0A0F1E; border-radius: 9px; padding: 0 9px; }
+header p { margin: 0; }
+section { background: #16264A; border-radius: 22px; padding: 18px; display: grid; gap: 14px; }
+h2 { font-size: 20px; font-weight: 800; line-height: 1.2; }
+.tasto { display: grid; place-items: center; min-height: 60px; width: 100%; padding: 8px 16px; border: 0; border-radius: 16px; background: #C6F432; color: #0A0F1E; font: 800 20px/1.2 Manrope, system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.tasto.secondo { background: #2A4072; color: #EEF3FF; font-size: 17px; min-height: 54px; }
+.nota { color: #B9C6E2; font-size: 15px; }
+ol, ul, dl { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+ol { counter-reset: passo; }
+ol li { counter-increment: passo; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+ol li::before { content: counter(passo); display: grid; place-items: center; height: 34px; border-radius: 50%; background: #C6F432; color: #0A0F1E; font-weight: 800; }
+ol li > span { padding-top: 4px; }
+ol svg { width: 24px; height: 24px; vertical-align: -6px; fill: none; stroke: #8DB8FF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.qr { width: 190px; border-radius: 16px; justify-self: center; }
+#altri { background: #16264A; border-radius: 18px; }
+summary { padding: 16px 18px; font-weight: 700; cursor: pointer; }
+#altri section { padding-top: 0; background: none; }
+footer { text-align: center; } footer a { display: inline-block; padding: 10px; } a { color: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.pregi { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pregi li { padding: 5px 13px; border-radius: 99px; background: #0E1A3399; font-size: 14px; font-weight: 700; }
+
+/* Colori delle sezioni, gli stessi del menù dell'app */
+[data-segno="notizie"] { --a: #3A5490; --b: #263A68; } [data-segno="meteo"] { --a: #2B6CCB; --b: #1E4A92; }
+[data-segno="farmacie"] { --a: #10854F; --b: #0A5E3D; } [data-segno="trasporti"] { --a: #0B7F86; --b: #09566B; }
+[data-segno="rifiuti"] { --a: #7A4FDC; --b: #4F2D9E; } [data-segno="carburanti"] { --a: #B45F0B; --b: #7E3F07; }
+[data-segno="numeri"] { --a: #C7432E; --b: #94281D; } [data-segno="necrologi"] { --a: #5A6785; --b: #434D66; }
+
+#adesso { padding: 8px 0; background: none; }
+.adesso { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.5em, 100%), 1fr)); gap: 10px; }
+.adesso a { display: grid; align-content: start; gap: 3px; min-height: 112px; padding: 13px 14px; border-radius: 18px; background: linear-gradient(135deg, var(--a), var(--b)); color: #fff; text-decoration: none; line-height: 1.25; overflow-wrap: anywhere; }
+.adesso b, .adesso span { font-size: 14px; } .adesso strong { font-size: 19px; font-weight: 800; }
+
+.servizi li, .fiducia li { display: grid; grid-template-columns: 42px 1fr; column-gap: 13px; }
+.servizi svg, .fiducia li::before { grid-row: 1 / 3; width: 42px; height: 42px; border-radius: 13px; }
+.servizi svg { padding: 9px; background: var(--a); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fiducia li::before { content: '✓'; display: grid; place-items: center; background: #C6F43222; color: #C6F432; font-size: 20px; font-weight: 800; }
+.servizi strong, .fiducia strong { grid-column: 2; } .servizi span, .fiducia span { grid-column: 2; color: #B9C6E2; font-size: 15px; }
+
+dl { gap: 0; }
+dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 11px 0; }
+dl > div + div, #domande details { border-top: 1px solid #2A3D6B; }
+dt { color: #B9C6E2; font-size: 15px; } dd { margin: 0; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+
+#domande { gap: 0; } #domande h2 { padding-bottom: 12px; }
+#domande summary { padding: 14px 0; } #domande p { margin: 0 0 16px; color: #D3DCF0; }
+
+@media (min-width: 900px) {
+  main { max-width: 1060px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 20px; }
+  header, footer { grid-column: 1 / -1; }
+  .colonna { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+}

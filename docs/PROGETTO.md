@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.29.0 (28/12, richiesta di Simone: "Miglioriamo il download dell'app dal sito ... rendiamo più semplice l'installazione"; da approvare):** pagina `aprilialive.it/scarica` con i passi giusti per ogni telefono, app Android da scaricare (cartella `android/`) e striscia "Installa" nel menù. Tutto in `docs/APP-ANDROID.md`. Schermate in `app-prove/scarica/versione-0.29.0/`.
+> **Versione 0.29.0 (28/12, richiesta di Simone: "Miglioriamo il download dell'app dal sito ... rendiamo più semplice l'installazione"; da approvare):** pagina `aprilialive.it/scarica` con i passi giusti per ogni telefono, app Android da scaricare (cartella `android/`) e striscia "Installa" nel menù. Tutto in `docs/APP-ANDROID.md`. Schermate in `app-prove/scarica/versione-0.29.0/`. Aggiunta lo stesso giorno ("dai qualche informazione in più ... affidabilità, professionalità"): dati di oggi, servizi, garanzie, scheda dell'app e domande frequenti, con versione e dati che si aggiornano da soli.
 >
 > **Versione 0.28.0 (28/12, Simone: sul computer il meteo orario "non si capisce niente", sceglie "Quattro momenti della giornata" e chiede di unire):** nella pagina Meteo del computer i 24 riquadrini diventano quattro momenti in grande, con le ore di quello scelto sotto (`docs/PANNELLO-E-DESKTOP.md` 4.1). Il telefono non cambia. Schermate in `app-prove/meteo/ore-computer-2026-12-28/`.
 >
