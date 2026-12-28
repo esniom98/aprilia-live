@@ -62,7 +62,7 @@ Un'app gratuita che raccoglie in un solo posto le notizie su Aprilia (LT) prese 
 
 **Dal 21 dicembre 2026 diventa un'app multifunzione** per i cittadini: un menù iniziale a schede porta a Notizie, Meteo, Farmacie, Rifiuti, Necrologi, Numeri utili e, Trasporti e, in arrivo, altri servizi (sezione 13 e `docs/APP-MULTIFUNZIONE.md`).
 
-- **Android**: file APK scaricabile da un sito gratuito (niente Play Store).
+- **Android**: app sul **Play Store** (scelta di Simone del 28/12, prima era un APK dal sito). Passi in `docs/PLAY-STORE.md`.
 - **iPhone/iPad**: versione web installabile ("Aggiungi a schermata Home"), detta PWA. Si usa come un'app, con la sua icona.
 - **Gratuita per i cittadini**, senza pubblicità. Dal 24/12 Simone vuole un dominio proprio e una versione desktop (`docs/PANNELLO-E-DESKTOP.md`).
 - **Lingua**: italiano.
@@ -71,7 +71,7 @@ Un'app gratuita che raccoglie in un solo posto le notizie su Aprilia (LT) prese 
 
 | Tema | Decisione |
 |---|---|
-| Distribuzione Android | APK scaricabile da una pagina su GitHub Pages (gratis, indirizzo tipo `nomeutente.github.io/nome-app`) |
+| Distribuzione Android | **Play Store**, con account personale di Simone (28/12/2026, `docs/PLAY-STORE.md`). Prima: APK scaricabile dal sito |
 | Distribuzione iOS | PWA aggiungibile alla Home dal sito |
 | Contenuto mostrato | Solo immagine (se c'è), titolo, sottotitolo e link all'articolo originale |
 | Apertura articolo | Dentro l'app, con barra in alto: "chiudi" e "apri nel browser" |
@@ -141,7 +141,7 @@ Categorie in più, **approvate da Simone** (le potrà modificare dal pannello ad
 L'app si scrive **una volta sola** come app web (HTML, CSS, JavaScript, con un framework leggero come Svelte o Vue).
 
 - Per **iPhone** si pubblica così com'è come PWA su GitHub Pages.
-- Per **Android** la stessa app viene "impacchettata" in un APK con **Capacitor** (strumento gratuito).
+- Per **Android** la cartella `android/` contiene un'app che apre aprilialive.it a tutto schermo (Trusted Web Activity, dal 28/12; prima era previsto Capacitor). Dettagli in `docs/PLAY-STORE.md`.
 
 Vantaggio: ogni modifica vale per entrambe le versioni.
 
@@ -437,6 +437,8 @@ Ogni modifica viene salvata come file nel repository, così resta lo storico e s
 ## 6. Aggiornamenti dell'app: cosa succede in concreto
 
 ### 6.1 Su Android (APK)
+> **Superato il 28/12:** con il Play Store le modifiche normali arrivano dal sito, e i pochi file nuovi li distribuisce Google. L'app non può far scaricare un APK. Vedi `docs/PLAY-STORE.md`, sezione 2.
+
 **Dal 24/12:** gli aggiornamenti normali saranno "leggeri" (un tocco, senza nuovo APK); i passi qui sotto valgono per quelli "completi". La finestra mostra già le novità voce per voce se sono scritte in `versione.json` (0.20.0); più avanti si scriveranno dal pannello. **A ogni versione** si aggiungono le voci anche in `dati/novita.json`. Vedi `docs/PANNELLO-E-DESKTOP.md`, sezioni 7.2 e 7.3.
 
 1. Simone pubblica una nuova versione: il nuovo APK va sulla pagina di download e il file `versione.json` viene aggiornato con numero di versione e messaggio (dal pannello admin).
@@ -552,10 +554,10 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 15. Gestione siti, categorie, parole chiave, ultim'ora, messaggio di aggiornamento, statistiche.
 
 **Fase 5: pubblicazione**
-16. Creazione APK firmato con Capacitor e copia di sicurezza della chiave.
-17. Pagina di download, istruzioni, informativa privacy.
-18. Prova con pochi utenti (amici, famiglia), correzioni.
-19. Uscita pubblica.
+16. 🟡 App Android per il Play Store (28/12, cartella `android/`), chiave di firma, testi e immagini della scheda.
+17. Account Play Console di Simone, moduli di Google, impronta di Google in `assetlinks.json`.
+18. Test chiuso: almeno 12 persone per 14 giorni di fila, correzioni.
+19. Uscita pubblica e tasto "Google Play" sul sito.
 
 10x. 🟡 **Stesso ente con due nomi (18 dicembre, mattina, segnalazione di Simone con uno screenshot: in Politica la nomina del liquidatore della Multiservizi (Il Caffè) e quella del liquidatore unico dell'Asam, Sirleo (LatinaNews), erano due notizie separate).** Nuovi **alias** in `ranking.json` (Asam = Aprilia Multiservizi) e **nomi legati** automatici (due nomi scritti insieme nello stesso articolo non sono "nomi diversi" per gli indizi); "dell'" e simili non contano più come parole. Le due notizie e il profilo del liquidatore di Studio 93 (16/12) diventano una storia sola con 3 fonti. Banco di prova del raggruppamento allargato a 248 articoli (fino al 18/12 alle 10:40): 0 unioni sbagliate, fatti spezzati da 2 a 1; su tutte le notizie vere disponibili non cambia nessun'altra storia. Dettagli in 5 "Notizie simili" (7). Da approvare (unire la PR); nessuna nuova versione dell'app.
 10y. ✅ **Raggruppamento che legge gli articoli (18 dicembre, mattina, richiesta di Simone: "migliora una volta per tutte l'algoritmo, fai collegamenti tra le notizie, leggi gli articoli").** Terza fase del raggruppamento: si legge l'inizio del testo di ogni articolo (dal feed o dalla pagina, robots.txt rispettato) e si collegano le storie con nomi, luoghi e numeri che compaiono solo lì e testo simile; i casi dubbi li decide il **giudice** Claude (solo con la chiave `ANTHROPIC_API_KEY`, risposte salvate per sempre, tetto di 40 domande al giorno, circa 2-4 euro al mese). Il testo dei giornali resta nella cache di GitHub Actions, non nel repository pubblico. Banco di prova di 248 articoli: con le regole di oggi 0 unioni sbagliate e 1 fatto spezzato come prima (i narcos ai Castelli ora uniti); nella prova di resistenza, senza le regole aggiunte a mano, fatti spezzati da 6 a 4 con la sola lettura e a 2 con un giudice che risponde giusto, sempre 0 unioni sbagliate. Dettagli in 5 "Notizie simili" (8) e in `app-prove/raggruppamento/misura-18-dicembre-lettura.md`. Simone ha chiesto di unire **senza il giudice**: in `ranking.json` `raggruppamento.giudice.attivo` è `false`, quindi lavorano solo lettura e collegamenti (gratis) e i casi dubbi restano separati. Per accenderlo un domani: `attivo: true` e il segreto `ANTHROPIC_API_KEY`. Unito da Simone (PR 80, senza giudice). Primo giro alle 10:54: 15 testi letti, nessun errore. Nessuna nuova versione dell'app.
@@ -568,7 +570,7 @@ Le notizie **non** richiedono aggiornamenti dell'app: arrivano da sole ogni 15 m
 ## 10. Linee guida per lo sviluppo
 
 - Codice semplice e commentato in italiano.
-- Cartelle chiare: `app/` (app), `raccoglitore/` (lettura notizie), `admin/` (pannello), `sicurezza/` (copia di sicurezza e scadenze), `sito/` (prepara le pagine di aprilialive.it), `dati/` (JSON generati e `dati/config/` con le impostazioni), `docs/` (documenti), `.github/workflows/` (operazioni automatiche).
+- Cartelle chiare: `app/` (app), `raccoglitore/` (lettura notizie), `admin/` (pannello), `sicurezza/` (copia di sicurezza e scadenze), `sito/` (prepara le pagine di aprilialive.it), `android/` (app per il Play Store), `dati/` (JSON generati e `dati/config/` con le impostazioni), `docs/` (documenti), `.github/workflows/` (operazioni automatiche).
 - Niente file inutili o doppioni.
 - Il testo degli articoli dei giornali non va mai nel repository (è pubblico): solo titolo, sottotitolo breve, link e, per le prove, le "impronte" (elenchi di parole). Il testo letto resta nella cache di GitHub Actions.
 - Ogni modifica ai file si accompagna all'aggiornamento di questo documento.
@@ -616,6 +618,8 @@ Per i siti di provincia si leggono solo le notizie con "Aprilia" nel titolo o ne
 La presenza e l'indirizzo dei feed RSS di ogni sito si verifica nel primo giro del raccoglitore (da qui non è stato possibile provarli). Altri siti si aggiungono dal pannello admin.
 
 ## 12. Documenti collegati
+
+- **Play Store** (28 dicembre): `docs/PLAY-STORE.md`; chiave, file pronti e immagini in `play-store/` nella cartella del progetto.
 
 - **Richiesta del calendario turni 2027**: `docs/RICHIESTA-ASL.md`.
 - **Schermate della 0.25.0**: `app-prove/farmacie/versione-0.25.0/` nella cartella del progetto.

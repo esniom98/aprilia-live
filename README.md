@@ -1,9 +1,9 @@
 # Aprilia Live
 
 App gratuita per i cittadini di Aprilia (LT): notizie dai siti locali, meteo, farmacie e altri servizi utili con menù iniziale a schede e calendario della raccolta differenziata per zona e annunci dei necrologi con le esequie e numeri utili di Aprilia e trasporti (bus urbani, bus Cotral e treni): si dice dove si va, l'app parte da dove si è e mostra i passi da fare con una mini mappa, più le fermate vicine e i loro orari.
-Android (APK) e iPhone (app web installabile). Italiano, senza pubblicità.
+Android (Play Store, in preparazione) e iPhone (app web installabile). Italiano, senza pubblicità.
 
-Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md). Piano dell'app multifunzione: [docs/APP-MULTIFUNZIONE.md](docs/APP-MULTIFUNZIONE.md). Piano di pannello admin, versione desktop, hosting e APK: [docs/PANNELLO-E-DESKTOP.md](docs/PANNELLO-E-DESKTOP.md)
+Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md). Piano dell'app multifunzione: [docs/APP-MULTIFUNZIONE.md](docs/APP-MULTIFUNZIONE.md). Piano di pannello admin, versione desktop e hosting: [docs/PANNELLO-E-DESKTOP.md](docs/PANNELLO-E-DESKTOP.md). Uscita sul Play Store: [docs/PLAY-STORE.md](docs/PLAY-STORE.md)
 
 ## Cartelle
 
@@ -13,7 +13,8 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`, `calendario-turni.json`, `rifiuti.json`, `necrologi.json`, `carburanti.json`: prezzi dei distributori, `bus.json`: orari dei bus urbani (Astral), `cotral.json` e `treni.json`: bus Cotral e treni che passano da Aprilia, `numeri.json`: scritto a mano con fonte e data di ogni numero, `elezioni.json`: candidati scritti a mano, `elezioni-notizie.json`: notizie sul voto) e impostazioni modificabili (`config/`) |
 | `docs/` | Documenti del progetto (regole su giornali e privacy in [NORME-E-PRIVACY.md](docs/NORME-E-PRIVACY.md)) |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
-| `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
+| `app/` | L'app (web, installabile su iPhone; è la stessa che si vede nell'app Android) |
+| `android/` | L'app per il Play Store: apre aprilialive.it a tutto schermo. La costruisce `android.yml`; `negozio/` fa le immagini della scheda, `prova/` la apre su un telefono finto |
 | `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio, già disegnata per il computer (`computer.mjs`) e leggibile da Google |
 | `admin/` | Il pannello admin (`pubblico/`: pagine, `server/`: accesso, salvataggi e conteggi anonimi). Online su `admin.aprilialive.it` con `pubblica-pannello.yml` |
 | `sicurezza/` | Copia di sicurezza del progetto fuori da GitHub e lettura delle scadenze di chiavi e dominio, una volta al giorno (`proteggi.yml`). Come si riprende una copia: [docs/SICUREZZA.md](docs/SICUREZZA.md) |

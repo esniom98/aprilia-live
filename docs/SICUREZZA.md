@@ -11,6 +11,7 @@ Tutto parte da `.github/workflows/proteggi.yml`, una volta al giorno verso le 4:
 - **Controllo:** dopo il salvataggio la copia si rilegge tutta e si confronta con l'originale. Solo se è uguale si tolgono le vecchie.
 - **Quante:** l'ultima di ognuno degli ultimi 7 giorni, 4 settimane e 6 mesi. Se si superano 400 MB si tolgono le più vecchie, ma ne restano sempre almeno 3.
 - **Cosa non c'è dentro:** le chiavi (GitHub non le fa leggere: si ricreano con i passi del pannello), le statistiche anonime (stanno solo su Cloudflare) e i testi degli articoli nella cache.
+- **Chiave dell'app Android:** non è nel repository. Sta nella cartella privata del progetto, `play-store/chiave/`; Simone ne tiene una seconda copia (`docs/PLAY-STORE.md`, sezione 3).
 - **Limite:** il token di Cloudflare sta nei segreti di GitHub. Chi entra nell'account GitHub potrebbe usarlo anche contro le copie. Per questo la verifica in due passaggi resta la difesa più importante, e conviene tenere ogni tanto una copia sul computer.
 
 ### Riprendere una copia

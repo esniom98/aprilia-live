@@ -10,7 +10,7 @@
 - **Titolo del sito**: "Aprilia Live - Tutto sulla città di Aprilia".
 - **Hosting: Cloudflare, piano gratuito.** Si paga solo il dominio, circa 9-15 euro l'anno IVA compresa.
 - **Prima il dominio, poi il resto**: l'indirizzo finisce su Google, dentro l'APK e nelle app installate.
-- **Niente Play Store**: l'APK si scarica dal sito.
+- **App Android sul Play Store** (Simone, 28/12; prima era un APK dal sito): [PLAY-STORE.md](PLAY-STORE.md).
 
 ## 2. Com'è oggi
 
@@ -245,6 +245,8 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 ## 7. APK Android e aggiornamenti
 
+> **Cambiato il 28/12:** l'app esce sul Play Store e apre aprilialive.it a tutto schermo. Vale [PLAY-STORE.md](PLAY-STORE.md); qui sotto resta il piano di prima. Restano validi gli aggiornamenti leggeri, che arrivano dal sito.
+
 ### 7.1 L'APK
 
 - **Niente Play Store** (scelta di Simone, 24/12): si scarica da `aprilialive.it/scarica`.
@@ -304,10 +306,10 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
 | 5 | ✅ (24/12, 0.21.1) Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
 | 6 (online dal 24/12: 3.2) | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
-| 7 | APK: chiave di firma, creazione automatica, aggiornamenti leggeri e completi, pagina `/scarica` (rifacendo la PR 36), prova su un telefono vero | Claude, chiave a Simone |
+| 7 (in corso dal 28/12) | App per il Play Store: [PLAY-STORE.md](PLAY-STORE.md) | Claude, account e tester a Simone |
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
 | 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |
-| 10 | Decidere sulla verifica sviluppatore Google, poi uscita pubblica | Simone |
+| 10 | Uscita pubblica sul Play Store, dopo il test chiuso | Simone |
 
 ## 9. Costo totale con la strada consigliata
 
@@ -316,4 +318,4 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | Dominio | circa 9-15 € l'anno, IVA compresa |
 | Email su Aruba | da leggere nel carrello, guardando il rinnovo |
 | Hosting e pannello | 0 € |
-| Verifica sviluppatore Google (facoltativa) | 25 dollari, una volta sola |
+| Account Play Console | 25 dollari, una volta sola |
