@@ -1,7 +1,7 @@
 // Avvio del sito per computer. È separato dall'app (main.js): index.html sceglie quale dei due caricare.
 // La pagina arriva già disegnata dal server (sito/computer.mjs): qui si aggiornano i dati e si fanno funzionare ricerca, scelte e collegamenti.
 import { seCambiaLarghezza } from './dom.js';
-import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_COSA_BUTTO, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
+import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_CARBURANTI, URL_COSA_BUTTO, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate } from './memoria.js';
 import { statoSito } from './pc-stato.js';
@@ -16,6 +16,7 @@ import { rifiutiValidi, cosaButtoValido } from './rifiuti.js';
 import { farmacieValide } from './farmacie.js';
 import { necrologiValidi } from './necrologi.js';
 import { numeriValidi } from './numeri.js';
+import { carburantiValidi } from './carburanti.js';
 import { busValidi, unisciReti } from './bus.js';
 import { statoBus } from './viste-bus.js';
 import { elezioniValide } from './elezioni.js';
@@ -63,6 +64,7 @@ const FILE = {
   rifiuti: uno('rifiuti', URL_RIFIUTI, rifiutiValidi),
   necrologi: uno('necrologi', URL_NECROLOGI, necrologiValidi),
   numeri: uno('numeri', URL_NUMERI, numeriValidi),
+  carburanti: uno('carburanti', URL_CARBURANTI, carburantiValidi),
   cosaButto: async () => { ctx.cosaButto ??= await scaricaJson(URL_COSA_BUTTO).then((d) => (cosaButtoValido(d) ? d : null)); },
   turno: uno('turno', URL_TURNO, Boolean),
   farmacie: async () => { ctx.farmacieErrore = false; await uno('farmacie', URL_FARMACIE, farmacieValide)().catch(() => {}); ctx.farmacieErrore = !ctx.farmacie; },
@@ -74,7 +76,7 @@ const FILE = {
 };
 // Gli orari di bus e treni sono i file più grandi: solo la pagina Trasporti li aspetta
 const SUBITO = Object.keys(FILE).filter((f) => f !== 'bus');
-const firma = () => JSON.stringify([ctx.dati, ctx.meteo, ctx.rifiuti, ctx.necrologi, ctx.numeri, ctx.turno, ctx.farmacie, ctx.elezioni, ctx.elNotizie, ctx.bus].map((x) => x && (x.aggiornato ?? x.data ?? true)).concat(!!ctx.cosaButto, ctx.farmacieErrore));
+const firma = () => JSON.stringify([ctx.dati, ctx.meteo, ctx.rifiuti, ctx.necrologi, ctx.numeri, ctx.carburanti, ctx.turno, ctx.farmacie, ctx.elezioni, ctx.elNotizie, ctx.bus].map((x) => x && (x.aggiornato ?? x.data ?? true)).concat(!!ctx.cosaButto, ctx.farmacieErrore));
 /** Scarica i file e ridisegna solo se è arrivato qualcosa di nuovo. Un file che non si scarica lascia quello di prima. */
 async function carica(...nomi) {
   const prima = firma();
@@ -92,6 +94,7 @@ function disegna() {
   if (ctx.vista !== 'bus') ctx.busStato = statoBus();
   if (ctx.vista !== 'elezioni') Object.assign(ctx, { elStrumento: 'candidati', elCandidato: null, elSolo: null });
   if (ctx.vista !== 'numeri') ctx.numCerca = '';
+  if (ctx.vista !== 'carburanti') ctx.pcCarb = null;
   if (ctx.vista !== 'necrologi') ctx.necTutti = false;
   if (ctx.vista === 'home' && ctx.dati.storie.length && ctx.categoria !== 'top' && !ctx.dati.storie.some((s) => s.categoria === ctx.categoria)) ctx.categoria = 'top';
   const { fascia, testata, pagina } = componi(ctx, COLONNA[ctx.vista]), y = scrollY;

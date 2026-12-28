@@ -1,8 +1,8 @@
 // Avvio dell'app del telefono (il sito per computer parte da sito.js): carica le notizie, disegna le schermate, gestisce stile e tema, salvate e aggiornamenti.
 import { h, collegamento, seCambiaLarghezza } from './dom.js';
-import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
+import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_CARBURANTI, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
-import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheNecrologi, cacheNumeri, cacheReti, cacheElezioni, cacheElNotizie } from './memoria.js';
+import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheNecrologi, cacheNumeri, cacheCarburanti, cacheReti, cacheElezioni, cacheElNotizie } from './memoria.js';
 import { meteoValido } from './meteo.js';
 import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
 import { indirizzo, leggiIndirizzo } from './indirizzi.js';
@@ -18,6 +18,8 @@ import { necrologiValidi } from './necrologi.js';
 import { disegnaBarra, chiudiAltro, tastiTesta } from './viste-barra.js';
 import { vistaNumeri } from './viste-numeri.js';
 import { numeriValidi } from './numeri.js';
+import { vistaCarburanti, statoCarburanti } from './viste-carburanti.js';
+import { carburantiValidi } from './carburanti.js';
 import { vistaBus, indietroBus, statoBus } from './viste-bus.js';
 import { busValidi, unisciReti } from './bus.js';
 import { chiudiMappa } from './mappa.js';
@@ -42,6 +44,8 @@ const ctx = {
   rifiuti: null,
   necrologi: null,
   numeri: null,
+  carburanti: undefined, // undefined = non ancora caricati; null = non disponibili
+  carb: statoCarburanti(),
   bus: undefined, // undefined = non ancora caricato; null = non disponibile
   busStrumento: 'viaggio', // 'viaggio' | 'fermate'
   busStato: statoBus(),
@@ -134,7 +138,7 @@ function disegnaUltimaOra() {
   testo.style.animation = `entra ${entrata}s linear 1 both, scorri ${giro}s linear ${entrata}s infinite`;
 }
 
-const SEZIONI = ['home', 'oggi', 'farmacie', 'rifiuti', 'bus', 'elezioni', 'necrologi', 'numeri']; // le pagine che si aprono dal menù
+const SEZIONI = ['home', 'oggi', 'farmacie', 'rifiuti', 'bus', 'elezioni', 'necrologi', 'numeri', 'carburanti']; // le pagine che si aprono dal menù
 const schedeAttuali = () => ordineSchede(ctx.dati.categorie, ctx.impostazioni.preferite, ctx.dati.storie);
 
 function disegnaSchede() {
@@ -180,15 +184,17 @@ function disegna(pezzi) {
   // la categoria aperta non ha più notizie (es. dopo un aggiornamento): si torna a Top PRIMA di disegnare la lista,
   // altrimenti si vedeva "Nessuna notizia per ora" con la scheda Top accesa
   if (ctx.vista === 'home' && !pezzi && ctx.dati.storie.length && !schedeAttuali().includes(ctx.categoria)) ctx.categoria = 'top';
-  const vista = { menu: vistaMenu, home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi, farmacie: vistaFarmacie, rifiuti: vistaRifiuti, necrologi: vistaNecrologi, numeri: vistaNumeri, bus: vistaBus, elezioni: vistaElezioni, privacy: vistaPrivacy, contatti: vistaContatti, fonti: vistaFonti }[ctx.vista];
+  const vista = { menu: vistaMenu, home: vistaHome, cerca: vistaCerca, salvate: vistaSalvate, impostazioni: vistaImpostazioni, oggi: vistaOggi, farmacie: vistaFarmacie, rifiuti: vistaRifiuti, necrologi: vistaNecrologi, numeri: vistaNumeri, carburanti: vistaCarburanti, bus: vistaBus, elezioni: vistaElezioni, privacy: vistaPrivacy, contatti: vistaContatti, fonti: vistaFonti }[ctx.vista];
   const posizione = contenuto.scrollTop;
-  if (!['farmacie', 'oggi', 'rifiuti', 'necrologi', 'numeri', 'bus', 'elezioni', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
+  if (!['farmacie', 'oggi', 'rifiuti', 'necrologi', 'numeri', 'carburanti', 'bus', 'elezioni', 'menu'].includes(ctx.vista)) ctx.testaFarmacie([]);
   if (ctx.vista !== 'rifiuti') { ctx.scegliZonaRifiuti = false; ctx.rifFiltro = null; } // uscendo dalla pagina, la scelta della zona si chiude
   if (ctx.vista !== 'necrologi') { ctx.necCercaAperta = false; ctx.necCerca = ''; ctx.necTutti = false; ctx.necGiorno = null; } // uscendo dai necrologi la ricerca e l'elenco lungo si chiudono
   if (ctx.vista !== 'bus') Object.assign(ctx, { busStrumento: 'viaggio', busStato: statoBus() }); // uscendo dalla pagina dei bus si riparte da "Dove vuoi andare?"
   if (ctx.vista !== 'elezioni') Object.assign(ctx, { elStrumento: 'candidati', elCandidato: null, elSolo: null });
   if (ctx.vista !== 'numeri') ctx.numCerca = ''; // uscendo dalla pagina la ricerca dei numeri si azzera
   if (ctx.vista !== 'farmacie') ctx.statoFarmacie = undefined; // uscendo dalla pagina, ricerca e filtro si azzerano da soli
+  if (ctx.vista !== 'carburanti') ctx.carb = statoCarburanti(ctx.carb.posizione); // uscendo si riparte dalla classifica
+  $('app').dataset.mappa = String(ctx.vista === 'carburanti' && ctx.carb.modo === 'mappa'); // la mappa prende tutta la pagina (stile.css)
   contenuto.replaceChildren(...(pezzi ?? vista(ctx)));
   $('app').dataset.vista = ctx.vista; // il menù ha il cielo dietro la testata (stile.css)
   contenuto.scrollTop = posizione; // si resta dove si era (cambiando schermata ci pensa vai() a tornare in cima)
@@ -211,6 +217,7 @@ function vai(vista) {
   if (vista === 'rifiuti') caricaRifiuti();
   if (vista === 'necrologi') caricaNecrologi();
   if (vista === 'numeri') caricaNumeri();
+  if (vista === 'carburanti') caricaCarburanti();
   if (vista === 'bus') caricaBus();
   if (vista === 'elezioni') caricaElezioni();
   if (vista !== 'cerca') ctx.ricerca = ''; // lasciando "Cerca" il testo e i risultati si svuotano
@@ -315,6 +322,19 @@ async function caricaNumeri() {
   } catch { /* senza rete restano gli ultimi numeri visti */ }
 }
 
+// Prezzi dei carburanti (dati/carburanti.json). Un file non valido si ignora: restano gli ultimi prezzi visti, finché sono recenti.
+async function caricaCarburanti() {
+  try {
+    const dati = await scaricaJson(URL_CARBURANTI);
+    if (!carburantiValidi(dati) || Date.parse(dati.aggiornato) <= Date.parse(ctx.carburanti?.aggiornato)) return;
+    ctx.carburanti = dati;
+    cacheCarburanti.scrivi(dati);
+    if (['menu', 'carburanti'].includes(ctx.vista)) disegna();
+  } catch {
+    if (ctx.carburanti === undefined) { ctx.carburanti = null; if (ctx.vista === 'carburanti') disegna(); }
+  }
+}
+
 // Orari di bus urbani, Cotral e treni: tre file, ognuno per conto suo. Un file non valido si ignora: restano gli ultimi orari visti, finché coprono il giorno.
 let fileReti = {};
 async function caricaBus() {
@@ -381,7 +401,7 @@ const { vista: daIndirizzo, zona: zonaIndirizzo, categoria: categoriaIndirizzo }
 if (ctx.impostazioni.apriSu === 'notizie') ctx.vista = 'home';
 if (zonaIndirizzo) ctx.impostazioni = { ...ctx.impostazioni, zonaRifiuti: zonaIndirizzo }; // da /rifiuti/zona-3 si vede la zona 3 (non si salva finché non la si sceglie)
 if (categoriaIndirizzo) ctx.categoria = categoriaIndirizzo;
-if (['menu', 'home', 'cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie', 'rifiuti', 'necrologi', 'numeri', 'bus', 'elezioni', ...VISTE_INFO].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'numeri') caricaNumeri(); if (daIndirizzo === 'necrologi') caricaNecrologi(); if (daIndirizzo === 'rifiuti') caricaRifiuti(); if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
+if (['menu', 'home', 'cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie', 'rifiuti', 'necrologi', 'numeri', 'carburanti', 'bus', 'elezioni', ...VISTE_INFO].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'numeri') caricaNumeri(); if (daIndirizzo === 'necrologi') caricaNecrologi(); if (daIndirizzo === 'rifiuti') caricaRifiuti(); if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
 
 attivaConteggio(ctx.vista, ctx.impostazioni.conteggio);
 // gli articoli che sono collegamenti normali
@@ -404,6 +424,7 @@ if (meteoValido(cacheMeteo.leggi())) { ctx.meteo = cacheMeteo.leggi(); }
 if (rifiutiValidi(cacheRifiuti.leggi())) ctx.rifiuti = cacheRifiuti.leggi();
 if (necrologiValidi(cacheNecrologi.leggi())) ctx.necrologi = cacheNecrologi.leggi();
 if (numeriValidi(cacheNumeri.leggi())) ctx.numeri = cacheNumeri.leggi();
+if (carburantiValidi(cacheCarburanti.leggi())) ctx.carburanti = cacheCarburanti.leggi();
 fileReti = Object.fromEntries(Object.entries(cacheReti.leggi()).filter(([, f]) => busValidi(f)));
 ctx.bus = unisciReti(fileReti) ?? undefined;
 if (farmacieValide(cacheFarmacie.leggi())) ctx.farmacie = cacheFarmacie.leggi();
@@ -413,15 +434,15 @@ ctx.turno = cacheTurno.leggi(); // la data si controlla quando si disegna: un tu
 disegna();
 // All'avvio si scaricano insieme meteo, rifiuti, farmacie e notizie: la schermata di avvio (con la rotellina se serve) resta
 // finché il menù è completo, poi sparisce. Se la rete è lenta si parte comunque dopo 1,5 secondi (3 la prima volta) con quello che c'è.
-Promise.allSettled([caricaMeteo(), caricaRifiuti(), caricaFarmacie(), caricaNecrologi(), caricaNumeri(), caricaBus(), caricaElezioni(), caricaNotizie()]).then(chiudiAvvio);
+Promise.allSettled([caricaMeteo(), caricaRifiuti(), caricaFarmacie(), caricaNecrologi(), caricaNumeri(), caricaCarburanti(), caricaBus(), caricaElezioni(), caricaNotizie()]).then(chiudiAvvio);
 const copieComplete = !!(ctx.dati.storie.length && ctx.meteo && ctx.rifiuti && ctx.farmacie && ctx.necrologi);
 setTimeout(chiudiAvvio, copieComplete ? 1500 : 3000); // con le ultime copie sul telefono basta poco (si vede già un menù pieno); la prima volta fino a 3 secondi
 controllaAggiornamento($('aggiornamento'));
 let giornoVisto = oggiIso();
-setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaNecrologi(); caricaNumeri(); caricaElezioni(); if (oggiIso() !== giornoVisto) { giornoVisto = oggiIso(); if (['menu', 'rifiuti', 'necrologi', 'numeri', 'bus'].includes(ctx.vista)) disegna(); } else if (['menu', 'necrologi', 'numeri', 'bus'].includes(ctx.vista) && !stoScrivendo()) disegna(); /* le esequie passano da sole tra quelle già svolte */ } }, MINUTI_RICONTROLLO * 60000);
+setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaNecrologi(); caricaNumeri(); caricaCarburanti(); caricaElezioni(); if (oggiIso() !== giornoVisto) { giornoVisto = oggiIso(); if (['menu', 'rifiuti', 'necrologi', 'numeri', 'bus'].includes(ctx.vista)) disegna(); } else if (['menu', 'necrologi', 'numeri', 'bus'].includes(ctx.vista) && !stoScrivendo()) disegna(); /* le esequie passano da sole tra quelle già svolte */ } }, MINUTI_RICONTROLLO * 60000);
 // nei Bus "tra 7 min" deve restare vero: la pagina si aggiorna ogni mezzo minuto
 setInterval(() => { if (!document.hidden && ctx.vista === 'bus' && !stoScrivendo()) disegna(); }, 30_000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaRifiuti(); caricaNecrologi(); caricaNumeri(); caricaBus(); caricaElezioni(); controllaAggiornamento($('aggiornamento')); if (['menu', 'rifiuti', 'necrologi', 'numeri', 'bus'].includes(ctx.vista)) disegna(); } }); // riaprendo l'app il menù si ridisegna con la data e i giorni di oggi
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaRifiuti(); caricaNecrologi(); caricaNumeri(); caricaCarburanti(); caricaBus(); caricaElezioni(); controllaAggiornamento($('aggiornamento')); if (['menu', 'rifiuti', 'necrologi', 'numeri', 'bus'].includes(ctx.vista)) disegna(); } }); // riaprendo l'app il menù si ridisegna con la data e i giorni di oggi
 
 // Indietro del telefono nella pagina Farmacie con la ricerca attiva: la azzera e mostra di nuovo tutte le farmacie
 function azzeraFarmacie() {

@@ -1,6 +1,6 @@
 // I totali anonimi: cosa si accetta dall'app, come si somma e come si rilegge.
 export const TIPI = { apk: 'app', iphone: 'app', android: 'app', computer: 'app', 'sito-telefono': 'sito', 'sito-computer': 'sito' };
-export const SCHEDE = ['menu', 'home', 'farmacie', 'rifiuti', 'bus', 'oggi', 'necrologi', 'numeri', 'elezioni', 'cerca', 'salvate'];
+export const SCHEDE = ['menu', 'home', 'farmacie', 'rifiuti', 'bus', 'oggi', 'necrologi', 'numeri', 'carburanti', 'elezioni', 'cerca', 'salvate'];
 const MASSIMO_PER_VOLTA = 50;
 
 const oggi = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });

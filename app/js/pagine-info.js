@@ -49,7 +49,7 @@ function privacy({ conta }) {
         { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
         { nome: 'Per quanto', testo: 'Li conservano i fornitori, per i tempi scritti nelle loro informative' }] },
       { nome: 'Posizione', righe: [
-        { nome: 'A cosa serve', testo: 'A trovare le fermate vicine nei Trasporti. Se dici di no, scegli tu da dove parti' },
+        { nome: 'A cosa serve', testo: 'A trovare le fermate vicine nei Trasporti e i distributori vicini nei Carburanti. Se dici di no, l\'app funziona lo stesso' },
         { nome: 'Base giuridica', testo: 'Il tuo permesso, che puoi togliere quando vuoi dalle impostazioni del telefono' },
         { nome: 'Per quanto', testo: 'Non la riceviamo e non la salviamo' }] },
       { nome: 'Messaggi che ci scrivi', righe: [
@@ -142,6 +142,7 @@ function fonti({ giornali }) {
       { nome: 'Meteo', testo: [sito('Open-Meteo', 'https://open-meteo.com/'), ', licenza ', sito('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/deed.it'), '. Media di più modelli.'] },
       { nome: 'Farmacia di turno', testo: [sito('farmaciediturno.org', 'https://www.farmaciediturno.org/comune.asp?cod=59001')] },
       { nome: 'Orari delle farmacie', testo: [sito('Federfarma Latina', 'https://www.federfarmalatina.it/farmacie-di-turno'), ' e Asl Latina'] },
+      { nome: 'Prezzi dei carburanti', testo: [sito('Ministero delle Imprese e del Made in Italy', 'https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti'), ', licenza ', sito('IODL 2.0', 'https://www.dati.gov.it/content/italian-open-data-license-v20'), '. Scartiamo quelli troppo vecchi o impossibili.'] },
       { nome: 'Rifiuti', testo: [sito('Progetto Ambiente', 'https://www.progettoambientespa.it/zone/')] },
       { nome: 'Autobus e treni', testo: [sito('Astral', 'https://udr10.astralspa.it/'), ' (linee urbane), ', sito('Cotral', 'https://www.cotralspa.it/'), ', ', sito('Trenitalia', 'https://www.trenitalia.com/')] },
       { nome: 'Mappe', testo: ['© ', sito('OpenStreetMap', 'https://www.openstreetmap.org/copyright'), ' e chi ci collabora'] },

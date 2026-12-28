@@ -161,3 +161,13 @@ test('conteggi: solo dall\'app e dal sito, solo segnali piccoli e leggibili', as
   assert.equal(await manda('x'.repeat(3000), 'https://aprilialive.it'), 413);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM totali').first()).n, 1);
 });
+
+test('distributori: si nascondono e si correggono, i campi vuoti tornano al Ministero', async () => {
+  const gh = githubFinto(), base = { operazione: 'distributore', id: '46297', nascosto: false, nome: '', indirizzo: '', posizione: '' };
+  const r = await salva(gh, { ...base, nascosto: true, posizione: '41.6, 12.65' });
+  assert.equal(r.file, 'distributori');
+  assert.deepEqual(r.dati.distributori['46297'], { nascosto: true, lat: 41.6, lon: 12.65 });
+  assert.equal(gh.salvataggi[0].via, 'dati/config/carburanti.json');
+  assert.equal((await salva(gh, base)).dati.distributori['46297'], undefined);
+  for (const male of [{ id: 'x' }, { nascosto: 'si' }, { posizione: '45.4, 9.1' }, { posizione: 'ciao' }]) assert.equal((await salva(gh, { ...base, ...male })).codice, 400);
+});

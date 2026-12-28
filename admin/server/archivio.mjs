@@ -2,8 +2,9 @@
 const API = 'https://api.github.com';
 // Solo questi file si possono leggere dal pannello
 export const FILE = Object.fromEntries([
-  ...['notizie', 'archivio', 'stato', 'suggerimenti-siti', 'meteo', 'turno', 'farmacie', 'rifiuti', 'necrologi', 'bus', 'cotral', 'treni', 'versione'].map((n) => [n, `dati/${n}.json`]),
-  ...['siti', 'siti-ignorati', 'correzioni', 'pagine-google'].map((n) => [n, `dati/config/${n}.json`])
+  ...['notizie', 'archivio', 'stato', 'suggerimenti-siti', 'meteo', 'turno', 'farmacie', 'rifiuti', 'necrologi', 'bus', 'cotral', 'treni', 'versione', 'carburanti'].map((n) => [n, `dati/${n}.json`]),
+  ...['siti', 'siti-ignorati', 'correzioni', 'pagine-google'].map((n) => [n, `dati/config/${n}.json`]),
+  ['distributori', 'dati/config/carburanti.json']
 ]);
 // Chi firma le modifiche: il programma, così l'email di Simone non finisce nella storia pubblica del progetto
 const FIRMA = { name: 'Pannello Aprilia Live', email: 'aprilia-live-bot@users.noreply.github.com' };

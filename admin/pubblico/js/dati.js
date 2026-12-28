@@ -1,7 +1,7 @@
 // Legge i file dal server del pannello e manda le modifiche.
 import { avviso } from './pezzi.js';
 
-const FILE = ['notizie', 'archivio', 'stato', 'correzioni', 'siti', 'siti-ignorati', 'suggerimenti-siti', 'pagine-google', 'meteo', 'turno', 'farmacie', 'rifiuti', 'necrologi', 'bus', 'cotral', 'treni', 'versione'];
+const FILE = ['notizie', 'archivio', 'stato', 'correzioni', 'siti', 'siti-ignorati', 'suggerimenti-siti', 'pagine-google', 'meteo', 'turno', 'farmacie', 'rifiuti', 'necrologi', 'bus', 'cotral', 'treni', 'versione', 'carburanti', 'distributori'];
 const NECESSARI = ['notizie', 'archivio', 'stato', 'correzioni', 'siti'];
 export const dati = {};
 

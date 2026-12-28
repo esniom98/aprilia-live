@@ -7,6 +7,7 @@ import { CANDELA, TITOLO_RECENTI } from './viste-necrologi.js';
 import { CORNETTA } from './viste-numeri.js';
 import { AUTOBUS } from './viste-bus.js';
 import { URNA } from './viste-elezioni.js';
+import { POMPA, usaCarburanti } from './viste-carburanti.js';
 import { elezioniVisibili } from './elezioni.js';
 
 export const PERCORSI = {
@@ -17,6 +18,9 @@ export const PERCORSI = {
   rifiuti: BIDONE,
   necrologi: CANDELA,
   numeri: CORNETTA,
+  carburanti: POMPA,
+  prezzi: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.4 9.3l6-.7z',
+  mappa: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
   bus: AUTOBUS,
   elezioni: URNA,
   candidati: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6',
@@ -72,6 +76,7 @@ function usaStrumento(ctx, vista, id) {
     necrologi: { recenti: () => ctx.cercaNecrologi(false), funerali: () => { ctx.cercaNecrologi(false); scorriA([...document.querySelectorAll('#contenuto .nec-titolo')].find((e) => !e.textContent.startsWith(TITOLO_RECENTI))); }, cerca: () => { ctx.cercaNecrologi(true); q('input')?.focus(); } },
     numeri: { 112: () => inCima(), salute: () => scorriA(sezione('salute')), comune: () => scorriA(sezione('comune')) },
     elezioni: { candidati: () => ctx.mostraElezioni('candidati'), voto: () => ctx.mostraElezioni('notizie') },
+    carburanti: { prezzi: () => usaCarburanti(ctx, 'prezzi'), vicino: () => usaCarburanti(ctx, 'vicino'), mappa: () => usaCarburanti(ctx, 'mappa') },
     bus: { viaggio: () => ctx.mostraBus('viaggio'), fermate: () => ctx.mostraBus('fermate') }
   };
   azioni[vista]?.[id]?.();
@@ -109,7 +114,7 @@ export function disegnaBarra(ctx) {
   ultimoCtx = ctx;
   if (ultimo.vista !== ctx.vista) ultimo = { vista: ctx.vista, id: null };
   const nav = document.querySelector('.barra');
-  const tasti = tastiBarra(ctx.vista, ctx.impostazioni.barra, altroAperto(), { strumento: ultimo.id, categoriaTop: ctx.categoria === 'top', necCercaAperta: ctx.necCercaAperta, busStrumento: ctx.busStrumento, elStrumento: ctx.elStrumento });
+  const tasti = tastiBarra(ctx.vista, ctx.impostazioni.barra, altroAperto(), { strumento: ultimo.id, categoriaTop: ctx.categoria === 'top', necCercaAperta: ctx.necCercaAperta, busStrumento: ctx.busStrumento, carbModo: ctx.carb?.modo, carbOrdine: ctx.carb?.ordine, elStrumento: ctx.elStrumento });
   nav.replaceChildren(...tasti.map((t) => {
     const colore = t.tipo === 'home' || t.id === 'altro' ? 'var(--attivo)' : t.tipo === 'strumento' ? `var(--c-${sezioneDi(ctx.vista)})` : `var(--c-${t.id})`;
     const percorso = t.tipo === 'home' ? PERCORSI.menu : t.tipo === 'strumento' ? (t.id === 'cerca' ? PERCORSI.cerca : ctx.vista === 'oggi' && t.id === 'oggi' ? PERCORSI.oggi : PERCORSI[t.id]) : PERCORSI[t.id];

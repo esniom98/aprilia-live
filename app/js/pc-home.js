@@ -77,9 +77,10 @@ const PAGINE = {
   oggi: ['Meteo', (s) => (s.meteo.gradi ? `${s.meteo.gradi}, ${s.meteo.testo.toLowerCase()}` : 'Previsioni di Aprilia')],
   necrologi: ['Necrologi', (s) => s.necrologi.evidenza],
   numeri: ['Numeri utili', () => '112, guardia medica, Comune e guasti'],
+  carburanti: ['Carburanti', (s) => (s.carburanti.sotto ? `${s.carburanti.sotto} ${s.carburanti.evidenza}` : 'Prezzi dei distributori di Aprilia')],
   home: ['Notizie', () => 'Tutte le notizie di Aprilia']
 };
-const SIMBOLO = { farmacie: 'farmacie', rifiuti: 'rifiuti', bus: 'bus', oggi: 'meteo', necrologi: 'necrologi', numeri: 'numeri', home: 'notizie' };
+const SIMBOLO = { farmacie: 'farmacie', rifiuti: 'rifiuti', bus: 'bus', oggi: 'meteo', necrologi: 'necrologi', numeri: 'numeri', carburanti: 'carburanti', home: 'notizie' };
 export const bollo = (vista) => h('span', { class: `pc-bollo ${SIMBOLO[vista]}`, 'aria-hidden': 'true' }, icona(PERCORSI[SIMBOLO[vista]]));
 
 /** Le risposte come righe pronte: [{ gruppo, vista, titolo, sotto, va | link | fai, lato }]. */
@@ -171,7 +172,8 @@ function risposte(ctx, s, quando) {
     carta('rifiuti', zona ? `Rifiuti, zona ${zona}` : 'Rifiuti', r1 ? r1.nome : 'Cosa si butta oggi?', r2 ? `Domani ${r2.nome.toLowerCase()}` : zona ? 'Giorni di raccolta' : 'Scegli la tua zona una volta sola', zona ? 'Tutto il calendario' : 'Scegli la zona'),
     carta('bus', 'Trasporti', s.bus.evidenza, s.bus.sotto, 'Trova il percorso'),
     carta('necrologi', 'Necrologi', s.necrologi.evidenza, funerali?.length ? `Alle ${funerali.map((a) => a.funerale.ora).filter(Boolean).slice(0, 3).join(', ')}` : null, 'Vedi gli annunci'),
-    carta('numeri', 'Numeri utili', guardia ? `Guardia medica ${guardia.numero}` : '112 e altri numeri', 'Emergenze 112', 'Tutti i numeri'));
+    carta('numeri', 'Numeri utili', guardia ? `Guardia medica ${guardia.numero}` : '112 e altri numeri', 'Emergenze 112', 'Tutti i numeri'),
+    carta('carburanti', 'Carburanti', s.carburanti.evidenza, s.carburanti.sotto, 'Tutti i prezzi'));
 }
 
 export function home(ctx) {

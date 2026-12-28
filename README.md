@@ -10,7 +10,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | Cartella | Contenuto |
 |---|---|
 | `raccoglitore/` | Programma che legge i siti ogni 15 minuti, toglie i doppioni, assegna categorie e punteggio, sceglie la Top (`strumenti/`: controlli a mano) |
-| `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`, `rifiuti.json`, `necrologi.json`, `bus.json`: orari dei bus urbani (Astral), `cotral.json` e `treni.json`: bus Cotral e treni che passano da Aprilia, `numeri.json`: scritto a mano con fonte e data di ogni numero, `elezioni.json`: candidati scritti a mano, `elezioni-notizie.json`: notizie sul voto) e impostazioni modificabili (`config/`) |
+| `dati/` | File generati (`notizie.json`, `archivio.json`, `stato.json`, `giudizi.json`, `meteo.json`, `farmacie.json`, `turno.json`, `rifiuti.json`, `necrologi.json`, `carburanti.json`: prezzi dei distributori, `bus.json`: orari dei bus urbani (Astral), `cotral.json` e `treni.json`: bus Cotral e treni che passano da Aprilia, `numeri.json`: scritto a mano con fonte e data di ogni numero, `elezioni.json`: candidati scritti a mano, `elezioni-notizie.json`: notizie sul voto) e impostazioni modificabili (`config/`) |
 | `docs/` | Documenti del progetto (regole su giornali e privacy in [NORME-E-PRIVACY.md](docs/NORME-E-PRIVACY.md)) |
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; da qui nasce anche l'APK Android) |
@@ -59,4 +59,5 @@ Serve Node 22.
 - `dati/config/linee-bus.json`: colore, nome breve e percorso in parole delle linee dei bus (gli orari arrivano da soli da Astral, Cotral e Trenitalia)
 - `dati/config/correzioni.json`: correzioni manuali delle notizie (le scrive il pannello admin): categoria, in evidenza, nascosta, separata, unita
 - `dati/config/pagine-google.json`: titoli e descrizioni per Google scritti dal pannello
+- `dati/config/carburanti.json`: distributori nascosti o corretti (nome, via, posizione), scritti dal pannello
 - `dati/suggerimenti-categorie.json`: proposte per migliorare le categorie (sezioni dei siti, correzioni dell'admin), da approvare

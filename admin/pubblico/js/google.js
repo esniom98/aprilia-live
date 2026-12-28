@@ -3,7 +3,7 @@ import { h, testa, scheda, campo, menu, tasto } from './pezzi.js';
 import { salva } from './dati.js';
 import { PAGINE, titoloCompleto, indirizzo } from './app/indirizzi.js';
 
-const NOMI = [['menu', 'Home'], ['home', 'Notizie'], ['farmacie', 'Farmacie'], ['bus', 'Trasporti'], ['rifiuti', 'Rifiuti'], ['oggi', 'Meteo'], ['numeri', 'Numeri utili']];
+const NOMI = [['menu', 'Home'], ['home', 'Notizie'], ['farmacie', 'Farmacie'], ['bus', 'Trasporti'], ['rifiuti', 'Rifiuti'], ['oggi', 'Meteo'], ['numeri', 'Numeri utili'], ['carburanti', 'Carburanti']];
 const lunghezza = (n, buona, massima) => `${n} caratteri, ${n > massima ? 'troppi' : n > buona ? 'Google potrebbe tagliarne una parte' : 'la lunghezza va bene'}`;
 
 export function google(ctx) {

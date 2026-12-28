@@ -1,6 +1,6 @@
 // Gli indirizzi delle pagine, con titolo e descrizione per Google.
 // Sul dominio (cartella sito/) ogni pagina ha un indirizzo vero, come /farmacie; dove le pagine vere non ci sono si usa #farmacie.
-const NOMI = { menu: '', home: 'notizie', oggi: 'meteo', bus: 'trasporti', farmacie: 'farmacie', rifiuti: 'rifiuti', necrologi: 'necrologi', numeri: 'numeri-utili', cerca: 'cerca', salvate: 'salvate', impostazioni: 'impostazioni', elezioni: 'elezioni', privacy: 'privacy', contatti: 'contatti', fonti: 'fonti' };
+const NOMI = { menu: '', home: 'notizie', oggi: 'meteo', bus: 'trasporti', farmacie: 'farmacie', rifiuti: 'rifiuti', necrologi: 'necrologi', numeri: 'numeri-utili', carburanti: 'carburanti', cerca: 'cerca', salvate: 'salvate', impostazioni: 'impostazioni', elezioni: 'elezioni', privacy: 'privacy', contatti: 'contatti', fonti: 'fonti' };
 const VISTE = { ...Object.fromEntries(Object.entries(NOMI).map(([vista, nome]) => [nome || 'menu', vista])), numeri: 'numeri' };
 
 export const NOME_SITO = 'Aprilia Live - Tutto sulla città di Aprilia';
@@ -13,6 +13,7 @@ export const PAGINE = {
   rifiuti: { titolo: 'Raccolta differenziata Aprilia: calendario', descrizione: 'Calendario della raccolta differenziata ad Aprilia, zona per zona: cosa si ritira oggi e nei prossimi giorni.' },
   oggi: { titolo: 'Meteo Aprilia oggi e domani', descrizione: 'Previsioni del tempo ad Aprilia (LT): adesso, nelle prossime ore e nei prossimi giorni, con pioggia, vento e qualità dell\'aria.' },
   numeri: { titolo: 'Numeri utili di Aprilia', descrizione: 'I numeri di telefono che servono ad Aprilia: emergenze, guardia medica, Comune, Polizia Locale, rifiuti e guasti.' },
+  carburanti: { titolo: 'Prezzi benzina e gasolio ad Aprilia', descrizione: 'I prezzi di benzina, gasolio, GPL e metano dei distributori di Aprilia (LT), dal più economico, con la mappa. Dati del Ministero, aggiornati ogni giorno.' },
   privacy: { titolo: 'Informativa sulla privacy', descrizione: 'Quali dati tratta Aprilia Live, perché e per quanto tempo. Niente registrazione, niente pubblicità, niente cookie.' },
   contatti: { titolo: 'Contatti', descrizione: 'Come scrivere ad Aprilia Live: segnala un errore, chiedi di togliere una notizia, proponi un\'idea.' },
   fonti: { titolo: 'Fonti', descrizione: 'Da dove arrivano le notizie e le informazioni di Aprilia Live: giornali locali, farmacie, trasporti, rifiuti e meteo.' },

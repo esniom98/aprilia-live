@@ -346,7 +346,7 @@ Richiesta di Simone (23/12): una sezione dedicata alle elezioni del sindaco del 
 
 ### 3.6 Carburanti (28/12): scelte card C e pagina 1
 
-**Dati:** file aperti del Ministero delle Imprese (MIMIT, licenza IODL 2.0): prezzi e anagrafica dei distributori, separatore `|`, prezzi delle 8 del giorno prima. Il 27/12 ad Aprilia: 42 distributori, 34 con un prezzo. Vanno scartati i prezzi oltre 8 giorni e quelli impossibili, e controllate le posizioni. Piano completo (carburanti, poi cinema): documento "Piano: carburanti e cinema in Aprilia Live" nel progetto. Nessun cambio all'app.
+**Dati:** file aperti del Ministero delle Imprese (MIMIT, licenza IODL 2.0): prezzi e anagrafica dei distributori, separatore `|`, prezzi delle 8 del giorno prima. Il 27/12 ad Aprilia: 42 distributori, 34 con un prezzo. Vanno scartati i prezzi oltre 8 giorni e quelli impossibili, e controllate le posizioni. Piano completo (carburanti, poi cinema): documento "Piano: carburanti e cinema in Aprilia Live" nel progetto.
 
 Schermate con dati veri in `app-prove/carburanti/` (`confronto-card.png`, `confronto-pagina.png`).
 
@@ -360,10 +360,22 @@ Schermate con dati veri in `app-prove/carburanti/` (`confronto-card.png`, `confr
 
 **Pagina:** 1 Classifica (consigliata: riquadro del più economico e poi l'elenco), 2 Mappa con i prezzi, 3 Tabella con benzina, gasolio e GPL insieme. In basso in tutte: Home, Prezzi, Vicino a me, Mappa, Sezioni. La mappa della 2 si può aggiungere alla 1 con il tasto "Mappa".
 
-**Scelta di Simone (28/12): card C e pagina 1.** Ha chiesto di migliorare la mappa: proposta in `app-prove/carburanti/confronto-mappa.png`, **da approvare**.
-- Mappa a tutto schermo, carburante e legenda in alto; cartellini con prezzo e marchio, colorati per fascia (verde, arancione, rosso); dove si affollano restano pallini, che si aprono ingrandendo.
-- In basso i tre più economici entro 3 km (distanza in linea d'aria). Toccando un distributore: prezzo, via, distanza, data, risparmio su 50 litri rispetto al più caro, "Portami lì" (navigatore) e "Tutti i prezzi".
-- La posizione resta sul telefono. La mappa usa `app/js/mappa.js` (OpenStreetMap), già nell'app.
+**Scelta di Simone (28/12): card C e pagina 1, con la mappa migliorata.** Costruita nella **0.23.0** e unita il 28/12.
+
+**Cosa c'è**
+- **Menù:** terza card arancione accanto a Necrologi e Numeri utili, con il prezzo più basso del carburante scelto.
+- **Classifica:** riquadro "Il più economico", poi l'elenco con via, data del prezzo, self o servito e tasto per il navigatore. "Vicino a me" ordina per distanza in linea d'aria.
+- **Mappa:** a tutta pagina, cartellini con prezzo e marchio colorati per fascia (basso, medio, alto); dove si affollano restano pallini. In basso i tre più economici entro 3 km; toccando un distributore: distanza, data, risparmio su 50 litri (non per il metano), "Portami lì", "Tutti i prezzi".
+- **Computer:** elenco a sinistra e mappa a destra. **Google:** `/carburanti` con la classifica già scritta.
+- **Posizione:** si chiede solo con "Vicino a me" o ◎, resta sul dispositivo. Senza posizione le distanze si misurano dal centro.
+
+**Dati** (`raccoglitore/src/carburanti.mjs`, `dati/carburanti.json`)
+- Si scaricano una volta al giorno (prima si controlla il `robots.txt`); si usano solo i carburanti normali, il self se c'è.
+- Si scartano i prezzi più vecchi di 8 giorni e quelli lontani dalla media (sotto 0,75 o sopra 1,3 volte). Se il file del Ministero è rotto restano i dati di prima.
+- Se l'ultima estrazione ha più di 3 giorni, app e sito non mostrano i prezzi.
+- **Correzioni** (`dati/config/carburanti.json`, dal pannello): nascondere un distributore, cambiare nome, via o posizione. Due distributori sulla Pontina (km 42,236 e km 38+405) hanno nei dati quasi le stesse coordinate: uno è da correggere.
+
+Schermate dell'app finita: `app-prove/carburanti/versione-0.23.0/`.
 
 ## 4. Altre funzioni utili, in ordine
 
