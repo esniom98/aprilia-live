@@ -174,6 +174,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .finestra .icona-grande svg { width: 30px; height: 30px; stroke-width: 2.2; }
 .finestra h2 { margin: 0; font-size: calc(26px * var(--scala-testo)); line-height: 1.15; }
 .finestra p { margin: 0; line-height: 1.45; }
+.finestra a.pulsante { display: grid; place-items: center; padding: 8px 18px; text-align: center; text-decoration: none; }
+.finestra > img { border-radius: 22px; }
 .barra-avanzamento { height: 8px; border-radius: 4px; background: var(--sfondo); overflow: hidden; }
 .barra-avanzamento > div { height: 100%; background: var(--accento); }
 
@@ -194,10 +196,11 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nov-storia { display: flex; flex-direction: column; gap: 16px; } .nov-storia section { display: flex; flex-direction: column; gap: 10px; } .nov-storia section + section { padding-top: 16px; border-top: 1px solid var(--linea); }
 .nov-versione { display: flex; justify-content: space-between; gap: 12px; } .nov-versione span { color: var(--secondario); } .nov-versione .nov-in-uso { color: var(--etichetta); font-weight: 700; }
 
-.banner { flex: none; display: flex; flex-direction: column; gap: 10px; background: var(--scheda); border: 2px solid var(--accento); border-radius: var(--raggio); padding: 12px 14px; }
-.banner-testo { display: flex; flex-direction: column; gap: 2px; font-size: calc(14px * var(--scala-testo)); }
+.banner { flex: none; display: flex; align-items: center; gap: 10px; background: var(--scheda); color: var(--testo); border-radius: var(--raggio); padding: 8px 4px 8px 10px; }
+.banner img { flex: none; border-radius: 11px; }
+.banner-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; font-size: calc(14px * var(--scala-testo)); }
 .banner-testo span { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); }
-.banner-azioni { display: flex; gap: 8px; }
+.banner-chiudi { flex: none; display: grid; place-items: center; width: 40px; min-height: var(--tocco); padding: 0; border: 0; background: none; color: var(--secondario); }
 .pulsante.piccolo { min-height: 44px; font-size: calc(14px * var(--scala-testo)); padding: 0 14px; }
 .passi { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; line-height: 1.4; font-size: calc(15px * var(--scala-testo)); }
 

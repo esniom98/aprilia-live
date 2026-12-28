@@ -10,7 +10,7 @@ import { STILI, trovaStile } from './stili.js';
 import { righeInfo } from './viste-info.js';
 import { sceltaBarra } from './viste-barra.js';
 import { alternaScelta } from './barra.js';
-import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso } from './installa.js';
+import { bannerInstalla, gruppoInstalla } from './viste-installa.js';
 
 // Pannello dal basso con tutte le fonti che parlano della stessa notizia.
 let foglio = null;
@@ -124,39 +124,10 @@ export function elenco(storie, ctx, { conNumeri = true, conGrande = true } = {})
   return [cartaGrande(prima, ctx), ...resto.map((s, i) => cartaLista(s, conNumeri ? i + 2 : null, ctx))];
 }
 
-function bannerInstalla(ctx) {
-  if (installata() || bannerChiuso() || ctx.categoria !== 'top') return null;
-  return h('div', { class: 'banner', role: 'region', 'aria-label': 'Installa l\'app' },
-    h('div', { class: 'banner-testo' }, h('strong', {}, 'Metti Aprilia Live nella Home'), h('span', {}, 'Si apre come una vera app, con la sua icona.')),
-    h('div', { class: 'banner-azioni' },
-      h('button', { type: 'button', class: 'pulsante piccolo', onclick: () => ctx.vaiAInstallazione() }, 'Come si fa'),
-      h('button', { type: 'button', class: 'pulsante piccolo secondario', 'aria-label': 'Chiudi il suggerimento', onclick: () => ctx.chiudiBannerInstalla() }, 'Chiudi'))
-  );
-}
-
 export function vistaHome(ctx) {
   const scelte = scegliStorie(ctx.dati.storie, { categoria: ctx.categoria, nascondiAltriComuni: ctx.impostazioni.nascondiAltriComuni });
   const storie = limitaScheda(scelte, ctx.categoria, ctx.dati.limiti);
-  return [bannerInstalla(ctx), ...elenco(storie, ctx)].filter(Boolean);
-}
-
-function gruppoInstalla(ctx) {
-  if (installata()) return null; // già installata: la sezione non serve e non si mostra
-  const grassetto = (testo) => testo.split('**').map((pezzo, i) => (i % 2 ? h('strong', {}, pezzo) : pezzo));
-  const passi = (...righe) => h('ol', { class: 'passi' }, righe.map((r) => h('li', {}, grassetto(r))));
-  let corpo;
-  if (puoInstallareConUnTocco()) {
-    corpo = [h('p', { class: 'nota' }, 'Un tocco e l\'app compare tra le tue app, con la sua icona.'), h('button', { type: 'button', class: 'pulsante', onclick: async () => { await installa(); ctx.ridisegna(); } }, 'Installa l\'app')];
-  } else if (eIos()) {
-    corpo = [
-      passi('Apri questa pagina con **Safari** (se sei in un altro browser, copia il link e aprilo in Safari).', 'Tocca il tasto **Condividi**: il quadrato con la freccia verso l\'alto, in fondo allo schermo.', 'Scorri e tocca **Aggiungi alla schermata Home**.', 'Tocca **Aggiungi** in alto a destra. Trovi l\'icona tra le tue app.'),
-    ];
-  } else if (eAndroid()) {
-    corpo = [passi('Apri questa pagina con **Chrome**.', 'Tocca i **tre puntini** in alto a destra.', 'Tocca **Installa app** (oppure **Aggiungi a schermata Home**).', 'Conferma con **Installa**.'), h('p', { class: 'nota' }, 'Presto arriverà anche il file dell\'app per Android, scaricabile da qui.')];
-  } else {
-    corpo = [h('p', { class: 'nota' }, 'Dal computer: nella barra dell\'indirizzo di Chrome o Edge cerca l\'icona "Installa". Il modo più comodo è aprire questa pagina dal telefono.')];
-  }
-  return h('section', { class: 'gruppo', id: 'installa' }, h('h3', {}, 'Installa l\'app'), ...corpo);
+  return [ctx.categoria === 'top' && bannerInstalla(ctx), ...elenco(storie, ctx)].filter(Boolean);
 }
 
 export function vistaCerca(ctx) {
