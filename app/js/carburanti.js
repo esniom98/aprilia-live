@@ -8,7 +8,17 @@ export const nomeTipo = (tipo) => (TIPI_CARBURANTE.find(([t]) => t === tipo) ?? 
 export const tipoValido = (tipo) => (TIPI_CARBURANTE.some(([t]) => t === tipo) ? tipo : 'benzina');
 export const carburantiValidi = (d) => !!d && /^\d{4}-\d{2}-\d{2}$/.test(d.estrazione ?? '') && Array.isArray(d.distributori) && d.distributori.every((x) => x && x.id && x.prezzi);
 /** oggi: 'AAAA-MM-GG'. */
-export const carburantiRecenti = (d, oggi) => carburantiValidi(d) && (Date.parse(oggi) - Date.parse(d.estrazione)) / 864e5 <= GIORNI_VALIDI;
+/** Il giorno dell'ultima lettura: quella in tempo reale ("vivo"), se c'è, è più fresca del file. */
+export const giornoDati = (d) => (d.vivo ?? '').slice(0, 10) || d.estrazione;
+export const carburantiRecenti = (d, oggi) => carburantiValidi(d) && (Date.parse(oggi) - Date.parse(giornoDati(d))) / 864e5 <= GIORNI_VALIDI;
+
+const ROMA = { timeZone: 'Europe/Rome' };
+/** "Prezzi letti il 28 dicembre alle 19:00", oppure quelli del file delle 8. */
+export function quandoLetti(d) {
+  const giorno = (iso) => new Date(iso).toLocaleDateString('it-IT', { ...ROMA, day: 'numeric', month: 'long' });
+  if (!d.vivo) return `Prezzi in vigore alle 8 del ${giorno(`${d.estrazione}T12:00:00Z`)}`;
+  return `Prezzi letti il ${giorno(d.vivo)} alle ${new Date(d.vivo).toLocaleTimeString('it-IT', { ...ROMA, hour: '2-digit', minute: '2-digit' })}`;
+}
 
 export const euro = (n) => n.toFixed(3).replace('.', ',');
 export const giornoMese = (data) => `${data.slice(8, 10)}/${data.slice(5, 7)}`;

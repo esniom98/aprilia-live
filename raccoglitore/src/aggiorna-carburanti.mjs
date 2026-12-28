@@ -14,10 +14,10 @@ try {
   if (!serveAggiornare(attuale, correzioni)) {
     console.log('Carburanti già controllati da poco: non rileggo i file.');
   } else {
-    const dati = await scarica({ correzioni });
+    const dati = await scarica({ correzioni, avvisa: (m) => console.log(`Ricerca in tempo reale non riuscita (${m}): uso solo i file.`) });
     await writeFile(`${FILE}.tmp`, JSON.stringify(dati) + '\n');
     await rename(`${FILE}.tmp`, FILE);
-    console.log(`Carburanti salvati: ${dati.distributori.length} distributori, prezzi del ${dati.estrazione}.`);
+    console.log(`Carburanti salvati: ${dati.distributori.length} distributori, file del ${dati.estrazione}${dati.vivo ? ', più la ricerca in tempo reale' : ''}.`);
   }
 } catch (e) {
   console.log(`Carburanti non aggiornati: ${e.message}`);

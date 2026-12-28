@@ -8,7 +8,7 @@ import { apriDettaglioGiorno, LINK_ALLERTE } from './viste.js';
 import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, rigaFunerale, rigaMorte, PAGINA_ANNUNCI, PAGINA_CAROSI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { CANDELA, TITOLO_RECENTI } from './viste-necrologi.js';
 import { gruppiDi, numeriValidi, statoVoce, corrisponde, semplice, linkChiama as chiama, linkMappa as mappaVoce } from './numeri.js';
-import { TIPI_CARBURANTE, CENTRO, tipoValido, nomeTipo, carburantiValidi, carburantiRecenti, euro, classifica, piuVicini, testoKm, linkPortami, fascia, risparmio, LITRI_PIENO } from './carburanti.js';
+import { TIPI_CARBURANTE, CENTRO, tipoValido, nomeTipo, carburantiValidi, carburantiRecenti, quandoLetti, euro, classifica, piuVicini, testoKm, linkPortami, fascia, risparmio, LITRI_PIENO } from './carburanti.js';
 import { segniPrezzi, unita, sottoIlPrezzo, quando as aggiornato } from './viste-carburanti.js';
 import { mappaViva } from './mappa.js';
 import { fuori, segno, tempo, pillola, riquadro, numero, mappa, campo, maiuscola, nota, BORDI_MAPPA, vistePunti, tastiViste, versoIlPunto } from './pc-pezzi.js';
@@ -223,5 +223,5 @@ export function carburanti(ctx) {
     h('div', { class: 'carb-sopra' }, h('p', { class: 'carb-legenda' }, ...['basso', 'medio', 'alto'].map((f) => h('span', {}, h('i', { class: f }), f)))), tastiViste(S.mappa, viva), cartellino)));
   return { ...base,
     destra: h('div', { class: 'pc-pillole', role: 'group', 'aria-label': 'Carburante' }, ...TIPI_CARBURANTE.map(([t, nome]) => pillola(nome, t === tipo, () => { S.scelto = null; ctx.cambiaImpostazioni({ carburante: t }); }, `carb-${t}`))),
-    corpo: [corpo, nota('Prezzi in vigore alle 8 di ', dataEstesa(dati.estrazione), ', comunicati dai distributori al ', fuori(dati.fonte?.link, {}, 'Ministero delle Imprese'), ' (IODL 2.0). Alla pompa fa fede il prezzo esposto. La posizione resta sul tuo computer.')] };
+    corpo: [corpo, nota(quandoLetti(dati), ', comunicati dai distributori al ', fuori(dati.fonte?.link, {}, 'Ministero delle Imprese'), ' (IODL 2.0). Alla pompa fa fede il prezzo esposto. La posizione resta sul tuo computer.')] };
 }

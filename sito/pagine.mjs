@@ -6,7 +6,7 @@ import { turniAdesso, quandoTurno, orarioTurno, farmacieValide, testoOrari, test
 import { ZONE, NOMI, ECO_SPORTELLO, prossimiGiorni, oggiIso, dataEstesa } from '../app/js/rifiuti.js';
 import { meteoValido, descrizioneMeteo, nomeGiorno } from '../app/js/meteo.js';
 import { gruppiDi } from '../app/js/numeri.js';
-import { TIPI_CARBURANTE, carburantiValidi, carburantiRecenti, classifica, euro } from '../app/js/carburanti.js';
+import { TIPI_CARBURANTE, carburantiValidi, carburantiRecenti, quandoLetti, classifica, euro } from '../app/js/carburanti.js';
 import { pezziDi, VISTE_INFO } from '../app/js/pagine-info.js';
 import { METE } from '../app/js/bus.js';
 
@@ -51,7 +51,7 @@ const numeri = ({ numeri: dati }) => (gruppiDi(dati).length ? p(`<strong>${sicur
 
 function carburanti({ carburanti: dati }, quando) {
   if (!carburantiValidi(dati) || !carburantiRecenti(dati, oggiIso(quando))) return p('I prezzi di benzina, gasolio, GPL e metano dei distributori di Aprilia, dal più economico.');
-  return p(`Prezzi in vigore alle 8 di ${sicuro(dataEstesa(dati.estrazione))}, fonte Ministero delle Imprese e del Made in Italy (IODL 2.0).`)
+  return p(`${sicuro(quandoLetti(dati))}, fonte Ministero delle Imprese e del Made in Italy (IODL 2.0).`)
     + TIPI_CARBURANTE.map(([tipo, nome]) => { const voci = classifica(dati, tipo); return voci.length ? `<h2>${sicuro(nome)}</h2>${lista(voci.map((x) => `<strong>${euro(x.prezzo)} €</strong> ${sicuro(x.nome)}, ${sicuro(x.indirizzo)}`))}` : ''; }).join('');
 }
 
