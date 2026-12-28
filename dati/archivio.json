@@ -1,6 +1,29 @@
 {
  "articoli": [
   {
+   "id": "9047f5dd1bb4",
+   "titolo": "Capodanno al Teatro Europa con Biagio Izzo e Canta Napoli Band",
+   "sottotitolo": "Capodanno di risate e grande musica al Teatro Europa di Aprilia: il 31 dicembre arriva “Biagio Izzo One Man Show & Canta Napoli Band” A pochi giorni dall’evento si viaggia verso…",
+   "link": "https://www.sferamagazine.it/aprilia/eventi/capodanno-al-teatro-europa-con-biagio-izzo-e-canta-napoli-band/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/biagio-izzo-1-212x300.jpg",
+   "data": "2026-12-28T16:00:51.000Z",
+   "sezioniSito": [
+    "eventi",
+    "aprilia",
+    "biagio izzo",
+    "canta napoli band",
+    "capodanno",
+    "teatro europa"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"canta\" nel titolo, \"band\" nel titolo, \"capodanno\" nel titolo, \"teatro\" nel titolo, \"evento\" nel sottotitolo, \"canta\" nel sottotitolo, \"band\" nel sottotitolo, \"musica\" nel sottotitolo, \"capodanno\" nel sottotitolo, \"teatro\" nel sottotitolo (26 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/biagio-izzo-1-212x300.jpg"
+  },
+  {
    "id": "51e52ecc936a",
    "titolo": "In Corsa Libera, Carraroli e Macinenti vincono la Corriamo tra i Presepi",
    "sottotitolo": "sport – Domenica 27 dicembre 2026 Maenza ha ospitato il Trail Natalizio “Corriamo tra i Presepi”,...",
