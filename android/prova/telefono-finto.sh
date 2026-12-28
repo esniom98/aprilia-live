@@ -8,7 +8,8 @@ schermo() { for _ in 1 2 3 4; do adb shell uiautomator dump /sdcard/schermo.xml 
 esito=0
 # controlla "dove siamo" "quello che si deve vedere". Chrome non deve comparire mai.
 controlla() {
-  local s; s=$(schermo)
+  local s
+  for _ in 1 2 3 4; do s=$(schermo); if grep -qE "$2" <<< "$s"; then break; fi; sleep 4; done # la pagina può metterci un attimo a farsi leggere
   if grep -q 'com.android.chrome' <<< "$s"; then echo "::error::$1: si vede Chrome"; esito=1; fi
   if grep -qE "$2" <<< "$s"; then echo "bene: $1"; else
     echo "::error::$1: non trovo $2"; esito=1
@@ -35,7 +36,8 @@ sleep 2; foto 1-avvio
 sleep 23; foto 2-menu; controlla 'Menù nella nostra finestra' "$NOSTRA"; controlla 'Il menù è pieno' 'Farmaci'
 
 apri farmacie; foto 3-farmacie
-if tocca '[Vv]icin'; then sleep 4; foto 4-posizione; controlla 'Chiede la posizione' 'permissioncontroller'; adb shell input keyevent BACK; sleep 2; fi
+apri carburanti
+if tocca '[Vv]icin'; then sleep 4; foto 4-posizione; controlla 'Chiede la posizione' 'permissioncontroller'; adb shell input keyevent BACK; sleep 2; else esito=1; fi
 
 apri notizie; foto 5-notizie; controlla 'Notizie' "$NOSTRA"
 for y in 1280 1500 1050 800; do # il titolo di una notizia
@@ -43,7 +45,7 @@ for y in 1280 1500 1050 800; do # il titolo di una notizia
   if schermo | grep -q 'it.aprilialive.app:id/chiudi'; then break; fi
 done
 foto 6-articolo; controlla 'Articolo con la nostra barra' 'it.aprilialive.app:id/chiudi'; controlla 'Tasto per il browser' 'Apri nel browser'
-if tocca 'id/chiudi'; then sleep 4; foto 7-chiuso; controlla 'La X torna alle notizie' 'it.aprilialive.app:id/pagina'; schermo | grep -q 'id/chiudi' && { echo '::error::la X non chiude'; esito=1; }; fi
+if tocca 'id/chiudi'; then sleep 4; foto 7-chiuso; controlla 'La X torna alle notizie' 'Cerca nelle notizie'; schermo | grep -q 'id/chiudi' && { echo '::error::la X non chiude'; esito=1; }; fi
 
 # Senza internet: l'app si apre lo stesso, con le ultime notizie scaricate
 adb shell svc wifi disable; adb shell svc data disable; sleep 3
