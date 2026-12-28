@@ -1,6 +1,6 @@
 // Rifiuti > Cosa butto?: si scrive un oggetto e si vede in quale contenitore va; sotto, l'Ecocentro per tutto il resto.
 import { h, icona } from './dom.js';
-import { NOMI, TIPI, cercaOggetto, cosaButtoValido, doveVa, oggettiDelTipo } from './rifiuti.js';
+import { TIPI, cercaOggetto, cosaButtoValido, doveVa } from './rifiuti.js';
 import { gruppiDi, statoVoce, linkChiama, linkMappa } from './numeri.js';
 import { lente } from './viste-farmacie.js';
 import { tessera, GLIFI } from './viste-rifiuti.js';
@@ -34,19 +34,17 @@ export function cosaButto(ctx) {
       dati === null && h('button', { type: 'button', class: 'pulsante', onclick: () => ctx.caricaCosaButto() }, 'Riprova'), ecocentro(ctx)].filter(Boolean);
   }
   const esito = h('div', { class: 'butto-esito', 'aria-live': 'polite' });
-  const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca', onclick: () => { campo.value = ''; ctx.rifCerca = ''; ctx.rifTipo = null; mostra(); campo.focus(); } }, '✕');
+  const x = h('button', { type: 'button', class: 'cerca-azzera', 'aria-label': 'Azzera la ricerca', onclick: () => { campo.value = ''; ctx.rifCerca = ''; mostra(); campo.focus(); } }, '✕');
   const campo = h('input', { type: 'search', class: 'cerca-farmacie', id: 'cosa-butto', placeholder: 'Scrivi un oggetto: pizza, pile…', 'aria-label': 'Che cosa devi buttare?', autocomplete: 'off', value: ctx.rifCerca ?? '',
-    oninput: () => { ctx.rifCerca = campo.value; ctx.rifTipo = null; mostra(); } });
+    oninput: () => { ctx.rifCerca = campo.value; mostra(); } });
   const lista = (voci) => h('ul', { class: 'scheda-oggi butto-lista' }, ...voci.map((o) => riga(ctx, o)));
   const mostra = () => {
-    const testo = (ctx.rifCerca ?? '').trim(), tipo = ctx.rifTipo;
+    const testo = (ctx.rifCerca ?? '').trim();
     x.hidden = !testo;
     let parti;
     if (testo) {
       const trovati = cercaOggetto(dati, testo, 12);
       parti = [trovati.length ? lista(trovati) : h('p', { class: 'vuoto' }, 'Non lo trovo. Prova con un\'altra parola, o chiama il numero verde 800 066 006.')];
-    } else if (tipo) {
-      parti = [h('h2', { class: 'rif-sezione' }, `Cosa va in ${NOMI[tipo].toLowerCase()}`), lista(oggettiDelTipo(dati, tipo))];
     } else {
       parti = [h('h2', { class: 'rif-sezione' }, 'Si cercano spesso'),
         h('div', { class: 'butto-spesso' }, ...SPESSO.map((s) => h('button', { type: 'button', class: 'butto-chip', onclick: () => { campo.value = s; ctx.rifCerca = s; mostra(); } }, s)))];
