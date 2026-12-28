@@ -1,6 +1,64 @@
 {
  "articoli": [
   {
+   "id": "0964f9612b8a",
+   "titolo": "Aprilia, arrestato pregiudicato per commissione di due rapine in farmacie",
+   "sottotitolo": "I reati contestati sono di due rapine a mano armata in due farmacie della città Nella giornata del 22 dicembre, i Carabinieri della Sezione Operativa del Reparto Territoriale di…",
+   "link": "https://www.sferamagazine.it/aprilia/cronaca/aprilia-arrestato-pregiudicato-per-commissione-di-due-rapine-in-farmacie/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/06/carabinieri-aprilia-caserma-300x163.png",
+   "data": "2026-12-28T09:45:24.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "arresto",
+    "carabinieri",
+    "farmacie",
+    "rapine"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione larga \"cronaca\" (sezione nell'indirizzo), \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo (18 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/06/carabinieri-aprilia-caserma-300x163.png"
+  },
+  {
+   "id": "ea1cc8815c55",
+   "titolo": "Rapinò due farmacie di Aprilia ad ottobre, fermato un 41enne",
+   "sottotitolo": "Aprilia – Nella giornata del 22 dicembre, i Carabinieri della Sezione Operativa del Reparto Territoriale di...",
+   "link": "https://www.aprilianews.it/cronaca/rapino-due-farmacie-di-aprilia-ad-ottobre-fermato-un-41enne/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2023/03/IMG-20230320-WA0095.jpg",
+   "data": "2026-12-28T09:45:08.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"carabinieri\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/03/IMG-20230320-WA0095.jpg"
+  },
+  {
+   "id": "ee98ce9b9d64",
+   "titolo": "Aprilia, arrestato un 41enne per la doppia rapina con fucile in due farmacie",
+   "sottotitolo": "Ordinanza in carcere per il 41enne già a Velletri; identificato anche il complice, un suo parente",
+   "link": "https://www.latinacorriere.it/aprilia-arrestato-un-41enne-per-la-doppia-rapina-con-fucile-in-due-farmacie/",
+   "immagine": "https://www.latinacorriere.it/uploads/wp/2016/01/carabinieri2.jpg",
+   "data": "2026-12-28T09:43:15.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"rapina\" nel titolo, \"in carcere\" nel sottotitolo (18 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "a1bebed50be0",
    "titolo": "Aprilia, due rapine in farmacia con il fucile: un arresto",
    "sottotitolo": "I colpi risalgono al 23 ottobre 2024. I Carabinieri hanno eseguito una nuova ordinanza di custodia cautelare in carcere nei confronti dell’uomo, un 41enne di Roma",
