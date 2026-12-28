@@ -333,6 +333,8 @@ Il 1° di ogni mese (`.github/workflows/scopri-siti.yml`, `raccoglitore/src/scop
 
 **Calendario, mappa e scheda (28/12, in scelta).** Prime bozze in `app-prove/farmacie/proposte-28-12/`; risposta di Simone: 3 = un calendario, ibrido tra elenco e mese; 4 = piace la mappa, carina anche l'elenco; 5 = la scheda che si apre dal basso (A). Seconde bozze in `app-prove/farmacie/proposte-28-12-bis/`: calendario "settimana che si apre in mese", mappa con elenco che si tira su, scheda a comparsa con stato grande, prossimo turno e settimana. "Turni" si chiama "Calendario turni". Per la mappa servono le posizioni vere delle 19 farmacie (le distanze nelle bozze sono di esempio).
 
+**Unita la 0.24.0 (28/12, Simone: "Ok unisci la 144").** Le seconde bozze di calendario, mappa e scheda piacciono a Simone. Il menù in basso "trae in inganno" (i tasti Di turno, Aperte ora, Vicino a me sembrano pagine ma scorrono soltanto): due proposte in `app-prove/farmacie/menu-28-12/`, in scelta. **A:** in basso le tre pagine vere Elenco, Calendario, Mappa. **B:** in basso sempre le stesse sezioni (Home, Notizie, Farmacie, Rifiuti, Sezioni) e le tre pagine in alto.
+
 **Prossimi passi.** (1) Allerte automatiche: trovare il file dei bollettini, capire la zona di Aprilia e mostrare la striscia gialla/arancione/rossa solo con allerta vera, con link al bollettino e ora di pubblicazione (proposta A2). (2) Numeri utili. (3) Farmacie: elenco con tasto chiama e richiesta a Federfarma Latina per il turno automatico.
 
 ### 5.5 Ranking della homepage (stile Google News)
