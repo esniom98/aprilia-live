@@ -229,5 +229,6 @@ details ol { padding-left: 22px; display: grid; gap: 10px; margin-top: 6px; }
 .entra { align-items: center; justify-content: center; padding: 20px; }
 .entra form { width: 100%; max-width: 380px; margin: 0 auto; padding: 28px; border-radius: 22px; background: var(--scheda); display: flex; flex-direction: column; gap: 16px; }
 .entra p { margin: 0; color: var(--secondario); font-weight: 700; }
-.entra .errore { color: var(--male); }
+.entra .errore { color: var(--male); } .entra .fatto { color: var(--bene); }
+.entra form > a { align-self: center; padding: 8px; font-weight: 700; color: var(--acceso); }
 .correggi { padding: 4px 18px 16px; }
