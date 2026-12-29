@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Pannello, "Password dimenticata?" (29/12, richiesta di Simone, da approvare; l'app non cambia versione):** link via email per scegliere una password nuova (`docs/PANNELLO-E-DESKTOP.md` 3.2).
+> **Pannello, "Password dimenticata?" (29/12, richiesta di Simone, approvata il 29/12, PR 159; l'app non cambia versione):** link via email per scegliere una password nuova (`docs/PANNELLO-E-DESKTOP.md` 3.2).
 >
 > **Versione 0.33.0 (29/12, richiesta di Simone, sceglie "Tutto in una pagina" e "Barra in basso"; approvata il 29/12, PR 158):** pannello rinnovato per computer e telefono, app aperte adesso, app in uso, notizie più lette e riga "Pannello" nelle Impostazioni del telefono scelto (`docs/PANNELLO-E-DESKTOP.md` 3.3). Informativa privacy aggiornata.
 >
