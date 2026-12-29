@@ -1,6 +1,6 @@
 // Riceve dall'app i conteggi anonimi e li somma. Non legge e non salva indirizzi di rete, cookie o codici del dispositivo.
 import siti from '../../dati/config/siti.json' with { type: 'json' };
-import { righeDa, somma } from './totali.mjs';
+import { righeDa, somma, presente, chiudiGiornata } from './totali.mjs';
 
 const TESTATE = siti.map((s) => s.nome);
 const DA_DOVE = ['https://aprilialive.it', 'https://www.aprilialive.it', 'https://esniom98.github.io', 'https://localhost'];
@@ -10,6 +10,7 @@ export async function conta(richiesta, env, adesso = Date.now()) {
   const corpo = await richiesta.text();
   if (corpo.length > 2000) return new Response(null, { status: 413 });
   let segnale; try { segnale = JSON.parse(corpo); } catch { return new Response(null, { status: 400 }); }
+  if (segnale?.adesso === true) { await presente(env.CONTEGGI, segnale.tipo, adesso); return new Response(null, { status: 204 }); }
   const righe = righeDa(segnale, adesso, TESTATE);
   if (righe.length) await somma(env.CONTEGGI, righe);
   return new Response(null, { status: 204 });
@@ -18,5 +19,6 @@ export async function conta(richiesta, env, adesso = Date.now()) {
 export default {
   async fetch(richiesta, env) {
     try { return await conta(richiesta, env); } catch (e) { console.error(e); return new Response(null, { status: 500 }); }
-  }
+  },
+  async scheduled(evento, env) { await chiudiGiornata(env.CONTEGGI, evento.scheduledTime); }
 };

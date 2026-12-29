@@ -1,5 +1,5 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
-const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', calendario: 'al_calendario', necrologi: 'al_necrologi', numeri: 'al_numeri', carburanti: 'al_carburanti', bus: 'al_bus', cotral: 'al_cotral', treni: 'al_treni', elezioni: 'al_elezioni', elNotizie: 'al_elezioni_notizie' };
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', calendario: 'al_calendario', necrologi: 'al_necrologi', numeri: 'al_numeri', carburanti: 'al_carburanti', bus: 'al_bus', cotral: 'al_cotral', treni: 'al_treni', elezioni: 'al_elezioni', elNotizie: 'al_elezioni_notizie', pannello: 'al_pannello' };
 // apriSu: 'menu' | 'notizie'; zonaRifiuti: numero 1-6 scelto dall'utente; barra: le tre sezioni nella barra in basso (Impostazioni > Barra in basso)
 // ultimoViaggioBus: { da, a } (id dei posti, mai la posizione)
 // conteggio: false = niente statistiche anonime (js/conta.js)
@@ -102,4 +102,9 @@ export const cacheElNotizie = {
 export const cacheCalendario = {
   leggi: () => leggi(CHIAVI.calendario, null),
   scrivi: (v) => scrivi(CHIAVI.calendario, v)
+};
+/** La riga "Pannello" nelle Impostazioni, solo sul telefono dell'admin: la accende e la spegne il pannello (?pannello=si o no). È una scorciatoia: per entrare serve sempre l'accesso. */
+export const pannello = {
+  leggi: () => leggi(CHIAVI.pannello, false) === true,
+  scrivi: (v) => scrivi(CHIAVI.pannello, v)
 };

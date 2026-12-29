@@ -30,7 +30,7 @@ Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il
 
 | Sezione | Cosa fa Simone | Quando |
 |---|---|---|
-| **Riepilogo** | Numeri del giorno, cosa richiede attenzione, cosa scade o è in programma, stato dei servizi, "Vedi come cittadino" | Prima parte |
+| **Oggi** (prima Riepilogo) | Chi c'è adesso, app in uso, cose da fare e scadenze, notizie più lette, stato dei servizi (3.3) | Prima parte |
 | **Notizie** | Cambia categoria, mette in evidenza, nasconde, separa o unisce due notizie | Prima parte |
 | **Fonti** | Aggiunge, mette in pausa o toglie un sito; approva o scarta quelli trovati | Prima parte |
 | **Carburanti** (0.23.0) | Vede i distributori e i prezzi che mostra l'app, ne nasconde uno o corregge nome, via e posizione | Prima parte |
@@ -43,7 +43,7 @@ Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il
 | **Eventi** | Calendario di feste, mercati e spettacoli: aggiunti a mano o proposti dalle notizie; spariscono da soli quando finiscono | Terza parte |
 | **Installazioni** | Su quanti dispositivi è l'app, di che tipo, quanti nuovi (sezione 3.1) | Prima parte |
 | **Utilizzo** | Persone al giorno, alla settimana e al mese, schede più aperte, orari, visite ai giornali (sezione 3.1) | Prima parte |
-| **Sicurezza** | Quando scadono chiave GitHub, token di Cloudflare e dominio, con i passi per rinnovare; ultima copia di sicurezza. Da un mese prima compare anche nel Riepilogo (`docs/SICUREZZA.md`) | Fatta il 25/12 |
+| **Sicurezza** | Quando scadono chiave GitHub, token di Cloudflare e dominio, con i passi per rinnovare; ultima copia di sicurezza. Da un mese prima compare anche in Oggi (`docs/SICUREZZA.md`) | Fatta il 25/12 |
 | **Segnalazioni** | Legge gli errori e le idee dei cittadini, apre la scheda da correggere, risponde | Terza parte |
 | **Collaboratori** | Invita una persona, sceglie cosa può fare, approva quello che scrive prima che esca | Terza parte |
 | **Notifiche** | Manda un avviso importante ai telefoni con l'APK che lo permettono | Terza parte |
@@ -65,7 +65,7 @@ Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
 - **Come funziona.** La prima volta che si apre in un giorno, l'app manda un segnale: tipo (APK, iPhone, Android da Chrome, computer, sito), versione, e se è la prima apertura in assoluto, della settimana o del mese. Il telefono sa da solo se è già stato contato, quindi **non serve un codice che identifichi la persona o il dispositivo**. Sul server si salvano solo totali.
 - **Installazioni da sempre**: prime aperture dell'app installata.
 - **Usate questo mese**: dispositivi che l'hanno aperta almeno una volta nel mese. **È il numero più affidabile.**
-- **Utilizzo**: totali di schede aperte, fasce orarie, articoli aperti per giornale. **Mai quello che si scrive o si cerca** (tolto il 24/12: in una ricerca può esserci il nome di una persona).
+- **Utilizzo**: totali di schede aperte, fasce orarie, articoli aperti per giornale e, dalla 0.33.0, per notizia. **Mai quello che si scrive o si cerca** (tolto il 24/12: in una ricerca può esserci il nome di una persona).
 - **Si può spegnere** nella pagina Privacy. Chi ha chiesto al browser di non essere seguito è già fuori.
 
 **Limiti.**
@@ -76,7 +76,7 @@ Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
 
 ### 3.2 La prima parte, come è costruita (24/12)
 
-Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sette pagine: Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo e, dal 25/12, Sicurezza; chiaro e scuro seguono il computer, sul telefono il menù sta in alto.
+Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Pagine: Oggi (3.3), Notizie, Fonti, Google, Installazioni, Utilizzo e, dal 25/12, Sicurezza; chiaro e scuro seguono il computer, sul telefono il menù sta in basso.
 
 - **Accesso** (`server/accesso.mjs`, `accesso.sql`): email `info@aprilialive.it` e password, scelto da Simone il 24/12 al posto del codice via email di Cloudflare, che chiede una carta. La password (almeno 14 caratteri) sta solo nei segreti. Si resta dentro 30 giorni per dispositivo. Dopo 5 tentativi dalla stessa rete ci si ferma 15 minuti. Cambiando la password si chiudono tutti gli accessi. Se manca un'impostazione non entra nessuno. Più avanti si può aggiungere un secondo codice dal telefono.
 - **Salvataggi** (`server/modifiche.mjs`, `archivio.mjs`): il pannello manda un'operazione ("nascondi questa notizia"), il server la controlla e la scrive su GitHub. Ogni modifica resta nella storia, firmata "Pannello Aprilia Live", senza l'email di Simone.
@@ -94,16 +94,20 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sette pag
 
 Il programma dei conteggi (`wrangler-conta.jsonc`) si pubblica a parte, insieme all'informativa privacy.
 
-### 3.3 Pannello rinnovato: proposte del 29/12, da scegliere
+### 3.3 Pannello rinnovato (0.33.0, 29/12, da approvare)
 
-Richiesta di Simone: più professionale, raggiungibile anche dall'app, installazioni in tempo reale. **Niente è ancora costruito.** Schermate in `pannello/proposte-29-12/`.
+Richiesta di Simone: più professionale, raggiungibile anche dall'app, installazioni in tempo reale. Ha scelto "Tutto in una pagina" per il computer e "Barra in basso" per il telefono, senza il suo nome ("troppo personale"). Proposte in `pannello/proposte-29-12/`, schermate vere in `pannello/versione-0.33.0/`.
 
-- **Computer**: "Tutto in una pagina" (consigliata), "Prima i numeri", "Prima le cose da fare". **Telefono**: "Barra in basso" (consigliata) oppure "Riquadri".
-- **App aperte adesso.** Finché è sullo schermo, l'app manda un segnale al minuto: i segnali di un minuto sono le persone presenti. Nessun codice della persona. Cloudflare gratis accetta [100.000 richieste al giorno](https://developers.cloudflare.com/workers/platform/limits/) in tutto.
-- **App installate e in uso.** Alla prima apertura del giorno l'app dice anche la data dell'apertura precedente; il server sposta quel dispositivo da un giorno all'altro e tiene solo i totali. Ne escono: in uso (ultimi 30 giorni), ferme (da 1 a 3 mesi), forse disinstallate (oltre 3 mesi, è una stima). Android, iPhone e computer sono separati. Va aggiornata l'informativa privacy.
+- **Oggi** (`oggi.js`, prima "Riepilogo"): chi c'è adesso, app in uso, dispositivi, cose da fare, notizie più lette. **Ricerca** nel menù (`ricerca.js`): pagine, notizie e fonti.
+- **Sul telefono** quattro tasti in basso: Oggi, Notizie, Numeri (Installazioni e Utilizzo) e Altro (`altro.js`).
+- **App aperte adesso** (tabella `adesso`): finché è sullo schermo l'app manda un segnale al minuto, quindi i segnali di un minuto sono le presenze. Dopo cinque minuti senza toccare niente si smette. Nessun codice della persona. Si tiene un giorno.
+- **App installate e in uso** (voce `ultima`): alla prima apertura del giorno il telefono dice il giorno dell'apertura precedente; il server toglie uno da quel giorno e aggiunge uno a oggi. In uso: ultimi 30 giorni. Ferme: da 1 a 3 mesi. Forse disinstallate: oltre 3 mesi, è una stima. Parte dalla 0.33.0, quindi il numero è completo dopo 30 giorni. Ogni sera il programma dei conteggi segna il totale per il grafico (`chiudiGiornata`).
+- **Notizie più lette** (voce `articolo`): si conta il codice della notizia, mai chi l'ha aperta. Si cancella dopo 60 giorni.
+- **Limite da tenere d'occhio**: Cloudflare gratis accetta [100.000 richieste al giorno](https://developers.cloudflare.com/workers/platform/limits/) tra pannello e conteggi. Bastano per circa 70 persone presenti in media in ogni minuto, giorno e notte. Oltre, pannello e conteggi si fermano fino alle 2 di notte (l'una d'inverno); app e sito no.
 - **Cosa non si può sapere**: la disinstallazione nel momento in cui avviene, chi scarica il file e non apre mai l'app, chi ha spento le statistiche.
-- **Entrare dall'app.** In Impostazioni compare la riga "Pannello" solo sul telefono dove Simone la attiva. Il codice è pubblico su GitHub, quindi nasconderla è comodità, non protezione: protegge l'accesso, controllato dal server. Impronta o volto (passkey) al posto della password; nell'app Android [va previsto nella finestra](https://developer.android.com/identity/sign-in/credential-manager-webview?hl=en), quindi serve un APK nuovo.
-- **Altri miglioramenti proposti, in ordine**: notizie più lette, storico con "annulla", avvisi a Simone quando qualcosa si rompe o scade, avvisi ai cittadini.
+- **Riga "Pannello" nelle Impostazioni dell'app**: si mette e si toglie dal pannello, in Altro (`?pannello=si` o `no`), e vale solo su quel telefono (`al_pannello`). Il codice è pubblico su GitHub: la riga è una scorciatoia, a proteggere è l'accesso controllato dal server.
+
+**Prossima parte, in ordine:** impronta o volto al posto della password (nell'app Android [va previsto nella finestra](https://developer.android.com/identity/sign-in/credential-manager-webview?hl=en), quindi serve un APK nuovo), storico con "annulla", avvisi all'admin quando qualcosa si rompe o scade, avvisi ai cittadini.
 
 ## 4. La versione desktop
 

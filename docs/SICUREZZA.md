@@ -43,7 +43,7 @@ Passi, nel repository pubblico: Settings > Rules > Rulesets > New ruleset > New 
 | Dominio `aprilialive.it` | registro dei domini .it | si spengono sito, pannello ed email |
 
 - Le date vanno nell'archivio del pannello (tabella `sicurezza`), mai le chiavi. Se una lettura fallisce resta la data di prima.
-- **Dove si vedono:** pannello, pagina Sicurezza, con i passi per rinnovare. Da 30 giorni prima anche in "Da guardare" nel Riepilogo.
+- **Dove si vedono:** pannello, pagina Sicurezza, con i passi per rinnovare. Da 30 giorni prima anche in "Da fare", nella pagina Oggi.
 - **Avviso fuori dal pannello:** a 30, 14, 7, 3, 1 e 0 giorni, e ogni giorno se una chiave non funziona più, `proteggi.yml` diventa rosso. GitHub di solito manda un'email per le operazioni fallite, se le notifiche sono accese.
 - **Non si legge da qui:** la scadenza della casella email su Aruba. Va controllata insieme al dominio.
 

@@ -1,6 +1,6 @@
 // Fa funzionare l'app anche senza rete. Regola importante: con la rete si prende SEMPRE la versione
 // aggiornata dei file (mai una copia vecchia mischiata con file nuovi); la copia serve solo offline.
-const VERSIONE = 'aprilia-live-0.32.0';
+const VERSIONE = 'aprilia-live-0.33.0';
 const FILE = ['./', 'index.html', 'css/stile.css', 'css/pc.css', 'font/manrope.woff2', 'js/main.js', 'js/viste.js', 'js/viste-impostazioni.js', 'js/dom.js', 'js/logica.js', 'js/indirizzi.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/novita.js', 'js/installa.js', 'js/viste-installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/conta.js', 'js/pagine-info.js', 'js/viste-info.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/viste-farmacie-parti.js', 'js/viste-farmacie-mappa.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-rifiuti-butto.js', 'js/viste-menu.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/carburanti.js', 'js/viste-carburanti.js', 'js/bus.js', 'js/viaggio.js', 'js/mappa.js', 'js/viste-bus.js', 'js/ricerca.js', 'js/pc.js', 'js/pc-stato.js', 'js/sito.js', 'js/pc-pezzi.js', 'js/pc-home.js', 'js/pc-servizi.js', 'js/pc-farmacie.js', 'js/pc-bus.js', 'icone/qr.svg', 'js/config.js', 'manifest.webmanifest', 'icone/icona.svg', 'icone/icona-192.png'];
 
 self.addEventListener('install', (e) => {

@@ -3,6 +3,7 @@ import { h, icona } from './dom.js';
 import { STILI, trovaStile } from './stili.js';
 import { sceltaBarra } from './viste-barra.js';
 import { SEZIONI_BARRA, scelteValide, alternaScelta } from './barra.js';
+import { pannello } from './memoria.js';
 import { siPuoInstallare, installaOra } from './viste-installa.js';
 
 const SEGNI = {
@@ -16,6 +17,7 @@ const SEGNI = {
   contatti: 'M4 5.5h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1zM3.5 7l8.5 6.5L20.5 7',
   fonti: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4',
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.5M12 7.7h.01',
+  pannello: 'M4 20V10m6 10V4m6 16v-7m4 7H2',
   scuro: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
   chiaro: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
   auto: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 7h5M12 11h7M12 15h6'
@@ -80,6 +82,8 @@ const PAGINE = {
 const rigaInstalla = (ctx) => siPuoInstallare() && riga('installa', 'Installa l\'app', 'Gratis, con la sua icona', () => installaOra(ctx));
 const righeSito = (ctx) => [riga('privacy', 'Privacy', null, () => ctx.vai('privacy')), riga('contatti', 'Contatti', null, () => ctx.vai('contatti'))];
 
+const rigaPannello = () => riga('pannello', 'Pannello', 'Numeri, notizie e cose da fare', () => window.open('https://admin.aprilialive.it/', '_blank', 'noopener'));
+
 function elenco(ctx) {
   const imp = ctx.impostazioni, nomi = ctx.dati.categorie.nomi;
   const apre = (pagina, sotto) => riga(pagina, PAGINE[pagina].titolo, sotto, () => ctx.apriImpostazione(pagina));
@@ -91,7 +95,8 @@ function elenco(ctx) {
       apre('barra', scelteValide(imp.barra).map((id) => SEZIONI_BARRA.find((s) => s.id === id).nome).join(', ')),
       apre('categorie', imp.preferite.filter((c) => nomi[c]).map((c) => nomi[c]).join(', ') || 'Nessuna scelta'),
       apre('apertura', nomeDi(APERTURE, imp.apriSu))),
-    titoletto('Aprilia Live'), riquadro(rigaInstalla(ctx), ...righeSito(ctx), apre('info'))];
+    titoletto('Aprilia Live'), riquadro(rigaInstalla(ctx), ...righeSito(ctx), apre('info')),
+    ...(pannello.leggi() ? [titoletto('Solo su questo telefono'), riquadro(rigaPannello())] : [])];
 }
 
 export function vistaImpostazioni(ctx) {

@@ -9,7 +9,7 @@ import { componi } from './pc.js';
 import { indirizzo, leggiIndirizzo, titoloPagina } from './indirizzi.js';
 import { applicaTema } from './stili.js';
 import { condividi } from './condividi.js';
-import { attivaConteggio, seguiScelta, contaScheda, contaGiornale } from './conta.js';
+import { attivaConteggio, seguiScelta, contaScheda, contaArticolo } from './conta.js';
 import { urlSicuro, datiPiuVecchi } from './logica.js';
 import { meteoValido } from './meteo.js';
 import { rifiutiValidi, cosaButtoValido } from './rifiuti.js';
@@ -33,7 +33,7 @@ const inCima = () => scrollTo(0, 0);
 const rifai = (parziale) => { Object.assign(ctx, parziale); disegna(); inCima(); };
 
 const ctx = statoSito({
-  apri(storia) { const url = urlSicuro(storia.link); if (!url) return; contaGiornale(storia.link, ctx.dati.storie); window.open(url, '_blank', 'noopener'); },
+  apri(storia) { const url = urlSicuro(storia.link); if (!url) return; contaArticolo(storia.link, ctx.dati.storie); window.open(url, '_blank', 'noopener'); },
   async condividi(storia) { const esito = await condividi(storia); if (esito === 'copiata') avviso('Link copiato: incollalo dove vuoi'); else if (esito === 'errore') avviso('Non riesco a condividere'); },
   alternaSalvata(storia) { const ora = memSalvate.alterna(storia); ctx.salvate = memSalvate.leggi(); return ora; },
   cambiaImpostazioni(parziale) {
@@ -182,7 +182,7 @@ attivaConteggio(ctx.vista, ctx.impostazioni.conteggio);
 document.addEventListener('click', (e) => {
   const a = e.target.closest?.('a[href]');
   if (!a || e.defaultPrevented) return;
-  if (a.target === '_blank') { contaGiornale(a.href, ctx.dati.storie); return; }
+  if (a.target === '_blank') { contaArticolo(a.href, ctx.dati.storie); return; }
   if (!pronto || !a.dataset.vai || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   apri(a.getAttribute('href'));
