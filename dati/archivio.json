@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "5e9b5af5fb56",
+   "titolo": "Aprilia Rugby ancora nel mirino: è il quarto furto nella sede",
+   "sottotitolo": "Ignoti razziano computer, robot tagliaerba e palloni. L'amarezza del presidente Martino: «Entrano in casa, non è mai bello»",
+   "link": "https://www.studio93.it/aprilia-rugby-ancora-nel-mirino-e-il-quarto-furto-nella-sede",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/jN7Gt13QTpNCK75xC0e8Xx26dgchTX0VzErZp4CP.jpg",
+   "data": "2026-12-29T14:09:53.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"furto\" nel titolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "06ad5577ed4b",
+   "titolo": "Meteo Aprilia, 30 dicembre 2026: dalle schiarite alla pioggia serale",
+   "sottotitolo": "Ad Aprilia il 30 dicembre 2026 la giornata cambia volto: scopri quando aumenteranno le nuvole e la possibilità di pioggia.",
+   "link": "https://www.studio93.it/meteo-aprilia-30-dicembre-2026-dalle-schiarite-alla-pioggia-serale",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/nLayPTvuqHHz8Z3nbItUCXebSGtA3bLsJ4hit1sd.jpg",
+   "data": "2026-12-29T14:00:04.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "ba7b0152c337",
    "titolo": "Carabinieri Aprilia, il bilancio 2026: droga e arsenali",
    "sottotitolo": "Dal maxi blitz da 22 misure alla serra con 850 piante, fino alla bomba a mano a Santa Palomba: i colpi messi a segno nel corso dell'anno.",
