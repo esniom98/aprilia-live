@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.35.1 (29/12, da approvare):** il 29 settembre, San Michele patrono di Aprilia, è tra le feste: aperta solo la farmacia di turno, come dice il [documento Asl 2026](https://www.federfarmalatina.it/media/attachments/2026/02/02/aprilia.pdf). Quel giorno anche i Numeri utili non dicono se un ufficio è aperto, come nelle altre feste. Lo stesso documento conferma il cambio del turno alle 8:30: va dall'apertura del giorno all'apertura della mattina dopo.
+> **Versione 0.35.1 (29/12, approvata da Simone: "Ok patrono", PR 167):** il 29 settembre, San Michele patrono di Aprilia, è tra le feste: aperta solo la farmacia di turno, come dice il [documento Asl 2026](https://www.federfarmalatina.it/media/attachments/2026/02/02/aprilia.pdf). Quel giorno anche i Numeri utili non dicono se un ufficio è aperto, come nelle altre feste. Lo stesso documento conferma il cambio del turno alle 8:30: va dall'apertura del giorno all'apertura della mattina dopo.
 >
 > **Versione 0.35.0 (29/12, richiesta di Simone: "rendiamo più bella e professionale la stampa, creiamo anche quella settimanale"; sceglie "Elenco con fascia verde" e i pulsanti in alto; pulsanti "Bianchi e separati"; approvata il 29/12, PR 166):** sul computer, nella pagina Farmacie, due pulsanti scaricano in PDF i turni della settimana e del mese, al posto di "Stampa il mese" (`docs/PANNELLO-E-DESKTOP.md` 4.1).
 >
