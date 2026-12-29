@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "d9a927d8c831",
+   "titolo": "Aprilia, Sushi-Go forzato e vandalizzato nella notte",
+   "sottotitolo": "Lo sfogo social dei proprietari: abbiamo subito un furto e il locale è stato danneggiato. Un vetro si sostituisce, la passione non si ruba.",
+   "link": "https://www.studio93.it/aprilia-sushi-go-forzato-e-vandalizzato-nella-notte",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/Ul30OINqhIGO25HYHAAQzUKIcv0SwUFBWv8eInUw.jpg",
+   "data": "2026-12-29T11:55:58.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"vandali\" nel titolo, \"furto\" nel sottotitolo (8 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "d8381f907f5d",
    "titolo": "Fratelli d’Italia: “Stadio Quinto Ricci, dalla Regione il finanziamento decisivo per la riqualificazione”",
    "sottotitolo": "APRILIA – “L’aggiudicazione dell’appalto per la riqualificazione dello stadio Quinto Ricci è una notizia importante per...",
@@ -16,7 +35,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"fratelli d italia\" nel titolo, \"finanziament\" nel titolo, \"appalto\" nel sottotitolo, \"aggiudicazione\" nel sottotitolo (26 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "e59b7795be6b",
@@ -36,7 +56,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"appalto\" nel titolo, \"fratelli d italia\" nel sottotitolo, \"appalto\" nel sottotitolo, \"aggiudicazione\" nel sottotitolo, \"il comune\" nel sottotitolo (22 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://latinatu.it/wp-content/uploads/2023/04/Stadio--1024x576.jpg"
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2023/04/Stadio--1024x576.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "ef1dac8b96df",
@@ -56,7 +77,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"europa verde\" nel titolo, \"europa verde\" nel sottotitolo (15 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/988992810_2658312374631528_6384613031671197757_n-864x1536.jpg"
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/988992810_2658312374631528_6384613031671197757_n-864x1536.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "1d79b5b2221b",
