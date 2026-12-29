@@ -119,6 +119,7 @@ export async function genera(uscita, quando = new Date(), prima = null) {
   await writeFile(join(uscita, '404.html'), `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Pagina non trovata - Aprilia Live</title><body style="font-family:system-ui,sans-serif;background:#0E1A33;color:#fff;display:grid;place-content:center;min-height:90vh;text-align:center;padding:20px"><h1>Questa pagina non c'è</h1><p><a href="/" style="color:#C6F432">Vai ad Aprilia Live</a></p></body></html>\n`);
   if (!existsSync(join(uscita, 'favicon.ico'))) await writeFile(join(uscita, 'favicon.ico'), icoDaPng(await readFile(join(RADICE, 'app', 'icone', 'favicon.png'))));
   await writeFile(join(uscita, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${DOMINIO}/sitemap.xml\n`);
+  await writeFile(join(uscita, '_redirects'), '/app /scarica/ 302\n'); // indirizzo corto per i messaggi (testoCondivisione in app/js/logica.js)
   const date = dateDellePagine(pagine, prima, quando);
   await writeFile(join(uscita, 'sitemap.xml'), mappaDelSito(pagine, date));
   await writeFile(join(uscita, STATO_MAPPA), `${JSON.stringify(date)}\n`);

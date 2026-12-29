@@ -20,3 +20,5 @@ local.properties
 *.aab
 *.apk
 !app/scarica/aprilia-live.apk
+# file temporanei di Cloudflare (wrangler)
+.wrangler/

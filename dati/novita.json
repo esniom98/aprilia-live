@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.31.0",
+      "data": "2026-12-29",
+      "titolo": "Condividi le notizie",
+      "voci": [
+        { "tipo": "novita", "sezione": "notizie", "titolo": "Notizie condivise", "testo": "Chi riceve una notizia vede la foto con il nome di Aprilia Live e con un tocco apre l'articolo." }
+      ]
+    },
+    {
       "versione": "0.30.1",
       "data": "2026-12-28",
       "titolo": "Prezzi dei carburanti più freschi",
