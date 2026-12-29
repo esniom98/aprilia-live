@@ -57,6 +57,17 @@
       ]
     },
     {
+      "sezione": "europa verde",
+      "categoria": "politica",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Rogo all’ex Freddindustria, Europa Verde chiede conto alle Commissarie",
+        "Incidente in Via Scrivia, la denuncia di Europa Verde Aprilia",
+        "Aprilia, Europa Verde: “I fondi del Viminale vadano a scuole e palestre”"
+      ]
+    },
+    {
       "sezione": "rapine",
       "categoria": "cronaca",
       "notizie": 3,

@@ -1,6 +1,50 @@
 {
  "articoli": [
   {
+   "id": "e4ef96f08392",
+   "titolo": "Rogo all’ex Freddindustria, Europa Verde chiede conto alle Commissarie",
+   "sottotitolo": "Europa Verde Aprilia: “Maxi-incendio all’ex Freddindustria, catastrofe annunciata. Le Commissarie chiariscano come si sono attivate da luglio ad oggi” “Ieri ancora fiamme…",
+   "link": "https://www.sferamagazine.it/aprilia/rogo-allex-freddindustria-europa-verde-chiede-conto-alle-commissarie/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/06/IMG_0977-1-300x300.jpg",
+   "data": "2026-12-29T14:33:55.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "ambiente",
+    "danno",
+    "europa verde",
+    "fiorentini",
+    "freddinidustria",
+    "incendio",
+    "samperi"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"europa verde\" nel titolo, \"europa verde\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/06/IMG_0977-1-300x300.jpg"
+  },
+  {
+   "id": "578eb1166fd3",
+   "titolo": "Aprilia, ex Freddindustria: 11 ore per domare le fiamme",
+   "sottotitolo": "Incendio nei capannoni abbandonati di via Enna: spento alle 4 di notte con mezzi movimento terra. Nessun ferito, cause al vaglio.",
+   "link": "https://www.studio93.it/aprilia-ex-freddindustria-11-ore-per-domare-le-fiamme",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/bFN2N2JQCO1q5xJ9AnMczJ44UJ0Amqg9HdE49diq.jpg",
+   "data": "2026-12-29T14:28:12.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"incendio\" nel sottotitolo, \"ferito\" nel sottotitolo (5 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "5e9b5af5fb56",
    "titolo": "Aprilia Rugby ancora nel mirino: è il quarto furto nella sede",
    "sottotitolo": "Ignoti razziano computer, robot tagliaerba e palloni. L'amarezza del presidente Martino: «Entrano in casa, non è mai bello»",
