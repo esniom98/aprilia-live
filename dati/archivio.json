@@ -1,6 +1,64 @@
 {
  "articoli": [
   {
+   "id": "d8381f907f5d",
+   "titolo": "Fratelli d’Italia: “Stadio Quinto Ricci, dalla Regione il finanziamento decisivo per la riqualificazione”",
+   "sottotitolo": "APRILIA – “L’aggiudicazione dell’appalto per la riqualificazione dello stadio Quinto Ricci è una notizia importante per...",
+   "link": "https://www.aprilianews.it/politica/fratelli-ditalia-stadio-quinto-ricci-dalla-regione-il-finanziamento-decisivo-per-la-riqualificazione/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg",
+   "data": "2026-12-29T11:51:51.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"fratelli d italia\" nel titolo, \"finanziament\" nel titolo, \"appalto\" nel sottotitolo, \"aggiudicazione\" nel sottotitolo (26 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg"
+  },
+  {
+   "id": "e59b7795be6b",
+   "titolo": "STADIO “QUINTO RICCI”, FDI: “APPALTO AGGIUDICATO È PASSO IMPORTANTE”",
+   "sottotitolo": "Stadio di Aprilia “Quinto Ricci”, Fratelli d’Italia: “Un passo decisivo. Ora il Comune completi l’iter” “L’aggiudicazione dell’appalto per la riqualificazione dello stadio Quinto…",
+   "link": "https://latinatu.it/stadio-quinto-ricci-fdi-appalto-aggiudicato-e-passo-importante/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2023/04/Stadio--1024x576.jpg",
+   "data": "2026-12-29T11:47:00.000Z",
+   "sezioniSito": [
+    "politica",
+    "#aprilia",
+    "#calcio"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"appalto\" nel titolo, \"fratelli d italia\" nel sottotitolo, \"appalto\" nel sottotitolo, \"aggiudicazione\" nel sottotitolo, \"il comune\" nel sottotitolo (22 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2023/04/Stadio--1024x576.jpg"
+  },
+  {
+   "id": "ef1dac8b96df",
+   "titolo": "MAXI ROGO ALL’EX FREDDINDUSTRIA, EUROPA VERDE: “CATASTROFE ANNUNCIATA”",
+   "sottotitolo": "Europa Verde Aprilia: “Maxi-incendio all’ex Freddindustria. catastrofe annunciata. Le Commissarie chiariscano come si sono attivate da luglio ad oggi” “Ieri ancora fiamme…",
+   "link": "https://latinatu.it/maxi-rogo-allex-freddindustria-europa-verde-catastrofe-annunciata/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/988992810_2658312374631528_6384613031671197757_n-864x1536.jpg",
+   "data": "2026-12-29T11:43:29.000Z",
+   "sezioniSito": [
+    "politica",
+    "#aprilia",
+    "#rifiuti"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"europa verde\" nel titolo, \"europa verde\" nel sottotitolo (15 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/988992810_2658312374631528_6384613031671197757_n-864x1536.jpg"
+  },
+  {
    "id": "1d79b5b2221b",
    "titolo": "Disperata opera comica in scena venerdì 8 gennaio",
    "sottotitolo": "A Spazio 47, ad Aprilia. Con Doriano Prati alla fisarmonica, il racconto delle contraddizioni di una società distratta e frenetica",
@@ -975,7 +1033,7 @@
    "fonteId": "aprilianews",
    "categoria": "politica",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, si lavora per la riapertura del “Quinto Ricci”: olt\"",
+   "categoriaMotivo": "contesto: titolo simile con \"Fratelli d’Italia: “Stadio Quinto Ricci, dalla Regione il fi\"",
    "immagineProvata": true,
    "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg",
    "immagineVerificata": true
