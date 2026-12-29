@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "d0cea77d5342",
+   "titolo": "Aprilia, incendio nei capannoni abbandonati ex Freddindustria, è durato 11 ore l’intervento dei vigili del fuoco. Indagini sulle cause",
+   "sottotitolo": "APRILIA – Si sono concluse alle ore 4.00 di questa mattina le operazioni di spegnimento dell’incendio sviluppatosi all’interno dei capannoni abbandonati dell’ex Freddindustria in…",
+   "link": "https://www.radioluna.it/news/2026/12/aprilia-incendio-nei-capannoni-abbandonati-ex-freddindustria-e-durato-11-ore-lintervento-dei-vigili-del-fuoco-indagini-sulle-cause/",
+   "immagine": "https://www.radioluna.it/news/wp-content/uploads/2026/12/incendio-vigili-del-fuoco-1536x864.jpg",
+   "data": "2026-12-29T15:10:30.000Z",
+   "sezioniSito": [
+    "oggi in prima pagina",
+    "primo piano",
+    "in primo piano"
+   ],
+   "fonte": "Luna Notizie",
+   "fonteId": "lunanotizie",
+   "categoria": "cronaca",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"INCENDIO ALL’EX FREDDINDUSTRIA: IL FUOCO SPENTO DOPO 11 ORE\"; indizi deboli: \"indagin\" nel titolo, \"incendio\" nel titolo, \"incendio\" nel sottotitolo (5 punti, nessuna parola forte)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2026/12/incendio-vigili-del-fuoco-1536x864.jpg"
+  },
+  {
    "id": "c46d1c267072",
    "titolo": "Aprilia, Pietro Fazio lascia l’UDC",
    "sottotitolo": "Alla base contrasti sulle alleanze: «Si conclude un’esperienza di partito, ma non il mio impegno per Aprilia» L'articolo Aprilia, Pietro Fazio lascia l’UDC proviene da Latina News…",
@@ -22,7 +42,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"partito\" nel sottotitolo (9 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/02/fazio-e1781938975441.jpeg"
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/02/fazio-e1781938975441.jpeg",
+   "immagineVerificata": true
   },
   {
    "id": "23838bf4b650",
@@ -40,7 +61,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261229_160037_Chrome.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261229_160037_Chrome.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "8212d12150d3",
@@ -142,6 +164,23 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"incendio\" nel sottotitolo, \"ferito\" nel sottotitolo (5 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "8297d7ffe229",
+   "titolo": "Umiliata, picchiata e segregata in casa: mesi di violenze sulla compagna",
+   "sottotitolo": "Un 44enne è stato arrestato ad Aprilia con l'accusa di lesioni personali gravi e sequestro di persona. Le indagini della polizia di Cefalù; i fatti nel palermitano",
+   "link": "https://www.latinatoday.it/cronaca/picchiata-segregata-compagno-arresto-aprilia.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/11720321373637/violenza-donne-generica-2.jpg",
+   "data": "2026-12-29T14:10:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"polizia\" nel sottotitolo, \"arrest\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"indagin\" nel sottotitolo (14 punti)",
    "immagineVerificata": true
   },
   {
