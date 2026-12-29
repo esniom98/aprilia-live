@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.33.0 (29/12, richiesta di Simone, sceglie "Tutto in una pagina" e "Barra in basso"; da approvare):** pannello rinnovato per computer e telefono, app aperte adesso, app in uso, notizie più lette e riga "Pannello" nelle Impostazioni del telefono scelto (`docs/PANNELLO-E-DESKTOP.md` 3.3). Informativa privacy aggiornata.
+> **Versione 0.33.0 (29/12, richiesta di Simone, sceglie "Tutto in una pagina" e "Barra in basso"; approvata il 29/12, PR 158):** pannello rinnovato per computer e telefono, app aperte adesso, app in uso, notizie più lette e riga "Pannello" nelle Impostazioni del telefono scelto (`docs/PANNELLO-E-DESKTOP.md` 3.3). Informativa privacy aggiornata.
 >
 > **Versione 0.32.0 (29/12, richiesta di Simone: "Occorre semplificare un po' le impostazioni ... più professionale ma allo stesso tempo semplice"; sceglie "Elenco"; approvata il 29/12, PR 157):** Impostazioni a righe, ognuna apre la sua pagina e mostra già la scelta attuale (`app/js/viste-impostazioni.js`). Restano tre stili: Aprilia Live, Cielo e Notte; chi ne usava un altro passa al più simile (`SOSTITUITI` in `stili.js`). Tolte "Versione e aggiornamento", "Riscarica l'app da capo" e "Novità dell'app"; la finestra di aggiornamento non cambia. Le statistiche anonime si spengono solo dalla pagina Privacy. Sul computer le stesse scelte sono in una pagina sola. Corretta la ✕ dei fogli dal basso (fonti di una notizia, giorno del meteo). Schermate in `app-prove/impostazioni/versione-0.32.0/`.
 >

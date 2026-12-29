@@ -94,7 +94,7 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Pagine: O
 
 Il programma dei conteggi (`wrangler-conta.jsonc`) si pubblica a parte, insieme all'informativa privacy.
 
-### 3.3 Pannello rinnovato (0.33.0, 29/12, da approvare)
+### 3.3 Pannello rinnovato (0.33.0, approvato il 29/12)
 
 Richiesta di Simone: più professionale, raggiungibile anche dall'app, installazioni in tempo reale. Ha scelto "Tutto in una pagina" per il computer e "Barra in basso" per il telefono, senza il suo nome ("troppo personale"). Proposte in `pannello/proposte-29-12/`, schermate vere in `pannello/versione-0.33.0/`.
 
