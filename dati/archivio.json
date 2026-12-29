@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "87847dc5610d",
+   "titolo": "Aprilia, cambia l’assetto dell’Ospedale Città di Aprilia: posti letto modificati, arrivano nuovi reparti",
+   "sottotitolo": "L’Ospedale Città di Aprilia si prepara a una nuova organizzazione dei servizi ospedalieri. La Regione Lazio ha approvato la riconversione dei posti letto della struttura sanitaria…",
+   "link": "https://ilcaffe.tv/articolo/269734/aprilia-cambia-lassetto-dellospedale-citta-di-aprilia-arrivano-nuovi-reparti",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Ospedale-Aprilia-1140x815.webp",
+   "data": "2026-12-29T06:20:43.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "salute"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"ospedale\" nel titolo, \"ospedale\" nel sottotitolo, \"sanità\" nel sottotitolo, \"sanitari\" nel sottotitolo (17 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Ospedale-Aprilia-1140x815.webp"
+  },
+  {
    "id": "14bf69554d06",
    "titolo": "Aprilia, ancora fuoco e fumo dall’ex Freddindustria",
    "sottotitolo": "Il rogo è divampato nell'area abbandonata, provocando ancora una volta fumo intenso e preoccupazione tra i residenti della zona L'articolo Aprilia, ancora fuoco e fumo dall’ex…",
