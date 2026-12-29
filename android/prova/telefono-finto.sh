@@ -29,6 +29,8 @@ apri() { adb shell am start -W -a android.intent.action.VIEW -d "https://aprilia
 adb install -r prova.apk
 # Gli avvisi di altre app lente del telefono finto ("Pixel Launcher non risponde") coprirebbero la nostra
 adb shell settings put global hide_error_dialogs 1
+# Appena acceso, il telefono finto può non avere ancora internet
+for _ in $(seq 30); do adb shell ping -c 1 -W 2 aprilialive.it 2>&1 | grep -q '^PING' && break; sleep 2; done # basta che trovi il nome
 adb logcat -c
 
 adb shell am start -W -n it.aprilialive.app/.Avvio
