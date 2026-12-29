@@ -1,6 +1,69 @@
 {
  "articoli": [
   {
+   "id": "c46d1c267072",
+   "titolo": "Aprilia, Pietro Fazio lascia l’UDC",
+   "sottotitolo": "Alla base contrasti sulle alleanze: «Si conclude un’esperienza di partito, ma non il mio impegno per Aprilia» L'articolo Aprilia, Pietro Fazio lascia l’UDC proviene da Latina News…",
+   "link": "https://www.latinanews.eu/aprilia-pietro-fazio-lascia-ludc/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/02/fazio-e1781938975441.jpeg",
+   "data": "2026-12-29T15:03:00.000Z",
+   "sezioniSito": [
+    "politica",
+    "aprilia",
+    "dimissioni",
+    "fazio",
+    "pietro",
+    "segretario",
+    "udc"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"partito\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/02/fazio-e1781938975441.jpeg"
+  },
+  {
+   "id": "23838bf4b650",
+   "titolo": "Sinistra Italiana Aprilia: Solidarietà al popolo cubano",
+   "sottotitolo": "Solidarietà al popolo cubano dopo l’attacco al porto dell’Avana. “Sinistra Italiana Aprilia esprime la sua più...",
+   "link": "https://www.aprilianews.it/politica/sinistra-italiana-aprilia-solidarieta-al-popolo-cubano/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261229_160037_Chrome.jpg",
+   "data": "2026-12-29T15:02:33.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261229_160037_Chrome.jpg"
+  },
+  {
+   "id": "8212d12150d3",
+   "titolo": "Aprilia, differenziata: stop il 1° e il 6 gennaio",
+   "sottotitolo": "Le variazioni al normale calendario di ritiro per gennaio. Consulta i calendari della tua zona.",
+   "link": "https://www.studio93.it/aprilia-differenziata-le-variazioni-per-il-natale-stop-il-25-dicembre-il-1-e-il-6-gennaio-copia",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/yRlMBi9a8liNOAtg0Iwj6kj9otsetGd5bsxJtxsN.jpg",
+   "data": "2026-12-29T14:50:45.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano",
+    "raccolta differenziata",
+    "natale"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"differenziata\" nel titolo (6 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "bee77679b226",
    "titolo": "INCENDIO ALL’EX FREDDINDUSTRIA: IL FUOCO SPENTO DOPO 11 ORE",
    "sottotitolo": "Aprilia, incendio nei capannoni abbandonati dell’ex dogana in Via Enna: l’intervento dei Vigili del Fuoco durato 11 ore Si sono concluse alle ore 4.00 di questa mattina, 29…",

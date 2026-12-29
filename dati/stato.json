@@ -1,19 +1,19 @@
 {
-  "aggiornato": "2026-12-29T14:50:22.684Z",
+  "aggiornato": "2026-12-29T15:06:32.355Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
-      "nuove": 2
+      "nuove": 3
     },
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,7 +31,7 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
       "lette": 8,
@@ -40,16 +40,16 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
-      "nuove": 11
+      "nuove": 12
     },
     "latinatoday": {
       "nome": "LatinaToday",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.latinatoday.it/rss",
       "lette": 3,
@@ -67,11 +67,11 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 3,
-      "nuove": 1
+      "nuove": 0
     },
     "ilcorrieredilatina": {
       "nome": "Il Corriere di Latina",
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 1,
@@ -94,7 +94,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 0,
@@ -103,7 +103,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 1,
@@ -111,17 +111,17 @@
     },
     "repubblicaroma": {
       "nome": "Repubblica Roma",
-      "ok": true,
+      "ok": false,
       "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
-      "errore": null,
-      "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
+      "errore": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml: risposta 403 | https://roma.repubblica.it/feed/: risposta 403 | https://roma.repubblica.it/rss/: risposta 403 | https://roma.repubblica.it/rss.xml: risposta 403 | https://roma.repubblica.it/index.xml: risposta 403 | https://www.roma.repubblica.it/rss/cronaca/rss2.0.xml: risposta 502",
+      "feedUsato": null,
       "lette": 0,
       "nuove": 0
     },
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -130,25 +130,25 @@
     "latinanews": {
       "nome": "LatinaNews",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.latinanews.eu/feed/",
-      "lette": 2,
-      "nuove": 1
+      "lette": 3,
+      "nuove": 2
     },
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 2,
-      "nuove": 2
+      "nuove": 1
     },
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://laprovincialatina.it/feed/",
       "lette": 1,
@@ -157,7 +157,7 @@
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 0,
@@ -166,7 +166,7 @@
     "telegolfo": {
       "nome": "Telegolfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.telegolfo.com/feed/",
       "lette": 0,
@@ -175,7 +175,7 @@
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 0,
@@ -184,7 +184,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 0,
@@ -193,7 +193,7 @@
     "lunanotizie": {
       "nome": "Luna Notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.radioluna.it/news/feed/",
       "lette": 0,
@@ -202,7 +202,7 @@
     "news24it": {
       "nome": "news-24.it",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.news-24.it/feed/",
       "lette": 0,
@@ -211,7 +211,7 @@
     "gazzettinodelgolfo": {
       "nome": "Gazzettino del Golfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-29T14:50:22.684Z",
+      "ultimoSuccesso": "2026-12-29T15:06:32.355Z",
       "errore": null,
       "feedUsato": "https://www.gazzettinodelgolfo.it/feed/",
       "lette": 0,
@@ -219,11 +219,20 @@
     }
   },
   "raggruppamento": {
-    "testiLetti": 125,
+    "testiLetti": 127,
     "giudice": "spento (scelta dell'admin)",
     "domandeGiudice": 0
   },
   "categorieDubbie": [
+    {
+      "id": "8212d12150d3",
+      "titolo": "Aprilia, differenziata: stop il 1° e il 6 gennaio",
+      "fonte": "Studio 93",
+      "link": "https://www.studio93.it/aprilia-differenziata-le-variazioni-per-il-natale-stop-il-25-dicembre-il-1-e-il-6-gennaio-copia",
+      "messaIn": "annunci",
+      "scartata": "ambiente",
+      "motivo": "indizi troppo deboli (eventi 6, ambiente 6, annunci 1)"
+    },
     {
       "id": "bc3fd24d171c",
       "titolo": "DOPO NATALE: COME TRASFORMARE GLI AVANZI IN SALUTE",
@@ -282,6 +291,12 @@
   "controlloCategorie": {
     "margineStretto": [
       {
+        "titolo": "Aprilia, differenziata: stop il 1° e il 6 gennaio",
+        "fonte": "Studio 93",
+        "categoria": "ambiente",
+        "punti": "eventi 6, ambiente 6, annunci 1"
+      },
+      {
         "titolo": "Addio a Giacomo Stradaioli, l’uomo che ha fatto la storia di Aprilia e (cosa che molti non sanno) anche dell’Italia",
         "fonte": "Il Caffè",
         "categoria": "cronaca",
@@ -310,6 +325,10 @@
       {
         "sezione": "diamo voce",
         "volte": 2
+      },
+      {
+        "sezione": "raccolta differenziata",
+        "volte": 1
       },
       {
         "sezione": "commissione",
