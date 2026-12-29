@@ -26,12 +26,19 @@ function pasqua(y) {
   const mese = Math.floor((h + l - 7 * m + 114) / 31), giorno = ((h + l - 7 * m + 114) % 31) + 1;
   return { y, m: mese, d: giorno };
 }
-const FESTE_FISSE = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'];
+const FESTE_FISSE = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '10-04', '11-01', '12-08', '12-25', '12-26']; // 4 ottobre: festa nazionale dal 2026 (legge 151/2025)
 export function eFestivo(data) {
   if (giornoSettimana(data) === 0) return true;
   if (FESTE_FISSE.includes(mmdd(data))) return true;
   const lunedi = piuGiorni(pasqua(data.y), 1);
   return lunedi.m === data.m && lunedi.d === data.d;
+}
+
+const NOMI_FESTE = ['Capodanno', 'Epifania', 'Liberazione', 'Festa del lavoro', 'Repubblica', 'Ferragosto', 'San Francesco', 'Ognissanti', 'Immacolata', 'Natale', 'Santo Stefano']; // nell'ordine di FESTE_FISSE
+/** Il nome della festa di quel giorno; vuoto nei giorni normali e nelle domeniche qualunque. */
+export function nomeFesta(iso) {
+  const data = daIso(iso), p = pasqua(data.y);
+  return iso === isoDi(p) ? 'Pasqua' : iso === isoDi(piuGiorni(p, 1)) ? 'Pasquetta' : NOMI_FESTE[FESTE_FISSE.indexOf(mmdd(data))] ?? '';
 }
 
 export const stagione = (data) => (data.m >= 4 && data.m <= 9 ? 'estate' : 'inverno'); // dal PDF: aprile-settembre orario estivo

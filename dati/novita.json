@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, per l'admin: dalla 0.32.0 l'app non la mostra. Da qui si prendono le voci per la finestra di aggiornamento (versione.json). La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.35.0",
+      "data": "2026-12-29",
+      "titolo": "I turni delle farmacie in PDF",
+      "voci": [
+        { "tipo": "novita", "sezione": "computer", "titolo": "Turni della settimana e del mese", "testo": "Nella pagina Farmacie due pulsanti scaricano un foglio da stampare o mandare, con i telefoni che si possono toccare." }
+      ]
+    },
+    {
       "versione": "0.34.2",
       "data": "2026-12-29",
       "titolo": "Menù in alto più chiaro",

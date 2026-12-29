@@ -1,10 +1,11 @@
 // Versione per computer: Farmacie, tutto in una pagina. A sinistra il turno e il mese in piccolo, al centro l'elenco con i filtri,
-// a destra la mappa: tutto in una schermata, scorre solo l'elenco. Dal mese in piccolo si apre il calendario grande (da stampare); dal nome di una farmacia la sua scheda.
+// a destra la mappa: tutto in una schermata, scorre solo l'elenco. Dal mese in piccolo si apre il calendario grande; i turni del mese e della settimana si scaricano in PDF (pdf-turni.js); dal nome di una farmacia la sua scheda.
 // I dati e i calcoli sono gli stessi del telefono (farmacie.js).
 import { h } from './dom.js';
 import { turniAdesso, quandoTurno, orarioTurno, filtraFarmacie, raggruppa, testoOrari, testoChiusura, statoFarmacia, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, validita, conOrariDiOggi,
   turniDelGiorno, prossimoTurno, ultimoGiorno, giornoFarmacia, calendarioValido, oggiAprilia, spostaGiorni, settimanaDi, daIso, nomeGiorno, dataParole, MESI, SERVIZI, serviziDi, conServizio,
   distanzaKm, testoDistanza, messaggioTurno, messaggioSettimana, pulisciNome } from './farmacie.js';
+import { salvaPdf, settimanaBreve, nomeMese } from './pdf-turni.js';
 import { dataEstesa, oggiIso } from './rifiuti.js';
 import { gruppiDi, linkChiama as chiama } from './numeri.js';
 import { mappaViva, allarga } from './mappa.js';
@@ -39,15 +40,20 @@ function scheda(ctx, f, dati) {
 
 // ---------- calendario del mese grande ----------
 
-/** Il mese da stampare: un foglio con chi è di turno ogni giorno. */
-function stampa(ctx, dati, giorno) {
-  const { y, m } = daIso(giorno), giorni = Array.from({ length: new Date(Date.UTC(y, m, 0)).getUTCDate() }, (_, i) => spostaGiorni(`${giorno.slice(0, 8)}01`, i));
-  const foglio = h('div', { id: 'pc-stampa' }, h('h1', {}, `Farmacie di turno ad Aprilia · ${maiuscola(MESI[m - 1])} ${y}`),
-    h('table', {}, h('tbody', {}, ...giorni.map((iso) => { const l = turniDelGiorno(ctx.calendario, ctx.turno, iso, dati.farmacie); return h('tr', {}, h('th', {}, `${nomeGiorno(iso).slice(0, 3)} ${daIso(iso).d}`), h('td', {}, l.map((f) => f.nome).join(' e ')), h('td', {}, l.map((f) => f.indirizzo ?? f.localita).join(' e ')), h('td', {}, l.map((f) => (linkChiama(f) ? numeroLeggibile(f.telefono) : '')).join(' e '))); }))),
-    h('p', {}, `Turno di 24 ore dalle 8:30. Di notte e nella pausa telefona prima. In emergenza 112. I turni possono cambiare: ${INDIRIZZO_APP}farmacie`));
-  document.body.append(foglio);
-  addEventListener('afterprint', () => foglio.remove(), { once: true });
-  print();
+/** Un pulsante per scaricare un PDF: il foglio con scritto PDF, cosa c'è dentro e di quando. */
+function tastoPdf(ctx, dati, tipo, giorno) {
+  const scritta = tipo === 'mese' ? 'Turni del mese' : 'Turni della settimana';
+  const quando = tipo === 'mese' ? maiuscola(nomeMese(giorno)) : settimanaBreve(giorno);
+  const sotto = h('small', {}, quando);
+  // l'esito si scrive anche nel pulsante: con il calendario grande aperto l'avviso in basso resta dietro
+  const esito = (breve, lungo) => { sotto.textContent = breve; ctx.avviso(lungo); setTimeout(() => { sotto.textContent = quando; }, 3500); };
+  const tasto = h('button', { type: 'button', class: 'pc-pdf', title: `Scarica il PDF: ${quando}`, 'aria-label': `${scritta}, ${quando}: scarica il PDF`, 'data-fuoco': `pdf-${tipo}`, onclick: async () => {
+    if (tasto.getAttribute('aria-busy')) return;
+    tasto.setAttribute('aria-busy', 'true');
+    try { await salvaPdf(tipo, giorno, { calendario: ctx.calendario, turno: ctx.turno, elenco: dati.farmacie }); esito('Scaricato', 'PDF scaricato: lo trovi tra i download'); } catch { esito('Non riuscito: riprova', 'Non riesco a preparare il PDF. Controlla la connessione e riprova.'); }
+    tasto.removeAttribute('aria-busy');
+  } }, h('img', { src: 'icone/pdf.svg', alt: '', width: 30, height: 36 }), h('span', {}, h('b', {}, scritta), sotto), segno('scarica'));
+  return tasto;
 }
 
 function calendarioGrande(ctx, dati, giorno) {
@@ -66,7 +72,7 @@ function calendarioGrande(ctx, dati, giorno) {
       h('div', { class: 'pc-colonna' },
         ...scelte.map((f) => h('section', { class: 'pc-turno' }, h('small', {}, maiuscola(dataParole(giorno))), h('strong', {}, pulisciNome(f.nome)), h('span', {}, f.indirizzo), h('b', {}, 'Di turno dalle 8:30 al mattino dopo'), h('div', { class: 'pc-tasti' }, ...tasti(ctx, f), whatsapp(messaggioTurno([f], giorno, INDIRIZZO_APP))))),
         !scelte.length && h('p', { class: 'pc-sotto' }, 'Per questo giorno non abbiamo ancora il turno.'),
-        h('button', { type: 'button', class: 'pc-tasto', onclick: () => stampa(ctx, dati, giorno) }, segno('foglio'), 'Stampa il mese'),
+        tastoPdf(ctx, dati, 'settimana', giorno), tastoPdf(ctx, dati, 'mese', giorno),
         ultimo >= oggi && whatsapp(messaggioSettimana(ctx.calendario, ctx.turno, oggi, dati.farmacie, INDIRIZZO_APP), 'Manda la settimana su WhatsApp'),
         ultimo < spostaGiorni(oggi, 7) && nota(`Dopo il ${daIso(ultimo).d} ${MESI[daIso(ultimo).m - 1]} non abbiamo ancora i turni: aspettiamo il calendario nuovo.`)));
     dentro.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
@@ -158,7 +164,8 @@ export function farmacie(ctx) {
   const scegli = (quali) => () => { S.quali = quali; S.cerca = ''; S.scelta = null; ctx.ridisegna(); };
   const filtro = (testo, quali) => pillola(testo, S.quali === quali && !S.cerca.trim(), scegli(quali), `filtro-${quali}`);
   return { ...base,
-    destra: campo({ id: 'pc-cerca-farmacie', invito: 'Cerca farmacia o via', valore: S.cerca, cambia: (x) => { S.cerca = x; mostra(); viva.mostra(); } }),
+    destra: h('div', { class: 'pc-farm-alto' }, calendarioValido(ctx.calendario) && tastoPdf(ctx, dati, 'settimana', oggiAprilia(quando)), calendarioValido(ctx.calendario) && tastoPdf(ctx, dati, 'mese', oggiAprilia(quando)),
+      campo({ id: 'pc-cerca-farmacie', invito: 'Cerca farmacia o via', valore: S.cerca, cambia: (x) => { S.cerca = x; mostra(); viva.mostra(); } })),
     corpo: [h('div', { class: 'pc-farm' },
       h('aside', { class: 'pc-colonna' },
         ...(t.ora.length ? t.ora.map(turno) : [h('section', { class: 'pc-turno' }, h('small', {}, 'Di turno oggi'), h('strong', {}, 'Guarda chi è di turno'), h('div', { class: 'pc-tasti' }, fuori(PAGINA_TURNO, { class: 'pc-mappa' }, 'Apri il sito ↗')))]),
