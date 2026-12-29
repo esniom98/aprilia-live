@@ -8,14 +8,14 @@ import { fonti, fontiRotte } from './fonti.js';
 import { google } from './google.js';
 import { carburanti, carburantiFermi } from './carburanti.js';
 import { sicurezza } from './sicurezza.js';
-import { installazioni, utilizzo, adesso } from './persone.js';
+import { numeri, adesso } from './numeri.js';
 import { altro, APRI_SITO } from './altro.js';
 import { ricerca } from './ricerca.js';
 
-const PAGINE = { oggi: ['Oggi', 'casa', oggi], notizie: ['Notizie', 'notizie', notizie], fonti: ['Fonti', 'fonti', fonti], carburanti: ['Carburanti', 'pompa', carburanti], installazioni: ['Installazioni', 'telefono', installazioni], utilizzo: ['Utilizzo', 'grafico', utilizzo], google: ['Google e link', 'cerca', google], sicurezza: ['Sicurezza', 'scudo', sicurezza], altro: ['Altro', 'altro', altro] };
-const GRUPPI = [[null, ['oggi']], ['Contenuti', ['notizie', 'fonti', 'carburanti']], ['Persone', ['installazioni', 'utilizzo']], ['Sito', ['google', 'sicurezza']]];
+const PAGINE = { oggi: ['Oggi', 'casa', oggi], notizie: ['Notizie', 'notizie', notizie], fonti: ['Fonti', 'fonti', fonti], carburanti: ['Carburanti', 'pompa', carburanti], numeri: ['Numeri', 'grafico', numeri], google: ['Google e link', 'cerca', google], sicurezza: ['Sicurezza', 'scudo', sicurezza], altro: ['Altro', 'altro', altro] };
+const GRUPPI = [[null, ['oggi', 'numeri']], ['Contenuti', ['notizie', 'fonti', 'carburanti']], ['Sito', ['google', 'sicurezza']]];
 // La barra del telefono: [pagina, nome, segno, pagine che la tengono accesa]
-const BARRA = [['oggi', 'Oggi', 'casa', ['oggi']], ['notizie', 'Notizie', 'notizie', ['notizie']], ['installazioni', 'Numeri', 'grafico', ['installazioni', 'utilizzo']], ['altro', 'Altro', 'altro', ['altro', 'fonti', 'carburanti', 'google', 'sicurezza']]];
+const BARRA = [['oggi', 'Oggi', 'casa', ['oggi']], ['notizie', 'Notizie', 'notizie', ['notizie']], ['numeri', 'Numeri', 'grafico', ['numeri']], ['altro', 'Altro', 'altro', ['altro', 'fonti', 'carburanti', 'google', 'sicurezza']]];
 const MINUTI = 5; // ogni quanto si rileggono i dati, se non si sta scrivendo
 const SECONDI_ADESSO = 30;
 
@@ -45,7 +45,7 @@ async function avvia() {
 }
 await avvia();
 // Si rilegge da solo, ma solo dove non si perde quello che si sta facendo
-setInterval(async () => { if (document.hidden || !dati.notizie) return; try { await carica(); if (!staScrivendo() && ['oggi', 'installazioni', 'utilizzo', 'sicurezza'].includes(ctx.pagina.nome)) disegna(); } catch (e) { avviso(e.message, true); } }, MINUTI * 60e3);
+setInterval(async () => { if (document.hidden || !dati.notizie) return; try { await carica(); if (!staScrivendo() && ['oggi', 'numeri', 'sicurezza'].includes(ctx.pagina.nome)) disegna(); } catch (e) { avviso(e.message, true); } }, MINUTI * 60e3);
 // Chi c'è adesso si aggiorna da solo, senza ridisegnare il resto
 async function aggiornaAdesso() {
   if (document.hidden || !document.querySelector('[data-adesso]')) return;

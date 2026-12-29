@@ -29,18 +29,16 @@ test('scadenze e servizi', () => {
   assert.equal(servizi({ ...d, turno: { data: '2026-12-23', turni: [1] } }, ADESSO).find(([n]) => n === 'Farmacia di turno')[1], false);
 });
 test('conteggi: giorni senza nessuno valgono zero, prima dell\'inizio non ci sono', () => {
-  const riga = (giorno, voce, chiave, dove, numero) => ({ giorno, voce, chiave, dove, numero });
-  const c = conteggi({ oggi: '2026-12-24', dal: '2026-12-21', nuoveDaSempre: [{ chiave: 'iphone', numero: 4 }, { chiave: 'sito-computer', numero: 9 }], righe: [riga('2026-12-21', 'persone', 'iphone', 'app', 2), riga('2026-12-23', 'persone', 'sito-computer', 'sito', 3)] });
-  assert.deepEqual(c.perGiorno('persone', 30), [['2026-12-21', 2], ['2026-12-22', 0], ['2026-12-23', 3]]);
-  assert.equal(c.totale('persone', { dove: 'app' }), 2);
-  assert.equal(c.installazioni(), 4);
-  assert.equal(c.lunedi, '2026-12-21');
-  assert.deepEqual(c.inUso, [['2026-12-24', 0]]);
+  const riga = (giorno, dove, numero) => ({ giorno, voce: 'dispositivi', chiave: 'x', dove, numero }), sere = [{ giorno: '2026-12-17', dove: 'sito', numero: 9 }, { giorno: '2026-12-17', dove: 'app', numero: 5 }];
+  const c = conteggi({ oggi: '2026-12-24', dal: '2026-12-21', righe: [riga('2026-12-21', 'app', 2), riga('2026-12-23', 'sito', 3)], sere });
+  assert.deepEqual(c.perGiorno('dispositivi', 30), [['2026-12-21', 2], ['2026-12-22', 0], ['2026-12-23', 3]]);
+  assert.equal(c.totale('dispositivi', { dove: 'app' }), 2);
+  assert.equal(c.settimanaPrima, null, 'non c\'è ancora una settimana intera prima');
+  assert.equal(conteggi({ oggi: '2026-12-24', dal: '2026-12-11', righe: [], sere }).settimanaPrima, 5);
 });
-test('app in uso nel tempo e notizie più lette', () => {
+test('notizie più lette', () => {
   const lette = (chiave, numero) => ({ giorno: '2026-12-24', voce: 'articolo', chiave, dove: 'app', numero });
-  const c = conteggi({ oggi: '2026-12-24', dal: '2026-12-21', nuoveDaSempre: [], righe: [lette('a', 2), lette('b', 5), lette('tolta', 9)], dispositivi: { inUso: 7, tipi: {} }, inUso: [{ giorno: '2026-12-23', numero: 5 }, { giorno: '2026-12-24', numero: 6 }] });
-  assert.deepEqual(c.inUso, [['2026-12-23', 5], ['2026-12-24', 7]]);
+  const c = conteggi({ oggi: '2026-12-24', dal: '2026-12-21', righe: [lette('a', 2), lette('b', 5), lette('tolta', 9)] });
   assert.deepEqual(piuLette(c, [art('a'), art('b')], 4).map(([a, n]) => [a.id, n]), [['b', 5], ['a', 2]]);
 });
 test('errori delle fonti in parole semplici', () => {

@@ -1,6 +1,141 @@
 {
  "articoli": [
   {
+   "id": "5b646731ca68",
+   "titolo": "Arrestato per due rapine a mano armata nelle farmacie compiute nel 2024",
+   "sottotitolo": "Le indagini Un'indagine durata mesi ha portato all'identificazione di uno dei presunti responsabili delle due rapine a mano armata messe a segno ad Aprilia nel 2024. I…",
+   "link": "https://www.ilmessaggero.it/latina/aprilia_rapine_farmacie_2024_ordinanza_41enne-9975869.html",
+   "immagine": "https://statics.cedscdn.it/photos/MED/2026/12/29/9975869_29133134_carabinieri_aprilia.jpg",
+   "data": "2026-12-29T12:42:12.881Z",
+   "sezioniSito": [
+    "latina"
+   ],
+   "fonte": "Il Messaggero",
+   "fonteId": "ilmessaggero",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"indagin\" nel sottotitolo (7 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "81f3d50a8221",
+   "titolo": "Maxi-incendio all’ex Freddindustria. catastrofe annunciata",
+   "sottotitolo": "«Le Commissarie chiariscano come si sono attivate da luglio ad oggi»: la nota di Europa Verde Aprilia",
+   "link": "https://www.studio93.it/maxi-incendio-allex-freddindustria-catastrofe-annunciata",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/WS1I0EHvUMOA6jMZPWAA1CdL1978sGzqsZ71iGg7.jpg",
+   "data": "2026-12-29T12:24:25.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "politica"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"europa verde\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "d9a927d8c831",
+   "titolo": "Aprilia, Sushi-Go forzato e vandalizzato nella notte",
+   "sottotitolo": "Lo sfogo social dei proprietari: abbiamo subito un furto e il locale è stato danneggiato. Un vetro si sostituisce, la passione non si ruba.",
+   "link": "https://www.studio93.it/aprilia-sushi-go-forzato-e-vandalizzato-nella-notte",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/Ul30OINqhIGO25HYHAAQzUKIcv0SwUFBWv8eInUw.jpg",
+   "data": "2026-12-29T11:55:58.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"vandali\" nel titolo, \"furto\" nel sottotitolo (8 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "d8381f907f5d",
+   "titolo": "Fratelli d’Italia: “Stadio Quinto Ricci, dalla Regione il finanziamento decisivo per la riqualificazione”",
+   "sottotitolo": "APRILIA – “L’aggiudicazione dell’appalto per la riqualificazione dello stadio Quinto Ricci è una notizia importante per...",
+   "link": "https://www.aprilianews.it/politica/fratelli-ditalia-stadio-quinto-ricci-dalla-regione-il-finanziamento-decisivo-per-la-riqualificazione/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg",
+   "data": "2026-12-29T11:51:51.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"fratelli d italia\" nel titolo, \"finanziament\" nel titolo, \"appalto\" nel sottotitolo, \"aggiudicazione\" nel sottotitolo (26 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "e59b7795be6b",
+   "titolo": "STADIO “QUINTO RICCI”, FDI: “APPALTO AGGIUDICATO È PASSO IMPORTANTE”",
+   "sottotitolo": "Stadio di Aprilia “Quinto Ricci”, Fratelli d’Italia: “Un passo decisivo. Ora il Comune completi l’iter” “L’aggiudicazione dell’appalto per la riqualificazione dello stadio Quinto…",
+   "link": "https://latinatu.it/stadio-quinto-ricci-fdi-appalto-aggiudicato-e-passo-importante/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2023/04/Stadio--1024x576.jpg",
+   "data": "2026-12-29T11:47:00.000Z",
+   "sezioniSito": [
+    "politica",
+    "#aprilia",
+    "#calcio"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"appalto\" nel titolo, \"fratelli d italia\" nel sottotitolo, \"appalto\" nel sottotitolo, \"aggiudicazione\" nel sottotitolo, \"il comune\" nel sottotitolo (22 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2023/04/Stadio--1024x576.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "ef1dac8b96df",
+   "titolo": "MAXI ROGO ALL’EX FREDDINDUSTRIA, EUROPA VERDE: “CATASTROFE ANNUNCIATA”",
+   "sottotitolo": "Europa Verde Aprilia: “Maxi-incendio all’ex Freddindustria. catastrofe annunciata. Le Commissarie chiariscano come si sono attivate da luglio ad oggi” “Ieri ancora fiamme…",
+   "link": "https://latinatu.it/maxi-rogo-allex-freddindustria-europa-verde-catastrofe-annunciata/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/988992810_2658312374631528_6384613031671197757_n-864x1536.jpg",
+   "data": "2026-12-29T11:43:29.000Z",
+   "sezioniSito": [
+    "politica",
+    "#aprilia",
+    "#rifiuti"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"europa verde\" nel titolo, \"europa verde\" nel sottotitolo (15 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/988992810_2658312374631528_6384613031671197757_n-864x1536.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "1d79b5b2221b",
+   "titolo": "Disperata opera comica in scena venerdì 8 gennaio",
+   "sottotitolo": "A Spazio 47, ad Aprilia. Con Doriano Prati alla fisarmonica, il racconto delle contraddizioni di una società distratta e frenetica",
+   "link": "https://www.studio93.it/disperata-opera-comica-in-scena-venerdi-8-gennaio",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/vuV91nMPsiuBFtrv6121FxzLMBCQ4fGRpecvQt5n.png",
+   "data": "2026-12-29T11:05:06.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"in scena\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "aeb301cc2d9c",
    "titolo": "Aprilia: Ieri l’ultimo saluto a Giacomo Stradaioli",
    "sottotitolo": "APRILIA – Si sono svolti ieri pomeriggio ad Aprilia nella chiesa di San Michele i funerali...",
@@ -956,7 +1091,7 @@
    "fonteId": "aprilianews",
    "categoria": "politica",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, si lavora per la riapertura del “Quinto Ricci”: olt\"",
+   "categoriaMotivo": "contesto: titolo simile con \"Fratelli d’Italia: “Stadio Quinto Ricci, dalla Regione il fi\"",
    "immagineProvata": true,
    "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2023/09/IMG_20230901_194247.jpg",
    "immagineVerificata": true

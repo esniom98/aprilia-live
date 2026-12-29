@@ -41,8 +41,7 @@ Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il
 | **Servizi** | Corregge numeri utili e farmacie (anche le ferie), carica il PDF dei turni e vede cosa cambia prima di confermare | Seconda parte |
 | **Storico e copie** | Vede chi ha cambiato cosa, torna indietro con un tocco, scarica una copia di tutto | Seconda parte |
 | **Eventi** | Calendario di feste, mercati e spettacoli: aggiunti a mano o proposti dalle notizie; spariscono da soli quando finiscono | Terza parte |
-| **Installazioni** | Su quanti dispositivi è l'app, di che tipo, quanti nuovi (sezione 3.1) | Prima parte |
-| **Utilizzo** | Persone al giorno, alla settimana e al mese, schede più aperte, orari, visite ai giornali (sezione 3.1) | Prima parte |
+| **Numeri** | Quanti dispositivi usano l'app adesso, oggi, in 7 e 30 giorni; giorno per giorno; schede e giornali (sezione 3.1) | Prima parte |
 | **Sicurezza** | Quando scadono chiave GitHub, token di Cloudflare e dominio, con i passi per rinnovare; ultima copia di sicurezza. Da un mese prima compare anche in Oggi (`docs/SICUREZZA.md`) | Fatta il 25/12 |
 | **Segnalazioni** | Legge gli errori e le idee dei cittadini, apre la scheda da correggere, risponde | Terza parte |
 | **Collaboratori** | Invita una persona, sceglie cosa può fare, approva quello che scrive prima che esca | Terza parte |
@@ -58,26 +57,26 @@ Resta fuori la modifica di parole chiave e pesi dell'algoritmo: un numero sbagli
 
 **Quando si vede una modifica.** Oggi un cambio aspetta il giro successivo: fino a 15 minuti di giorno e circa un'ora di notte. Con il pannello il giro riparte entro pochi secondi dal salvataggio: la modifica si vede in pochi minuti.
 
-### 3.1 Come si contano installazioni e utilizzo
+### 3.1 Come si contano i dispositivi
 
-Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
+Senza Play Store nessuno conta l'uso dell'app per noi: lo fa l'app. **Rifatto nella 0.33.2** (Simone, 29/12: "Servono dati attendibili, facili da consultare"; approvata il 29/12, PR 162). Pagina unica **Numeri** (`pubblico/js/numeri.js`) al posto di Installazioni e Utilizzo. Proposte in `numeri-29-12/`.
 
-- **Come funziona.** La prima volta che si apre in un giorno, l'app manda un segnale: tipo (APK, iPhone, Android da Chrome, computer, sito), versione, e se è la prima apertura in assoluto, della settimana o del mese. Il telefono sa da solo se è già stato contato, quindi **non serve un codice che identifichi la persona o il dispositivo**. Sul server si salvano solo totali.
-- **Installazioni da sempre**: prime aperture dell'app installata.
-- **Usate questo mese**: dispositivi che l'hanno aperta almeno una volta nel mese. **È il numero più affidabile.**
-- **Utilizzo**: totali di schede aperte, fasce orarie, articoli aperti per giornale e, dalla 0.33.0, per notizia. **Mai quello che si scrive o si cerca** (tolto il 24/12: in una ricerca può esserci il nome di una persona).
-- **Da dove si arriva e link condivisi** (dal 29/12): solo sul sito, solo il nome del sito di partenza (3.4).
-- **Si può spegnere** nella pagina Privacy. Chi ha chiesto al browser di non essere seguito è già fuori.
+**Il metodo, uno solo per tutti i periodi** (`app/js/presenze.js`, `server/totali.mjs`):
+- Il dispositivo ricorda l'ultima volta che è stato contato e la dice insieme a quella nuova. Il server toglie uno dal giorno vecchio e aggiunge uno a oggi (voce `ultima_volta`). Ogni dispositivo sta quindi in una sola casella, e "oggi", "7 giorni" e "30 giorni" sono somme di caselle: nessuno conta due volte, senza nessun codice che lo riconosca.
+- **Adesso** funziona allo stesso modo, minuto per minuto (tabella `adesso`): dispositivi diversi negli ultimi 5 minuti. Dopo cinque minuti senza toccare niente non si conta più.
+- Si conta all'apertura, non alla chiusura. Senza rete non si segna niente, e si riprova dopo.
+- Su Android app e browser hanno la stessa memoria: chi ha l'app resta "app" anche quando apre il sito, per 30 giorni.
+- **Non si contano** i dispositivi con la riga "Pannello", i telefoni finti, le prove automatiche e i motori di ricerca (`ePersona`, `daContare`).
+- Ogni sera si segna quanti dispositivi ci sono stati in 7 giorni (voce `sette`), per il confronto con la settimana prima.
+- Schede, articoli e orari sono totali di quante volte si apre qualcosa. **Mai quello che si scrive o si cerca**: in una ricerca può esserci il nome di una persona.
 
-**Limiti.**
-- La disinstallazione non si può vedere: quel dispositivo smette solo di comparire.
-- Chi reinstalla o cancella i dati viene contato di nuovo; chi usa sito e app conta due volte.
-- Si conta da quando la funzione è attiva: il passato non si recupera. Per questo è nella prima parte.
-- Se un domani si aggiungesse un codice per dispositivo cambierebbero gli obblighi sulla privacy. Anche per il conteggio così com'è, il testo dell'informativa va controllato prima dell'uscita.
+**Cosa non andava prima (24-29/12):** le prove automatiche dell'app Android contavano come installazioni (fino a 26), chi reinstallava contava di nuovo, "in uso" partiva da zero il 29/12 accanto a numeri del 24/12, e le visite dell'admin erano mescolate a quelle dei cittadini. Il conteggio nuovo riparte da zero; i dati vecchi restano nell'archivio ma il pannello non li legge.
+
+**Limiti, scritti anche in "Come contiamo":** un dispositivo non è una persona; su iPhone e con l'APK chi apre anche il sito nel browser compare pure tra "Solo il sito"; chi ha spento le statistiche non c'è; chi cancella i dati o reinstalla conta come nuovo. Un codice per dispositivo toglierebbe questi limiti ma cambierebbe gli obblighi sulla privacy.
 
 ### 3.2 La prima parte, come è costruita (24/12)
 
-Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Pagine: Oggi (3.3), Notizie, Fonti, Google, Installazioni, Utilizzo e, dal 25/12, Sicurezza; chiaro e scuro seguono il computer, sul telefono il menù sta in basso.
+Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Pagine: Oggi (3.3), Notizie, Fonti, Google, Numeri (3.1) e, dal 25/12, Sicurezza; chiaro e scuro seguono il computer, sul telefono il menù sta in basso.
 
 - **Accesso** (`server/accesso.mjs`, `accesso.sql`): email `info@aprilialive.it` e password, scelto da Simone il 24/12 al posto del codice via email di Cloudflare, che chiede una carta. La prima password (almeno 14 caratteri) sta solo nei segreti. Si resta dentro 30 giorni per dispositivo. Dopo 5 tentativi dalla stessa rete ci si ferma 15 minuti. Cambiando la password si chiudono tutti gli accessi. Se manca un'impostazione non entra nessuno. Più avanti si può aggiungere un secondo codice dal telefono.
 - **Password dimenticata** (richiesta di Simone, approvata il 29/12, PR 159): dalla pagina per entrare si chiede un link, che arriva solo a `info@aprilialive.it`, vale 15 minuti e una volta sola. La password nuova sta nell'archivio D1 come impronta, mai leggibile; chiude tutti gli accessi aperti e parte un'email di avviso. Al massimo 5 link ogni 15 minuti. Se si cambia il segreto `PANNELLO_PASSWORD` torna a valere quello: è la via di riserva se l'email non arriva.
@@ -108,9 +107,8 @@ Il programma dei conteggi (`wrangler-conta.jsonc`) si pubblica a parte, insieme 
 Richiesta di Simone: più professionale, raggiungibile anche dall'app, installazioni in tempo reale. Ha scelto "Tutto in una pagina" per il computer e "Barra in basso" per il telefono, senza il suo nome ("troppo personale"). Proposte in `pannello/proposte-29-12/`, schermate vere in `pannello/versione-0.33.0/`.
 
 - **Oggi** (`oggi.js`, prima "Riepilogo"): chi c'è adesso, app in uso, dispositivi, cose da fare, notizie più lette. **Ricerca** nel menù (`ricerca.js`): pagine, notizie e fonti.
-- **Sul telefono** quattro tasti in basso: Oggi, Notizie, Numeri (Installazioni e Utilizzo) e Altro (`altro.js`).
-- **App aperte adesso** (tabella `adesso`): finché è sullo schermo l'app manda un segnale al minuto, quindi i segnali di un minuto sono le presenze. Dopo cinque minuti senza toccare niente si smette. Nessun codice della persona. Si tiene un giorno.
-- **App installate e in uso** (voce `ultima`): alla prima apertura del giorno il telefono dice il giorno dell'apertura precedente; il server toglie uno da quel giorno e aggiunge uno a oggi. In uso: ultimi 30 giorni. Ferme: da 1 a 3 mesi. Forse disinstallate: oltre 3 mesi, è una stima. Parte dalla 0.33.0, quindi il numero è completo dopo 30 giorni. Ogni sera il programma dei conteggi segna il totale per il grafico (`chiudiGiornata`).
+- **Sul telefono** quattro tasti in basso: Oggi, Notizie, Numeri e Altro (`altro.js`).
+- **Conteggi**: rifatti nella 0.33.2, vedi 3.1.
 - **Notizie più lette** (voce `articolo`): si conta il codice della notizia, mai chi l'ha aperta. Si cancella dopo 60 giorni.
 - **Limite da tenere d'occhio**: Cloudflare gratis accetta [100.000 richieste al giorno](https://developers.cloudflare.com/workers/platform/limits/) tra pannello e conteggi. Bastano per circa 70 persone presenti in media in ogni minuto, giorno e notte. Oltre, pannello e conteggi si fermano fino alle 2 di notte (l'una d'inverno); app e sito no.
 - **Cosa non si può sapere**: la disinstallazione nel momento in cui avviene, chi scarica il file e non apre mai l'app, chi ha spento le statistiche.

@@ -1,21 +1,14 @@
-// Conteggio anonimo: quante persone usano l'app e quali schede. Parte solo se INDIRIZZO_CONTEGGIO (config.js) è scritto.
-// Il telefono sa da solo se oggi, in questa settimana o in questo mese è già stato contato: non si manda nessun codice
-// della persona o del dispositivo. Dice anche il giorno dell'apertura precedente, da quale sito si arriva (solo il nome) e, finché è sullo schermo, un segnale al minuto. Chi ha chiesto al browser di non essere seguito, o spegne le statistiche, non viene contato.
+// Conteggio anonimo: quali schede e articoli si aprono, da quale sito si arriva (solo il nome) e quanti dispositivi ci sono (presenze.js). Parte solo se INDIRIZZO_CONTEGGIO (config.js) è scritto.
+// Non si manda nessun codice della persona o del dispositivo. Chi ha chiesto al browser di non essere seguito, o spegne le statistiche, non viene contato.
 // Mai testo scritto dalle persone (ricerche): potrebbe contenere nomi.
-import { INDIRIZZO_CONTEGGIO, VERSIONE_APP } from './config.js';
+import { INDIRIZZO_CONTEGGIO } from './config.js';
 import { installata, eIos, eAndroid, numeroApk } from './installa.js';
+import { daContare, segnaPresenza, CHIAVI_PRESENZE } from './presenze.js';
 
-const CHIAVE = 'al_conta', CHIAVE_PRIMA = 'al_conta_prima'; // la seconda: { giorno, tipo } dell'ultima apertura contata tra i dispositivi in uso
+const CHIAVI_VECCHIE = ['al_conta', 'al_conta_prima']; // il conteggio fino al 29/12/2026
 const MINUTO = 60e3, FERMO = 5 * MINUTO; // dopo cinque minuti senza toccare niente non si conta più tra chi c'è adesso
 const PAUSA = 30 * 60e3; // tornare dopo mezz'ora vale come una nuova apertura
 
-const giornoDi = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
-const lunedi = (g) => { const d = new Date(`${g}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
-/** Cosa è nuovo rispetto all'ultima volta: { oggi, settimana, mese, nuova }. */
-export function novitaDi(ultima, adesso) {
-  const g = giornoDi(adesso);
-  return { oggi: ultima !== g, settimana: !ultima || lunedi(ultima) !== lunedi(g), mese: ultima?.slice(0, 7) !== g.slice(0, 7), nuova: !ultima };
-}
 export const nomeTestata = (link, storie) => {
   for (const s of storie) { if (s.link === link) return s.fonte; const f = s.altreFonti?.find((x) => x.link === link); if (f) return f.fonte; }
   return null;
@@ -43,12 +36,7 @@ export const contaArticolo = (link, storie) => { if (!attivo) return; piu('giorn
 const tipo = () => (numeroApk() ? 'apk' : installata() ? (eIos() ? 'iphone' : eAndroid() ? 'android' : 'computer') : eIos() || eAndroid() ? 'sito-telefono' : 'sito-computer');
 function manda() {
   if (!conto.aperture && !Object.keys(conto.schede).length && !Object.keys(conto.giornali).length) return;
-  let ultima = null; try { ultima = localStorage.getItem(CHIAVE); } catch { return; /* senza memoria si conterebbe ogni volta la stessa persona */ }
-  const adesso = Date.now(), novita = novitaDi(ultima, adesso);
-  let prima = null; try { prima = JSON.parse(localStorage.getItem(CHIAVE_PRIMA)); } catch { /* si riparte da capo */ }
-  if (!navigator.sendBeacon(INDIRIZZO_CONTEGGIO, JSON.stringify({ tipo: tipo(), versione: VERSIONE_APP, ...novita, ...(novita.oggi && { prima }), ...conto }))) return;
-  localStorage.setItem(CHIAVE, giornoDi(adesso));
-  if (novita.oggi) localStorage.setItem(CHIAVE_PRIMA, JSON.stringify({ giorno: giornoDi(adesso), tipo: tipo() }));
+  if (!navigator.sendBeacon(INDIRIZZO_CONTEGGIO, JSON.stringify({ tipo: tipo(), ...conto }))) return;
   conto = vuoto();
 }
 
@@ -59,8 +47,8 @@ export const contaPossibile = () => !!INDIRIZZO_CONTEGGIO && !!navigator.sendBea
 export function seguiScelta(vuole, vista) {
   if (vuole === false) {
     attivo = false; conto = vuoto();
-    try { localStorage.removeItem(CHIAVE); localStorage.removeItem(CHIAVE_PRIMA); } catch { /* memoria bloccata */ }
-  } else if (contaPossibile() && !attivo) {
+    try { for (const c of CHIAVI_PRESENZE) localStorage.removeItem(c); } catch { /* memoria bloccata */ }
+  } else if (contaPossibile() && daContare() && !attivo) {
     attivo = true; conto.aperture = 1;
     // solo sul sito, e solo quando la pagina si apre da un link: non se si ricarica o si torna indietro
     if (tipo().startsWith('sito') && performance.getEntriesByType('navigation')[0]?.type === 'navigate') { const da = arrivaDa(document.referrer, location.hostname); if (da) conto.da = da; }
@@ -71,20 +59,16 @@ export function seguiScelta(vuole, vista) {
 export function attivaConteggio(vista, vuole) {
   seguiScelta(vuole, vista);
   if (!contaPossibile()) return;
-  let toccata = Date.now(), segnata = 0;
-  const presente = () => {
-    const ora = Date.now();
-    if (!attivo || document.visibilityState !== 'visible' || ora - toccata > FERMO || ora - segnata < MINUTO - 1000) return;
-    segnata = ora;
-    navigator.sendBeacon(INDIRIZZO_CONTEGGIO, JSON.stringify({ tipo: tipo(), adesso: true }));
-  };
+  try { for (const c of CHIAVI_VECCHIE) localStorage.removeItem(c); } catch { /* memoria bloccata */ }
+  let toccata = Date.now();
+  const presente = () => { if (attivo && daContare() && document.visibilityState === 'visible' && Date.now() - toccata <= FERMO) segnaPresenza(tipo()); };
   const tocco = () => { const fermo = Date.now() - toccata > FERMO; toccata = Date.now(); if (fermo) presente(); };
   for (const e of ['pointerdown', 'keydown', 'scroll']) document.addEventListener(e, tocco, { passive: true, capture: true });
   presente();
   setInterval(presente, MINUTO);
   document.addEventListener('visibilitychange', () => {
     if (!attivo) return;
-    if (document.visibilityState === 'visible') tocco();
+    if (document.visibilityState === 'visible') { toccata = Date.now(); presente(); }
     if (document.visibilityState === 'hidden') { nascostaDa = Date.now(); manda(); } else if (Date.now() - nascostaDa > PAUSA) conto.aperture++;
   });
 }

@@ -16,7 +16,7 @@ const volte = (n) => (n === 1 ? '1 volta' : `${cifre(n)} volte`);
 
 export function google(ctx) {
   const qui = Object.hasOwn(SCHEDE, ctx.pagina.parte ?? '') ? ctx.pagina.parte : 'ricerche', periodo = ctx.periodoGoogle ?? 28;
-  const linguette = h('nav', { class: 'linguette sempre', 'aria-label': 'Google e link' }, Object.entries(SCHEDE).map(([k, nome]) => h('a', { href: `#google/${k}`, 'aria-current': k === qui ? 'page' : null }, nome)));
+  const linguette = h('nav', { class: 'linguette', 'aria-label': 'Google e link' }, Object.entries(SCHEDE).map(([k, nome]) => h('a', { href: `#google/${k}`, 'aria-current': k === qui ? 'page' : null }, nome)));
   const scegli = scelte(PERIODI, periodo, (v) => { ctx.periodoGoogle = v; ctx.ridisegna(); }, 'Periodo');
   const g = ctx.dati.google, conPeriodo = qui === 'link' ? !!ctx.conti : qui === 'ricerche' && !!g?.dati;
   const sotto = { ricerche: 'Come ti trovano nelle ricerche', link: 'Da dove arrivano le persone e chi parla di te', testi: 'Come si presenta il sito nelle ricerche' }[qui];

@@ -3,7 +3,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { FILE } from '../server/archivio.mjs';
 import { PERIODI } from '../server/google.mjs';
-import { righeDa, somma, presente, chiudiGiornata, SCHEDE } from '../server/totali.mjs';
+import { righeDa, somma, presenza, presente, chiudiGiornata, SCHEDE } from '../server/totali.mjs';
+import { apertura, momento } from '../../app/js/presenze.js';
 
 const RADICE = new URL('../../', import.meta.url);
 
@@ -44,25 +45,25 @@ export async function scadenzeDiEsempio(db, adesso) {
   for (const r of [['copia', 'data', fra(0)], ['github', 'data', fra(12)], ['cloudflare', 'mai', null], ['dominio', 'data', fra(364)]]) await db.prepare('INSERT INTO sicurezza (cosa, esito, data, controllato) VALUES (?, ?, ?, ?)').bind(...r, adesso).run();
 }
 
-/** Sessanta giorni di numeri inventati, sempre uguali, per vedere come sono fatte le pagine. */
+/** Quaranta giorni di numeri inventati, sempre uguali, per vedere come sono fatte le pagine. */
 export async function numeriDiEsempio(db, adesso) {
   const testate = ['Aprilia News', 'Studio 93', 'Il Caffè', 'LatinaTu', 'LatinaToday'];
   let seme = 7; const caso = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
   const articoli = JSON.parse(readFileSync(new URL('dati/notizie.json', RADICE), 'utf8')).storie.slice(0, 6).map((s) => s.id);
-  const tipi = ['apk', 'apk', 'iphone', 'android', 'android', 'computer', 'sito-telefono', 'sito-telefono', 'sito-computer'];
-  const persone = Array.from({ length: 210 }, () => ({ tipo: tipi[Math.floor(caso() * tipi.length)], da: Math.floor(caso() * 55), spesso: 0.15 + caso() * 0.6, ultima: null }));
-  for (let m = -30; m <= 120; m++) for (const t of ['apk', 'apk', 'iphone', 'android', 'computer', 'sito-telefono']) if (caso() > m / 170) await presente(db, t, adesso - m * 60e3);
-  for (let g = 60; g >= 0; g--) { for (const p of persone) {
-    if (60 - g < p.da || caso() > p.spesso) continue;
-    const t = adesso - g * 864e5 - Math.floor(caso() * 14) * 36e5 * (g ? 1 : 0), giorno = new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
-    if (giorno === p.ultima) continue;
-    const settimana = (x) => Math.floor((Date.parse(x) / 864e5 + 3) / 7);
-    const nuovo = { oggi: true, nuova: !p.ultima, settimana: !p.ultima || settimana(p.ultima) !== settimana(giorno), mese: p.ultima?.slice(0, 7) !== giorno.slice(0, 7) };
-    const prima = p.ultima && { giorno: p.ultima, tipo: p.tipo };
-    p.ultima = giorno;
-    const peso = [6, 5, 4, 3, 2.2, 2, 1.6, 1, 1.4, 0.3, 0.8, 0.3], schede = Object.fromEntries(SCHEDE.filter((_, i) => caso() * 6 < peso[i]).map((s) => [s, 1]));
-    await somma(db, righeDa({ tipo: p.tipo, versione: g < 3 && caso() < 0.8 ? '0.20.0' : '0.19.2', ...nuovo, prima, articoli: { [articoli[Math.floor(caso() ** 2 * 6)]]: 1 }, aperture: 1 + Math.floor(caso() * 3), schede, giornali: { [testate[Math.floor(caso() ** 2 * 5)]]: 1 + Math.floor(caso() * 3) } }, t, testate));
-  } if (g) await chiudiGiornata(db, adesso - g * 864e5); }
+  const tipi = ['apk', 'apk', 'iphone', 'android', 'computer', 'sito-telefono', 'sito-telefono', 'sito-telefono', 'sito-computer'];
+  const persone = Array.from({ length: 160 }, () => ({ tipo: tipi[Math.floor(caso() * tipi.length)], da: Math.floor(caso() * 38), spesso: 0.1 + caso() * 0.5, giorno: null }));
+  for (let g = 40; g >= 0; g--) {
+    const ora = adesso - g * 864e5;
+    for (const p of persone) {
+      if (40 - g < p.da || caso() > p.spesso) continue;
+      const a = apertura(p.giorno, p.tipo, ora); if (!a) continue;
+      p.giorno = a.ricorda; await presenza(db, a.segnale, ora);
+      if (!g && caso() < 0.12) await presente(db, momento(null, p.tipo, ora).segnale, ora);
+      const peso = [6, 5, 4, 3, 2.2, 2, 1.6, 1, 1.4, 0.3, 0.8, 0.3], schede = Object.fromEntries(SCHEDE.filter((_, i) => caso() * 6 < peso[i]).map((s) => [s, 1]));
+      await somma(db, righeDa({ tipo: p.tipo, articoli: { [articoli[Math.floor(caso() ** 2 * 6)]]: 1 }, aperture: 1 + Math.floor(caso() * 3), schede, giornali: { [testate[Math.floor(caso() ** 2 * 5)]]: 1 + Math.floor(caso() * 3) } }, ora - Math.floor(caso() * 14) * 36e5 * (g ? 1 : 0), testate));
+    }
+    if (g) await chiudiGiornata(db, ora);
+  }
 }
 
 /** Search Console, arrivi e link condivisi inventati. */
