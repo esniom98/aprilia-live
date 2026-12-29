@@ -1,6 +1,53 @@
 {
  "articoli": [
   {
+   "id": "86c4490932d2",
+   "titolo": "Aprilia, incendio nei capannoni di via Enna: spento alle 4, nessun ferito",
+   "sottotitolo": "Incendio nei capannoni abbandonati dell'ex dogana ad Aprilia: spento alle 4 del 29 dicembre dopo una notte di lavoro. Nessun ferito, cause da accertare. L'articolo Aprilia,…",
+   "link": "https://www.gazzettinodelgolfo.it/aprilia-incendio-nei-capannoni-di-via-enna-spento-alle-4-nessun-ferito/",
+   "immagine": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2026/12/aprilia-incendio-nei-capannoni-di-via-enna-spento-alle-4-nessun-ferito-1024x683.jpg",
+   "data": "2026-12-29T16:02:52.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "aprilia",
+    "europa verde",
+    "incendio",
+    "via enna",
+    "vigili del fuoco"
+   ],
+   "fonte": "Gazzettino del Golfo",
+   "fonteId": "gazzettinodelgolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"incendio\" nel titolo, \"ferito\" nel titolo, \"incendio\" nel sottotitolo, \"ferito\" nel sottotitolo (6 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2026/12/aprilia-incendio-nei-capannoni-di-via-enna-spento-alle-4-nessun-ferito-1024x683.jpg"
+  },
+  {
+   "id": "42503ae1ecdf",
+   "titolo": "FDI Aprilia su Quinto Ricci: “un passo decisivo, il Comune completi iter”",
+   "sottotitolo": "Stadio Quinto Ricci, Fratelli d’Italia Aprilia: “Un passo decisivo grazie ai fondi regionali, ora il Comune completi l’iter senza ritardi per la riapertura” “L’aggiudicazione…",
+   "link": "https://www.sferamagazine.it/aprilia/fdi-aprilia-su-quinto-ricci-un-passo-decisivo-il-comune-completi-iter/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/02/IMG_7522-300x225.jpeg",
+   "data": "2026-12-29T16:00:39.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "appalto",
+    "comune",
+    "fdi",
+    "quinto ricci",
+    "riapertura",
+    "stadio"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"il comune\" nel titolo, \"fratelli d italia\" nel sottotitolo, \"aggiudicazione\" nel sottotitolo, \"il comune\" nel sottotitolo, \"fondi\" nel sottotitolo (10 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/02/IMG_7522-300x225.jpeg"
+  },
+  {
    "id": "d0cea77d5342",
    "titolo": "Aprilia, incendio nei capannoni abbandonati ex Freddindustria, è durato 11 ore l’intervento dei vigili del fuoco. Indagini sulle cause",
    "sottotitolo": "APRILIA – Si sono concluse alle ore 4.00 di questa mattina le operazioni di spegnimento dell’incendio sviluppatosi all’interno dei capannoni abbandonati dell’ex Freddindustria in…",
