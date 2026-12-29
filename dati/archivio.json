@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "aeb301cc2d9c",
+   "titolo": "Aprilia: Ieri l’ultimo saluto a Giacomo Stradaioli",
+   "sottotitolo": "APRILIA – Si sono svolti ieri pomeriggio ad Aprilia nella chiesa di San Michele i funerali...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-ieri-lultimo-saluto-a-giacomo-stradaioli/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261228-WA0030-750x563.jpg",
+   "data": "2026-12-29T09:50:20.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261228-WA0030-750x563.jpg"
+  },
+  {
    "id": "91c22efc9911",
    "titolo": "Aprilia mette in cassa un tesoretto milionario ‘grazie’ ai ristori per gli impianti per i rifiuti",
    "sottotitolo": "Il Comune di Aprilia mette a bilancio 1,8 milioni di euro di ristoro ambientale legati all’attività dell’impianto di trattamento rifiuti gestito da Rida Ambiente in via…",
