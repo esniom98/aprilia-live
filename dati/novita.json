@@ -2,6 +2,15 @@
   "_aiuto": "Storia delle versioni, per l'admin: dalla 0.32.0 l'app non la mostra. Da qui si prendono le voci per la finestra di aggiornamento (versione.json). La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.34.0",
+      "data": "2026-12-29",
+      "titolo": "Avviso legale e nuovo fondo pagina",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "computer", "titolo": "Fondo pagina", "testo": "Tutte le sezioni a portata di clic e un avviso chiaro: gli articoli sono dei giornali." },
+        { "tipo": "migliorato", "sezione": "notizie", "titolo": "Avviso legale", "testo": "Nelle pagine Fonti e Contatti: Aprilia Live non è una testata giornalistica." }
+      ]
+    },
+    {
       "versione": "0.33.2",
       "data": "2026-12-29",
       "titolo": "Statistiche più precise",
