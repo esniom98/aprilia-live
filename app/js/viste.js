@@ -1,16 +1,8 @@
 // Le schermate dell'app. Ogni funzione costruisce e restituisce i pezzi da mettere in pagina.
-import { contaPossibile } from './conta.js';
 import { h, icona, ICONE } from './dom.js';
 import { tempoFa, urlSicuro, fotoDaProvare, scegliStorie, limitaScheda, oraAggiornamento } from './logica.js';
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati } from './meteo.js';
-import { VERSIONE_APP } from './config.js';
-import { riscaricaApp } from './aggiornamento.js';
-import { storiaVersioni } from './novita.js';
-import { STILI, trovaStile } from './stili.js';
-import { righeInfo } from './viste-info.js';
-import { sceltaBarra } from './viste-barra.js';
-import { alternaScelta } from './barra.js';
-import { bannerInstalla, gruppoInstalla } from './viste-installa.js';
+import { bannerInstalla } from './viste-installa.js';
 
 // Pannello dal basso con tutte le fonti che parlano della stessa notizia.
 let foglio = null;
@@ -72,8 +64,7 @@ export function immagine(s, classe, sostituisci) {
 }
 
 export const nomeCat = (ctx, id) => ctx.dati.categorie.nomi[id] ?? id;
-// Etichetta della categoria. Nello stile "Colori" prende il colore della sua categoria (--cat-<categoria>, da stili.js).
-const etichettaCat = (s, ctx) => h('div', { class: 'etichetta-cat', style: `--cat: var(--cat-${String(s.categoria).replace(/[^a-z]/g, '')})` }, nomeCat(ctx, s.categoria));
+const etichettaCat = (s, ctx) => h('div', { class: 'etichetta-cat' }, nomeCat(ctx, s.categoria));
 
 function stella(s, ctx) {
   const salvata = ctx.salvate.some((x) => x.id === s.id);
@@ -151,91 +142,6 @@ export function vistaSalvate(ctx) {
       ? ctx.salvate.map((s) => cartaLista(s, null, { ...ctx, alternaSalvata: (x) => { const ora = ctx.alternaSalvata(x); if (!ora) ctx.ridisegna(); return ora; } }))
       : [h('p', { class: 'vuoto' }, 'Nessuna notizia salvata. Tocca il segnalibro accanto a una notizia per ritrovarla qui.')])
   ];
-}
-
-// Impostazioni semplici: in alto le scelte che si usano davvero (stile, tema, categorie preferite),
-// sotto le voci secondarie chiuse, che si aprono con un tocco.
-export function vistaImpostazioni(ctx) {
-  const imp = ctx.impostazioni;
-  const stileAttuale = trovaStile(imp.stile).id;
-  const segmento = (valore, testo) => h('button', { type: 'button', 'data-fuoco': `tema-${valore}`, 'aria-pressed': String(imp.tema === valore), onclick: () => ctx.cambiaImpostazioni({ tema: valore }) }, testo);
-  // anteprima con i colori dello stile nel tema che si vede adesso (scuro o chiaro)
-  const chiaro = document.documentElement.dataset.tema === 'chiaro';
-  const sceltaStile = (st) => {
-    const c = chiaro ? st.chiaro : st.scuro;
-    return h('button', { type: 'button', class: 'stile-btn', 'data-fuoco': `stile-${st.id}`, 'aria-pressed': String(st.id === stileAttuale), 'aria-label': `Stile ${st.nome}: ${st.descrizione}`, onclick: () => ctx.cambiaImpostazioni({ stile: st.id }) },
-      h('span', { class: 'anteprima-stile', 'aria-hidden': 'true', style: `--a-sfondo:${c.sfondo};--a-scheda:${c.scheda};--a-accento:${c.accento}` }, h('span'), h('span'), h('span')),
-      st.nome);
-  };
-  const pillole = ctx.dati.categorie.ordine.map((c) => {
-    const attiva = imp.preferite.includes(c);
-    return h('button', { type: 'button', class: 'pillola', 'data-fuoco': `pref-${c}`, 'aria-pressed': String(attiva),
-      onclick: () => ctx.cambiaImpostazioni({ preferite: attiva ? imp.preferite.filter((x) => x !== c) : [...imp.preferite, c] }) }, ctx.dati.categorie.nomi[c] ?? c);
-  });
-  // Testo e tasti: per chi vede poco o ha le dita meno precise. Si vede subito il risultato.
-  const sceltaTesto = (valore, testo) => h('button', { type: 'button', 'data-fuoco': `testo-${valore}`, 'aria-pressed': String((imp.testo ?? 'normale') === valore), onclick: () => ctx.cambiaImpostazioni({ testo: valore }) }, testo);
-  const interruttore = (chiave, titolo, spiegazione) => {
-    const id = `int-${chiave}`;
-    return h('div', { class: 'riga' },
-      h('span', { id }, titolo, h('small', {}, spiegazione)),
-      h('button', { type: 'button', class: 'interruttore', 'data-fuoco': id, role: 'switch', 'aria-checked': String(!!imp[chiave]), 'aria-labelledby': id, onclick: () => ctx.cambiaImpostazioni({ [chiave]: !imp[chiave] }) }));
-  };
-  const voce = (titolo, valore, ...dentro) => h('details', { class: 'voce-altro' }, h('summary', {}, h('span', {}, titolo), valore && h('span', { class: 'valore' }, valore)), h('div', { class: 'dentro' }, ...dentro));
-  const storia = storiaVersioni();
-  const voceNovita = voce('Novità dell\'app', null, storia.spazio);
-  voceNovita.addEventListener('toggle', () => { if (voceNovita.open) storia.apri(); });
-  return [
-    h('h1', { class: 'titolo-vista' }, 'Impostazioni'),
-    h('section', { class: 'gruppo' },
-      h('h3', {}, 'Stile'),
-      h('div', { class: 'stili', role: 'group', 'aria-label': 'Stile dell\'app' }, STILI.map(sceltaStile)),
-      h('div', { class: 'riga' }, h('span', {}, 'Tema'), h('div', { class: 'segmenti', role: 'group', 'aria-label': 'Tema' }, segmento('scuro', 'Scuro'), segmento('chiaro', 'Chiaro'), segmento('auto', 'Auto')))
-    ),
-    h('section', { class: 'gruppo' },
-      h('h3', {}, 'Testo e tasti'),
-      h('div', { class: 'blocco' }, h('span', { id: 'etichetta-testo' }, 'Dimensione del testo'),
-        h('div', { class: 'segmenti larghi', role: 'group', 'aria-labelledby': 'etichetta-testo' }, sceltaTesto('normale', 'Normale'), sceltaTesto('grande', 'Grande'), sceltaTesto('molto-grande', 'Molto grande'))),
-      interruttore('contrastoAlto', 'Contrasto alto', 'Colori più netti, testo più facile da leggere'),
-      interruttore('tastiGrandi', 'Tasti più grandi', 'Più facili da toccare')
-    ),
-    !ctx.largo && h('section', { class: 'gruppo' }, // su computer il menù è in alto
-      h('h3', {}, 'Barra in basso'),
-      h('p', { class: 'nota' }, 'Nel menù, scegli le tre sezioni che vuoi sempre a un tocco. Le altre le trovi in "Altro". Dentro ogni scheda, la barra ha i tasti di quella scheda.'),
-      h('div', { class: 'pillole' }, sceltaBarra(ctx, alternaScelta))
-    ),
-    !ctx.largo && h('section', { class: 'gruppo' },
-      h('h3', {}, "All'apertura"),
-      h('div', { class: 'blocco' }, h('span', { id: 'etichetta-apri' }, 'L\'app si apre su'),
-        h('div', { class: 'segmenti larghi', role: 'group', 'aria-labelledby': 'etichetta-apri' },
-          ...[['menu', 'Menù'], ['notizie', 'Notizie']].map(([v, t]) => h('button', { type: 'button', 'data-fuoco': `apri-${v}`, 'aria-pressed': String((imp.apriSu ?? 'menu') === v), onclick: () => ctx.cambiaImpostazioni({ apriSu: v }) }, t))))
-    ),
-    h('section', { class: 'gruppo' },
-      h('h3', {}, 'Categorie preferite'),
-      h('p', { class: 'nota' }, 'Quelle che tocchi compaiono per prime nel menu in alto.'),
-      h('div', { class: 'pillole' }, pillole)
-    ),
-    contaPossibile() && h('section', { class: 'gruppo' }, h('h3', {}, 'Privacy'),
-      interruttore('conteggio', 'Statistiche anonime', 'Contiamo solo i totali, mai le persone. Puoi spegnerle quando vuoi')),
-    gruppoInstalla(ctx),
-    h('div', { class: 'voci' },
-      voce('Come funziona', null,
-        h('p', { class: 'nota' }, h('strong', {}, 'Top: '), 'le 10 notizie più importanti del momento. ', h('strong', {}, 'Altre schede: '), 'le 20 più recenti di quella categoria.'),
-        h('p', { class: 'nota' }, h('strong', {}, "Ultim'ora: "), "la striscia in Home mostra le 6 notizie più recenti su Aprilia, dalla più nuova. Quando ne arrivano di nuove, le più vecchie escono."),
-        h('p', { class: 'nota' }, h('strong', {}, 'Quanto restano: '), 'le notizie più vecchie di 7 giorni escono dalle schede e dalla ricerca. In archivio restano 30 giorni (serve a riconoscere le notizie già viste), poi vengono cancellate.'),
-        h('p', { class: 'nota' }, 'L\'app mostra solo notizie sulla città di Aprilia: quelle di altri comuni non entrano.')
-      ),
-      voce('Versione e aggiornamento', `${VERSIONE_APP}`,
-        ctx.dati.aggiornato && h('div', { class: 'riga' }, h('span', {}, 'Notizie aggiornate'), h('strong', {}, tempoFa(ctx.dati.aggiornato))),
-        h('button', { type: 'button', class: 'pulsante piccolo secondario', onclick: (e) => riscaricaApp(e.currentTarget) }, "Riscarica l'app da capo"),
-        h('p', { class: 'nota' }, 'Se qualcosa non va o l\'app sembra vecchia, tocca il pulsante: cancella le copie salvate e riscarica tutto. Preferenze e notizie salvate restano.')
-      ),
-      voceNovita,
-      voce('Informazioni', null,
-        h('p', { class: 'nota' }, 'Aprilia Live raccoglie i titoli, i sottotitoli e le immagini di anteprima dei siti di notizie locali e ti porta sempre all\'articolo originale. Gli articoli appartengono ai rispettivi giornali.')
-      ),
-      ...righeInfo(ctx)
-    )
-  ].filter(Boolean);
 }
 
 // "Aprilia oggi": meteo di adesso, delle prossime ore e dei prossimi giorni. Si apre toccando la striscia del meteo in Home.

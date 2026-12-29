@@ -47,11 +47,6 @@ async function aggiornaPwa(pulsante, nota, info, avanti = () => {}) {
   location.replace(`./?aggiornato=${ts}`);
 }
 
-/** Dalle Impostazioni: spegne le copie vecchie e riscarica l'app da capo (senza controllare la versione). */
-export function riscaricaApp(pulsante) {
-  return aggiornaPwa(pulsante, h('p'), null);
-}
-
 function apri(url) {
   const sicuro = urlSicuro(url);
   if (!sicuro) return;
