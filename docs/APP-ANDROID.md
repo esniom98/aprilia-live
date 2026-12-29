@@ -38,10 +38,11 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 
 | Cosa | Scelta | Perché |
 |---|---|---|
-| Tecnica | Una finestra nostra (WebView) che mostra aprilialive.it. Nessuna libreria esterna | Un solo codice per Android, iPhone e sito. La prima versione (1.0.1) passava da Chrome, che scriveva in basso "In esecuzione in Chrome": Simone non lo vuole (28/12) e non si può spegnere |
+| Tecnica | Una finestra nostra (WebView) che mostra aprilialive.it. Una sola libreria, `androidx.webkit` di Google, per l'impronta | Un solo codice per Android, iPhone e sito. La prima versione (1.0.1) passava da Chrome, che scriveva in basso "In esecuzione in Chrome": Simone non lo vuole (28/12) e non si può spegnere |
 | Nome tecnico | `it.aprilialive.app` | Se cambia, per i telefoni è un'altra app |
 | Android | da 8 in su, costruita per Android 16 | |
 | Articoli dei giornali | `Articolo.java`: barra nostra con X, nome del sito e "Apri nel browser" | Come chiesto all'inizio del progetto |
+| Pannello dell'admin | si apre nella stessa finestra degli articoli; solo lì il telefono concede l'impronta (dalla 1.2.0) | `docs/PANNELLO-E-DESKTOP.md` 3.2 |
 | Mappe, telefonate, email, WhatsApp | si aprono nella loro app | |
 | Condividi | il sito chiede all'app di aprire il menù del telefono (`aprilialive:condividi`) | Nella WebView `navigator.share` non c'è |
 | Posizione | la chiede l'app, solo quando si tocca "vicino a me"; ai giornali è sempre negata | Provata sul telefono finto |
@@ -49,7 +50,7 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 | Notifiche | non ci sono ancora | Serviranno un file nuovo |
 | Icona | presa da `app/icone/` | Sta dentro il file: non può cambiare da sola, serve il file nuovo (sezione 4) |
 
-- **Come il sito riconosce l'app:** aggiunge `ApriliaLive/3` al nome del browser (il numero è `versioneCodice`). Codice in `app/js/installa.js`.
+- **Come il sito riconosce l'app:** aggiunge `ApriliaLive/4` al nome del browser (il numero è `versioneCodice`). Codice in `app/js/installa.js`.
 - **Preferenze:** sono separate da quelle di Chrome. Chi passa dalla 1.0.1 riparte dalle impostazioni iniziali.
 - **Con "un tocco" da Chrome** (senza APK) l'app resta legata a Chrome, ma la scritta non compare.
 - **Legame con il sito:** `app/.well-known/assetlinks.json` contiene l'impronta della nostra chiave. Fa aprire nell'app i collegamenti ad aprilialive.it.
@@ -65,12 +66,12 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 | File APK | All'apertura compare un invito, al massimo una volta al giorno. Scarica il file e lo installa sopra: le preferenze restano |
 | iPhone | Va tolta e rimessa sulla schermata Home |
 
-Se il numero dell'app è più basso di `APK_NUMERO`, compare l'invito (`aggiornamento.js`). `npm test` si ferma se l'icona è cambiata senza un APK nuovo.
+Se il numero dell'app è più basso di `APK_PER_TUTTI`, compare l'invito (`aggiornamento.js`). Se l'APK nuovo serve solo all'admin, come la 1.2.0, si alza solo `APK_NUMERO`: l'invito arriva solo ai telefoni con la riga "Pannello". `npm test` si ferma se l'icona è cambiata senza un APK nuovo.
 
 Serve solo per icona, barra degli articoli, notifiche, permessi o versioni nuove di Android.
 
-1. In `android/gradle.properties` alzare `versioneCodice` e `versioneNome`, e aggiornare `improntaIcona`. Mettere lo stesso numero in `APK_NUMERO` (`app/js/config.js`). Scrivere in `APK_NOVITA`, lì sotto, il testo dell'invito.
-2. `android.yml` lo costruisce da solo, senza firma, e lo prova su un telefono finto: menù, posizione, articoli, uso senza internet, e che Chrome non si veda mai.
+1. In `android/gradle.properties` alzare `versioneCodice` e `versioneNome`, e aggiornare `improntaIcona`. Mettere lo stesso numero in `APK_NUMERO` (`app/js/config.js`). Se serve a tutti alzare anche `APK_PER_TUTTI`. Scrivere in `APK_NOVITA`, lì sotto, il testo dell'invito.
+2. `android.yml` lo costruisce da solo, senza firma, e lo prova su un telefono finto: menù, posizione, articoli, pannello, uso senza internet, e che Chrome non si veda mai.
 3. Claude scarica il file, lo firma con `zipalign` e `apksigner` e lo mette in `app/scarica/aprilia-live.apk`. File e numero vanno online insieme.
 
 ## 5. La chiave di firma

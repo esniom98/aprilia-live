@@ -15,7 +15,10 @@
   <label class="campo"><span>Email</span><input type="email" name="email" autocomplete="username" required autofocus></label>
   <label class="campo"><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>
   <button class="tasto">Entra</button>
+  <button type="button" class="tasto leggero" id="impronta" hidden>Entra con impronta o volto</button>
+  <p class="errore" id="errore-impronta" role="alert" hidden></p>
   <a href="/dimenticata">Password dimenticata?</a>
 </form>
+<script type="module" src="/js/entra.js"></script>
 </body>
 </html>

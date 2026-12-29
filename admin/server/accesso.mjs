@@ -3,29 +3,30 @@
 // Se si cambia il segreto ADMIN_PASSWORD torna a valere quello: è la via di riserva se l'email non arriva.
 // Chi entra riceve un codice casuale in un cookie; in archivio resta solo la sua impronta, calcolata con la password:
 // se la password cambia, tutti gli accessi aperti smettono di valere. Se manca un'impostazione non entra nessuno.
-const GIORNI = 30, MINUTI = 15, TENTATIVI = 5, TENTATIVI_TUTTI = 200, LUNGHEZZA_MINIMA = 14, LUNGHEZZA_MASSIMA = 200, LINK = 5; // LINK: quanti se ne mandano al massimo ogni 15 minuti
+export const MINUTI = 15, TENTATIVI = 5, TENTATIVI_TUTTI = 200;
+const GIORNI = 30, LUNGHEZZA_MINIMA = 14, LUNGHEZZA_MASSIMA = 200, LINK = 5; // LINK: quanti se ne mandano al massimo ogni 15 minuti
 const COOKIE = '__Host-accesso';
 
 const testo = (t) => new TextEncoder().encode(t);
 const esadecimale = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
-async function impronta(password, valore) {
+export async function impronta(password, valore) {
   const chiave = await crypto.subtle.importKey('raw', testo(password), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return esadecimale(await crypto.subtle.sign('HMAC', chiave, testo(valore)));
 }
 /** Confronto che dura sempre uguale: si confrontano le impronte, non i testi. */
-async function uguali(password, a, b) {
+export async function uguali(password, a, b) {
   const [x, y] = await Promise.all([impronta(password, `confronto:${a}`), impronta(password, `confronto:${b}`)]);
   let diverso = 0; for (let i = 0; i < x.length; i++) diverso |= x.charCodeAt(i) ^ y.charCodeAt(i);
   return diverso === 0;
 }
-const pronto = (env) => Boolean(env.ADMIN_EMAIL && env.ADMIN_PASSWORD?.length >= LUNGHEZZA_MINIMA && env.CONTEGGI);
+export const pronto = (env) => Boolean(env.ADMIN_EMAIL && env.ADMIN_PASSWORD?.length >= LUNGHEZZA_MINIMA && env.CONTEGGI);
 const codiceDi = (richiesta) => richiesta.headers.get('cookie')?.split(';').map((c) => c.trim()).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
 const cookie = (codice, secondi) => `${COOKIE}=${codice}; Path=/; Max-Age=${secondi}; Secure; HttpOnly; SameSite=Lax`;
 // Con gli indirizzi nuovi (IPv6) ogni casa ne ha moltissimi: si guarda solo la parte comune
 const reteDi = (ip) => { if (!ip.includes(':')) return ip; const [prima, dopo = ''] = ip.split('::'), a = prima.split(':').filter(Boolean), b = dopo.split(':').filter(Boolean); return (ip.includes('::') ? [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b] : a).slice(0, 4).join(':'); };
-const codiceNuovo = () => esadecimale(crypto.getRandomValues(new Uint8Array(32)));
+export const codiceNuovo = () => esadecimale(crypto.getRandomValues(new Uint8Array(32)));
 /** Da quale rete arriva la richiesta: solo l'impronta. cosa: tentativi di password ('rete') o link chiesti ('link'). */
-const reteImpronta = (richiesta, env, cosa = 'rete') => impronta(env.ADMIN_PASSWORD, `${cosa}:${reteDi(richiesta.headers.get('cf-connecting-ip') ?? '')}`);
+export const reteImpronta = (richiesta, env, cosa = 'rete') => impronta(env.ADMIN_PASSWORD, `${cosa}:${reteDi(richiesta.headers.get('cf-connecting-ip') ?? '')}`);
 
 /** L'email di chi è già entrato, oppure null. */
 export async function chiEntra(richiesta, env, { adesso = Date.now() } = {}) {
@@ -36,7 +37,7 @@ export async function chiEntra(richiesta, env, { adesso = Date.now() } = {}) {
 }
 
 /** Aggiunge un tentativo e dice quanti ne sono stati fatti negli ultimi minuti. Si conta prima di guardare la password, così non si aggira provando in parallelo. */
-async function tentativo(db, chi, adesso) {
+export async function tentativo(db, chi, adesso) {
   const { numero } = await db.prepare('INSERT INTO tentativi (chi, numero, scade) VALUES (?1, 1, ?2) ON CONFLICT (chi) DO UPDATE SET numero = CASE WHEN scade > ?3 THEN numero + 1 ELSE 1 END, scade = CASE WHEN scade > ?3 THEN scade ELSE ?2 END RETURNING numero').bind(chi, adesso + MINUTI * 60e3, adesso).first();
   return numero;
 }
@@ -52,7 +53,7 @@ export async function entraCon(richiesta, env, { email, password }, { adesso = D
   return { cookie: await apriAccesso(env, chi, adesso) };
 }
 
-async function apriAccesso(env, chi, adesso) {
+export async function apriAccesso(env, chi, adesso) {
   const db = env.CONTEGGI, codice = codiceNuovo();
   await db.batch([
     db.prepare('DELETE FROM accessi WHERE scade <= ?').bind(adesso), db.prepare('DELETE FROM tentativi WHERE scade <= ? OR chi = ?').bind(adesso, chi),
@@ -71,6 +72,8 @@ async function passwordGiustaE(env, password) {
 // ---------- password dimenticata ----------
 
 const MITTENTE = { email: 'pannello@aprilialive.it', name: 'Pannello Aprilia Live' };
+/** Un'email di avviso all'admin; se non parte si va avanti lo stesso. */
+export const avvisaAdmin = async (env, subject, text) => { try { await env.POSTA?.send({ to: env.ADMIN_EMAIL, from: MITTENTE, subject, text }); } catch (e) { console.error('avviso non partito', e?.code); } };
 const NON_PARTE = 'Non riesco a mandare l\'email. Riprova tra poco';
 
 /** Manda il link per la password nuova, solo all'indirizzo dell'admin: { fatto } o { errore, stato }. Chi scrive un'altra email riceve la stessa risposta. */
@@ -105,7 +108,7 @@ export async function linkBuono(env, codice, adesso = Date.now()) {
   return riga?.scade > adesso;
 }
 
-/** Salva la password nuova, chiude tutti gli accessi aperti e fa entrare: { cookie } o { errore, stato, scaduto }. */
+/** Salva la password nuova, chiude tutti gli accessi aperti, toglie le impronte e fa entrare: { cookie } o { errore, stato, scaduto }. */
 export async function cambiaPassword(richiesta, env, { codice, password, ripeti }, { adesso = Date.now() } = {}) {
   if (!await linkBuono(env, codice, adesso)) return { errore: SCADUTO, stato: 400, scaduto: true };
   if (typeof password !== 'string' || password.length < LUNGHEZZA_MINIMA || password.length > LUNGHEZZA_MASSIMA) return { errore: `Servono almeno ${LUNGHEZZA_MINIMA} caratteri`, stato: 400 };
@@ -116,9 +119,9 @@ export async function cambiaPassword(richiesta, env, { codice, password, ripeti 
   if (!tolto) return { errore: SCADUTO, stato: 400, scaduto: true };
   await db.batch([
     db.prepare('INSERT INTO password (uno, sale, impronta, base) VALUES (1, ?1, ?2, ?3) ON CONFLICT (uno) DO UPDATE SET sale = ?1, impronta = ?2, base = ?3').bind(sale, await impronta(env.ADMIN_PASSWORD, `password:${sale}:${password}`), await impronta(env.ADMIN_PASSWORD, `base:${sale}`)),
-    db.prepare('DELETE FROM recuperi'), db.prepare('DELETE FROM accessi')
+    db.prepare('DELETE FROM recuperi'), db.prepare('DELETE FROM accessi'), db.prepare('DELETE FROM chiavi')
   ]);
-  await env.POSTA?.send({ to: env.ADMIN_EMAIL, from: MITTENTE, subject: 'La password del pannello è cambiata', text: 'La password del pannello è appena stata cambiata. Se non sei stato tu, chiedi subito un link nuovo da "Password dimenticata?" e controlla chi può leggere questa casella.' }).catch((e) => console.error('avviso non partito', e?.code));
+  await avvisaAdmin(env, 'La password del pannello è cambiata', 'La password del pannello è appena stata cambiata. Le impronte attivate vanno attivate di nuovo. Se non sei stato tu, chiedi subito un link nuovo da "Password dimenticata?" e controlla chi può leggere questa casella.');
   return { cookie: await apriAccesso(env, await reteImpronta(richiesta, env), adesso) };
 }
 

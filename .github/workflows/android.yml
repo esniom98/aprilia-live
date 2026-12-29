@@ -38,11 +38,15 @@ jobs:
             android/app/build/reports/lint-results-release.html
           retention-days: 14
 
-  # Telefono finto con Android 14: l'app si apre a tutto schermo? Le schermate restano 14 giorni.
+  # Due telefoni finti: Android 14 con i componenti di fabbrica (vecchi, senza impronta) e Android 16. L'app si apre a tutto schermo? Le schermate restano 14 giorni.
   prova:
     needs: costruisci
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 36]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -61,7 +65,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -70,6 +74,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: schermate
+          name: schermate-${{ matrix.api }}
           path: schermate/
           retention-days: 14

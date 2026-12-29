@@ -1,4 +1,5 @@
-// L'app Android di Aprilia Live: mostra https://aprilialive.it in una finestra sua (WebView), senza passare da Chrome. Nessuna libreria esterna.
+// L'app Android di Aprilia Live: mostra https://aprilialive.it in una finestra sua (WebView), senza passare da Chrome.
+// Una sola libreria, di Google (androidx.webkit): serve per entrare nel pannello con l'impronta.
 plugins {
     id 'com.android.application' version '8.13.0'
 }
@@ -37,6 +38,10 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
     sourceSets.main.res.srcDir immagini
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
 }
 
 preBuild.dependsOn copiaIcone

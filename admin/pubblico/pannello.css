@@ -123,6 +123,9 @@ i.bene { background: var(--p1); } i.ferme { background: var(--ferme); } i.sparit
 .campo textarea { min-height: 104px; resize: vertical; }
 .cerca { width: 320px; max-width: 100%; background: var(--scheda); }
 .modulo { display: grid; gap: 16px; }
+.modulo > .riga { padding: 0; border: 0; }
+.proposta { margin-bottom: 18px; }
+.coppia { display: flex; gap: 10px; flex-wrap: wrap; }
 .file { display: flex; gap: 10px; flex-wrap: wrap; }
 .levetta { width: 48px; height: 28px; border: 0; border-radius: 14px; background: #7B879F; position: relative; flex: none; padding: 0; }
 .levetta::before { content: ""; position: absolute; inset: -8px; }

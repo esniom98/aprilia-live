@@ -1,8 +1,9 @@
 // Finestra "Aggiorna per continuare": il messaggio lo scrive l'admin in dati/versione.json.
 import { h, icona, ICONE } from './dom.js';
-import { VERSIONE_APP, URL_VERSIONE, FILE_APP, APK_NUMERO, APK_NOVITA, APK_FILE } from './config.js';
+import { VERSIONE_APP, URL_VERSIONE, FILE_APP, APK_NUMERO, APK_PER_TUTTI, APK_NOVITA, APK_NOVITA_PANNELLO, APK_FILE } from './config.js';
 import { scaricaJson } from './dati.js';
 import { serveAggiornamento, urlSicuro } from './logica.js';
+import { pannello } from './memoria.js';
 import { numeroApk } from './installa.js';
 import { oggiIso } from './rifiuti.js';
 import { vociNovita, elencoNovita, testataNovita } from './novita.js';
@@ -106,16 +107,16 @@ export function mostraFinestra(velo, info) {
 }
 
 // Icona e finestre dell'app Android stanno nel file APK e dal sito non si possono cambiare: chi ne ha uno vecchio scarica quello nuovo e lo installa sopra.
-function finestraApk(velo) {
+function finestraApk(velo, novita) {
   const chiudi = h('button', { type: 'button', class: 'pulsante secondario', onclick: () => { velo.hidden = true; } }, 'Più tardi');
-  const passi = h('p', { class: 'nota' }, APK_NOVITA.nota);
+  const passi = h('p', { class: 'nota' }, novita.nota);
   const scarica = h('a', { class: 'pulsante', href: APK_FILE, download: 'aprilia-live.apk', type: 'application/vnd.android.package-archive',
     onclick: () => { passi.textContent = 'Quando ha finito, tocca la notifica del file, poi "Aggiorna".'; chiudi.textContent = 'Chiudi'; } }, 'Scarica la nuova app');
   try { localStorage.setItem('al_apk_invito', oggiIso()); } catch { /* al massimo l'invito torna prima */ }
   velo.replaceChildren(h('div', { class: 'finestra', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'agg-titolo' },
     h('img', { src: 'icone/icona-192.png', alt: '', width: 88, height: 88 }),
-    h('h2', { id: 'agg-titolo' }, APK_NOVITA.titolo),
-    h('p', {}, APK_NOVITA.testo),
+    h('h2', { id: 'agg-titolo' }, novita.titolo),
+    h('p', {}, novita.testo),
     scarica, chiudi, passi));
   velo.hidden = false;
   scarica.focus();
@@ -129,7 +130,8 @@ export function serveApkNuovo(mio, attuale, ultimoInvito, oggi) {
 export async function controllaAggiornamento(velo) {
   let invito = null;
   try { invito = localStorage.getItem('al_apk_invito'); } catch { /* niente */ }
-  if (serveApkNuovo(numeroApk(), APK_NUMERO, invito, oggiIso())) { finestraApk(velo); return; }
+  if (serveApkNuovo(numeroApk(), APK_PER_TUTTI, invito, oggiIso())) { finestraApk(velo, APK_NOVITA); return; }
+  if (pannello.leggi() && serveApkNuovo(numeroApk(), APK_NUMERO, invito, oggiIso())) { finestraApk(velo, APK_NOVITA_PANNELLO); return; }
   try {
     const info = await scaricaJson(URL_VERSIONE, 6000);
     if (!serveAggiornamento(VERSIONE_APP, info)) return;

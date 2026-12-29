@@ -1,6 +1,7 @@
 // Oggi: chi c'è adesso, l'app nel tempo, cosa c'è da fare e cosa si legge di più.
 import { h, icona, stato, testa, scheda, numero, dataLunga, cifre } from './pezzi.js';
 import { frase } from './sicurezza.js';
+import { proposta } from './impronte.js';
 import { FILTRI, scadenzeAccessi, scadenze, servizi, oggiRoma, sposta, piuLette } from './conti.js';
 import { fontiRotte, sitiNuovi } from './fonti.js';
 import { linea, divisa } from './grafici.js';
@@ -45,7 +46,7 @@ export function oggi(ctx) {
       scheda('App installate e in uso', { class: 'piena' }, c ? [crescita(c), linea(c.inUso, 'App in uso', 560)] : h('p', { class: 'sotto' }, 'Il conteggio non è ancora attivo.')),
       scheda('Su quali dispositivi', { class: 'piena' }, divisa(TIPI.map(([k, nome]) => [nome, c?.dispositivi.tipi[k] ?? 0]))))];
   return [
-    testa('Oggi', dataLunga(oggiRoma(Date.now())), servizio), ...numeri,
+    testa('Oggi', dataLunga(oggiRoma(Date.now())), servizio), proposta(ctx), ...numeri,
     h('div', { class: 'griglia due' },
       h('section', { class: 'scheda', 'aria-label': 'Da fare' }, h('h2', {}, 'Da fare ', fare.length > 0 && h('span', { class: 'quanti' }, fare.length)), fare.length ? fare.map(riga) : h('p', { class: 'vuoto' }, 'Niente da fare, tutto a posto.')),
       scheda('Più lette oggi', {}, lette.length ? lette.map(letta) : h('p', { class: 'vuoto' }, 'Ancora nessun articolo aperto oggi.')))

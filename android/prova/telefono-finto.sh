@@ -29,6 +29,8 @@ apri() { adb shell am start -W -a android.intent.action.VIEW -d "https://aprilia
 adb install -r prova.apk
 # Gli avvisi di altre app lente del telefono finto ("Pixel Launcher non risponde") coprirebbero la nostra
 adb shell settings put global hide_error_dialogs 1
+# Appena acceso, il telefono finto può non avere ancora internet
+for _ in $(seq 30); do adb shell ping -c 1 -W 2 aprilialive.it 2>&1 | grep -q '^PING' && break; sleep 2; done # basta che trovi il nome
 adb logcat -c
 
 adb shell am start -W -n it.aprilialive.app/.Avvio
@@ -47,11 +49,18 @@ done
 foto 6-articolo; controlla 'Articolo con la nostra barra' 'it.aprilialive.app:id/chiudi'; controlla 'Tasto per il browser' 'Apri nel browser'
 if tocca 'id/chiudi'; then sleep 4; foto 7-chiuso; controlla 'La X torna alle notizie' 'Cerca nelle notizie'; schermo | grep -q 'id/chiudi' && { echo '::error::la X non chiude'; esito=1; }; fi
 
+# Il pannello, dalla riga nelle Impostazioni: si apre nella nostra finestra e il telefono concede l'impronta. Con i componenti vecchi l'app va avanti con la password
+apri 'impostazioni?pannello=si'; foto 8-impostazioni
+for _ in 1 2 3; do if tocca 'Numeri, notizie|"Pannello"'; then break; fi; adb shell input swipe 500 1800 500 600; sleep 3; done
+sleep 12; foto 9-pannello; controlla 'Pannello nella nostra finestra' 'it.aprilialive.app:id/chiudi'; controlla 'Pagina per entrare' 'Password dimenticata'
+if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 36 ]; then attesa='impronta permessa'; else attesa='impronta non disponibile'; fi
+if adb logcat -d -s ApriliaLive | grep "$attesa"; then echo "bene: $attesa"; else echo "::error::mi aspettavo: $attesa"; adb logcat -d -s ApriliaLive; adb shell dumpsys webviewupdate | head -5; esito=1; fi
+
 # Senza internet: l'app si apre lo stesso, con le ultime notizie scaricate
 adb shell svc wifi disable; adb shell svc data disable; sleep 3
 adb shell am force-stop it.aprilialive.app
 adb shell am start -W -n it.aprilialive.app/.Avvio
-sleep 12; foto 8-senza-rete; controlla 'Si apre senza internet' 'Farmaci'
+sleep 12; foto 10-senza-rete; controlla 'Si apre senza internet' 'Farmaci'
 
 adb logcat -d > schermate/registro.txt
 if grep -A8 'FATAL EXCEPTION' schermate/registro.txt | grep 'it.aprilialive.app'; then echo '::error::L'"'"'app si è chiusa da sola'; exit 1; fi

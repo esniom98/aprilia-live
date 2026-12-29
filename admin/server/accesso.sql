@@ -21,3 +21,20 @@ CREATE TABLE IF NOT EXISTS recuperi (
   impronta TEXT PRIMARY KEY,
   scade INTEGER NOT NULL
 ) WITHOUT ROWID;
+-- Impronte e volti attivati (passkey): la chiave pubblica di ogni dispositivo. Il dito o il viso non lasciano mai il telefono.
+-- firma: prova che la riga l'ha scritta il pannello; non vale più se cambia il segreto ADMIN_PASSWORD.
+CREATE TABLE IF NOT EXISTS chiavi (
+  id TEXT PRIMARY KEY,
+  pubblica TEXT NOT NULL,
+  tipo INTEGER NOT NULL,
+  conto INTEGER NOT NULL,
+  nome TEXT NOT NULL,
+  creata INTEGER NOT NULL,
+  usata INTEGER,
+  firma TEXT NOT NULL
+) WITHOUT ROWID;
+-- Le domande già usate da chi entra con l'impronta: ognuna vale una volta sola.
+CREATE TABLE IF NOT EXISTS sfide (
+  impronta TEXT PRIMARY KEY,
+  scade INTEGER NOT NULL
+) WITHOUT ROWID;
