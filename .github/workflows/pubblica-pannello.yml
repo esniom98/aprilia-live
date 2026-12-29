@@ -2,7 +2,7 @@ name: Pubblica il pannello
 
 # Mette il pannello admin su https://admin.aprilialive.it. Oltre ai due valori di Cloudflare (vedi pubblica-dominio.yml) servono,
 # in Settings > Secrets and variables > Actions: PANNELLO_PASSWORD (almeno 14 caratteri) e PANNELLO_GITHUB_TOKEN (chiave che può
-# scrivere solo in questo progetto). Finché mancano non pubblica niente e non dà errore. Per cambiare la password: si cambia il segreto e si rilancia.
+# scrivere solo in questo progetto). Facoltativi, per i numeri di Search Console: GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET. Finché mancano non pubblica niente e non dà errore. Per cambiare la password: si cambia il segreto e si rilancia.
 on:
   push:
     branches: [main]
@@ -56,15 +56,17 @@ jobs:
           if [ -z "$id" ]; then npx wrangler@4 d1 create "$ARCHIVIO" --location weur; id=$(elenco | numero); fi
           [ -n "$id" ] || { echo "::error::Archivio non creato"; exit 1; }
           sed -i "s/DA-CREARE/$id/" admin/wrangler.jsonc admin/wrangler-conta.jsonc
-          for f in conteggi accesso sicurezza; do npx wrangler@4 d1 execute "$ARCHIVIO" --remote --yes --config admin/wrangler.jsonc --file "admin/server/$f.sql"; done
+          for f in conteggi accesso sicurezza google; do npx wrangler@4 d1 execute "$ARCHIVIO" --remote --yes --config admin/wrangler.jsonc --file "admin/server/$f.sql"; done
       - name: Pubblica su Cloudflare
         if: steps.pronto.outputs.si
         env:
           PASSWORD: ${{ secrets.PANNELLO_PASSWORD }}
           CHIAVE: ${{ secrets.PANNELLO_GITHUB_TOKEN }}
+          GOOGLE_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_SEGRETO: ${{ secrets.GOOGLE_CLIENT_SECRET }}
         run: |
           segreti="$RUNNER_TEMP/segreti.json"; trap 'rm -f "$segreti"' EXIT
-          jq -n '{ADMIN_PASSWORD: env.PASSWORD, GITHUB_TOKEN: env.CHIAVE}' > "$segreti"
+          jq -n '{ADMIN_PASSWORD: env.PASSWORD, GITHUB_TOKEN: env.CHIAVE} + if env.GOOGLE_ID != "" and env.GOOGLE_SEGRETO != "" then {GOOGLE_CLIENT_ID: env.GOOGLE_ID, GOOGLE_CLIENT_SECRET: env.GOOGLE_SEGRETO} else {} end' > "$segreti"
           npx wrangler@4 deploy --config admin/wrangler.jsonc --secrets-file "$segreti"
       - name: Pubblica il conteggio anonimo (programma pubblico, senza i segreti del pannello)
         if: steps.pronto.outputs.si

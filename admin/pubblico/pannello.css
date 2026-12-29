@@ -106,7 +106,9 @@ i.bene { background: var(--p1); } i.ferme { background: var(--ferme); } i.sparit
 .legenda i, .stati i { width: 13px; height: 13px; border-radius: 4px; flex: none; }
 .stati { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 18px; margin-top: 16px; }
 .stati > div { display: flex; gap: 11px; } .stati i { margin-top: 4px; } .stati b, .stati small { display: block; }
-.linguette { display: none; }
+.linguette { display: none; gap: 8px; margin-bottom: 14px; }
+.linguette a { min-height: 40px; padding: 9px 16px; border-radius: 13px; background: var(--scheda); font-weight: 700; font-size: 14px; text-decoration: none; }
+.linguette a[aria-current] { background: var(--accento); color: var(--su-accento); }
 
 /* Tasti e campi */
 .tasto { display: inline-flex; gap: 8px; align-items: center; justify-content: center; min-height: 44px; padding: 9px 18px; border-radius: 13px; border: 1.5px solid var(--accento); background: var(--accento); color: var(--su-accento); font-weight: 800; white-space: nowrap; text-decoration: none; }
@@ -153,7 +155,17 @@ i.bene { background: var(--p1); } i.ferme { background: var(--ferme); } i.sparit
 .unisci button { background: none; border: 0; border-top: 1px solid var(--linea); padding: 10px 12px; text-align: left; font-weight: 600; }
 .unisci button:first-child { border-top: 0; }
 
-/* Google */
+/* Google e link */
+.linguette.sempre { display: flex; flex-wrap: wrap; }
+.novita { margin-left: 9px; padding: 1px 9px; border-radius: 9px; background: #1E7A45; color: #fff; font-size: 12.5px; }
+.tabella { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+.tabella th { padding: 0 0 8px 10px; color: var(--secondario); font-size: 13px; text-align: right; }
+.tabella td { padding: 10px 0 10px 10px; border-top: 1px solid var(--linea); font-weight: 600; text-align: right; }
+.tabella :is(th, td):first-child { padding-left: 0; text-align: left; overflow-wrap: anywhere; }
+.tabella td:last-child { font-weight: 800; } .tabella .su { color: var(--bene); }
+.a-capo { margin-top: 14px; }
+.passi { display: grid; gap: 10px; padding-left: 22px; }
+code { padding: 2px 7px; border-radius: 7px; background: var(--sfondo); font-size: 14px; overflow-wrap: anywhere; user-select: all; }
 .anteprima { padding: 20px; max-width: 620px; }
 .anteprima .sito { display: flex; gap: 12px; align-items: center; font-size: 14px; line-height: 1.3; }
 .anteprima .sito img { width: 34px; height: 34px; border-radius: 50%; }
@@ -201,9 +213,7 @@ details ol { padding-left: 22px; display: grid; gap: 10px; margin-top: 6px; }
   #avviso { bottom: calc(84px + env(safe-area-inset-bottom)); }
   #pagina { padding: calc(18px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom)); }
   .testa { margin-bottom: 14px; }
-  .linguette { display: flex; gap: 8px; margin-bottom: 14px; }
-  .linguette a { min-height: 40px; padding: 9px 16px; border-radius: 13px; background: var(--scheda); font-weight: 700; font-size: 14px; text-decoration: none; }
-  .linguette a[aria-current] { background: var(--accento); color: var(--su-accento); }
+  .linguette { display: flex; }
   .adesso { margin-bottom: 12px; }
   .griglia .adesso { margin: 0; }
   .primo, .stati { grid-template-columns: 1fr; }

@@ -3,12 +3,14 @@
 // Le chat leggono la pagina per l'anteprima ma non eseguono lo script; chi tocca il link arriva dritto sul sito del giornale.
 // Il rinvio è con lo script e non con una risposta 301 o un meta refresh: quelli alcune chat li seguono e mostrerebbero l'anteprima del giornale.
 // Nell'app Android l'articolo si apre in una finestra sopra: sotto, al posto di questa pagina, si mettono le Notizie.
+// Prima di aprire l'articolo si conta che il link è stato aperto e da quale sito, come fa app/js/conta.js: niente se le statistiche sono spente.
 // Uso, dopo genera.mjs: node sito/condivise.mjs. Le immagini già fatte stanno in .cache/condivise e non si rifanno.
 import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readFile, readdir, rm, writeFile, appendFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { urlSicuro, titoloLeggibile } from '../app/js/logica.js';
+import { INDIRIZZO_CONTEGGIO } from '../app/js/config.js';
 import { sicuro } from './pagine.mjs';
 
 const DOMINIO = 'https://aprilialive.it';
@@ -47,7 +49,14 @@ ${Object.entries(meta).map(([k, v]) => `<meta property="${k}" content="${sicuro(
 <body>
 <p>${sicuro(x.titolo)}</p>
 <p><a href="${sicuro(x.link)}">Leggi l'articolo su ${sicuro(x.fonte)}</a></p>
-<script>
+<script>${INDIRIZZO_CONTEGGIO && `
+try {
+  if (JSON.parse(localStorage.getItem('al_impostazioni'))?.conteggio !== false && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+    let da = '';
+    try { const u = new URL(document.referrer); da = (u.protocol === 'android-app:' ? 'app:' : '') + u.hostname; } catch {}
+    navigator.sendBeacon('${INDIRIZZO_CONTEGGIO}', JSON.stringify({ condivisa: '${x.id}', da }));
+  }
+} catch {}`}
 location.replace(document.querySelector('a').href);
 if (/ApriliaLive\\//.test(navigator.userAgent)) setTimeout(() => location.replace('/notizie'), 800);
 </script>

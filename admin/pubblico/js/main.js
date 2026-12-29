@@ -12,7 +12,7 @@ import { installazioni, utilizzo, adesso } from './persone.js';
 import { altro, APRI_SITO } from './altro.js';
 import { ricerca } from './ricerca.js';
 
-const PAGINE = { oggi: ['Oggi', 'casa', oggi], notizie: ['Notizie', 'notizie', notizie], fonti: ['Fonti', 'fonti', fonti], carburanti: ['Carburanti', 'pompa', carburanti], installazioni: ['Installazioni', 'telefono', installazioni], utilizzo: ['Utilizzo', 'grafico', utilizzo], google: ['Google', 'cerca', google], sicurezza: ['Sicurezza', 'scudo', sicurezza], altro: ['Altro', 'altro', altro] };
+const PAGINE = { oggi: ['Oggi', 'casa', oggi], notizie: ['Notizie', 'notizie', notizie], fonti: ['Fonti', 'fonti', fonti], carburanti: ['Carburanti', 'pompa', carburanti], installazioni: ['Installazioni', 'telefono', installazioni], utilizzo: ['Utilizzo', 'grafico', utilizzo], google: ['Google e link', 'cerca', google], sicurezza: ['Sicurezza', 'scudo', sicurezza], altro: ['Altro', 'altro', altro] };
 const GRUPPI = [[null, ['oggi']], ['Contenuti', ['notizie', 'fonti', 'carburanti']], ['Persone', ['installazioni', 'utilizzo']], ['Sito', ['google', 'sicurezza']]];
 // La barra del telefono: [pagina, nome, segno, pagine che la tengono accesa]
 const BARRA = [['oggi', 'Oggi', 'casa', ['oggi']], ['notizie', 'Notizie', 'notizie', ['notizie']], ['installazioni', 'Numeri', 'grafico', ['installazioni', 'utilizzo']], ['altro', 'Altro', 'altro', ['altro', 'fonti', 'carburanti', 'google', 'sicurezza']]];

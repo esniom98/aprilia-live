@@ -3,6 +3,8 @@ export const TIPI = { apk: 'app', iphone: 'app', android: 'app', computer: 'app'
 export const SCHEDE = ['menu', 'home', 'farmacie', 'rifiuti', 'bus', 'oggi', 'necrologi', 'numeri', 'carburanti', 'elezioni', 'cerca', 'salvate'];
 const MASSIMO_PER_VOLTA = 50, MASSIMO_ARTICOLI = 10;
 const GIORNI = { inUso: 30, ferme: 90 }; // usata negli ultimi 30 giorni; ferma fino a 90; oltre, forse disinstallata
+const GIORNI_LINK = 90; // da dove arrivano le visite e i link condivisi
+const DIVERSI_AL_GIORNO = 300; // nomi di siti e notizie condivise nuovi in un giorno: oltre è qualcuno che scherza
 const GIORNO = /^20\d\d-\d\d-\d\d$/, ARTICOLO = /^[0-9a-f]{12}$/;
 
 const oggi = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
@@ -11,8 +13,25 @@ export const lunedi = (giorno) => sposta(giorno, -((new Date(`${giorno}T12:00:00
 const fascia = (ms) => { const o = Number(new Date(ms).toLocaleString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', hour12: false })); return o < 6 ? 'notte' : o < 13 ? 'mattina' : o < 19 ? 'pomeriggio' : 'sera'; };
 const quanti = (n) => (Number.isInteger(n) && n > 0 ? Math.min(n, MASSIMO_PER_VOLTA) : 0);
 
+// I siti e le app più comuni, con il loro nome; per gli altri si tiene il nome del sito
+const PROVENIENZE = [['Gmail', /^mail\.google\.com$|^app:com\.google\.android\.gm$/], ['Google', /(^|\.)google\.(com|[a-z]{2}|com?\.[a-z]{2})$|^app:com\.google\.android\.googlequicksearchbox$/],
+  ['Bing', /(^|\.)bing\.com$/], ['DuckDuckGo', /(^|\.)duckduckgo\.com$|^app:com\.duckduckgo\./], ['Yahoo', /(^|\.)yahoo\.com$/], ['Ecosia', /(^|\.)ecosia\.org$/],
+  ['Messenger', /(^|\.)messenger\.com$|^app:com\.facebook\.orca$/], ['Facebook', /(^|\.)(facebook\.com|fb\.com|fb\.me)$|^app:com\.facebook\.(katana|lite)$/], ['Instagram', /(^|\.)instagram\.com$|^app:com\.instagram\./],
+  ['WhatsApp', /(^|\.)(whatsapp\.com|wa\.me)$|^app:com\.whatsapp/], ['Telegram', /(^|\.)(t\.me|telegram\.(org|me))$|^app:org\.telegram\./], ['X', /(^|\.)(t\.co|x\.com|twitter\.com)$|^app:com\.twitter\./],
+  ['LinkedIn', /(^|\.)(linkedin\.com|lnkd\.in)$|^app:com\.linkedin\./], ['TikTok', /(^|\.)tiktok\.com$/], ['Threads', /(^|\.)threads\.(net|com)$/], ['YouTube', /(^|\.)(youtube\.com|youtu\.be)$/], ['Reddit', /(^|\.)reddit\.com$/]];
+const SITO = /^(?=.{4,60}$)([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z]$/;
+/** Il nome del sito da cui arriva una visita, mai la pagina precisa. 'sconosciuto' se l'app o il sito non lo dice. */
+export function provenienza(da) {
+  const x = typeof da === 'string' ? da.toLowerCase() : '', nostro = /(^|\.)aprilialive\.it$|^esniom98\.github\.io$/.test(x), noto = PROVENIENZE.find(([, re]) => re.test(x));
+  return noto ? noto[0] : SITO.test(x) && !nostro ? x.replace(/^www\./, '') : 'sconosciuto';
+}
+
 /** Da un segnale dell'app alle righe da sommare. Quello che non si riconosce si ignora. Mai testo scritto dalle persone. */
 export function righeDa(segnale, adesso, testate = []) {
+  if (ARTICOLO.test(segnale?.condivisa ?? '')) { // aperto il link di una notizia mandata con il tasto Condividi
+    const da = provenienza(segnale.da);
+    return [[oggi(adesso), 'condivisa', segnale.condivisa, 'sito', 1], [oggi(adesso), 'arrivo', da === 'sconosciuto' ? 'condivisa' : da, 'sito', 1]];
+  }
   const dove = Object.hasOwn(TIPI, segnale?.tipo ?? '') ? TIPI[segnale.tipo] : null;
   if (!dove) return [];
   const giorno = oggi(adesso), righe = [];
@@ -25,6 +44,7 @@ export function righeDa(segnale, adesso, testate = []) {
     if (segnale.nuova === true) metti(giorno, 'nuove', segnale.tipo, 1);
     righe.push(...spostaUltima(segnale, giorno, dove));
   }
+  if (dove === 'sito' && segnale.da !== undefined) metti(giorno, 'arrivo', provenienza(segnale.da), 1);
   metti(giorno, 'aperture', 'tutte', quanti(segnale.aperture));
   metti(giorno, 'fascia', fascia(adesso), quanti(segnale.aperture));
   for (const s of SCHEDE) metti(giorno, 'scheda', s, quanti(segnale.schede?.[s]));
@@ -50,11 +70,25 @@ export async function somma(db, righe) {
   if (righe.length) await db.batch(righe.map((r) => (r[4] < 0 ? togli.bind(...r.slice(0, 4)) : riga.bind(...r))));
 }
 
+/** Chi manda nomi inventati non deve riempire l'archivio: oltre un certo numero al giorno, i nomi mai visti non si tengono. */
+export async function senzaScherzi(db, righe) {
+  const buone = [];
+  for (const r of righe) {
+    const [giorno, voce, chiave] = r;
+    if (['arrivo', 'condivisa'].includes(voce)) {
+      const { quanti, gia } = await db.prepare('SELECT COUNT(*) AS quanti, COALESCE(SUM(chiave = ?), 0) AS gia FROM totali WHERE giorno = ? AND voce = ?').bind(chiave, giorno, voce).first();
+      if (!gia && quanti >= DIVERSI_AL_GIORNO) continue;
+    }
+    buone.push(r);
+  }
+  return buone;
+}
+
 /** I totali per il pannello: { oggi, dal, righe, nuoveDaSempre }. */
 export async function leggiTotali(db, adesso) {
   const giorno = oggi(adesso);
   const dal = await db.prepare('SELECT MIN(giorno) AS g FROM totali WHERE voce = ?').bind('persone').first();
-  const righe = await db.prepare("SELECT giorno, voce, chiave, dove, numero FROM totali WHERE giorno >= ? AND voce NOT IN ('ultima', 'in_uso') ORDER BY giorno").bind(sposta(giorno, -62)).all();
+  const righe = await db.prepare("SELECT giorno, voce, chiave, dove, numero FROM totali WHERE voce NOT IN ('ultima', 'in_uso') AND (giorno >= ? OR (voce IN ('arrivo', 'condivisa') AND giorno >= ?)) ORDER BY giorno").bind(sposta(giorno, -62), sposta(giorno, -GIORNI_LINK)).all();
   const inUso = await db.prepare("SELECT giorno, SUM(numero) AS numero FROM totali WHERE voce = 'in_uso' AND giorno >= ? GROUP BY giorno ORDER BY giorno").bind(sposta(giorno, -365)).all();
   const nuove = await db.prepare('SELECT chiave, SUM(numero) AS numero FROM totali WHERE voce = ? GROUP BY chiave').bind('nuove').all();
   return { oggi: giorno, dal: dal?.g ?? null, righe: righe.results, nuoveDaSempre: nuove.results, dispositivi: await contaDispositivi(db, giorno), inUso: inUso.results };
@@ -94,6 +128,7 @@ export async function chiudiGiornata(db, adesso) {
   await db.batch([
     ...Object.entries(tipi).map(([tipo, n]) => segna.bind(giorno, tipo, n)),
     db.prepare('DELETE FROM adesso WHERE minuto < ?').bind(minutoDi(adesso) - 1440),
-    db.prepare("DELETE FROM totali WHERE voce = 'articolo' AND giorno < ?").bind(sposta(giorno, -60))
+    db.prepare("DELETE FROM totali WHERE voce = 'articolo' AND giorno < ?").bind(sposta(giorno, -60)),
+    db.prepare("DELETE FROM totali WHERE voce IN ('arrivo', 'condivisa') AND giorno < ?").bind(sposta(giorno, -GIORNI_LINK))
   ]);
 }

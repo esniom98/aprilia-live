@@ -1,6 +1,6 @@
 // Conteggio anonimo: quante persone usano l'app e quali schede. Parte solo se INDIRIZZO_CONTEGGIO (config.js) è scritto.
 // Il telefono sa da solo se oggi, in questa settimana o in questo mese è già stato contato: non si manda nessun codice
-// della persona o del dispositivo. Dice anche il giorno dell'apertura precedente, e finché è sullo schermo un segnale al minuto. Chi ha chiesto al browser di non essere seguito, o spegne le statistiche, non viene contato.
+// della persona o del dispositivo. Dice anche il giorno dell'apertura precedente, da quale sito si arriva (solo il nome) e, finché è sullo schermo, un segnale al minuto. Chi ha chiesto al browser di non essere seguito, o spegne le statistiche, non viene contato.
 // Mai testo scritto dalle persone (ricerche): potrebbe contenere nomi.
 import { INDIRIZZO_CONTEGGIO, VERSIONE_APP } from './config.js';
 import { installata, eIos, eAndroid, numeroApk } from './installa.js';
@@ -22,6 +22,16 @@ export const nomeTestata = (link, storie) => {
 };
 
 export const storiaDi = (link, storie) => storie.find((s) => s.link === link || s.altreFonti?.some((f) => f.link === link))?.id ?? null;
+
+/** Da quale sito si arriva: solo il nome, mai la pagina. null se ci si muove dentro il nostro sito. */
+export function arrivaDa(precedente, qui) {
+  if (!precedente) return 'sconosciuto';
+  try {
+    const u = new URL(precedente), app = u.protocol === 'android-app:';
+    if (!app && (u.hostname === qui || /(^|\.)aprilialive\.it$|^esniom98\.github\.io$/.test(u.hostname))) return null;
+    return `${app ? 'app:' : ''}${u.hostname}` || 'sconosciuto';
+  } catch { return 'sconosciuto'; }
+}
 
 const vuoto = () => ({ aperture: 0, schede: {}, giornali: {}, articoli: {} });
 let attivo = false, conto = vuoto(), nascostaDa = 0;
@@ -52,6 +62,8 @@ export function seguiScelta(vuole, vista) {
     try { localStorage.removeItem(CHIAVE); localStorage.removeItem(CHIAVE_PRIMA); } catch { /* memoria bloccata */ }
   } else if (contaPossibile() && !attivo) {
     attivo = true; conto.aperture = 1;
+    // solo sul sito, e solo quando la pagina si apre da un link: non se si ricarica o si torna indietro
+    if (tipo().startsWith('sito') && performance.getEntriesByType('navigation')[0]?.type === 'navigate') { const da = arrivaDa(document.referrer, location.hostname); if (da) conto.da = da; }
     contaScheda(vista);
   }
 }

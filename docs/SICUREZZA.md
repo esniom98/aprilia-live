@@ -42,6 +42,7 @@ Passi, nel repository pubblico: Settings > Rules > Rulesets > New ruleset > New 
 | Token di Cloudflare (`CLOUDFLARE_API_TOKEN`) | la dice Cloudflare | si fermano pubblicazione e copie |
 | Dominio `aprilialive.it` | registro dei domini .it | si spengono sito, pannello ed email |
 
+- **Senza scadenza:** `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`, per leggere Search Console (`docs/PANNELLO-E-DESKTOP.md` 3.4). Se il permesso cade, il pannello lo dice nella pagina Google e link. Si toglie da lì con "Scollega" o dall'[account Google](https://myaccount.google.com/connections).
 - Le date vanno nell'archivio del pannello (tabella `sicurezza`), mai le chiavi. Se una lettura fallisce resta la data di prima.
 - **Dove si vedono:** pannello, pagina Sicurezza, con i passi per rinnovare. Da 30 giorni prima anche in "Da fare", nella pagina Oggi.
 - **Avviso fuori dal pannello:** a 30, 14, 7, 3, 1 e 0 giorni, e ogni giorno se una chiave non funziona più, `proteggi.yml` diventa rosso. GitHub di solito manda un'email per le operazioni fallite, se le notifiche sono accese.

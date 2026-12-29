@@ -70,6 +70,14 @@ test('lettura: rispetta robots.txt, salta Google Notizie e riprova al massimo 3 
   assert.equal(richieste.filter((u) => u === 'https://vietato.it/x').length, 0);
 });
 
+test('chi parla di noi: l\'indirizzo del sito nella pagina o nel feed, anche solo come collegamento', async () => {
+  const pagina = `<article><p>${'Una frase abbastanza lunga del giornale locale. '.repeat(6)}</p><p>Scopri <a href="https://aprilialive.it/">qui</a></p></article>`, a = { id: 'a', link: 'https://buono.it/x', data: '2026-12-28T10:00:00Z' }, b = { ...a, id: 'b', link: 'https://altro.it/x' };
+  await leggiTesti([a, b], new Map(), { adesso: Date.parse('2026-12-28T12:00:00Z'), fetchFn: async (u) => new Response(u.endsWith('robots.txt') ? '' : u.includes('buono') ? pagina : pagina.replace('aprilialive.it', 'nonaprilialive.it')) });
+  assert.deepEqual([a.citaNoi, b.citaNoi], [true, undefined]);
+  const [n, m] = leggiFeed(`<rss><channel>${['aprilialive.it', 'altro.it'].map((s) => `<item><title>T ${s}</title><link>https://x.it/${s}</link><content:encoded><![CDATA[<p><a href="https://${s}/">qui</a></p>]]></content:encoded></item>`).join('')}</channel></rss>`);
+  assert.deepEqual([n.citaNoi, m.citaNoi], [true, undefined]);
+});
+
 test('lettura: il testo intero del feed (content:encoded) si tiene da parte', () => {
   const corpo = 'Il sindaco ha firmato il decreto di nomina del nuovo liquidatore della società partecipata. '.repeat(5);
   const xml = `<rss><channel><item><title>Nomina</title><link>https://x.it/a</link><description>breve</description><content:encoded><![CDATA[<p>${corpo}</p>]]></content:encoded></item></channel></rss>`;

@@ -16,11 +16,19 @@ export async function chiedi(via, altro) {
 /** Chi ha l'app aperta adesso; se non si legge, null. */
 export async function caricaAdesso() { dati.adesso = await chiedi('/api/adesso').catch(() => null); }
 
+/** I numeri di Search Console; se non si leggono restano quelli di prima. */
+export async function caricaGoogle() { dati.google = await chiedi('/api/google').catch(() => dati.google ?? null); }
+/** 'collega', 'aggiorna' o 'scollega'. */
+export async function cambiaGoogle(azione) {
+  const r = await chiedi('/api/google', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ azione }) });
+  if (r.vai) location.href = r.vai; else dati.google = r;
+}
+
 /** I dispositivi che entrano con l'impronta; se non si leggono, null. */
 export async function caricaImpronte() { dati.impronte = await chiedi('/api/impronte').catch(() => null); }
 
 export async function carica(nomi = FILE) {
-  const esiti = await Promise.allSettled([...nomi.map((n) => chiedi(`/api/file/${n}`)), chiedi('/api/conteggi'), chiedi('/api/sicurezza'), caricaAdesso(), caricaImpronte()]);
+  const esiti = await Promise.allSettled([...nomi.map((n) => chiedi(`/api/file/${n}`)), caricaGoogle(), chiedi('/api/conteggi'), chiedi('/api/sicurezza'), caricaAdesso(), caricaImpronte()]);
   nomi.forEach((n, i) => { if (esiti[i].status === 'fulfilled') dati[n] = esiti[i].value; });
   dati.conteggi = esiti.at(-4).value ?? dati.conteggi ?? null;
   dati.sicurezza = esiti.at(-3).value ?? dati.sicurezza ?? null;

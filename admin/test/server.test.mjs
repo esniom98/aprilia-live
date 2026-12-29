@@ -6,7 +6,7 @@ import { rispondi } from '../server/pannello.mjs';
 import { ORIGINE_APP, dispositivo } from '../server/impronta.mjs';
 import { chiEntra } from '../server/accesso.mjs';
 import { conta } from '../server/conta.mjs';
-import { righeDa, somma, leggiTotali, leggiAdesso, chiudiGiornata, lunedi } from '../server/totali.mjs';
+import { righeDa, somma, leggiTotali, leggiAdesso, chiudiGiornata, lunedi, provenienza, senzaScherzi } from '../server/totali.mjs';
 import { githubFinto, databaseFinto } from './finti.mjs';
 
 const ADESSO = Date.parse('2026-12-24T15:00:00Z');
@@ -319,4 +319,81 @@ test('distributori: si nascondono e si correggono, i campi vuoti tornano al Mini
   assert.equal(gh.salvataggi[0].via, 'dati/config/carburanti.json');
   assert.equal((await salva(gh, base)).dati.distributori['46297'], undefined);
   for (const male of [{ id: 'x' }, { nascosto: 'si' }, { posizione: '45.4, 9.1' }, { posizione: 'ciao' }]) assert.equal((await salva(gh, { ...base, ...male })).codice, 400);
+});
+
+// ---------- Google e link ----------
+const CODICI = { GOOGLE_CLIENT_ID: 'mio-id', GOOGLE_CLIENT_SECRET: 'mio-segreto' };
+/** Google finto: segna le richieste e risponde come quello vero. */
+function googleFinto({ siti = ['sc-domain:aprilialive.it'], chiave = {}, stato = 200 } = {}) {
+  const richieste = [];
+  return { richieste, async fetchFn(u, o = {}) {
+    richieste.push([u, o]);
+    if (u.endsWith('/token')) return Response.json(chiave.error ? chiave : { access_token: 'breve', refresh_token: 'lunga', scope: 'https://www.googleapis.com/auth/webmasters.readonly', ...chiave }, { status: chiave.error ? 400 : 200 });
+    if (u.endsWith('/revoke')) return new Response('');
+    if (u.endsWith('sitemap.xml')) return new Response('<loc>https://aprilialive.it/</loc><loc>https://aprilialive.it/farmacie</loc><loc>https://aprilialive.it/bus</loc><loc>https://altro.it/</loc>');
+    if (stato !== 200) return new Response('{}', { status: stato });
+    if (u.endsWith('/sites')) return Response.json({ siteEntry: siti.map((siteUrl) => ({ siteUrl, permissionLevel: 'siteOwner' })) });
+    const corpo = JSON.parse(o.body);
+    if (corpo.inspectionUrl) return corpo.inspectionUrl.endsWith('bus') ? new Response('', { status: 500 }) : Response.json({ inspectionResult: { indexStatusResult: { verdict: corpo.inspectionUrl.endsWith('farmacie') ? 'NEUTRAL' : 'PASS' } } });
+    if (corpo.dimensions[0] === 'date') return Response.json({ rows: [{ keys: ['2026-12-22'], clicks: 3, impressions: 30, position: 5 }, { keys: ['2026-12-21'], clicks: 1, impressions: 10, position: 9 }] });
+    return Response.json({ rows: [{ keys: [corpo.dimensions[0] === 'page' ? 'https://aprilialive.it/farmacie' : 'farmacia aprilia'], clicks: 2, impressions: 20, position: 4 }] });
+  } };
+}
+const conGoogle = (altro) => ({ ...env, ...CODICI, CONTEGGI: databaseFinto(), ...altro });
+const manda = async (e, g, azione, { origin = CASA } = {}) => { const r = await rispondi(new Request(`${CASA}/api/google`, { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify({ azione }) }), e, { fetchFn: g.fetchFn, adesso: ADESSO, entra: async () => 'x' }); return { codice: r.status, ...(await r.json()) }; };
+const torna = (e, g, via, { adesso = ADESSO, entra = async () => 'x' } = {}) => rispondi(new Request(`${CASA}/google/ritorno?${new URLSearchParams(via)}`), e, { fetchFn: g.fetchFn, adesso, entra });
+const guarda = async (e) => (await rispondi(new Request(`${CASA}/api/google`), e, { entra: async () => 'x' })).json();
+const collegato = async (g, e = conGoogle()) => { const state = new URL((await manda(e, g, 'collega')).vai).searchParams.get('state'); await torna(e, g, { state, code: 'abc' }); return e; };
+
+test('google: ci si collega in sola lettura, solo se l\'ha chiesto il pannello e una volta sola', async () => {
+  const e = conGoogle(), g = googleFinto(), vai = new URL((await manda(e, g, 'collega')).vai), state = vai.searchParams.get('state');
+  assert.deepEqual([vai.origin, vai.searchParams.get('scope'), vai.searchParams.get('redirect_uri'), vai.searchParams.get('access_type')], ['https://accounts.google.com', 'https://www.googleapis.com/auth/webmasters.readonly', `${CASA}/google/ritorno`, 'offline']);
+  assert.ok(!vai.href.includes('mio-segreto'));
+  await torna(e, g, { state: 'f'.repeat(64), code: 'abc' }); await torna(e, g, { state, code: 'abc' }, { adesso: ADESSO + 11 * 60e3 });
+  assert.equal((await torna(e, g, { state, code: 'abc' }, { entra: async () => null })).headers.get('location'), '/entra', 'chi non è entrato');
+  assert.equal(g.richieste.length, 0);
+  const r = await torna(e, g, { state, code: 'abc' });
+  assert.deepEqual([r.status, r.headers.get('location'), (await guarda(e)).collegato], [303, '/#google/ricerche', true]);
+  await torna(e, g, { state, code: 'abc' });
+  assert.equal(g.richieste.length, 1, 'il codice vale una volta');
+  assert.ok(!JSON.stringify(await guarda(e)).includes('lunga'), 'la chiave non esce mai');
+  assert.equal((await manda(e, g, 'scollega', { origin: 'https://altro.it' })).codice, 403);
+  assert.equal((await manda(e, g, 'boh')).codice, 400);
+  await manda(e, g, 'scollega');
+  assert.match(g.richieste.at(-1)[0], /revoke$/); assert.equal((await guarda(e)).collegato, false);
+});
+test('google: senza codici, senza permesso o con l\'account sbagliato lo dice', async () => {
+  const spento = conGoogle({ GOOGLE_CLIENT_SECRET: undefined });
+  assert.equal((await guarda(spento)).pronto, false); assert.equal((await manda(spento, googleFinto(), 'collega')).codice, 400);
+  const no = conGoogle(), g = googleFinto(), state = new URL((await manda(no, g, 'collega')).vai).searchParams.get('state');
+  await torna(no, g, { state, error: 'access_denied' }); assert.match((await guarda(no)).errore, /permesso/);
+  assert.match((await guarda(await collegato(googleFinto({ chiave: { scope: 'altro' } })))).errore, /spunta/);
+  const altro = googleFinto({ siti: ['sc-domain:altro.it'] }), e = await collegato(altro), dopo = await manda(e, altro, 'aggiorna');
+  assert.match(dopo.errore, /non c'è aprilialive/); assert.equal(dopo.collegato, false);
+});
+test('google: i numeri si leggono, e se qualcosa non va restano quelli di prima', async () => {
+  const g = googleFinto(), e = await collegato(g), { dati, errore } = await manda(e, g, 'aggiorna');
+  assert.equal(errore, null);
+  assert.deepEqual([dati.fine, dati.giorni, dati.indice], ['2026-12-22', [['2026-12-21', 1, 10, 9], ['2026-12-22', 3, 30, 5]], [['/', true], ['/farmacie', false], ['/bus', null]]]);
+  assert.deepEqual(dati.periodi[28], { ricerche: [['farmacia aprilia', 2, 20, 4]], pagine: [['https://aprilialive.it/farmacie', 2, 20, 4]] });
+  assert.ok(g.richieste.length < 45, 'Cloudflare ne permette 50');
+  const giu = await manda(e, googleFinto({ stato: 500 }), 'aggiorna'); assert.deepEqual([giu.collegato, giu.dati.fine, /riprovo/.test(giu.errore)], [true, '2026-12-22', true]);
+  assert.match((await manda(e, googleFinto({ stato: 403 }), 'aggiorna')).errore, /API/);
+  const via = await manda(e, googleFinto({ chiave: { error: 'invalid_grant' } }), 'aggiorna'); assert.deepEqual([via.collegato, !!via.dati, /Collega di nuovo/.test(via.errore)], [false, true, true]);
+});
+test('arrivi: solo il nome del sito, mai la pagina; le notizie condivise si contano', async () => {
+  for (const [da, nome] of [['l.facebook.com', 'Facebook'], ['app:com.facebook.katana', 'Facebook'], ['www.google.it', 'Google'], ['google.co.uk', 'Google'], ['mail.google.com', 'Gmail'], ['www.studio93.it', 'studio93.it'], ['t.co', 'X'], ['finto-facebook.com.truffa.it', 'finto-facebook.com.truffa.it'], ['app:com.boh', 'sconosciuto'], ['https://x.it/a?nome=mario', 'sconosciuto'], ['aprilialive.it', 'sconosciuto'], ['192.168.1.1', 'sconosciuto'], [{}, 'sconosciuto']]) assert.equal(provenienza(da), nome, String(da));
+  const chiavi = (s) => righeDa(s, ADESSO).filter((r) => ['arrivo', 'condivisa'].includes(r[1])).map((r) => r.slice(1, 3));
+  assert.deepEqual(chiavi({ tipo: 'sito-telefono', aperture: 1, da: 'blog.it' }), [['arrivo', 'blog.it']]);
+  assert.deepEqual(chiavi({ tipo: 'apk', aperture: 1, da: 'blog.it' }), []); assert.deepEqual(chiavi({ tipo: 'sito-telefono', aperture: 1 }), []);
+  assert.deepEqual(chiavi({ condivisa: A, da: '' }), [['condivisa', A], ['arrivo', 'condivisa']]); assert.deepEqual(chiavi({ condivisa: '<b>', da: '' }), []);
+});
+test('arrivi: chi inventa nomi non riempie l\'archivio, e dopo 90 giorni si cancellano', async () => {
+  const db = databaseFinto(), manda = async (da) => somma(db, await senzaScherzi(db, righeDa({ tipo: 'sito-telefono', da }, ADESSO)));
+  await manda('blog.it'); for (let i = 0; i < 310; i++) await manda(`sito${i}.it`); await manda('blog.it');
+  const righe = (await leggiTotali(db, ADESSO)).righe.filter((r) => r.voce === 'arrivo');
+  assert.deepEqual([righe.length, righe.find((r) => r.chiave === 'blog.it').numero], [300, 2]);
+  assert.equal((await leggiTotali(db, ADESSO + 80 * 864e5)).righe.length, 300);
+  await chiudiGiornata(db, ADESSO + 91 * 864e5);
+  assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM totali WHERE voce = 'arrivo'").first()).n, 0);
 });

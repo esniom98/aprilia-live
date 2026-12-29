@@ -6,12 +6,12 @@ import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { rispondi } from './server/pannello.mjs';
 import { prepara } from './prepara.mjs';
-import { githubFinto, databaseFinto, numeriDiEsempio, scadenzeDiEsempio } from './test/finti.mjs';
+import { githubFinto, databaseFinto, numeriDiEsempio, scadenzeDiEsempio, googleDiEsempio } from './test/finti.mjs';
 
 const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
 const cartella = await prepara(), github = githubFinto(), CONTEGGI = databaseFinto();
-if (process.argv.includes('--esempio')) { await numeriDiEsempio(CONTEGGI, Date.now()); await scadenzeDiEsempio(CONTEGGI, Date.now()); }
-const env = { CONTEGGI, ADMIN_EMAIL: 'prova@esempio.it', ADMIN_PASSWORD: 'password-di-prova', GITHUB_REPO: 'prova/prova', GITHUB_TOKEN: 'finto', POSTA: { send: async (m) => console.log(`Email di prova: ${m.subject}\n${m.text}`) }, PAGINE: { async fetch(r) {
+if (process.argv.includes('--esempio')) { await numeriDiEsempio(CONTEGGI, Date.now()); await scadenzeDiEsempio(CONTEGGI, Date.now()); await googleDiEsempio(CONTEGGI, Date.now()); }
+const env = { CONTEGGI, ADMIN_EMAIL: 'prova@esempio.it', ADMIN_PASSWORD: 'password-di-prova', GITHUB_REPO: 'prova/prova', GITHUB_TOKEN: 'finto', ...(process.argv.includes('--esempio') && { GOOGLE_CLIENT_ID: 'finto', GOOGLE_CLIENT_SECRET: 'finto' }), POSTA: { send: async (m) => console.log(`Email di prova: ${m.subject}\n${m.text}`) }, PAGINE: { async fetch(r) {
   const via = new URL(r.url).pathname, file = via === '/' ? '/index.html' : extname(via) ? via : `${via}.html`;
   try { return new Response(await readFile(join(cartella, file)), { headers: { 'content-type': TIPI[extname(file)] ?? 'application/octet-stream' } }); } catch { return new Response('Non trovato', { status: 404 }); }
 } } };
