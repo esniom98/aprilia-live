@@ -68,6 +68,8 @@ test('domenica e feste: nessuna farmacia è "aperta", solo quella di turno', () 
     assert.ok(eFestivo({ y: +data.slice(0, 4), m: +data.slice(5, 7), d: +data.slice(8) }), data);
     assert.equal(statoFarmacia(per('asole'), alle(data, '11:00', data.startsWith('2026-12') ? '+01:00' : '+02:00')).tipo, 'festivo', data);
   }
+  assert.ok(eFestivo({ y: 2027, m: 9, d: 29 }), 'San Michele, patrono di Aprilia');
+  assert.equal(statoFarmacia(per('asole'), alle('2026-09-29', '10:00', '+02:00')).tipo, 'festivo');
   assert.ok(!eFestivo({ y: 2026, m: 12, d: 16 }));
   assert.ok(!eFestivo({ y: 2026, m: 4, d: 7 }));
 });
