@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "5b646731ca68",
+   "titolo": "Arrestato per due rapine a mano armata nelle farmacie compiute nel 2024",
+   "sottotitolo": "Le indagini Un'indagine durata mesi ha portato all'identificazione di uno dei presunti responsabili delle due rapine a mano armata messe a segno ad Aprilia nel 2024. I…",
+   "link": "https://www.ilmessaggero.it/latina/aprilia_rapine_farmacie_2024_ordinanza_41enne-9975869.html",
+   "immagine": "https://statics.cedscdn.it/photos/MED/2026/12/29/9975869_29133134_carabinieri_aprilia.jpg",
+   "data": "2026-12-29T12:42:12.881Z",
+   "sezioniSito": [
+    "latina"
+   ],
+   "fonte": "Il Messaggero",
+   "fonteId": "ilmessaggero",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"arrest\" nel titolo, \"indagin\" nel sottotitolo (7 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "81f3d50a8221",
    "titolo": "Maxi-incendio all’ex Freddindustria. catastrofe annunciata",
    "sottotitolo": "«Le Commissarie chiariscano come si sono attivate da luglio ad oggi»: la nota di Europa Verde Aprilia",
