@@ -1,5 +1,5 @@
 // Apre il pannello sul computer, con i dati del progetto e senza toccarli: node prova.mjs [porta] [--esempio] [--accesso]
-// Con --accesso si entra davvero, con prova@esempio.it e la password password-di-prova.
+// Con --accesso si entra davvero, con prova@esempio.it e la password password-di-prova. Le email non partono: si leggono qui nel terminale.
 // Con --esempio i conteggi sono inventati, per vedere come sono fatte Installazioni e Utilizzo.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -11,7 +11,7 @@ import { githubFinto, databaseFinto, numeriDiEsempio, scadenzeDiEsempio } from '
 const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
 const cartella = await prepara(), github = githubFinto(), CONTEGGI = databaseFinto();
 if (process.argv.includes('--esempio')) { await numeriDiEsempio(CONTEGGI, Date.now()); await scadenzeDiEsempio(CONTEGGI, Date.now()); }
-const env = { CONTEGGI, ADMIN_EMAIL: 'prova@esempio.it', ADMIN_PASSWORD: 'password-di-prova', GITHUB_REPO: 'prova/prova', GITHUB_TOKEN: 'finto', PAGINE: { async fetch(r) {
+const env = { CONTEGGI, ADMIN_EMAIL: 'prova@esempio.it', ADMIN_PASSWORD: 'password-di-prova', GITHUB_REPO: 'prova/prova', GITHUB_TOKEN: 'finto', POSTA: { send: async (m) => console.log(`Email di prova: ${m.subject}\n${m.text}`) }, PAGINE: { async fetch(r) {
   const via = new URL(r.url).pathname, file = via === '/' ? '/index.html' : extname(via) ? via : `${via}.html`;
   try { return new Response(await readFile(join(cartella, file)), { headers: { 'content-type': TIPI[extname(file)] ?? 'application/octet-stream' } }); } catch { return new Response('Non trovato', { status: 404 }); }
 } } };

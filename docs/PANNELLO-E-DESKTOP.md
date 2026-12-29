@@ -78,7 +78,10 @@ Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
 
 Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Pagine: Oggi (3.3), Notizie, Fonti, Google, Installazioni, Utilizzo e, dal 25/12, Sicurezza; chiaro e scuro seguono il computer, sul telefono il menù sta in basso.
 
-- **Accesso** (`server/accesso.mjs`, `accesso.sql`): email `info@aprilialive.it` e password, scelto da Simone il 24/12 al posto del codice via email di Cloudflare, che chiede una carta. La password (almeno 14 caratteri) sta solo nei segreti. Si resta dentro 30 giorni per dispositivo. Dopo 5 tentativi dalla stessa rete ci si ferma 15 minuti. Cambiando la password si chiudono tutti gli accessi. Se manca un'impostazione non entra nessuno. Più avanti si può aggiungere un secondo codice dal telefono.
+- **Accesso** (`server/accesso.mjs`, `accesso.sql`): email `info@aprilialive.it` e password, scelto da Simone il 24/12 al posto del codice via email di Cloudflare, che chiede una carta. La prima password (almeno 14 caratteri) sta solo nei segreti. Si resta dentro 30 giorni per dispositivo. Dopo 5 tentativi dalla stessa rete ci si ferma 15 minuti. Cambiando la password si chiudono tutti gli accessi. Se manca un'impostazione non entra nessuno. Più avanti si può aggiungere un secondo codice dal telefono.
+- **Password dimenticata** (richiesta di Simone, approvata il 29/12, PR 159): dalla pagina per entrare si chiede un link, che arriva solo a `info@aprilialive.it`, vale 15 minuti e una volta sola. La password nuova sta nell'archivio D1 come impronta, mai leggibile; chiude tutti gli accessi aperti e parte un'email di avviso. Al massimo 5 link ogni 15 minuti. Se si cambia il segreto `PANNELLO_PASSWORD` torna a valere quello: è la via di riserva se l'email non arriva.
+  - Le email partono da `pannello@aprilialive.it` con [Cloudflare Email Service](https://developers.cloudflare.com/email-service/platform/pricing/), gratis verso gli indirizzi confermati. La posta resta su Aruba: non si attiva la ricezione (Email Routing), che cambierebbe i record MX.
+  - Da fare una volta su Cloudflare, Compute > Email Service: in Email Sending "Onboard Domain" con `aprilialive.it`; in Email Routing > Destination Addresses aggiungere `info@aprilialive.it` e confermare dall'email che arriva.
 - **Salvataggi** (`server/modifiche.mjs`, `archivio.mjs`): il pannello manda un'operazione ("nascondi questa notizia"), il server la controlla e la scrive su GitHub. Ogni modifica resta nella storia, firmata "Pannello Aprilia Live", senza l'email di Simone.
 - **Notizie**: categoria, in evidenza, nascosta con tutte le fonti (anche quelle che arrivano dopo), separa, unisci, annulla. Le regole sono in `gruppiCorretti` (`raccoglitore/src/classifica.mjs`). Le correzioni si cancellano dopo 60 giorni.
 - **Modifiche rapide**: `raccogli.yml`, mentre aspetta il giro successivo, guarda ogni 20 secondi se `dati/config` è cambiato.
@@ -88,7 +91,7 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Pagine: O
 
 **Online dal 24/12 su https://admin.aprilialive.it.** Alla pubblicazione pensa `pubblica-pannello.yml`: prove, archivio D1 (creato la prima volta), segreti, pubblicazione e controllo che chi non è entrato non veda niente. Finché mancano i segreti non pubblica. Li mette Simone in GitHub, Settings > Secrets and variables > Actions:
 
-1. `PANNELLO_PASSWORD`: la password, almeno 14 caratteri, non usata altrove.
+1. `PANNELLO_PASSWORD`: la prima password e quella di riserva, almeno 14 caratteri, non usata altrove. Dopo averla cambiata si avvia a mano `pubblica-pannello.yml`.
 2. `PANNELLO_GITHUB_TOKEN`: chiave "fine-grained" limitata a questo progetto, permesso Contents in lettura e scrittura. Scade: la data e i passi per rifarla sono nella pagina Sicurezza (`docs/SICUREZZA.md`).
 3. Il token di Cloudflare già in uso deve avere anche il permesso D1 > Edit.
 
