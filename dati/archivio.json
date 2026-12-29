@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "7287c0d4250e",
+   "titolo": "APRILIA: FURTO NELLA NOTTE DA SUSHI-GO, DANNI AL RISTORANTE",
+   "sottotitolo": "APRILIA – Brutta sorpresa per i titolari del ristorante Sushi-Go di via Pontina ad Aprilia, inaugurato...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-furto-nella-notte-da-sushi-go-danni-al-ristorante/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261229_140215.jpg",
+   "data": "2026-12-29T13:07:25.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"furto\" nel titolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261229_140215.jpg"
+  },
+  {
    "id": "90b0cc52ff54",
    "titolo": "Europa Verde Aprilia: «Maxi-incendio all’ex Freddindustria. catastrofe annunciata",
    "sottotitolo": "Le Commissarie chiariscano come si sono attivate da...",
@@ -16,7 +34,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"europa verde\" nel titolo (18 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261229_134046_Chrome.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot_20261229_134046_Chrome.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "5b646731ca68",
