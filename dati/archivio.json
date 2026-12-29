@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "35e8d86eced5",
+   "titolo": "Aprilia – Fazio lascia la direzione dell’Udc",
+   "sottotitolo": "Aprilia – Fazio lascia il Coordinamento Udc. Lo fa con una lettera aperta alla città con...",
+   "link": "https://www.aprilianews.it/politica/aprilia-fazio-lascia-la-direzione-delludc/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2020/11/4D6AD6B8-101F-4E1C-B961-E74316B2E2C4.jpeg",
+   "data": "2026-12-29T08:22:01.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2020/11/4D6AD6B8-101F-4E1C-B961-E74316B2E2C4.jpeg"
+  },
+  {
    "id": "87847dc5610d",
    "titolo": "Aprilia, cambia l’assetto dell’Ospedale Città di Aprilia: posti letto modificati, arrivano nuovi reparti",
    "sottotitolo": "L’Ospedale Città di Aprilia si prepara a una nuova organizzazione dei servizi ospedalieri. La Regione Lazio ha approvato la riconversione dei posti letto della struttura sanitaria…",
