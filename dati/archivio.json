@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "1d79b5b2221b",
+   "titolo": "Disperata opera comica in scena venerdì 8 gennaio",
+   "sottotitolo": "A Spazio 47, ad Aprilia. Con Doriano Prati alla fisarmonica, il racconto delle contraddizioni di una società distratta e frenetica",
+   "link": "https://www.studio93.it/disperata-opera-comica-in-scena-venerdi-8-gennaio",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/vuV91nMPsiuBFtrv6121FxzLMBCQ4fGRpecvQt5n.png",
+   "data": "2026-12-29T11:05:06.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"in scena\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "aeb301cc2d9c",
    "titolo": "Aprilia: Ieri l’ultimo saluto a Giacomo Stradaioli",
    "sottotitolo": "APRILIA – Si sono svolti ieri pomeriggio ad Aprilia nella chiesa di San Michele i funerali...",
