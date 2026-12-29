@@ -189,6 +189,13 @@ button.pc-riga:hover, .pc-voce:hover, .pc-voce:focus-visible { background: color
 .pc-farm-mese button[aria-pressed="true"] { background: var(--lime); color: var(--su-lime); } .pc-farm-mese button:disabled { opacity: .35; cursor: default; }
 .pc-farm-prossimo { display: flex; flex-direction: column; width: 100%; margin-top: 10px; padding: 10px 14px; border: 0; border-radius: 13px; background: var(--lime); color: var(--su-lime); font: inherit; text-align: left; cursor: pointer; }
 .pc-farm-sett { list-style: none; margin: 0; padding: 0; } .pc-farm-sett li { display: flex; gap: 14px; padding: 6px 8px; border-radius: 9px; } .pc-farm-sett li b { min-width: 64px; } .pc-farm-sett li.turno { background: var(--lime); color: var(--su-lime); }
+/* i PDF dei turni: accanto alla ricerca e nel calendario grande */
+.pc-farm-alto { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex: 1; min-width: 0; } .pc-fascia .pc-farm-alto .pc-campo { flex: 0 1 370px; width: auto; min-width: 0; margin-left: 6px; }
+.pc-pdf { display: inline-flex; align-items: center; gap: 11px; flex: none; min-height: 54px; padding: 7px 14px 7px 12px; border: 0; border-radius: 16px; background: #fff; color: #0A0F1E; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.16); transition: transform .12s, box-shadow .12s; }
+.pc-pdf:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.26); } .pc-pdf:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; } .pc-pdf[aria-busy] { opacity: .6; cursor: progress; }
+.pc-pdf img { flex: none; } .pc-pdf span { display: flex; flex-direction: column; line-height: 1.25; } .pc-pdf b { font-weight: 800; white-space: nowrap; } .pc-pdf small { color: #46536B; font-size: .88rem; font-weight: 600; white-space: nowrap; }
+.pc-pdf svg { flex: none; width: 20px; height: 20px; margin-left: 4px; color: #10854F; } .pc-farm-cal .pc-pdf { width: 100%; } .pc-farm-cal .pc-pdf svg { margin-left: auto; } [data-tema="chiaro"] .pc-farm-cal .pc-pdf { box-shadow: inset 0 0 0 2px var(--linea); }
+@media (max-width: 1300px) { .pc-farm-alto { gap: 8px; } .pc-farm-alto .pc-pdf { gap: 8px; padding-inline: 9px 11px; } .pc-farm-alto .pc-pdf svg { display: none; } .pc-farm-alto .pc-campo { margin-left: 0; } }
 .pc-farm-servizio { padding: 5px 11px; border-radius: 999px; background: var(--vuoto); font-weight: 700; font-size: .9rem; }
 .pc-turno .pc-tasto { color: inherit; border-color: currentColor; }
 .pc-finestra :is(a.pc-tasto, a.pc-mappa) { text-decoration: none; }
