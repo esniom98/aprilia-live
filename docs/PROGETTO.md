@@ -2,6 +2,8 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
+> **Pannello rinnovato (29/12, richiesta di Simone, da scegliere):** proposte per computer e telefono, installazioni in tempo reale e accesso dall'app (`docs/PANNELLO-E-DESKTOP.md` 3.3).
+>
 > **Versione 0.32.0 (29/12, richiesta di Simone: "Occorre semplificare un po' le impostazioni ... più professionale ma allo stesso tempo semplice"; sceglie "Elenco"; approvata il 29/12, PR 157):** Impostazioni a righe, ognuna apre la sua pagina e mostra già la scelta attuale (`app/js/viste-impostazioni.js`). Restano tre stili: Aprilia Live, Cielo e Notte; chi ne usava un altro passa al più simile (`SOSTITUITI` in `stili.js`). Tolte "Versione e aggiornamento", "Riscarica l'app da capo" e "Novità dell'app"; la finestra di aggiornamento non cambia. Le statistiche anonime si spengono solo dalla pagina Privacy. Sul computer le stesse scelte sono in una pagina sola. Corretta la ✕ dei fogli dal basso (fonti di una notizia, giorno del meteo). Schermate in `app-prove/impostazioni/versione-0.32.0/`.
 >
 > **Versione 0.31.0 (29/12, richiesta di Simone; approvata il 29/12, PR 153):** le notizie si condividono con un indirizzo di aprilialive.it, con la foto e la fascia "Condivisa con Aprilia LIVE" (`sito/condivise.mjs`; `docs/PANNELLO-E-DESKTOP.md` 6.3).

@@ -94,6 +94,17 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Sette pag
 
 Il programma dei conteggi (`wrangler-conta.jsonc`) si pubblica a parte, insieme all'informativa privacy.
 
+### 3.3 Pannello rinnovato: proposte del 29/12, da scegliere
+
+Richiesta di Simone: più professionale, raggiungibile anche dall'app, installazioni in tempo reale. **Niente è ancora costruito.** Schermate in `pannello/proposte-29-12/`.
+
+- **Computer**: "Tutto in una pagina" (consigliata), "Prima i numeri", "Prima le cose da fare". **Telefono**: "Barra in basso" (consigliata) oppure "Riquadri".
+- **App aperte adesso.** Finché è sullo schermo, l'app manda un segnale al minuto: i segnali di un minuto sono le persone presenti. Nessun codice della persona. Cloudflare gratis accetta [100.000 richieste al giorno](https://developers.cloudflare.com/workers/platform/limits/) in tutto.
+- **App installate e in uso.** Alla prima apertura del giorno l'app dice anche la data dell'apertura precedente; il server sposta quel dispositivo da un giorno all'altro e tiene solo i totali. Ne escono: in uso (ultimi 30 giorni), ferme (da 1 a 3 mesi), forse disinstallate (oltre 3 mesi, è una stima). Android, iPhone e computer sono separati. Va aggiornata l'informativa privacy.
+- **Cosa non si può sapere**: la disinstallazione nel momento in cui avviene, chi scarica il file e non apre mai l'app, chi ha spento le statistiche.
+- **Entrare dall'app.** In Impostazioni compare la riga "Pannello" solo sul telefono dove Simone la attiva. Il codice è pubblico su GitHub, quindi nasconderla è comodità, non protezione: protegge l'accesso, controllato dal server. Impronta o volto (passkey) al posto della password; nell'app Android [va previsto nella finestra](https://developer.android.com/identity/sign-in/credential-manager-webview?hl=en), quindi serve un APK nuovo.
+- **Altri miglioramenti proposti, in ordine**: notizie più lette, storico con "annulla", avvisi a Simone quando qualcosa si rompe o scade, avvisi ai cittadini.
+
 ## 4. La versione desktop
 
 **Scelta il 24/12: la proposta 9, "la 4 migliorata"**, con il meteo ben visibile. Schermate: `schede/tutte-chiaro.png` e `schede/tutte-scuro.png`, più una per scheda.
