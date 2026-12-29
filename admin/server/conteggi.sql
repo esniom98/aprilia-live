@@ -1,6 +1,6 @@
 -- Solo totali: nessun codice della persona o del dispositivo, nessun indirizzo di rete.
--- giorno: il giorno; per persone_settimana il lunedì, per persone_mese il primo del mese. dove: 'app' o 'sito'.
--- voce 'ultima': quanti dispositivi hanno aperto l'ultima volta quel giorno. voce 'in_uso': quanti usavano l'app, segnato ogni sera.
+-- giorno: il giorno. dove: 'app' o 'sito'. Le voci sui dispositivi sono spiegate in totali.mjs.
+-- Fino al 29/12/2026 si contava in un altro modo (persone, persone_settimana, persone_mese, nuove, versione, ultima, in_uso): il pannello non le legge più.
 CREATE TABLE IF NOT EXISTS totali (
   giorno TEXT NOT NULL,
   voce TEXT NOT NULL,
@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS totali (
   numero INTEGER NOT NULL,
   PRIMARY KEY (giorno, voce, chiave, dove)
 ) WITHOUT ROWID;
--- Quanti hanno l'app aperta, minuto per minuto. Si tiene un giorno.
+-- Il minuto dell'ultimo segnale di chi ha l'app o il sito aperto. Si tiene un giorno.
 CREATE TABLE IF NOT EXISTS adesso (
   minuto INTEGER NOT NULL,
   tipo TEXT NOT NULL,

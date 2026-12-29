@@ -6,7 +6,8 @@ import { rispondi } from '../server/pannello.mjs';
 import { ORIGINE_APP, dispositivo } from '../server/impronta.mjs';
 import { chiEntra } from '../server/accesso.mjs';
 import { conta } from '../server/conta.mjs';
-import { righeDa, somma, leggiTotali, leggiAdesso, chiudiGiornata, lunedi } from '../server/totali.mjs';
+import { righeDa, somma, presenza, leggiTotali, leggiAdesso, chiudiGiornata } from '../server/totali.mjs';
+import { apertura, momento } from '../../app/js/presenze.js';
 import { githubFinto, databaseFinto } from './finti.mjs';
 
 const ADESSO = Date.parse('2026-12-24T15:00:00Z');
@@ -249,25 +250,21 @@ test('se il file cambia mentre si salva, si riprova senza perdere niente', async
 
 // ---------- Conteggi ----------
 test('conteggi: si sommano solo le cose conosciute', async () => {
-  const db = databaseFinto(), s = { tipo: 'iphone', versione: '0.20.0', oggi: true, settimana: true, mese: true, nuova: true, aperture: 2, schede: { bus: 3, altro: 9 }, giornali: { 'Studio 93': 1, Finto: 5 } };
+  const db = databaseFinto(), s = { tipo: 'iphone', aperture: 2, schede: { bus: 3, altro: 9 }, giornali: { 'Studio 93': 1, Finto: 5 } };
   await somma(db, righeDa(s, ADESSO, ['Studio 93']));
-  await somma(db, righeDa({ tipo: 'iphone', oggi: false, aperture: 1, schede: { bus: 1 } }, ADESSO));
-  const { righe, nuoveDaSempre, dal } = await leggiTotali(db, ADESSO), n = (voce, chiave) => righe.filter((r) => r.voce === voce && r.chiave === chiave).reduce((t, r) => t + r.numero, 0);
-  assert.equal(dal, '2026-12-24');
-  assert.deepEqual([n('persone', 'iphone'), n('aperture', 'tutte'), n('scheda', 'bus'), n('scheda', 'altro'), n('giornale', 'Studio 93'), n('giornale', 'Finto'), n('fascia', 'pomeriggio')], [1, 3, 4, 0, 1, 0, 3]);
-  assert.equal(righe.find((r) => r.voce === 'persone_settimana').giorno, '2026-12-21');
-  assert.equal(righe.find((r) => r.voce === 'persone_mese').giorno, '2026-12-01');
-  assert.deepEqual(nuoveDaSempre.map((r) => ({ ...r })), [{ chiave: 'iphone', numero: 1 }]);
+  await somma(db, righeDa({ tipo: 'iphone', oggi: true, nuova: true, aperture: 1, schede: { bus: 1 } }, ADESSO)); // una versione vecchia dell'app: niente persone, solo il resto
+  const { righe, dal } = await leggiTotali(db, ADESSO), n = (voce, chiave) => righe.filter((r) => r.voce === voce && r.chiave === chiave).reduce((t, r) => t + r.numero, 0);
+  assert.equal(dal, null);
+  assert.deepEqual([n('aperture', 'tutte'), n('scheda', 'bus'), n('scheda', 'altro'), n('giornale', 'Studio 93'), n('giornale', 'Finto'), n('fascia', 'pomeriggio')], [3, 4, 0, 1, 0, 3]);
   assert.deepEqual(righeDa({ tipo: 'boh', aperture: 1 }, ADESSO), []);
   assert.equal(righeDa({ tipo: 'apk', aperture: 1e9 }, ADESSO)[0][4], 50);
-  assert.equal(lunedi('2026-12-27'), '2026-12-21');
 });
 test('conteggi: le parole cercate non si salvano, nemmeno se una versione vecchia le manda', () => {
   assert.deepEqual(righeDa({ tipo: 'apk', nonTrovate: ['Mario Rossi'] }, ADESSO), []);
 });
 test('conteggi: solo dall\'app e dal sito, solo segnali piccoli e leggibili', async () => {
   const db = databaseFinto(), manda = (corpo, origin, method = 'POST') => conta(new Request('https://conta.aprilialive.it/', { method, headers: origin ? { origin } : {}, ...(method === 'POST' && { body: corpo }) }), { CONTEGGI: db }, ADESSO).then((r) => r.status);
-  const buono = JSON.stringify({ tipo: 'apk', oggi: true });
+  const buono = JSON.stringify({ tipo: 'apk', aperture: 1 });
   assert.equal(await manda(buono, 'https://aprilialive.it'), 204);
   assert.equal(await manda(buono, 'https://altro.it'), 404);
   assert.equal(await manda(buono), 404);
@@ -275,31 +272,37 @@ test('conteggi: solo dall\'app e dal sito, solo segnali piccoli e leggibili', as
   assert.equal(await manda('{', 'https://aprilialive.it'), 400);
   assert.equal(await manda('null', 'https://aprilialive.it'), 204);
   assert.equal(await manda('x'.repeat(3000), 'https://aprilialive.it'), 413);
-  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM totali').first()).n, 1);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM totali').first()).n, 2);
 });
-test('app in uso: ogni dispositivo conta una volta, nel giorno in cui l\'ha aperta l\'ultima volta', async () => {
-  const db = databaseFinto(), giorno = (n) => ADESSO + n * 864e5, iso = (n) => new Date(giorno(n)).toISOString().slice(0, 10);
-  const apre = (n, prima, tipo = 'iphone', altro = {}) => somma(db, righeDa({ tipo, oggi: true, prima, ...altro }, giorno(n)));
-  const conta = async (n) => { const { inUso, ferme, sparite, tipi } = (await leggiTotali(db, giorno(n))).dispositivi; return [inUso, ferme, sparite, tipi]; };
-  await apre(0, null); await apre(0, null, 'apk'); await apre(0, null, 'sito-computer');
-  await apre(0, undefined, 'apk'); // una versione vecchia, che non dice quando l'ha aperta prima: non entra
-  await apre(3, { giorno: iso(0), tipo: 'iphone' });
-  assert.deepEqual(await conta(3), [2, 0, 0, { iphone: 1, apk: 1 }]);
-  assert.deepEqual(await conta(31), [1, 1, 0, { iphone: 1 }]);
-  assert.deepEqual(await conta(91), [0, 1, 1, {}]);
-  await apre(100, { giorno: iso(3), tipo: 'iphone' }, 'android');
-  assert.deepEqual(await conta(100), [1, 0, 1, { android: 1 }], 'torna in uso, anche se ha cambiato modo di installarla');
-  for (const male of [{ giorno: iso(200), tipo: 'apk' }, { giorno: 'x', tipo: 'apk' }, { giorno: iso(0), tipo: 'boh' }, 'x', { giorno: iso(50), tipo: 'apk' }]) await apre(100, male, 'computer');
-  assert.equal((await conta(100))[2], 1, 'un giorno sbagliato non toglie nessuno');
-  await chiudiGiornata(db, giorno(100)); await chiudiGiornata(db, giorno(100));
-  assert.deepEqual((await leggiTotali(db, giorno(101))).inUso.map((r) => ({ ...r })), [{ giorno: iso(100), numero: 6 }]);
+/** Un dispositivo finto, con la stessa memoria di quello vero (app/js/presenze.js). */
+const dispositivoFinto = (db, tipo) => { let giorno = null, minuto = null; const spedisci = (s, ms) => conta(new Request('https://conta.aprilialive.it/', { method: 'POST', headers: { origin: 'https://aprilialive.it' }, body: JSON.stringify(s) }), { CONTEGGI: db }, ms);
+  return { apre: async (ms, come = tipo) => { const a = apertura(giorno, come, ms); if (a) { giorno = a.ricorda; await spedisci(a.segnale, ms); } }, resta: async (ms) => { const m = momento(minuto, tipo, ms); if (m) { minuto = m.ricorda; await spedisci(m.segnale, ms); } } }; };
+test('dispositivi: oggi, 7 e 30 giorni sono sempre dispositivi diversi, confrontati con un conto fatto a mano', async () => {
+  const db = databaseFinto(); let seme = 5; const caso = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+  const tutti = ['apk', 'iphone', 'android', 'computer', 'sito-telefono', 'sito-computer'].flatMap((tipo) => Array.from({ length: 8 }, () => ({ tipo, d: dispositivoFinto(db, tipo), giorni: new Set(), spesso: caso() * 0.5 })));
+  for (let g = 0; g < 45; g++) for (const t of tutti) if (caso() < t.spesso) { t.giorni.add(g); for (let volte = 0; volte < 3; volte++) await t.d.apre(ADESSO + g * 864e5 + volte * 36e5); }
+  const { dispositivi, righe } = await leggiTotali(db, ADESSO + 44 * 864e5 + 3 * 36e5), aMano = (n, dove) => tutti.filter((t) => t.tipo.startsWith('sito') === (dove === 'sito') && [...t.giorni].some((g) => g > 44 - n)).length;
+  for (const [nome, n] of [['oggi', 1], ['sette', 7], ['trenta', 30]]) assert.deepEqual([dispositivi[nome].app, dispositivi[nome].sito], [aMano(n, 'app'), aMano(n, 'sito')], nome);
+  assert.equal(righe.filter((r) => r.voce === 'dispositivi').reduce((n, r) => n + r.numero, 0), tutti.reduce((n, t) => n + t.giorni.size, 0));
 });
-test('chi c\'è adesso: i segnali dell\'ultimo minuto intero, e si tiene un giorno', async () => {
-  const db = databaseFinto(), manda = (tipo, ms) => conta(new Request('https://conta.aprilialive.it/', { method: 'POST', headers: { origin: 'https://aprilialive.it' }, body: JSON.stringify({ tipo, adesso: true }) }), { CONTEGGI: db }, ms);
-  for (const t of ['apk', 'apk', 'iphone', 'boh']) assert.equal((await manda(t, ADESSO)).status, 204);
-  await manda('apk', ADESSO - 7 * 60e3);
-  const a = await leggiAdesso(db, ADESSO + 60e3);
-  assert.deepEqual([a.tipi, a.storia.length, a.storia.at(-1), a.storia.at(-2)], [{ apk: 2, iphone: 1 }, 24, 3, 1]);
+test('dispositivi: chi passa dal sito all\'app lo stesso giorno conta una volta, e i segnali strani non contano', async () => {
+  const db = databaseFinto(), d = dispositivoFinto(db, 'sito-telefono');
+  await d.apre(ADESSO); await d.apre(ADESSO + 1e3, 'android');
+  const oggi = async () => { const { dispositivi: x, righe } = await leggiTotali(db, ADESSO); return [x.oggi.app, x.oggi.sito, righe.filter((r) => r.voce === 'dispositivi').reduce((n, r) => n + r.numero, 0)]; };
+  assert.deepEqual(await oggi(), [1, 0, 1]);
+  for (const male of [{ presenza: '2026-12-20', tipo: 'apk' }, { presenza: '2027-01-20', tipo: 'apk' }, { presenza: '2026-12-24', tipo: 'boh' }, { presenza: true, tipo: 'apk' }]) await presenza(db, male, ADESSO);
+  assert.deepEqual(await oggi(), [1, 0, 1]);
+  await presenza(db, { presenza: '2026-12-24', tipo: 'apk', prima: { giorno: 'x', tipo: 'apk' } }, ADESSO); assert.deepEqual(await oggi(), [2, 0, 2]);
+  await chiudiGiornata(db, ADESSO); await chiudiGiornata(db, ADESSO);
+  assert.deepEqual((await leggiTotali(db, ADESSO)).sere.map((r) => ({ ...r })), [{ giorno: '2026-12-24', dove: 'app', numero: 2 }, { giorno: '2026-12-24', dove: 'sito', numero: 0 }]);
+});
+test('chi c\'è adesso: dispositivi diversi negli ultimi cinque minuti', async () => {
+  const db = databaseFinto(), a = dispositivoFinto(db, 'apk'), b = dispositivoFinto(db, 'iphone'), c = dispositivoFinto(db, 'sito-computer'), min = (n) => ADESSO + n * 60e3;
+  for (let n = 0; n <= 10; n++) { await a.resta(min(n)); if (n < 3) await b.resta(min(n)); if (n === 8) await c.resta(min(n)); if (n === 2) assert.deepEqual(await leggiAdesso(db, min(n)), { app: 2, sito: 0 }); }
+  assert.deepEqual(await leggiAdesso(db, min(10)), { app: 1, sito: 1 });
+  assert.deepEqual(await leggiAdesso(db, min(30)), { app: 0, sito: 0 });
+  await conta(new Request('https://conta.aprilialive.it/', { method: 'POST', headers: { origin: 'https://aprilialive.it' }, body: '{"adesso":true,"tipo":"apk"}' }), { CONTEGGI: db }, min(30));
+  assert.deepEqual(await leggiAdesso(db, min(30)), { app: 0, sito: 0 }, 'una versione vecchia dell\'app');
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM totali').first()).n, 0, 'non tocca gli altri conteggi');
   await chiudiGiornata(db, ADESSO + 2 * 864e5);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM adesso').first()).n, 0);

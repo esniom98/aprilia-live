@@ -83,30 +83,24 @@ small, .sotto { color: var(--secondario); font-size: 14px; }
 .servizi summary::-webkit-details-marker { display: none; }
 .servizi .scheda { position: absolute; right: 0; top: 44px; width: 230px; z-index: 4; display: grid; gap: 10px; box-shadow: 0 10px 40px #0005; }
 
-/* Oggi e Installazioni */
-.primo { grid-template-columns: 1fr 1.45fr 1.1fr; }
-.primo.largo { grid-template-columns: 1fr 2.6fr; }
+/* Numeri, anche in Oggi */
 .punto { display: inline-block; width: 11px; height: 11px; margin: 0 12px 0 5px; border-radius: 50%; background: #2FBF6B; box-shadow: 0 0 0 5px #2FBF6B33; }
-.quante { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
-.quante b { font-size: 58px; line-height: 1; letter-spacing: -2px; }
-.quante span { color: var(--secondario); font-weight: 600; max-width: 150px; line-height: 1.25; }
-.crescita { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-.crescita b { font-size: 34px; line-height: 1.15; }
-.crescita span { font-weight: 700; color: var(--secondario); } .crescita .su { color: var(--bene); }
-.colonne svg { width: 100%; height: auto; display: block; stroke: none; fill: var(--barra); }
-.colonne .ultima { fill: var(--acceso); }
-.colonne > div { display: flex; justify-content: space-between; margin: 5px 0 8px; }
-.divisa { display: flex; gap: 3px; height: 12px; border-radius: 6px; overflow: hidden; }
-.divisa.alta { height: 20px; border-radius: 9px; }
-.divisa i { flex: 1 1 0; min-width: 4px; }
-.p0 { background: var(--barra); } .p1 { background: var(--p1); } .p2 { background: var(--p2); } .p3 { background: var(--p3); }
-i.bene { background: var(--p1); } i.ferme { background: var(--ferme); } i.sparite { background: var(--p3); }
-.legenda { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; margin-top: 16px; font-weight: 600; }
-.legenda dt { display: flex; gap: 11px; align-items: center; } .legenda dd { font-weight: 800; }
-.legenda i, .stati i { width: 13px; height: 13px; border-radius: 4px; flex: none; }
-.stati { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 18px; margin-top: 16px; }
-.stati > div { display: flex; gap: 11px; } .stati i { margin-top: 4px; } .stati b, .stati small { display: block; }
-.linguette { display: none; }
+.quanti-usano { align-items: stretch; }
+.quanti-usano .grande { font-size: 84px; font-weight: 800; letter-spacing: -3px; line-height: 1; margin-bottom: 10px; }
+.quanti-usano b { font-size: 17px; }
+.quanti-usano .sotto { margin-top: 4px; }
+.quanti-usano .riga:first-child { border-top: 0; }
+.riga > strong { font-size: 30px; line-height: 1.1; letter-spacing: -.5px; font-weight: 800; }
+.giorni { list-style: none; padding: 0; display: flex; gap: 6px; }
+.giorni li { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; font-size: 14px; }
+.giorni i { width: 100%; border-radius: 6px; background: var(--barra); }
+.giorni li:last-child i { background: var(--acceso); }
+.avviso-numeri { margin: 0 0 18px; }
+.altri-numeri { margin-bottom: 14px; }
+.altri-numeri summary { cursor: pointer; font-weight: 800; }
+.altri-numeri .griglia { margin: 16px 0 0; }
+.altri-numeri h3 { font-size: 15px; margin-bottom: 12px; }
+.altri-numeri ul { padding-left: 20px; margin-top: 12px; display: grid; gap: 8px; }
 
 /* Tasti e campi */
 .tasto { display: inline-flex; gap: 8px; align-items: center; justify-content: center; min-height: 44px; padding: 9px 18px; border-radius: 13px; border: 1.5px solid var(--accento); background: var(--accento); color: var(--su-accento); font-weight: 800; white-space: nowrap; text-decoration: none; }
@@ -185,8 +179,7 @@ details ol { padding-left: 22px; display: grid; gap: 10px; margin-top: 6px; }
 
 @media (max-width: 1100px) {
   .quattro { grid-template-columns: 1fr 1fr; }
-  .due, .pari, .tre, .primo.largo { grid-template-columns: 1fr; }
-  .primo { grid-template-columns: 1fr 1fr; }
+  .due, .pari, .tre { grid-template-columns: 1fr; }
   .notizie { grid-template-columns: 1fr 320px; }
 }
 /* Telefono: barra in basso, dettaglio della notizia a tutto schermo */
@@ -201,12 +194,8 @@ details ol { padding-left: 22px; display: grid; gap: 10px; margin-top: 6px; }
   #avviso { bottom: calc(84px + env(safe-area-inset-bottom)); }
   #pagina { padding: calc(18px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom)); }
   .testa { margin-bottom: 14px; }
-  .linguette { display: flex; gap: 8px; margin-bottom: 14px; }
-  .linguette a { min-height: 40px; padding: 9px 16px; border-radius: 13px; background: var(--scheda); font-weight: 700; font-size: 14px; text-decoration: none; }
-  .linguette a[aria-current] { background: var(--accento); color: var(--su-accento); }
   .adesso { margin-bottom: 12px; }
   .griglia .adesso { margin: 0; }
-  .primo, .stati { grid-template-columns: 1fr; }
   .riga.apre .tasto { display: none; }
   .griglia { margin-bottom: 12px; }
   .griglia { gap: 12px; }
