@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "4d6230156273",
+   "titolo": "Furto al Sushi-Go di Aprilia: ladri in azione dopo appena tre giorni dall’apertura",
+   "sottotitolo": "Brutta sorpresa per il Sushi-Go di Aprilia, finito nel mirino dei ladri a soli tre giorni dall’inaugurazione. Il furto è avvenuto nella notte, intorno all’1.30, quando alcuni…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/252139/furto-al-sushi-go-di-aprilia-ladri-in-azione-dopo-appena-tre-giorni-dallapertura/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/IMG_20261229_140215-750x944-1-e1798567319910.jpg",
+   "data": "2026-12-29T18:02:24.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "primo piano",
+    "ultime notizie"
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"furto\" nel titolo, \"ladri\" nel titolo, \"furto\" nel sottotitolo, \"ladri\" nel sottotitolo (18 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/IMG_20261229_140215-750x944-1-e1798567319910.jpg"
+  },
+  {
    "id": "0e4ed52d7f8e",
    "titolo": "Sopraffazioni, minacce e violenze, un arresto ad Aprilia",
    "sottotitolo": "La misura dei domiciliari con braccialetto elettronico, disposta dal gip di Termini Imerese, è stata eseguita dagli agenti del commissariato apriliano",
