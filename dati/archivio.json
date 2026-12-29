@@ -1,6 +1,69 @@
 {
  "articoli": [
   {
+   "id": "ba7b0152c337",
+   "titolo": "Carabinieri Aprilia, il bilancio 2026: droga e arsenali",
+   "sottotitolo": "Dal maxi blitz da 22 misure alla serra con 850 piante, fino alla bomba a mano a Santa Palomba: i colpi messi a segno nel corso dell'anno.",
+   "link": "https://www.studio93.it/carabinieri-aprilia-il-bilancio-2026-droga-e-arsenali",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01KSSFCTA6FPJVJ4S4VR59NJ9E.jpg",
+   "data": "2026-12-29T13:41:54.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"carabinieri\" nel titolo, \"droga\" nel titolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "02a8d93f933d",
+   "titolo": "LADRI NELLA SEDE DELL’APRILIA RUGBY, rubati pc, tagliaerba e palloni",
+   "sottotitolo": "APRILIA – Notte di furti quella appena trascorsa ad Aprilia. Oltre al colpo avvenuto al ristorante...",
+   "link": "https://www.aprilianews.it/cronaca/ladri-nella-sede-dellaprilia-rugby-rubati-pc-tagliaerba-e-palloni/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261229-WA0010.jpg",
+   "data": "2026-12-29T13:37:33.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"ladri\" nel titolo, \"rubat\" nel titolo, \"furti\" nel sottotitolo (21 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG-20261229-WA0010.jpg"
+  },
+  {
+   "id": "4acb3d1a5c1e",
+   "titolo": "Ladri all’ASD Rugby Aprilia: rubati un pc, un tagliaerba e i palloni",
+   "sottotitolo": "L’episodio è stato scoperto il 28 dicembre da un dirigente della squadra, recatosi in via della Meccanica, e denunciato ai carabinieri L'articolo Ladri all’ASD Rugby Aprilia:…",
+   "link": "https://www.latinanews.eu/ladri-allasd-rugby-aprilia-rubati-un-pc-un-tagliaerba-e-i-palloni/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-29-at-13.46.17-1-e1798549079601.jpeg",
+   "data": "2026-12-29T13:33:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "carabinieri",
+    "denuncia",
+    "furto",
+    "ladri",
+    "palloni",
+    "pc",
+    "rugby"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"ladri\" nel titolo, \"rubat\" nel titolo, \"carabinieri\" nel sottotitolo, \"ladri\" nel sottotitolo, \"denunc\" nel sottotitolo (25 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-29-at-13.46.17-1-e1798549079601.jpeg"
+  },
+  {
    "id": "7287c0d4250e",
    "titolo": "APRILIA: FURTO NELLA NOTTE DA SUSHI-GO, DANNI AL RISTORANTE",
    "sottotitolo": "APRILIA – Brutta sorpresa per i titolari del ristorante Sushi-Go di via Pontina ad Aprilia, inaugurato...",
