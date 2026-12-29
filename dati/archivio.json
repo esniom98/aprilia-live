@@ -1,6 +1,43 @@
 {
  "articoli": [
   {
+   "id": "bee77679b226",
+   "titolo": "INCENDIO ALL’EX FREDDINDUSTRIA: IL FUOCO SPENTO DOPO 11 ORE",
+   "sottotitolo": "Aprilia, incendio nei capannoni abbandonati dell’ex dogana in Via Enna: l’intervento dei Vigili del Fuoco durato 11 ore Si sono concluse alle ore 4.00 di questa mattina, 29…",
+   "link": "https://latinatu.it/incendio-allex-freddindustria-il-fuoco-spento-dopo-11-ore/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/981277439_1497363439221364_4864812197657847079_n-1024x576.jpg",
+   "data": "2026-12-29T14:47:37.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#incendio"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"incendio\" nel titolo, \"incendio\" nel sottotitolo (6 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/981277439_1497363439221364_4864812197657847079_n-1024x576.jpg"
+  },
+  {
+   "id": "93c81b552c40",
+   "titolo": "Fiamme nell'ex dogana ad Aprilia, Vigili del Fuoco al lavoro tutta la notte",
+   "sottotitolo": "Ci sono volute 11 ore agli uomini del Distaccamento di Aprilia e del Comando di Latina per domare l'imponente rogo",
+   "link": "https://www.latinacorriere.it/fiamme-nell-ex-dogana-ad-aprilia-vigili-del-fuoco-al-lavoro-tutta-la-notte/",
+   "immagine": "https://www.latinacorriere.it/uploads/1c875daa-9918-450e-89ea-240f40802685.webp",
+   "data": "2026-12-29T14:36:03.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "e4ef96f08392",
    "titolo": "Rogo all’ex Freddindustria, Europa Verde chiede conto alle Commissarie",
    "sottotitolo": "Europa Verde Aprilia: “Maxi-incendio all’ex Freddindustria, catastrofe annunciata. Le Commissarie chiariscano come si sono attivate da luglio ad oggi” “Ieri ancora fiamme…",
