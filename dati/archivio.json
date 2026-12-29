@@ -1,6 +1,32 @@
 {
  "articoli": [
   {
+   "id": "14bf69554d06",
+   "titolo": "Aprilia, ancora fuoco e fumo dall’ex Freddindustria",
+   "sottotitolo": "Il rogo è divampato nell'area abbandonata, provocando ancora una volta fumo intenso e preoccupazione tra i residenti della zona L'articolo Aprilia, ancora fuoco e fumo dall’ex…",
+   "link": "https://www.latinanews.eu/aprilia-ancora-fuoco-e-fumo-dallex-freddindustria/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/IMG_20261228_233913.jpg",
+   "data": "2026-12-29T05:39:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "abbandono",
+    "aprilia",
+    "area",
+    "degrado",
+    "freddindustria",
+    "industriale",
+    "rogo",
+    "topnews"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/IMG_20261228_233913.jpg"
+  },
+  {
    "id": "9c34ecb44d38",
    "titolo": "Maxi incnedio all’ex Freddindustria di Aprilia. Preoccupazione per l’inquinamento",
    "sottotitolo": "Un vasto incendio è divampato all’interno dei capannoni dell’ex Freddindustria, in via Enna, ad Aprilia. Le fiamme hanno provocato il sollevamento di una densa colonna di fumo…",
