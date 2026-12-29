@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.34.0 (29/12, richiesta di Simone: "sistemiamo il menù in basso, rendiamolo più professionale"; sceglie la A "Fascia blu", approvata il 29/12):** nuovo piè di pagina sul computer con tutte le sezioni, avviso legale e anno del copyright automatico (`docs/PANNELLO-E-DESKTOP.md` 4.1). Lo stesso avviso è nelle pagine Fonti e Contatti, anche sul telefono (`docs/NORME-E-PRIVACY.md` 1).
+> **Versione 0.34.0 (29/12, richiesta di Simone: "sistemiamo il menù in basso, rendiamolo più professionale"; sceglie la A "Fascia blu", approvata il 29/12, PR 163):** nuovo piè di pagina sul computer con tutte le sezioni, avviso legale e anno del copyright automatico (`docs/PANNELLO-E-DESKTOP.md` 4.1). Lo stesso avviso è nelle pagine Fonti e Contatti, anche sul telefono (`docs/NORME-E-PRIVACY.md` 1).
 >
 > **Versione 0.33.2 (29/12, richiesta di Simone: "Servono dati attendibili, facili da consultare"; approvata il 29/12, PR 162):** conteggio rifatto, ogni dispositivo conta una volta sola, e pagina unica "Numeri" nel pannello (`docs/PANNELLO-E-DESKTOP.md` 3.1). Informativa privacy aggiornata.
 >
