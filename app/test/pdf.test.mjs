@@ -56,6 +56,6 @@ test('nomi e date in parole', () => {
   assert.equal(settimanaBreve('2026-12-29'), '29 dic – 4 gen');
   assert.equal(nomeFile('mese', '2027-01-05'), 'farmacie-di-turno-aprilia-gennaio-2027.pdf');
   assert.equal(nomeFesta('2027-03-28'), 'Pasqua'); assert.equal(nomeFesta('2027-03-29'), 'Pasquetta'); assert.equal(nomeFesta('2027-03-30'), '');
-  assert.equal(nomeFesta('2027-10-04'), 'San Francesco'); assert.equal(nomeFesta('2027-12-26'), 'Santo Stefano');
+  assert.equal(nomeFesta('2027-09-29'), 'San Michele'); assert.equal(nomeFesta('2027-10-04'), 'San Francesco'); assert.equal(nomeFesta('2027-12-26'), 'Santo Stefano');
   assert.equal(CODICE_DI, `${INDIRIZZO_APP}farmacie`, 'il codice da inquadrare va rifatto (pdf-turni.js)');
 });

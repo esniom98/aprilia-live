@@ -26,7 +26,7 @@ function pasqua(y) {
   const mese = Math.floor((h + l - 7 * m + 114) / 31), giorno = ((h + l - 7 * m + 114) % 31) + 1;
   return { y, m: mese, d: giorno };
 }
-const FESTE_FISSE = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '10-04', '11-01', '12-08', '12-25', '12-26']; // 4 ottobre: festa nazionale dal 2026 (legge 151/2025)
+const FESTE_FISSE = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '09-29', '10-04', '11-01', '12-08', '12-25', '12-26']; // 29 settembre: San Michele, patrono di Aprilia (documento Asl: aperta solo la farmacia di turno); 4 ottobre: festa nazionale dal 2026 (legge 151/2025)
 export function eFestivo(data) {
   if (giornoSettimana(data) === 0) return true;
   if (FESTE_FISSE.includes(mmdd(data))) return true;
@@ -34,7 +34,7 @@ export function eFestivo(data) {
   return lunedi.m === data.m && lunedi.d === data.d;
 }
 
-const NOMI_FESTE = ['Capodanno', 'Epifania', 'Liberazione', 'Festa del lavoro', 'Repubblica', 'Ferragosto', 'San Francesco', 'Ognissanti', 'Immacolata', 'Natale', 'Santo Stefano']; // nell'ordine di FESTE_FISSE
+const NOMI_FESTE = ['Capodanno', 'Epifania', 'Liberazione', 'Festa del lavoro', 'Repubblica', 'Ferragosto', 'San Michele', 'San Francesco', 'Ognissanti', 'Immacolata', 'Natale', 'Santo Stefano']; // nell'ordine di FESTE_FISSE
 /** Il nome della festa di quel giorno; vuoto nei giorni normali e nelle domeniche qualunque. */
 export function nomeFesta(iso) {
   const data = daIso(iso), p = pasqua(data.y);
@@ -212,7 +212,7 @@ function aPorteAperte(voce, a, quando, oggi) {
 const eNotte = (t) => /fino\s+a\s+domani/i.test(t ?? '');
 const daiTurni = (lista, elenco) => (Array.isArray(lista) ? lista : []).filter((t) => typeof t.nome === 'string' && t.nome)
   .map((t) => ({ nome: t.nome, turno: String(t.turno ?? ''), f: elenco.find((x) => x.id === t.id) ?? null }));
-const FINE_NOTTE = 8 * 60 + 30; // il turno della notte finisce alle 8:30 (da confermare sul sito: vedi PROGETTO.md)
+const FINE_NOTTE = 8 * 60 + 30; // il turno della notte finisce alle 8:30 (documento Asl 2026: il turno finisce all'apertura della mattina dopo, che per le farmacie di città è alle 8:30)
 
 /** Farmacia di turno adesso e quella successiva (dati/turno.json, letto dal raccoglitore).
  *  Oggi: la farmacia di oggi e, sotto, quella di domani. Dopo la mezzanotte e fino alle 8:30 resta quella della notte (file di ieri), con sotto quella di oggi.
