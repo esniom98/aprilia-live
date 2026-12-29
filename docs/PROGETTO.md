@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.33.2 (29/12, richiesta di Simone: "Servono dati attendibili, facili da consultare"; da approvare):** conteggio rifatto, ogni dispositivo conta una volta sola, e pagina unica "Numeri" nel pannello (`docs/PANNELLO-E-DESKTOP.md` 3.1). Informativa privacy aggiornata.
+> **Versione 0.33.2 (29/12, richiesta di Simone: "Servono dati attendibili, facili da consultare"; approvata il 29/12, PR 162):** conteggio rifatto, ogni dispositivo conta una volta sola, e pagina unica "Numeri" nel pannello (`docs/PANNELLO-E-DESKTOP.md` 3.1). Informativa privacy aggiornata.
 >
 > **Versione 0.33.1 e app Android 1.2.0 (29/12, richiesta di Simone: "Voglio averlo anche in app e anche il sistema con l'impronta"; approvata il 29/12, PR 160):** nel pannello si entra con impronta, volto o blocco schermo, anche dentro l'app Android (`docs/PANNELLO-E-DESKTOP.md` 3.2). L'invito a scaricare l'APK nuovo arriva solo ai telefoni con la riga "Pannello"; per i cittadini non cambia niente.
 >

@@ -59,7 +59,7 @@ Resta fuori la modifica di parole chiave e pesi dell'algoritmo: un numero sbagli
 
 ### 3.1 Come si contano i dispositivi
 
-Senza Play Store nessuno conta l'uso dell'app per noi: lo fa l'app. **Rifatto nella 0.33.2** (Simone, 29/12: "Servono dati attendibili, facili da consultare"; da approvare). Pagina unica **Numeri** (`pubblico/js/numeri.js`) al posto di Installazioni e Utilizzo. Proposte in `numeri-29-12/`.
+Senza Play Store nessuno conta l'uso dell'app per noi: lo fa l'app. **Rifatto nella 0.33.2** (Simone, 29/12: "Servono dati attendibili, facili da consultare"; approvata il 29/12, PR 162). Pagina unica **Numeri** (`pubblico/js/numeri.js`) al posto di Installazioni e Utilizzo. Proposte in `numeri-29-12/`.
 
 **Il metodo, uno solo per tutti i periodi** (`app/js/presenze.js`, `server/totali.mjs`):
 - Il dispositivo ricorda l'ultima volta che è stato contato e la dice insieme a quella nuova. Il server toglie uno dal giorno vecchio e aggiunge uno a oggi (voce `ultima_volta`). Ogni dispositivo sta quindi in una sola casella, e "oggi", "7 giorni" e "30 giorni" sono somme di caselle: nessuno conta due volte, senza nessun codice che lo riconosca.
