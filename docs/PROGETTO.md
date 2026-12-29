@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.33.1 e app Android 1.2.0 (29/12, richiesta di Simone: "Voglio averlo anche in app e anche il sistema con l'impronta"; da approvare):** nel pannello si entra con impronta, volto o blocco schermo, anche dentro l'app Android (`docs/PANNELLO-E-DESKTOP.md` 3.2). L'invito a scaricare l'APK nuovo arriva solo ai telefoni con la riga "Pannello"; per i cittadini non cambia niente.
+> **Versione 0.33.1 e app Android 1.2.0 (29/12, richiesta di Simone: "Voglio averlo anche in app e anche il sistema con l'impronta"; approvata il 29/12, PR 160):** nel pannello si entra con impronta, volto o blocco schermo, anche dentro l'app Android (`docs/PANNELLO-E-DESKTOP.md` 3.2). L'invito a scaricare l'APK nuovo arriva solo ai telefoni con la riga "Pannello"; per i cittadini non cambia niente.
 >
 > **Pannello, "Password dimenticata?" (29/12, richiesta di Simone, approvata il 29/12, PR 159; l'app non cambia versione):** link via email per scegliere una password nuova (`docs/PANNELLO-E-DESKTOP.md` 3.2).
 >
