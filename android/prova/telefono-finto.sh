@@ -47,11 +47,12 @@ done
 foto 6-articolo; controlla 'Articolo con la nostra barra' 'it.aprilialive.app:id/chiudi'; controlla 'Tasto per il browser' 'Apri nel browser'
 if tocca 'id/chiudi'; then sleep 4; foto 7-chiuso; controlla 'La X torna alle notizie' 'Cerca nelle notizie'; schermo | grep -q 'id/chiudi' && { echo '::error::la X non chiude'; esito=1; }; fi
 
-# Il pannello, dalla riga nelle Impostazioni: si apre nella nostra finestra e il telefono concede l'impronta
+# Il pannello, dalla riga nelle Impostazioni: si apre nella nostra finestra e il telefono concede l'impronta. Con i componenti vecchi l'app va avanti con la password
 apri 'impostazioni?pannello=si'; foto 8-impostazioni
 for _ in 1 2 3; do if tocca 'Numeri, notizie|"Pannello"'; then break; fi; adb shell input swipe 500 1800 500 600; sleep 3; done
 sleep 12; foto 9-pannello; controlla 'Pannello nella nostra finestra' 'it.aprilialive.app:id/chiudi'; controlla 'Pagina per entrare' 'Password dimenticata'
-if adb logcat -d -s ApriliaLive | grep 'impronta permessa'; then echo 'bene: impronta permessa'; else echo "::error::l'impronta non è disponibile"; adb logcat -d -s ApriliaLive; adb shell dumpsys webviewupdate | head -5; esito=1; fi
+if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 36 ]; then attesa='impronta permessa'; else attesa='impronta non disponibile'; fi
+if adb logcat -d -s ApriliaLive | grep "$attesa"; then echo "bene: $attesa"; else echo "::error::mi aspettavo: $attesa"; adb logcat -d -s ApriliaLive; adb shell dumpsys webviewupdate | head -5; esito=1; fi
 
 # Senza internet: l'app si apre lo stesso, con le ultime notizie scaricate
 adb shell svc wifi disable; adb shell svc data disable; sleep 3
