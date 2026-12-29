@@ -3,7 +3,7 @@ import { foglio, leggiCarattere, A4 } from './pdf.js';
 import { turniDelGiorno, spostaGiorni, daIso, nomeGiorno, settimanaDi, eFestivo, nomeFesta, numeroLeggibile, linkChiama, linkMappa, MESI } from './farmacie.js';
 import { INDIRIZZO_APP } from './config.js';
 
-const C = { verde: '#0F7A49', scuro: '#0A5E3D', chiaro: '#EAF5EF', lime: '#C6F432', testo: '#10231A', grigio: '#4B5E54', linea: '#D5E3DB', arancio: '#B84A00', pesca: '#FFF0E2', bianco: '#FFFFFF' };
+const C = { verde: '#0F7A49', scuro: '#0A5E3D', chiaro: '#EAF5EF', lime: '#C6F432', testo: '#10231A', grigio: '#4B5E54', linea: '#D5E3DB', arancio: '#B84A00', pesca: '#FFF0E2', bianco: '#FFFFFF', giallo: '#FFF3C4', bordoGiallo: '#EBCB62' };
 const MARGINE = 34, LARGO = A4.largo - MARGINE * 2, DESTRA = A4.largo - MARGINE;
 const PAGINA = `${INDIRIZZO_APP}farmacie`;
 const SENZA = 'Turno non ancora pubblicato';
@@ -63,40 +63,40 @@ export const nomeFile = (tipo, iso) => (tipo === 'mese' ? `farmacie-di-turno-apr
 // ---------- pezzi uguali nei due fogli ----------
 
 function testata(F, titolo) {
-  F.riquadro(0, 0, A4.largo, 112, { colore: C.verde });
-  F.riquadro(0, 112, A4.largo, 4, { colore: C.lime });
+  F.riquadro(0, 0, A4.largo, 90, { colore: C.verde });
+  F.riquadro(0, 90, A4.largo, 4, { colore: C.lime });
   // la croce delle farmacie, a sinistra
-  F.riquadro(MARGINE, 29, 54, 54, { colore: C.bianco, raggi: 14 });
-  F.riquadro(MARGINE + 20.5, 38, 13, 36, { colore: C.verde, raggi: 2.5 });
-  F.riquadro(MARGINE + 9, 49.5, 36, 13, { colore: C.verde, raggi: 2.5 });
-  const x = MARGINE + 68;
-  F.testo('Farmacie di turno ad Aprilia', x, 38, { misura: 12, peso: 'forte', colore: C.lime });
-  F.testo(titolo, x, 67, { misura: 28, peso: 'forte', colore: C.bianco, stretto: -0.5, entro: 345 });
-  F.testo('Ogni turno dura 24 ore: dalle 8:30 alle 8:30 del giorno dopo', x, 86, { misura: 10, peso: 'medio', colore: C.bianco });
-  F.riquadro(DESTRA - 38, 26, 38, 19, { colore: C.lime, raggi: 5 });
-  F.testo('LIVE', DESTRA - 19, 39.8, { misura: 12, peso: 'forte', colore: C.testo, da: 'centro' });
-  F.testo('Aprilia', DESTRA - 43, 40.5, { misura: 15, peso: 'forte', colore: C.bianco, da: 'destra', stretto: -0.2 });
-  F.legame(INDIRIZZO_APP, DESTRA - 95, 22, 95, 27);
+  F.riquadro(MARGINE, 19, 52, 52, { colore: C.bianco, raggi: 14 });
+  F.riquadro(MARGINE + 19.5, 27, 13, 36, { colore: C.verde, raggi: 2.5 });
+  F.riquadro(MARGINE + 8, 38.5, 36, 13, { colore: C.verde, raggi: 2.5 });
+  const x = MARGINE + 66;
+  F.testo('Farmacie di turno ad Aprilia', x, 34, { misura: 13, peso: 'forte', colore: C.lime });
+  F.testo(titolo, x, 65, { misura: 30, peso: 'forte', colore: C.bianco, stretto: -0.5, entro: 360 });
+  F.riquadro(DESTRA - 38, 20, 38, 19, { colore: C.lime, raggi: 5 });
+  F.testo('LIVE', DESTRA - 19, 33.8, { misura: 12, peso: 'forte', colore: C.testo, da: 'centro' });
+  F.testo('Aprilia', DESTRA - 43, 34.5, { misura: 15, peso: 'forte', colore: C.bianco, da: 'destra', stretto: -0.2 });
+  F.legame(INDIRIZZO_APP, DESTRA - 95, 16, 95, 27);
+  // L'avviso si legge prima dei turni. Sul foglio non si scrive a che ora comincia o finisce un turno: non ne siamo sicuri (richiesta di Simone, 29/12)
+  F.riquadro(MARGINE, 104, LARGO, 34, { colore: C.giallo, bordo: C.bordoGiallo, raggi: 9 });
+  F.riquadro(MARGINE + 9, 112, 18, 18, { colore: C.testo, raggi: 9 });
+  F.testo('!', MARGINE + 18, 125.6, { misura: 13, peso: 'forte', colore: C.giallo, da: 'centro' });
+  F.testo('Telefona sempre prima di andare', MARGINE + 36, 118.5, { misura: 11.5, peso: 'forte', colore: C.testo });
+  F.testo('Turni e orari possono cambiare e in questo foglio potrebbero esserci errori.', MARGINE + 36, 131, { misura: 9.4, peso: 'medio', colore: C.testo });
 }
 
 function fondo(F, { calendario }) {
-  const y = 736, a = 70, qr = 54;
+  const y = 742, a = 66, qr = 54;
   F.riquadro(MARGINE, y, LARGO, a, { colore: C.chiaro, raggi: 12 });
-  F.riquadro(MARGINE + 8, y + 8, qr, qr, { colore: C.bianco, raggi: 4 });
-  F.quadretti(CODICE, MARGINE + 11, y + 11, qr - 6, C.testo);
-  const colonna = (x, sopra, forte, sotto, misura = 12) => { F.testo(sopra, x, y + 21, { misura: 8.8, peso: 'medio', colore: C.grigio }); F.testo(forte, x, y + 38, { misura, peso: 'forte', colore: C.testo }); F.testo(sotto, x, y + 53, { misura: 8.8, peso: 'medio', colore: C.grigio }); };
-  colonna(MARGINE + 72, 'I turni possono cambiare', 'aprilialive.it/farmacie', 'Inquadra il codice e controlla');
-  F.legame(PAGINA, MARGINE, y, 218, a);
-  F.linea(256, y + 13, 256, y + a - 13, { colore: C.linea });
-  colonna(268, 'Di notte e nella pausa', 'Telefona prima', 'La farmacia può essere a chiamata');
-  F.linea(427, y + 13, 427, y + a - 13, { colore: C.linea });
-  F.testo('Emergenza', 439, y + 30, { misura: 8.8, peso: 'medio', colore: C.grigio });
-  F.testo('112', DESTRA - 12, y + 31, { misura: 14, peso: 'forte', colore: C.arancio, da: 'destra' });
-  F.testo('Guardia medica', 439, y + 51, { misura: 8.8, peso: 'medio', colore: C.grigio });
-  F.testo('116117', DESTRA - 12, y + 52, { misura: 10.5, peso: 'forte', colore: C.testo, da: 'destra', entro: 48 });
-  F.legame('tel:112', 432, y + 12, DESTRA - 432, 24); F.legame('tel:116117', 432, y + 37, DESTRA - 432, 22);
+  F.riquadro(MARGINE + 6, y + 6, qr, qr, { colore: C.bianco, raggi: 6 });
+  F.quadretti(CODICE, MARGINE + 9, y + 9, qr - 6, C.testo);
+  F.testo('Controlla chi è di turno oggi', MARGINE + 72, y + 20, { misura: 9.4, peso: 'medio', colore: C.grigio });
+  F.testo('aprilialive.it/farmacie', MARGINE + 72, y + 38, { misura: 15, peso: 'forte', colore: C.testo });
+  F.testo('Inquadra il codice con il telefono', MARGINE + 72, y + 53, { misura: 9.4, peso: 'medio', colore: C.grigio });
+  F.legame(PAGINA, MARGINE, y, 280, a);
+  const numero = (x, l, nome, cifre, tinta) => { F.riquadro(x, y + 9, l, a - 18, { colore: C.bianco, raggi: 9 }); F.testo(nome, x + l / 2, y + 24, { misura: 9, peso: 'medio', colore: C.grigio, da: 'centro' }); F.testo(cifre, x + l / 2, y + 45, { misura: 18, peso: 'forte', colore: tinta, da: 'centro' }); F.legame(`tel:${cifre}`, x, y + 9, l, a - 18); };
+  numero(DESTRA - 199, 88, 'Emergenza', '112', C.arancio); numero(DESTRA - 103, 94, 'Guardia medica', '116117', C.verde);
   const letto = calendario?.letto && daIso(calendario.letto);
-  F.testo(`Fonte: ${calendario?.fonte?.nome ?? 'farmaciediturno.org'}.${letto ? ` Aggiornato al ${letto.d} ${nomeMese(calendario.letto)}.` : ''} Foglio gratuito di Aprilia Live, non collegato al Comune di Aprilia.`, A4.largo / 2, 822, { misura: 7.6, peso: 'medio', colore: C.grigio, da: 'centro', entro: LARGO });
+  F.testo(`Fonte dei turni: ${calendario?.fonte?.nome ?? 'farmaciediturno.org'}.${letto ? ` Letti il ${letto.d} ${nomeMese(calendario.letto)}.` : ''} Foglio gratuito e non ufficiale di Aprilia Live.`, A4.largo / 2, 824, { misura: 8, peso: 'medio', colore: C.grigio, da: 'centro', entro: LARGO });
 }
 
 /** Il numero di telefono con la cornetta: toccandolo dal telefono parte la chiamata. I numeri sono lunghi uguali o quasi: si parte sempre dallo stesso punto, così stanno in colonna. */
@@ -115,7 +115,7 @@ function telefono(F, f, x, centro, { misura, pieno = false }) {
 function disegnaMese(F, giorni, di) {
   const settimane = [];
   for (const iso of giorni) { if (!settimane.length || settimanaDi(iso) === 1) settimane.push([]); settimane.at(-1).push(iso); }
-  const sopra = 128, stacco = 7, alta = Math.min(22, (728 - sopra - stacco * (settimane.length - 1)) / giorni.length);
+  const sopra = 147, stacco = 6, alta = Math.min(21, (735 - sopra - stacco * (settimane.length - 1)) / giorni.length);
   let y = sopra;
   for (const settimana of settimane) {
     settimana.forEach((iso, i) => {
@@ -146,7 +146,7 @@ function disegnaMese(F, giorni, di) {
 // ---------- la settimana ----------
 
 function disegnaSettimana(F, giorni, di) {
-  const sopra = 130, stacco = 8, alta = (726 - sopra - stacco * 6) / 7;
+  const sopra = 148, stacco = 7, alta = (734 - sopra - stacco * 6) / 7;
   giorni.forEach((iso, i) => {
     const y = sopra + i * (alta + stacco), centro = y + alta / 2, festa = eFestivo(daIso(iso)), tinta = festa ? C.arancio : C.verde, l = di(iso), x = MARGINE + 104, nome = nomeFesta(iso);
     F.riquadro(MARGINE, y, LARGO, alta, { colore: festa ? C.pesca : C.bianco, bordo: festa ? '#F3CFAE' : C.linea, raggi: 12 });

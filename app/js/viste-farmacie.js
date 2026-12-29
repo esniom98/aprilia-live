@@ -148,7 +148,7 @@ function calendario(ctx, stato, dati) {
     h('small', {}, giorno === oggi ? `OGGI, ${dataParole(giorno).toUpperCase()}` : dataParole(giorno).toUpperCase()),
     h('button', { type: 'button', class: 'farmacia-apri', onclick: () => apriScheda(ctx, f, conOrariDiOggi(dati, ctx.turno)) }, f.nome),
     f.indirizzo && h('span', {}, f.indirizzo),
-    h('span', {}, h('strong', {}, giorno < oggi ? 'Era di turno, dalle 8:30 al mattino dopo' : 'Di turno dalle 8:30 al mattino dopo')),
+    h('span', {}, h('strong', {}, giorno < oggi ? 'Era di turno' : 'Di turno')),
     h('span', {}, 'Di notte e nella pausa a chiamata: telefona prima.'),
     h('div', { class: 'scheda-tasti' },
       linkChiama(f) && h('a', { class: 'scheda-tasto chiama', href: linkChiama(f) }, 'Chiama'),
