@@ -1,11 +1,11 @@
-// L'invito a installare l'app: la striscia in cima (menù e notizie) e il riquadro nelle Impostazioni. I passi, telefono per telefono, sono in scarica/index.html.
+// L'invito a installare l'app: la striscia in cima (menù e notizie) e la riga nelle Impostazioni. I passi, telefono per telefono, sono in scarica/index.html.
 import { h, icona } from './dom.js';
 import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso, chiudiBanner } from './installa.js';
 
 export const PAGINA_SCARICA = 'scarica/';
 
 /** Un tocco dove il browser lo permette, altrimenti la pagina con i passi. */
-async function installaOra(ctx) {
+export async function installaOra(ctx) {
   if (!puoInstallareConUnTocco()) { location.href = PAGINA_SCARICA; return; }
   if (await installa()) { chiudiBanner(); ctx.ridisegna(); }
 }
@@ -19,9 +19,5 @@ export function bannerInstalla(ctx) {
     h('button', { type: 'button', class: 'banner-chiudi', 'aria-label': 'Chiudi l\'invito a installare', onclick: () => { chiudiBanner(); ctx.ridisegna(); } }, icona('M6 6l12 12M18 6L6 18')));
 }
 
-export function gruppoInstalla(ctx) {
-  if (installata()) return null; // già installata: la sezione non serve e non si mostra
-  return h('section', { class: 'gruppo', id: 'installa' }, h('h3', {}, 'Installa l\'app'),
-    h('p', { class: 'nota' }, 'Si apre con la sua icona, come le altre app. È gratis.'),
-    h('button', { type: 'button', class: 'pulsante', onclick: () => installaOra(ctx) }, puoInstallareConUnTocco() ? 'Installa l\'app' : 'Come si installa'));
-}
+/** La riga nelle Impostazioni serve solo a chi non ha ancora l'app. */
+export const siPuoInstallare = () => !installata();

@@ -21,7 +21,8 @@ import { busValidi, unisciReti } from './bus.js';
 import { statoBus } from './viste-bus.js';
 import { elezioniValide } from './elezioni.js';
 import { chiudiMappa } from './mappa.js';
-import { chiudiFoglio, vistaSalvate, vistaImpostazioni } from './viste.js';
+import { chiudiFoglio, vistaSalvate } from './viste.js';
+import { vistaImpostazioni } from './viste-impostazioni.js';
 import { vistaPrivacy, vistaContatti, vistaFonti } from './viste-info.js';
 import { vistaElezioni } from './viste-elezioni.js';
 

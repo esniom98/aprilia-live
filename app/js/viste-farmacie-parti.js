@@ -55,7 +55,7 @@ function apriFoglio(nome, ...contenuto) {
   chiudiFoglioFarmacie();
   const app = document.getElementById('app');
   app.style.setProperty('--hbarra', `${document.querySelector('.barra').offsetHeight}px`);
-  const chiudi = h('button', { type: 'button', class: 'foglio-chiudi', 'aria-label': 'Chiudi', onclick: chiudiFoglioFarmacie }, h('span', { class: 'altro-maniglia', 'aria-hidden': 'true' }));
+  const chiudi = h('button', { type: 'button', class: 'foglio-maniglia', 'aria-label': 'Chiudi', onclick: chiudiFoglioFarmacie }, h('span', { class: 'altro-maniglia', 'aria-hidden': 'true' }));
   const velo = h('div', { class: 'altro-velo farm-velo', onclick: (e) => { if (e.target === e.currentTarget) chiudiFoglioFarmacie(); }, onkeydown: (e) => { if (e.key === 'Escape') chiudiFoglioFarmacie(); } },
     h('div', { class: 'altro-foglio', role: 'dialog', 'aria-label': nome }, chiudi, ...contenuto));
   app.append(velo);

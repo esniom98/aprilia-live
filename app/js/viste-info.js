@@ -43,7 +43,7 @@ function vaiAlTitolo(i) {
 }
 const indice = (titoli) => h('nav', { class: 'info-indice', 'aria-label': 'Indice' }, h('ol', {}, titoli.map((t, i) => h('li', {}, h('button', { type: 'button', onclick: () => vaiAlTitolo(i) }, t)))));
 
-/** Accende e spegne le statistiche anonime, come nelle Impostazioni. */
+/** Accende e spegne le statistiche anonime: la scelta è solo qui, nella pagina Privacy. */
 function sceltaStatistiche(ctx) {
   if (!contaPossibile()) return h('p', {}, h('strong', {}, 'Su questo dispositivo sono spente.'));
   return h('div', { class: 'riga info-scelta' }, h('span', { id: 'info-conteggio' }, 'Statistiche anonime'),
@@ -78,6 +78,3 @@ function vista(nome, ctx) {
 export const vistaPrivacy = (ctx) => vista('privacy', ctx);
 export const vistaContatti = (ctx) => vista('contatti', ctx);
 export const vistaFonti = (ctx) => vista('fonti', ctx);
-
-/** Le tre righe in fondo alle Impostazioni. */
-export const righeInfo = (ctx) => VISTE_INFO.map((v) => h('button', { type: 'button', class: 'riga-info', onclick: () => ctx.vai(v) }, NOMI[v]));

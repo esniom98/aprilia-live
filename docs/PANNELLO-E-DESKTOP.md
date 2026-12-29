@@ -66,7 +66,7 @@ Senza Play Store nessuno conta le installazioni per noi: lo fa l'app.
 - **Installazioni da sempre**: prime aperture dell'app installata.
 - **Usate questo mese**: dispositivi che l'hanno aperta almeno una volta nel mese. **È il numero più affidabile.**
 - **Utilizzo**: totali di schede aperte, fasce orarie, articoli aperti per giornale. **Mai quello che si scrive o si cerca** (tolto il 24/12: in una ricerca può esserci il nome di una persona).
-- **Si può spegnere** in Impostazioni → Privacy e nella pagina Privacy. Chi ha chiesto al browser di non essere seguito è già fuori.
+- **Si può spegnere** nella pagina Privacy. Chi ha chiesto al browser di non essere seguito è già fuori.
 
 **Limiti.**
 - La disinstallazione non si può vedere: quel dispositivo smette solo di comparire.
@@ -297,11 +297,11 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 **Cosa vede il cittadino**
 - **L'avviso**: testata colorata con versione e titolo, messaggio, elenco "Cosa è cambiato". Ogni voce ha il simbolo della scheda e un'etichetta: **Novità**, **Migliorato** o **Corretto**.
 - **Lo scaricamento**: percentuale e fasi. Se la connessione cade, resta la versione di prima.
-- **"Novità dell'app"**, dentro Altro: la storia di tutte le versioni, sempre leggibile.
+- **"Novità dell'app"**: la storia di tutte le versioni. **Tolta nella 0.32.0** (scelta di Simone, 29/12): resta in `dati/novita.json` per l'admin.
 
 **Cosa decide Simone dal pannello**: titolo, messaggio, voci (aggiungere, togliere, riordinare, etichetta, simbolo), colore della testata, simbolo o foto, scritta del tasto, obbligatorio o no, avviso anche sul sito, a chi e quando. L'anteprima del telefono cambia mentre scrive. Le voci arrivano già scritte da Claude insieme alla versione.
 
-**Costruita nella 0.20.0** (`app/js/novita.js`, `aggiornamento.js`), tranne foto, avviso sul sito, scelta di chi la riceve e orario, che arrivano con il pannello. `dati/versione.json` può avere `novita` (elenco di `tipo`, `sezione`, `titolo`, `testo`), `colore`, `simbolo` e `tasto`; le istruzioni sono nel file. Senza `novita` compare la finestra semplice di prima. La storia delle versioni sta in `dati/novita.json` e si legge in Impostazioni, alla voce "Novità dell'app". La finestra resta spenta finché `versione` non supera quella dell'app.
+**Costruita nella 0.20.0** (`app/js/novita.js`, `aggiornamento.js`), tranne foto, avviso sul sito, scelta di chi la riceve e orario, che arrivano con il pannello. `dati/versione.json` può avere `novita` (elenco di `tipo`, `sezione`, `titolo`, `testo`), `colore`, `simbolo` e `tasto`; le istruzioni sono nel file. Senza `novita` compare la finestra semplice di prima. La storia delle versioni sta in `dati/novita.json` (dalla 0.32.0 non si legge più nell'app). La finestra resta spenta finché `versione` non supera quella dell'app.
 
 **Limiti da tenere**: al massimo cinque voci e testi brevi, così il tasto si vede senza scorrere sui telefoni comuni; con testi grandi scorre solo l'elenco e il tasto resta fermo in basso.
 

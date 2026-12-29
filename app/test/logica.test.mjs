@@ -135,7 +135,7 @@ test('datiPiuVecchi: la copia di riserva vecchia non sostituisce le notizie più
 });
 
 // Stili scelti dall'utente: tutti i colori presenti e testi leggibili (contrasto WCAG) in scuro e in chiaro.
-import { STILI, trovaStile, STILE_PREDEFINITO, COLORI_CATEGORIE } from '../js/stili.js';
+import { STILI, trovaStile, STILE_PREDEFINITO } from '../js/stili.js';
 const luce = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -157,8 +157,12 @@ test('stili: colori completi e testi leggibili', () => {
     assert.ok(contrasto(c.etichetta, c.scheda) >= 4.5, `${dove}: etichetta categoria`);
     assert.ok(contrasto(c.attivo, c.scheda) >= 3, `${dove}: tasto attivo in basso`);
     assert.ok(contrasto(c['cat-colore'], c.scheda) >= 4.5 && contrasto(c['ora-colore'], c.scheda) >= 4.5, `${dove}: colori Ultim'ora`);
-    if (st.coloriCategorie) for (const [cat, [scuro, chiaro]] of Object.entries(COLORI_CATEGORIE)) assert.ok(contrasto(modo === 'scuro' ? scuro : chiaro, c.scheda) >= 4.5, `${dove}: colore di ${cat}`);
   }
+});
+
+test('chi usava uno stile tolto passa a uno dei tre rimasti', () => {
+  assert.deepEqual(STILI.map((s) => s.id), ['live', 'cielo', 'notte']);
+  for (const [vecchio, nuovo] of [['giornale', 'notte'], ['schede', 'cielo'], ['blunotte', 'live'], ['riquadri', 'notte'], ['colori', 'live'], ['tramonto', 'notte'], ['bosco', 'live']]) assert.equal(trovaStile(vecchio).id, nuovo);
 });
 
 test('contrasto alto: con tutti gli stili, scuro e chiaro, i testi si leggono ancora meglio', async () => {
@@ -173,7 +177,6 @@ test('contrasto alto: con tutti gli stili, scuro e chiaro, i testi si leggono an
     assert.ok(contrasto(c.attivo, c.scheda) >= 3, `${dove}: tasto attivo in basso`);
     assert.ok(contrasto(c.accento, c.scheda) >= 3 || contrasto(c.accento, c.sfondo) >= 3, `${dove}: tasti colorati visibili`);
     assert.ok(contrasto(c['cat-colore'], c.scheda) >= 4.5 && contrasto(c['ora-colore'], c.scheda) >= 4.5, `${dove}: colori Ultim'ora`);
-    if (st.coloriCategorie) for (const [cat, [scuro, chiaroCat]] of Object.entries(COLORI_CATEGORIE)) assert.ok(contrasto(chiaro ? chiaroCat : scuro, c.scheda) >= 4.5, `${dove}: colore di ${cat}`);
   }
   assert.deepEqual(coloriStile('live', false), trovaStile('live').scuro); // senza contrasto alto: colori dello stile, invariati
 });

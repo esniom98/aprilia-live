@@ -9,7 +9,8 @@ import { indirizzo, leggiIndirizzo } from './indirizzi.js';
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
 import { attivaScorrimento } from './scorri.js';
-import { vistaHome, vistaCerca, vistaSalvate, vistaImpostazioni, vistaOggi, chiudiFoglio } from './viste.js';
+import { vistaHome, vistaCerca, vistaSalvate, vistaOggi, chiudiFoglio } from './viste.js';
+import { vistaImpostazioni } from './viste-impostazioni.js';
 import { vistaFarmacie, statoPaginaFarmacie } from './viste-farmacie.js';
 import { chiudiFoglioFarmacie } from './viste-farmacie-parti.js';
 import { vistaMenu } from './viste-menu.js';
@@ -58,6 +59,8 @@ const ctx = {
   scegliZonaRifiuti: false,
   farmacie: null,
   farmacieErrore: false,
+  impPagina: null, // la pagina aperta dentro le Impostazioni (viste-impostazioni.js)
+  daImpostazioni: false, // Privacy, Contatti o Fonti aperte da lì: ‹ ci riporta
   vista: 'menu', // si apre sul menù (o sulle notizie, se l'utente lo sceglie nelle Impostazioni)
   categoria: 'top',
   ricerca: '',
@@ -88,6 +91,7 @@ const ctx = {
   mostraBus(strumento) { Object.assign(ctx, { busStrumento: strumento, busStato: { ...statoBus(), posizione: ctx.busStato.posizione } }); disegna(); contenuto.scrollTop = 0; },
   mostraElezioni(strumento, solo = null) { Object.assign(ctx, { elStrumento: strumento, elCandidato: null, elSolo: solo }); disegna(); contenuto.scrollTop = 0; },
   apriCandidato(id) { ctx.elCandidato = id; disegna(); contenuto.scrollTop = 0; },
+  apriImpostazione(pagina) { ctx.impPagina = pagina; disegna(); contenuto.scrollTop = 0; },
   cercaNecrologi(aperta) { Object.assign(ctx, { necCercaAperta: aperta, necCerca: '' }); disegna(); contenuto.scrollTop = 0; },
   caricaFarmacie: () => caricaFarmacie(),
   caricaCosaButto: () => caricaCosaButto(),
@@ -206,13 +210,15 @@ function disegna(pezzi) {
   aggiornaStato();
   // la freccia ‹ torna al menù: c'è in tutte le sezioni (non nel menù e non nelle pagine della barra in basso)
   $('indietro-farmacie').hidden = !SEZIONI.includes(ctx.vista) && !['cerca', 'salvate', 'impostazioni', ...VISTE_INFO].includes(ctx.vista);
+  $('indietro-farmacie').setAttribute('aria-label', ctx.daImpostazioni || ctx.impPagina ? 'Torna alle Impostazioni' : 'Torna al menù');
   const tastiAlto = tastiTesta(ctx); // lente e segnalibro nelle Notizie, Impostazioni nel menù
   $('testa-tasti').replaceChildren(...tastiAlto);
   $('testa-tasti').hidden = !tastiAlto.length;
   disegnaBarra(ctx); // la barra in basso: il tasto acceso dice dove si è
 }
 
-function vai(vista) {
+// pagina: quella da riaprire dentro le Impostazioni
+function vai(vista, pagina = null) {
   chiudiFoglioFarmacie();
   chiudiMappa();
   chiudiFoglio();
@@ -225,6 +231,9 @@ function vai(vista) {
   if (vista === 'bus') caricaBus();
   if (vista === 'elezioni') caricaElezioni();
   if (vista !== 'cerca') ctx.ricerca = ''; // lasciando "Cerca" il testo e i risultati si svuotano
+  const info = VISTE_INFO.includes(vista);
+  ctx.daImpostazioni = info && (ctx.vista === 'impostazioni' || ctx.daImpostazioni);
+  if (!ctx.daImpostazioni) ctx.impPagina = pagina;
   ctx.vista = vista;
   contaScheda(vista);
   disegna();
@@ -406,7 +415,16 @@ function chiudiCandidato() {
   ctx.elCandidato = null; disegna(); contenuto.scrollTop = 0;
   return true;
 }
-$('indietro-farmacie').addEventListener('click', () => { if (!chiudiCandidato()) vaiAlMenu(); });
+// da una pagina delle Impostazioni si torna all'elenco, sulla riga da cui si era partiti; da Privacy, Contatti e Fonti dove le si era aperte
+function indietroImpostazioni() {
+  if (ctx.daImpostazioni) { const riga = ctx.vista; vai('impostazioni', ctx.impPagina); fuocoSuRiga(riga); return true; }
+  if (ctx.vista !== 'impostazioni' || !ctx.impPagina) return false;
+  const riga = ctx.impPagina;
+  ctx.apriImpostazione(null); fuocoSuRiga(riga);
+  return true;
+}
+const fuocoSuRiga = (nome) => contenuto.querySelector(`[data-fuoco="riga-${nome}"]`)?.focus();
+$('indietro-farmacie').addEventListener('click', () => { if (!indietroImpostazioni() && !chiudiCandidato()) vaiAlMenu(); });
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => applicaTema(ctx.impostazioni));
 document.addEventListener('al-installabile', () => { if (ctx.vista === 'impostazioni') disegna(); });
 
@@ -481,7 +499,7 @@ function chiudiSceltaZona() {
   return true;
 }
 attivaIndietro({
-  chiudiSovrapposto: () => chiudiFoglioFarmacie() || chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiCosaButto() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
+  chiudiSovrapposto: () => chiudiFoglioFarmacie() || chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiCosaButto() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato() || indietroImpostazioni(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
   siTrovaInTop: () => ctx.vista === 'menu' && contenuto.scrollTop < 40, // dal menù Indietro esce dall'app; da ogni altra schermata torna al menù
   vaiInTop: () => { ctx.ricerca = ''; if (ctx.vista === 'home' && ctx.categoria !== 'top') { ctx.categoria = 'top'; vai('home'); $('schede').scrollLeft = 0; } else vai('menu'); },
   bloccato: () => !$('aggiornamento').hidden,

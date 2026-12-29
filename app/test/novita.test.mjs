@@ -1,8 +1,8 @@
-// Novità delle versioni: finestra di aggiornamento e storia nelle Impostazioni.
+// Novità delle versioni: finestra di aggiornamento e storia in dati/novita.json.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { vociNovita, dataVersione } from '../js/novita.js';
+import { vociNovita } from '../js/novita.js';
 import { VERSIONE_APP, FILE_APP } from '../js/config.js';
 
 const leggi = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
@@ -14,17 +14,11 @@ test('le voci scritte male si saltano e non se ne mostrano più di cinque', () =
   assert.deepEqual(vociNovita(undefined), []);
 });
 
-test('la data si legge in italiano, se è scritta bene', () => {
-  assert.equal(dataVersione('2026-12-04'), '4 dicembre');
-  assert.equal(dataVersione('2026-13-04'), '');
-  assert.equal(dataVersione(undefined), '');
-});
-
 test('novita.json: la versione in uso è la prima e tutte le voci sono scritte bene', () => {
   const { versioni } = JSON.parse(leggi('dati/novita.json'));
   assert.equal(versioni[0].versione, VERSIONE_APP);
   for (const v of versioni) {
-    assert.ok(dataVersione(v.data), v.versione);
+    assert.match(v.data, /^\d{4}-\d{2}-\d{2}$/, v.versione);
     assert.equal(vociNovita(v.voci).length, v.voci.length, v.versione);
   }
 });

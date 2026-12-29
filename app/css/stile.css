@@ -8,7 +8,7 @@
   --raggio: 18px; --cat-colore: #B4E05C; --ora-colore: #8DB8FF;
   --etichetta: #C6F432; --etichetta-foto: #C6F432; --attivo: #C6F432;
   --scala-testo: 1; --tocco: 44px; /* Impostazioni > Testo e tasti: dimensione del testo e misura dei tasti */
-  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-titoli: var(--font);
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: dark;
 }
 :root[data-tema="chiaro"] {
@@ -64,7 +64,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .grande { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; min-height: 220px; border-radius: calc(var(--raggio) + 4px); overflow: hidden; background: var(--immagine); border: 0; padding: 0; text-align: left; }
 .grande img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .grande .testo { position: relative; padding: 40px 16px 14px; background: linear-gradient(to top, rgba(10,15,30,.95) 55%, rgba(10,15,30,0)); color: #EEF3FF; display: flex; flex-direction: column; gap: 4px; }
-.etichetta-cat { font-size: calc(11px * var(--scala-testo)); font-weight: 800; color: var(--cat, var(--etichetta)); letter-spacing: 1px; text-transform: uppercase; }
+.etichetta-cat { font-size: calc(11px * var(--scala-testo)); font-weight: 800; color: var(--etichetta); letter-spacing: 1px; text-transform: uppercase; }
 .grande .etichetta-cat { color: var(--etichetta-foto); }
 .grande h2 { margin: 0; font-size: calc(19px * var(--scala-testo)); line-height: 1.2; font-weight: 800; }
 .meta { font-size: calc(12px * var(--scala-testo)); color: var(--secondario); }
@@ -179,7 +179,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .barra-avanzamento { height: 8px; border-radius: 4px; background: var(--sfondo); overflow: hidden; }
 .barra-avanzamento > div { height: 100%; background: var(--accento); }
 
-/* finestra di aggiornamento con le novità, e storia delle versioni nelle Impostazioni */
+/* finestra di aggiornamento con le novità */
 .nov-finestra { padding: 0; gap: 0; overflow: hidden; max-height: calc(100dvh - 44px); }
 .nov-testata { --a: #2E6FD0; --b: #7A4FDC; position: relative; flex: none; overflow: hidden; padding: 20px 104px 18px 22px; background: linear-gradient(125deg, var(--a), var(--b)); color: #FFFFFF; font-size: calc(14px * var(--scala-testo)); font-weight: 700; }
 .nov-testata[data-colore="verde"] { --a: #10854F; --b: #0A5E3D; } .nov-testata[data-colore="petrolio"] { --a: #0B7F86; --b: #09566B; } .nov-testata[data-colore="viola"] { --a: #7A4FDC; --b: #4F2D9E; } .nov-testata[data-colore="rosso"] { --a: #C7432E; --b: #94281D; }
@@ -193,8 +193,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nov-tipo { padding: 1px 8px; border-radius: 7px; background: #C6F432; color: #0B1220; font-size: calc(12px * var(--scala-testo)); font-weight: 700; } .nov-tipo.migliorato { background: #8DB9FF; } .nov-tipo.corretto { background: #FFC76B; }
 .nov-scarico { display: flex; justify-content: space-between; gap: 12px; }
 .nov-passi li { display: flex; align-items: center; gap: 12px; color: var(--secondario); } .nov-passi svg { width: 22px; height: 22px; } .nov-passi :is(.fatto, .ora) { color: var(--testo); font-weight: 600; }
-.nov-storia { display: flex; flex-direction: column; gap: 16px; } .nov-storia section { display: flex; flex-direction: column; gap: 10px; } .nov-storia section + section { padding-top: 16px; border-top: 1px solid var(--linea); }
-.nov-versione { display: flex; justify-content: space-between; gap: 12px; } .nov-versione span { color: var(--secondario); } .nov-versione .nov-in-uso { color: var(--etichetta); font-weight: 700; }
 
 .banner { flex: none; display: flex; align-items: center; gap: 10px; background: var(--scheda); color: var(--testo); border-radius: var(--raggio); padding: 8px 4px 8px 10px; }
 .banner img { flex: none; border-radius: 11px; }
@@ -227,25 +225,36 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .avviso { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); margin: 0; background: var(--accento); color: var(--su-accento); font-size: calc(14px * var(--scala-testo)); font-weight: 800; padding: 10px 16px; border-radius: 22px; z-index: 6; opacity: 0; transition: opacity .2s; pointer-events: none; width: max-content; max-width: calc(100% - 32px); text-align: center; }
 .avviso.visibile { opacity: 1; }
 
-/* titoli: nello stile Giornale hanno le grazie */
-.nome-logo, .titolo-vista, .grande h2, .scheda-notizia h3, .finestra h2 { font-family: var(--font-titoli); }
-
-/* Impostazioni: scelta dello stile (riquadri con un'anteprima dei colori) */
-.stili { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.stile-btn { border: 2px solid var(--linea); background: none; border-radius: 14px; padding: 6px 6px 8px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: calc(13px * var(--scala-testo)); font-weight: 700; min-height: 44px; }
-.stile-btn[aria-pressed="true"] { border-color: var(--attivo); box-shadow: inset 0 0 0 1px var(--attivo); }
-.anteprima-stile { width: 100%; height: 44px; border-radius: 9px; background: var(--a-sfondo); padding: 6px; display: flex; flex-direction: column; gap: 4px; border: 1px solid rgba(127,127,127,.25); }
-.anteprima-stile span { display: block; border-radius: 3px; background: var(--a-scheda); height: 9px; }
-.anteprima-stile span:first-child { width: 45%; background: var(--a-accento); }
-/* Impostazioni: voci secondarie che si aprono con un tocco */
-.voci { background: var(--scheda); border-radius: var(--raggio); flex: none; overflow: hidden; }
-.voce-altro + .voce-altro { border-top: 1px solid var(--linea); }
-.voce-altro summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 16px; font-size: calc(15px * var(--scala-testo)); font-weight: 600; cursor: pointer; }
-.voce-altro summary::-webkit-details-marker { display: none; }
-.voce-altro summary .valore { margin-left: auto; color: var(--secondario); font-weight: 500; font-size: calc(14px * var(--scala-testo)); }
-.voce-altro summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--secondario); border-bottom: 2px solid var(--secondario); transform: rotate(45deg); margin: -4px 4px 0 0; transition: transform .15s; flex: none; }
-.voce-altro[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
-.voce-altro .dentro { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+/* Impostazioni (viste-impostazioni.js): righe che aprono la loro pagina, con la scelta attuale sotto il nome */
+.imp-titolo { margin: 8px 4px -4px; flex: none; font-size: calc(13px * var(--scala-testo)); font-weight: 700; color: var(--secondario); }
+.imp-riquadro { background: var(--scheda); border-radius: var(--raggio); overflow: hidden; flex: none; }
+.imp-riga { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 9px 16px; border: 0; background: none; text-align: left; font-size: calc(16px * var(--scala-testo)); font-weight: 600; }
+.imp-riga + .imp-riga::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; height: 1px; background: var(--linea); }
+.imp-riga::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--secondario); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.imp-riga > svg { flex: none; color: var(--attivo); }
+.imp-riga > span { flex: 1; min-width: 0; }
+.imp-riga small { display: block; margin-top: 1px; font-size: calc(13px * var(--scala-testo)); font-weight: 500; color: var(--secondario); }
+.imp-riga:focus-visible { outline-offset: -3px; }
+.imp-corpo { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.imp-corpo .riga, .imp-corpo .blocco { font-size: calc(16px * var(--scala-testo)); font-weight: 600; }
+.imp-corpo .nota, .imp-corpo .riga small { font-size: calc(13px * var(--scala-testo)); font-weight: 500; }
+.imp-corpo .segmenti button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--tocco); }
+.imp-corpo .segmenti svg { width: 17px; height: 17px; }
+.imp-prova { padding: 14px; border-radius: 14px; background: var(--sfondo); }
+.imp-prova strong { display: block; font-size: calc(17px * var(--scala-testo)); line-height: 1.25; }
+.imp-prova span { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); }
+/* gli stili: un telefono in miniatura per ognuno */
+.imp-stili { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.imp-stile { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 0; border: 0; background: none; color: var(--secondario); font-size: calc(14px * var(--scala-testo)); font-weight: 700; }
+.imp-stile[aria-pressed="true"] { color: var(--testo); }
+.imp-mini { width: 100%; max-width: 130px; height: 170px; padding: 9px; display: flex; flex-direction: column; gap: 5px; border-radius: 14px; background: var(--m-sfondo); box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .35); }
+.imp-stile[aria-pressed="true"] .imp-mini { outline: 3px solid var(--attivo); outline-offset: 2px; }
+.imp-mini i { flex: 1; border-radius: 4px; background: var(--m-scheda); }
+.imp-mini .nome, .imp-mini .tasti { flex: none; height: 8px; }
+.imp-mini .nome { width: 52%; background: var(--m-testo); }
+.imp-mini .foto { flex: 2; position: relative; background: var(--m-foto); }
+.imp-mini .foto::after { content: ""; position: absolute; left: 6px; bottom: 6px; width: 38%; height: 6px; border-radius: 3px; background: var(--m-accento); }
+.imp-mini .tasti { background: linear-gradient(90deg, var(--m-accento) 0 28%, transparent 0 36%, var(--m-scheda) 0 64%, transparent 0 72%, var(--m-scheda) 0); }
 
 /* ===== Testo e tasti (Impostazioni): valgono con tutti gli stili ===== */
 .blocco { display: flex; flex-direction: column; gap: 8px; font-size: calc(15px * var(--scala-testo)); }
@@ -254,7 +263,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* Dimensione del testo: tutte le scritte (tranne il nome in alto) crescono insieme */
 :root[data-testo="grande"] { --scala-testo: 1.2; }
 :root[data-testo="molto-grande"] { --scala-testo: 1.4; }
-:root[data-testo="grande"] .stili, :root[data-testo="molto-grande"] .stili { grid-template-columns: repeat(3, 1fr); }
+:root[data-testo="molto-grande"] .imp-corpo .segmenti button { font-size: 16px; } :root[data-testo="molto-grande"] .imp-corpo .segmenti svg { display: none; }
 :root[data-testo="molto-grande"] .miniatura { width: 76px; height: 76px; }
 /* Tasti più grandi: area da toccare di 56 punti e icone più grandi */
 :root[data-tasti-grandi] { --tocco: 56px; }
@@ -270,12 +279,11 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-tasti-grandi] .interruttore { width: 64px; height: 38px; border-radius: 19px; }
 :root[data-tasti-grandi] .interruttore::after { width: 32px; height: 32px; }
 :root[data-tasti-grandi] .interruttore[aria-checked="true"]::after { transform: translateX(26px); }
-:root[data-tasti-grandi] .voce-altro summary { min-height: 62px; }
+:root[data-tasti-grandi] .imp-riga { min-height: 68px; }
 :root[data-tasti-grandi] .foglio-chiudi { width: 56px; height: 56px; }
-:root[data-tasti-grandi] .stile-btn { min-height: 56px; }
 :root[data-tasti-grandi] .scheda-notizia .meta { min-height: 42px; } /* i tasti da 56 non coprono il sottotitolo */
 /* Contrasto alto: i colori li cambia stili.js (sfondi nero o bianco); qui bordi netti, niente testi sbiaditi */
-:root[data-contrasto-alto] .scheda-notizia, :root[data-contrasto-alto] .gruppo, :root[data-contrasto-alto] .voci, :root[data-contrasto-alto] .riga-fonte,
+:root[data-contrasto-alto] .scheda-notizia, :root[data-contrasto-alto] .gruppo, :root[data-contrasto-alto] .imp-riquadro, :root[data-contrasto-alto] .imp-prova, :root[data-contrasto-alto] .riga-fonte,
 :root[data-contrasto-alto] .scheda-btn, :root[data-contrasto-alto] .segmenti, :root[data-contrasto-alto] .campo input, :root[data-contrasto-alto] .pulsante.secondario { box-shadow: inset 0 0 0 2px var(--linea); }
 :root[data-contrasto-alto] .scheda-btn[aria-current="true"], :root[data-contrasto-alto] .segmenti button[aria-pressed="true"] { box-shadow: none; }
 :root[data-contrasto-alto] .grande .testo { background: linear-gradient(to top, rgba(0,0,0,.97) 65%, rgba(0,0,0,0)); }
@@ -844,9 +852,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .info-tasti { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; } .info-copia { background: none; color: var(--testo); border: 1.5px solid var(--linea); }
 .info a.info-tasto { color: var(--su-accento); font-weight: 800; align-self: flex-start; text-decoration: none; display: inline-flex; align-items: center; box-sizing: border-box; }
 .info-altre { display: flex; gap: 8px 24px; flex-wrap: wrap; padding: 0 16px; flex: none; } .info-altre a { min-height: 44px; display: inline-flex; align-items: center; font-size: calc(15px * var(--scala-testo)); }
-.riga-info { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0 16px; border: 0; background: none; color: inherit; font: inherit; font-size: calc(15px * var(--scala-testo)); font-weight: 600; text-align: left; border-top: 1px solid var(--linea); }
-.riga-info::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--secondario); border-top: 2px solid var(--secondario); transform: rotate(45deg); margin-right: 4px; flex: none; }
-:root[data-tasti-grandi] .riga-info { min-height: 62px; }
 
 /* ---------- Carburanti (0.23.0): classifica e mappa dei prezzi. Colore arancione --c-carburanti ---------- */
 .carb-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-carburanti); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; margin-right: 8px; }
@@ -925,7 +930,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .turno-condividi { min-height: max(34px, var(--tocco)); border: 0; border-radius: 10px; background: rgba(10,15,30,.1); color: #0A0F1E; font: inherit; font-weight: 800; font-size: calc(13px * var(--scala-testo)); margin-right: 4px; }
 .farm-velo .altro-foglio { padding-bottom: 20px; }
 .farm-velo .altro-foglio > * { max-width: 100%; }
-.foglio-chiudi { display: block; width: 100%; height: 22px; padding: 4px 0 0; border: 0; background: none; }
+.foglio-maniglia { display: block; width: 100%; height: 22px; padding: 4px 0 0; border: 0; background: none; }
 .serv-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .serv-tessera { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border: 2px solid transparent; border-radius: 16px; background: var(--scheda); color: var(--testo); font: inherit; text-align: left; }
 .serv-tessera[aria-pressed="true"] { border-color: var(--c-farmacie); }

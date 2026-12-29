@@ -454,7 +454,7 @@ Simone: il menù è funzionale ma "un po' datato", serve un ammodernamento "senz
 - **2 · Riquadri con foto (consigliata):** foto grande della notizia in alto, Meteo e Farmacie affiancati, poi Rifiuti, Bus, Necrologi e Numeri utili. L'indirizzo della farmacia resta nella pagina Farmacie.
 - **3 · Cielo e colori:** meteo in testa su sfondo color cielo, card sfumate nel colore della sezione. La più vivace e la più lontana dallo stile di oggi.
 
-Da curare nella costruzione: notizia senza foto (segnaposto della categoria), contrasto alto, tasti grandi e gli altri nove stili dell'app.
+Da curare nella costruzione: notizia senza foto (segnaposto della categoria), contrasto alto, tasti grandi e gli altri stili dell'app.
 
 ### Secondo giro (23 dicembre)
 
@@ -465,7 +465,7 @@ Simone: "2 e soprattutto la 3 mi intrigano molto. Fai altri esempi su questa lin
 - **6 · Colori pieni (consigliata):** come la 4, con card a colori pieni e scritte bianche.
 - **7 · Vetro colorato:** sfondo sfumato a più colori e card trasparenti.
 
-Da curare nella costruzione: colore del cielo secondo ora e tempo, notizie con foto mancante, poco chiara o verticale, contrasto alto e gli altri nove stili.
+Da curare nella costruzione: colore del cielo secondo ora e tempo, notizie con foto mancante, poco chiara o verticale, contrasto alto e gli altri stili.
 
 ### Terzo giro (23 dicembre)
 

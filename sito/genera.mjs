@@ -13,7 +13,7 @@ import { anteprima } from './anteprime.mjs';
 export const DOMINIO = 'https://aprilialive.it';
 const RADICE = fileURLToPath(new URL('..', import.meta.url));
 // I dati che l'app legge (gli altri file di dati/ servono solo al raccoglitore)
-const DATI = ['notizie', 'versione', 'novita', 'meteo', 'farmacie', 'turno', 'calendario-turni', 'rifiuti', 'cosa-butto', 'necrologi', 'numeri', 'carburanti', 'bus', 'cotral', 'treni', 'elezioni', 'elezioni-notizie'];
+const DATI = ['notizie', 'versione', 'meteo', 'farmacie', 'turno', 'calendario-turni', 'rifiuti', 'cosa-butto', 'necrologi', 'numeri', 'carburanti', 'bus', 'cotral', 'treni', 'elezioni', 'elezioni-notizie'];
 const STATO_MAPPA = 'mappa-stato.json'; // pubblicato con il sito: per ogni pagina l'impronta del testo e quando è cambiato
 const NOMI_BREVI = { menu: 'Aprilia Live', home: 'Notizie', farmacie: 'Farmacie', bus: 'Trasporti', rifiuti: 'Rifiuti', oggi: 'Meteo', numeri: 'Numeri utili', carburanti: 'Carburanti' };
 const VIE_MENU = ['menu', 'home', 'farmacie', 'bus', 'rifiuti', 'oggi', 'numeri', 'carburanti', 'fonti', 'contatti', 'privacy'];
