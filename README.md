@@ -16,7 +16,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `app/` | L'app (web, installabile su iPhone; è la stessa che si vede nell'app Android) |
 | `android/` | L'app Android: mostra aprilialive.it in una finestra sua, senza Chrome. La costruisce `android.yml`; `prova/` la apre su un telefono finto. Il file firmato sta in `app/scarica/` |
 | `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio, già disegnata per il computer (`computer.mjs`) e leggibile da Google; `anteprime.mjs` decide immagine e testi dei link condivisi, `condivise.mjs` fa le pagine `/n/...` delle notizie condivise |
-| `admin/` | Il pannello admin (`pubblico/`: pagine, `server/`: accesso, salvataggi e conteggi anonimi). Online su `admin.aprilialive.it` con `pubblica-pannello.yml` |
+| `admin/` | Il pannello admin (`pubblico/`: pagine, `server/`: accesso, salvataggi, conteggi anonimi e numeri di Google). Online su `admin.aprilialive.it` con `pubblica-pannello.yml` |
 | `sicurezza/` | Copia di sicurezza del progetto fuori da GitHub e lettura delle scadenze di chiavi e dominio, una volta al giorno (`proteggi.yml`). Come si riprende una copia: [docs/SICUREZZA.md](docs/SICUREZZA.md) |
 
 ## Provare il raccoglitore
@@ -43,7 +43,7 @@ cd app && npm test       # prove della logica
 ## Provare il pannello admin
 
 ```
-cd admin && npm test            # accesso, salvataggi, conteggi
+cd admin && npm test            # accesso, salvataggi, conteggi, Google
 npm run prova -- --esempio      # lo apre su http://localhost:8787 con i dati del progetto (non li tocca) e conteggi inventati
 ```
 Serve Node 22.

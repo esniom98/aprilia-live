@@ -1,6 +1,7 @@
 -- Solo totali: nessun codice della persona o del dispositivo, nessun indirizzo di rete.
 -- giorno: il giorno. dove: 'app' o 'sito'. Le voci sui dispositivi sono spiegate in totali.mjs.
 -- Fino al 29/12/2026 si contava in un altro modo (persone, persone_settimana, persone_mese, nuove, versione, ultima, in_uso): il pannello non le legge più.
+-- voce 'arrivo': da quale sito arriva una visita, solo il nome. voce 'condivisa': aperture dei link mandati con Condividi. Si tengono 90 giorni.
 CREATE TABLE IF NOT EXISTS totali (
   giorno TEXT NOT NULL,
   voce TEXT NOT NULL,

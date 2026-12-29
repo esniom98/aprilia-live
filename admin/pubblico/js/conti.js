@@ -78,6 +78,8 @@ export function conteggi({ oggi, dal, righe, dispositivi, sere = [] }) {
     settimanaPrima: sposta(oggi, -13) >= dal ? sere.find((s) => s.dove === 'app' && s.giorno === sposta(oggi, -7))?.numero ?? null : null,
     /** I nomi più frequenti: [[nome, numero]], dal più alto. */
     classifica(voce, filtro) { const m = new Map(); for (const r of scegli(voce, filtro)) m.set(r.chiave, (m.get(r.chiave) ?? 0) + r.numero); return [...m].sort((x, y) => y[1] - x[1]); },
+    /** I giorni in cui un nome compare, dal primo: [[giorno, numero]]. */
+    giorni: (voce, chiave) => scegli(voce, { chiave }).map((r) => [r.giorno, r.numero]).sort(([x], [y]) => x.localeCompare(y)),
     /** Un punto per giorno, anche quelli a zero, dal primo giorno di conteggio: [[giorno, numero]]. */
     perGiorno(voce, giorni, filtro) { const tutti = Array.from({ length: giorni }, (_, i) => sposta(oggi, i - giorni)); return tutti.filter((g) => g >= dal).map((g) => [g, totale(voce, { ...filtro, da: g, a: g })]); }
   };
@@ -87,4 +89,40 @@ export function conteggi({ oggi, dal, righe, dispositivi, sere = [] }) {
 export function piuLette(conti, articoli, quante) {
   const perId = new Map(articoli.map((a) => [a.id, a]));
   return conti.classifica('articolo', { da: conti.oggi }).filter(([id]) => perId.has(id)).slice(0, quante).map(([id, n]) => [perId.get(id), n]);
+}
+
+const RICERCA = ['Google', 'Bing', 'DuckDuckGo', 'Yahoo', 'Ecosia'], SOCIAL = ['Facebook', 'Instagram', 'X', 'LinkedIn', 'TikTok', 'Threads', 'YouTube', 'Reddit'], CHAT = ['WhatsApp', 'Telegram', 'Messenger', 'Gmail'];
+const tipoDi = (nome) => (SOCIAL.includes(nome) ? 'Social' : CHAT.includes(nome) ? 'Chat' : 'Sito');
+/**
+ * Da dove arrivano le visite al sito e chi ha messo il link, dal giorno 'da' a oggi.
+ * { arrivi: [[nome, visite]], posti: [{ nome, tipo, visite, prima, picco: [giorno, visite], nuovo } o { nome, tipo: 'Articolo', articolo, nuovo }], condivise: [[articolo, aperture]], social, condivisi, siti }
+ */
+export function chiLinka(conti, articoli, da) {
+  const tutti = conti.classifica('arrivo', { da }), nuovoDa = sposta(conti.oggi, -6), perId = new Map(articoli.map((a) => [a.id, a]));
+  const veri = tutti.filter(([n]) => !RICERCA.includes(n) && !['sconosciuto', 'condivisa'].includes(n));
+  const posti = veri.map(([nome, visite]) => {
+    const giorni = conti.giorni('arrivo', nome), prima = giorni[0][0];
+    return { nome, tipo: tipoDi(nome), visite, prima, picco: giorni.filter(([g]) => g >= da).reduce((m, x) => (x[1] > m[1] ? x : m)), nuovo: prima >= nuovoDa };
+  });
+  // di ogni giornale l'articolo più recente: l'archivio va dal più nuovo al più vecchio
+  const citati = articoli.filter((a) => a.citaNoi && oggiRoma(a.data) >= da), giornali = citati.filter((a, i) => citati.findIndex((x) => x.fonte === a.fonte) === i);
+  const resto = tutti.filter(([n]) => tipoDi(n) === 'Sito' && veri.some(([v]) => v === n)), nomi = { condivisa: 'Link condivisi', sconosciuto: 'Non si sa' }, altri = resto.reduce((n, [, x]) => n + x, 0);
+  const arrivi = [...tutti.filter(([n]) => !resto.some(([r]) => r === n) && n !== 'sconosciuto').map(([n, x]) => [nomi[n] ?? n, x]), ...(altri ? [['Altri siti', altri]] : [])].sort((a, b) => b[1] - a[1]);
+  const ignoti = tutti.find(([n]) => n === 'sconosciuto')?.[1];
+  return {
+    arrivi: [...arrivi, ...(ignoti ? [[nomi.sconosciuto, ignoti]] : [])],
+    posti: [...giornali.map((a) => ({ nome: a.fonte, tipo: 'Articolo', articolo: a, nuovo: oggiRoma(a.data) >= nuovoDa })), ...posti.sort((a, b) => b.nuovo - a.nuovo || b.visite - a.visite)],
+    condivise: conti.classifica('condivisa', { da }).filter(([id]) => perId.has(id)).map(([id, n]) => [perId.get(id), n]),
+    condivisi: conti.totale('condivisa', { da }), social: veri.filter(([n]) => SOCIAL.includes(n)).reduce((n, [, x]) => n + x, 0), siti: resto.length, citati: citati.length
+  };
+}
+
+/** I numeri di Search Console di un periodo, confrontati con quello prima. prima: null se Google non arriva così indietro. */
+export function numeriGoogle({ giorni, fine }, quanti) {
+  const inizio = sposta(fine, 1 - quanti), somma = (righe) => righe.reduce((t, [, v, c, p]) => ({ visite: t.visite + v, comparse: t.comparse + c, peso: t.peso + p * c }), { visite: 0, comparse: 0, peso: 0 });
+  const perGiorno = new Map(giorni.map((g) => [g[0], g])), di = (da, a) => giorni.filter(([g]) => g >= da && g <= a), adesso = somma(di(inizio, fine));
+  const primo = giorni[0]?.[0], partenza = primo > inizio ? primo : inizio; // prima che Google conosca il sito non ci sono giorni
+  const punti = []; if (primo) for (let g = partenza; g <= fine; g = sposta(g, 1)) punti.push([g, perGiorno.get(g)?.[1] ?? 0]);
+  const vecchio = sposta(inizio, -quanti);
+  return { visite: adesso.visite, comparse: adesso.comparse, posizione: adesso.comparse ? adesso.peso / adesso.comparse : null, prima: primo && primo <= vecchio ? somma(di(vecchio, sposta(inizio, -1))).visite : null, punti };
 }

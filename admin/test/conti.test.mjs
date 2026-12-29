@@ -1,7 +1,7 @@
 // I calcoli delle pagine del pannello.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { elencoNotizie, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte, piuLette } from '../pubblico/js/conti.js';
+import { elencoNotizie, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte, piuLette, chiLinka, numeriGoogle } from '../pubblico/js/conti.js';
 
 const art = (id, altro) => ({ id, link: `https://x.it/${id}`, titolo: id, fonte: 'X', categoria: 'cronaca', ...altro });
 const NOTIZIE = { aggiornato: '2026-12-24T14:00:00Z', limiti: { top: 1 }, storie: [{ ...art('a'), altreFonti: [{ fonte: 'Y', link: 'https://x.it/b' }, { fonte: 'Z', link: 'https://x.it/manca' }] }, { ...art('c'), altreFonti: [] }] };
@@ -52,4 +52,21 @@ test('chiavi e dominio: si avvisa un mese prima, o se una chiave non funziona o 
   assert.deepEqual(urgenti(riga('github', 'data', '2027-01-24'), riga('dominio', 'data', '2027-01-25'), riga('cloudflare', 'mai'), riga('copia', 'data', '2026-12-23')), ['github']);
   assert.deepEqual(urgenti(riga('github', 'rifiutata'), riga('copia', 'data', '2026-12-22')), ['github', 'copia']);
   assert.deepEqual([urgenti(), scadenzeAccessi(null, ADESSO)], [[], []]);
+});
+test('chi ti linka: siti nuovi, social, articoli che ci nominano e notizie rilanciate', () => {
+  const r = (giorno, chiave, numero, voce = 'arrivo') => ({ giorno, voce, chiave, dove: 'sito', numero });
+  const c = conteggi({ oggi: '2026-12-29', dal: '2026-12-01', nuoveDaSempre: [], righe: [r('2026-12-05', 'blog.it', 2), r('2026-12-10', 'blog.it', 6), r('2026-12-28', 'nuovo.it', 1), r('2026-12-28', 'Facebook', 9), r('2026-12-28', 'Google', 30), r('2026-12-28', 'sconosciuto', 50), r('2026-12-28', 'condivisa', 4), r('2026-12-28', 'a', 3, 'condivisa'), r('2026-12-28', 'via', 1, 'condivisa')] });
+  const articoli = [art('a', { citaNoi: true, fonte: 'X', data: '2026-12-28T10:00:00Z' }), art('b', { citaNoi: true, fonte: 'X', data: '2026-12-20T10:00:00Z' }), art('c', { data: '2026-12-28T10:00:00Z' })];
+  const x = chiLinka(c, articoli, '2026-12-02');
+  assert.deepEqual(x.arrivi, [['Google', 30], ['Facebook', 9], ['Altri siti', 9], ['Link condivisi', 4], ['Non si sa', 50]]);
+  assert.deepEqual(x.posti.map((p) => [p.nome, p.tipo, p.nuovo]), [['X', 'Articolo', true], ['Facebook', 'Social', true], ['nuovo.it', 'Sito', true], ['blog.it', 'Sito', false]]);
+  assert.deepEqual([x.posti[3].prima, x.posti[3].picco], ['2026-12-05', ['2026-12-10', 6]]);
+  assert.deepEqual([x.social, x.siti, x.condivisi, x.citati, x.condivise.map(([a, n]) => [a.id, n])], [9, 2, 4, 2, [['a', 3]]]);
+  assert.deepEqual(chiLinka(c, [], '2026-12-29').posti, []);
+});
+test('numeri di Google: il periodo, quello prima e la posizione pesata', () => {
+  const dati = { fine: '2026-12-26', giorni: [['2026-12-19', 5, 10, 3], ['2026-12-24', 1, 10, 2], ['2026-12-26', 3, 30, 6]] }, n = numeriGoogle(dati, 7);
+  assert.deepEqual([n.visite, n.comparse, n.posizione, n.prima, n.punti.length, n.punti.at(-2)], [4, 40, 5, null, 7, ['2026-12-25', 0]]);
+  assert.equal(numeriGoogle({ ...dati, giorni: [['2026-12-10', 2, 5, 1], ...dati.giorni] }, 7).prima, 5);
+  assert.deepEqual(numeriGoogle({ fine: '2026-12-26', giorni: [] }, 28), { visite: 0, comparse: 0, posizione: null, prima: null, punti: [] });
 });

@@ -6,7 +6,7 @@
 //    del testo (entry-content, td-post-content...), infine i paragrafi lunghi della pagina.
 //  - I testi stanno in .cache/testi.json (mai nel repository, l'app non li scarica mai). Ogni notizia si prova al massimo 3 volte.
 import { vietato, leggiRobots } from './robots.mjs';
-import { decodifica, senzaHtml } from './rss.mjs';
+import { citaNoi, decodifica, senzaHtml } from './rss.mjs';
 import { USER_AGENT } from './immagini.mjs';
 
 export const LUNGHEZZA_TESTO = 2500;
@@ -76,7 +76,7 @@ const eGoogle = (link) => /^https:\/\/news\.google\.com\//.test(link ?? '');
 
 /**
  * Legge il testo delle notizie recenti che non l'hanno ancora. Modifica 'testi' (Map id → { testo, da, tentativi }).
- * Prima le più nuove, al massimo 'massimo' pagine per giro e 'perSito' per giornale. Rispetta robots.txt.
+ * Segna 'citaNoi' sugli articoli che parlano di noi. Prima le più nuove, al massimo 'massimo' pagine per giro e 'perSito' per giornale. Rispetta robots.txt.
  */
 export async function leggiTesti(articoli, testi, { fetchFn = fetch, adesso = Date.now(), massimo = 25, perSito = 6, giorni = 3 } = {}) {
   const limite = adesso - giorni * 24 * 3600e3;
@@ -99,7 +99,8 @@ export async function leggiTesti(articoli, testi, { fetchFn = fetch, adesso = Da
       if (!robots.has(u.origin)) robots.set(u.origin, await leggiRobots(fetchFn, u.origin));
       if (robots.get(u.origin) === null) throw new Error('robots.txt non risponde');
       if (vietato(robots.get(u.origin), u.pathname)) { testi.set(a.id, { testo: '', da: 'vietato', tentativi: TENTATIVI_MASSIMI }); continue; }
-      const testo = testoDaPagina(await scarica(fetchFn, a.link));
+      const html = await scarica(fetchFn, a.link), testo = testoDaPagina(html);
+      if (citaNoi(html)) a.citaNoi = true;
       voce.tentativi = (voce.tentativi ?? 0) + 1;
       if (testo.length >= 150) { voce.testo = testo; voce.da = 'pagina'; lette++; }
     } catch {

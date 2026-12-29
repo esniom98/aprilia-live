@@ -147,7 +147,19 @@ small, .sotto { color: var(--secondario); font-size: 14px; }
 .unisci button { background: none; border: 0; border-top: 1px solid var(--linea); padding: 10px 12px; text-align: left; font-weight: 600; }
 .unisci button:first-child { border-top: 0; }
 
-/* Google */
+/* Google e link */
+.linguette { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.linguette a { min-height: 40px; padding: 9px 16px; border-radius: 13px; background: var(--scheda); font-weight: 700; font-size: 14px; text-decoration: none; }
+.linguette a[aria-current] { background: var(--accento); color: var(--su-accento); }
+.novita { margin-left: 9px; padding: 1px 9px; border-radius: 9px; background: #1E7A45; color: #fff; font-size: 12.5px; }
+.tabella { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+.tabella th { padding: 0 0 8px 10px; color: var(--secondario); font-size: 13px; text-align: right; }
+.tabella td { padding: 10px 0 10px 10px; border-top: 1px solid var(--linea); font-weight: 600; text-align: right; }
+.tabella :is(th, td):first-child { padding-left: 0; text-align: left; overflow-wrap: anywhere; }
+.tabella td:last-child { font-weight: 800; } .tabella .su { color: var(--bene); }
+.a-capo { margin-top: 14px; }
+.passi { display: grid; gap: 10px; padding-left: 22px; }
+code { padding: 2px 7px; border-radius: 7px; background: var(--sfondo); font-size: 14px; overflow-wrap: anywhere; user-select: all; }
 .anteprima { padding: 20px; max-width: 620px; }
 .anteprima .sito { display: flex; gap: 12px; align-items: center; font-size: 14px; line-height: 1.3; }
 .anteprima .sito img { width: 34px; height: 34px; border-radius: 50%; }

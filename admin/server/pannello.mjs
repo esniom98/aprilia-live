@@ -4,6 +4,7 @@ import { chiediImpronta, entraConImpronta, leggiImpronte, cambiaImpronte } from 
 import { archivio, FILE } from './archivio.mjs';
 import { OPERAZIONI, Errore } from './modifiche.mjs';
 import { leggiTotali, leggiAdesso } from './totali.mjs';
+import { leggiGoogle, collega, ritornoGoogle, scollega, aggiornaGoogle } from './google.mjs';
 
 const SICUREZZA = {
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
@@ -52,12 +53,22 @@ async function accesso(richiesta, env, url, adesso) {
   return await linkBuono(env, codice, adesso) ? paginaCon(env, url, via, { codice }) : paginaCon(env, url, '/dimenticata', { errore: 'Il link è scaduto o è già stato usato. Chiedine un altro', stato: 400 });
 }
 
+/** Collegare, rileggere e scollegare Search Console. */
+async function cambiaGoogle(azione, env, url, { fetchFn, adesso }) {
+  if (azione === 'collega') return { vai: await collega(env, url, adesso) };
+  if (azione === 'aggiorna') await aggiornaGoogle(env, { fetchFn, adesso });
+  else if (azione === 'scollega') await scollega(env, fetchFn);
+  else throw new Errore('Operazione sconosciuta');
+  return leggiGoogle(env);
+}
+
 export async function rispondi(richiesta, env, { fetchFn = fetch, adesso = Date.now(), entra = chiEntra } = {}) {
   const url = new URL(richiesta.url);
   if (PAGINE_ACCESSO.includes(url.pathname)) return accesso(richiesta, env, url, adesso);
   const lettura = ['GET', 'HEAD'].includes(richiesta.method);
   if (lettura && PER_ENTRARE.includes(url.pathname)) return env.PAGINE.fetch(richiesta);
-  if (!await entra(richiesta, env, { adesso })) return lettura && url.pathname === '/' ? vaiA('/entra') : json({ errore: 'Devi entrare di nuovo' }, 403);
+  if (!await entra(richiesta, env, { adesso })) return lettura && ['/', '/google/ritorno'].includes(url.pathname) ? vaiA('/entra') : json({ errore: 'Devi entrare di nuovo' }, 403);
+  if (richiesta.method === 'GET' && url.pathname === '/google/ritorno') { await ritornoGoogle(env, url, { fetchFn, adesso }); return vaiA('/#google/ricerche'); }
   if (!url.pathname.startsWith('/api/')) return lettura ? env.PAGINE.fetch(richiesta) : json({ errore: 'Non permesso' }, 405);
 
   const [, , cosa, nome] = url.pathname.split('/');
@@ -67,9 +78,10 @@ export async function rispondi(richiesta, env, { fetchFn = fetch, adesso = Date.
     if (cosa === 'adesso') return json(await leggiAdesso(env.CONTEGGI, adesso));
     if (cosa === 'sicurezza') return json({ progetto: env.GITHUB_REPO, righe: (await env.CONTEGGI.prepare('SELECT cosa, esito, data, controllato FROM sicurezza').all()).results });
     if (cosa === 'impronte') return json(await leggiImpronte(env, adesso));
+    if (cosa === 'google') return json(await leggiGoogle(env));
     return json({ errore: 'Non trovato' }, 404);
   }
-  if (richiesta.method !== 'POST' || !['salva', 'impronte'].includes(cosa)) return json({ errore: 'Non permesso' }, 405);
+  if (richiesta.method !== 'POST' || !['salva', 'impronte', 'google'].includes(cosa)) return json({ errore: 'Non permesso' }, 405);
   // Una modifica parte solo dalla pagina del pannello, mai da un altro sito
   if (richiesta.headers.get('origin') !== url.origin || !richiesta.headers.get('content-type')?.startsWith('application/json')) return json({ errore: 'Non permesso' }, 403);
   const corpo = await richiesta.text();
@@ -77,6 +89,7 @@ export async function rispondi(richiesta, env, { fetchFn = fetch, adesso = Date.
   try {
     let dati; try { dati = JSON.parse(corpo); } catch { throw new Errore('Richiesta non valida'); }
     if (cosa === 'impronte') { const { stato = 200, ...esito } = await cambiaImpronte(richiesta, env, url, dati, adesso); return json(esito, stato); }
+    if (cosa === 'google') return json(await cambiaGoogle(dati?.azione, env, url, { fetchFn, adesso }));
     if (!Object.hasOwn(OPERAZIONI, dati?.operazione ?? '')) throw new Errore('Operazione sconosciuta');
     const { file, frase, modifica } = await OPERAZIONI[dati.operazione](dati, { fetchFn, adesso });
     return json({ file, dati: await archivio(env, fetchFn).cambia(file, modifica, frase) });
@@ -92,5 +105,6 @@ export default {
       console.error(e);
       return conSicurezza(json({ errore: 'Il pannello non riesce a rispondere. Riprova tra poco' }, 502));
     }
-  }
+  },
+  async scheduled(evento, env) { await aggiornaGoogle(env); }
 };

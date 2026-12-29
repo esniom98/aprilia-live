@@ -34,7 +34,7 @@ Schermate: `pannello/confronto-completo.png` (14 pagine, arricchite due volte il
 | **Notizie** | Cambia categoria, mette in evidenza, nasconde, separa o unisce due notizie | Prima parte |
 | **Fonti** | Aggiunge, mette in pausa o toglie un sito; approva o scarta quelli trovati | Prima parte |
 | **Carburanti** (0.23.0) | Vede i distributori e i prezzi che mostra l'app, ne nasconde uno o corregge nome, via e posizione | Prima parte |
-| **Google** | Scrive titolo e descrizione di ogni pagina, vede l'anteprima e quali pagine sono su Google | Prima parte |
+| **Google e link** | Vede come ci trovano su Google e chi mette il nostro link; scrive titolo e descrizione di ogni pagina, con l'anteprima (3.4) | Prima parte, rifatta il 29/12 |
 | **Avvisi** | Scrive un avviso con fonte, inizio e scadenza automatica, usa modelli pronti (strada chiusa, scuole chiuse, allerta meteo), sceglie l'importanza | Seconda parte |
 | **Menù e aspetto** | Accende, spegne, riordina e rinomina le schede (anche Elezioni ed Eventi); messaggio di benvenuto con date; anteprima sul telefono | Seconda parte |
 | **Aggiornamenti app** | Scrive l'avviso con le novità voce per voce e l'anteprima accanto (sezione 7.3), lo prova sul suo telefono, lo pubblica subito o a un'ora scelta, vede quanti hanno aggiornato, torna indietro (sezione 7.2) | Seconda parte |
@@ -90,7 +90,7 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Pagine: O
 - **Notizie**: categoria, in evidenza, nascosta con tutte le fonti (anche quelle che arrivano dopo), separa, unisci, annulla. Le regole sono in `gruppiCorretti` (`raccoglitore/src/classifica.mjs`). Le correzioni si cancellano dopo 60 giorni.
 - **Modifiche rapide**: `raccogli.yml`, mentre aspetta il giro successivo, guarda ogni 20 secondi se `dati/config` è cambiato.
 - **Fonti**: un sito nuovo entra solo se il server trova davvero le sue notizie automatiche (RSS).
-- **Google**: titoli e descrizioni in `dati/config/pagine-google.json`, usati da `sito/genera.mjs`. Lo stato delle pagine su Google si guarda in Search Console, non nel pannello.
+- **Google**: titoli e descrizioni in `dati/config/pagine-google.json`, usati da `sito/genera.mjs`. Il resto della pagina è in 3.4.
 - **Conteggi** (`app/js/conta.js`, `server/conta.mjs`, `totali.mjs`): programma separato e pubblico su `conta.aprilialive.it`, che può solo aggiungere numeri. **Acceso dal 24/12** (0.21.1) con `INDIRIZZO_CONTEGGIO` in `app/js/config.js`; `app/js/pagine-info.js` lo descrive da sola. `pubblica-pannello.yml` pubblica il programma, senza i segreti del pannello, e controlla che risponda. Chi ha chiesto al browser di non essere seguito non viene contato.
 
 **Online dal 24/12 su https://admin.aprilialive.it.** Alla pubblicazione pensa `pubblica-pannello.yml`: prove, archivio D1 (creato la prima volta), segreti, pubblicazione e controllo che chi non è entrato non veda niente. Finché mancano i segreti non pubblica. Li mette Simone in GitHub, Settings > Secrets and variables > Actions:
@@ -98,6 +98,7 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Pagine: O
 1. `PANNELLO_PASSWORD`: la prima password e quella di riserva, almeno 14 caratteri, non usata altrove. Dopo averla cambiata si avvia a mano `pubblica-pannello.yml`.
 2. `PANNELLO_GITHUB_TOKEN`: chiave "fine-grained" limitata a questo progetto, permesso Contents in lettura e scrittura. Scade: la data e i passi per rifarla sono nella pagina Sicurezza (`docs/SICUREZZA.md`).
 3. Il token di Cloudflare già in uso deve avere anche il permesso D1 > Edit.
+4. Facoltativi, per i numeri di Google (3.4): `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`.
 
 Il programma dei conteggi (`wrangler-conta.jsonc`) si pubblica a parte, insieme all'informativa privacy.
 
@@ -112,6 +113,27 @@ Richiesta di Simone: più professionale, raggiungibile anche dall'app, installaz
 - **Limite da tenere d'occhio**: Cloudflare gratis accetta [100.000 richieste al giorno](https://developers.cloudflare.com/workers/platform/limits/) tra pannello e conteggi. Bastano per circa 70 persone presenti in media in ogni minuto, giorno e notte. Oltre, pannello e conteggi si fermano fino alle 2 di notte (l'una d'inverno); app e sito no.
 - **Cosa non si può sapere**: la disinstallazione nel momento in cui avviene, chi scarica il file e non apre mai l'app, chi ha spento le statistiche.
 - **Riga "Pannello" nelle Impostazioni dell'app**: si mette e si toglie dal pannello, in Altro (`?pannello=si` o `no`), e vale solo su quel telefono (`al_pannello`). Il codice è pubblico su GitHub: la riga è una scorciatoia, a proteggere è l'accesso controllato dal server.
+
+### 3.4 Google e link (approvata il 29/12)
+
+Richiesta di Simone: il riepilogo di Search Console nel pannello e "un sistema che mi permetta di capire se il link è stato postato o rilanciato". Ha scelto la pagina divisa in tre schede. Proposte in `app-prove/pannello-google/`, schermate vere in `app-prove/pannello-google/vera/`.
+
+**Ricerche** (`server/google.mjs`, tabella `google`)
+- Visite da Google, comparse, posizione media, ricerche, pagine più visitate e pagine non ancora su Google, per 7, 28 o 90 giorni. Google è in ritardo di due o tre giorni.
+- Si legge una volta al giorno (`triggers` in `wrangler.jsonc`) e con "Aggiorna adesso". Se Google non risponde restano i numeri di prima. Circa 35 richieste a giro: Cloudflare gratis ne permette 50, quindi si controllano al massimo 30 pagine.
+- **Collegamento:** account di Simone, permesso di sola lettura, accesso di tipo ["Personal"](https://support.google.com/cloud/answer/15549945), che vale solo per chi l'ha creato e non scade ogni 7 giorni. Scartato l'account di servizio: dal 2026 Search Console a volte non lo accetta.
+- **Passi per Simone:** sono scritti nella pagina, finché non è collegata. Servono i segreti GitHub `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`; senza, il resto del pannello funziona lo stesso.
+- Il permesso e i numeri stanno nell'archivio privato D1, mai su GitHub. "Scollega" li cancella e toglie il permesso anche da Google.
+
+**Chi ti linka**
+- **Da dove arrivano** (voce `arrivo`): il sito manda solo il nome del sito o dell'app da cui si arriva, mai la pagina precisa. Vale per il sito, non per l'app installata. Ricaricare o tornare indietro non conta.
+- **Link condivisi** (voce `condivisa`): le pagine `/n/...` contano l'apertura prima di mandare all'articolo. Vale per le notizie mandate con Condividi, anche su WhatsApp, senza sapere in quale chat.
+- **Articoli che ci nominano**: il raccoglitore segna `citaNoi` nell'archivio quando nella pagina o nel feed c'è `aprilialive.it`. Solo articoli su Aprilia dei giornali che leggiamo.
+- Si tengono 90 giorni. Al massimo 300 nomi nuovi al giorno, perché l'indirizzo dei conteggi è pubblico. I nomi dei siti non sono collegamenti da toccare: chiunque può mandarne uno finto.
+- **Cosa non si vede:** chat private, gruppi chiusi, il post preciso e il suo autore. L'elenco dei link che conosce Google si apre in Search Console: [non lo dà ai programmi](https://developers.google.com/webmaster-tools/v1/api_reference_index).
+- Valutati e lasciati fuori: Bing (il suo elenco di link risulta spesso vuoto) e la ricerca sui social, che non si può fare in automatico.
+
+**Titoli e descrizioni** (`testi.js`): come prima.
 
 **Prossima parte, in ordine:** storico con "annulla", avvisi all'admin quando qualcosa si rompe o scade, avvisi ai cittadini.
 

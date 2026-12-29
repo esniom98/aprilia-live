@@ -1,6 +1,6 @@
 // Il pannello: admin.aprilialive.it. Lo apre solo chi entra con email e password (server/accesso.mjs).
 // Le pagine le prepara admin/prepara.mjs nella cartella _admin.
-// Segreti, mai qui: ADMIN_PASSWORD e GITHUB_TOKEN. Li mette pubblica-pannello.yml, che crea anche l'archivio e scrive il suo numero al posto di DA-CREARE.
+// Segreti, mai qui: ADMIN_PASSWORD, GITHUB_TOKEN e, per Search Console, GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET. Li mette pubblica-pannello.yml, che crea anche l'archivio e scrive il suo numero al posto di DA-CREARE.
 {
   "name": "aprilia-live-admin",
   "main": "server/pannello.mjs",
@@ -12,5 +12,7 @@
   // Manda solo all'admin (Cloudflare gratis scrive solo a indirizzi confermati): il link di "Password dimenticata?"
   "send_email": [{ "name": "POSTA", "allowed_destination_addresses": ["info@aprilialive.it"], "allowed_sender_addresses": ["pannello@aprilialive.it"] }],
   "d1_databases": [{ "binding": "CONTEGGI", "database_name": "aprilia-live-conteggi", "database_id": "DA-CREARE" }],
+  // ogni mattina rilegge i numeri di Google: server/google.mjs, aggiornaGoogle
+  "triggers": { "crons": ["10 5 * * *"] },
   "routes": [{ "pattern": "admin.aprilialive.it", "custom_domain": true }]
 }

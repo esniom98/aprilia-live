@@ -25,6 +25,10 @@ test('la pagina: titolo, giornale, collegamento all\'articolo, fuori da Google e
   assert.match(html, /og:image" content="https:\/\/aprilialive\.it\/n\/a1\.jpg"/);
   assert.match(html, /href="https:\/\/giornale\.test\/a1">Leggi l'articolo su Giornale/);
   assert.match(html, /noindex/);
+  // si conta l'apertura del link, ma non se le statistiche sono spente
+  const apri = (impostazioni, admin = null) => { const mandati = []; new Function('location', 'document', 'localStorage', 'navigator', html.match(/<script>([\s\S]*)<\/script>/)[1])({ replace() {} }, { referrer: 'https://l.facebook.com/x?y=1', querySelector: () => ({ href: '' }) }, { getItem: (k) => (k === 'al_impostazioni' ? impostazioni : admin) }, { userAgent: '', sendBeacon: (_, d) => mandati.push(JSON.parse(d)) }); return mandati; };
+  assert.deepEqual(apri(null), [{ condivisa: 'a1', da: 'l.facebook.com' }]);
+  assert.deepEqual([apri('{"conteggio":false}'), apri(null, 'true')], [[], []]);
 });
 
 test('immagini 1200x630 con e senza foto, rifatte solo se servono; senza sharp la pagina c\'è lo stesso', async () => {

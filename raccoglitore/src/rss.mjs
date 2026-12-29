@@ -3,6 +3,9 @@ import { createHash } from 'node:crypto';
 
 const ENTITA = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', agrave: 'à', egrave: 'è', eacute: 'é', igrave: 'ì', ograve: 'ò', ugrave: 'ù' };
 
+/** Vero se la pagina o il testo parlano di noi: c'è il nostro indirizzo, scritto o come collegamento. Serve al pannello ("Chi ti linka"). */
+export const citaNoi = (html) => /(^|[^a-z0-9-])aprilialive\.it(?![a-z0-9-])/i.test(html ?? '');
+
 export function decodifica(testo = '') {
   return testo
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
@@ -201,7 +204,8 @@ export function leggiFeed(xml, { togli = [] } = {}) {
       data: Number.isNaN(data.getTime()) ? null : data.toISOString(),
       sezioniSito: categorie,
       // testo intero dal feed (content:encoded di WordPress), se c'è: serve al raggruppamento e va in dati/testi.json
-      ...(contenuto && senzaHtml(contenuto).length >= 300 ? { _testo: senzaHtml(contenuto) } : {})
+      ...(contenuto && senzaHtml(contenuto).length >= 300 ? { _testo: senzaHtml(contenuto) } : {}),
+      ...(citaNoi(contenuto) && { citaNoi: true })
     });
   }
   const ripetute = immaginiRipetute(fotoPerNotizia);

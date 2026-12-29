@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 globalThis.window ??= { addEventListener() {} };
-const { nomeTestata, storiaDi } = await import('../js/conta.js');
+const { nomeTestata, storiaDi, arrivaDa } = await import('../js/conta.js');
 const { pezziDi } = await import('../js/pagine-info.js');
 const { INDIRIZZO_CONTEGGIO } = await import('../js/config.js');
 
@@ -42,4 +42,8 @@ test('di un articolo aperto si contano il giornale e la notizia', () => {
 test('il conteggio va solo al nostro server, e se è acceso l\'informativa lo descrive', () => {
   assert.ok(['', 'https://conta.aprilialive.it/'].includes(INDIRIZZO_CONTEGGIO));
   assert.equal(/Il conteggio comprende/.test(JSON.stringify(pezziDi('privacy'))), !!INDIRIZZO_CONTEGGIO);
+});
+test('da dove si arriva: solo il nome del sito o dell\'app, e niente se ci si muove dentro il nostro', () => {
+  const da = (x) => arrivaDa(x, 'aprilialive.it');
+  assert.deepEqual(['https://www.blog.it/pagina?nome=mario', 'android-app://com.whatsapp/', '', 'boh', 'https://aprilialive.it/meteo', 'https://www.aprilialive.it/', 'https://esniom98.github.io/x'].map(da), ['www.blog.it', 'app:com.whatsapp', 'sconosciuto', 'sconosciuto', null, null, null]);
 });
