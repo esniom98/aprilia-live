@@ -2,17 +2,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 globalThis.window ??= { addEventListener() {} };
-const { novitaDi, nomeTestata, storiaDi } = await import('../js/conta.js');
+const { nomeTestata, storiaDi } = await import('../js/conta.js');
 const { pezziDi } = await import('../js/pagine-info.js');
 const { INDIRIZZO_CONTEGGIO } = await import('../js/config.js');
 
+const { apertura, momento, ePersona } = await import('../js/presenze.js');
+
 const alle = (t) => Date.parse(t);
-test('ogni persona si conta una volta al giorno, alla settimana e al mese', () => {
-  assert.deepEqual(novitaDi(null, alle('2026-12-24T10:00:00Z')), { oggi: true, settimana: true, mese: true, nuova: true });
-  assert.deepEqual(novitaDi('2026-12-24', alle('2026-12-24T22:30:00Z')), { oggi: false, settimana: false, mese: false, nuova: false });
-  assert.deepEqual(novitaDi('2026-12-24', alle('2026-12-24T23:30:00Z')), { oggi: true, settimana: false, mese: false, nuova: false }); // in Italia è già il 25
-  assert.deepEqual(novitaDi('2026-12-27', alle('2026-12-28T10:00:00Z')), { oggi: true, settimana: true, mese: false, nuova: false }); // lunedì
-  assert.deepEqual(novitaDi('2026-12-31', alle('2027-01-01T10:00:00Z')), { oggi: true, settimana: false, mese: true, nuova: false });
+test('ogni dispositivo si conta una volta al giorno e dice quando era stato contato prima', () => {
+  const uno = apertura(null, 'iphone', alle('2026-12-24T10:00:00Z'));
+  assert.deepEqual(uno.segnale, { presenza: '2026-12-24', tipo: 'iphone', prima: null });
+  assert.equal(apertura(uno.ricorda, 'iphone', alle('2026-12-24T22:30:00Z')), null);
+  assert.deepEqual(apertura(uno.ricorda, 'iphone', alle('2026-12-24T23:30:00Z')).segnale, { presenza: '2026-12-25', tipo: 'iphone', prima: { giorno: '2026-12-24', tipo: 'iphone' } }); // in Italia è già il 25
+});
+test('chi ha l\'app non conta anche come sito, quando app e browser hanno la stessa memoria', () => {
+  const sito = apertura(null, 'sito-telefono', alle('2026-12-24T10:00:00Z')), app = apertura(sito.ricorda, 'android', alle('2026-12-24T11:00:00Z'));
+  assert.deepEqual(app.segnale, { presenza: '2026-12-24', tipo: 'android', prima: { giorno: '2026-12-24', tipo: 'sito-telefono' } }, 'si sposta');
+  assert.equal(apertura(app.ricorda, 'sito-telefono', alle('2026-12-24T12:00:00Z')), null);
+  const dopo = apertura(app.ricorda, 'sito-telefono', alle('2026-12-28T12:00:00Z'));
+  assert.equal(dopo.segnale.tipo, 'android');
+  assert.equal(apertura(dopo.ricorda, 'sito-telefono', alle('2027-01-28T12:00:00Z')).segnale.tipo, 'sito-telefono', 'dopo un mese senza app torna sito');
+});
+test('chi c\'è adesso: un segnale al minuto, con quello di prima', () => {
+  const uno = momento(null, 'apk', 600e3); assert.deepEqual(uno.segnale, { adesso: 10, tipo: 'apk', prima: null });
+  assert.equal(momento(uno.ricorda, 'apk', 659e3), null);
+  assert.deepEqual(momento(uno.ricorda, 'apk', 660e3).segnale, { adesso: 11, tipo: 'apk', prima: { minuto: 10, tipo: 'apk' } });
+});
+test('telefoni finti, prove automatiche e motori di ricerca non sono persone', () => {
+  const ua = (userAgent, webdriver = false) => ePersona({ userAgent, webdriver });
+  for (const no of ['Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A; wv) Chrome/113 ApriliaLive/4', 'Mozilla/5.0 (compatible; Googlebot/2.1)', 'HeadlessChrome/140', 'facebookexternalhit crawler']) assert.equal(ua(no), false, no);
+  assert.equal(ua('Mozilla/5.0 (Linux; Android 15; SM-S921B; wv) Chrome/140 ApriliaLive/4', true), false);
+  for (const si of ['Mozilla/5.0 (Linux; Android 15; SM-S921B; wv) Chrome/140 ApriliaLive/4', 'Mozilla/5.0 (Linux; Android 13; CUBOT NOTE 50) Chrome/140', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X)']) assert.equal(ua(si), true, si);
 });
 test('di un articolo aperto si contano il giornale e la notizia', () => {
   const storie = [{ id: 's1', link: 'a', fonte: 'Uno', altreFonti: [{ link: 'b', fonte: 'Due' }] }];

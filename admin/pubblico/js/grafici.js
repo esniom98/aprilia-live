@@ -26,18 +26,9 @@ export function linea(punti, titolo, larghezza = 900) {
     s('circle', { cx: x(ultimo), cy: y(punti[ultimo][1]), r: 5 }), s('text', { class: 'ultimo', x: x(ultimo), y: y(punti[ultimo][1]) - 12, 'text-anchor': 'end' }, it(punti[ultimo][1])));
 }
 
-/** Colonnine senza numeri, per vedere l'andamento. L'ultima è accesa. */
-export function colonne(valori, titolo, inizio, fine, alto = 84) {
-  const L = 300, massimo = Math.max(...valori, 1), w = (L - (valori.length - 1) * 4) / valori.length;
-  return h('div', { class: 'colonne' }, s('svg', { viewBox: `0 0 ${L} ${alto}`, role: 'img', 'aria-label': `${titolo}: massimo ${it(Math.max(...valori))}, adesso ${it(valori.at(-1))}` },
-    ...valori.map((n, i) => { const a = Math.max(2, (n / massimo) * alto); return s('rect', { x: i * (w + 4), y: alto - a, width: w, height: a, rx: 2.5, class: i === valori.length - 1 ? 'ultima' : null }); })), h('div', { 'aria-hidden': 'true' }, h('small', {}, inizio), h('small', {}, fine)));
-}
-
-/** Una barra divisa in parti: [[colore, numero]]. */
-export const parti = (voci, classe = '') => h('div', { class: `divisa ${classe}`.trim(), 'aria-hidden': 'true' }, voci.filter(([, n]) => n > 0).map(([colore, n]) => { const i = h('i', { class: colore }); i.style.flexGrow = n; return i; }));
-
-/** La stessa barra con la legenda sotto: [[nome, numero]]. */
-export function divisa(voci) {
-  if (!voci.some(([, n]) => n > 0)) return h('p', { class: 'sotto' }, 'Ancora nessun dato.');
-  return h('div', {}, parti(voci.map(([, n], i) => [`p${i}`, n])), h('dl', { class: 'legenda' }, voci.flatMap(([nome, n], i) => [h('dt', {}, h('i', { class: `p${i}` }), nome), h('dd', {}, it(n))])));
+const GIORNI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+/** Una colonna al giorno con il suo numero sopra: [[giorno, numero]]. L'ultima è oggi. */
+export function giornoPerGiorno(punti) {
+  const massimo = Math.max(...punti.map(([, n]) => n), 1), nome = (g, i) => (i === punti.length - 1 ? 'oggi' : GIORNI[new Date(`${g}T12:00:00Z`).getUTCDay()]);
+  return h('ol', { class: 'giorni' }, punti.map(([g, n], i) => { const colonna = h('i', {}); colonna.style.height = `${Math.max(2, (n / massimo) * 130)}px`; return h('li', {}, h('b', {}, it(n)), colonna, h('small', {}, nome(g, i))); }));
 }

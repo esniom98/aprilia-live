@@ -17,9 +17,9 @@ function conteggio(acceso) {
   if (!acceso) return [{ titolo: 'Statistiche' }, { testo: 'Oggi l\'app non conta né chi la usa né cosa apre. Se in futuro useremo delle statistiche, saranno anonime e le descriveremo qui prima di attivarle.' }];
   return [
     { titolo: 'Statistiche anonime' },
-    { testo: 'Contiamo quante persone usano l\'app, per capire se serve e cosa migliorare. Il telefono si ricorda la data dell\'ultima volta e ci dice solo se è la prima apertura del giorno, della settimana, del mese o in assoluto, e che giorno era quella precedente. Finché usi l\'app manda anche un segnale al minuto, per sapere quante persone ci sono in quel momento. Non mandiamo nessun codice che riconosca te o il tuo dispositivo.' },
+    { testo: 'Contiamo quanti dispositivi usano l\'app, per capire se serve e cosa migliorare. Una volta al giorno il telefono ci dice che è stato usato e che giorno era la volta prima, così non lo contiamo due volte. Finché usi l\'app manda anche un segnale al minuto, con l\'ora di quello precedente, per sapere quanti ci sono in quel momento. Non mandiamo nessun codice che riconosca te o il tuo dispositivo.' },
     { testo: 'Il conteggio comprende:' },
-    { voci: ['il tipo di dispositivo (Android, iPhone o computer; app o sito) e la versione dell\'app;', 'quante volte la apri, in che parte della giornata e quali schede guardi;', 'quante volte viene aperto ogni articolo e di quale giornale è, senza sapere chi lo ha aperto.'] },
+    { voci: ['il tipo di dispositivo (Android, iPhone o computer; app o sito);', 'quante volte la apri, in che parte della giornata e quali schede guardi;', 'quante volte viene aperto ogni articolo e di quale giornale è, senza sapere chi lo ha aperto.'] },
     { testo: 'Non contiamo quello che scrivi o cerchi, la posizione e le notizie salvate. Sul server restano solo i totali, senza indirizzi di rete: da quei numeri non si può risalire a nessuno. Non li passiamo ad altri e non usiamo servizi di statistica esterni come Google Analytics.' },
     { testo: 'Sono statistiche nostre, anonime e riferite a un solo servizio: per le regole del Garante valgono come strumenti tecnici e non serve il banner. Puoi comunque spegnerle qui. Se il tuo browser chiede di non essere seguiti ("Do Not Track" o "Global Privacy Control"), sono già spente.' },
     { scelta: true }
@@ -69,7 +69,7 @@ function privacy({ conta }) {
     { testo: 'Non sei obbligato a darci nessun dato: senza posizione e senza scriverci, l\'app funziona lo stesso. Non prendiamo decisioni automatiche che ti riguardano e non creiamo profili.' },
     { titolo: 'Cosa resta sul tuo dispositivo' },
     { testo: 'Per funzionare, l\'app salva nella memoria del telefono o del computer:' },
-    { voci: ['le tue scelte: colori, dimensione del testo, categorie preferite, zona dei rifiuti, barra in basso;', 'le notizie salvate e l\'ultimo viaggio cercato nei Trasporti;', 'una copia delle ultime informazioni, per aprirsi anche senza rete.', ...(conta ? ['la data dell\'ultimo conteggio e il tipo di dispositivo.'] : [])] },
+    { voci: ['le tue scelte: colori, dimensione del testo, categorie preferite, zona dei rifiuti, barra in basso;', 'le notizie salvate e l\'ultimo viaggio cercato nei Trasporti;', 'una copia delle ultime informazioni, per aprirsi anche senza rete.', ...(conta ? ['la data e l\'ora dell\'ultimo conteggio e il tipo di dispositivo.'] : [])] },
     { testo: `Noi non vediamo ${conta ? 'le tue scelte, le notizie salvate e i viaggi' : 'niente di tutto questo'}. Sono memorie tecniche, necessarie al funzionamento: per questo non trovi il banner dei cookie. Per cancellarle togli l'app o cancella i dati del sito dal browser.` },
     ...conteggio(conta),
     { titolo: 'A chi arrivano i dati' },

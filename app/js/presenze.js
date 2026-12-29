@@ -1,0 +1,49 @@
+// Quanti dispositivi usano l'app: ognuno conta una volta sola al giorno, negli ultimi 7 e 30 giorni e negli ultimi 5 minuti.
+// Come: il dispositivo ricorda l'ultima volta che è stato contato e la dice insieme a quella nuova. Il server toglie uno di là e
+// aggiunge uno di qua (admin/server/totali.mjs), quindi non serve nessun codice della persona o del dispositivo.
+import { INDIRIZZO_CONTEGGIO } from './config.js';
+import { pannello } from './memoria.js';
+
+const GIORNO = 'al_presenza', MINUTO = 'al_presenza_adesso';
+export const CHIAVI_PRESENZE = [GIORNO, MINUTO];
+const RESTA_APP = 30; // giorni: su Android app e browser hanno la stessa memoria, e chi ha l'app resta "app" anche quando apre il sito
+
+const giornoDi = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+const eSito = (tipo) => tipo.startsWith('sito');
+const leggi = (chiave) => { try { return JSON.parse(localStorage.getItem(chiave)); } catch { return null; } };
+
+/** Falso per le prove automatiche, i telefoni finti e i programmi che leggono i siti: non sono persone. */
+export const ePersona = ({ webdriver, userAgent } = navigator) => !webdriver && !/sdk_gphone|emulator|headless|lighthouse|(?<!cu)bot[/;) ]|crawl|spider/i.test(userAgent ?? '');
+/** Falso anche sui dispositivi dell'admin, quelli con la riga "Pannello" nelle Impostazioni. */
+export const daContare = () => ePersona() && !pannello.leggi();
+
+/** Cosa dire dell'apertura di oggi: { segnale, ricorda }, oppure null se questo dispositivo oggi è già contato. */
+export function apertura(prima, tipo, adesso) {
+  const giorno = giornoDi(adesso), limite = giornoDi(adesso - RESTA_APP * 864e5);
+  const app = !eSito(tipo) ? { giorno, tipo } : prima?.app?.giorno > limite ? prima.app : null, come = app?.tipo ?? tipo;
+  const ricorda = { giorno, tipo: come, ...(app && { app }) };
+  // di nuovo lo stesso giorno solo se prima era sul sito e adesso ha l'app: si sposta, non si aggiunge
+  if (prima?.giorno === giorno && !(eSito(prima.tipo) && !eSito(come))) return null;
+  return { ricorda, segnale: { presenza: giorno, tipo: come, prima: prima ? { giorno: prima.giorno, tipo: prima.tipo } : null } };
+}
+/** Lo stesso, minuto per minuto, per chi c'è adesso. */
+export function momento(prima, tipo, adesso) {
+  const minuto = Math.floor(adesso / 60e3);
+  if (prima?.minuto === minuto) return null;
+  return { ricorda: { minuto, tipo }, segnale: { adesso: minuto, tipo, prima: prima?.minuto < minuto ? prima : null } };
+}
+
+/** Si ricorda subito, così due schede aperte insieme non contano due volte; se il segnale non parte (senza rete) si torna com'era. */
+async function segna(chiave, fatto) {
+  if (!fatto) return;
+  const comera = localStorage.getItem(chiave);
+  localStorage.setItem(chiave, JSON.stringify(fatto.ricorda));
+  try { await fetch(INDIRIZZO_CONTEGGIO, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify(fatto.segnale) }); }
+  catch { if (comera === null) localStorage.removeItem(chiave); else localStorage.setItem(chiave, comera); }
+}
+export function segnaPresenza(tipo, adesso = Date.now()) {
+  try {
+    segna(GIORNO, apertura(leggi(GIORNO), tipo, adesso));
+    segna(MINUTO, momento(leggi(MINUTO), leggi(GIORNO)?.tipo ?? tipo, adesso));
+  } catch { /* senza memoria si conterebbe ogni volta la stessa persona: meglio niente */ }
+}

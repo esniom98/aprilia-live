@@ -33,7 +33,7 @@ Titolare: Simone Tedeschi, info@aprilialive.it.
 
 **Perché basta il legittimo interesse per notizie e necrologi:** sono dati già pubblici, usati per lo stesso scopo (informare), in forma più breve, per poco tempo, e chi è coinvolto può farli togliere con un'email.
 
-**Statistiche senza banner:** le [linee guida del Garante del 10/6/2021](https://www.garanteprivacy.it/home/docweb/-/docweb-display/print/9677876) (7.2) trattano come tecnici gli strumenti che danno solo totali, per un solo sito o app e senza riconoscere la persona. Per restare in regola: nessun codice per persona o dispositivo (il telefono dice solo il giorno dell'apertura precedente e, mentre è aperto, un segnale al minuto), mai il testo scritto da chi usa l'app, nessun servizio esterno, interruttore sempre disponibile.
+**Statistiche senza banner:** le [linee guida del Garante del 10/6/2021](https://www.garanteprivacy.it/home/docweb/-/docweb-display/print/9677876) (7.2) trattano come tecnici gli strumenti che danno solo totali, per un solo sito o app e senza riconoscere la persona. Per restare in regola: nessun codice per persona o dispositivo (il telefono dice solo il giorno dell'apertura precedente e, mentre è aperto, un segnale al minuto con l'ora di quello prima), mai il testo scritto da chi usa l'app, nessun servizio esterno, interruttore sempre disponibile.
 
 ## 3. Come rispondere alle richieste
 
