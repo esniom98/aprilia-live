@@ -21,18 +21,48 @@ export function inquadra(punti, larghezza, altezza, margine = 44, massimo = 17) 
   return { zoom, centro: coordinate({ x: (e.x0 + e.x1) / 2, y: (e.y0 + e.y1) / 2 }, zoom) };
 }
 
+/** Come inquadra, ma con l'ingrandimento preciso (anche 12,7): i punti riempiono il riquadro. bordi = spazio da lasciare libero sui lati, in pixel. */
+export function inquadraPrecisa(punti, larghezza, altezza, bordi = {}, massimo = 16) {
+  const { su = 40, giu = 40, sx = 40, dx = 40 } = bordi, p = punti.map((q) => pixel(q, 0)), x = p.map((q) => q.x), y = p.map((q) => q.y);
+  const x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y);
+  const scala = Math.min(Math.max(80, larghezza - sx - dx) / (x1 - x0 || 1e-9), Math.max(80, altezza - su - giu) / (y1 - y0 || 1e-9));
+  const zoom = Math.min(massimo, Math.max(ZOOM_MIN, Math.log2(scala))), n = 2 ** zoom;
+  return { zoom, centro: coordinate({ x: ((x0 + x1) / 2) * n + (dx - sx) / 2, y: ((y0 + y1) / 2) * n + (giu - su) / 2 }, zoom) };
+}
+
+/** Allontana i segnaposto che si coprono: a ogni punto { x, y } dà la posizione dove disegnarlo, a non meno di "minimo" pixel dagli altri. */
+export function allarga(punti, minimo = 34) {
+  const q = punti.map((p) => ({ x: p.x, y: p.y }));
+  for (let giro = 0; giro < 60; giro++) {
+    let mosso = false;
+    for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) {
+      const dx = q[j].x - q[i].x || 0.01 * (j - i), dy = q[j].y - q[i].y, d = Math.hypot(dx, dy);
+      if (d >= minimo - 0.5) continue;
+      const s = (minimo - d) / 2 / d;
+      q[i].x -= dx * s; q[i].y -= dy * s; q[j].x += dx * s; q[j].y += dy * s;
+      mosso = true;
+    }
+    if (!mosso) break;
+  }
+  return q;
+}
+
 /** Disegna la mappa dentro un elemento già pronto. */
 function disegna(box, { centro, zoom, larghezza, altezza, punti, linee }) {
-  const c = pixel(centro, zoom), x0 = c.x - larghezza / 2, y0 = c.y - altezza / 2, n = 2 ** zoom;
+  const c = pixel(centro, zoom), x0 = c.x - larghezza / 2, y0 = c.y - altezza / 2;
+  // con un ingrandimento a metà (12,7) si usano i quadratini del livello sopra, rimpiccioliti: restano nitidi
+  const livello = Math.min(ZOOM_MAX, Math.ceil(zoom - 0.001)), lato = LATO * 2 ** (zoom - livello), n = 2 ** livello;
   const dove = (p) => { const q = pixel(p, zoom); return { x: q.x - x0, y: q.y - y0 }; };
   const quadri = [];
-  for (let i = Math.floor(x0 / LATO); i * LATO < x0 + larghezza; i++) for (let j = Math.floor(y0 / LATO); j * LATO < y0 + altezza; j++) {
+  for (let i = Math.floor(x0 / lato); i * lato < x0 + larghezza; i++) for (let j = Math.floor(y0 / lato); j * lato < y0 + altezza; j++) {
     if (j < 0 || j >= n) continue;
-    const src = `https://tile.openstreetmap.org/${zoom}/${((i % n) + n) % n}/${j}.png`;
+    const src = `https://tile.openstreetmap.org/${livello}/${((i % n) + n) % n}/${j}.png`;
     // i quadratini già presenti si riusano: spostando la mappa non lampeggia
     const vecchio = box.quadri?.get(src);
     const img = vecchio ?? h('img', { src, alt: '', width: LATO, height: LATO, draggable: 'false', decoding: 'async', onerror: (e) => { e.target.hidden = true; } });
-    img.style.transform = `translate(${Math.round(i * LATO - x0)}px, ${Math.round(j * LATO - y0)}px)`;
+    const sx = Math.round(i * lato - x0), su = Math.round(j * lato - y0);
+    img.style.transform = `translate(${sx}px, ${su}px)`;
+    img.style.width = `${Math.round((i + 1) * lato - x0) - sx}px`; img.style.height = `${Math.round((j + 1) * lato - y0) - su}px`;
     quadri.push([src, img]);
   }
   box.quadri = new Map(quadri);
@@ -107,22 +137,27 @@ function gesti(area, leggi, scrivi, ingrandisci) {
  * Una mappa dentro la pagina, che si sposta e si ingrandisce sul posto (Carburanti).
  * stato = { centro, zoom } e si aggiorna mentre ci si muove; segni(dove, misura) dà gli elementi da mettere sopra,
  * con dove(punto) = posizione in pixel. io() = la propria posizione, per il tasto ◎.
+ * viste = { nome: () => punti }: con stato.vedi = nome la mappa inquadra da sola quei punti, anche se il riquadro cambia misura, finché non la si muove. Se c'è, dopo() parte a ogni disegno.
  */
-export function mappaViva({ stato, segni, io }) {
+export function mappaViva({ stato, segni, io, viste, bordi }) {
   const box = h('div', { class: 'mappa-foglio' }), area = h('div', { class: 'mappa-area' }, box);
   const mostra = () => {
     const larghezza = area.clientWidth, altezza = area.clientHeight;
     if (!larghezza || !altezza) return;
+    const vedi = stato.vedi && viste?.[stato.vedi]?.();
+    if (vedi?.length) Object.assign(stato, inquadraPrecisa(vedi, larghezza, altezza, bordi));
     disegna(box, { ...stato, larghezza, altezza, punti: [], linee: [] });
     const c = pixel(stato.centro, stato.zoom);
     box.append(...segni((p) => { const q = pixel(p, stato.zoom); return { x: q.x - c.x + larghezza / 2, y: q.y - c.y + altezza / 2 }; }, { larghezza, altezza }));
+    viva.dopo?.();
   };
-  const ingrandisci = (passo) => { stato.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, stato.zoom + passo)); mostra(); };
-  gesti(area, () => stato, (v) => { Object.assign(stato, v); mostra(); }, ingrandisci);
+  const ingrandisci = (passo) => { stato.vedi = null; stato.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, passo > 0 ? Math.floor(stato.zoom + 1.001) : Math.ceil(stato.zoom - 1.001))); mostra(); };
+  gesti(area, () => stato, (v) => { Object.assign(stato, v, { vedi: null }); mostra(); }, ingrandisci);
   new ResizeObserver(mostra).observe(area);
   const tasto = (testo, voce, azione) => h('button', { type: 'button', class: 'mappa-tasto', 'aria-label': voce, onclick: azione }, testo);
   const tasti = h('div', { class: 'mappa-tasti' }, tasto('+', 'Ingrandisci', () => ingrandisci(1)), tasto('−', 'Rimpicciolisci', () => ingrandisci(-1)), tasto('◎', 'La mia posizione', io));
-  return { elementi: [area, tasti, fonte()], mostra };
+  const viva = { elementi: [area, tasti, fonte()], mostra, dopo: null };
+  return viva;
 }
 
 let aperta = null;

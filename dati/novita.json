@@ -2,11 +2,29 @@
   "_aiuto": "Storia delle versioni, mostrata in Impostazioni > Novità dell'app. La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
-      "versione": "0.30.0",
+      "versione": "0.31.0",
       "data": "2026-12-29",
       "titolo": "Condividi le notizie",
       "voci": [
         { "tipo": "novita", "sezione": "notizie", "titolo": "Notizie condivise", "testo": "Chi riceve una notizia vede la foto con il nome di Aprilia Live e con un tocco apre l'articolo." }
+      ]
+    },
+    {
+      "versione": "0.30.1",
+      "data": "2026-12-28",
+      "titolo": "Prezzi dei carburanti più freschi",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "carburanti", "titolo": "Aggiornati ogni ora", "testo": "I cambi di prezzo arrivano in giornata, non più il giorno dopo." }
+      ]
+    },
+    {
+      "versione": "0.30.0",
+      "data": "2026-12-28",
+      "titolo": "Mappe intere sul computer",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "farmacie", "titolo": "Tutto in una schermata", "testo": "Sul computer turno, elenco e mappa di tutta Aprilia si vedono insieme." },
+        { "tipo": "migliorato", "sezione": "carburanti", "titolo": "Il più economico in evidenza", "testo": "Sul computer c'è anche quanto risparmi e l'avviso se un prezzo è vecchio." },
+        { "tipo": "migliorato", "sezione": "computer", "titolo": "Pagine più larghe", "testo": "Il sito usa meglio lo spazio ai lati degli schermi grandi." }
       ]
     },
     {

@@ -1,6 +1,334 @@
 {
  "articoli": [
   {
+   "id": "14bf69554d06",
+   "titolo": "Aprilia, ancora fuoco e fumo dall’ex Freddindustria",
+   "sottotitolo": "Il rogo è divampato nell'area abbandonata, provocando ancora una volta fumo intenso e preoccupazione tra i residenti della zona L'articolo Aprilia, ancora fuoco e fumo dall’ex…",
+   "link": "https://www.latinanews.eu/aprilia-ancora-fuoco-e-fumo-dallex-freddindustria/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/IMG_20261228_233913.jpg",
+   "data": "2026-12-29T05:39:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "abbandono",
+    "aprilia",
+    "area",
+    "degrado",
+    "freddindustria",
+    "industriale",
+    "rogo",
+    "topnews"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/IMG_20261228_233913.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "9c34ecb44d38",
+   "titolo": "Maxi incnedio all’ex Freddindustria di Aprilia. Preoccupazione per l’inquinamento",
+   "sottotitolo": "Un vasto incendio è divampato all’interno dei capannoni dell’ex Freddindustria, in via Enna, ad Aprilia. Le fiamme hanno provocato il sollevamento di una densa colonna di fumo…",
+   "link": "https://www.news-24.it/maxi-incnedio-allex-freddindustria-di-aprilia-preoccupazione-per-linquinamento/",
+   "immagine": "https://www.news-24.it/wp-content/uploads/2026/12/INCENDIO-FREDDINDUSTRIA-265x198.jpg",
+   "data": "2026-12-28T20:38:09.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "in evidenza"
+   ],
+   "fonte": "news-24.it",
+   "fonteId": "news24it",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"inquinamento\" nel titolo (6 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.news-24.it/wp-content/uploads/2026/12/INCENDIO-FREDDINDUSTRIA-265x198.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "afd159f0ab62",
+   "titolo": "Due rapine in farmacia col fucile ad Aprilia: arrestato un 41enne, identificato il complice",
+   "sottotitolo": "Si stringe il cerchio attorno alla banda del fucile a canne mozze che nell’autunno del 2024 aveva seminato il panico L'articolo Due rapine in farmacia col fucile ad Aprilia:…",
+   "link": "https://laprovincialatina.it/2026/12/28/due-rapine-in-farmacia-col-fucile-ad-aprilia-arrestato-un-41enne-identificato-il-complice/",
+   "immagine": "https://laprovincialatina.it/wp-content/uploads/2024/05/carabinieri.png",
+   "data": "2026-12-28T20:17:30.000Z",
+   "sezioniSito": [
+    "* primo piano",
+    "cronaca",
+    "aprilia",
+    "farmacia",
+    "latina",
+    "rapine"
+   ],
+   "fonte": "La Provincia di Latina",
+   "fonteId": "laprovincialatina",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://laprovincialatina.it/wp-content/uploads/2024/05/carabinieri.png",
+   "immagineVerificata": true
+  },
+  {
+   "id": "7bde1520b8db",
+   "titolo": "Aprilia, rapine in due farmacie: custodia cautelare per un 41enne",
+   "sottotitolo": "Un 41enne originario di Roma, già detenuto a Velletri per altra causa, è stato raggiunto da una misura cautelare per due rapine in farmacia del 23 ottobre 2024 ad Aprilia. [Leggi…",
+   "link": "https://www.telegolfo.com/aprilia-rapine-farmacie-custodia-cautelare-41enne/",
+   "immagine": null,
+   "data": "2026-12-28T18:48:46.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "#velletri",
+    "carabinieri",
+    "procura di latina",
+    "rapine in farmacia"
+   ],
+   "fonte": "Telegolfo",
+   "fonteId": "telegolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"custodia cautelare\" nel titolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-rapine-in-due-farmacie-custodia-cautelare-per-un-41enne-001-1200x675.webp",
+   "immagineVerificata": false,
+   "immagineRotta": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-rapine-in-due-farmacie-custodia-cautelare-per-un-41enne-001-1200x675.webp",
+   "immagineMotivo": "non è una foto (text/html)"
+  },
+  {
+   "id": "91b3ec2fbdfc",
+   "titolo": "Ancora un incendio all'ex Freddindustria: nuovo allarme ad Aprilia",
+   "sottotitolo": "Dalla zona si è alzata una colonna di fumo nero ben visibile anche a distanza. L'intervento dei vigili del fuoco fra i capannoni di via Enna",
+   "link": "https://www.latinatoday.it/cronaca/incendio-ex-freddindustria-aprilia-28-dicembre-2026.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/55018500591786/incendio-aprilia-ex-freddindustria.jpg",
+   "data": "2026-12-28T18:15:35.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"incendio\" nel titolo (8 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "db970a2b2613",
+   "titolo": "“DISPERATA OPERA COMICA”, Venerdì 8 gennaio 2027, ore 21:00, Spazio47",
+   "sottotitolo": "Aprilia – Venerdì 8 gennaio 2027, alle ore 21:00, Spazio47 ospiterà “DISPERATA OPERA COMICA”, il nuovo...",
+   "link": "https://www.aprilianews.it/eventi/disperata-opera-comica-venerdi-8-gennaio-2027-ore-2100-spazio47/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Gianni-Bernardo-750x1061.png",
+   "data": "2026-12-28T17:59:51.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Gianni-Bernardo-750x1061.png",
+   "immagineVerificata": true
+  },
+  {
+   "id": "8c63a39a738d",
+   "titolo": "BRUCIA DI NUOVO L’EX FREDDINDUSTRIA AD APRILIA",
+   "sottotitolo": "L’ex Freddindustria di Aprilia ha preso di nuovo fuoco. Un’alta e robusta colonna di fumo si è resa visibile da diversi chilometri. Sul posto sono intervenuti i Vigili del Fuoco.…",
+   "link": "https://latinatu.it/brucia-di-nuovo-lex-freddindustria-ad-aprilia/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/985547692_1751629906673025_7968744751624803058_n-1024x576.jpg",
+   "data": "2026-12-28T17:48:53.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#incendio"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito) (3 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/985547692_1751629906673025_7968744751624803058_n-1024x576.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "d20e4c8f76ec",
+   "titolo": "Il Comune di Aprilia ora si affida alle immagini di Google street view per contestare la Tari",
+   "sottotitolo": "Per chiedere quasi 17mila euro di Tari a una società, il Comune di Aprilia ha pensato di affidarsi anche a Google Street View, il servizio che permette di osservare strade ed…",
+   "link": "https://ilcaffe.tv/articolo/269555/il-comune-di-aprilia-ora-si-affida-alle-immagini-di-google-street-view-per-contestare-la-tari",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Aprilia-Ufficio-Tributi-Tari-Anagrafe-1140x815.webp",
+   "data": "2026-12-28T17:13:27.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cronaca",
+    "politica"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"comune di aprilia\" nel titolo, \"il comune\" nel titolo, \"comune di aprilia\" nel sottotitolo, \"il comune\" nel sottotitolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Aprilia-Ufficio-Tributi-Tari-Anagrafe-1140x815.webp",
+   "immagineVerificata": true
+  },
+  {
+   "id": "84de1d3fb6d4",
+   "titolo": "Officina Dem, ad Aprilia la prima tappa per i politici di domani",
+   "sottotitolo": "I giovani di sinistra al lavoro nella ricerca di competenze che possano essere messe al servizio della comunità L'articolo Officina Dem, ad Aprilia la prima tappa per i politici…",
+   "link": "https://www.latinanews.eu/officina-dem-ad-aprilia-la-prima-tappa-per-i-politici-di-domani/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/APRILIA_SCUOLA_POLITICA_APRILIA-e1797783835792.jpeg",
+   "data": "2026-12-28T16:39:00.000Z",
+   "sezioniSito": [
+    "politica",
+    "aprilia",
+    "formazione",
+    "giovani",
+    "pd",
+    "provinciale",
+    "scuola",
+    "tappa"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/APRILIA_SCUOLA_POLITICA_APRILIA-e1797783835792.jpeg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "0555105f07fd",
+   "titolo": "Aprilia, incendio ai capannoni della ex Freddindustria",
+   "sottotitolo": "In fiamme la struttura",
+   "link": "https://www.studio93.it/aprilia-incendio-alla-ex-dogana",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/m5x9Fh41Swti7PXq9IX8IxwbqINDd9yt36Pnbs7a.jpg",
+   "data": "2026-12-28T16:37:29.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"incendio\" nel titolo (5 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "f773e94814b7",
+   "titolo": "APRILIA: MAXI INCENDIO ALL’EX FREDDINDUSTRIA",
+   "sottotitolo": "APRILIA – Maxi incendio all’ex Freddindustria di Aprilia. Ancora fiamme e fumo nel cuore della città....",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-maxi-incendio-allex-freddindustria/",
+   "immagine": null,
+   "data": "2026-12-28T16:32:49.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"incendio\" nel titolo, \"incendio\" nel sottotitolo (9 punti)",
+   "immagineTentativi": 3,
+   "immagineProvata": true
+  },
+  {
+   "id": "9047f5dd1bb4",
+   "titolo": "Capodanno al Teatro Europa con Biagio Izzo e Canta Napoli Band",
+   "sottotitolo": "Capodanno di risate e grande musica al Teatro Europa di Aprilia: il 31 dicembre arriva “Biagio Izzo One Man Show & Canta Napoli Band” A pochi giorni dall’evento si viaggia verso…",
+   "link": "https://www.sferamagazine.it/aprilia/eventi/capodanno-al-teatro-europa-con-biagio-izzo-e-canta-napoli-band/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/biagio-izzo-1-212x300.jpg",
+   "data": "2026-12-28T16:00:51.000Z",
+   "sezioniSito": [
+    "eventi",
+    "aprilia",
+    "biagio izzo",
+    "canta napoli band",
+    "capodanno",
+    "teatro europa"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"canta\" nel titolo, \"band\" nel titolo, \"capodanno\" nel titolo, \"teatro\" nel titolo, \"evento\" nel sottotitolo, \"canta\" nel sottotitolo, \"band\" nel sottotitolo, \"musica\" nel sottotitolo, \"capodanno\" nel sottotitolo, \"teatro\" nel sottotitolo (26 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/biagio-izzo-1-212x300.jpg"
+  },
+  {
+   "id": "51e52ecc936a",
+   "titolo": "In Corsa Libera, Carraroli e Macinenti vincono la Corriamo tra i Presepi",
+   "sottotitolo": "sport – Domenica 27 dicembre 2026 Maenza ha ospitato il Trail Natalizio “Corriamo tra i Presepi”,...",
+   "link": "https://www.aprilianews.it/sport/in-corsa-libera-carraroli-e-macinenti-vincono-la-corriamo-tra-i-presepi/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/PARTENZA26-750x500.jpeg",
+   "data": "2026-12-28T15:33:43.000Z",
+   "sezioniSito": [
+    "sport"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"sport\" nel sottotitolo (13 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/PARTENZA26-750x500.jpeg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "e3dc29b5a5ee",
+   "titolo": "Rapine in due farmacie di Aprilia, arrestato 41enne romano",
+   "sottotitolo": "Nella giornata del 22 dicembre i carabinieri della Sezione Operativa del Reparto Territoriale di Aprilia hanno eseguito un’ordinanza di custodia cautelare in carcere nei confronti…",
+   "link": "https://www.h24notizie.com/2026/12/28/rapine-in-due-farmacie-di-aprilia-arrestato-41enne-romano/",
+   "immagine": null,
+   "data": "2026-12-28T15:21:52.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "lazio",
+    "prima pagina",
+    "farmacie",
+    "rapine",
+    "roma"
+   ],
+   "fonte": "h24 notizie",
+   "fonteId": "h24notizie",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"in carcere\" nel sottotitolo, \"custodia cautelare\" nel sottotitolo (18 punti)",
+   "immagineTentativi": 3,
+   "immagineProvata": true
+  },
+  {
+   "id": "587e60799b67",
+   "titolo": "“SPAZIO alla Musica”: cinque domeniche tra note, parole e arte",
+   "sottotitolo": "Al via a Spazio47 “SPAZIO alla Musica”: 5 concerti tra classica, opera e racconto per rendere la musica un bene comune, tra le note del duo Querini-Berti e gli acquerelli di Rosa…",
+   "link": "https://www.sferamagazine.it/aprilia/eventi/spazio-alla-musica-cinque-domeniche-tra-note-parole-e-arte/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/LOCANDINA-212x300.jpg",
+   "data": "2026-12-28T14:50:04.000Z",
+   "sezioniSito": [
+    "eventi",
+    "aprilia",
+    "barbara calandro",
+    "concerti",
+    "eventi",
+    "musica",
+    "spazio47"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"musica\" nel titolo, \"arte\" nel titolo, \"concert\" nel sottotitolo, \"musica\" nel sottotitolo (20 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/LOCANDINA-212x300.jpg"
+  },
+  {
    "id": "db68bd7334d5",
    "titolo": "Meteo Aprilia, 29 dicembre 2026: sole protagonista e temperature in calo verso sera",
    "sottotitolo": "Ad Aprilia il 29 dicembre 2026 si prospetta una giornata stabile: ecco quando arriveranno le poche nubi e come varieranno le temperature.",
@@ -15,6 +343,23 @@
    "categoria": "annunci",
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "377000e20198",
+   "titolo": "Due rapine in farmacia in rapida successione: il malvivente imbracciava un fucile a canne mozze",
+   "sottotitolo": "Un 41enne è stato arrestato per i due colpi avvenuti ai danni di altrettanti esercizi della città di Aprilia. Decisive le immagini della videosorveglianza. Individuato anche il…",
+   "link": "https://www.latinatoday.it/cronaca/rapine-farmacie-aprilia-arrestato-28-dicembre-2026.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/54482080275822/farmacia_generica-2.jpg",
+   "data": "2026-12-28T14:00:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"arrest\" nel sottotitolo (9 punti)",
    "immagineVerificata": true
   },
   {

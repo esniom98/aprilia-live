@@ -2,7 +2,11 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.30.0 (29/12, richiesta di Simone; approvata il 29/12, PR 153):** le notizie si condividono con un indirizzo di aprilialive.it, con la foto e la fascia "Condivisa con Aprilia LIVE" (`sito/condivise.mjs`; `docs/PANNELLO-E-DESKTOP.md` 6.3).
+> **Versione 0.31.0 (29/12, richiesta di Simone; approvata il 29/12, PR 153):** le notizie si condividono con un indirizzo di aprilialive.it, con la foto e la fascia "Condivisa con Aprilia LIVE" (`sito/condivise.mjs`; `docs/PANNELLO-E-DESKTOP.md` 6.3).
+>
+> **Versione 0.30.1 (28/12, scelta di Simone):** prezzi dei carburanti anche dalla ricerca in tempo reale del Ministero, ogni ora (`docs/APP-MULTIFUNZIONE.md` 3.6).
+>
+> **Versione 0.30.0 (28/12, richiesta di Simone: "sistemiamo la mappa delle farmacie e dei carburanti nella versione desktop. risulta tagliata", "sfruttiamo di più gli spazi ai lati"; sceglie "Tutto in una schermata"; approvata e online dal 28/12, PR 155):** sul computer Farmacie e Carburanti stanno in una schermata, con la mappa intera, e tutto il sito è più largo (`docs/PANNELLO-E-DESKTOP.md` 4.1). Il telefono non cambia. Proposte in `app-prove/desktop-e-admin/mappe-28-12/`.
 >
 > **Versione 0.29.1 (28/12, richiesta di Simone: "Non voglio che esegua su chrome"; approvata il 28/12, PR 151):** app Android 1.1.0 in una finestra sua, senza Chrome, con la nostra barra sugli articoli. Chi ha la prima versione riceve l'invito a scaricarla. Vedi `docs/APP-ANDROID.md`.
 >
