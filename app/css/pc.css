@@ -19,15 +19,15 @@
 [data-fascia="carburanti"] { --fa: #B45F0B !important; --fb: #7E3F07 !important; } [data-fascia="necrologi"] { --fa: #5E6B8C !important; --fb: #3F4964 !important; } [data-fascia="meteo"] { --fa: #2E6FD0 !important; --fb: #1F4C94 !important; }
 .pc-logo { display: inline-flex; align-items: center; gap: 8px; font-size: 1.6rem; font-weight: 800; letter-spacing: -.5px; text-decoration: none; }
 .pc-logo span { background: var(--lime); color: var(--su-lime); border-radius: 8px; padding: 0 8px; font-size: 1.25rem; letter-spacing: 0; }
-#pc-testa nav { flex: 1; display: flex; flex-wrap: wrap; gap: 2px clamp(12px, 1.5vw, 21px); margin-left: 10px; }
-#pc-testa nav a { padding: 7px 0 4px; font-weight: 700; text-decoration: none; border-bottom: 3px solid transparent; }
-#pc-testa nav a:hover { border-color: rgba(255,255,255,.5); } #pc-testa nav a[aria-current] { border-color: #fff; }
+#pc-testa nav { flex: 1; display: flex; flex-wrap: wrap; gap: 2px; margin-left: 4px; }
+#pc-testa nav a { padding: 7px 12px; font-weight: 700; text-decoration: none; border-radius: 999px; transition: background-color .18s; }
+#pc-testa nav a:hover { background: rgba(255,255,255,.18); } #pc-testa nav a[aria-current] { background: #fff; color: var(--fa); } /* la sezione aperta: pastiglia bianca, scritta del suo colore */
 .pc-gradi { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 1.06rem; text-decoration: none; }
 .pc-tondo { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; } .pc-tondo:hover, .pc-tondo[aria-current] { background: rgba(255,255,255,.18); }
 :is(#pc-testa, .pc-fascia) :focus-visible { outline-color: #fff; }
 .pc-bottone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 14px; padding: 0 18px; min-height: 44px; background: var(--lime); color: var(--su-lime); font-weight: 800; white-space: nowrap; }
 .pc-bottone:hover { filter: brightness(1.08); } .pc-bottone svg { width: 20px; height: 20px; }
-@media (max-width: 1240px) { #pc-testa .pc-bottone span { display: none; } #pc-testa .pc-bottone { padding: 0 12px; } }
+@media (max-width: 1240px) { #pc-testa .pc-bottone span { display: none; } #pc-testa .pc-bottone { padding: 0 12px; } #pc-testa nav { column-gap: 0; } #pc-testa nav a { padding: 6px 7px; } }
 
 /* --- fascia della sezione e corpo della pagina, che ci sale sopra --- */
 .pc-fascia { background: linear-gradient(135deg, var(--fa), var(--fb)); background: linear-gradient(180deg, var(--fa), color-mix(in srgb, var(--fa) 45%, var(--fb))); padding-block: 10px 88px; }
@@ -163,7 +163,7 @@ button.pc-riga:hover, .pc-voce:hover, .pc-voce:focus-visible { background: color
 .pc-riga.carb .pc-orario b { font-size: 1.25rem; } .pc-riga.carb .pc-orario small { font-weight: 600; color: var(--secondario); }
 .pc-carb .carb-area { border-radius: calc(var(--raggio) + 4px); }
 @media (max-width: 1240px) { .pc-risposte-home { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 1100px) { #pc-testa nav { gap: 2px 9px; margin-left: 0; font-size: .88rem; } }
+@media (max-width: 1100px) { #pc-testa { gap: 8px; } #pc-testa nav { margin-left: 0; font-size: .88rem; } #pc-testa nav a { padding: 6px 5px; } }
 
 /* --- farmacie: tutto in una pagina --- */
 .pc-farm { display: grid; gap: 18px; }
