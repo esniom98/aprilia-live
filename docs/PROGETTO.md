@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.35.0 (29/12, richiesta di Simone: "rendiamo più bella e professionale la stampa, creiamo anche quella settimanale"; sceglie "Elenco con fascia verde" e i pulsanti in alto; da approvare):** sul computer, nella pagina Farmacie, due pulsanti scaricano in PDF i turni della settimana e del mese, al posto di "Stampa il mese" (`docs/PANNELLO-E-DESKTOP.md` 4.1).
+> **Versione 0.35.0 (29/12, richiesta di Simone: "rendiamo più bella e professionale la stampa, creiamo anche quella settimanale"; sceglie "Elenco con fascia verde" e i pulsanti in alto; pulsanti "Bianchi e separati"; approvata il 29/12, PR 166):** sul computer, nella pagina Farmacie, due pulsanti scaricano in PDF i turni della settimana e del mese, al posto di "Stampa il mese" (`docs/PANNELLO-E-DESKTOP.md` 4.1).
 >
 > **Versione 0.34.2 (29/12, Simone ha visto il prima e dopo: "Ok vai e unisci"):** nel menù in alto sul computer la sezione aperta è in una pastiglia bianca e la voce sotto il mouse si illumina (`docs/PANNELLO-E-DESKTOP.md` 4.1).
 >
