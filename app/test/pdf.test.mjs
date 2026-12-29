@@ -35,7 +35,7 @@ test('il mese ha tutti i giorni, le feste e i telefoni da toccare', async () => 
   assert.ok(righe.includes('Dicembre 2026') && righe.includes('Natale') && righe.includes('Immacolata'));
   for (let d = 1; d <= 31; d++) assert.ok(righe.includes(String(d)), `giorno ${d}`);
   assert.equal(pdf.toString('latin1').split('(tel:0').length - 1, 31);
-  assert.ok(righe.includes('Telefona sempre prima di andare') && righe.some((r) => r.includes('potrebbero esserci errori')));
+  assert.ok(righe.includes('Possono esserci errori: telefona sempre prima di andare.'));
   assert.ok(!/\d:\d\d|24 ore/.test(righe.join(' ')), 'nessun orario: non ne siamo sicuri');
   assert.ok(!righe.join('').includes('?'), 'nessuna lettera che il carattere non conosce');
 });
