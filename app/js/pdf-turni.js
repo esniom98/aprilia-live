@@ -85,7 +85,7 @@ function testata(F, titolo) {
 }
 
 function fondo(F, { calendario }) {
-  const y = 742, a = 66, qr = 54;
+  const y = 737, a = 64, qr = 54;
   F.riquadro(MARGINE, y, LARGO, a, { colore: C.chiaro, raggi: 12 });
   F.riquadro(MARGINE + 6, y + 6, qr, qr, { colore: C.bianco, raggi: 6 });
   F.quadretti(CODICE, MARGINE + 9, y + 9, qr - 6, C.testo);
@@ -96,7 +96,9 @@ function fondo(F, { calendario }) {
   const numero = (x, l, nome, cifre, tinta) => { F.riquadro(x, y + 9, l, a - 18, { colore: C.bianco, raggi: 9 }); F.testo(nome, x + l / 2, y + 24, { misura: 9, peso: 'medio', colore: C.grigio, da: 'centro' }); F.testo(cifre, x + l / 2, y + 45, { misura: 18, peso: 'forte', colore: tinta, da: 'centro' }); F.legame(`tel:${cifre}`, x, y + 9, l, a - 18); };
   numero(DESTRA - 199, 88, 'Emergenza', '112', C.arancio); numero(DESTRA - 103, 94, 'Guardia medica', '116117', C.verde);
   const letto = calendario?.letto && daIso(calendario.letto);
-  F.testo(`Fonte dei turni: ${calendario?.fonte?.nome ?? 'farmaciediturno.org'}.${letto ? ` Letti il ${letto.d} ${nomeMese(calendario.letto)}.` : ''} Foglio gratuito e non ufficiale di Aprilia Live.`, A4.largo / 2, 824, { misura: 8, peso: 'medio', colore: C.grigio, da: 'centro', entro: LARGO });
+  const riga = (testo, y2, peso) => F.testo(testo, A4.largo / 2, y2, { misura: 8.4, peso, colore: C.grigio, da: 'centro', entro: LARGO });
+  riga('Foglio preparato da Aprilia Live, sito indipendente. Non è un documento della Asl, del Comune o delle farmacie.', 814, 'forte');
+  riga(`Turni presi da ${calendario?.fonte?.nome ?? 'farmaciediturno.org'}${letto ? `, controllati il ${letto.d} ${nomeMese(calendario.letto)}` : ''}.`, 825, 'medio');
 }
 
 /** Il numero di telefono con la cornetta: toccandolo dal telefono parte la chiamata. I numeri sono lunghi uguali o quasi: si parte sempre dallo stesso punto, così stanno in colonna. */
@@ -115,7 +117,7 @@ function telefono(F, f, x, centro, { misura, pieno = false }) {
 function disegnaMese(F, giorni, di) {
   const settimane = [];
   for (const iso of giorni) { if (!settimane.length || settimanaDi(iso) === 1) settimane.push([]); settimane.at(-1).push(iso); }
-  const sopra = 147, stacco = 6, alta = Math.min(21, (735 - sopra - stacco * (settimane.length - 1)) / giorni.length);
+  const sopra = 147, stacco = 6, alta = Math.min(21, (730 - sopra - stacco * (settimane.length - 1)) / giorni.length);
   let y = sopra;
   for (const settimana of settimane) {
     settimana.forEach((iso, i) => {
@@ -146,7 +148,7 @@ function disegnaMese(F, giorni, di) {
 // ---------- la settimana ----------
 
 function disegnaSettimana(F, giorni, di) {
-  const sopra = 148, stacco = 7, alta = (734 - sopra - stacco * 6) / 7;
+  const sopra = 148, stacco = 7, alta = (729 - sopra - stacco * 6) / 7;
   giorni.forEach((iso, i) => {
     const y = sopra + i * (alta + stacco), centro = y + alta / 2, festa = eFestivo(daIso(iso)), tinta = festa ? C.arancio : C.verde, l = di(iso), x = MARGINE + 104, nome = nomeFesta(iso);
     F.riquadro(MARGINE, y, LARGO, alta, { colore: festa ? C.pesca : C.bianco, bordo: festa ? '#F3CFAE' : C.linea, raggi: 12 });
