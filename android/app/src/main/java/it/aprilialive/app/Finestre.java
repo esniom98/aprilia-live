@@ -6,11 +6,15 @@ import android.content.Intent;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.Toast;
+
+import androidx.webkit.WebSettingsCompat;
+import androidx.webkit.WebViewFeature;
 
 /** Quello che hanno in comune l'app e l'articolo. */
 final class Finestre {
@@ -18,6 +22,11 @@ final class Finestre {
 
     static boolean eNostro(Uri dove) {
         return "https".equals(dove.getScheme()) && "aprilialive.it".equals(dove.getHost());
+    }
+
+    /** Il pannello dell'admin: si apre nella finestra degli articoli, e solo lì si può usare l'impronta. */
+    static boolean ePannello(Uri dove) {
+        return "https".equals(dove.getScheme()) && "admin.aprilialive.it".equals(dove.getHost());
     }
 
     static boolean eWeb(Uri dove) {
@@ -47,6 +56,13 @@ final class Finestre {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         pagina.setBackgroundColor(pagina.getContext().getColor(R.color.sfondo));
+    }
+
+    /** L'impronta per entrare nel pannello. Il telefono la concede solo ai siti legati all'app: admin/pubblico/.well-known/assetlinks.json. */
+    static void permettiImpronta(WebView pagina) {
+        boolean sa = WebViewFeature.isFeatureSupported(WebViewFeature.WEB_AUTHENTICATION);
+        if (sa) WebSettingsCompat.setWebAuthenticationSupport(pagina.getSettings(), WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_APP);
+        Log.i("ApriliaLive", "impronta " + (sa ? "permessa" : "non disponibile")); // lo legge la prova sul telefono finto
     }
 
     /** Dalle ultime versioni di Android le app arrivano fin sotto l'ora e i tasti: qui si lascia lo spazio, anche per la tastiera. */

@@ -1,7 +1,9 @@
 // Accesso, salvataggi e conteggi del pannello.
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { rispondi } from '../server/pannello.mjs';
+import { ORIGINE_APP, dispositivo } from '../server/impronta.mjs';
 import { chiEntra } from '../server/accesso.mjs';
 import { conta } from '../server/conta.mjs';
 import { righeDa, somma, leggiTotali, leggiAdesso, chiudiGiornata, lunedi } from '../server/totali.mjs';
@@ -64,6 +66,7 @@ test('password dimenticata: il link arriva solo all\'admin, vale una volta e 15 
   assert.equal(await altra.text(), await mia.text(), 'stessa risposta');
   assert.deepEqual(posta.map((m) => m.to), ['admin@esempio.it']);
   assert.equal((await manda('/dimenticata', { email: 'admin@esempio.it' }, { origin: 'https://altro.it' })).status, 403);
+  await e.CONTEGGI.prepare("INSERT INTO chiavi VALUES ('a', 'b', -7, 0, 'c', 1, 1, 'd')").bind().run();
   const vecchio = cookieDi(await prova(e)), codice = codiceDi(posta[0]);
   for (let i = 0; i < 2; i++) assert.match(await (await apri(linkDi(posta[0]))).text(), new RegExp(`value="${codice}"`), 'guardarlo non lo consuma');
   assert.equal((await apri(linkDi(posta[0]), ADESSO + 16 * 60e3)).status, 400);
@@ -76,6 +79,7 @@ test('password dimenticata: il link arriva solo all\'admin, vale una volta e 15 
   assert.equal(await chi(e, cookieDi(due.find((r) => r.status === 303))), 'admin@esempio.it');
   assert.equal(await chi(e, vecchio), null, 'gli accessi di prima sono chiusi');
   assert.match(posta.at(-1).subject, /è cambiata/);
+  assert.equal((await e.CONTEGGI.prepare('SELECT COUNT(*) AS n FROM chiavi').first()).n, 0, 'le impronte si tolgono');
   assert.equal((await prova(e, { ip: '7.7.7.7' })).status, 401, 'la password vecchia non vale più');
   assert.equal((await prova(e, { ip: '7.7.7.7', password: NUOVA })).status, 303);
   e.ADMIN_PASSWORD = 'segreto-cambiato-su-github';
@@ -92,6 +96,81 @@ test('password dimenticata: poche email, e se la posta non va lo dice', async ()
   const rotta = await chiede(conAccesso({ POSTA: { send: async () => { throw new Error('no'); } } }), '1.1.1.1');
   assert.equal(rotta.status, 502); assert.match(await rotta.text(), /Non riesco a mandare/);
   assert.equal((await chiede(conAccesso(), '1.1.1.1')).status, 503);
+});
+// ---------- Impronta e volto ----------
+const b64u = (b) => Buffer.from(b).toString('base64url');
+const sha256 = async (b) => Buffer.from(await crypto.subtle.digest('SHA-256', b));
+/** Un telefono finto con la sua chiave: firma come fa quello vero. */
+async function telefonoFinto() {
+  const coppia = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']), id = crypto.getRandomValues(new Uint8Array(16));
+  const cliente = (type, sfida, origin) => Buffer.from(JSON.stringify({ type, challenge: sfida, origin, crossOrigin: false }));
+  const dati = async (sito, segni, conto) => { const c = Buffer.alloc(5); c[0] = segni; c.writeUInt32BE(conto, 1); return Buffer.concat([await sha256(Buffer.from(sito)), c]); };
+  const der = (f) => { const n = (x) => { let i = 0; while (i < 31 && !x[i]) i++; x = x.subarray(i); if (x[0] > 127) x = Buffer.concat([Buffer.from([0]), x]); return Buffer.concat([Buffer.from([2, x.length]), x]); }; const c = Buffer.concat([n(f.subarray(0, 32)), n(f.subarray(32))]); return Buffer.concat([Buffer.from([0x30, c.length]), c]); };
+  return { id: b64u(id),
+    async crea(sfida, { origin = CASA, sito = 'admin.aprilialive.it', segni = 0x45, conto = 0 } = {}) {
+      return { id: b64u(id), cliente: b64u(cliente('webauthn.create', sfida, origin)), dati: b64u(Buffer.concat([await dati(sito, segni, conto), Buffer.alloc(16), Buffer.from([0, id.length]), id, Buffer.from('chiave')])), pubblica: b64u(await crypto.subtle.exportKey('spki', coppia.publicKey)), tipo: -7 };
+    },
+    async firma(sfida, { origin = CASA, sito = 'admin.aprilialive.it', segni = 5, conto = 0, tipo = 'webauthn.get' } = {}) {
+      const c = cliente(tipo, sfida, origin), d = await dati(sito, segni, conto);
+      const f = Buffer.from(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, coppia.privateKey, Buffer.concat([d, await sha256(c)])));
+      return { id: b64u(id), cliente: b64u(c), dati: b64u(d), firma: b64u(der(f)) };
+    } };
+}
+const impronte = (e, { adesso = ADESSO } = {}) => {
+  const via = async (strada, corpo, testate = {}) => { const r = await rispondi(new Request(CASA + strada, corpo ? { method: 'POST', headers: { origin: CASA, 'content-type': 'application/json', 'user-agent': 'Android 15; wv)', ...testate }, body: JSON.stringify(corpo) } : { headers: testate }), e, { adesso }); return { codice: r.status, cookie: cookieDi(r), ...(await r.json()) }; };
+  return { chiedi: () => via('/impronta'), entra: (c, t = {}) => via('/impronta', c, t), elenco: (cookie) => via('/api/impronte', null, { cookie }), cambia: (cookie, c, t = {}) => via('/api/impronte', c, { cookie, ...t }) };
+};
+async function conImpronta() {
+  const posta = [], e = conAccesso({ POSTA: { send: async (m) => { posta.push(m); } } }), cookie = cookieDi(await prova(e)), t = await telefonoFinto(), i = impronte(e);
+  assert.equal((await i.cambia(cookie, await t.crea((await i.elenco(cookie)).sfida))).codice, 200);
+  return { e, cookie, t, i, posta };
+}
+test('impronta: si attiva da dentro, poi si entra senza password, dal sito e dall\'app', async () => {
+  const vuoto = impronte(conAccesso()); assert.equal((await vuoto.chiedi()).attiva, false);
+  const { e, cookie, t, i, posta } = await conImpronta();
+  assert.match(posta[0].subject, /Impronta attivata/);
+  assert.deepEqual((await i.elenco(cookie)).dispositivi.map((d) => [d.id, d.nome]), [[t.id, 'App Android']]);
+  for (const origin of [CASA, ORIGINE_APP]) for (let n = 0; n < 4; n++) { // più volte: le firme hanno lunghezze diverse
+    const c = await i.chiedi(); assert.equal(c.attiva, true);
+    const r = await i.entra(await t.firma(c.sfida, { origin }), { 'cf-connecting-ip': `1.1.${n}.1` });
+    assert.equal(r.codice, 200); assert.equal(await chi(e, r.cookie), 'admin@esempio.it');
+  }
+  assert.equal((await i.cambia(cookie, { togli: t.id })).codice, 200);
+  assert.equal((await i.entra(await t.firma((await i.chiedi()).sfida))).codice, 401, 'tolta, non vale più');
+});
+test('impronta: niente entra se qualcosa non torna', async () => {
+  const { e, cookie, t, i } = await conImpronta(), altro = await telefonoFinto(), buona = async () => (await i.chiedi()).sfida;
+  let n = 0; const no = async (corpo, perche, chiede = i) => { const r = await chiede.entra(corpo, { 'cf-connecting-ip': `9.9.${n++}.9` }); assert.equal(r.codice, 401, perche); assert.equal(r.cookie, undefined); };
+  await no(await t.firma(await buona(), { origin: 'https://altro.it' }), 'altro sito');
+  await no(await t.firma(await buona(), { sito: 'aprilialive.it' }), 'altro nome');
+  await no(await t.firma(await buona(), { segni: 1 }), 'persona non riconosciuta');
+  await no(await t.firma(await buona(), { tipo: 'webauthn.create' }), 'altro tipo');
+  await no(await t.firma((await i.elenco(cookie)).sfida), 'domanda per attivare');
+  await no(await t.firma(b64u(Buffer.from('9999999999999.aa.bb'))), 'domanda inventata');
+  await no(await t.firma(await buona()), 'domanda scaduta', impronte(e, { adesso: ADESSO + 6 * 60e3 }));
+  await no({ ...await altro.firma(await buona()), id: t.id }, 'altra chiave');
+  await no(await altro.firma(await buona()), 'telefono sconosciuto');
+  for (const male of [{}, { cliente: 'a', dati: '%%', firma: 3 }, { ...await t.firma(await buona()), firma: 'MAA' }]) await no(male, 'dati rotti');
+  const usata = await t.firma(await buona()); assert.equal((await i.entra(usata)).codice, 200); await no(usata, 'una volta sola');
+  const contata = await t.firma(await buona(), { conto: 5 }); assert.equal((await i.entra(contata, { 'cf-connecting-ip': '8.8.8.8' })).codice, 200); await no(await t.firma(await buona(), { conto: 5 }), 'copia della chiave');
+  await e.CONTEGGI.prepare('UPDATE chiavi SET pubblica = ?').bind((await altro.crea('x')).pubblica).run();
+  await no({ ...await altro.firma(await buona()), id: t.id }, 'archivio cambiato da fuori');
+});
+test('impronta: si attiva solo da dentro e dal pannello, e cambiando la password si toglie', async () => {
+  const { e, cookie, t, i } = await conImpronta(), altro = await telefonoFinto(), sfida = (await i.elenco(cookie)).sfida;
+  assert.equal((await i.cambia('', await altro.crea(sfida))).codice, 403);
+  assert.equal((await i.cambia(cookie, await altro.crea(sfida), { origin: 'https://altro.it' })).codice, 403);
+  for (const male of [await altro.crea((await i.chiedi()).sfida), await altro.crea(sfida, { segni: 0x41 }), { ...await altro.crea(sfida), id: t.id }, { ...await altro.crea(sfida), tipo: -8 }, { ...await altro.crea(sfida), pubblica: 'AAAA' }]) assert.equal((await i.cambia(cookie, male)).codice, 400);
+  assert.equal((await i.elenco(cookie)).dispositivi.length, 1);
+  for (let n = 0; n < 5; n++) await i.entra({}, { 'cf-connecting-ip': '5.5.5.5' });
+  assert.equal((await i.entra(await t.firma((await i.chiedi()).sfida), { 'cf-connecting-ip': '5.5.5.5' })).codice, 429);
+  e.ADMIN_PASSWORD = 'segreto-cambiato-su-github'; assert.equal((await i.chiedi()).attiva, false);
+});
+test('impronta: il pannello e l\'app Android hanno la stessa chiave di firma', async () => {
+  const [app, pannello] = ['../../app', '../pubblico'].map((via) => JSON.parse(readFileSync(new URL(`${via}/.well-known/assetlinks.json`, import.meta.url), 'utf8'))[0].target);
+  assert.deepEqual(app, pannello);
+  assert.equal(ORIGINE_APP, `android:apk-key-hash:${Buffer.from(app.sha256_cert_fingerprints[0].replaceAll(':', ''), 'hex').toString('base64url')}`);
+  assert.equal(dispositivo('Mozilla/5.0 (iPhone; CPU'), 'iPhone');
 });
 test('senza accesso si vede solo la pagina per entrare', async () => {
   const gh = vuote(), e = conAccesso(), stato = async (via, method = 'GET') => (await rispondi(new Request(CASA + via, { method }), e, { fetchFn: gh.fetchFn })).status;

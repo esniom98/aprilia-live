@@ -13,7 +13,7 @@ import android.webkit.WebViewClient;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-/** L'articolo del giornale (o un altro sito), con la nostra barra: X per chiudere, nome del sito, "Apri nel browser". */
+/** L'articolo del giornale (o un altro sito, o il pannello), con la nostra barra: X per chiudere, nome del sito, "Apri nel browser". */
 public class Articolo extends Activity {
     private WebView pagina;
     private TextView sito;
@@ -37,6 +37,7 @@ public class Articolo extends Activity {
         });
 
         Finestre.prepara(pagina);
+        if (Finestre.ePannello(dove)) Finestre.permettiImpronta(pagina);
         pagina.setDownloadListener((indirizzo, chi, disposizione, tipo, peso) -> Finestre.apriFuori(this, Uri.parse(indirizzo)));
         pagina.setWebViewClient(new WebViewClient() {
             @Override
@@ -74,7 +75,7 @@ public class Articolo extends Activity {
     }
 
     private void mostraSito(Uri dove) {
-        String nome = dove.getHost();
+        String nome = Finestre.ePannello(dove) ? getString(R.string.pannello) : dove.getHost();
         if (nome != null) sito.setText(nome.replaceFirst("^www\\.", ""));
     }
 

@@ -6,7 +6,7 @@ const NECESSARI = ['notizie', 'archivio', 'stato', 'correzioni', 'siti'];
 export const dati = {};
 
 const SCADUTO = 'L\'accesso è scaduto. Ricarica la pagina per rientrare';
-async function chiedi(via, altro) {
+export async function chiedi(via, altro) {
   let r; try { r = await fetch(via, { ...altro, redirect: 'error' }); } catch { throw new Error(navigator.onLine ? 'Il pannello non risponde, riprova tra poco' : 'Manca la connessione'); }
   const corpo = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(r.status === 403 ? SCADUTO : corpo.errore ?? 'Qualcosa non ha funzionato, riprova');
@@ -16,11 +16,14 @@ async function chiedi(via, altro) {
 /** Chi ha l'app aperta adesso; se non si legge, null. */
 export async function caricaAdesso() { dati.adesso = await chiedi('/api/adesso').catch(() => null); }
 
+/** I dispositivi che entrano con l'impronta; se non si leggono, null. */
+export async function caricaImpronte() { dati.impronte = await chiedi('/api/impronte').catch(() => null); }
+
 export async function carica(nomi = FILE) {
-  const esiti = await Promise.allSettled([...nomi.map((n) => chiedi(`/api/file/${n}`)), chiedi('/api/conteggi'), chiedi('/api/sicurezza'), caricaAdesso()]);
+  const esiti = await Promise.allSettled([...nomi.map((n) => chiedi(`/api/file/${n}`)), chiedi('/api/conteggi'), chiedi('/api/sicurezza'), caricaAdesso(), caricaImpronte()]);
   nomi.forEach((n, i) => { if (esiti[i].status === 'fulfilled') dati[n] = esiti[i].value; });
-  dati.conteggi = esiti.at(-3).value ?? dati.conteggi ?? null;
-  dati.sicurezza = esiti.at(-2).value ?? dati.sicurezza ?? null;
+  dati.conteggi = esiti.at(-4).value ?? dati.conteggi ?? null;
+  dati.sicurezza = esiti.at(-3).value ?? dati.sicurezza ?? null;
   const manca = NECESSARI.findIndex((n) => !dati[n]);
   if (manca >= 0) throw esiti[nomi.indexOf(NECESSARI[manca])].reason;
 }

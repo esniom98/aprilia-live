@@ -1,5 +1,6 @@
 // Sicurezza: quando scadono chiavi e dominio, con i passi per rinnovare, e l'ultima copia di sicurezza. Le date le legge ogni giorno sicurezza/scadenze.mjs.
 import { h, stato, testa, scheda } from './pezzi.js';
+import { impronte } from './impronte.js';
 import { scadenzeAccessi } from './conti.js';
 
 const conAnno = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'long', year: 'numeric' });
@@ -38,13 +39,14 @@ const PASSI = {
     ['Se diventa rosso, scrivi a Claude: "la copia di sicurezza non riesce".']] }
 };
 
-export function sicurezza({ dati }) {
+export function sicurezza(ctx) {
+  const { dati } = ctx;
   const voci = scadenzeAccessi(dati.sicurezza, Date.now());
-  if (!voci.length) return [testa('Sicurezza', 'Scadenze e copia di sicurezza'), h('p', { class: 'attesa' }, 'Le scadenze non si leggono. Riprova tra poco.')];
+  if (!voci.length) return [testa('Sicurezza', 'Scadenze e copia di sicurezza'), impronte(ctx), h('p', { class: 'attesa' }, 'Le scadenze non si leggono. Riprova tra poco.')];
   const progetto = `https://github.com/${dati.sicurezza.progetto}`, letto = Math.max(...voci.map((v) => v.controllato ?? 0));
   return [
     testa('Sicurezza', ['Quando scadono le chiavi e il dominio, e cosa fare', letto ? `Controllo automatico ogni giorno. Ultimo: ${new Date(letto).toLocaleDateString('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'long' })}` : 'Il primo controllo deve ancora partire']),
-    h('div', { class: 'griglia pari' }, voci.map((v) => scheda(v.nome, { class: 'piena modulo' },
+    h('div', { class: 'griglia pari' }, impronte(ctx), voci.map((v) => scheda(v.nome, { class: 'piena modulo' },
       stato(v.esito === 'rifiutata' || (v.urgente && v.giorni <= 7) ? 'male' : v.urgente || v.esito === 'manca' ? 'attenzione' : 'bene', frase(v).replace(/^./, (c) => c.toUpperCase())),
       h('details', { open: v.urgente }, h('summary', {}, v.cosa === 'copia' ? 'Come rifarla subito' : 'Passi per rinnovare'), h('ol', {}, PASSI[v.cosa].passi(progetto).map((passo) => h('li', {}, passo)))),
       h('p', { class: 'sotto' }, `${v.cosa === 'copia' ? 'Perché serve' : 'Se scade'}: ${PASSI[v.cosa].senza[0].toLowerCase()}${PASSI[v.cosa].senza.slice(1)}`))))

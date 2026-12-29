@@ -1,0 +1,16 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls", "delegate_permission/common.get_login_creds"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.aprilialive.app",
+      "sha256_cert_fingerprints": [
+        "9B:15:9C:E0:47:4F:22:61:3F:D3:1B:83:CB:45:03:B9:88:8D:6C:26:56:FD:C3:84:96:B4:EF:B7:8A:D0:3F:C6"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.get_login_creds"],
+    "target": { "namespace": "web", "site": "https://admin.aprilialive.it" }
+  }
+]

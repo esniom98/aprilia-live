@@ -47,11 +47,17 @@ done
 foto 6-articolo; controlla 'Articolo con la nostra barra' 'it.aprilialive.app:id/chiudi'; controlla 'Tasto per il browser' 'Apri nel browser'
 if tocca 'id/chiudi'; then sleep 4; foto 7-chiuso; controlla 'La X torna alle notizie' 'Cerca nelle notizie'; schermo | grep -q 'id/chiudi' && { echo '::error::la X non chiude'; esito=1; }; fi
 
+# Il pannello, dalla riga nelle Impostazioni: si apre nella nostra finestra e il telefono concede l'impronta
+apri 'impostazioni?pannello=si'; foto 8-impostazioni
+for _ in 1 2 3; do if tocca 'Numeri, notizie|"Pannello"'; then break; fi; adb shell input swipe 500 1800 500 600; sleep 3; done
+sleep 12; foto 9-pannello; controlla 'Pannello nella nostra finestra' 'it.aprilialive.app:id/chiudi'; controlla 'Pagina per entrare' 'Password dimenticata'
+if adb logcat -d -s ApriliaLive | grep 'impronta permessa'; then echo 'bene: impronta permessa'; else echo "::error::l'impronta non è disponibile"; adb logcat -d -s ApriliaLive; adb shell dumpsys webviewupdate | head -5; esito=1; fi
+
 # Senza internet: l'app si apre lo stesso, con le ultime notizie scaricate
 adb shell svc wifi disable; adb shell svc data disable; sleep 3
 adb shell am force-stop it.aprilialive.app
 adb shell am start -W -n it.aprilialive.app/.Avvio
-sleep 12; foto 8-senza-rete; controlla 'Si apre senza internet' 'Farmaci'
+sleep 12; foto 10-senza-rete; controlla 'Si apre senza internet' 'Farmaci'
 
 adb logcat -d > schermate/registro.txt
 if grep -A8 'FATAL EXCEPTION' schermate/registro.txt | grep 'it.aprilialive.app'; then echo '::error::L'"'"'app si è chiusa da sola'; exit 1; fi

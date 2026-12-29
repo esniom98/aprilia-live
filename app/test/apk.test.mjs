@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { APK_NUMERO } from '../js/config.js';
+import { APK_NUMERO, APK_PER_TUTTI } from '../js/config.js';
 import { serveApkNuovo } from '../js/aggiornamento.js';
 
 const leggi = (nome) => readFileSync(new URL(`../../${nome}`, import.meta.url));
@@ -11,6 +11,7 @@ const valore = (nome) => new RegExp(`^${nome}=(.+)$`, 'm').exec(leggi('android/g
 
 test('il numero dell\'APK è lo stesso nel sito e nell\'app Android', () => {
   assert.equal(Number(valore('versioneCodice')), APK_NUMERO);
+  assert.ok(APK_PER_TUTTI <= APK_NUMERO);
 });
 
 test('se l\'icona cambia serve un APK nuovo', () => {

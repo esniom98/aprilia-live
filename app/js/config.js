@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.33.0';
+export const VERSIONE_APP = '0.33.1';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -84,9 +84,12 @@ export const URL_VERSIONE = [
 ];
 
 // L'app Android da scaricare (app/scarica/aprilia-live.apk): il suo numero, uguale a versioneCodice in android/gradle.properties.
-// Chi ha un APK con un numero più basso vede l'invito a prendere quello nuovo, con queste parole.
-export const APK_NUMERO = 3;
+// Chi ha un APK con un numero più basso di APK_PER_TUTTI vede l'invito a prendere quello nuovo, con le parole di APK_NOVITA.
+// La 4 aggiunge solo l'impronta per il pannello: la si propone solo ai telefoni con la riga "Pannello" (APK_NOVITA_PANNELLO).
+export const APK_NUMERO = 4;
+export const APK_PER_TUTTI = 3;
 export const APK_NOVITA = { titolo: 'C\'è la nuova app', testo: 'Si apre da sola, senza passare da Chrome, e gli articoli hanno un tasto per chiuderli.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate vanno scelte di nuovo, solo per questa volta.' };
+export const APK_NOVITA_PANNELLO = { titolo: 'C\'è la nuova app', testo: 'Nel pannello si entra con l\'impronta o il volto, senza scrivere la password.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate restano.' };
 export const APK_FILE = 'scarica/aprilia-live.apk';
 
 // Indirizzo pubblico dell'app: va nei messaggi del tasto "Condividi" ("Letta su Aprilia LIVE" + questo link).
