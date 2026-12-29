@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "b5ce3e7be9c8",
+   "titolo": "Aprilia, spento l’incendio nei capannoni abbandonati dell’ex dogana in Via Enna",
+   "sottotitolo": "L’intervento nei capannoni abbandonati dell’ex dogana di Aprilia è iniziato il 28 dicembre e si è concluso alle 4.00 del 29 dicembre 2026. Nessuna persona coinvolta. [Leggi Tutto]…",
+   "link": "https://www.telegolfo.com/aprilia-incendio-ex-dogana-via-enna/",
+   "immagine": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-spento-l-incendio-nei-capannoni-abbandonati-dell-ex-dogana-in-via-enna-001.webp",
+   "data": "2026-12-29T18:20:56.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "incendio ex dogana aprilia",
+    "latina",
+    "via enna",
+    "vigili del fuoco"
+   ],
+   "fonte": "Telegolfo",
+   "fonteId": "telegolfo",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"abbandonat\" nel titolo, \"abbandonat\" nel sottotitolo (3 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-spento-l-incendio-nei-capannoni-abbandonati-dell-ex-dogana-in-via-enna-001.webp"
+  },
+  {
    "id": "4d6230156273",
    "titolo": "Furto al Sushi-Go di Aprilia: ladri in azione dopo appena tre giorni dall’apertura",
    "sottotitolo": "Brutta sorpresa per il Sushi-Go di Aprilia, finito nel mirino dei ladri a soli tre giorni dall’inaugurazione. Il furto è avvenuto nella notte, intorno all’1.30, quando alcuni…",
