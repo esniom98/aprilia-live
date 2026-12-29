@@ -3,7 +3,7 @@
   "versioni": [
     {
       "versione": "0.30.0",
-      "data": "2026-12-28",
+      "data": "2026-12-29",
       "titolo": "Condividi le notizie",
       "voci": [
         { "tipo": "novita", "sezione": "notizie", "titolo": "Notizie condivise", "testo": "Chi riceve una notizia vede la foto con il nome di Aprilia Live e con un tocco apre l'articolo." }

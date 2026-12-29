@@ -187,8 +187,8 @@ test('Condividi: link all\'articolo originale, poi "Letta su Aprilia LIVE" con i
   assert.equal(r.text, 'Nuova rotatoria in via Nettunense\nhttps://www.ilcaffe.tv/articolo/123\n\nLetta su Aprilia LIVE: https://esniom98.github.io/aprilia-live/');
   // link non sicuro: non si condivide
   assert.ok(!testoCondivisione({ titolo: 'X', link: 'javascript:alert(1)' }, 'https://a.it/').text.includes('javascript'));
-  // con la pagina della notizia su aprilialive.it: un link solo, il nostro
-  assert.equal(testoCondivisione(s, 'https://aprilialive.it/', 'https://aprilialive.it/n/abc1').text, 'Nuova rotatoria in via Nettunense\nhttps://aprilialive.it/n/abc1');
+  // con la pagina della notizia su aprilialive.it: il nostro link e la riga corta per l'app
+  assert.equal(testoCondivisione(s, 'https://aprilialive.it/', 'https://aprilialive.it/n/abc1').text, 'https://aprilialive.it/n/abc1\n📲 App gratis: aprilialive.it/app');
   // senza indirizzo dell'app: solo titolo e link
   assert.equal(testoCondivisione(s, '').text, 'Nuova rotatoria in via Nettunense\nhttps://www.ilcaffe.tv/articolo/123');
 });
