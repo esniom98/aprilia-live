@@ -70,11 +70,14 @@ export function servizi(d, adesso) {
 }
 
 /** Interroga i totali anonimi. dove: 'app' | 'sito' | null (tutti e due). */
-export function conteggi({ oggi, dal, righe, nuoveDaSempre }) {
+export function conteggi({ oggi, dal, righe, nuoveDaSempre, dispositivi, inUso }) {
   const scegli = (voce, { dove = null, da = '', a = '9', chiave } = {}) => righe.filter((r) => r.voce === voce && (!dove || r.dove === dove) && r.giorno >= da && r.giorno <= a && (!chiave || r.chiave === chiave));
   const totale = (voce, filtro) => scegli(voce, filtro).reduce((n, r) => n + r.numero, 0);
   const lunedi = sposta(oggi, -((new Date(`${oggi}T12:00:00Z`).getUTCDay() + 6) % 7));
-  return { oggi, dal, ieri: sposta(oggi, -1), lunedi, mese: `${oggi.slice(0, 7)}-01`, totale,
+  return { oggi, dal, dispositivi: dispositivi ?? { dal: null, tipi: {}, inUso: 0, ferme: 0, sparite: 0 },
+    /** App in uso, un punto per sera; l'ultimo è adesso. */
+    inUso: [...(inUso ?? []).filter((r) => r.giorno < oggi).map((r) => [r.giorno, r.numero]), [oggi, dispositivi?.inUso ?? 0]],
+    ieri: sposta(oggi, -1), lunedi, mese: `${oggi.slice(0, 7)}-01`, totale,
     /** I nomi più frequenti: [[nome, numero]], dal più alto. */
     classifica(voce, filtro) { const m = new Map(); for (const r of scegli(voce, filtro)) m.set(r.chiave, (m.get(r.chiave) ?? 0) + r.numero); return [...m].sort((x, y) => y[1] - x[1]); },
     /** Un punto per giorno, anche quelli a zero, dal primo giorno di conteggio: [[giorno, numero]]. */
@@ -82,4 +85,10 @@ export function conteggi({ oggi, dal, righe, nuoveDaSempre }) {
     perSettimana(voce, quante, filtro) { const tutte = Array.from({ length: quante }, (_, i) => sposta(lunedi, (i - quante + 1) * 7)); return tutte.filter((g) => sposta(g, 6) >= dal).map((g) => [g, totale(voce, { ...filtro, da: g, a: g })]); },
     installazioni: () => nuoveDaSempre.filter((r) => !r.chiave.startsWith('sito')).reduce((n, r) => n + r.numero, 0)
   };
+}
+
+/** Gli articoli più aperti oggi: [[articolo, aperture]], solo quelli ancora in archivio. */
+export function piuLette(conti, articoli, quante) {
+  const perId = new Map(articoli.map((a) => [a.id, a]));
+  return conti.classifica('articolo', { da: conti.oggi }).filter(([id]) => perId.has(id)).slice(0, quante).map(([id, n]) => [perId.get(id), n]);
 }

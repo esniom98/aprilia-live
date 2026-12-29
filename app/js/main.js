@@ -2,7 +2,7 @@
 import { h, collegamento, seCambiaLarghezza } from './dom.js';
 import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_CALENDARIO, URL_COSA_BUTTO, URL_RIFIUTI, URL_NECROLOGI, URL_NUMERI, URL_CARBURANTI, URL_RETI, URL_ELEZIONI, URL_ELEZIONI_NOTIZIE, MINUTI_RICONTROLLO } from './config.js';
 import { scaricaJson } from './dati.js';
-import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheCalendario, cacheNecrologi, cacheNumeri, cacheCarburanti, cacheReti, cacheElezioni, cacheElNotizie } from './memoria.js';
+import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheCalendario, cacheNecrologi, cacheNumeri, cacheCarburanti, cacheReti, cacheElezioni, cacheElNotizie, pannello } from './memoria.js';
 import { meteoValido } from './meteo.js';
 import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
 import { indirizzo, leggiIndirizzo } from './indirizzi.js';
@@ -34,7 +34,7 @@ import { applicaTema } from './stili.js';
 import { VISTE_INFO } from './pagine-info.js';
 import { condividi } from './condividi.js';
 import { vistaPrivacy, vistaContatti, vistaFonti } from './viste-info.js';
-import { attivaConteggio, seguiScelta, contaScheda, contaGiornale } from './conta.js';
+import { attivaConteggio, seguiScelta, contaScheda, contaArticolo } from './conta.js';
 
 const $ = (id) => document.getElementById(id);
 const contenuto = $('contenuto');
@@ -105,7 +105,7 @@ const ctx = {
 function apriArticolo(link) {
   const url = urlSicuro(link);
   if (!url) return;
-  contaGiornale(link, ctx.dati.storie);
+  contaArticolo(link, ctx.dati.storie);
   const browser = window.Capacitor?.Plugins?.Browser;
   if (browser) browser.open({ url, presentationStyle: 'fullscreen' });
   else window.open(url, '_blank', 'noopener');
@@ -435,9 +435,17 @@ if (zonaIndirizzo) ctx.impostazioni = { ...ctx.impostazioni, zonaRifiuti: zonaIn
 if (categoriaIndirizzo) ctx.categoria = categoriaIndirizzo;
 if (['menu', 'home', 'cerca', 'salvate', 'impostazioni', 'oggi', 'farmacie', 'rifiuti', 'necrologi', 'numeri', 'carburanti', 'bus', 'elezioni', ...VISTE_INFO].includes(daIndirizzo)) { ctx.vista = daIndirizzo; if (daIndirizzo === 'numeri') caricaNumeri(); if (daIndirizzo === 'necrologi') caricaNecrologi(); if (daIndirizzo === 'rifiuti') caricaRifiuti(); if (daIndirizzo === 'farmacie') { const c = cacheFarmacie.leggi(); if (farmacieValide(c)) ctx.farmacie = c; caricaFarmacie(); } } // collegamenti diretti, es. #cerca
 
+// dal pannello admin: mette o toglie la sua riga nelle Impostazioni di questo telefono
+const rigaPannello = new URLSearchParams(location.search).get('pannello');
+if (rigaPannello === 'si' || rigaPannello === 'no') {
+  pannello.scrivi(rigaPannello === 'si');
+  history.replaceState(history.state, '', location.pathname + location.hash);
+  mostraAvviso(rigaPannello === 'si' ? 'Pannello aggiunto alle Impostazioni' : 'Pannello tolto dalle Impostazioni', 4000);
+}
+
 attivaConteggio(ctx.vista, ctx.impostazioni.conteggio);
 // gli articoli che sono collegamenti normali
-document.addEventListener('click', (e) => { const a = e.target.closest?.('a[target="_blank"]'); if (a) contaGiornale(a.href, ctx.dati.storie); });
+document.addEventListener('click', (e) => { const a = e.target.closest?.('a[target="_blank"]'); if (a) contaArticolo(a.href, ctx.dati.storie); });
 
 // Schermata di avvio (in index.html): sparisce in dissolvenza, senza spostarsi, appena la Home è disegnata.
 function chiudiAvvio() {

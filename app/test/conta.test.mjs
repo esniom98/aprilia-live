@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 globalThis.window ??= { addEventListener() {} };
-const { novitaDi, nomeTestata } = await import('../js/conta.js');
+const { novitaDi, nomeTestata, storiaDi } = await import('../js/conta.js');
 const { pezziDi } = await import('../js/pagine-info.js');
 const { INDIRIZZO_CONTEGGIO } = await import('../js/config.js');
 
@@ -14,9 +14,10 @@ test('ogni persona si conta una volta al giorno, alla settimana e al mese', () =
   assert.deepEqual(novitaDi('2026-12-27', alle('2026-12-28T10:00:00Z')), { oggi: true, settimana: true, mese: false, nuova: false }); // lunedì
   assert.deepEqual(novitaDi('2026-12-31', alle('2027-01-01T10:00:00Z')), { oggi: true, settimana: false, mese: true, nuova: false });
 });
-test('di un articolo aperto si conta solo il giornale', () => {
-  const storie = [{ link: 'a', fonte: 'Uno', altreFonti: [{ link: 'b', fonte: 'Due' }] }];
+test('di un articolo aperto si contano il giornale e la notizia', () => {
+  const storie = [{ id: 's1', link: 'a', fonte: 'Uno', altreFonti: [{ link: 'b', fonte: 'Due' }] }];
   assert.deepEqual(['a', 'b', 'c'].map((l) => nomeTestata(l, storie)), ['Uno', 'Due', null]);
+  assert.deepEqual(['a', 'b', 'c'].map((l) => storiaDi(l, storie)), ['s1', 's1', null]);
 });
 test('il conteggio va solo al nostro server, e se è acceso l\'informativa lo descrive', () => {
   assert.ok(['', 'https://conta.aprilialive.it/'].includes(INDIRIZZO_CONTEGGIO));

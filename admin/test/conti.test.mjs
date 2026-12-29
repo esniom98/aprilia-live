@@ -1,7 +1,7 @@
 // I calcoli delle pagine del pannello.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { elencoNotizie, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte } from '../pubblico/js/conti.js';
+import { elencoNotizie, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte, piuLette } from '../pubblico/js/conti.js';
 
 const art = (id, altro) => ({ id, link: `https://x.it/${id}`, titolo: id, fonte: 'X', categoria: 'cronaca', ...altro });
 const NOTIZIE = { aggiornato: '2026-12-24T14:00:00Z', limiti: { top: 1 }, storie: [{ ...art('a'), altreFonti: [{ fonte: 'Y', link: 'https://x.it/b' }, { fonte: 'Z', link: 'https://x.it/manca' }] }, { ...art('c'), altreFonti: [] }] };
@@ -35,6 +35,13 @@ test('conteggi: giorni senza nessuno valgono zero, prima dell\'inizio non ci son
   assert.equal(c.totale('persone', { dove: 'app' }), 2);
   assert.equal(c.installazioni(), 4);
   assert.equal(c.lunedi, '2026-12-21');
+  assert.deepEqual(c.inUso, [['2026-12-24', 0]]);
+});
+test('app in uso nel tempo e notizie più lette', () => {
+  const lette = (chiave, numero) => ({ giorno: '2026-12-24', voce: 'articolo', chiave, dove: 'app', numero });
+  const c = conteggi({ oggi: '2026-12-24', dal: '2026-12-21', nuoveDaSempre: [], righe: [lette('a', 2), lette('b', 5), lette('tolta', 9)], dispositivi: { inUso: 7, tipi: {} }, inUso: [{ giorno: '2026-12-23', numero: 5 }, { giorno: '2026-12-24', numero: 6 }] });
+  assert.deepEqual(c.inUso, [['2026-12-23', 5], ['2026-12-24', 7]]);
+  assert.deepEqual(piuLette(c, [art('a'), art('b')], 4).map(([a, n]) => [a.id, n]), [['b', 5], ['a', 2]]);
 });
 test('errori delle fonti in parole semplici', () => {
   assert.equal(erroreFonte('fetch failed (ENOTFOUND)'), 'Sito irraggiungibile');

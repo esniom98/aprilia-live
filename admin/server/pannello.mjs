@@ -2,7 +2,7 @@
 import { chiEntra, entraCon, esci } from './accesso.mjs';
 import { archivio, FILE } from './archivio.mjs';
 import { OPERAZIONI, Errore } from './modifiche.mjs';
-import { leggiTotali } from './totali.mjs';
+import { leggiTotali, leggiAdesso } from './totali.mjs';
 
 const SICUREZZA = {
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
@@ -42,6 +42,7 @@ export async function rispondi(richiesta, env, { fetchFn = fetch, adesso = Date.
   if (richiesta.method === 'GET') {
     if (cosa === 'file' && Object.hasOwn(FILE, nome ?? '')) return new Response(await archivio(env, fetchFn).leggi(nome), { headers: { 'content-type': 'application/json; charset=utf-8' } });
     if (cosa === 'conteggi') return json(await leggiTotali(env.CONTEGGI, adesso));
+    if (cosa === 'adesso') return json(await leggiAdesso(env.CONTEGGI, adesso));
     if (cosa === 'sicurezza') return json({ progetto: env.GITHUB_REPO, righe: (await env.CONTEGGI.prepare('SELECT cosa, esito, data, controllato FROM sicurezza').all()).results });
     return json({ errore: 'Non trovato' }, 404);
   }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { rispondi } from '../server/pannello.mjs';
 import { chiEntra } from '../server/accesso.mjs';
 import { conta } from '../server/conta.mjs';
-import { righeDa, somma, leggiTotali, lunedi } from '../server/totali.mjs';
+import { righeDa, somma, leggiTotali, leggiAdesso, chiudiGiornata, lunedi } from '../server/totali.mjs';
 import { githubFinto, databaseFinto } from './finti.mjs';
 
 const ADESSO = Date.parse('2026-12-24T15:00:00Z');
@@ -60,7 +60,7 @@ test('senza accesso si vede solo la pagina per entrare', async () => {
   const gh = vuote(), e = conAccesso(), stato = async (via, method = 'GET') => (await rispondi(new Request(CASA + via, { method }), e, { fetchFn: gh.fetchFn })).status;
   assert.equal(await stato('/'), 303);
   for (const via of ['/entra', '/pannello.css', '/manrope.woff2', '/icona.png']) assert.equal(await stato(via), 200, via);
-  for (const [via, metodo] of [['/index.html'], ['/js/main.js'], ['/api/file/siti'], ['/api/conteggi'], ['/api/sicurezza'], ['/api/salva', 'POST'], ['/pannello.css', 'POST']]) assert.equal(await stato(via, metodo), 403, via);
+  for (const [via, metodo] of [['/index.html'], ['/js/main.js'], ['/api/file/siti'], ['/api/conteggi'], ['/api/adesso'], ['/api/sicurezza'], ['/api/salva', 'POST'], ['/pannello.css', 'POST']]) assert.equal(await stato(via, metodo), 403, via);
   assert.equal(gh.salvataggi.length, 0);
 });
 test('si leggono solo i file previsti, e si salva solo dalla pagina del pannello', async () => {
@@ -160,6 +160,39 @@ test('conteggi: solo dall\'app e dal sito, solo segnali piccoli e leggibili', as
   assert.equal(await manda('null', 'https://aprilialive.it'), 204);
   assert.equal(await manda('x'.repeat(3000), 'https://aprilialive.it'), 413);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM totali').first()).n, 1);
+});
+test('app in uso: ogni dispositivo conta una volta, nel giorno in cui l\'ha aperta l\'ultima volta', async () => {
+  const db = databaseFinto(), giorno = (n) => ADESSO + n * 864e5, iso = (n) => new Date(giorno(n)).toISOString().slice(0, 10);
+  const apre = (n, prima, tipo = 'iphone', altro = {}) => somma(db, righeDa({ tipo, oggi: true, prima, ...altro }, giorno(n)));
+  const conta = async (n) => { const { inUso, ferme, sparite, tipi } = (await leggiTotali(db, giorno(n))).dispositivi; return [inUso, ferme, sparite, tipi]; };
+  await apre(0, null); await apre(0, null, 'apk'); await apre(0, null, 'sito-computer');
+  await apre(0, undefined, 'apk'); // una versione vecchia, che non dice quando l'ha aperta prima: non entra
+  await apre(3, { giorno: iso(0), tipo: 'iphone' });
+  assert.deepEqual(await conta(3), [2, 0, 0, { iphone: 1, apk: 1 }]);
+  assert.deepEqual(await conta(31), [1, 1, 0, { iphone: 1 }]);
+  assert.deepEqual(await conta(91), [0, 1, 1, {}]);
+  await apre(100, { giorno: iso(3), tipo: 'iphone' }, 'android');
+  assert.deepEqual(await conta(100), [1, 0, 1, { android: 1 }], 'torna in uso, anche se ha cambiato modo di installarla');
+  for (const male of [{ giorno: iso(200), tipo: 'apk' }, { giorno: 'x', tipo: 'apk' }, { giorno: iso(0), tipo: 'boh' }, 'x', { giorno: iso(50), tipo: 'apk' }]) await apre(100, male, 'computer');
+  assert.equal((await conta(100))[2], 1, 'un giorno sbagliato non toglie nessuno');
+  await chiudiGiornata(db, giorno(100)); await chiudiGiornata(db, giorno(100));
+  assert.deepEqual((await leggiTotali(db, giorno(101))).inUso.map((r) => ({ ...r })), [{ giorno: iso(100), numero: 6 }]);
+});
+test('chi c\'è adesso: i segnali dell\'ultimo minuto intero, e si tiene un giorno', async () => {
+  const db = databaseFinto(), manda = (tipo, ms) => conta(new Request('https://conta.aprilialive.it/', { method: 'POST', headers: { origin: 'https://aprilialive.it' }, body: JSON.stringify({ tipo, adesso: true }) }), { CONTEGGI: db }, ms);
+  for (const t of ['apk', 'apk', 'iphone', 'boh']) assert.equal((await manda(t, ADESSO)).status, 204);
+  await manda('apk', ADESSO - 7 * 60e3);
+  const a = await leggiAdesso(db, ADESSO + 60e3);
+  assert.deepEqual([a.tipi, a.storia.length, a.storia.at(-1), a.storia.at(-2)], [{ apk: 2, iphone: 1 }, 24, 3, 1]);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM totali').first()).n, 0, 'non tocca gli altri conteggi');
+  await chiudiGiornata(db, ADESSO + 2 * 864e5);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM adesso').first()).n, 0);
+});
+test('articoli più aperti: solo il codice della notizia, pochi per volta', () => {
+  const articoli = Object.fromEntries([['<b>', 1], [A, 2], ...Array.from({ length: 20 }, (_, i) => [String(i).padStart(12, '0'), 1])]);
+  const righe = righeDa({ tipo: 'apk', articoli }, ADESSO);
+  assert.equal(righe.length, 10);
+  assert.ok(righe.some((r) => r[1] === 'articolo' && r[2] === A && r[4] === 2));
 });
 
 test('distributori: si nascondono e si correggono, i campi vuoti tornano al Ministero', async () => {
