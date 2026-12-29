@@ -1,7 +1,8 @@
 // Pagine Privacy, Contatti e Fonti: gli stessi testi nell'app e sul sito.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VISTE_INFO, pezziDi, TITOLARE, EMAIL } from '../js/pagine-info.js';
+import { VISTE_INFO, pezziDi, AVVISO, TITOLARE, EMAIL } from '../js/pagine-info.js';
+import { annoDiOggi } from '../js/pc.js';
 import { leggiIndirizzo, PAGINE } from '../js/indirizzi.js';
 import { tutteLePagine } from '../../sito/pagine.mjs';
 
@@ -45,4 +46,10 @@ test('sul sito le tre pagine esistono, si trovano su Google e hanno il testo gi�
     assert.equal(leggiIndirizzo({ pathname: `/${v}`, hash: '' }, true).vista, v);
   }
   assert.ok(pagine.find((x) => x.via === '/fonti').testo.includes('<a href="https://uno.it">Uno &amp; due</a>'));
+});
+
+test('l\'avviso legale c\'è, uguale, in Fonti e Contatti; l\'anno del piè di pagina segue l\'ora italiana', () => {
+  for (const v of ['fonti', 'contatti']) for (const a of AVVISO) assert.ok(testoDi(v).includes(a.forte), v);
+  assert.equal(annoDiOggi(new Date('2026-12-31T22:59:00Z')), '2026');
+  assert.equal(annoDiOggi(new Date('2026-12-31T23:00:00Z')), '2027');
 });

@@ -12,6 +12,13 @@ export const DATA_PRIVACY = '29 dicembre 2026';
 const posta = (oggetto) => ({ nome: EMAIL, link: `mailto:${EMAIL}${oggetto ? `?subject=${encodeURIComponent(oggetto)}` : ''}` });
 const sito = (nome, link) => ({ nome, link });
 
+/** L'avviso legale: uguale nel piè di pagina del computer (pc.js) e nelle pagine Fonti e Contatti. Ogni frase deve restare vera (docs/NORME-E-PRIVACY.md, 1). */
+export const AVVISO = [
+  { forte: 'Aprilia Live non è una testata giornalistica.', testo: ['È un aggregatore automatico di notizie: non ha una redazione, non produce articoli e non rientra tra i quotidiani online (art. 1, comma 3-bis, legge 7 marzo 2001, n. 62).'] },
+  { forte: 'Articoli, foto e marchi appartengono ai rispettivi giornali, responsabili di ciò che pubblicano.', testo: ['Aprilia Live mostra l\'anteprima della foto e, nei limiti dell\'art. 43-bis della legge 22 aprile 1941, n. 633, il titolo e un estratto molto breve, sempre con il collegamento all\'articolo originale. Segnalazioni e richieste di rimozione: ', posta('Richiesta di rimozione')] }
+];
+const avviso = [{ titolo: 'Avviso legale' }, ...AVVISO.map((a) => ({ testo: [`${a.forte} `, ...a.testo] }))];
+
 /** Il conteggio anonimo si descrive solo se è acceso (config.js, INDIRIZZO_CONTEGGIO): così la pagina dice sempre com'è adesso. */
 function conteggio(acceso) {
   if (!acceso) return [{ titolo: 'Statistiche' }, { testo: 'Oggi l\'app non conta né chi la usa né cosa apre. Se in futuro useremo delle statistiche, saranno anonime e le descriveremo qui prima di attivarle.' }];
@@ -108,8 +115,9 @@ const contatti = () => [
     { segno: 'idea', nome: 'Proponi un\'idea', testo: 'Cosa vorresti trovare in Aprilia Live?', link: posta('Idea').link }] },
   { titolo: 'Chi siamo' },
   { testo: 'Aprilia Live è un progetto indipendente e gratuito per chi vive ad Aprilia.' },
-  { voci: ['Non è il Comune di Aprilia e non lo rappresenta.', 'Non è un giornale: gli articoli sono dei rispettivi giornali. Per correggerne uno bisogna scrivere a chi l\'ha pubblicato.'] },
+  { voci: ['Non è il Comune di Aprilia e non lo rappresenta.', 'Per correggere un articolo bisogna scrivere al giornale che l\'ha pubblicato.'] },
   { testo: ['Chi gestisce il servizio e risponde dei dati è indicato nell\'', { nome: 'Informativa sulla privacy', vista: 'privacy' }, '.'] },
+  ...avviso,
   { titolo: 'Per le emergenze chiama il 112' },
   { testo: ['Questo indirizzo non è un servizio di emergenza. Per il Comune, la guardia medica e i guasti guarda i ', { nome: 'Numeri utili', vista: 'numeri' }, '.'] }
 ];
@@ -127,6 +135,7 @@ function fonti({ giornali }) {
       { segno: 'foto', nome: 'Foto non copiate', testo: 'Il telefono le carica dal sito del giornale. Se il sito le blocca, non le mostriamo.' },
       { segno: 'ordine', nome: 'Nessuno paga', testo: 'L\'ordine lo fa un programma: conta quanto la notizia è recente e importante e quanti giornali ne parlano.' }] },
     { testo: 'Per capire se due giornali parlano dello stesso fatto, il programma legge anche l\'inizio degli articoli. Quel testo non si pubblica e dopo pochi giorni si cancella.' },
+    ...avviso,
     { titolo: 'Le regole che seguiamo' },
     { voci: [
       ['Mostriamo solo collegamenti ed estratti molto brevi, che non sostituiscono la lettura dell\'articolo (', sito('articolo 43-bis della legge 633/1941', 'https://www.brocardi.it/legge-diritto-autore/titolo-i/capo-iv/sezione-ii/art43bis.html'), ').'],

@@ -9,7 +9,7 @@
 [data-largo] #app { max-width: none; padding: 0; height: auto; min-height: 100vh; overflow: visible; }
 [data-largo] #avvio { display: none; }
 [data-largo] :is(.testata, .ultimora, .schede, .tira, .barra), [data-largo] #app::before { display: none !important; }
-[data-largo] #app .contenuto { position: relative; display: block; overflow: visible; padding: 0; background: var(--sfondo); touch-action: auto; font-size: 1rem; line-height: 1.45; }
+[data-largo] #app .contenuto { position: relative; display: flex; flex-direction: column; gap: 0; overflow: visible; padding: 0; background: var(--sfondo); touch-action: auto; font-size: 1rem; line-height: 1.45; }
 [data-largo] :is(#pc-testa, .pc-fascia) { --lato: max(var(--bordo), calc((100vw - var(--pagina)) / 2)); padding-inline: var(--lato); color: #fff; }
 #pc-testa { flex: none; display: flex; align-items: center; gap: 14px; min-height: 76px; padding-block: 8px; background: var(--fa); position: sticky; top: 0; z-index: 10; }
 [data-largo] #app { --fa: #1F4C94; --fb: #16386F; }
@@ -34,7 +34,7 @@
 .pc-fascia-dentro { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 72px; }
 .pc-fascia h1 { margin: 0; font-size: 2.4rem; line-height: 1.15; letter-spacing: -.9px; font-weight: 800; } .pc-fascia p { margin: 2px 0 0; font-size: 1.06rem; }
 .pc-fascia .pc-campo { width: min(370px, 36vw); flex: none; } .pc-fascia-dentro > .pc-pillole { justify-content: flex-end; }
-.pc-corpo { max-width: calc(var(--pagina) + var(--bordo) * 2); margin: -64px auto 0; padding: 0 var(--bordo); position: relative; display: flex; flex-direction: column; gap: 18px; }
+.pc-corpo { width: 100%; max-width: calc(var(--pagina) + var(--bordo) * 2); margin: -64px auto 0; padding: 0 var(--bordo) 44px; position: relative; display: flex; flex-direction: column; gap: 18px; }
 .pc-corpo a { text-decoration: none; } .pc-corpo .pc-nota a, .pc-riga-sola .nota a, .pc-riga-sola .info :is(p, li, dd) > a:not(.info-siti a, .info-tessere a), .pc-riga-sola .info-altre a { text-decoration: underline; text-underline-offset: 2px; }
 .pc-riquadro, .pc-notizia { background: var(--scheda); border-radius: calc(var(--raggio) + 4px); overflow: hidden; box-shadow: 0 1px 0 var(--linea); min-width: 0; }
 [data-contrasto-alto] :is(.pc-riquadro, .pc-notizia, .pc-pillola) { box-shadow: inset 0 0 0 1px var(--linea); }
@@ -147,7 +147,13 @@ button.pc-riga:hover, .pc-voce:hover, .pc-voce:focus-visible { background: color
 [data-largo] .finestra { max-width: 520px; }
 .pc-finestra { width: min(720px, 92vw); max-height: 86vh; padding: 0; border: 0; border-radius: 26px; background: var(--scheda); color: var(--testo); font-size: 1rem; line-height: 1.45; } .pc-finestra::backdrop { background: rgba(4, 9, 20, .7); } .pc-finestra-dentro { padding: 20px 26px 26px; display: flex; flex-direction: column; gap: 14px; } .pc-finestra p { margin: 0; } .pc-finestra-testa { display: flex; align-items: center; justify-content: space-between; } .pc-finestra-testa h2 { margin: 0; font-size: 1.45rem; } .pc-finestra ol { margin: 6px 0 0; padding-left: 22px; } .pc-finestra h3 { margin: 0; }
 .pc-telefono { display: flex; align-items: center; gap: 24px; } .pc-telefono img { border-radius: 16px; } .pc-indirizzo { font-weight: 800; font-size: 1.12rem; margin-top: 8px !important; overflow-wrap: anywhere; }
-.pc-piede { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 30px; margin-top: 16px; padding: 28px 0 34px; border-top: 1px solid var(--linea); } .pc-piede > div { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; } .pc-piede p { margin: 0; color: var(--secondario); } .pc-piede :is(a:not(.pc-logo), button) { border: 0; padding: 2px 0; background: none; color: var(--secondario); text-align: left; } .pc-piede :is(a, button):hover { color: var(--testo); text-decoration: underline; }
+.pc-piede { --chiaro: #B9C6E4; --riga: rgba(255,255,255,.16); margin-top: auto; background: #081022; border-top: 1px solid var(--riga); color: #fff; line-height: 1.5; } [data-tema="chiaro"] .pc-piede { background: #12244A; } [data-contrasto-alto] .pc-piede { --chiaro: #fff; --riga: rgba(255,255,255,.5); }
+.pc-piede-dentro { max-width: calc(var(--pagina) + var(--bordo) * 2); margin: 0 auto; padding: 0 var(--bordo); } .pc-piede p { margin: 0; }
+.pc-piede :is(a, button):not(.pc-logo) { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; } .pc-piede :is(a, button):not(.pc-logo):hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; } .pc-piede :focus-visible { outline-color: #fff; }
+.pc-piede-colonne { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding: 48px 0 40px; } .pc-piede-colonne > * { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; color: var(--chiaro); } .pc-piede-colonne b { margin-bottom: 5px; color: #fff; }
+.pc-piede .pc-piede-noi { gap: 14px; } .pc-piede-noi .pc-logo { color: #fff; } .pc-piede-noi .pc-logo span { color: var(--su-lime); } .pc-piede-noi p { max-width: 30ch; } .pc-piede .pc-piede-noi a:not(.pc-logo) { color: #fff; font-weight: 700; }
+.pc-piede-avviso { display: grid; grid-template-columns: auto 1fr 1.35fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--riga); color: var(--chiaro); font-size: .94rem; } .pc-piede-avviso p + p { margin-left: 20px; } .pc-piede-avviso svg { width: 28px; height: 28px; color: var(--lime); } .pc-piede-avviso strong { color: #fff; } .pc-piede .pc-piede-avviso a { text-decoration: underline; text-underline-offset: 2px; }
+.pc-piede-fine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 30px; padding: 18px 0 26px; border-top: 1px solid var(--riga); color: var(--chiaro); font-size: .9rem; } .pc-piede-fine > div { display: flex; align-items: center; gap: 24px; } .pc-piede .pc-piede-fine > div > * { color: #fff; font-weight: 700; } .pc-piede-fine button { display: inline-flex; align-items: center; gap: 6px; } .pc-piede-fine svg { width: 17px; height: 17px; }
 [data-largo] .avviso { font-size: 1rem; position: fixed; bottom: 40px; }
 
 /* --- carburanti --- */

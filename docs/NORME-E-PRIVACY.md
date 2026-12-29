@@ -15,6 +15,11 @@
 | Nessun blocco aggirato; il programma si chiama AprilialiveBot e rimanda alla pagina Fonti | `robots.mjs` | Trasparenza |
 | Siti con condizioni che vietano la raccolta: spenti (ANSA, [punto 10.3](https://www.ansa.it/sito/static/condizioni_generali_di_servizio.html)) | `siti.json` | Contratto d'uso |
 
+**Avviso legale (29/12, richiesta di Simone):** testo unico in `AVVISO` (`pagine-info.js`), nel piè di pagina del computer e in Fonti e Contatti.
+- Dice che Aprilia Live non è una testata: la [legge 62/2001, art. 1, comma 3-bis](https://www.normattiva.it/eli/id/2001/03/21/001G0116/CONSOLIDATED) esclude dai quotidiani online chi è solo un aggregatore. Vale finché non scriviamo articoli nostri.
+- **Da non usare** la formula "aggiornato senza alcuna periodicità": noi aggiorniamo ogni 15 minuti, sarebbe falsa.
+- L'avviso informa, non toglie ogni responsabilità. L'art. 43-bis riguarda collegamenti ed estratti, non le foto.
+
 **Se scrive un giornale:** toglierlo = `"attivo": false`; senza foto = `"senzaFoto": true` in `dati/config/siti.json`. Il cambio vale dal giro dopo.
 
 **Prova sui siti veri (24/12, "Controlla foto" su GitHub):** `robots.txt` va bene per tutti i siti accesi; La Voce di Aprilia non risponde, ma il suo indirizzo non esisteva già prima. Le foto provate si caricano tutte. In Libera Uscita al posto della foto manda un'immagine segnaposto: vale come un no, quindi è `senzaFoto`.
@@ -66,3 +71,4 @@ Una consulenza unica è consigliata **prima di promuovere l'app**.
 - **Cronaca giudiziaria** (art. 10 GDPR) e minori: conferma che un titolo con collegamento basta.
 - **Indirizzo del titolare:** l'art. 7 del d.lgs. 70/2003 chiede nome, indirizzo ed email a chi offre un servizio online. Va capito se vale per un progetto gratuito di un privato.
 - **Se arrivano pubblicità o pagamenti** cambiano molte risposte: rivedere tutto prima.
+- **Avviso legale:** far leggere il testo (sezione 1), soprattutto la parte sulle foto.
