@@ -1,6 +1,48 @@
 {
  "articoli": [
   {
+   "id": "32c3f0cb1d0f",
+   "titolo": "FDI APRILIA: “PERDERE SÌ, ROTTAMARE NO”",
+   "sottotitolo": "Fratelli d’Italia Aprilia: “Perdere sì, rottamare no: la strana gestione dei tributi delle commissarie” Fratelli d’Italia Aprilia denuncia una gestione dei tributi che continua a…",
+   "link": "https://latinatu.it/fdi-aprilia-perdere-si-rottamare-no/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2025/07/ComuneAprilia_PiazzaDeiBersaglieriNuova-1.jpg",
+   "data": "2026-12-30T15:53:01.000Z",
+   "sezioniSito": [
+    "politica",
+    "#aprilia",
+    "#fratelliditalia"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"fratelli d italia\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2025/07/ComuneAprilia_PiazzaDeiBersaglieriNuova-1.jpg"
+  },
+  {
+   "id": "7dd003b7a558",
+   "titolo": "Tributi, FDI Aprilia: “Pagano i cittadini, le commissarie cambino rotta”",
+   "sottotitolo": "Fratelli d’Italia Aprilia sulla gestione dei tributi: “perdere sì, rottamare no. La strana gestione dei tributi delle commissarie” “Fratelli d’Italia Aprilia denuncia una gestione…",
+   "link": "https://www.sferamagazine.it/aprilia/tributi-fdi-aprilia-pagano-i-cittadini-le-commissarie-cambino-rotta/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/02/IMG_7522-300x225.jpeg",
+   "data": "2026-12-30T15:41:38.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "fdi",
+    "gestione",
+    "rottamazione",
+    "tributi"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"fratelli d italia\" nel sottotitolo (3 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2025/02/IMG_7522-300x225.jpeg"
+  },
+  {
    "id": "2175f5570561",
    "titolo": "Pd, Sarubbo guarda al 2027: «Pronti a vincere col campo largo»",
    "sottotitolo": "Il segretario provinciale fa il punto sui Comuni al voto, da Aprilia a Minturno. Bilancio 2026 tra Acqualatina e il caso Stefanelli",
