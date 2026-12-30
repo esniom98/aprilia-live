@@ -179,15 +179,16 @@ public class Avvio extends Activity {
         rispostaInAttesa = null;
     }
 
-    /** Il file dell'app nuova: lo scarica il telefono, e la sua notifica apre l'installazione. */
+    /** Il file dell'app nuova o un PDF dei turni: lo scarica il telefono, e la sua notifica lo apre. */
     private void scarica(Uri file, String tipo) {
         if (!Finestre.eNostro(file)) return;
         String nome = file.getLastPathSegment();
+        boolean app = nome != null && nome.endsWith(".apk");
         getSystemService(DownloadManager.class).enqueue(new DownloadManager.Request(file)
                 .setTitle(nome)
-                .setMimeType(nome != null && nome.endsWith(".apk") ? "application/vnd.android.package-archive" : tipo)
+                .setMimeType(app ? "application/vnd.android.package-archive" : tipo)
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                 .setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, nome));
-        Toast.makeText(this, R.string.scarico, Toast.LENGTH_LONG).show();
+        Toast.makeText(this, app ? R.string.scarico : R.string.scarico_file, Toast.LENGTH_LONG).show();
     }
 }

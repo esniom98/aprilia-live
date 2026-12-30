@@ -59,3 +59,24 @@ test('nomi e date in parole', () => {
   assert.equal(nomeFesta('2027-09-29'), 'San Michele'); assert.equal(nomeFesta('2027-10-04'), 'San Francesco'); assert.equal(nomeFesta('2027-12-26'), 'Santo Stefano');
   assert.equal(CODICE_DI, `${INDIRIZZO_APP}farmacie`, 'il codice da inquadrare va rifatto (pdf-turni.js)');
 });
+
+test('fogli da proporre: il mese prossimo solo quando ha tutti i giorni', async () => {
+  const { fogliPronti, giorniDelMese } = await import('../js/pdf-turni.js');
+  const mese = (iso) => Object.fromEntries(giorniDelMese(iso).map((g) => [g, ['savo']]));
+  const pieno = { giorni: { ...mese('2026-12-01'), ...mese('2027-01-01') } };
+  assert.deepEqual(fogliPronti(pieno, '2026-12-31').map((x) => [x.id, x.giorno, x.quando]), [['settimana', '2026-12-31', '31 dic – 6 gen'], ['mese', '2026-12-31', 'Dicembre 2026'], ['mese-dopo', '2027-01-01', 'Gennaio 2027']]);
+  delete pieno.giorni['2027-01-31'];
+  assert.deepEqual(fogliPronti(pieno, '2026-12-31').map((x) => x.id), ['settimana', 'mese']);
+  assert.deepEqual(fogliPronti(pieno, '2027-01-02').map((x) => x.id), ['settimana', 'mese']);
+});
+
+test('il sito ha i PDF già pronti per l\'app Android, con lo stesso nome che chiede l\'app', async () => {
+  const { genera } = await import('../../sito/genera.mjs');
+  const { fogliPronti, nomeFile } = await import('../js/pdf-turni.js');
+  const { mkdtemp, readFile, rm } = await import('node:fs/promises');
+  const calendario = JSON.parse(await readFile(new URL('../../dati/calendario-turni.json', import.meta.url), 'utf8'));
+  const cartella = await mkdtemp('/tmp/sito-pdf-');
+  await genera(cartella, new Date('2026-12-30T10:00:00Z'), {});
+  for (const giorno of ['2026-12-30', '2026-12-31']) for (const x of fogliPronti(calendario, giorno)) assert.equal((await readFile(`${cartella}/pdf/${nomeFile(x.tipo, x.giorno)}`)).subarray(0, 5).toString(), '%PDF-');
+  await rm(cartella, { recursive: true });
+});
