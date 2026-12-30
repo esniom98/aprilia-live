@@ -5,13 +5,17 @@
 
 ## 1. In breve
 
-- **Pagina unica: `aprilialive.it/scarica`.** Riconosce il telefono e mostra solo i passi che servono.
+- **Pagina unica: `aprilialive.it/app`.** Riconosce il telefono e mostra solo i passi che servono.
 - **Android: un tasto solo, "Installa l'app"** (deciso da Simone il 28/12: "un solo modo per scaricarla"). Se il browser sa installare, basta un tocco. Con gli altri lo stesso tasto scarica il file APK e mostra i passi.
 - **iPhone:** si aggiunge alla schermata Home da Safari, in tre passi.
 - **Computer:** un codice da inquadrare porta alla pagina giusta sul telefono.
 - **Aggiornamenti:** le modifiche normali arrivano dal sito, in tutti i casi. Nessuno deve riscaricare niente, tranne chi ha l'APK quando cambia l'icona: glielo dice l'app (sezione 4).
 
-## 2. La pagina per scaricare (`app/scarica/`)
+## 2. La pagina per scaricare (`app/app/`)
+
+**Indirizzo (30/12, scelta di Simone: "/app"):** prima era `/scarica`. Il vecchio indirizzo rimanda al nuovo, file APK compreso, e **non si toglie mai**: è nei link già mandati e nelle app già installate. Anche `/download` porta qui. I rinvii sono in `_redirects`, scritto da `sito/genera.mjs`.
+
+**Condividere l'app (30/12, richiesta di Simone: "facilmente condivisibile anche dagli utenti"):** nel menù il tasto in alto a destra, al posto delle Impostazioni (scelta di Simone; le Impostazioni si aprono da Sezioni), e la riga "Condividi l'app" in Sezioni e nelle Impostazioni (`app/js/viste-condividi.js`). Apre un pannello con il codice da inquadrare, "Manda a qualcuno" (il menù di condivisione del telefono) e "Copia il link". Il messaggio è "Prova Aprilia Live, l'app gratis per chi vive ad Aprilia 👇" con il link. L'anteprima in chat (immagine `app/icone/link/app.jpg`, scelta "Telefono con l'app", titolo e didascalia) è in cima a `app/app/index.html`; l'immagine va rifatta se il menù cambia aspetto. Proposte, schermate e sorgenti in `app-prove/condividi-app/`.
 
 `index.html` sono i testi, `pagina.css` l'aspetto, `pagina.js` i passi giusti per ogni telefono e i dati che si aggiornano.
 
@@ -72,7 +76,7 @@ Serve solo per icona, barra degli articoli, notifiche, permessi o versioni nuove
 
 1. In `android/gradle.properties` alzare `versioneCodice` e `versioneNome`, e aggiornare `improntaIcona`. Mettere lo stesso numero in `APK_NUMERO` (`app/js/config.js`). Se serve a tutti alzare anche `APK_PER_TUTTI`. Scrivere in `APK_NOVITA`, lì sotto, il testo dell'invito.
 2. `android.yml` lo costruisce da solo, senza firma, e lo prova su un telefono finto: menù, posizione, articoli, pannello, uso senza internet, e che Chrome non si veda mai.
-3. Claude scarica il file, lo firma con `zipalign` e `apksigner` e lo mette in `app/scarica/aprilia-live.apk`. File e numero vanno online insieme.
+3. Claude scarica il file, lo firma con `zipalign` e `apksigner` e lo mette in `app/app/aprilia-live.apk`. File e numero vanno online insieme.
 
 ## 5. La chiave di firma
 

@@ -12,6 +12,16 @@ export function chiudiFoglio() {
   foglio = null;
   return true;
 }
+/** Un pannello dal basso, con titolo e ✕. Lo chiudono anche il tasto Indietro e il cambio di pagina (main.js). */
+export function mostraFoglio(titolo, ...dentro) {
+  chiudiFoglio();
+  const daDove = document.activeElement;
+  const chiudi = h('button', { type: 'button', class: 'foglio-chiudi', 'aria-label': 'Chiudi', onclick: () => { chiudiFoglio(); if (daDove?.isConnected) daDove.focus(); } }, '✕');
+  foglio = h('div', { class: 'velo-foglio', onclick: (e) => { if (e.target === e.currentTarget) chiudiFoglio(); } },
+    h('div', { class: 'foglio', role: 'dialog', 'aria-modal': 'true', 'aria-label': titolo }, h('div', { class: 'foglio-testa' }, h('strong', {}, titolo), chiudi), ...dentro));
+  document.getElementById('app').append(foglio);
+  chiudi.focus();
+}
 function apriFoglio(s, ctx) {
   chiudiFoglio();
   const voci = [{ fonte: s.fonte, titolo: s.titolo, link: s.link, data: s.data }, ...(s.altreFonti ?? [])];

@@ -1,12 +1,14 @@
 // Le Impostazioni: sul telefono un elenco a righe, e ogni riga apre la sua pagina (ctx.impPagina); sul computer le stesse pagine una sotto l'altra.
-import { h, icona } from './dom.js';
+import { h, icona, ICONE } from './dom.js';
 import { STILI, trovaStile } from './stili.js';
 import { sceltaBarra } from './viste-barra.js';
 import { SEZIONI_BARRA, scelteValide, alternaScelta } from './barra.js';
 import { pannello } from './memoria.js';
+import { apriCondividiApp } from './viste-condividi.js';
 import { siPuoInstallare, installaOra } from './viste-installa.js';
 
 const SEGNI = {
+  condividi: ICONE.condividi,
   stile: 'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.6-2.2-.5-1.6.5-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12h.01M9.5 7.5h.01M14.5 7.5h.01',
   testo: 'M3 19L8.5 5 14 19M5 14.5h7M15.5 19l3-7.5 3 7.5M16.5 16.5h4',
   barra: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM3 15.5h18M8 18.2h.01M12 18.2h.01M16 18.2h.01',
@@ -95,7 +97,7 @@ function elenco(ctx) {
       apre('barra', scelteValide(imp.barra).map((id) => SEZIONI_BARRA.find((s) => s.id === id).nome).join(', ')),
       apre('categorie', imp.preferite.filter((c) => nomi[c]).map((c) => nomi[c]).join(', ') || 'Nessuna scelta'),
       apre('apertura', nomeDi(APERTURE, imp.apriSu))),
-    titoletto('Aprilia Live'), riquadro(rigaInstalla(ctx), ...righeSito(ctx), apre('info')),
+    titoletto('Aprilia Live'), riquadro(rigaInstalla(ctx), riga('condividi', 'Condividi l\'app', 'Con un messaggio o con il codice', () => apriCondividiApp(ctx)), ...righeSito(ctx), apre('info')),
     ...(pannello.leggi() ? [titoletto('Solo su questo telefono'), riquadro(rigaPannello())] : [])];
 }
 

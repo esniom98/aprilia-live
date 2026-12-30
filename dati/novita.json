@@ -2,6 +2,15 @@
   "_aiuto": "Storia delle versioni, per l'admin: dalla 0.32.0 l'app non la mostra. Da qui si prendono le voci per la finestra di aggiornamento (versione.json). La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.36.0",
+      "data": "2026-12-30",
+      "titolo": "Condividi l'app",
+      "voci": [
+        { "tipo": "novita", "titolo": "Falla conoscere", "testo": "Nel menù, il tasto in alto a destra: la mandi in chat, o fai inquadrare il codice a chi hai vicino. Le Impostazioni sono in Sezioni." },
+        { "tipo": "migliorato", "titolo": "Data nel menù", "testo": "La data di oggi si legge su una riga sola, con l'anno." }
+      ]
+    },
+    {
       "versione": "0.35.1",
       "data": "2026-12-29",
       "titolo": "Farmacie nella festa del Patrono",

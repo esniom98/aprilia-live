@@ -222,7 +222,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .tira.gira svg { animation: gira .8s linear infinite; }
 .tira.gira svg path { d: path("M12 3a9 9 0 1 0 9 9"); }
 @keyframes gira { to { transform: rotate(360deg); } }
-.avviso { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); margin: 0; background: var(--accento); color: var(--su-accento); font-size: calc(14px * var(--scala-testo)); font-weight: 800; padding: 10px 16px; border-radius: 22px; z-index: 6; opacity: 0; transition: opacity .2s; pointer-events: none; width: max-content; max-width: calc(100% - 32px); text-align: center; }
+.avviso { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); margin: 0; background: var(--accento); color: var(--su-accento); font-size: calc(14px * var(--scala-testo)); font-weight: 800; padding: 10px 16px; border-radius: 22px; z-index: 21; opacity: 0; transition: opacity .2s; pointer-events: none; width: max-content; max-width: calc(100% - 32px); text-align: center; }
 .avviso.visibile { opacity: 1; }
 
 /* Impostazioni (viste-impostazioni.js): righe che aprono la loro pagina, con la scelta attuale sotto il nome */
@@ -453,7 +453,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* ===== Menù iniziale e Rifiuti (0.2.0) ===== */
 :root { --c-notizie: #6FA8FF; --c-meteo: #FFC93C; --c-farmacie: #2FD07A; --c-rifiuti: #B98CFF; --c-necrologi: #A9B4C8; --c-numeri: #FF7A66; --c-bus: #3FD0C9; --c-carburanti: #FF9F45; }
 :root[data-tema="chiaro"] { --c-notizie: #2F62C8; --c-meteo: #B87500; --c-farmacie: #12894A; --c-rifiuti: #7140C8; --c-necrologi: #55607A; --c-numeri: #C8432E; --c-bus: #0B7F78; --c-carburanti: #B5620C; }
-.menu-data { font-size: calc(15px * var(--scala-testo)); font-weight: 700; color: var(--secondario); margin-left: auto; }
+.menu-data { font-size: min(calc(15px * var(--scala-testo)), 4.8vw); font-weight: 700; line-height: 1.25; color: var(--secondario); white-space: nowrap; }
 .rif-vai { flex: none; font-size: calc(26px * var(--scala-testo)); color: var(--secondario); line-height: 1; }
 .rif-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-rifiuti); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
 /* tessere dei rifiuti: colore pieno + simbolo, così si riconoscono anche senza leggere */
@@ -721,6 +721,11 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 #app[data-vista="menu"] .testata, #app[data-vista="menu"] .contenuto { position: relative; z-index: 1; }
 #app[data-vista="menu"] .contenuto { background: none; }
 #app[data-vista="menu"] .menu-data { color: var(--testo); }
+/* nel menù la data intera sta su una riga sua, sotto il nome: così non va mai a capo */
+#app[data-vista="menu"] .testata { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+#app[data-vista="menu"] .logo { min-height: 32px; justify-self: start; }
+#app[data-vista="menu"] .testa-farmacie { grid-area: 2 / 1; justify-content: flex-start; margin-left: 0; }
+#app[data-vista="menu"] .testa-tasti { grid-area: 1 / 2 / 3 / 3; }
 
 .menu-schede { flex: 1 0 auto; display: flex; flex-direction: column; gap: 9px; }
 .menu-schede > * { flex: none; }
@@ -1022,3 +1027,10 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .butto-eco { flex: none; gap: 4px; padding: 12px; }
 .butto-eco .scheda-tasti { margin: 8px 0 0; }
 .butto-stato { font-weight: 800; } .butto-stato.si { color: #2FBF71; } :root[data-tema="chiaro"] .butto-stato.si { color: #146C3D; } .butto-stato.no { color: var(--secondario); }
+
+/* ---------- Condividi l'app: pannello con il codice (viste-condividi.js) ---------- */
+.cond-corpo { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 18px 18px; text-align: center; }
+.foglio:has(.cond-corpo) { max-height: 92%; }
+.cond-corpo p { margin: 0; font-size: calc(15px * var(--scala-testo)); color: var(--secondario); }
+.cond-qr { align-self: center; width: min(200px, 56vw); border-radius: 14px; }
+.cond-via { font-size: calc(17px * var(--scala-testo)); margin-bottom: 4px; }

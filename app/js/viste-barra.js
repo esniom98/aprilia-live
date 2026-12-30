@@ -1,5 +1,5 @@
-// Barra in basso, foglio "Altro" e tasti in alto (Cerca e Salvate nelle Notizie, Impostazioni nel menù). La logica è in barra.js.
-import { h, icona } from './dom.js';
+// Barra in basso, foglio "Altro" e tasti in alto (Cerca e Salvate nelle Notizie, Condividi l'app nel menù). La logica è in barra.js.
+import { h, icona, ICONE } from './dom.js';
 import { SEZIONI_BARRA, tastiBarra, scelteValide } from './barra.js';
 import { BIDONE } from './viste-rifiuti.js';
 import { CANDELA, TITOLO_RECENTI } from './viste-necrologi.js';
@@ -7,6 +7,7 @@ import { CORNETTA } from './viste-numeri.js';
 import { AUTOBUS } from './viste-bus.js';
 import { URNA } from './viste-elezioni.js';
 import { POMPA } from './viste-carburanti.js';
+import { apriCondividiApp } from './viste-condividi.js';
 import { elezioniVisibili } from './elezioni.js';
 
 export const PERCORSI = {
@@ -73,16 +74,17 @@ function apriAltro(ctx) {
       h('a', { class: 'altro-112', href: 'tel:112' }, h('strong', {}, '112'), h('span', {}, 'Emergenza: apre il telefono, la chiamata parte solo se la fai tu')),
       h('h3', {}, 'Tutte le sezioni'),
       h('div', { class: 'altro-griglia' }, ...sezioniDi(ctx).map(tessera)),
-      h('div', { class: 'altro-righe' }, riga('cerca', 'Cerca nelle notizie', 'cerca'), riga('salvate', 'Notizie salvate', 'salvate'), riga('impostazioni', 'Impostazioni', 'impostazioni', 'testo, colori, barra'))));
+      h('div', { class: 'altro-righe' }, riga('cerca', 'Cerca nelle notizie', 'cerca'), riga('salvate', 'Notizie salvate', 'salvate'), riga('impostazioni', 'Impostazioni', 'impostazioni', 'testo, colori, barra'),
+        h('button', { type: 'button', class: 'altro-riga', onclick: () => { chiudiAltro(); apriCondividiApp(ctx); } }, icona(ICONE.condividi), 'Condividi l\'app'))));
   app.append(foglio);
   disegnaBarra(ctx);
 }
 
-/** I tasti in alto a destra: lente e segnalibro nelle Notizie, Impostazioni nel menù. */
+/** I tasti in alto a destra: lente e segnalibro nelle Notizie, Condividi l'app nel menù (le Impostazioni sono in Sezioni). */
 export function tastiTesta(ctx) {
   const tasto = (id, etichetta, vista) => h('button', { type: 'button', class: 'testa-tasto', 'aria-label': etichetta, onclick: () => ctx.vai(vista) }, icona(PERCORSI[id]));
   if (ctx.vista === 'home') return [tasto('cerca', 'Cerca nelle notizie', 'cerca'), tasto('salvate', 'Notizie salvate', 'salvate')];
-  if (ctx.vista === 'menu') return [tasto('impostazioni', 'Impostazioni', 'impostazioni')];
+  if (ctx.vista === 'menu') return [h('button', { type: 'button', class: 'testa-tasto', 'aria-label': 'Condividi l\'app', onclick: () => apriCondividiApp(ctx) }, icona(ICONE.condividi))];
   return [];
 }
 

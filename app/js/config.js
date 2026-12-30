@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.35.1';
+export const VERSIONE_APP = '0.36.0';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -83,17 +83,17 @@ export const URL_VERSIONE = [
   'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/versione.json'
 ];
 
-// L'app Android da scaricare (app/scarica/aprilia-live.apk): il suo numero, uguale a versioneCodice in android/gradle.properties.
+// L'app Android da scaricare (app/app/aprilia-live.apk): il suo numero, uguale a versioneCodice in android/gradle.properties.
 // Chi ha un APK con un numero più basso di APK_PER_TUTTI vede l'invito a prendere quello nuovo, con le parole di APK_NOVITA.
 // La 4 aggiunge solo l'impronta per il pannello: la si propone solo ai telefoni con la riga "Pannello" (APK_NOVITA_PANNELLO).
 export const APK_NUMERO = 4;
 export const APK_PER_TUTTI = 3;
 export const APK_NOVITA = { titolo: 'C\'è la nuova app', testo: 'Si apre da sola, senza passare da Chrome, e gli articoli hanno un tasto per chiuderli.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate vanno scelte di nuovo, solo per questa volta.' };
 export const APK_NOVITA_PANNELLO = { titolo: 'C\'è la nuova app', testo: 'Nel pannello si entra con l\'impronta o il volto, senza scrivere la password.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate restano.' };
-export const APK_FILE = 'scarica/aprilia-live.apk';
+export const APK_FILE = 'app/aprilia-live.apk';
 
 // Indirizzo pubblico dell'app: va nei messaggi del tasto "Condividi" ("Letta su Aprilia LIVE" + questo link).
-// Se cambia, va rifatto anche il codice da inquadrare (icone/qr.svg), che apre la pagina /scarica/.
+// Se cambia, va rifatto anche il codice da inquadrare (icone/qr.svg), che apre la pagina /app.
 export const INDIRIZZO_APP = 'https://aprilialive.it/';
 
 // Dove si mandano i conteggi anonimi (js/conta.js, admin/server/conta.mjs). Acceso dal 24/12/2026. Vuoto = spento: anche la pagina Privacy cambia da sola.
@@ -103,4 +103,4 @@ export const INDIRIZZO_CONTEGGIO = 'https://conta.aprilialive.it/';
 export const MINUTI_RICONTROLLO = 5;
 
 // File dell'app: servono per l'aggiornamento (si riscaricano tutti, saltando la memoria del telefono).
-export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'css/pc.css', 'font/manrope.woff2', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/viste-impostazioni.js', 'js/dom.js', 'js/logica.js', 'js/indirizzi.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/novita.js', 'js/installa.js', 'js/viste-installa.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/conta.js', 'js/presenze.js', 'js/pagine-info.js', 'js/viste-info.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/viste-farmacie-parti.js', 'js/viste-farmacie-mappa.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-rifiuti-butto.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/carburanti.js', 'js/viste-carburanti.js', 'js/bus.js', 'js/viaggio.js', 'js/mappa.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/ricerca.js', 'js/pc.js', 'js/pc-stato.js', 'js/sito.js', 'js/pc-pezzi.js', 'js/pc-home.js', 'js/pc-servizi.js', 'js/pc-farmacie.js', 'js/pdf.js', 'js/pdf-turni.js', 'js/pc-bus.js', 'icone/qr.svg', 'icone/pdf.svg', 'js/config.js'];
+export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'css/pc.css', 'font/manrope.woff2', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/viste-impostazioni.js', 'js/dom.js', 'js/logica.js', 'js/indirizzi.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/novita.js', 'js/installa.js', 'js/viste-installa.js', 'js/viste-condividi.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/conta.js', 'js/presenze.js', 'js/pagine-info.js', 'js/viste-info.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/viste-farmacie-parti.js', 'js/viste-farmacie-mappa.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-rifiuti-butto.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/carburanti.js', 'js/viste-carburanti.js', 'js/bus.js', 'js/viaggio.js', 'js/mappa.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/ricerca.js', 'js/pc.js', 'js/pc-stato.js', 'js/sito.js', 'js/pc-pezzi.js', 'js/pc-home.js', 'js/pc-servizi.js', 'js/pc-farmacie.js', 'js/pdf.js', 'js/pdf-turni.js', 'js/pc-bus.js', 'icone/qr.svg', 'icone/pdf.svg', 'js/config.js'];

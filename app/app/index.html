@@ -8,16 +8,24 @@
 <base href="../">
 <title>Scarica l'app di Aprilia - Aprilia Live</title>
 <meta name="description" content="Installa Aprilia Live sul telefono, Android o iPhone: notizie, farmacie di turno, rifiuti, bus e meteo di Aprilia. Gratis e senza pubblicità.">
-<link rel="canonical" href="https://aprilialive.it/scarica/">
+<link rel="canonical" href="https://aprilialive.it/app/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icone/favicon.png">
 <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Aprilia Live">
 <meta name="theme-color" content="#0E1A33">
-<meta property="og:title" content="Scarica l'app Aprilia Live">
-<meta property="og:description" content="Tutta Aprilia in un'app. Gratis e senza pubblicità.">
-<meta property="og:image" content="https://aprilialive.it/icone/condividi.png">
-<link rel="stylesheet" href="scarica/pagina.css">
+<!-- Cosa si vede in chat quando si condivide l'app (js/viste-condividi.js) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aprilia Live">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://aprilialive.it/app/">
+<meta property="og:title" content="Aprilia Live, l'app per Aprilia">
+<meta property="og:description" content="Notizie, farmacie, rifiuti, bus e meteo. Android e iPhone.">
+<meta property="og:image" content="https://aprilialive.it/icone/link/app.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="app/pagina.css">
 </head>
 <body>
 <main>
@@ -39,20 +47,20 @@
     <section id="dentro-android" hidden>
       <h2>Prima apri la pagina nel browser</h2>
       <p>Da qui dentro il telefono non fa installare le app.</p>
-      <a class="tasto" href="intent://aprilialive.it/scarica/#Intent;scheme=https;end">Apri nel browser</a>
+      <a class="tasto" href="intent://aprilialive.it/app/#Intent;scheme=https;end">Apri nel browser</a>
     </section>
     <section id="dentro-iphone" hidden>
       <h2>Prima apri la pagina in Safari</h2>
       <p>Da qui dentro l'iPhone non fa installare le app. Copia l'indirizzo e incollalo in Safari.</p>
       <button type="button" class="tasto" id="copia">Copia l'indirizzo</button>
-      <p class="nota">aprilialive.it/scarica</p>
+      <p class="nota">aprilialive.it/app</p>
     </section>
 
     <section id="android">
       <h2>Android</h2>
-      <p id="android-altrove" hidden>Apri <strong>aprilialive.it/scarica</strong> dal telefono Android e tocca <strong>Installa l'app</strong>.</p>
+      <p id="android-altrove" hidden>Apri <strong>aprilialive.it/app</strong> dal telefono Android e tocca <strong>Installa l'app</strong>.</p>
       <!-- Un tasto solo: installa con un tocco se il browser sa farlo, altrimenti scarica il file (pagina.js) -->
-      <a class="tasto" id="installa" href="scarica/aprilia-live.apk" download="aprilia-live.apk" type="application/vnd.android.package-archive">Installa l'app</a>
+      <a class="tasto" id="installa" href="app/aprilia-live.apk" download="aprilia-live.apk" type="application/vnd.android.package-archive">Installa l'app</a>
       <p class="nota" id="nota-installa">Bastano pochi secondi, con qualsiasi browser. Serve Android 8 o più recente.</p>
       <ol id="passi-apk" hidden tabindex="-1">
         <li><span>Il file si sta scaricando. Quando ha finito, tocca <strong>Apri</strong>, o la notifica del file.</span></li>
@@ -73,7 +81,7 @@
     <section id="computer">
       <h2>Dal computer</h2>
       <p>Inquadra il codice con la fotocamera del telefono: si apre questa pagina.</p>
-      <img class="qr" src="icone/qr.svg" width="190" height="190" alt="Codice da inquadrare: apre aprilialive.it/scarica">
+      <img class="qr" src="icone/qr.svg" width="190" height="190" alt="Codice da inquadrare: apre aprilialive.it/app">
       <button type="button" class="tasto secondo" id="installa-computer" hidden>Installa su questo computer</button>
     </section>
 
@@ -134,6 +142,6 @@
 
   <footer class="nota"><a href="./">Usala senza installarla</a><nav aria-label="Informazioni"><a href="privacy">Privacy</a><a href="contatti">Contatti</a><a href="fonti">Fonti</a></nav></footer>
 </main>
-<script type="module" src="scarica/pagina.js"></script>
+<script type="module" src="app/pagina.js"></script>
 </body>
 </html>

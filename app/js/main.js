@@ -211,7 +211,7 @@ function disegna(pezzi) {
   // la freccia ‹ torna al menù: c'è in tutte le sezioni (non nel menù e non nelle pagine della barra in basso)
   $('indietro-farmacie').hidden = !SEZIONI.includes(ctx.vista) && !['cerca', 'salvate', 'impostazioni', ...VISTE_INFO].includes(ctx.vista);
   $('indietro-farmacie').setAttribute('aria-label', ctx.daImpostazioni || ctx.impPagina ? 'Torna alle Impostazioni' : 'Torna al menù');
-  const tastiAlto = tastiTesta(ctx); // lente e segnalibro nelle Notizie, Impostazioni nel menù
+  const tastiAlto = tastiTesta(ctx); // lente e segnalibro nelle Notizie, Condividi l'app nel menù
   $('testa-tasti').replaceChildren(...tastiAlto);
   $('testa-tasti').hidden = !tastiAlto.length;
   disegnaBarra(ctx); // la barra in basso: il tasto acceso dice dove si è

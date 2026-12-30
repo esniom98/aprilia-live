@@ -1,8 +1,8 @@
-// L'invito a installare l'app: la striscia in cima (menù e notizie) e la riga nelle Impostazioni. I passi, telefono per telefono, sono in scarica/index.html.
+// L'invito a installare l'app: la striscia in cima (menù e notizie) e la riga nelle Impostazioni. I passi, telefono per telefono, sono in app/index.html.
 import { h, icona } from './dom.js';
 import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, bannerChiuso, chiudiBanner } from './installa.js';
 
-export const PAGINA_SCARICA = 'scarica/';
+export const PAGINA_SCARICA = 'app/';
 
 /** Un tocco dove il browser lo permette, altrimenti la pagina con i passi. */
 export async function installaOra(ctx) {

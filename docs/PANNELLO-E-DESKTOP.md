@@ -6,11 +6,11 @@
 
 ## 1. In breve
 
-- **Un solo indirizzo per tutto**: `aprilialive.it`. Sul telefono si vede l'app, sul computer la versione desktop, su `/scarica` l'APK e su `admin.aprilialive.it` il pannello, che apre solo Simone.
+- **Un solo indirizzo per tutto**: `aprilialive.it`. Sul telefono si vede l'app, sul computer la versione desktop, su `/app` l'APK e su `admin.aprilialive.it` il pannello, che apre solo Simone.
 - **Titolo del sito**: "Aprilia Live - Tutto sulla città di Aprilia".
 - **Hosting: Cloudflare, piano gratuito.** Si paga solo il dominio, circa 9-15 euro l'anno IVA compresa.
 - **Prima il dominio, poi il resto**: l'indirizzo finisce su Google, dentro l'APK e nelle app installate.
-- **Niente Play Store**: l'app si installa da `aprilialive.it/scarica` ([APP-ANDROID.md](APP-ANDROID.md)).
+- **Niente Play Store**: l'app si installa da `aprilialive.it/app` ([APP-ANDROID.md](APP-ANDROID.md)).
 
 ## 2. Com'è oggi
 
@@ -20,7 +20,7 @@
 | Pannello | Non esiste. Il raccoglitore però legge già `dati/config/correzioni.json`: categoria, notizia nascosta, in evidenza, ultim'ora manuale |
 | Hosting | GitHub Pages, gratuito, senza dominio proprio |
 | Raccoglitore | GitHub Actions, acceso quasi tutto il giorno (aspetta 13 minuti tra un giro e l'altro) |
-| APK | Online dal 28/12, con la pagina `/scarica` (0.29.0) |
+| APK | Online dal 28/12, con la pagina `/app` (0.29.0) |
 
 **Un rischio da togliere.** Le [regole di GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) dicono che un uso eccessivo delle macchine gratuite può portare a limitazioni. Il nostro raccoglitore ne tiene accesa una quasi sempre, per lo più ferma ad aspettare. Con questo piano si accende solo per il tempo del giro.
 
@@ -155,7 +155,7 @@ La ricerca risponde mentre si scrive: "farmacia" mostra subito quella di turno c
 - **Meteo, le prossime ore (0.28.0, 28/12, Simone: "non si capisce niente"; scelta "Quattro momenti della giornata"):** in cima una frase (quando piove, quando fa più caldo e più freddo), poi quattro riquadri (notte 0-6, mattina 6-12, pomeriggio 12-18, sera 18-24, a partire da quello in corso) con simbolo, gradi, cielo, pioggia e vento a parole; sotto, le ore del riquadro scelto. **Un solo riquadro colorato alla volta** (richiesta di Simone: prima il riquadro "Domani" sembrava bloccato): segue il clic, resta quando la pagina si aggiorna e, se il suo momento è passato, torna al primo. Calcoli in `app/js/meteo.js` (`momentiDelleOre`, `riassuntoOre`), provati in `app/test/meteo.test.mjs`. Scartati il grafico dei gradi e l'elenco a righe (`app-prove/meteo/ore-computer-2026-12-28/`).
 - **Meteo ora per ora**: il raccoglitore salva `oraPerOra` (24 ore con pioggia e vento). Il telefono continua a usare le fasce di due ore. Finché il file non ha ancora questo campo, il computer mostra le fasce di due ore.
 - **Indirizzi**: su GitHub Pages `#farmacie`, `#rifiuti`...; sul dominio indirizzi veri, `/farmacie` (6.3). Nomi, titoli e descrizioni stanno in `app/js/indirizzi.js`.
-- **"App sul telefono"**: codice da inquadrare (`app/icone/qr.svg`) che apre `/scarica`, dalla 0.29.0. **Il codice va rifatto quando cambia l'indirizzo.**
+- **"App sul telefono"**: codice da inquadrare (`app/icone/qr.svg`) che apre `/app`, dalla 0.29.0. **Il codice va rifatto quando cambia l'indirizzo.**
 - **"Più cercati"** è scritto a mano: le ricerche non si contano (3.1). **"Le più raccontate"** ordina per numero di giornali che ne parlano.
 - **Titoli tutti in maiuscolo**: sul computer diventano normali (`titoloLeggibile` in `logica.js`).
 - **Prove**: `app/test/ricerca.test.mjs`, `app/test/novita.test.mjs`, `raccoglitore/test/meteo.test.mjs`.
@@ -245,8 +245,8 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 - **`sito/genera.mjs`** (senza librerie) prende l'app e i dati e scrive in `_sito/` una pagina per ogni indirizzo della tabella qui sopra, più `sitemap.xml`, `robots.txt` e `404.html`. I testi sono in `sito/pagine.mjs` e usano le stesse regole dell'app, quindi non possono dire cose diverse.
 - Nella pagina il testo c'è subito (farmacia di turno, ritiri, meteo, numeri, titoli delle notizie); sul telefono poi l'app prende il suo posto, sul computer c'è la pagina già disegnata (4.1). Necrologi, Cerca, Salvate e Impostazioni hanno `noindex` e sono fuori dalla mappa del sito; nella pagina dei necrologi non è scritto nessun nome.
 - **`.github/workflows/pubblica-dominio.yml`** la pubblica su Cloudflare (`sito/wrangler.jsonc`) a ogni modifica e **ogni ora**. Finché mancano `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` nei segreti di GitHub, o finché il dominio non usa i nameserver di Cloudflare, non fa niente; poi parte da sola.
-- **Anteprima dei link condivisi (28/12, richiesta di Simone: "qualcosa di più personalizzato per ogni scheda"; scelto "un ibrido tra A e C", con oggetti realistici).** Ogni sezione ha immagine, titolo e didascalia suoi in `sito/anteprime.mjs`; le immagini (1200x630) sono in `app/icone/link/`, i sorgenti e le altre proposte in `app-prove/anteprime-link/` nella cartella del progetto. I testi per Google non cambiano. Le zone dei rifiuti e le categorie usano l'immagine della sezione e il loro titolo. Pagina iniziale, scarica e pagine informative tengono `app/icone/condividi.png`. Prove: `app/test/sito.test.mjs`.
-- **Notizie condivise (0.31.0, 29/12, richiesta di Simone: "fare in modo che compaia che è stata condivisa tramite aprilialive ... in modo tale da poter diffondere indirettamente l'app"; scelta "Foto con fascia Aprilia Live").** Il tasto Condividi manda `aprilialive.it/n/<id>`: la fascia si vede solo nell'anteprima in chat, chi tocca il link arriva subito all'articolo sul sito del giornale. Nessuna pagina in mezzo (Simone: "Non deve essere invasiva"). L'invito a installare è una riga sotto il link, "📲 App gratis: aprilialive.it/app" (29/12, scelta di Simone); `/app` porta a `/scarica/` (`_redirects`, scritto da `genera.mjs`). Il rinvio è con uno script, perché le chat leggono la pagina senza eseguirlo.
+- **Anteprima dei link condivisi (28/12, richiesta di Simone: "qualcosa di più personalizzato per ogni scheda"; scelto "un ibrido tra A e C", con oggetti realistici).** Ogni sezione ha immagine, titolo e didascalia suoi in `sito/anteprime.mjs`; le immagini (1200x630) sono in `app/icone/link/`, i sorgenti e le altre proposte in `app-prove/anteprime-link/` nella cartella del progetto. I testi per Google non cambiano. Le zone dei rifiuti e le categorie usano l'immagine della sezione e il loro titolo. La pagina per scaricare l'app ha la sua immagine (`app.jpg`, [APP-ANDROID.md](APP-ANDROID.md) 2). Pagina iniziale e pagine informative tengono `app/icone/condividi.png`. Prove: `app/test/sito.test.mjs`.
+- **Notizie condivise (0.31.0, 29/12, richiesta di Simone: "fare in modo che compaia che è stata condivisa tramite aprilialive ... in modo tale da poter diffondere indirettamente l'app"; scelta "Foto con fascia Aprilia Live").** Il tasto Condividi manda `aprilialive.it/n/<id>`: la fascia si vede solo nell'anteprima in chat, chi tocca il link arriva subito all'articolo sul sito del giornale. Nessuna pagina in mezzo (Simone: "Non deve essere invasiva"). L'invito a installare è una riga sotto il link, "📲 App gratis: aprilialive.it/app" (29/12, scelta di Simone); `/app` è la pagina per scaricare l'app. Il rinvio è con uno script, perché le chat leggono la pagina senza eseguirlo.
   - `sito/condivise.mjs` fa pagine e immagini per tutte le notizie dell'archivio (30 giorni, poi il link porta alla pagina "non c'è"), escluse quelle nascoste dal pannello. Usa `sharp` (`sito/package.json`), solo qui. Immagine: foto e sotto la fascia; foto in piedi intere su sfondo sfocato; senza foto il titolo in grande. Fascia e carattere sono in `sito/condivise/`.
   - Le immagini già fatte restano nella cache di GitHub (`.cache/condivise`), mai nel repository. Le pagine hanno `noindex`.
   - `raccogli.yml` ripubblica il sito appena arriva una notizia nuova. Se la pagina non c'è ancora (`app/js/condividi.js` lo chiede al sito), si condivide il link del giornale come prima.
@@ -283,8 +283,8 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 ### 7.1 L'APK
 
-- **Niente Play Store** (scelta di Simone, 24/12): si scarica da `aprilialive.it/scarica`.
-- L'app di oggi viene "impacchettata" con Capacitor e firmata da GitHub a ogni versione. Il file sta su `/scarica` e il link va in `versione.json`: la finestra di aggiornamento lo propone da sola.
+- **Niente Play Store** (scelta di Simone, 24/12): si scarica da `aprilialive.it/app`.
+- L'app di oggi viene "impacchettata" con Capacitor e firmata da GitHub a ogni versione. Il file sta su `/app` e il link va in `versione.json`: la finestra di aggiornamento lo propone da sola.
 - L'APK contiene l'app, quindi si apre anche con rete debole. Dati e aggiornamenti leggeri arrivano da internet.
 - **Chiave di firma**: si crea una volta e si conserva in due posti. Se si perde, tutti devono disinstallare e reinstallare.
 - **Regola nuova di Google, che vale anche fuori dal Play Store.** Dal 2027 la verifica degli sviluppatori si estende [a tutto il mondo](https://android-developers.googleblog.com/2026/06/android-developer-verification.html), senza una data precisa per l'Italia. Senza verifica, chi installa deve attivare la modalità sviluppatore e aspettare un giorno. Il conto completo costa [25 dollari](https://developer.android.com/developer-verification/guides/faq?hl=en) e chiede un documento d'identità. Quello gratuito non basta: vale per pochi dispositivi (20 o 50, le due pagine di Google non coincidono).
@@ -340,7 +340,7 @@ Richiesta di Simone, 24/12. Schermate: `aggiornamenti/finestra-novita-*.png` e, 
 | 4 | Spostare sito e dati sul dominio, con il codice privato nello stesso passaggio; prova delle app già installate; Search Console | Claude, clic di Simone |
 | 5 | ✅ (24/12, 0.21.1) Pagine privacy, contatti e fonti; conteggio anonimo di installazioni e utilizzo | Claude, testi approvati da Simone |
 | 6 (online dal 24/12: 3.2) | Pannello, prima parte: accesso, Riepilogo, Notizie, Fonti, Google, Installazioni, Utilizzo | Claude |
-| 7 (✅ online dal 28/12) | APK e pagina `/scarica`: [APP-ANDROID.md](APP-ANDROID.md) | Claude |
+| 7 (✅ online dal 28/12) | APK e pagina `/app`: [APP-ANDROID.md](APP-ANDROID.md) | Claude |
 | 8 | Pannello, seconda parte: Avvisi, Menù e aspetto, Aggiornamenti app, Servizi, Storico | Claude |
 | 9 | Pannello, terza parte: Eventi, Segnalazioni, Collaboratori, Notifiche | Claude |
 | 10 | Decidere sulla verifica sviluppatore Google, poi uscita pubblica | Simone |

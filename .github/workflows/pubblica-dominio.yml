@@ -88,6 +88,8 @@ jobs:
           controlla / 'id="pagina-sito"'
           controlla /farmacie '<title>Farmacia di turno oggi ad Aprilia'
           controlla /js/main.js 'import'
+          controlla /app 'Installa l'
+          controlla /scarica 'Installa l' # l'indirizzo di prima deve continuare a funzionare
           controlla /sitemap.xml '/rifiuti/zona-1'
           chiedi MX aprilialive.it | grep -q 'mx.aprilialive.it' && echo "bene: posta" || { echo "::error::Manca il collegamento della posta (MX)"; exit 1; }
           chiedi TXT a1._domainkey.aprilialive.it | grep -q DKIM1 && echo "bene: firma della posta"

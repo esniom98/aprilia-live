@@ -29,9 +29,9 @@ const ICONE_MENU = {
   bus: AUTOBUS
 };
 
-/** "Lunedì 21 dicembre" (data di oggi in Italia). */
+/** "Lunedì 21 dicembre 2026" (data di oggi in Italia). */
 export function dataDiOggi(quando) {
-  const t = dataEstesa(oggiIso(quando));
+  const oggi = oggiIso(quando), t = `${dataEstesa(oggi)} ${oggi.slice(0, 4)}`;
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
