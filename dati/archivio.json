@@ -20,7 +20,27 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"finanzieri\" nel sottotitolo (10 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2026/12/FUOCHI-PERICOLOSI-1000x600.jpg"
+   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2026/12/FUOCHI-PERICOLOSI-1000x600.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "34baa0c5ffa3",
+   "titolo": "Aprilia, rivendita abusiva di fuochi: 4 quintali sequestrati",
+   "sottotitolo": "Blitz delle Fiamme gialle di Aprilia e Pomezia: botti senza licenza in un negozio. Denunciato il titolare per vendita illegale",
+   "link": "https://www.studio93.it/aprilia-rivendita-abusiva-di-fuochi-4-quintali-sequestrati",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/FujxjiMNzGapcFfdJmvjj48kr9HXax4MFlCoukC5.jpg",
+   "data": "2026-12-30T07:41:09.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"sequestr\" nel titolo, \"denunc\" nel sottotitolo (6 punti)",
+   "immagineVerificata": true
   },
   {
    "id": "b692d441c6a2",
@@ -64,7 +84,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"denunc\" nel titolo, \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"sequestr\" nel sottotitolo (11 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://laprovincialatina.it/wp-content/uploads/2026/12/29122026_060524_65483-1024x951.jpg"
+   "immaginePesata": "https://laprovincialatina.it/wp-content/uploads/2026/12/29122026_060524_65483-1024x951.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "e90a5ff98548",
