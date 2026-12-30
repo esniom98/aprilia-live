@@ -1,6 +1,64 @@
 {
  "articoli": [
   {
+   "id": "ed2b86058915",
+   "titolo": "Fuochi d’artificio senza licenza, blitz ad Aprilia: la Finanza sequestra 400 chili di materiale pirotecnico",
+   "sottotitolo": "Scoperta una rivendita irregolare durante i controlli congiunti dei finanzieri di Latina e Roma. Il titolare è stato denunciato L'articolo Fuochi d’artificio senza licenza, blitz…",
+   "link": "https://www.latinanews.eu/fuochi-dartificio-senza-licenza-blitz-ad-aprilia-la-finanza-sequestra-400-chili-di-materiale-pirotecnico/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/29122026_060524_65483-e1798620163937.jpg",
+   "data": "2026-12-30T08:44:10.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "aprilia",
+    "finanza",
+    "fuochi artificio",
+    "sequestro",
+    "topnews"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"sequestr\" nel titolo, \"denunc\" nel sottotitolo, \"controlli\" nel sottotitolo, \"finanzieri\" nel sottotitolo (8 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/29122026_060524_65483-e1798620163937.jpg"
+  },
+  {
+   "id": "e6d0e3b36f22",
+   "titolo": "APRILIA: Sequestrati 4 quintali di fuochi d’artificio, denunciato il titolare di un negozio",
+   "sottotitolo": "APRILIA – I Finanzieri dei Comandi Provinciali della Guardia di finanza di Latina e di Roma...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-sequestrati-4-quintali-di-fuochi-dartificio-denunciato-il-titolare-di-un-negozio/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261230_093615.jpg",
+   "data": "2026-12-30T08:37:43.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"denunc\" nel titolo, \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"finanzieri\" nel sottotitolo (14 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261230_093615.jpg"
+  },
+  {
+   "id": "79899cc6fb86",
+   "titolo": "Aprilia, sequestrati 400 chili di fuochi d’artificio illegali",
+   "sottotitolo": "Operazione della Guardia di Finanza: scoperto un deposito senza licenze di pubblica sicurezza, denunciato il titolare. Oltre una tonnellata i sequestri totali nel Pontino.",
+   "link": "https://www.latinacorriere.it/aprilia-sequestrati-400-chili-di-fuochi-d-artificio-illegali/",
+   "immagine": "https://www.latinacorriere.it/uploads/323717fb-17bf-405b-8a6c-7d73f0f3d325.webp",
+   "data": "2026-12-30T08:33:05.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"denunc\" nel sottotitolo, \"sequestr\" nel sottotitolo (10 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "ce71b169d1a4",
    "titolo": "Aprilia, materiale esplodente e fuochi pirotecnici in un negozio senza permessi: sequestrati 4 quintali",
    "sottotitolo": "APRILIA – Un maxi sequestro di materiale esplodente e fuochi alla vigilia dell’ultimo dell’anno. L’hanno operato finanzieri della Guardia di finanza di Latina e Roma dopo aver…",
