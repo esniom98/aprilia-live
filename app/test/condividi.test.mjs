@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { INVITO } from '../js/viste-condividi.js';
 import { APK_FILE } from '../js/config.js';
+import { dataDiOggi } from '../js/viste-menu.js';
 import { genera } from '../../sito/genera.mjs';
 
 const app = new URL('../', import.meta.url);
@@ -29,4 +30,9 @@ test('sul sito /scarica porta a /app, anche per il file APK', async () => {
   assert.match(rinvii, /^\/scarica \/app\/ 302$/m);
   assert.match(rinvii, /^\/scarica\/\* \/app\/:splat 302$/m);
   assert.doesNotMatch(rinvii, /^\/app/m); // altrimenti si gira in tondo
+});
+
+test('la data nel menù ha anche l\'anno, quello italiano', () => {
+  assert.equal(dataDiOggi(new Date('2026-12-30T10:00:00Z')), 'Mercoledì 30 dicembre 2026');
+  assert.equal(dataDiOggi(new Date('2026-12-31T23:30:00Z')), 'Venerdì 1 gennaio 2027');
 });

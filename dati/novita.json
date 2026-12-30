@@ -6,7 +6,8 @@
       "data": "2026-12-30",
       "titolo": "Condividi l'app",
       "voci": [
-        { "tipo": "novita", "titolo": "Falla conoscere", "testo": "Nel menù, il tasto in alto a destra: la mandi in chat, o fai inquadrare il codice a chi hai vicino. Le Impostazioni sono in Sezioni." }
+        { "tipo": "novita", "titolo": "Falla conoscere", "testo": "Nel menù, il tasto in alto a destra: la mandi in chat, o fai inquadrare il codice a chi hai vicino. Le Impostazioni sono in Sezioni." },
+        { "tipo": "migliorato", "titolo": "Data nel menù", "testo": "La data di oggi si legge su una riga sola, con l'anno." }
       ]
     },
     {

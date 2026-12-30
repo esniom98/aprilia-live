@@ -453,7 +453,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* ===== Menù iniziale e Rifiuti (0.2.0) ===== */
 :root { --c-notizie: #6FA8FF; --c-meteo: #FFC93C; --c-farmacie: #2FD07A; --c-rifiuti: #B98CFF; --c-necrologi: #A9B4C8; --c-numeri: #FF7A66; --c-bus: #3FD0C9; --c-carburanti: #FF9F45; }
 :root[data-tema="chiaro"] { --c-notizie: #2F62C8; --c-meteo: #B87500; --c-farmacie: #12894A; --c-rifiuti: #7140C8; --c-necrologi: #55607A; --c-numeri: #C8432E; --c-bus: #0B7F78; --c-carburanti: #B5620C; }
-.menu-data { font-size: calc(15px * var(--scala-testo)); font-weight: 700; color: var(--secondario); margin-left: auto; }
+.menu-data { font-size: min(calc(15px * var(--scala-testo)), 4.8vw); font-weight: 700; line-height: 1.25; color: var(--secondario); white-space: nowrap; }
 .rif-vai { flex: none; font-size: calc(26px * var(--scala-testo)); color: var(--secondario); line-height: 1; }
 .rif-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-rifiuti); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
 /* tessere dei rifiuti: colore pieno + simbolo, così si riconoscono anche senza leggere */
@@ -721,6 +721,11 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 #app[data-vista="menu"] .testata, #app[data-vista="menu"] .contenuto { position: relative; z-index: 1; }
 #app[data-vista="menu"] .contenuto { background: none; }
 #app[data-vista="menu"] .menu-data { color: var(--testo); }
+/* nel menù la data intera sta su una riga sua, sotto il nome: così non va mai a capo */
+#app[data-vista="menu"] .testata { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+#app[data-vista="menu"] .logo { min-height: 32px; justify-self: start; }
+#app[data-vista="menu"] .testa-farmacie { grid-area: 2 / 1; justify-content: flex-start; margin-left: 0; }
+#app[data-vista="menu"] .testa-tasti { grid-area: 1 / 2 / 3 / 3; }
 
 .menu-schede { flex: 1 0 auto; display: flex; flex-direction: column; gap: 9px; }
 .menu-schede > * { flex: none; }
