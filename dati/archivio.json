@@ -1,6 +1,32 @@
 {
  "articoli": [
   {
+   "id": "95653eafd4ea",
+   "titolo": "Aprilia, FdI: «Tributi non rottamati, ma contenziosi che costano»",
+   "sottotitolo": "Il partito denuncia le sconfitte giudiziarie dell'ente, dal caso Esselunga agli accertamenti basati sulle immagini di Google Street View L'articolo Aprilia, FdI: «Tributi non…",
+   "link": "https://www.latinanews.eu/aprilia-fdi-tributi-non-rottamati-ma-contenziosi-che-costano/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/11/APRILIA_FRATELLI-DITALIA_DIRETTIVO.jpeg",
+   "data": "2026-12-30T17:34:00.000Z",
+   "sezioniSito": [
+    "politica",
+    "aprilia",
+    "attacco",
+    "fratelli",
+    "gestione",
+    "italia",
+    "no",
+    "rottamazione",
+    "tributi"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"partito\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/11/APRILIA_FRATELLI-DITALIA_DIRETTIVO.jpeg"
+  },
+  {
    "id": "7f8758f3a310",
    "titolo": "POTENZIAMENTO IDRICO AD APRILIA, FDI: “BENE LE RISORSE DALLA REGIONE LAZIO”",
    "sottotitolo": "Fratelli d’Italia Aprilia accoglie con soddisfazione le risorse messe a disposizione dalla Regione Lazio per il potenziamento del servizio idrico integrato e, in particolare, per…",
@@ -18,7 +44,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"regione lazio\" nel titolo, \"fratelli d italia\" nel sottotitolo, \"regione lazio\" nel sottotitolo (12 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://latinatu.it/wp-content/uploads/2025/09/1445451047461.jpg-torna_l_incubo_dell_arsenico_nell_acqua.jpg"
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2025/09/1445451047461.jpg-torna_l_incubo_dell_arsenico_nell_acqua.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "e33715cc8f35",
