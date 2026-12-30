@@ -227,7 +227,8 @@ test('calendario: turno del giorno (turno.json vince), prossimo turno, giorno di
   assert.equal(settimanaDi('2026-12-28'), 1);
   const ctx = { dati: { ...dati, oggi: null }, calendario, turno: null, elenco: el, quando: alle('2026-12-28', '10:00') };
   assert.equal(giornoFarmacia(per('farma-aprilia'), '2026-12-30', ctx).stato, 'turno');
-  assert.equal(giornoFarmacia(per('farma-aprilia'), '2027-01-01', ctx).stato, 'chiusa');
+  assert.equal(giornoFarmacia(per('farma-aprilia'), '2027-01-01', ctx).stato, 'turno', 'a Capodanno è di turno Farma Aprilia');
+  assert.equal(giornoFarmacia(per('savo'), '2027-01-01', ctx).stato, 'chiusa', 'festa e non di turno');
 });
 
 test('servizi, distanze e messaggi da condividere', async () => {
