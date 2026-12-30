@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "288579ae6ec9",
+   "titolo": "Aprilia, scoperta una rivendita abusiva di fuochi d’artificio: sequestrati 4 quintali, denunciato il titolare",
+   "sottotitolo": "Maxi sequestro di materiale pirotecnico ad Aprilia, dove la Guardia di Finanza ha individuato un’attività commerciale che vendeva fuochi d’artificio senza le necessarie…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/252171/aprilia-sequestro-fuochi-artificio-4-quintali-rivendita-abusiva/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/29122026_060439_65447.jpg",
+   "data": "2026-12-30T10:27:38.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "primo piano",
+    "ultime notizie"
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"denunc\" nel titolo, \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"sequestr\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/12/29122026_060439_65447.jpg"
+  },
+  {
    "id": "fd26c346a42b",
    "titolo": "Ad Aprilia va il contributo più alto della Regione Lazio per il bando “Sicurezza in Comune 2026”",
    "sottotitolo": "La Regione Lazio ha ufficialmente approvato e pubblicato le graduatorie dell’avviso pubblico “Sicurezza in Comune – annualità 2026”. L’avviso pubblico dello scorso luglio ha messo…",
