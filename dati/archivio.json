@@ -1,6 +1,71 @@
 {
  "articoli": [
   {
+   "id": "1b3756caeebb",
+   "titolo": "Aprilia, 400 chili di fuochi d’artificio sequestrati: denunciato un commerciante",
+   "sottotitolo": "La Guardia di Finanza ha sequestrato ad Aprilia 400 chili di fuochi d'artificio venduti senza licenze. Il titolare è stato denunciato alla Procura di Latina. L'articolo Aprilia,…",
+   "link": "https://www.gazzettinodelgolfo.it/aprilia-400-chili-di-fuochi-dartificio-sequestrati-denunciato-un-commerciante/",
+   "immagine": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2026/12/aprilia-400-chili-di-fuochi-dartificio-sequestrati-denunciato-un-commerciante-1024x683.jpg",
+   "data": "2026-12-30T09:13:50.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "aprilia",
+    "capodanno",
+    "fuochi d'artificio",
+    "guardia di finanza",
+    "sequestro"
+   ],
+   "fonte": "Gazzettino del Golfo",
+   "fonteId": "gazzettinodelgolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"denunc\" nel titolo, \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"denunc\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"procura\" nel sottotitolo (10 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2026/12/aprilia-400-chili-di-fuochi-dartificio-sequestrati-denunciato-un-commerciante-1024x683.jpg"
+  },
+  {
+   "id": "c31d9009e84c",
+   "titolo": "Sinistra Apriliana “Solidarietà al popolo cubano dopo l’attacco al porto dell’Avana”",
+   "sottotitolo": "La politica locale manifesta vicinanza al popolo cubano Sinistra Italiana Aprilia esprime la sua più profonda solidarietà al popolo cubano a seguito dell’attacco condotto questa…",
+   "link": "https://www.sferamagazine.it/aprilia/cronaca/sinistra-apriliana-solidarieta-al-popolo-cubano-dopo-lattacco-al-porto-dellavana/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/Gemini_Generated_Image_7a373a6ed3835a54.jpeg",
+   "data": "2026-12-30T09:02:53.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "attacco",
+    "bombe",
+    "cuba",
+    "sinistra apriliana",
+    "trump",
+    "usa"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo) (6 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/Gemini_Generated_Image_7a373a6ed3835a54.jpeg"
+  },
+  {
+   "id": "99b408adde9c",
+   "titolo": "Aprilia – I turni di gennaio delle farmacie",
+   "sottotitolo": "I turni di Dicembre delle farmacie di Aprilia....",
+   "link": "https://www.aprilianews.it/info/aprilia-i-turni-di-gennaio-delle-farmacie/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot-295.png",
+   "data": "2026-12-30T09:01:42.000Z",
+   "sezioniSito": [
+    "info"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "annunci",
+   "categoriaCertezza": "predefinita",
+   "categoriaMotivo": "nessun indizio",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/Screenshot-295.png"
+  },
+  {
    "id": "eb089843aeee",
    "titolo": "Aprilia, rivendita abusiva di fuochi d’artificio: sequestrati 4 quintali di esplosivi",
    "sottotitolo": "Operazione della Guardia di Finanza di Latina e Roma in un esercizio commerciale privo delle necessarie autorizzazioni. Denunciato il titolare: nell’ultimo periodo sequestrata…",
@@ -22,7 +87,7 @@
    "categoria": "cronaca",
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"denunc\" nel sottotitolo, \"sequestr\" nel sottotitolo (10 punti)",
-   "immagineTentativi": 1
+   "immagineTentativi": 2
   },
   {
    "id": "ed2b86058915",

@@ -13,6 +13,17 @@
       ]
     },
     {
+      "sezione": "guardia di finanza",
+      "categoria": "cronaca",
+      "notizie": 5,
+      "concordi": 5,
+      "esempi": [
+        "Aprilia, 400 chili di fuochi d’artificio sequestrati: denunciato un commerciante",
+        "Aprilia, mazzette per entrare in Polizia: indagato un 23enne con i genitori",
+        "Aprilia, hashish nascosto nei pacchi postali: sequestrati oltre 13 chili, due arresti"
+      ]
+    },
+    {
       "sezione": "europa verde",
       "categoria": "politica",
       "notizie": 5,
@@ -57,17 +68,6 @@
       ]
     },
     {
-      "sezione": "guardia di finanza",
-      "categoria": "cronaca",
-      "notizie": 4,
-      "concordi": 4,
-      "esempi": [
-        "Aprilia, mazzette per entrare in Polizia: indagato un 23enne con i genitori",
-        "Aprilia, hashish nascosto nei pacchi postali: sequestrati oltre 13 chili, due arresti",
-        "Aprilia, oltre 13 Kg di droga nascosta in boiler e idropulitrici: due arresti."
-      ]
-    },
-    {
       "sezione": "cronaca aprilia",
       "categoria": "cronaca",
       "notizie": 4,
@@ -76,6 +76,17 @@
         "Concorsi in Polizia, soldi per superare le prove: nell’inchiesta anche una famiglia di Aprilia",
         "Aprilia, fermata sulla Pontina con hashish e 8mila euro: altra droga trovata in casa, arrestata 46enne",
         "Aprilia, controlli con l’elicottero dei Carabinieri: 24 multe e nove veicoli sequestrati"
+      ]
+    },
+    {
+      "sezione": "sequestro",
+      "categoria": "cronaca",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Aprilia, 400 chili di fuochi d’artificio sequestrati: denunciato un commerciante",
+        "Aprilia, rivendita abusiva di fuochi d’artificio: sequestrati 4 quintali di esplosivi",
+        "Fuochi d’artificio senza licenza, blitz ad Aprilia: la Finanza sequestra 400 chili di materiale pirotecnico"
       ]
     },
     {
