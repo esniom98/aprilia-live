@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "e33715cc8f35",
+   "titolo": "Aprilia: bus, mense, farmacie, parcheggi, rifiuti… Il Comune fa le pagelle ai servizi e decide promossi e bocciati",
+   "sottotitolo": "Una fotografia lunga 52 pagine per raccontare come funziona davvero la macchina quotidiana di Aprilia: dalle farmacie comunali ai bus urbani, dalle mense scolastiche alla raccolta…",
+   "link": "https://ilcaffe.tv/articolo/269789/aprilia-bus-mense-farmacie-parcheggi-rifiuti-il-comune-fa-le-pagelle-ai-servizi-e-decide-promossi-e-bocciati",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/08/Comune-Aprilia-Piazza-Roma-1140x815.webp",
+   "data": "2026-12-30T16:54:54.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "politica",
+    "economia"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"il comune\" nel titolo, \"comunali\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/08/Comune-Aprilia-Piazza-Roma-1140x815.webp"
+  },
+  {
    "id": "daca18378a5b",
    "titolo": "Aprilia, rapine in due farmacie nel 2024: arrestato un 41enne di Roma",
    "sottotitolo": "Il 22 dicembre i carabinieri di Aprilia hanno eseguito un'ordinanza di custodia in carcere per due rapine in farmacia con fucile a canne mozze. L'articolo Aprilia, rapine in due…",
