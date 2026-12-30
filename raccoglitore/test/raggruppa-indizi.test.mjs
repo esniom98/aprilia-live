@@ -73,6 +73,23 @@ test('numeri in lettere: "46 anni", "quarantaseienne", "undicimila" diventano co
   assert.equal(uniformaNumeri('il ventenne, il trentaduenne e il diciottenne'), 'il 20enne il 32enne e il 18enne');
 });
 
+// Caso segnalato da Simone il 30/12: "Sequestrati ad Aprilia quattro quintali di fuochi d'artificio" (+7 fonti) e "sequestrati 400
+// chili di fuochi d'artificio" (+2 fonti) erano due storie, perché 4 e 400 sembravano numeri diversi.
+test('pesi: "quattro quintali", "4 quintali" e "400 kg" sono lo stesso numero, pesi davvero diversi no', () => {
+  for (const t of ['quattro quintali', '4 quintali', '400 kg', '400 chilogrammi']) assert.equal(uniformaNumeri(t), '400 chili');
+  assert.equal(uniformaNumeri('due tonnellate'), '2000 chili');
+  assert.equal(uniformaNumeri('un quintale'), '100 chili');
+  assert.equal(uniformaNumeri('1,5 tonnellate'), '1 5 tonnellate');
+  assert.equal(uniformaNumeri('molti quintali'), 'molti quintali');
+  const base = { data: '2026-12-30T09:00:00Z', categoria: 'cronaca', sottotitolo: '' };
+  const quante = (peso) => raggruppa([
+    { ...base, titolo: 'Sequestrati ad Aprilia quattro quintali di fuochi d’artificio venduti abusivamente', link: 'https://prova.test/1', fonte: 'A' },
+    { ...base, titolo: `Aprilia, sequestrati ${peso} di fuochi d’artificio illegali`, link: 'https://prova.test/2', fonte: 'B' }
+  ], ranking).length;
+  assert.equal(quante('400 chili'), 1);
+  assert.equal(quante('90 chili'), 2);
+});
+
 // Caso segnalato da Simone il 17/12 alle 15:14: la storia della 46enne era sparita da Cronaca perché si era unita ai
 // "Controlli a tappeto dei carabinieri" del 15-16/12 (+12 fonti). Indizi trovati: "fermati 107 soggetti" / "fermata sulla
 // Pontina" più 3 parole dei sottotitoli ("strada", "possesso"). Notizie vere dell'archivio del 17/12 alle 14:54.

@@ -1,5 +1,5 @@
 {
- "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 22/12/2026 (fino al mattino del 22/12, con il giovane trovato morto in casa segnalato da Simone e il furto al Banco Alimentare unito per errore ad acqua pubblica e parco canile; con le tre storie separate della moglie aggredita a Campoverde segnalate da Simone il 19/12; con il Comune Riciclone e il liquidatore di Asam/Multiservizi segnalati da Simone e i 13 chili di hashish della Finanza, unito per errore alla 46enne della Pontina) (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
+ "_aiuto": "Banco di prova del raggruppamento: notizie vere dal 10 al 30/12/2026 (con i fuochi d'artificio sequestrati il 30/12 segnalati da Simone, separati dal divieto dei botti di Capodanno; fino al mattino del 22/12, con il giovane trovato morto in casa segnalato da Simone e il furto al Banco Alimentare unito per errore ad acqua pubblica e parco canile; con le tre storie separate della moglie aggredita a Campoverde segnalate da Simone il 19/12; con il Comune Riciclone e il liquidatore di Asam/Multiservizi segnalati da Simone e i 13 chili di hashish della Finanza, unito per errore alla 46enne della Pontina) (archivio.json e prove precedenti). 'storia' = la storia giusta, decisa a mano: stesso nome = stesso fatto. 'dubbi' = coppie di articoli (id) che possono stare sia insieme sia separati: non contano negli errori.",
  "dubbi": [
   [
    "eb2254fd3d7d",
@@ -4868,6 +4868,138 @@
    "data": "2026-12-26T09:14:44.000Z",
    "fonte": "LatinaNews",
    "fonteId": "latinanews",
+   "categoria": "politica"
+  },
+  {
+   "id": "288579ae6ec9",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "Aprilia, scoperta una rivendita abusiva di fuochi d’artificio: sequestrati 4 quintali, denunciato il titolare",
+   "sottotitolo": "Maxi sequestro di materiale pirotecnico ad Aprilia, dove la Guardia di Finanza ha individuato un’attività commerciale che vendeva fuochi d’artificio senza le necessarie…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/252171/aprilia-sequestro-fuochi-artificio-4-quintali-rivendita-abusiva/",
+   "data": "2026-12-30T10:27:38.000Z",
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "1b3756caeebb",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "Aprilia, 400 chili di fuochi d’artificio sequestrati: denunciato un commerciante",
+   "sottotitolo": "La Guardia di Finanza ha sequestrato ad Aprilia 400 chili di fuochi d'artificio venduti senza licenze. Il titolare è stato denunciato alla Procura di Latina. L'articolo Aprilia,…",
+   "link": "https://www.gazzettinodelgolfo.it/aprilia-400-chili-di-fuochi-dartificio-sequestrati-denunciato-un-commerciante/",
+   "data": "2026-12-30T09:13:50.000Z",
+   "fonte": "Gazzettino del Golfo",
+   "fonteId": "gazzettinodelgolfo",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "f58c86acc00e",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "Scoperta rivendita abusiva di fuochi d’artificio: sequestrati 4 quintali di materiale pirotecnico",
+   "sottotitolo": "I controlli della guardia di finanza nel territorio di Aprilia. Denunciato il titolare dell’attività commerciale per detenzione e vendita illegale di materie esplodenti",
+   "link": "https://www.latinatoday.it/cronaca/rivendita-abusiva-fuochi-artificio-sequestro-quattro-quintali-aprilia.html",
+   "data": "2026-12-30T09:04:00.000Z",
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "eb089843aeee",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "Aprilia, rivendita abusiva di fuochi d’artificio: sequestrati 4 quintali di esplosivi",
+   "sottotitolo": "Operazione della Guardia di Finanza di Latina e Roma in un esercizio commerciale privo delle necessarie autorizzazioni. Denunciato il titolare: nell’ultimo periodo sequestrata…",
+   "link": "https://www.h24notizie.com/2026/12/30/aprilia-rivendita-abusiva-di-fuochi-dartificio-sequestrati-4-quintali-di-esplosivi/",
+   "data": "2026-12-30T08:52:27.000Z",
+   "fonte": "h24 notizie",
+   "fonteId": "h24notizie",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "ed2b86058915",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "Fuochi d’artificio senza licenza, blitz ad Aprilia: la Finanza sequestra 400 chili di materiale pirotecnico",
+   "sottotitolo": "Scoperta una rivendita irregolare durante i controlli congiunti dei finanzieri di Latina e Roma. Il titolare è stato denunciato L'articolo Fuochi d’artificio senza licenza, blitz…",
+   "link": "https://www.latinanews.eu/fuochi-dartificio-senza-licenza-blitz-ad-aprilia-la-finanza-sequestra-400-chili-di-materiale-pirotecnico/",
+   "data": "2026-12-30T08:44:10.000Z",
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "e6d0e3b36f22",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "APRILIA: Sequestrati 4 quintali di fuochi d’artificio, denunciato il titolare di un negozio",
+   "sottotitolo": "APRILIA – I Finanzieri dei Comandi Provinciali della Guardia di finanza di Latina e di Roma...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-sequestrati-4-quintali-di-fuochi-dartificio-denunciato-il-titolare-di-un-negozio/",
+   "data": "2026-12-30T08:37:43.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "79899cc6fb86",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "Aprilia, sequestrati 400 chili di fuochi d’artificio illegali",
+   "sottotitolo": "Operazione della Guardia di Finanza: scoperto un deposito senza licenze di pubblica sicurezza, denunciato il titolare. Oltre una tonnellata i sequestri totali nel Pontino.",
+   "link": "https://www.latinacorriere.it/aprilia-sequestrati-400-chili-di-fuochi-d-artificio-illegali/",
+   "data": "2026-12-30T08:33:05.000Z",
+   "fonte": "Latina Corriere",
+   "fonteId": "latinacorriere",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "ce71b169d1a4",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "Aprilia, materiale esplodente e fuochi pirotecnici in un negozio senza permessi: sequestrati 4 quintali",
+   "sottotitolo": "APRILIA – Un maxi sequestro di materiale esplodente e fuochi alla vigilia dell’ultimo dell’anno. L’hanno operato finanzieri della Guardia di finanza di Latina e Roma dopo aver…",
+   "link": "https://www.radioluna.it/news/2026/12/aprilia-materiale-esplodente-e-fuochi-pirotecnici-in-un-negozio-senza-permessi-sequestrati-4-quintali/",
+   "data": "2026-12-30T07:41:25.000Z",
+   "fonte": "Luna Notizie",
+   "fonteId": "lunanotizie",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "34baa0c5ffa3",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "Aprilia, rivendita abusiva di fuochi: 4 quintali sequestrati",
+   "sottotitolo": "Blitz delle Fiamme gialle di Aprilia e Pomezia: botti senza licenza in un negozio. Denunciato il titolare per vendita illegale",
+   "link": "https://www.studio93.it/aprilia-rivendita-abusiva-di-fuochi-4-quintali-sequestrati",
+   "data": "2026-12-30T07:41:09.000Z",
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "b692d441c6a2",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "SCOPERTA AD APRILIA LA RIVENDITA DI BOTTI ABUSIVA: SEQUESTRATI 4 QUINTALI DI “FUOCHI D’ARTIFICIO”",
+   "sottotitolo": "I Finanzieri dei Comandi Provinciali della Guardia di finanza di Latina e di Roma – nell’ambito del controllo economico del territorio e del contrasto agli illeciti in materia di…",
+   "link": "https://latinatu.it/scoperta-ad-aprilia-la-rivendita-di-botti-abusiva-sequestrati-4-quintali-di-fuochi-dartificio/",
+   "data": "2026-12-30T07:36:54.000Z",
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "899129e5fd00",
+   "storia": "fuochi-artificio-sequestrati",
+   "titolo": "Sequestrati ad Aprilia quattro quintali di fuochi d’artificio venduti abusivamente: denunciato il titolare",
+   "sottotitolo": "Quattro quintali di materiale pirotecnico sono stati sequestrati ad Aprilia dalla Guardia di finanza, nell’ambito di un’operazione contro la vendita L'articolo Sequestrati ad…",
+   "link": "https://laprovincialatina.it/2026/12/30/sequestrati-ad-aprilia-quattro-quintali-di-fuochi-dartificio-venduti-abusivamente-denunciato-il-titolare/",
+   "data": "2026-12-30T07:36:01.000Z",
+   "fonte": "La Provincia di Latina",
+   "fonteId": "laprovincialatina",
+   "categoria": "cronaca"
+  },
+  {
+   "id": "e9854f7060f3",
+   "storia": "divieto-botti-capodanno",
+   "titolo": "APRILIA: FUOCHI D’ARTIFICIO E PETARDI VIETATI A CAPODANNO",
+   "sottotitolo": "APRILIA – La Commissione Straordinaria ha firmato l’ordinanza numero 21 del 24 dicembre che dispone il...",
+   "link": "https://www.aprilianews.it/attualita/aprilia-fuochi-dartificio-e-petardi-vietati-a-capodanno/",
+   "data": "2026-12-28T11:18:55.000Z",
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
    "categoria": "politica"
   }
  ]

@@ -40,8 +40,17 @@ function numeroInLettere(w) {
   }
   return null;
 }
+// Pesi: "quattro quintali", "4 quintali" e "400 kg" diventano "400 chili" (30/12: i fuochi d'artificio sequestrati erano due
+// storie perché 4 e 400 sembravano numeri diversi). Con la virgola ("1,5 tonnellate") il peso resta com'è scritto.
+const CHILI = { quintale: 100, quintali: 100, tonnellata: 1000, tonnellate: 1000, kg: 1, chilo: 1, chilogrammi: 1 };
+const PESO = new RegExp(`(?<!\\d )\\b(\\d+|[a-z]+) (${Object.keys(CHILI).join('|')})\\b`, 'g');
+const inChili = (x, n, unita) => {
+  const v = /^\d/.test(n) ? Number(n) : /^una?$/.test(n) ? 1 : numeroInLettere(n);
+  return v ? `${v * CHILI[unita]} chili` : x;
+};
 export function uniformaNumeri(testo = '') {
   return normalizza(testo)
+    .replace(PESO, inChili)
     .replace(/\b(\d{1,3}) anni\b/g, '$1enne')
     .replace(/\b([a-z]+?)(enne|mila)\b/g, (x, n, fine) => { const v = numeroInLettere(n) ?? numeroInLettere(`${n}i`) ?? numeroInLettere(`${n}a`) ?? numeroInLettere(`${n}e`) ?? numeroInLettere(`${n}o`); return v ? `${v}${fine}` : x; });
 }
