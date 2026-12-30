@@ -1023,11 +1023,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .butto-eco .scheda-tasti { margin: 8px 0 0; }
 .butto-stato { font-weight: 800; } .butto-stato.si { color: #2FBF71; } :root[data-tema="chiaro"] .butto-stato.si { color: #146C3D; } .butto-stato.no { color: var(--secondario); }
 
-/* ---------- Condividi l'app: scheda nel menù e pannello con il codice (viste-condividi.js) ---------- */
-.menu-schede > .cond-card { flex: none; display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 10px 16px; border: 0; border-radius: 22px; background: var(--scheda); color: var(--testo); font: inherit; text-align: left; }
-.cond-card svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--attivo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.cond-card strong { display: block; font-size: calc(16px * var(--scala-testo)); }
-.cond-card small { font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }
+/* ---------- Condividi l'app: pannello con il codice (viste-condividi.js) ---------- */
 .cond-corpo { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 18px 18px; text-align: center; }
 .foglio:has(.cond-corpo) { max-height: 92%; }
 .cond-corpo p { margin: 0; font-size: calc(15px * var(--scala-testo)); color: var(--secondario); }

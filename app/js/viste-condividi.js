@@ -1,5 +1,5 @@
-// "Condividi l'app": la scheda in fondo al menù e il pannello con il codice da inquadrare. La stessa cosa si apre da Sezioni e dalle Impostazioni.
-import { h, icona, ICONE } from './dom.js';
+// "Condividi l'app": il pannello con il codice da inquadrare. Si apre dal tasto in alto a destra nel menù, da Sezioni e dalle Impostazioni.
+import { h } from './dom.js';
 import { INDIRIZZO_APP } from './config.js';
 import { condividiTesto } from './condividi.js';
 import { mostraFoglio } from './viste.js';
@@ -24,6 +24,3 @@ export function apriCondividiApp(ctx) {
     h('button', { type: 'button', class: 'pulsante', onclick: () => manda(ctx) }, 'Manda a qualcuno'),
     h('button', { type: 'button', class: 'pulsante secondario', onclick: (e) => copia(ctx, e.currentTarget) }, 'Copia il link')));
 }
-
-export const cardCondividi = (ctx) => h('button', { type: 'button', class: 'cond-card', onclick: () => apriCondividiApp(ctx) }, icona(ICONE.condividi),
-  h('span', {}, h('strong', {}, 'Condividi l\'app'), h('small', {}, 'Mandala o fai inquadrare il codice')));

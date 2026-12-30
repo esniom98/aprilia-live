@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.36.0 (30/12, richiesta di Simone: "voglio che l'app sia facilmente condivisibile anche dagli utenti che la usano", "Ok A con /app"):** "Condividi l'app" in fondo al menù, in Sezioni e nelle Impostazioni, con il codice da inquadrare; anteprima in chat con il telefono; la pagina per scaricare passa da `/scarica` a `/app` (`docs/APP-ANDROID.md` 2). Schermate in `app-prove/condividi-app/`.
+> **Versione 0.36.0 (30/12, richiesta di Simone: "voglio che l'app sia facilmente condivisibile anche dagli utenti che la usano", "Ok A con /app"):** "Condividi l'app" in alto a destra nel menù al posto delle Impostazioni ("mettilo in alto a destra al posto di quel quadrato che apre le impostazioni"), in Sezioni e nelle Impostazioni, con il codice da inquadrare; anteprima in chat con il telefono; la pagina per scaricare passa da `/scarica` a `/app` (`docs/APP-ANDROID.md` 2). Schermate in `app-prove/condividi-app/`.
 >
 > **Versione 0.35.1 (29/12, approvata da Simone: "Ok patrono", PR 167):** il 29 settembre, San Michele patrono di Aprilia, è tra le feste: aperta solo la farmacia di turno, come dice il [documento Asl 2026](https://www.federfarmalatina.it/media/attachments/2026/02/02/aprilia.pdf). Quel giorno anche i Numeri utili non dicono se un ufficio è aperto, come nelle altre feste. Lo stesso documento conferma il cambio del turno alle 8:30: va dall'apertura del giorno all'apertura della mattina dopo.
 >
