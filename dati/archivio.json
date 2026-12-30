@@ -1,6 +1,43 @@
 {
  "articoli": [
   {
+   "id": "d610faa3634a",
+   "titolo": "Aprilia, FdI attacca le commissarie su Tari e rottamazione",
+   "sottotitolo": "«Sconfitte in tribunale contro Esselunga e su un accertamento via Street View, ma Imu e Tari restano fuori dalla rottamazione»",
+   "link": "https://www.studio93.it/aprilia-fdi-attacca-le-commissarie-su-tari-e-rottamazione",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/01M0HT19DXQD71TZBDXZTDKG4A.jpg",
+   "data": "2026-12-30T14:59:36.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "politica"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"tari\" nel titolo, \"tari\" nel sottotitolo, \"imu\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "cbc8c7ebcb5a",
+   "titolo": "Fratelli d’Italia Aprilia: “Perdere sì, rottamare no: la strana gestione dei tributi delle commissarie”",
+   "sottotitolo": "Aprilia – Fratelli d’Italia Aprilia denuncia una gestione dei tributi che continua a produrre contenziosi, spese...",
+   "link": "https://www.aprilianews.it/senza-categoria/fratelli-ditalia-aprilia-perdere-si-rottamare-no-la-strana-gestione-dei-tributi-delle-commissarie/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2019/04/IMG_20190430_114153.jpg",
+   "data": "2026-12-30T14:51:33.000Z",
+   "sezioniSito": [
+    "senza categoria"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"fratelli d italia\" nel titolo, \"fratelli d italia\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2019/04/IMG_20190430_114153.jpg"
+  },
+  {
    "id": "a7ea91413300",
    "titolo": "Meteo Aprilia, 31 dicembre 2026: molte nubi e piogge leggere durante la giornata",
    "sottotitolo": "Ad Aprilia il 31 dicembre 2026 cielo spesso coperto e possibilità di pioggia: ecco l’andamento previsto, ora per ora.",
