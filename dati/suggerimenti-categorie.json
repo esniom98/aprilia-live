@@ -35,6 +35,17 @@
       ]
     },
     {
+      "sezione": "#furto",
+      "categoria": "cronaca",
+      "notizie": 4,
+      "concordi": 4,
+      "esempi": [
+        "APRILIA, FURTO AL RISTORANTE DI SUSHI: ASPORTATA LA CASSA",
+        "RUBANO UNA PANDA A ROMA, POI AD APRILIA TROVANO 8 AUTO RUBATE: 67ENNE CONDANNATO PER FURTO",
+        "BANCO ALIMENTARE E C.B. RONDINE COLPITE DAI LADRI: LA SOLIDARIETÀ DI SINISTRA ITALIANA"
+      ]
+    },
+    {
       "sezione": "guardia di finanza",
       "categoria": "cronaca",
       "notizie": 4,
@@ -98,17 +109,6 @@
         "Paura sulla Pontina, anziano la imbocca contro mano",
         "Prende la Pontina contromano ad Aprilia e rischia di provocare una strage",
         "Pontina, auto contromano al km 53: la Polstrada la ferma con una barriera"
-      ]
-    },
-    {
-      "sezione": "#furto",
-      "categoria": "cronaca",
-      "notizie": 3,
-      "concordi": 3,
-      "esempi": [
-        "RUBANO UNA PANDA A ROMA, POI AD APRILIA TROVANO 8 AUTO RUBATE: 67ENNE CONDANNATO PER FURTO",
-        "BANCO ALIMENTARE E C.B. RONDINE COLPITE DAI LADRI: LA SOLIDARIETÀ DI SINISTRA ITALIANA",
-        "I LADRI ASSALTANO LE SEDI DI CB RONDINE E BANCO ALIMENTARE"
       ]
     },
     {

@@ -1,6 +1,43 @@
 {
  "articoli": [
   {
+   "id": "a0a8f450a193",
+   "titolo": "Europa Verde Aprilia: “Maxi-incendio all’ex Freddindustria. catastrofe annunciata”",
+   "sottotitolo": "“Le Commissarie chiariscano come si sono attivate da luglio ad oggi” Ieri ancora fiamme nell’area dell’ex Freddindustria in via Enna, ma questa volta diproporzioni mai viste…",
+   "link": "https://inliberauscita.it/attualita/210573/europa-verde-aprilia-maxi-incendio-allex-freddindustria-catastrofe-annunciata/",
+   "immagine": null,
+   "data": "2026-12-30T06:23:24.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "In Libera Uscita",
+   "fonteId": "inliberauscita",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"europa verde\" nel titolo (6 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "e69cedb26436",
+   "titolo": "APRILIA, FURTO AL RISTORANTE DI SUSHI: ASPORTATA LA CASSA",
+   "sottotitolo": "Amara sorpresa per i titolari del ristorante Sushi-Go di via Pontina ad Aprilia, inaugurato qualche giorno fa. Nella notte tra il 28 e il 29 dicembre, alcuni ignoti hanno forzato…",
+   "link": "https://latinatu.it/aprilia-furto-al-ristorante-di-sushi-asportata-la-cassa/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/IMG_20261229_140215-750x944-1-e1798567319910.webp",
+   "data": "2026-12-30T06:11:20.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#furto"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"furto\" nel titolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/IMG_20261229_140215-750x944-1-e1798567319910.webp"
+  },
+  {
    "id": "c235548e6996",
    "titolo": "Aprilia, passo decisivo per il Quinto Ricci: «Si completi l’iter»",
    "sottotitolo": "Fratelli d’Italia rivendica il ruolo della Regione nel finanziamento per riqualificare la struttura sportiva L'articolo Aprilia, passo decisivo per il Quinto Ricci: «Si completi…",
