@@ -1,6 +1,30 @@
 {
  "articoli": [
   {
+   "id": "eb089843aeee",
+   "titolo": "Aprilia, rivendita abusiva di fuochi d’artificio: sequestrati 4 quintali di esplosivi",
+   "sottotitolo": "Operazione della Guardia di Finanza di Latina e Roma in un esercizio commerciale privo delle necessarie autorizzazioni. Denunciato il titolare: nell’ultimo periodo sequestrata…",
+   "link": "https://www.h24notizie.com/2026/12/30/aprilia-rivendita-abusiva-di-fuochi-dartificio-sequestrati-4-quintali-di-esplosivi/",
+   "immagine": null,
+   "data": "2026-12-30T08:52:27.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "area nord",
+    "cronaca",
+    "prima pagina",
+    "finanza",
+    "flash",
+    "fuochi artificio",
+    "sequestro"
+   ],
+   "fonte": "h24 notizie",
+   "fonteId": "h24notizie",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"denunc\" nel sottotitolo, \"sequestr\" nel sottotitolo (10 punti)",
+   "immagineTentativi": 1
+  },
+  {
    "id": "ed2b86058915",
    "titolo": "Fuochi d’artificio senza licenza, blitz ad Aprilia: la Finanza sequestra 400 chili di materiale pirotecnico",
    "sottotitolo": "Scoperta una rivendita irregolare durante i controlli congiunti dei finanzieri di Latina e Roma. Il titolare è stato denunciato L'articolo Fuochi d’artificio senza licenza, blitz…",
@@ -21,7 +45,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"sequestr\" nel titolo, \"denunc\" nel sottotitolo, \"controlli\" nel sottotitolo, \"finanzieri\" nel sottotitolo (8 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/29122026_060524_65483-e1798620163937.jpg"
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/29122026_060524_65483-e1798620163937.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "e6d0e3b36f22",
@@ -39,7 +64,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"denunc\" nel titolo, \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"finanzieri\" nel sottotitolo (14 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261230_093615.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261230_093615.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "79899cc6fb86",
