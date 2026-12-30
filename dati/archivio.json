@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "79484e907b0d",
+   "titolo": "Aprilia, Pietro Fazio lascia l’UDC “Le idee prima delle appartenenze. Lettera aperta alla città di Aprilia”",
+   "sottotitolo": "“Cari amici, care concittadine e cari concittadini, il 31 dicembre 2026 concluderò il mio incarico di coordinatore cittadino dell’UDC di Aprilia. Ho inoltre deciso di non…",
+   "link": "https://inliberauscita.it/attualita/210577/aprilia-pietro-fazio-lascia-ludc-le-idee-prima-delle-appartenenze-lettera-aperta-alla-citta-di-aprilia/",
+   "immagine": null,
+   "data": "2026-12-30T06:43:55.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "In Libera Uscita",
+   "fonteId": "inliberauscita",
+   "categoria": "politica",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, Pietro Fazio lascia l’UDC\"",
+   "immagineProvata": true
+  },
+  {
    "id": "e85703867409",
    "titolo": "Aprilia, l’ex Freddindustria torna a bruciare: Europa Verde chiede conto degli interventi mai risolutivi",
    "sottotitolo": "APRILIA – L’incendio che ha interessato l’area dell’ex Freddindustria, in via Enna, riporta al centro dell’attenzione una delle questioni ambientali più delicate per la città di…",
@@ -26,7 +43,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"europa verde\" nel titolo (6 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.laspunta.it/wp-content/uploads/2026/11/fiorentini_samperi-1024x576.jpg"
+   "immaginePesata": "https://www.laspunta.it/wp-content/uploads/2026/11/fiorentini_samperi-1024x576.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "a0a8f450a193",
