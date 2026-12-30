@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "fd26c346a42b",
+   "titolo": "Ad Aprilia va il contributo più alto della Regione Lazio per il bando “Sicurezza in Comune 2026”",
+   "sottotitolo": "La Regione Lazio ha ufficialmente approvato e pubblicato le graduatorie dell’avviso pubblico “Sicurezza in Comune – annualità 2026”. L’avviso pubblico dello scorso luglio ha messo…",
+   "link": "https://ilcaffe.tv/articolo/269719/ad-aprilia-va-il-contributo-piu-alto-della-regione-lazio-per-il-bando-sicurezza-in-comune-2026",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Aprilia-telecamere-parco-lettura-targhe-2-750x536.webp",
+   "data": "2026-12-30T10:01:53.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "politica",
+    "economia"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"regione lazio\" nel titolo, \"regione lazio\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Aprilia-telecamere-parco-lettura-targhe-2-750x536.webp"
+  },
+  {
    "id": "1b3756caeebb",
    "titolo": "Aprilia, 400 chili di fuochi d’artificio sequestrati: denunciato un commerciante",
    "sottotitolo": "La Guardia di Finanza ha sequestrato ad Aprilia 400 chili di fuochi d'artificio venduti senza licenze. Il titolare è stato denunciato alla Procura di Latina. L'articolo Aprilia,…",
@@ -22,6 +43,23 @@
    "categoriaMotivo": "\"denunc\" nel titolo, \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"denunc\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"procura\" nel sottotitolo (10 punti)",
    "immagineProvata": true,
    "immaginePesata": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2026/12/aprilia-400-chili-di-fuochi-dartificio-sequestrati-denunciato-un-commerciante-1024x683.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "f58c86acc00e",
+   "titolo": "Scoperta rivendita abusiva di fuochi d’artificio: sequestrati 4 quintali di materiale pirotecnico",
+   "sottotitolo": "I controlli della guardia di finanza nel territorio di Aprilia. Denunciato il titolare dell’attività commerciale per detenzione e vendita illegale di materie esplodenti",
+   "link": "https://www.latinatoday.it/cronaca/rivendita-abusiva-fuochi-artificio-sequestro-quattro-quintali-aprilia.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/68519972175045/sequestro-fuochi-artificio-aprilia.jpg",
+   "data": "2026-12-30T09:04:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"denunc\" nel sottotitolo, \"controlli\" nel sottotitolo (13 punti)",
    "immagineVerificata": true
   },
   {
