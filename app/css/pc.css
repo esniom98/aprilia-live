@@ -196,6 +196,7 @@ button.pc-riga:hover, .pc-voce:hover, .pc-voce:focus-visible { background: color
 .pc-pdf img { flex: none; } .pc-pdf span { display: flex; flex-direction: column; line-height: 1.25; } .pc-pdf b { font-weight: 800; white-space: nowrap; } .pc-pdf small { color: #46536B; font-size: .88rem; font-weight: 600; white-space: nowrap; }
 .pc-pdf svg { flex: none; width: 20px; height: 20px; margin-left: 4px; color: #10854F; } .pc-farm-cal .pc-pdf { width: 100%; } .pc-farm-cal .pc-pdf svg { margin-left: auto; } [data-tema="chiaro"] .pc-farm-cal .pc-pdf { box-shadow: inset 0 0 0 2px var(--linea); }
 @media (max-width: 1300px) { .pc-farm-alto { gap: 8px; } .pc-farm-alto .pc-pdf { gap: 8px; padding-inline: 9px 11px; } .pc-farm-alto .pc-pdf svg { display: none; } .pc-farm-alto .pc-campo { margin-left: 0; } }
+@media (max-width: 1200px) { .pc-farm-alto { flex-wrap: wrap; } .pc-fascia .pc-farm-alto .pc-campo { flex: 0 1 370px; min-width: 260px; } }
 .pc-farm-servizio { padding: 5px 11px; border-radius: 999px; background: var(--vuoto); font-weight: 700; font-size: .9rem; }
 .pc-turno .pc-tasto { color: inherit; border-color: currentColor; }
 .pc-finestra :is(a.pc-tasto, a.pc-mappa) { text-decoration: none; }
