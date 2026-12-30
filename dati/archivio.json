@@ -1,6 +1,34 @@
 {
  "articoli": [
   {
+   "id": "e85703867409",
+   "titolo": "Aprilia, l’ex Freddindustria torna a bruciare: Europa Verde chiede conto degli interventi mai risolutivi",
+   "sottotitolo": "APRILIA – L’incendio che ha interessato l’area dell’ex Freddindustria, in via Enna, riporta al centro dell’attenzione una delle questioni ambientali più delicate per la città di…",
+   "link": "https://www.laspunta.it/latina/aprilia/ex-freddindustria-aprilia-bonifica-controlli-ambientali/",
+   "immagine": "https://www.laspunta.it/wp-content/uploads/2026/11/fiorentini_samperi-1024x576.jpg",
+   "data": "2026-12-30T06:30:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "ambiente aprilia",
+    "aprilia",
+    "arpa lazio",
+    "bonifica",
+    "europa verde",
+    "ex freddindustria",
+    "fabrizio fiorentini",
+    "incendio",
+    "salute pubblica",
+    "sara samperi"
+   ],
+   "fonte": "La Spunta",
+   "fonteId": "laspunta",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"europa verde\" nel titolo (6 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.laspunta.it/wp-content/uploads/2026/11/fiorentini_samperi-1024x576.jpg"
+  },
+  {
    "id": "a0a8f450a193",
    "titolo": "Europa Verde Aprilia: “Maxi-incendio all’ex Freddindustria. catastrofe annunciata”",
    "sottotitolo": "“Le Commissarie chiariscano come si sono attivate da luglio ad oggi” Ieri ancora fiamme nell’area dell’ex Freddindustria in via Enna, ma questa volta diproporzioni mai viste…",
@@ -35,7 +63,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"furto\" nel titolo (9 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/IMG_20261229_140215-750x944-1-e1798567319910.webp"
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/IMG_20261229_140215-750x944-1-e1798567319910.webp",
+   "immagineVerificata": true
   },
   {
    "id": "c235548e6996",
