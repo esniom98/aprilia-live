@@ -1,6 +1,89 @@
 {
  "articoli": [
   {
+   "id": "ce71b169d1a4",
+   "titolo": "Aprilia, materiale esplodente e fuochi pirotecnici in un negozio senza permessi: sequestrati 4 quintali",
+   "sottotitolo": "APRILIA – Un maxi sequestro di materiale esplodente e fuochi alla vigilia dell’ultimo dell’anno. L’hanno operato finanzieri della Guardia di finanza di Latina e Roma dopo aver…",
+   "link": "https://www.radioluna.it/news/2026/12/aprilia-materiale-esplodente-e-fuochi-pirotecnici-in-un-negozio-senza-permessi-sequestrati-4-quintali/",
+   "immagine": "https://www.radioluna.it/news/wp-content/uploads/2026/12/FUOCHI-PERICOLOSI-1000x600.jpg",
+   "data": "2026-12-30T07:41:25.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "oggi in prima pagina",
+    "primo piano",
+    "capodanno 2027",
+    "in primo piano"
+   ],
+   "fonte": "Luna Notizie",
+   "fonteId": "lunanotizie",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"sequestr\" nel sottotitolo, \"finanzieri\" nel sottotitolo (10 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2026/12/FUOCHI-PERICOLOSI-1000x600.jpg"
+  },
+  {
+   "id": "b692d441c6a2",
+   "titolo": "SCOPERTA AD APRILIA LA RIVENDITA DI BOTTI ABUSIVA: SEQUESTRATI 4 QUINTALI DI “FUOCHI D’ARTIFICIO”",
+   "sottotitolo": "I Finanzieri dei Comandi Provinciali della Guardia di finanza di Latina e di Roma – nell’ambito del controllo economico del territorio e del contrasto agli illeciti in materia di…",
+   "link": "https://latinatu.it/scoperta-ad-aprilia-la-rivendita-di-botti-abusiva-sequestrati-4-quintali-di-fuochi-dartificio/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/29122026_060439_65447-1024x506.jpg",
+   "data": "2026-12-30T07:36:54.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#sequestro"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"finanzieri\" nel sottotitolo (9 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/29122026_060439_65447-1024x506.jpg"
+  },
+  {
+   "id": "899129e5fd00",
+   "titolo": "Sequestrati ad Aprilia quattro quintali di fuochi d’artificio venduti abusivamente: denunciato il titolare",
+   "sottotitolo": "Quattro quintali di materiale pirotecnico sono stati sequestrati ad Aprilia dalla Guardia di finanza, nell’ambito di un’operazione contro la vendita L'articolo Sequestrati ad…",
+   "link": "https://laprovincialatina.it/2026/12/30/sequestrati-ad-aprilia-quattro-quintali-di-fuochi-dartificio-venduti-abusivamente-denunciato-il-titolare/",
+   "immagine": "https://laprovincialatina.it/wp-content/uploads/2026/12/29122026_060524_65483-1024x951.jpg",
+   "data": "2026-12-30T07:36:01.000Z",
+   "sezioniSito": [
+    "* primo piano",
+    "cronaca",
+    "aprilia",
+    "artificio",
+    "guardia finanza",
+    "roma",
+    "vendita"
+   ],
+   "fonte": "La Provincia di Latina",
+   "fonteId": "laprovincialatina",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), \"denunc\" nel titolo, \"sequestr\" nel titolo, \"guardia di finanza\" nel sottotitolo, \"sequestr\" nel sottotitolo (11 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://laprovincialatina.it/wp-content/uploads/2026/12/29122026_060524_65483-1024x951.jpg"
+  },
+  {
+   "id": "e90a5ff98548",
+   "titolo": "Aprilia, furto e vandalismi nel ristorante di sushi il giorno dell’apertura: “La passione non si ruba”",
+   "sottotitolo": "Colpo al Sushi-Go sulla Pontina nel giorno dell’inaugurazione. I proprietari hanno annunciato la chiusura temporanea del locale, ma sono già al lavoro per riparare i danni e…",
+   "link": "https://roma.repubblica.it/cronaca/2026/12/30/news/sushi_go_aprilia_furto_vandalizzato_giorno_apertura-425834790/?rss",
+   "immagine": "https://www.repstatic.it/content/localirep/img/rep-roma/2026/12/30/083512649-78381ac4-4d51-4de5-8d60-ab435aa7acdc.jpg",
+   "data": "2026-12-30T07:35:38.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Repubblica Roma",
+   "fonteId": "repubblicaroma",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"furto\" nel titolo, \"vandali\" nel titolo (14 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "09c036b1671a",
    "titolo": "La Commissione straordinaria aumenta i costi per costruire o ristrutturare casa ad Aprilia",
    "sottotitolo": "Ad Aprilia si prepara un aggiornamento dei costi legati agli interventi edilizi, con aumenti che interesseranno chi intende costruire, ristrutturare o modificare la destinazione…",
@@ -19,7 +102,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito (6 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2025/11/Aprilia-panorama-1140x815.webp"
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2025/11/Aprilia-panorama-1140x815.webp",
+   "immagineVerificata": true
   },
   {
    "id": "79484e907b0d",
