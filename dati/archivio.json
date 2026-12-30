@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "2175f5570561",
+   "titolo": "Pd, Sarubbo guarda al 2027: «Pronti a vincere col campo largo»",
+   "sottotitolo": "Il segretario provinciale fa il punto sui Comuni al voto, da Aprilia a Minturno. Bilancio 2026 tra Acqualatina e il caso Stefanelli",
+   "link": "https://www.studio93.it/pd-sarubbo-guarda-al-2027-pronti-a-vincere-col-campo-largo",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/IDMJsk7j4XESP95Z0QGFeE6yXjeKKECowA9UcSTH.jpg",
+   "data": "2026-12-30T15:20:15.000Z",
+   "sezioniSito": [
+    "latina",
+    "aprilia",
+    "minturno",
+    "in primo piano",
+    "politica"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"pd\" nel titolo, \"segretario\" nel sottotitolo, \"bilancio\" nel sottotitolo (14 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "90b72c3f5f09",
    "titolo": "Aprilia, Fratelli d’Italia attacca la gestione dei tributi: «Serve cambiare rotta»",
    "sottotitolo": "Dalla vicenda Esselunga agli accertamenti Tari basati sulle immagini di Google Street View, fino alla mancata estensione della rottamazione ai tributi comunali: Fratelli d’Italia…",
@@ -19,7 +40,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, \"fratelli d italia\" nel titolo, \"fratelli d italia\" nel sottotitolo, \"comunali\" nel sottotitolo (16 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2024/02/image-359-e1798643643420.jpeg"
+   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2024/02/image-359-e1798643643420.jpeg",
+   "immagineVerificata": true
   },
   {
    "id": "d610faa3634a",
