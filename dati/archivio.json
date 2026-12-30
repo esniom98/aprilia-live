@@ -1,6 +1,47 @@
 {
  "articoli": [
   {
+   "id": "f03150808e64",
+   "titolo": "SCAMBIALO, l’evento dedicato al riciclo di vestiti il 6 gennaio in piazza Roma",
+   "sottotitolo": "APRILIA – Il 6 gennaio 2027 dalle ore 10e30 in piazza Roma, l’associazione Terralia Aps, in collaborazione...",
+   "link": "https://www.aprilianews.it/eventi/scambialo-levento-dedicato-al-riciclo-di-vestiti-il-6-gennaio-in-piazza-roma/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/b8db1c9c-9884-4bbc-9dfe-48cdaf72ab9f.jpeg",
+   "data": "2026-12-30T11:13:41.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"evento\" nel titolo (14 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/b8db1c9c-9884-4bbc-9dfe-48cdaf72ab9f.jpeg"
+  },
+  {
+   "id": "b7b485ddbbbb",
+   "titolo": "Aprilia, 6 gennaio in Piazza Roma “Scambalo”, il baratto di vestiti e accessori usati",
+   "sottotitolo": "L’iniziativa è una idea dell’Associazione Terralia APS Il 6 gennaio 2027 dalle ore 13 proponiamo SCAMBIALO, un’attività ricreativa che prevede lo scambio reciproco di vestiti,…",
+   "link": "https://www.sferamagazine.it/economia/aprilia-6-gennaio-in-piazza-roma-scambalo-il-baratto-di-vestiti-e-accessori-usati/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-30-at-10.20.19-240x300.jpeg",
+   "data": "2026-12-30T11:13:28.000Z",
+   "sezioniSito": [
+    "economia",
+    "abiti",
+    "aprilia",
+    "scambialo",
+    "scambio",
+    "terralia"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "contesto",
+   "categoriaMotivo": "contesto: titolo simile con \"SCAMBIALO, l’evento dedicato al riciclo di vestiti il 6 genn\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-30-at-10.20.19-240x300.jpeg"
+  },
+  {
    "id": "288579ae6ec9",
    "titolo": "Aprilia, scoperta una rivendita abusiva di fuochi d’artificio: sequestrati 4 quintali, denunciato il titolare",
    "sottotitolo": "Maxi sequestro di materiale pirotecnico ad Aprilia, dove la Guardia di Finanza ha individuato un’attività commerciale che vendeva fuochi d’artificio senza le necessarie…",
