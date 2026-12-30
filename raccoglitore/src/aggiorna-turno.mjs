@@ -3,6 +3,7 @@
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { scaricaTurno, scaricaCalendario, unisciCalendario, serveAggiornare, dataItalia } from './turni.mjs';
+import { meseDaCercare, serveFoglio, scaricaFoglio, aggiungiFoglio } from './turni-foglio.mjs';
 
 const FILE = fileURLToPath(new URL('../../dati/turno.json', import.meta.url));
 
@@ -37,4 +38,23 @@ try {
   }
 } catch (e) {
   console.log(`Calendario dei turni non aggiornato: ${e.message}`);
+}
+
+// Foglio del mese pubblicato da Aprilia News (turni-foglio.mjs): si cerca ogni 3 ore, solo finché mancano giorni. Se va storto resta quello che c'è.
+try {
+  const calendario = JSON.parse(await readFile(CALENDARIO, 'utf8'));
+  const mese = meseDaCercare(calendario, dataItalia());
+  if (mese && serveFoglio(calendario)) {
+    const salva = async (c) => { await writeFile(`${CALENDARIO}.tmp`, JSON.stringify({ ...c, foglioCercato: new Date().toISOString() }) + '\n'); await rename(`${CALENDARIO}.tmp`, CALENDARIO); };
+    try {
+      const foglio = await scaricaFoglio(mese);
+      await salva(foglio ? aggiungiFoglio(calendario, foglio) : calendario);
+      console.log(foglio ? `Foglio dei turni di ${mese} aggiunto.` : `Foglio dei turni di ${mese} non ancora uscito.`);
+    } catch (e) {
+      await salva(calendario);
+      console.log(`::warning::Foglio dei turni di ${mese} non aggiunto: ${e.message}`);
+    }
+  }
+} catch (e) {
+  console.log(`Foglio dei turni non cercato: ${e.message}`);
 }
