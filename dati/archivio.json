@@ -1,6 +1,27 @@
 {
  "articoli": [
   {
+   "id": "90b72c3f5f09",
+   "titolo": "Aprilia, Fratelli d’Italia attacca la gestione dei tributi: «Serve cambiare rotta»",
+   "sottotitolo": "Dalla vicenda Esselunga agli accertamenti Tari basati sulle immagini di Google Street View, fino alla mancata estensione della rottamazione ai tributi comunali: Fratelli d’Italia…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/252230/aprilia-fratelli-ditalia-attacca-la-gestione-dei-tributi-contenziosi-spese-e-sfiducia-serve-cambiare-rotta/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2024/02/image-359-e1798643643420.jpeg",
+   "data": "2026-12-30T15:14:19.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "politica",
+    "primo piano",
+    "ultime notizie"
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"fratelli d italia\" nel titolo, \"fratelli d italia\" nel sottotitolo, \"comunali\" nel sottotitolo (16 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2024/02/image-359-e1798643643420.jpeg"
+  },
+  {
    "id": "d610faa3634a",
    "titolo": "Aprilia, FdI attacca le commissarie su Tari e rottamazione",
    "sottotitolo": "«Sconfitte in tribunale contro Esselunga e su un accertamento via Street View, ma Imu e Tari restano fuori dalla rottamazione»",
@@ -35,7 +56,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"fratelli d italia\" nel titolo, \"fratelli d italia\" nel sottotitolo (9 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2019/04/IMG_20190430_114153.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2019/04/IMG_20190430_114153.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "a7ea91413300",
