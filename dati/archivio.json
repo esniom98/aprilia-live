@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "a7ea91413300",
+   "titolo": "Meteo Aprilia, 31 dicembre 2026: molte nubi e piogge leggere durante la giornata",
+   "sottotitolo": "Ad Aprilia il 31 dicembre 2026 cielo spesso coperto e possibilità di pioggia: ecco l’andamento previsto, ora per ora.",
+   "link": "https://www.studio93.it/meteo-aprilia-31-dicembre-2026-molte-nubi-e-piogge-leggere-durante-la-giornata",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/PYC8PCBr1KaThbdnszfAaeQ2By9B33RdgPOPK1ws.jpg",
+   "data": "2026-12-30T14:00:09.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "f03150808e64",
    "titolo": "SCAMBIALO, l’evento dedicato al riciclo di vestiti il 6 gennaio in piazza Roma",
    "sottotitolo": "APRILIA – Il 6 gennaio 2027 dalle ore 10e30 in piazza Roma, l’associazione Terralia Aps, in collaborazione...",
