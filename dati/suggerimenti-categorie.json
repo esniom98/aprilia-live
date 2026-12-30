@@ -57,6 +57,28 @@
       ]
     },
     {
+      "sezione": "farmacie",
+      "categoria": "cronaca",
+      "notizie": 4,
+      "concordi": 4,
+      "esempi": [
+        "Aprilia, rapine in due farmacie nel 2024: arrestato un 41enne di Roma",
+        "Rapine in due farmacie di Aprilia, arrestato 41enne romano",
+        "Aprilia, due rapine alle farmacie: nuovo arresto per un 41enne già in carcere"
+      ]
+    },
+    {
+      "sezione": "rapine",
+      "categoria": "cronaca",
+      "notizie": 4,
+      "concordi": 4,
+      "esempi": [
+        "Aprilia, rapine in due farmacie nel 2024: arrestato un 41enne di Roma",
+        "Due rapine in farmacia col fucile ad Aprilia: arrestato un 41enne, identificato il complice",
+        "Rapine in due farmacie di Aprilia, arrestato 41enne romano"
+      ]
+    },
+    {
       "sezione": "#furto",
       "categoria": "cronaca",
       "notizie": 4,
@@ -109,28 +131,6 @@
         "Aprilia, differenziata: stop il 1° e il 6 gennaio",
         "Aprilia, rifiuti: mastelli pieni da giorni in diverse zone della città.",
         "Aprilia, differenziata: attenzione alle variazioni dei ritiri. Stop il 25 dicembre, il 1 e il 6 gennaio"
-      ]
-    },
-    {
-      "sezione": "rapine",
-      "categoria": "cronaca",
-      "notizie": 3,
-      "concordi": 3,
-      "esempi": [
-        "Due rapine in farmacia col fucile ad Aprilia: arrestato un 41enne, identificato il complice",
-        "Rapine in due farmacie di Aprilia, arrestato 41enne romano",
-        "Aprilia, arrestato pregiudicato per commissione di due rapine in farmacie"
-      ]
-    },
-    {
-      "sezione": "farmacie",
-      "categoria": "cronaca",
-      "notizie": 3,
-      "concordi": 3,
-      "esempi": [
-        "Rapine in due farmacie di Aprilia, arrestato 41enne romano",
-        "Aprilia, due rapine alle farmacie: nuovo arresto per un 41enne già in carcere",
-        "Aprilia, arrestato pregiudicato per commissione di due rapine in farmacie"
       ]
     },
     {

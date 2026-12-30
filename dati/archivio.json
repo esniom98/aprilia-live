@@ -1,6 +1,28 @@
 {
  "articoli": [
   {
+   "id": "daca18378a5b",
+   "titolo": "Aprilia, rapine in due farmacie nel 2024: arrestato un 41enne di Roma",
+   "sottotitolo": "Il 22 dicembre i carabinieri di Aprilia hanno eseguito un'ordinanza di custodia in carcere per due rapine in farmacia con fucile a canne mozze. L'articolo Aprilia, rapine in due…",
+   "link": "https://www.gazzettinodelgolfo.it/aprilia-rapine-in-due-farmacie-nel-2024-arrestato-un-41enne-di-roma/",
+   "immagine": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2026/12/aprilia-rapine-in-due-farmacie-nel-2024-arrestato-un-41enne-di-roma-1024x683.jpg",
+   "data": "2026-12-30T16:23:00.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "aprilia",
+    "carabinieri",
+    "farmacie",
+    "rapine"
+   ],
+   "fonte": "Gazzettino del Golfo",
+   "fonteId": "gazzettinodelgolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"arrest\" nel titolo, \"carabinieri\" nel sottotitolo, \"in carcere\" nel sottotitolo (18 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.gazzettinodelgolfo.it/wp-content/uploads/2026/12/aprilia-rapine-in-due-farmacie-nel-2024-arrestato-un-41enne-di-roma-1024x683.jpg"
+  },
+  {
    "id": "32c3f0cb1d0f",
    "titolo": "FDI APRILIA: “PERDERE SÌ, ROTTAMARE NO”",
    "sottotitolo": "Fratelli d’Italia Aprilia: “Perdere sì, rottamare no: la strana gestione dei tributi delle commissarie” Fratelli d’Italia Aprilia denuncia una gestione dei tributi che continua a…",
