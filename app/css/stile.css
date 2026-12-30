@@ -1034,3 +1034,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .cond-corpo p { margin: 0; font-size: calc(15px * var(--scala-testo)); color: var(--secondario); }
 .cond-qr { align-self: center; width: min(200px, 56vw); border-radius: 14px; }
 .cond-via { font-size: calc(17px * var(--scala-testo)); margin-bottom: 4px; }
+
+/* ===== Turni delle farmacie in PDF (telefono) ===== */
+.pdf-turni { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 16px; background: var(--scheda); }
+.pdf-testa { display: flex; align-items: center; gap: 10px; } .pdf-testa img { flex: none; } .pdf-testa span { display: flex; flex-direction: column; line-height: 1.25; }
+.pdf-testa strong { font-size: calc(15px * var(--scala-testo)); } .pdf-testa small { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); }
+.pdf-tasti { display: flex; flex-wrap: wrap; gap: 8px; }
+.pdf-tasto { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: max(52px, var(--tocco)); padding: 6px 8px; border: 0; border-radius: 12px; background: #10854F; color: #fff; font: inherit; line-height: 1.25; white-space: nowrap; }
+.pdf-tasto small { font-size: calc(12px * var(--scala-testo)); font-weight: 600; } .pdf-tasto strong { font-size: calc(14px * var(--scala-testo)); }
+.pdf-tasto[aria-busy] { opacity: .6; }

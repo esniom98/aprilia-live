@@ -9,6 +9,9 @@ import { titoloCompleto, PAGINE } from '../app/js/indirizzi.js';
 import { tutteLePagine, sicuro } from './pagine.mjs';
 import { paginaComputer } from './computer.mjs';
 import { anteprima } from './anteprime.mjs';
+import { pdfTurni, nomeFile, fogliPronti } from '../app/js/pdf-turni.js';
+import { leggiCarattere } from '../app/js/pdf.js';
+import { oggiAprilia, spostaGiorni, calendarioValido } from '../app/js/farmacie.js';
 
 export const DOMINIO = 'https://aprilialive.it';
 const RADICE = fileURLToPath(new URL('..', import.meta.url));
@@ -98,6 +101,16 @@ export async function statoPubblicato(scarica = fetch) {
   return null;
 }
 
+/** I PDF dei turni già pronti, in /pdf: servono all'app Android, che scarica solo file con un indirizzo. Anche per i due giorni dopo, se la pubblicazione salta. */
+async function scriviPdf(uscita, dati, quando) {
+  const calendario = dati['calendario-turni'];
+  if (!calendarioValido(calendario)) return;
+  const caratteri = Object.fromEntries(await Promise.all(['medio', 'forte'].map(async (peso) => [peso, leggiCarattere(await readFile(join(RADICE, 'app', 'font', `manrope-${peso}.ttf`)))])));
+  await mkdir(join(uscita, 'pdf'), { recursive: true });
+  const fogli = new Map([0, 1, 2].flatMap((n) => fogliPronti(calendario, spostaGiorni(oggiAprilia(quando), n))).map((x) => [nomeFile(x.tipo, x.giorno), x]));
+  for (const [nome, { tipo, giorno }] of fogli) await writeFile(join(uscita, 'pdf', nome), await pdfTurni(tipo, giorno, { calendario, turno: dati.turno, elenco: dati.farmacie.farmacie, caratteri }));
+}
+
 export async function genera(uscita, quando = new Date(), prima = null) {
   await rm(uscita, { recursive: true, force: true });
   await mkdir(join(uscita, 'dati'), { recursive: true });
@@ -108,6 +121,7 @@ export async function genera(uscita, quando = new Date(), prima = null) {
     dati[nome] = JSON.parse(testo);
     await writeFile(join(uscita, 'dati', `${nome}.json`), testo);
   }
+  await scriviPdf(uscita, dati, quando).catch((e) => console.log(`::warning::PDF dei turni non scritti: ${e.message}`));
   const modello = await readFile(join(RADICE, 'app', 'index.html'), 'utf8');
   const scritte = JSON.parse(await readFile(join(RADICE, 'dati', 'config', 'pagine-google.json'), 'utf8')).pagine;
   const pagine = tutteLePagine(dati, quando, scritte);

@@ -1,7 +1,8 @@
-// I PDF delle farmacie di turno: il mese e la settimana, un foglio A4 da stampare, appendere o mandare. Li scarica la pagina Farmacie per computer (pc-farmacie.js).
+// I PDF delle farmacie di turno: il mese e la settimana, un foglio A4 da stampare, appendere o mandare. Li danno la pagina Farmacie per computer (pc-farmacie.js) e quella del telefono (viste-farmacie.js).
 import { foglio, leggiCarattere, A4 } from './pdf.js';
 import { turniDelGiorno, spostaGiorni, daIso, nomeGiorno, settimanaDi, eFestivo, nomeFesta, numeroLeggibile, linkChiama, linkMappa, MESI } from './farmacie.js';
 import { INDIRIZZO_APP } from './config.js';
+import { nellApp, eIos } from './installa.js';
 
 const C = { verde: '#0F7A49', scuro: '#0A5E3D', chiaro: '#EAF5EF', lime: '#C6F432', testo: '#10231A', grigio: '#4B5E54', linea: '#D5E3DB', arancio: '#B84A00', pesca: '#FFF0E2', bianco: '#FFFFFF' };
 const MARGINE = 34, LARGO = A4.largo - MARGINE * 2, DESTRA = A4.largo - MARGINE;
@@ -59,6 +60,15 @@ export function settimanaBreve(iso) {
   return `${a.d}${a.m === b.m ? '' : ` ${mese(a)}`} – ${b.d} ${mese(b)}`;
 }
 export const nomeFile = (tipo, iso) => (tipo === 'mese' ? `farmacie-di-turno-aprilia-${nomeMese(iso).replace(' ', '-')}.pdf` : `farmacie-di-turno-aprilia-settimana-dal-${daIso(iso).d}-${nomeMese(iso).replace(' ', '-')}.pdf`);
+
+/** I fogli da proporre: settimana, mese e mese prossimo. Il mese prossimo c'è solo quando ha il turno di tutti i giorni: mai un foglio con dei buchi. */
+export function fogliPronti(calendario, oggi) {
+  const mesi = [oggi, giorniDelMese(oggi).at(-1)].map((iso, i) => (i ? spostaGiorni(iso, 1) : iso));
+  const pieno = giorniDelMese(mesi[1]).every((iso) => calendario?.giorni?.[iso]?.length);
+  return [{ tipo: 'settimana', giorno: oggi, id: 'settimana', scritta: 'Turni della settimana', quando: settimanaBreve(oggi) },
+    { tipo: 'mese', giorno: oggi, id: 'mese', scritta: 'Turni del mese', quando: maiuscola(nomeMese(oggi)) },
+    ...(pieno ? [{ tipo: 'mese', giorno: mesi[1], id: 'mese-dopo', scritta: 'Mese prossimo', quando: maiuscola(nomeMese(mesi[1])) }] : [])];
+}
 
 // ---------- pezzi uguali nei due fogli ----------
 
@@ -179,10 +189,37 @@ const caratteri = () => (pronti ??= Promise.all(['medio', 'forte'].map(async (pe
   return [peso, leggiCarattere(await r.arrayBuffer())];
 })).then(Object.fromEntries).catch((e) => { pronti = null; throw e; }));
 
-/** Prepara il PDF e lo salva tra i download. */
-export async function salvaPdf(tipo, giorno, dati) {
-  const file = await pdfTurni(tipo, giorno, { ...dati, caratteri: await caratteri() });
-  const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([file], { type: 'application/pdf' })), download: nomeFile(tipo, giorno) });
+/** iPhone apre il menù di condivisione solo subito dopo il tocco: i caratteri si prendono prima. */
+export const preparaPdf = () => { if (eIos()) caratteri().catch(() => {}); };
+
+/**
+ * Prepara il PDF e lo dà nel modo giusto per ogni dispositivo. Restituisce 'scaricato', 'condiviso', 'annullato' o 'notifica' (lo scarica l'app Android).
+ * - App Android: non può salvare un file fatto dalla pagina, quindi scarica quello già pronto sul sito (sito/genera.mjs, cartella pdf).
+ * - iPhone e iPad: il menù di condivisione, con Stampa, Salva su File e WhatsApp.
+ * - Tutti gli altri: tra i download.
+ */
+export async function daiPdf(tipo, giorno, dati) {
+  const nome = nomeFile(tipo, giorno);
+  if (nellApp()) {
+    const pronto = `${INDIRIZZO_APP}pdf/${nome}`;
+    if (!(await fetch(pronto, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(8000) })).ok) throw new Error('PDF non ancora pronto');
+    location.href = pronto;
+    return 'notifica';
+  }
+  const file = new File([await pdfTurni(tipo, giorno, { ...dati, caratteri: await caratteri() })], nome, { type: 'application/pdf' });
+  if (eIos() && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return 'condiviso'; } catch (e) { if (e?.name === 'AbortError') return 'annullato'; } // altri errori: si scarica
+  }
+  const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(file), download: nome });
   document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  return 'scaricato';
 }
+
+/** Cosa dire dopo: [parola breve nel pulsante, avviso]. */
+export const ESITI_PDF = {
+  scaricato: ['Scaricato', 'PDF scaricato: lo trovi tra i download'],
+  condiviso: ['Fatto', null], annullato: [null, null],
+  notifica: ['In arrivo', 'Scarico il PDF. Quando ha finito, tocca la notifica.'],
+  errore: ['Riprova', 'Non riesco a preparare il PDF. Controlla la connessione e riprova.']
+};
