@@ -43,7 +43,7 @@ const suComputer = () => mostra('installa-computer', mio === 'computer' && puoIn
 suComputer();
 document.addEventListener('al-installabile', suComputer);
 $('installa-computer').onclick = async () => { await installa(); suComputer(); };
-$('copia').onclick = async (e) => { try { await navigator.clipboard.writeText('https://aprilialive.it/scarica/'); e.target.textContent = 'Copiato: ora apri Safari'; } catch { e.target.textContent = 'Tieni premuto l\'indirizzo qui sotto'; } };
+$('copia').onclick = async (e) => { try { await navigator.clipboard.writeText('https://aprilialive.it/app'); e.target.textContent = 'Copiato: ora apri Safari'; } catch { e.target.textContent = 'Tieni premuto l\'indirizzo qui sotto'; } };
 
 // --- Quello che si aggiorna da solo. Un dato che non arriva resta nascosto: la pagina serve comunque a installare. ---
 for (const li of document.querySelectorAll('.servizi li')) li.prepend(icona(SIMBOLI_SEZIONI[li.dataset.segno]));

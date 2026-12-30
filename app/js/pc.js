@@ -22,7 +22,7 @@ const MENU = [['home', 'Notizie'], ['necrologi', 'Necrologi'], ['farmacie', 'Far
 const marchio = () => vai('menu', { class: 'pc-logo', 'aria-label': 'Aprilia Live, pagina iniziale' }, 'Aprilia', h('span', {}, 'LIVE'));
 const accese = (ctx) => MENU.concat(elezioniVisibili(ctx.elezioni) ? [['elezioni', 'Elezioni']] : []);
 
-/** Come mettere Aprilia Live sul telefono: il codice apre scarica/, che mostra i passi giusti per quel telefono. */
+/** Come mettere Aprilia Live sul telefono: il codice apre app/, che mostra i passi giusti per quel telefono. */
 function sulTelefono() {
   finestra('Aprilia Live sul telefono', h('div', { class: 'pc-telefono' }, h('img', { src: 'icone/qr.svg', width: 190, height: 190, alt: `Codice da inquadrare: apre ${INDIRIZZO_APP}${PAGINA_SCARICA}` }),
     h('div', {}, h('p', {}, 'Inquadra il codice con la fotocamera del telefono: trovi il tasto per installarla su Android e i passi per iPhone.'), h('p', {}, 'Oppure scrivi questo indirizzo nel browser del telefono:'),

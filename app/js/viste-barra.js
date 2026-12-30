@@ -1,5 +1,5 @@
 // Barra in basso, foglio "Altro" e tasti in alto (Cerca e Salvate nelle Notizie, Impostazioni nel menù). La logica è in barra.js.
-import { h, icona } from './dom.js';
+import { h, icona, ICONE } from './dom.js';
 import { SEZIONI_BARRA, tastiBarra, scelteValide } from './barra.js';
 import { BIDONE } from './viste-rifiuti.js';
 import { CANDELA, TITOLO_RECENTI } from './viste-necrologi.js';
@@ -7,6 +7,7 @@ import { CORNETTA } from './viste-numeri.js';
 import { AUTOBUS } from './viste-bus.js';
 import { URNA } from './viste-elezioni.js';
 import { POMPA } from './viste-carburanti.js';
+import { apriCondividiApp } from './viste-condividi.js';
 import { elezioniVisibili } from './elezioni.js';
 
 export const PERCORSI = {
@@ -73,7 +74,8 @@ function apriAltro(ctx) {
       h('a', { class: 'altro-112', href: 'tel:112' }, h('strong', {}, '112'), h('span', {}, 'Emergenza: apre il telefono, la chiamata parte solo se la fai tu')),
       h('h3', {}, 'Tutte le sezioni'),
       h('div', { class: 'altro-griglia' }, ...sezioniDi(ctx).map(tessera)),
-      h('div', { class: 'altro-righe' }, riga('cerca', 'Cerca nelle notizie', 'cerca'), riga('salvate', 'Notizie salvate', 'salvate'), riga('impostazioni', 'Impostazioni', 'impostazioni', 'testo, colori, barra'))));
+      h('div', { class: 'altro-righe' }, riga('cerca', 'Cerca nelle notizie', 'cerca'), riga('salvate', 'Notizie salvate', 'salvate'), riga('impostazioni', 'Impostazioni', 'impostazioni', 'testo, colori, barra'),
+        h('button', { type: 'button', class: 'altro-riga', onclick: () => { chiudiAltro(); apriCondividiApp(ctx); } }, icona(ICONE.condividi), 'Condividi l\'app'))));
   app.append(foglio);
   disegnaBarra(ctx);
 }
