@@ -1,6 +1,29 @@
 {
  "articoli": [
   {
+   "id": "f453fc42a503",
+   "titolo": "Aprilia, rifiuti a La Cogna: area sequestrata e una denuncia",
+   "sottotitolo": "Sequestrata a La Cogna, ad Aprilia, un’area di circa 500 metri quadrati con rifiuti speciali pericolosi e non. Denunciato il presunto responsabile. [Leggi Tutto] L'articolo…",
+   "link": "https://www.telegolfo.com/aprilia-la-cogna-rifiuti-sequestro-denuncia/",
+   "immagine": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-rifiuti-a-la-cogna-area-sequestrata-e-una-denuncia-001-1200x675.webp",
+   "data": "2026-12-31T15:57:49.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "carabinieri forestali",
+    "gestione illecita di rifiuti",
+    "la cogna",
+    "rifiuti speciali",
+    "sequestro"
+   ],
+   "fonte": "Telegolfo",
+   "fonteId": "telegolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "parte della sezione \"carabinieri forestali\", \"denunc\" nel titolo, \"sequestr\" nel titolo, \"denunc\" nel sottotitolo, \"sequestr\" nel sottotitolo (10 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-rifiuti-a-la-cogna-area-sequestrata-e-una-denuncia-001-1200x675.webp"
+  },
+  {
    "id": "793fc8fe00bc",
    "titolo": "Aprilia, scoperta una discarica abusiva a La Cogna: sequestrata un’area di 500 metri quadrati",
    "sottotitolo": "Una discarica abusiva realizzata su un terreno privato di circa mille metri quadrati. È quanto scoperto dai Carabinieri Forestali di Cisterna di Latina durante un controllo…",
