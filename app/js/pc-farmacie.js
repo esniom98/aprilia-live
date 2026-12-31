@@ -1,11 +1,12 @@
 // Versione per computer: Farmacie, tutto in una pagina. A sinistra il turno e il mese in piccolo, al centro l'elenco con i filtri,
-// a destra la mappa: tutto in una schermata, scorre solo l'elenco. Dal mese in piccolo si apre il calendario grande; i turni del mese e della settimana si scaricano in PDF (pdf-turni.js); dal nome di una farmacia la sua scheda.
+// a destra la mappa: tutto in una schermata, scorre solo l'elenco. Dal mese in piccolo si apre il calendario grande; i turni del mese si scaricano in PDF (pdf-turni.js); dal nome di una farmacia la sua scheda.
 // I dati e i calcoli sono gli stessi del telefono (farmacie.js).
 import { h } from './dom.js';
 import { turniAdesso, quandoTurno, orarioTurno, filtraFarmacie, raggruppa, testoOrari, testoChiusura, statoFarmacia, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, validita, conOrariDiOggi,
   turniDelGiorno, prossimoTurno, ultimoGiorno, giornoFarmacia, calendarioValido, oggiAprilia, spostaGiorni, settimanaDi, daIso, nomeGiorno, dataParole, MESI, SERVIZI, serviziDi, conServizio,
   distanzaKm, testoDistanza, messaggioTurno, messaggioSettimana, pulisciNome } from './farmacie.js';
-import { daiPdf, ESITI_PDF, fogliPronti, preparaPdf, settimanaBreve, nomeMese } from './pdf-turni.js';
+import { daiPdf, mesiPronti, preparaPdf, nomeMese } from './pdf-turni.js';
+import { daPulsante } from './consegna.js';
 import { dataEstesa, oggiIso } from './rifiuti.js';
 import { gruppiDi, linkChiama as chiama } from './numeri.js';
 import { mappaViva, allarga } from './mappa.js';
@@ -40,18 +41,12 @@ function scheda(ctx, f, dati) {
 
 // ---------- calendario del mese grande ----------
 
-/** Un pulsante per scaricare un PDF: il foglio con scritto PDF, cosa c'è dentro e di quando. */
-function tastoPdf(ctx, dati, { tipo, giorno, id, scritta, quando }) {
+/** Un pulsante per scaricare il PDF di un mese: il foglio con scritto PDF, cosa c'è dentro e di quando. Dice da solo com'è andata. */
+function tastoPdf(ctx, dati, { giorno, id, scritta, quando }) {
   const sotto = h('small', {}, quando);
-  const tasto = h('button', { type: 'button', class: 'pc-pdf', title: `Scarica il PDF: ${quando}`, 'aria-label': `${scritta}, ${quando}: scarica il PDF`, 'data-fuoco': `pdf-${id}`, onclick: async () => {
-    if (tasto.getAttribute('aria-busy')) return;
-    tasto.setAttribute('aria-busy', 'true');
-    // l'esito si scrive anche nel pulsante: con il calendario grande aperto l'avviso in basso resta dietro
-    const [breve, lungo] = ESITI_PDF[await daiPdf(tipo, giorno, { calendario: ctx.calendario, turno: ctx.turno, elenco: dati.farmacie }).catch(() => 'errore')];
-    if (breve) { sotto.textContent = breve; setTimeout(() => { sotto.textContent = quando; }, 3500); }
-    if (lungo) ctx.avviso(lungo);
-    tasto.removeAttribute('aria-busy');
-  } }, h('img', { src: 'icone/pdf.svg', alt: '', width: 30, height: 36 }), h('span', {}, h('b', {}, scritta), sotto), segno('scarica'));
+  const tasto = h('button', { type: 'button', class: 'pc-pdf', title: `Scarica il PDF: ${quando}`, 'aria-label': `${scritta}, ${quando}: scarica il PDF`, 'data-fuoco': `pdf-${id}`,
+    onclick: () => daPulsante(tasto, sotto, () => daiPdf(giorno, { calendario: ctx.calendario, turno: ctx.turno, elenco: dati.farmacie })) },
+  h('img', { src: 'icone/pdf.svg', alt: '', width: 30, height: 36 }), h('span', {}, h('b', {}, scritta), sotto), segno('scarica'));
   return tasto;
 }
 
@@ -71,7 +66,7 @@ function calendarioGrande(ctx, dati, giorno) {
       h('div', { class: 'pc-colonna' },
         ...scelte.map((f) => h('section', { class: 'pc-turno' }, h('small', {}, maiuscola(dataParole(giorno))), h('strong', {}, pulisciNome(f.nome)), h('span', {}, f.indirizzo), h('b', {}, 'Di turno: telefona prima di andare'), h('div', { class: 'pc-tasti' }, ...tasti(ctx, f), whatsapp(messaggioTurno([f], giorno, INDIRIZZO_APP))))),
         !scelte.length && h('p', { class: 'pc-sotto' }, 'Per questo giorno non abbiamo ancora il turno.'),
-        tastoPdf(ctx, dati, { tipo: 'settimana', giorno, id: 'settimana', scritta: 'Turni della settimana', quando: settimanaBreve(giorno) }), tastoPdf(ctx, dati, { tipo: 'mese', giorno, id: 'mese', scritta: 'Turni del mese', quando: maiuscola(nomeMese(giorno)) }),
+        tastoPdf(ctx, dati, { giorno, id: 'mese', scritta: 'Turni del mese', quando: maiuscola(nomeMese(giorno)) }),
         ultimo >= oggi && whatsapp(messaggioSettimana(ctx.calendario, ctx.turno, oggi, dati.farmacie, INDIRIZZO_APP), 'Manda la settimana su WhatsApp'),
         ultimo < spostaGiorni(oggi, 7) && nota(`Dopo il ${daIso(ultimo).d} ${MESI[daIso(ultimo).m - 1]} non abbiamo ancora i turni: aspettiamo il calendario nuovo.`)));
     dentro.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
@@ -164,7 +159,7 @@ export function farmacie(ctx) {
   const scegli = (quali) => () => { S.quali = quali; S.cerca = ''; S.scelta = null; ctx.ridisegna(); };
   const filtro = (testo, quali) => pillola(testo, S.quali === quali && !S.cerca.trim(), scegli(quali), `filtro-${quali}`);
   return { ...base,
-    destra: h('div', { class: 'pc-farm-alto' }, ...(calendarioValido(ctx.calendario) ? fogliPronti(ctx.calendario, oggiAprilia(quando)).map((x) => tastoPdf(ctx, dati, x)) : []),
+    destra: h('div', { class: 'pc-farm-alto' }, ...(calendarioValido(ctx.calendario) ? mesiPronti(ctx.calendario, oggiAprilia(quando)).map((x) => tastoPdf(ctx, dati, x)) : []),
       campo({ id: 'pc-cerca-farmacie', invito: 'Cerca farmacia o via', valore: S.cerca, cambia: (x) => { S.cerca = x; mostra(); viva.mostra(); } })),
     corpo: [h('div', { class: 'pc-farm' },
       h('aside', { class: 'pc-colonna' },

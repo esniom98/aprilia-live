@@ -1035,11 +1035,26 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .cond-qr { align-self: center; width: min(200px, 56vw); border-radius: 14px; }
 .cond-via { font-size: calc(17px * var(--scala-testo)); margin-bottom: 4px; }
 
-/* ===== Turni delle farmacie in PDF (telefono) ===== */
+/* ===== Turni delle farmacie del mese (telefono): il riquadro e l'anteprima ===== */
 .pdf-turni { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 16px; background: var(--scheda); }
 .pdf-testa { display: flex; align-items: center; gap: 10px; } .pdf-testa img { flex: none; } .pdf-testa span { display: flex; flex-direction: column; line-height: 1.25; }
 .pdf-testa strong { font-size: calc(15px * var(--scala-testo)); } .pdf-testa small { color: var(--secondario); font-size: calc(13px * var(--scala-testo)); }
 .pdf-tasti { display: flex; flex-wrap: wrap; gap: 8px; }
-.pdf-tasto { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: max(52px, var(--tocco)); padding: 6px 8px; border: 0; border-radius: 12px; background: #10854F; color: #fff; font: inherit; line-height: 1.25; white-space: nowrap; }
-.pdf-tasto small { font-size: calc(12px * var(--scala-testo)); font-weight: 600; } .pdf-tasto strong { font-size: calc(14px * var(--scala-testo)); }
-.pdf-tasto[aria-busy] { opacity: .6; }
+.pdf-tasto { flex: 1 1 auto; min-height: max(46px, var(--tocco)); padding: 6px 10px; border: 0; border-radius: 12px; background: #10854F; color: #fff; font: inherit; font-size: calc(15px * var(--scala-testo)); font-weight: 800; white-space: nowrap; }
+/* l'anteprima ha i colori del foglio stampato, uguali con ogni tema */
+.farm-velo .altro-foglio:has(.ant) { height: 100%; padding: 0; overflow: hidden; border-radius: 0; background: #fff; } .altro-foglio:has(.ant) .foglio-maniglia { position: absolute; opacity: 0; pointer-events: none; }
+.ant { display: flex; flex-direction: column; height: 100%; color: #10231A; }
+.ant header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 10px 12px 16px; background: #0F7A49; border-bottom: 4px solid #C6F432; }
+.ant header small { color: #C6F432; font-weight: 800; font-size: calc(13px * var(--scala-testo)); } .ant h2 { margin: 0; color: #fff; font-size: calc(26px * var(--scala-testo)); line-height: 1.15; }
+.ant-chiudi { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 20px; }
+.ant-giorni { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 12px 4px; } .ant-giorni p { margin: 4px 8px 12px; text-align: center; font-size: calc(13px * var(--scala-testo)); font-weight: 700; }
+.ant ul { list-style: none; margin: 0 0 12px; padding: 0; border: 1px solid #D5E3DB; border-radius: 14px; overflow: hidden; }
+.ant li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding-right: 8px; background: #fff; } .ant li + li { border-top: 1px solid #D5E3DB; }
+.ant-data { flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(50px * var(--scala-testo)); background: #0F7A49; color: #fff; line-height: 1.15; }
+.ant-data small { font-size: calc(12px * var(--scala-testo)); text-transform: capitalize; } .ant-data strong { font-size: calc(19px * var(--scala-testo)); }
+.ant-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 6px 0; line-height: 1.3; } .ant-testo strong { font-size: calc(16px * var(--scala-testo)); } .ant-testo small { color: #4B5E54; font-size: calc(13px * var(--scala-testo)); }
+.ant-testo em { font-style: normal; font-weight: 800; font-size: calc(12px * var(--scala-testo)); color: #0A5E3D; } .ant .festa .ant-testo em { color: #A84300; }
+.ant li.festa { background: #FFF0E2; } .ant .festa .ant-data { background: #B84A00; } .ant li.oggi { box-shadow: inset 0 0 0 3px #C6F432; } .ant li.oggi .ant-data { background: #C6F432; color: #10231A; } .ant li.passato .ant-testo { opacity: .75; }
+.ant-chiama { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #EAF5EF; color: #0F7A49; } .ant-chiama svg { width: 22px; height: 22px; }
+.ant footer { flex: none; padding: 10px 12px; background: #fff; border-top: 1px solid #D5E3DB; }
+.ant-scarica { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: #0F7A49; color: #fff; font: inherit; font-size: calc(16px * var(--scala-testo)); font-weight: 800; }

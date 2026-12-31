@@ -189,6 +189,6 @@ public class Avvio extends Activity {
                 .setMimeType(app ? "application/vnd.android.package-archive" : tipo)
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                 .setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, nome));
-        Toast.makeText(this, app ? R.string.scarico : R.string.scarico_file, Toast.LENGTH_LONG).show();
+        if (app) Toast.makeText(this, R.string.scarico, Toast.LENGTH_LONG).show(); // per un PDF bastano il pulsante e la notifica
     }
 }

@@ -1,7 +1,9 @@
 // Pezzi della pagina Farmacie usati da elenco, calendario e mappa: simboli, tasti, fogli che salgono dal basso
 // (scheda di una farmacia e scelta del servizio) e condivisione.
 import { h } from './dom.js';
-import { statoFarmacia, linkChiama, linkMappa, numeroLeggibile, prossimoTurno, giornoFarmacia, oggiAprilia, spostaGiorni, daIso, nomeGiorno, SERVIZI, serviziDi, conServizio, messaggioTurno, dataParole } from './farmacie.js';
+import { statoFarmacia, linkChiama, linkMappa, numeroLeggibile, prossimoTurno, giornoFarmacia, oggiAprilia, spostaGiorni, daIso, nomeGiorno, SERVIZI, serviziDi, conServizio, messaggioTurno, dataParole, turniDelGiorno, eFestivo, nomeFesta } from './farmacie.js';
+import { daiPdf, nomeMese, settimaneDelMese } from './pdf-turni.js';
+import { apriFoglio, apriAnteprima, chiudiFoglio } from './anteprima.js';
 import { condividiTesto } from './condividi.js';
 import { INDIRIZZO_APP } from './config.js';
 
@@ -41,31 +43,9 @@ export function tondi(f) {
     mappa && h('a', { class: 'tondo mappa', href: mappa, target: '_blank', rel: 'noopener', 'aria-label': `Indicazioni stradali per ${f.nome}` }, posizione()));
 }
 
-// ---------- foglio che sale dal basso ----------
-
-let foglio = null;
-/** Chiude il foglio aperto; dice se c'era (serve al tasto Indietro). */
-export function chiudiFoglioFarmacie() {
-  if (!foglio) return false;
-  foglio.velo.remove(); foglio.prima?.focus?.({ preventScroll: true }); foglio = null;
-  return true;
-}
-function apriFoglio(nome, ...contenuto) {
-  const prima = foglio?.prima ?? document.activeElement;
-  chiudiFoglioFarmacie();
-  const app = document.getElementById('app');
-  app.style.setProperty('--hbarra', `${document.querySelector('.barra').offsetHeight}px`);
-  const chiudi = h('button', { type: 'button', class: 'foglio-maniglia', 'aria-label': 'Chiudi', onclick: chiudiFoglioFarmacie }, h('span', { class: 'altro-maniglia', 'aria-hidden': 'true' }));
-  const velo = h('div', { class: 'altro-velo farm-velo', onclick: (e) => { if (e.target === e.currentTarget) chiudiFoglioFarmacie(); }, onkeydown: (e) => { if (e.key === 'Escape') chiudiFoglioFarmacie(); } },
-    h('div', { class: 'altro-foglio', role: 'dialog', 'aria-label': nome }, chiudi, ...contenuto));
-  app.append(velo);
-  foglio = { velo, prima };
-  chiudi.focus({ preventScroll: true });
-}
-
 /** La scelta del servizio (tasto filtro). */
 export function apriServizi(ctx, stato, dati) {
-  const tessera = (s) => h('button', { type: 'button', class: 'serv-tessera', 'aria-pressed': String(stato.servizio === s.id), onclick: () => { chiudiFoglioFarmacie(); stato.servizio = stato.servizio === s.id ? null : s.id; ctx.ridisegna(); document.getElementById('contenuto').scrollTop = 0; } },
+  const tessera = (s) => h('button', { type: 'button', class: 'serv-tessera', 'aria-pressed': String(stato.servizio === s.id), onclick: () => { chiudiFoglio(); stato.servizio = stato.servizio === s.id ? null : s.id; ctx.ridisegna(); document.getElementById('contenuto').scrollTop = 0; } },
     h('span', { class: 'serv-simbolo', 'aria-hidden': 'true' }, s.simbolo), h('strong', {}, s.nome), h('small', {}, `${conServizio(dati.farmacie, s.id).length} farmacie`));
   apriFoglio('Cosa ti serve?', h('h3', {}, 'Cosa ti serve?'), h('div', { class: 'serv-griglia' }, ...SERVIZI.map(tessera)),
     h('p', { class: 'nota' }, 'Servizi indicati su farmaciediturno.org: prima di andare, chiama per prenotare.'));
@@ -97,13 +77,28 @@ export function apriScheda(ctx, f, dati) {
       chiama && h('a', { class: 'scheda-tasto chiama', href: chiama }, 'Chiama'),
       mappa && h('a', { class: 'scheda-tasto mappa', href: mappa, target: '_blank', rel: 'noopener' }, 'Portami lì'),
       h('button', { type: 'button', class: 'scheda-tasto', onclick: () => condividiMessaggio(ctx, messaggioFarmacia(f)) }, 'Condividi')),
-    prossimo && h('button', { type: 'button', class: 'scheda-turno', onclick: () => { chiudiFoglioFarmacie(); ctx.apriCalendario(prossimo); } },
+    prossimo && h('button', { type: 'button', class: 'scheda-turno', onclick: () => { chiudiFoglio(); ctx.apriCalendario(prossimo); } },
       h('span', {}, h('small', {}, 'PROSSIMO TURNO'), h('strong', {}, prossimo === oggi ? 'Oggi, anche la notte' : `${dataParole(prossimo).replace(/^./, (c) => c.toUpperCase())}, anche la notte`)), h('b', { 'aria-hidden': 'true' }, '›')),
     h('h3', {}, 'Questa settimana'), h('div', { class: 'sett' }, ...bottoni), orari,
     gruppi.length > 0 && h('h3', {}, 'Servizi'),
     gruppi.length > 0 && h('div', { class: 'scheda-servizi' }, ...[...new Set(gruppi)].map((s) => h('span', {}, s.replace(/^./, (c) => c.toUpperCase())))),
     gruppi.length > 0 && h('p', { class: 'nota' }, 'Da farmaciediturno.org: chiama per prenotare.'),
-    h('button', { type: 'button', class: 'nota-link', onclick: () => { chiudiFoglioFarmacie(); ctx.vai('contatti'); } }, 'Segnala un errore'));
+    h('button', { type: 'button', class: 'nota-link', onclick: () => { chiudiFoglio(); ctx.vai('contatti'); } }, 'Segnala un errore'));
+}
+
+/** L'anteprima dei turni del mese: lo stesso foglio del PDF, ma grande da leggere sul telefono. Da qui si chiama e si scarica. */
+export function apriMese(ctx, dati, giorno) {
+  const oggi = oggiAprilia(), titolo = nomeMese(giorno).replace(/^./, (c) => c.toUpperCase());
+  const riga = (iso) => {
+    const l = turniDelGiorno(ctx.calendario, ctx.turno, iso, dati.farmacie), festa = eFestivo(daIso(iso));
+    return h('li', { class: `${festa ? 'festa' : ''}${iso === oggi ? ' oggi' : ''}${iso < oggi ? ' passato' : ''}` },
+      h('span', { class: 'ant-data' }, h('small', {}, nomeGiorno(iso).slice(0, 3)), h('strong', {}, String(daIso(iso).d))),
+      h('span', { class: 'ant-testo' }, (nomeFesta(iso) || iso === oggi) && h('em', {}, [iso === oggi && 'Oggi', nomeFesta(iso)].filter(Boolean).join(' · ')),
+        ...(l.length ? l.flatMap((f) => [h('strong', {}, f.nome.replace(/ \(.*\)/, '')), h('small', {}, f.indirizzo ?? f.localita)]) : [h('small', {}, 'Turno non ancora pubblicato')])),
+      ...l.filter(linkChiama).map((f) => h('a', { class: 'ant-chiama', href: linkChiama(f), 'aria-label': `Chiama ${f.nome}` }, telefono())));
+  };
+  apriAnteprima({ sopra: 'Farmacie di turno ad Aprilia', titolo, settimane: settimaneDelMese(giorno).map((s) => s.map(riga)), avviso: 'Possono esserci errori: telefona sempre prima di andare.',
+    dai: () => daiPdf(giorno, { calendario: ctx.calendario, turno: ctx.turno, elenco: dati.farmacie }) });
 }
 
 const messaggioFarmacia = (f) => ({ title: f.nome, text: [`💊 ${f.nome}`, f.indirizzo ?? f.localita, linkChiama(f) && `📞 ${numeroLeggibile(f.telefono)}`, linkMappa(f), '', `${INDIRIZZO_APP}farmacie`].filter((r) => r != null && r !== false).join('\n') });

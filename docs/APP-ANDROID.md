@@ -54,7 +54,7 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 | Notifiche | non ci sono ancora | Serviranno un file nuovo |
 | Icona | presa da `app/icone/` | Sta dentro il file: non può cambiare da sola, serve il file nuovo (sezione 4) |
 
-- **PDF dei turni delle farmacie (30/12):** l'app non può salvare un file fatto dalla pagina, quindi scarica quello pronto su `aprilialive.it/pdf/`. Fino all'APK 4 il telefono mostra per un attimo "Scarico l'app nuova" anche per i PDF: il testo è già corretto nel codice (`scarico_file`), vale dal prossimo APK.
+- **PDF dei turni delle farmacie:** l'app non può salvare un file fatto dalla pagina, quindi scarica quello pronto su `aprilialive.it/pdf/`. Fino all'APK 4 il telefono scrive per un attimo "Scarico l'app nuova" anche per i PDF: tolto nel codice il 31/12 (per un PDF non compare niente), vale dal prossimo APK.
 - **Come il sito riconosce l'app:** aggiunge `ApriliaLive/4` al nome del browser (il numero è `versioneCodice`). Codice in `app/js/installa.js`.
 - **Preferenze:** sono separate da quelle di Chrome. Chi passa dalla 1.0.1 riparte dalle impostazioni iniziali.
 - **Con "un tocco" da Chrome** (senza APK) l'app resta legata a Chrome, ma la scritta non compare.
@@ -77,7 +77,7 @@ Serve solo per icona, barra degli articoli, notifiche, permessi o versioni nuove
 
 1. In `android/gradle.properties` alzare `versioneCodice` e `versioneNome`, e aggiornare `improntaIcona`. Mettere lo stesso numero in `APK_NUMERO` (`app/js/config.js`). Se serve a tutti alzare anche `APK_PER_TUTTI`. Scrivere in `APK_NOVITA`, lì sotto, il testo dell'invito.
 2. `android.yml` lo costruisce da solo, senza firma, e lo prova su un telefono finto: menù, posizione, articoli, pannello, uso senza internet, e che Chrome non si veda mai.
-3. Claude scarica il file, lo firma con `zipalign` e `apksigner` e lo mette in `app/app/aprilia-live.apk`. File e numero vanno online insieme.
+3. Claude scarica il file, lo firma con `zipalign` e `apksigner` (`apt-get install apksigner zipalign`) e lo mette in `app/app/aprilia-live.apk`. File e numero vanno online insieme.
 
 ## 5. La chiave di firma
 
