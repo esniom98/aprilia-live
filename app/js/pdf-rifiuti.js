@@ -1,6 +1,7 @@
 // Il PDF della raccolta differenziata: un mese e una zona, un foglio A4 con una casella colorata per giorno, da stampare, appendere o mandare.
 import { foglio, A4 } from './pdf.js';
-import { giorniDelMese, nomeMese } from './pdf-turni.js';
+import { giorniDelMese, nomeMese, caratteri } from './pdf-turni.js';
+import { consegna } from './consegna.js';
 import { nomeFesta } from './farmacie.js';
 import { GLIFI, ZONE, giorniZona, tipoDelGiorno, tipoUsuale, numeroGiorno, piuGiorni } from './rifiuti.js';
 import { INDIRIZZO_APP } from './config.js';
@@ -47,11 +48,11 @@ const maiuscola = (t) => t[0].toUpperCase() + t.slice(1);
 
 export const nomeFileRifiuti = (zona, iso) => `raccolta-differenziata-aprilia-zona-${zona}-${nomeMese(iso).replace(' ', '-')}.pdf`;
 
-/** I mesi da proporre per la zona, questo e il prossimo: [{ giorno, id, quando }]. Solo quelli di cui si conoscono tutti i giorni: mai un foglio con dei buchi. */
+/** I mesi da proporre per la zona, questo e il prossimo: [{ giorno, id, scritta, quando }]. Solo quelli di cui si conoscono tutti i giorni: mai un foglio con dei buchi. */
 export function mesiPronti(dati, zona, oggi) {
   if (!giorniZona(dati, zona)) return [];
   const dopo = piuGiorni(giorniDelMese(oggi).at(-1), 1);
-  return [{ giorno: oggi, id: 'mese' }, { giorno: dopo, id: 'mese-dopo' }]
+  return [{ giorno: oggi, id: 'mese', scritta: 'Calendario del mese' }, { giorno: dopo, id: 'mese-dopo', scritta: 'Mese prossimo' }]
     .filter(({ giorno }) => giorniDelMese(giorno).every((iso) => tipoDelGiorno(dati, zona, iso) != null))
     .map((x) => ({ ...x, quando: maiuscola(nomeMese(x.giorno)) }));
 }
@@ -108,11 +109,14 @@ function disegnaMese(F, giorni, dati, zona) {
   });
 }
 
-/** Il file del mese di quel giorno. caratteri: { medio, forte } letti con leggiCarattere. */
-export function pdfRifiuti(giorno, { dati, zona, caratteri }) {
-  const F = foglio(caratteri, { titolo: `Raccolta differenziata ad Aprilia, zona ${zona}, ${nomeMese(giorno)}` });
+/** Il file del mese in cui cade quel giorno. caratteri: { medio, forte } letti con leggiCarattere. */
+export function pdfRifiuti(giorno, { dati, zona, caratteri: lettere }) {
+  const F = foglio(lettere, { titolo: `Raccolta differenziata ad Aprilia, zona ${zona}, ${nomeMese(giorno)}` });
   testata(F, zona, giorno);
   disegnaMese(F, giorniDelMese(giorno), dati, zona);
   fondo(F);
   return F.file();
 }
+
+/** Prepara il PDF del mese della zona e lo dà (consegna.js). */
+export const daiPdfRifiuti = (giorno, { dati, zona }) => consegna(nomeFileRifiuti(zona, giorno), async () => pdfRifiuti(giorno, { dati, zona, caratteri: await caratteri() }));

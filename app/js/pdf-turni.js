@@ -148,8 +148,8 @@ export function pdfTurni(giorno, { calendario, turno, elenco, caratteri }) {
   return F.file();
 }
 
-let pronti; // i caratteri si scaricano solo al primo PDF
-const caratteri = () => (pronti ??= Promise.all(['medio', 'forte'].map(async (peso) => {
+let pronti; // i caratteri si scaricano solo al primo PDF (li usa anche pdf-rifiuti.js)
+export const caratteri = () => (pronti ??= Promise.all(['medio', 'forte'].map(async (peso) => {
   const r = await fetch(`font/manrope-${peso}.ttf`);
   if (!r.ok) throw new Error(`Carattere non trovato: ${r.status}`);
   return [peso, leggiCarattere(await r.arrayBuffer())];

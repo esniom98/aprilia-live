@@ -43,3 +43,13 @@ test('i simboli della scheda diventano linee del PDF', () => {
   assert.equal(viaSvg('M1 2h3v-1l1 1z'), '1 2 m 4 2 l 4 1 l 5 2 l h');
   for (const [tipo, d] of Object.entries(GLIFI)) assert.ok(!viaSvg(d).includes('NaN'), tipo);
 });
+
+test('il sito ha i fogli di ogni zona già pronti per l\'app Android, con lo stesso nome che chiede l\'app', async () => {
+  const { genera } = await import('../../sito/genera.mjs');
+  const { mkdtemp, readFile, rm } = await import('node:fs/promises');
+  const rifiuti = JSON.parse(leggi('../../dati/rifiuti.json')), cartella = await mkdtemp('/tmp/sito-pdf-'), fine = Object.keys(rifiuti.zone[1].giorni).at(-1);
+  await genera(cartella, new Date(`${fine}T10:00:00Z`), {});
+  for (const zona of [1, 6]) for (const x of mesiPronti(rifiuti, zona, fine)) assert.equal((await readFile(`${cartella}/pdf/${nomeFileRifiuti(zona, x.giorno)}`)).subarray(0, 5).toString(), '%PDF-');
+  assert.ok(mesiPronti(rifiuti, 1, fine).length > 0);
+  await rm(cartella, { recursive: true });
+});
