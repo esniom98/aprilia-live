@@ -7,7 +7,7 @@ import { CORNETTA } from './viste-numeri.js';
 import { AUTOBUS } from './viste-bus.js';
 import { URNA } from './viste-elezioni.js';
 import { POMPA } from './viste-carburanti.js';
-import { apriCondividiApp } from './viste-condividi.js';
+import { apriCondividiApp, condividiPagina, PAGINE_DA_CONDIVIDERE } from './viste-condividi.js';
 import { elezioniVisibili } from './elezioni.js';
 
 export const PERCORSI = {
@@ -83,9 +83,10 @@ function apriAltro(ctx) {
 /** I tasti in alto a destra: lente e segnalibro nelle Notizie, Condividi l'app nel menù (le Impostazioni sono in Sezioni). */
 export function tastiTesta(ctx) {
   const tasto = (id, etichetta, vista) => h('button', { type: 'button', class: 'testa-tasto', 'aria-label': etichetta, onclick: () => ctx.vai(vista) }, icona(PERCORSI[id]));
-  if (ctx.vista === 'home') return [tasto('cerca', 'Cerca nelle notizie', 'cerca'), tasto('salvate', 'Notizie salvate', 'salvate')];
-  if (ctx.vista === 'menu') return [h('button', { type: 'button', class: 'testa-tasto', 'aria-label': 'Condividi l\'app', onclick: () => apriCondividiApp(ctx) }, icona(ICONE.condividi))];
-  return [];
+  const invia = (etichetta, onclick) => h('button', { type: 'button', class: 'testa-tasto', 'aria-label': etichetta, onclick }, icona(ICONE.condividi));
+  if (ctx.vista === 'menu') return [invia('Condividi l\'app', () => apriCondividiApp(ctx))];
+  if (ctx.vista === 'home') return [tasto('cerca', 'Cerca nelle notizie', 'cerca'), tasto('salvate', 'Notizie salvate', 'salvate')]; // qui ogni notizia ha già il suo Condividi
+  return PAGINE_DA_CONDIVIDERE.includes(ctx.vista) ? [invia('Condividi questa pagina', () => condividiPagina(ctx))] : [];
 }
 
 /** Impostazioni > Barra in basso: le sezioni da tenere nella barra (tre). */

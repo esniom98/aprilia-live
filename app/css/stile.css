@@ -1060,3 +1060,10 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .ant-rif .ant-data { background: var(--t); color: var(--su-t); } .ant-rif li.rif-N { --t: #ECE8F3; --su-t: #5A5270; } .ant-rif .rif-N .ant-testo strong { color: #5A5270; font-weight: 600; } .ant-rif .rif-N.festa .ant-data { background: #B3382B; color: #fff; }
 .ant-rif li.festa { background: #FBEDEB; } .ant-rif .festa .ant-testo em, .ant-rif .cambia .ant-testo em { color: #B3382B; } .ant-rif li .rif-tessera { background: none; color: var(--t); } .ant-rif li.rif-PM .rif-tessera { color: #7A5D00; } .ant-rif li.rif-N .rif-tessera { visibility: hidden; }
 .rif-mese .pdf-tasto { background: #5B2FB0; }
+
+/* ---------- Condividi questa pagina: il tasto in alto a destra in ogni sezione (viste-barra.js) ---------- */
+#app:not([data-vista="menu"]) .farmacie-titolo { font-size: min(calc(18px * var(--scala-testo)), 4.7vw); }
+#app:not([data-vista="menu"]) .farmacie-titolo > :first-child { transform: scale(.9); margin-right: -2px; }
+@media (max-width: 379px) {
+  :root:is([data-testo="grande"], [data-testo="molto-grande"], [data-tasti-grandi]) #app:not([data-vista="menu"]) .farmacie-titolo > :first-child { display: none; } /* poco spazio: resta il nome */
+}
