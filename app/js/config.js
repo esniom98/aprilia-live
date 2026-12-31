@@ -86,9 +86,9 @@ export const URL_VERSIONE = [
 // L'app Android da scaricare (app/app/aprilia-live.apk): il suo numero, uguale a versioneCodice in android/gradle.properties.
 // Chi ha un APK con un numero più basso di APK_PER_TUTTI vede l'invito a prendere quello nuovo, con le parole di APK_NOVITA.
 // La 5 toglie la scritta "Scarico l'app nuova" quando si scarica un PDF, e ha l'impronta per il pannello arrivata con la 4: serve a tutti (Simone, 31/12).
-// La 6 mette Condividi nella barra dell'articolo aperto (Simone, 31/12).
+// La 6 mette Condividi nella barra dell'articolo aperto (Simone, 31/12): si propone a tutti dopo la prova con il sito vero.
 export const APK_NUMERO = 6;
-export const APK_PER_TUTTI = 6;
+export const APK_PER_TUTTI = 5;
 export const APK_NOVITA = { titolo: 'C\'è la nuova app', testo: 'Quando leggi una notizia la puoi condividere subito, dalla barra in alto.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate restano.' };
 export const APK_NOVITA_PANNELLO = { titolo: 'C\'è la nuova app', testo: 'Nel pannello si entra con l\'impronta o il volto, senza scrivere la password.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate restano.' };
 export const APK_FILE = 'app/aprilia-live.apk';
