@@ -39,11 +39,12 @@ sleep 23; foto 2-menu; controlla 'Menù nella nostra finestra' "$NOSTRA"; contro
 
 apri farmacie; foto 3-farmacie
 # Un PDF dei turni: lo scarica il telefono nella cartella dell'app
-if tocca 'Turni in PDF, [A-Z]'; then
+if tocca 'Turni di [A-Z][a-z]+ 20'; then
+  sleep 3; foto 3-anteprima; tocca 'Scarica il PDF' || true
   sleep 3; foto 3-pdf; pdf=''
   for _ in 1 2 3 4 5 6; do pdf=$(adb shell ls /sdcard/Android/data/it.aprilialive.app/files/Download 2> /dev/null | grep -m1 '\.pdf' || true); [ -n "$pdf" ] && break; sleep 4; done
   if [ -n "$pdf" ]; then echo "bene: PDF scaricato, $pdf"; else echo '::error::il PDF dei turni non si scarica'; esito=1; fi
-else echo '::error::manca il riquadro Turni in PDF'; esito=1; fi
+else echo '::error::manca il riquadro Turni del mese'; esito=1; fi
 apri carburanti
 if tocca '[Vv]icin'; then sleep 4; foto 4-posizione; controlla 'Chiede la posizione' 'permissioncontroller'; tocca 'permission_deny_button' || esito=1; sleep 4; controlla 'Senza permesso si va avanti' 'Dal più vicino|Vicino a me'; else esito=1; fi
 

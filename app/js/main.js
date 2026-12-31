@@ -12,7 +12,7 @@ import { attivaScorrimento } from './scorri.js';
 import { vistaHome, vistaCerca, vistaSalvate, vistaOggi, chiudiFoglio } from './viste.js';
 import { vistaImpostazioni } from './viste-impostazioni.js';
 import { vistaFarmacie, statoPaginaFarmacie } from './viste-farmacie.js';
-import { chiudiFoglioFarmacie } from './viste-farmacie-parti.js';
+import { chiudiFoglio as chiudiFoglioBasso } from './anteprima.js';
 import { vistaMenu } from './viste-menu.js';
 import { vistaRifiuti } from './viste-rifiuti.js';
 import { vistaNecrologi } from './viste-necrologi.js';
@@ -219,7 +219,7 @@ function disegna(pezzi) {
 
 // pagina: quella da riaprire dentro le Impostazioni
 function vai(vista, pagina = null) {
-  chiudiFoglioFarmacie();
+  chiudiFoglioBasso();
   chiudiMappa();
   chiudiFoglio();
   chiudiAltro();
@@ -507,7 +507,7 @@ function chiudiSceltaZona() {
   return true;
 }
 attivaIndietro({
-  chiudiSovrapposto: () => chiudiFoglioFarmacie() || chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiCosaButto() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato() || indietroImpostazioni(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
+  chiudiSovrapposto: () => chiudiFoglioBasso() || chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiCosaButto() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato() || indietroImpostazioni(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
   siTrovaInTop: () => ctx.vista === 'menu' && contenuto.scrollTop < 40, // dal menù Indietro esce dall'app; da ogni altra schermata torna al menù
   vaiInTop: () => { ctx.ricerca = ''; if (ctx.vista === 'home' && ctx.categoria !== 'top') { ctx.categoria = 'top'; vai('home'); $('schede').scrollLeft = 0; } else vai('menu'); },
   bloccato: () => !$('aggiornamento').hidden,

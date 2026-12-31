@@ -2,9 +2,9 @@
 import { h } from './dom.js';
 import { statoFarmacia, testoOrari, testoChiusura, filtraFarmacie, raggruppa, turniAdesso, orarioTurno, quandoTurno, linkChiama, linkMappa, numeroLeggibile, adessoAprilia, validita, conOrariDiOggi,
   turniDelGiorno, ultimoGiorno, calendarioValido, oggiAprilia, spostaGiorni, settimanaDi, daIso, nomeGiorno, dataParole, MESI, SERVIZI, serviziDi, conServizio, messaggioSettimana, pulisciNome as pulisci } from './farmacie.js';
-import { croceFarmacia, telefono, posizione, lente, imbuto, tondi, apriScheda, apriServizi, condividiTurno, condividiMessaggio } from './viste-farmacie-parti.js';
+import { croceFarmacia, telefono, posizione, lente, imbuto, tondi, apriScheda, apriServizi, apriMese, condividiTurno, condividiMessaggio } from './viste-farmacie-parti.js';
 import { mappaFarmacie } from './viste-farmacie-mappa.js';
-import { daiPdf, ESITI_PDF, fogliPronti, preparaPdf } from './pdf-turni.js';
+import { mesiPronti, preparaPdf } from './pdf-turni.js';
 import { INDIRIZZO_APP } from './config.js';
 
 export { croceFarmacia, telefono, posizione, lente };
@@ -62,23 +62,13 @@ function strisciaTurno(ctx, adesso, visibili, dati) {
 const tastoLinkTurno = (ctx) => h('button', { type: 'button', class: 'turno-link', onclick: () => ctx.apri({ link: PAGINA_TURNO }) },
   croceFarmacia(), h('span', {}, h('strong', {}, 'Di turno oggi'), ' · guarda chi è sul sito ›'));
 
-/** "Turni in PDF": un tasto per ogni foglio (settimana, mese, mese prossimo). Sul telefono si scarica, su iPhone si apre il menù con Stampa. */
-function turniPdf(ctx, dati) {
+/** "Turni del mese": un tasto per mese apre l'anteprima, e da lì si scarica il PDF. */
+function turniMese(ctx, dati) {
   if (!calendarioValido(ctx.calendario)) return null;
   preparaPdf();
-  const tasto = ({ tipo, giorno, id, quando }) => {
-    const b = h('button', { type: 'button', class: 'pdf-tasto', 'data-fuoco': `pdf-${id}`, 'aria-label': `Turni in PDF, ${quando}`, onclick: async () => {
-      if (b.getAttribute('aria-busy')) return;
-      b.setAttribute('aria-busy', 'true');
-      const [, lungo] = ESITI_PDF[await daiPdf(tipo, giorno, { calendario: ctx.calendario, turno: ctx.turno, elenco: dati.farmacie }).catch(() => 'errore')];
-      if (lungo) ctx.avvisa(lungo);
-      b.removeAttribute('aria-busy');
-    } }, h('small', {}, tipo === 'mese' ? 'Mese' : 'Settimana'), h('strong', {}, tipo === 'mese' ? quando.replace(/ \d+$/, '') : quando));
-    return b;
-  };
-  return h('section', { class: 'pdf-turni', 'aria-label': 'Turni in PDF' },
-    h('div', { class: 'pdf-testa' }, h('img', { src: 'icone/pdf.svg', alt: '', width: 25, height: 30 }), h('span', {}, h('strong', {}, 'Turni in PDF'), h('small', {}, 'Da stampare o mandare'))),
-    h('div', { class: 'pdf-tasti' }, ...fogliPronti(ctx.calendario, oggiAprilia()).map(tasto)));
+  return h('section', { class: 'pdf-turni', 'aria-label': 'Turni del mese' },
+    h('div', { class: 'pdf-testa' }, h('img', { src: 'icone/pdf.svg', alt: '', width: 25, height: 30 }), h('span', {}, h('strong', {}, 'Turni del mese'), h('small', {}, 'Da guardare o scaricare in PDF'))),
+    h('div', { class: 'pdf-tasti' }, ...mesiPronti(ctx.calendario, oggiAprilia()).map(({ giorno, id, quando }) => h('button', { type: 'button', class: 'pdf-tasto', 'data-fuoco': `pdf-${id}`, 'aria-label': `Turni di ${quando}`, onclick: () => apriMese(ctx, dati, giorno) }, quando))));
 }
 
 const linguette = (ctx, stato) => h('div', { class: 'segmenti larghi farm-linguette', role: 'group', 'aria-label': 'Che cosa vedere' },
@@ -120,7 +110,7 @@ function elencoFarmacie(ctx, stato, dati) {
       ...sezione(soliti ? `Di solito aperte a quest'ora (${hhmm})` : `Aperte adesso (${hhmm})`, g.aperte),
       ...sezione(festivo ? 'Oggi festivo' : soliti ? `Di solito chiuse a quest'ora (${hhmm})` : `Chiuse adesso (${hhmm})`, g.chiuse),
       ...sezione(g.aperte.length || g.chiuse.length ? 'Orari da controllare' : 'Farmacie', g.incerte)];
-    lista.replaceChildren(...[visibili.length ? strisciaTurno(ctx, adesso, visibili, conOggi) : null, !stato.cerca && !servizio && turniPdf(ctx, dati), ...(parti.length ? parti : visibili.length ? [] : [h('p', { class: 'vuoto' }, 'Nessuna farmacia trovata.')])].filter(Boolean));
+    lista.replaceChildren(...[visibili.length ? strisciaTurno(ctx, adesso, visibili, conOggi) : null, !stato.cerca && !servizio && turniMese(ctx, dati), ...(parti.length ? parti : visibili.length ? [] : [h('p', { class: 'vuoto' }, 'Nessuna farmacia trovata.')])].filter(Boolean));
     // altezza della barra fissa: tiene sotto di lei i titoli "Aperte adesso" / "Chiuse adesso"
     requestAnimationFrame(() => { const b = document.querySelector('.farmacie-barra'); if (b) b.parentElement.style.setProperty('--barra-farmacie', `${b.offsetHeight}px`); });
   };
@@ -178,7 +168,7 @@ function calendario(ctx, stato, dati) {
   const ultimo = ultimoGiorno(ctx.calendario);
   return [barra, testa, griglia,
     ...(evidenza.length ? evidenza : [h('p', { class: 'vuoto' }, `Per ${dataParole(giorno)} non abbiamo ancora il turno.`), tastoLinkTurno(ctx)]),
-    turniPdf(ctx, dati),
+    turniMese(ctx, dati),
     ...(seguenti.length ? [h('h2', { class: 'farmacie-sezione cal-dopo' }, 'I giorni dopo'), ...seguenti.map((d) => h('button', { type: 'button', class: 'cal-riga', onclick: () => vai(d) },
       h('span', { class: 'cal-data' }, h('small', {}, nomeGiorno(d).slice(0, 3)), h('strong', {}, String(daIso(d).d))),
       h('span', { class: 'cal-nome' }, h('strong', {}, di(d).map((f) => pulisci(f.nome)).join(' e ')), h('small', {}, di(d).map((f) => f.indirizzo).filter(Boolean).join(' e '))),
