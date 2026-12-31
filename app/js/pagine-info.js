@@ -132,7 +132,7 @@ function fonti({ giornali }) {
     { tessere: [
       { segno: 'titolo', nome: 'Solo un assaggio', testo: 'Titolo, al massimo 140 caratteri di presentazione, foto e nome del giornale. Non riscriviamo gli articoli.' },
       { segno: 'apri', nome: 'Si legge dal giornale', testo: 'Se tocchi una notizia si apre l\'articolo originale, sul sito che l\'ha scritto.' },
-      { segno: 'foto', nome: 'Foto non copiate', testo: 'Il telefono le carica dal sito del giornale. Se il sito le blocca, non le mostriamo.' },
+      { segno: 'foto', nome: 'Foto dei giornali', testo: 'Nell\'app arrivano dal sito del giornale. Solo per l\'anteprima delle notizie condivise ne salviamo una copia, per circa 30 giorni.' },
       { segno: 'ordine', nome: 'Nessuno paga', testo: 'L\'ordine lo fa un programma: conta quanto la notizia è recente e importante e quanti giornali ne parlano.' }] },
     { testo: 'Per capire se due giornali parlano dello stesso fatto, il programma legge anche l\'inizio degli articoli. Quel testo non si pubblica e dopo pochi giorni si cancella.' },
     ...avviso,

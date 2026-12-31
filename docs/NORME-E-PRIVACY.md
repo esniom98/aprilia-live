@@ -9,7 +9,7 @@
 |---|---|---|
 | Titolo, nome del giornale, collegamento ed estratto di 140 caratteri al massimo | `MASSIMO_ESTRATTO` in `raccogli.mjs` | [Art. 43-bis, legge 633/1941](https://www.brocardi.it/legge-diritto-autore/titolo-i/capo-iv/sezione-ii/art43bis.html), commi 6 e 7: collegamenti ed estratti molto brevi sono liberi se non sostituiscono la lettura |
 | L'articolo si legge sul sito del giornale | app | Come sopra |
-| Foto mai copiate, chieste dicendo che arriviamo da aprilialive.it; con 401 o 403 si tolgono | `immagini.mjs`, `viste.js` | Corte UE, C-392/19: se il sito blocca l'uso su altre pagine serve il permesso |
+| Nell'app foto mai copiate (nelle anteprime condivise sì, vedi sotto), chieste dicendo che arriviamo da aprilialive.it; con 401 o 403 si tolgono | `immagini.mjs`, `viste.js` | Corte UE, C-392/19: se il sito blocca l'uso su altre pagine serve il permesso |
 | `robots.txt` rispettato; se il sito non risponde vale la copia letta nelle ultime 24 ore, come permette lo standard (RFC 9309); senza copia non si legge | `robots.mjs` | Il dubbio vale come un no |
 | Testo degli articoli solo per raggruppare, mai pubblicato; non si legge se c'è il segnale `tdm-reservation` | `lettura.mjs` | [Art. 70-quater](https://www.brocardi.it/legge-diritto-autore/titolo-i/capo-v/sezione-i/art70quater.html): analisi permessa se il titolare non se la riserva |
 | Nessun blocco aggirato; il programma si chiama AprilialiveBot e rimanda alla pagina Fonti | `robots.mjs` | Trasparenza |
@@ -24,8 +24,8 @@
 
 **Prova sui siti veri (24/12, "Controlla foto" su GitHub):** `robots.txt` va bene per tutti i siti accesi; La Voce di Aprilia non risponde, ma il suo indirizzo non esisteva già prima. Le foto provate si caricano tutte. In Libera Uscita al posto della foto manda un'immagine segnaposto: vale come un no, quindi è `senzaFoto`.
 
-**Controllo prima del lancio (31/12, aspetta la scelta di Simone):**
-- **Foto copiate nelle anteprime condivise.** Dalla 0.31.0 (29/12) `sito/condivise.mjs` scarica la foto del giornale, la ritaglia, ci mette sopra le etichette e la pubblica su `aprilialive.it/n/`. È una copia: la riga "Foto mai copiate" qui sopra e "Foto non copiate" nella pagina Fonti oggi valgono solo dentro l'app. Per la Corte UE ([C-161/17, Renckhoff](https://curia.europa.eu/jcms/upload/docs/application/pdf/2018-08/cp180123it.pdf)) ripubblicare su un altro sito una foto già online richiede un nuovo permesso. Proposta: titolo in grande al posto della foto finché il giornale non dice sì.
+**Controllo prima del lancio (31/12):**
+- **Foto copiate nelle anteprime condivise: restano (scelta di Simone, 31/12).** Dalla 0.31.0 (29/12) `sito/condivise.mjs` scarica la foto del giornale, la ritaglia, ci mette sopra le etichette e la pubblica su `aprilialive.it/n/`, per circa 30 giorni. Per la Corte UE ([C-161/17, Renckhoff](https://curia.europa.eu/jcms/upload/docs/application/pdf/2018-08/cp180123it.pdf)) ripubblicare su un altro sito una foto già online richiede un nuovo permesso: finché manca, un giornale o un fotografo può contestarla. La pagina Fonti lo dice dalla 0.41.1. Se un giornale dice no: `senzaFoto`, e l'anteprima usa il titolo in grande.
 - **Icone dei giornali:** salvate anche quelle, servono solo a dire di chi è l'articolo. Rischio basso; il permesso è chiesto nel messaggio.
 - **Google Notizie:** nell'archivio non c'è nessuna notizia presa da lì. Resta la ricerca automatica del 1° del mese (`scopri-siti.yml`), che le [sue regole](https://www.google.com/intl/en_ie/terms_google_news.html) non permettono ai programmi. Proposta: spegnerla.
 - **Condizioni di Aprilia News** ([lette il 31/12](https://www.aprilianews.it/disclaimer-note-legali)): contenuti e immagini si usano "previa autorizzazione, solo per uso personale e non commerciale". Il suo sì è il più importante, anche per i necrologi.

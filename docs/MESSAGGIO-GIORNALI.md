@@ -19,7 +19,7 @@ Tra le notizie ci sono anche quelle di [giornale]. Mostriamo il titolo, al massi
 Prima di far conoscere l'app in città vorrei il vostro parere su due cose:
 
 1. Va bene mostrare titolo, breve presentazione e foto nell'app?
-2. Quando un lettore condivide una notizia in chat, possiamo usare la vostra foto nell'anteprima, con il nome e l'icona di [giornale]? Per farlo il nostro sito deve salvarne una copia, per circa 30 giorni.
+2. Quando un lettore condivide una notizia in chat, l'anteprima mostra la vostra foto con il nome e l'icona di [giornale]. Per farlo il nostro sito ne salva una copia, per circa 30 giorni. Va bene anche questo?
 
 Basta rispondere "sì a tutte e due", "solo la prima" o "senza foto". Se preferite non comparire, scrivetemi e vi tolgo lo stesso giorno.
 
