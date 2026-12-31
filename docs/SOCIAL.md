@@ -8,13 +8,19 @@ Sette immagini da 1080 x 1350 (vanno bene per Facebook e Instagram): copertina, 
 
 **Primo giro (31/12, `social/carosello/`).** Tre stili: domanda e telefono, oggetti realistici, domande in chat. Simone scarta la chat e chiede un ibrido degli altri due, con le foto delle notizie visibili e le fonti citate.
 
-**Ibridi, in scelta (31/12, `social/ibridi/`, `tutte.png` in ogni cartella le mostra insieme).**
+**Secondo giro (31/12, `social/ibridi/`).** Tre ibridi. Simone sceglie "telefono e oggetto in scena", ma lo vuole più professionale, meno "da intelligenza artificiale" e con frasi che spieghino meglio a cosa serve l'app.
 
-| Proposta | Idea |
-|---|---|
-| `1-telefono-e-oggetto-in-scena` (consigliata) | Telefono e oggetto nella stessa scena 3D, con luci e ombre vere |
-| `2-telefono-grande-oggetto-davanti` | Telefono grande e tagliato, oggetto più piccolo nell'angolo |
-| `3-oggetto-sopra-telefono-sotto` | Oggetto in alto, domanda al centro, in basso solo la risposta ingrandita |
+**Terzo giro (31/12, `social/professionale/`), fondo in scelta.** Un solo fondo per tutte le immagini al posto dei colori accesi, luce da studio, telefono più grande e quasi dritto, testo a sinistra, un solo oggetto per immagine. Due versioni uguali tranne il fondo: `chiaro/` (consigliata) e `notte/`. `tutte.png` le mostra insieme.
+
+| Immagine | Titolo | Spiegazione |
+|---|---|---|
+| Copertina | Le informazioni utili di Aprilia, in una sola app | Farmacie di turno, rifiuti, autobus e treni, carburanti, meteo e notizie della città. |
+| Farmacie | La farmacia di turno, oggi e nei prossimi giorni | Trovi indirizzo, orari e numero da chiamare. |
+| Rifiuti | Quali rifiuti ritirano domani nella tua zona | Scegli la zona una volta sola. L'app ti mostra il calendario di tutto il mese. |
+| Trasporti | Gli orari di autobus, Cotral e treni | Scrivi dove vuoi andare. L'app ti dice cosa prendere e a che ora parte. |
+| Carburanti | I prezzi dei carburanti, dal più basso | Benzina, gasolio, GPL e metano nei distributori di Aprilia, con la strada per arrivarci. |
+| Notizie | Le notizie di Aprilia dai giornali locali | Leggi i titoli in un solo posto. Con un tocco apri l'articolo originale. |
+| Finale | Installala gratis | I passi per Android e iPhone, le fonti, "non è l'app del Comune" |
 
 ## Fonti, citate in ogni immagine
 
@@ -30,7 +36,7 @@ Sette immagini da 1080 x 1350 (vanno bene per Facebook e Instagram): copertina, 
 ## Regole per ogni immagine e post
 
 - Schermate vere dell'app, senza nomi di defunti, volti o cronaca nera.
-- Le foto delle notizie si vedono (richiesta di Simone), con il nome del giornale scritto nell'immagine. Sono del giornale: prima di pubblicare si chiede il suo permesso. Oggi sono tutte di Aprilia News.
+- Le foto delle notizie si vedono (richiesta di Simone), con il nome del giornale scritto nell'immagine. Sono del giornale: prima di pubblicare si chiede il suo permesso. Oggi sono tutte di Aprilia News, anche quella sul giornale di carta.
 - Nell'ultima immagine o nel testo: gratis, senza pubblicità, non è l'app del Comune, le notizie restano dei giornali.
 - Si scrive "di turno", non "aperta stanotte": di notte la farmacia di turno può rispondere solo a chiamata.
 - Niente icona nelle immagini, solo la scritta "Aprilia LIVE": così la scelta dell'icona non le cambia.
@@ -86,9 +92,9 @@ Sette immagini da 1080 x 1350 (vanno bene per Facebook e Instagram): copertina, 
 
 ## Come si rifanno le immagini
 
-In `social/sorgenti/`, copiati in una cartella di lavoro: `w/` con `app/` e dentro `dati/`, `manrope.woff2` (da `app/font/`) e `ogg/` (da `app-prove/anteprime-link/sorgenti/D-oggetti-senza-scritte/`).
+In `social/sorgenti/`, copiati in una cartella di lavoro: `w/` con `app/` e dentro `dati/`, `manrope.woff2` (da `app/font/`).
 
 1. Copiare `w/dati/notizie.json` in `w/dati/notizie-vere.json`, poi `python3 filtra.py`: nella copia lascia solo le notizie scelte a mano (elenco `ok`), con le foto già scaricate in `foto/`.
 2. `cd w && python3 -m http.server 8123`, poi `node cattura.cjs`: fa le schermate in `shot/`. Rifiuti e trasporti usano un martedì normale (12 gennaio 2027).
-3. Scene 3D (serve `pip install bpy`): prima `D-scritte-sugli-oggetti.cjs` dentro `/tmp/b`, poi `python oggetti3d.py <D-oggetti-3d.py> palco <nome> r/p-<nome>.png 28 100` per ogni servizio, `copertina` e `finale`. Con `ritaglio` al posto di `palco` esce l'oggetto da solo, senza sfondo (`r/r-<nome>.png`, da ritagliare ai bordi).
-4. `node genera.cjs` (oppure `P`, `D` o `S` per una sola proposta): scrive le immagini in `out/`.
+3. Scene 3D (serve `pip install bpy`): dentro `/tmp/b` si lancia `D-scritte-sugli-oggetti.cjs`, poi `testata.cjs` (rifà la prima pagina del giornale, con `foto/35e8d86eced5-0` copiata in `/tmp/b/piazza.jpg`). Poi `python studio.py <D-oggetti-3d.py> <chiaro|notte> <nome> st/<fondo>-<nome>.png 28 100` per `copertina` e ogni servizio.
+4. `node genera.cjs` (oppure `chiaro` o `notte`): scrive le immagini in `out3/`.
