@@ -1,6 +1,33 @@
 {
  "articoli": [
   {
+   "id": "4e7f23753a28",
+   "titolo": "Rete fognaria, la Regione investe ad Aprilia 5 milioni di euro",
+   "sottotitolo": "Previsto il nuovo collettore tra via del Genio Civile e il depuratore di via del Campo. Fratelli d'Italia chiede tempi certi L'articolo Rete fognaria, la Regione investe ad…",
+   "link": "https://www.latinanews.eu/rete-fognaria-la-regione-investe-ad-aprilia-5-milioni-di-euro/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/Screenshot_20261203-175124_Telegram.jpg",
+   "data": "2026-12-31T09:09:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "politica",
+    "aprilia",
+    "civile",
+    "collettore",
+    "fognario",
+    "fratelli",
+    "genio",
+    "italia",
+    "regione"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"fratelli d italia\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/Screenshot_20261203-175124_Telegram.jpg"
+  },
+  {
    "id": "4a6e16fe0c80",
    "titolo": "Cinema lux Aprilia, i film in programma dall’1 al 5 gennaio",
    "sottotitolo": "La programmazione fornita dai gestori ANGRY BIRDS 3 TERREMOTO IN FAMIGLIA 16:00 18:00 WERWULF VM14 20:30 22:45 ROCKY SONO IO 20:00 JUMANJI 16:00 18:15 20:40 23:00 BENTORNATI AL…",
