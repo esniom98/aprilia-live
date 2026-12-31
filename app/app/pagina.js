@@ -1,7 +1,7 @@
 // La pagina Scarica: fa vedere i passi del telefono che la apre e i dati di oggi.
-import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa } from '../js/installa.js';
+import { installata, eIos, eAndroid, puoInstallareConUnTocco, installa, nellApp, numeroApk } from '../js/installa.js';
 import { h, icona } from '../js/dom.js';
-import { URL_NOTIZIE, URL_METEO, URL_TURNO, URL_FARMACIE, URL_CARBURANTI } from '../js/config.js';
+import { URL_NOTIZIE, URL_METEO, URL_TURNO, URL_FARMACIE, URL_CARBURANTI, APK_PER_TUTTI } from '../js/config.js';
 import { SIMBOLI_SEZIONI } from '../js/novita.js';
 import { scaricaJson } from '../js/dati.js';
 
@@ -18,9 +18,11 @@ if (mio === 'computer') $('altri').firstElementChild.textContent = 'I passi per 
 if (dentroUnApp && mio !== 'computer') { mostra(`dentro-${mio}`); mostra(mio, false); }
 if (mio !== 'android') { mostra('installa', false); mostra('nota-installa', false); mostra('android-altrove'); }
 
-const finito = () => { mostra('fatto'); for (const id of ['android', 'iphone', 'computer', 'altri', 'dentro-android', 'dentro-iphone']) mostra(id, false); scrollTo(0, 0); };
+const vecchia = nellApp() && numeroApk() < APK_PER_TUTTI;
+const finito = () => { mostra(vecchia ? 'nuova' : 'fatto'); mostra('riscarica', mio === 'android' && !nellApp()); for (const id of ['android', 'iphone', 'computer', 'altri', 'dentro-android', 'dentro-iphone']) mostra(id, false); scrollTo(0, 0); };
 if (installata()) finito();
 addEventListener('appinstalled', finito);
+$('aggiorna').addEventListener('click', () => { $('nuova-testo').textContent = 'Quando ha finito, tocca la notifica del file, poi "Aggiorna".'; });
 
 // Un tasto solo. Il browser che sa installare lo fa con un tocco; gli altri scaricano il file, e compaiono i passi per aprirlo.
 const tasto = $('installa');

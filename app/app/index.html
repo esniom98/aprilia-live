@@ -41,6 +41,15 @@
       <h2>L'app è installata</h2>
       <p>La trovi tra le tue app, con questa icona.</p>
       <a class="tasto" href="./">Vai ad Aprilia Live</a>
+      <!-- Da Chrome non si sa se l'app installata è l'ultima -->
+      <p class="nota" id="riscarica" hidden>Ti manca una novità? <a href="app/aprilia-live.apk" download="aprilia-live.apk" type="application/vnd.android.package-archive">Scarica di nuovo l'app</a> e installala sopra: le tue cose restano.</p>
+    </section>
+
+    <!-- Dentro un'app Android vecchia -->
+    <section id="nuova" hidden aria-live="polite">
+      <h2>C'è la nuova app</h2>
+      <p id="nuova-testo">Si installa sopra quella che hai. Preferenze e notizie salvate restano.</p>
+      <a class="tasto" id="aggiorna" href="app/aprilia-live.apk" download="aprilia-live.apk" type="application/vnd.android.package-archive">Scarica la nuova app</a>
     </section>
 
     <!-- Dentro Facebook, Instagram e simili non si può installare niente: prima si esce nel browser vero -->

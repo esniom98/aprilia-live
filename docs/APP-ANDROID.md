@@ -74,7 +74,7 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 | File APK | All'apertura compare un invito, al massimo una volta al giorno. Scarica il file e lo installa sopra: le preferenze restano |
 | iPhone | Va tolta e rimessa sulla schermata Home |
 
-Se il numero dell'app è più basso di `APK_PER_TUTTI`, compare l'invito (`aggiornamento.js`), al massimo una volta al giorno per ogni APK nuovo. Fino al 31/12 era una volta al giorno in tutto: chi aveva visto l'invito della 1.2.1 non vedeva quello della 1.3.0, uscita lo stesso giorno. Se l'APK nuovo serve solo all'admin, come la 1.2.0, si alza solo `APK_NUMERO`: l'invito arriva solo ai telefoni con la riga "Pannello". `npm test` si ferma se l'icona è cambiata senza un APK nuovo.
+Se il numero dell'app è più basso di `APK_PER_TUTTI`, compare l'invito (`aggiornamento.js`), al massimo una volta al giorno per ogni APK nuovo. Fino al 31/12 era una volta al giorno in tutto: chi aveva visto l'invito della 1.2.1 non vedeva quello della 1.3.0, uscita lo stesso giorno. Anche `aprilialive.it/app`, aperta da un'app vecchia, propone di scaricare quella nuova; da Chrome, con l'app già installata, ha la riga "Scarica di nuovo l'app" (31/12, Simone: "Legge che già ce l'ho e quindi non mi dice installa"). Se l'APK nuovo serve solo all'admin, come la 1.2.0, si alza solo `APK_NUMERO`: l'invito arriva solo ai telefoni con la riga "Pannello". `npm test` si ferma se l'icona è cambiata senza un APK nuovo.
 
 Serve solo per icona, barra degli articoli, notifiche, permessi o versioni nuove di Android.
 
