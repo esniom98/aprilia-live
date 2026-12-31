@@ -63,7 +63,7 @@ In `social/facebook/`, senza foto dei giornali:
 - `profilo.png` (1080 x 1080): l'icona attuale dell'app, senza angoli, perché il cerchio lo taglia Facebook. Se cambia l'icona si rifà;
 - `copertina-facebook-scura.png` (consigliata, come il video) e `copertina-facebook-chiara.png`, 1640 x 924. Simone vedeva tagliata la prima versione: ora scritte e oggetti stanno tutti nel riquadro centrale, che resta visibile da computer e da telefono. `prova-tagli.png` mostra i tagli e non si carica;
 - `video-presentazione.mp4`: la presentazione da 56 secondi con le schermate dell'app senza foto e un disegno sul giornale di carta;
-- `post-presentazione.png` (1080 x 1350): l'immagine del primo post, in alternativa al video.
+- `immagine-post.png` (1080 x 1350): per i gruppi e WhatsApp, o al posto del video. Quattro schede con i colori dell'app, senza schermate, prezzi o date, così non invecchia.
 
 Si rifanno da `social/sorgenti/`: `node registra.cjs senza-foto`, `python giornale-senza-foto.py`, `node video.cjs presentazione senza-foto`, `node facebook.cjs` (`icona.svg` è la copia di `app/icone/icona.svg`).
 
@@ -90,7 +90,7 @@ Si rifanno da `social/sorgenti/`: `node registra.cjs senza-foto`, `python giorna
 
 ## Testi dei post
 
-### Primo post della pagina Facebook (con `video-presentazione.mp4` o `post-presentazione.png`)
+### Primo post della pagina Facebook (con `video-presentazione.mp4` o `immagine-post.png`)
 
 > Ciao Aprilia! 👋 Questa è la pagina di Aprilia Live, l'app gratuita con le informazioni utili della nostra città.
 >
