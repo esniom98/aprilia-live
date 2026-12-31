@@ -1,8 +1,9 @@
-// I PDF delle farmacie di turno: il mese e la settimana, un foglio A4 da stampare, appendere o mandare. Li danno la pagina Farmacie per computer (pc-farmacie.js) e quella del telefono (viste-farmacie.js).
+// Il PDF delle farmacie di turno del mese: un foglio A4 da stampare, appendere o mandare. Lo danno la pagina Farmacie per computer (pc-farmacie.js) e l'anteprima sul telefono (viste-farmacie-parti.js).
 import { foglio, leggiCarattere, A4 } from './pdf.js';
 import { turniDelGiorno, spostaGiorni, daIso, nomeGiorno, settimanaDi, eFestivo, nomeFesta, numeroLeggibile, linkChiama, linkMappa, MESI } from './farmacie.js';
 import { INDIRIZZO_APP } from './config.js';
-import { nellApp, eIos } from './installa.js';
+import { eIos } from './installa.js';
+import { consegna } from './consegna.js';
 
 const C = { verde: '#0F7A49', scuro: '#0A5E3D', chiaro: '#EAF5EF', lime: '#C6F432', testo: '#10231A', grigio: '#4B5E54', linea: '#D5E3DB', arancio: '#B84A00', pesca: '#FFF0E2', bianco: '#FFFFFF' };
 const MARGINE = 34, LARGO = A4.largo - MARGINE * 2, DESTRA = A4.largo - MARGINE;
@@ -47,30 +48,22 @@ const senzaNote = (f) => f.nome.replace(/ \(.*\)/, ''); // "Farmacia Agroverde (
 const dove = (f) => f.indirizzo ?? f.localita ?? '';
 
 export const giorniDelMese = (iso) => { const { y, m } = daIso(iso); return Array.from({ length: new Date(Date.UTC(y, m, 0)).getUTCDate() }, (_, i) => spostaGiorni(`${iso.slice(0, 8)}01`, i)); };
-export const giorniDellaSettimana = (iso) => Array.from({ length: 7 }, (_, i) => spostaGiorni(iso, i));
 export const nomeMese = (iso) => `${MESI[daIso(iso).m - 1]} ${daIso(iso).y}`;
-/** "Dal 21 al 27 dicembre 2026", "Dal 29 dicembre 2026 al 4 gennaio 2027" */
-export function nomeSettimana(iso) {
-  const a = daIso(iso), b = daIso(spostaGiorni(iso, 6)), mese = (d) => MESI[d.m - 1];
-  return `Dal ${a.d}${a.m === b.m ? '' : ` ${mese(a)}`}${a.y === b.y ? '' : ` ${a.y}`} al ${b.d} ${mese(b)} ${b.y}`;
-}
-/** Per il pulsante: "29 dic – 4 gen", "21 – 27 dic" */
-export function settimanaBreve(iso) {
-  const a = daIso(iso), b = daIso(spostaGiorni(iso, 6)), mese = (d) => MESI[d.m - 1].slice(0, 3);
-  return `${a.d}${a.m === b.m ? '' : ` ${mese(a)}`} – ${b.d} ${mese(b)}`;
-}
-export const nomeFile = (tipo, iso) => (tipo === 'mese' ? `farmacie-di-turno-aprilia-${nomeMese(iso).replace(' ', '-')}.pdf` : `farmacie-di-turno-aprilia-settimana-dal-${daIso(iso).d}-${nomeMese(iso).replace(' ', '-')}.pdf`);
-
-/** I fogli da proporre: settimana, mese e mese prossimo. Il mese prossimo c'è solo quando ha il turno di tutti i giorni: mai un foglio con dei buchi. */
-export function fogliPronti(calendario, oggi) {
-  const mesi = [oggi, giorniDelMese(oggi).at(-1)].map((iso, i) => (i ? spostaGiorni(iso, 1) : iso));
-  const pieno = giorniDelMese(mesi[1]).every((iso) => calendario?.giorni?.[iso]?.length);
-  return [{ tipo: 'settimana', giorno: oggi, id: 'settimana', scritta: 'Turni della settimana', quando: settimanaBreve(oggi) },
-    { tipo: 'mese', giorno: oggi, id: 'mese', scritta: 'Turni del mese', quando: maiuscola(nomeMese(oggi)) },
-    ...(pieno ? [{ tipo: 'mese', giorno: mesi[1], id: 'mese-dopo', scritta: 'Mese prossimo', quando: maiuscola(nomeMese(mesi[1])) }] : [])];
+export const nomeFile = (iso) => `farmacie-di-turno-aprilia-${nomeMese(iso).replace(' ', '-')}.pdf`;
+/** I giorni del mese divisi per settimana, da lunedì. */
+export function settimaneDelMese(iso) {
+  const settimane = [];
+  for (const g of giorniDelMese(iso)) { if (!settimane.length || settimanaDi(g) === 1) settimane.push([]); settimane.at(-1).push(g); }
+  return settimane;
 }
 
-// ---------- pezzi uguali nei due fogli ----------
+/** I mesi da proporre: questo e il prossimo, che c'è solo quando ha il turno di tutti i giorni: mai un foglio con dei buchi. */
+export function mesiPronti(calendario, oggi) {
+  const dopo = spostaGiorni(giorniDelMese(oggi).at(-1), 1), pieno = giorniDelMese(dopo).every((iso) => calendario?.giorni?.[iso]?.length);
+  return [{ giorno: oggi, id: 'mese', scritta: 'Turni del mese', quando: maiuscola(nomeMese(oggi)) }, ...(pieno ? [{ giorno: dopo, id: 'mese-dopo', scritta: 'Mese prossimo', quando: maiuscola(nomeMese(dopo)) }] : [])];
+}
+
+// ---------- testata e fondo ----------
 
 function testata(F, titolo) {
   F.riquadro(0, 0, A4.largo, 90, { colore: C.verde });
@@ -105,22 +98,20 @@ function fondo(F, { calendario }) {
 }
 
 /** Il numero di telefono con la cornetta: toccandolo dal telefono parte la chiamata. I numeri sono lunghi uguali o quasi: si parte sempre dallo stesso punto, così stanno in colonna. */
-function telefono(F, f, x, centro, { misura, pieno = false }) {
+function telefono(F, f, x, centro, misura) {
   if (!linkChiama(f)) return;
-  const testo = numeroLeggibile(f.telefono), s = misura / 17, stacco = misura * 1.5, posto = F.larghezza('06 00000000', { misura, peso: 'forte' }), l = posto + stacco + (pieno ? 24 : 0), sinistra = x - l, dentro = sinistra + (pieno ? 11 : 0);
-  if (pieno) F.riquadro(sinistra, centro - misura, l, misura * 2, { colore: C.verde, raggi: misura });
-  F.forma(CORNETTA, dentro - 3 * s, centro - 12.5 * s, s, pieno ? C.lime : C.verde);
-  F.testo(testo, dentro + stacco, centro + misura * 0.35, { misura, peso: 'forte', colore: pieno ? C.bianco : C.testo, entro: posto });
+  const s = misura / 17, stacco = misura * 1.5, posto = F.larghezza('06 00000000', { misura, peso: 'forte' }), l = posto + stacco, sinistra = x - l;
+  F.forma(CORNETTA, sinistra - 3 * s, centro - 12.5 * s, s, C.verde);
+  F.testo(numeroLeggibile(f.telefono), sinistra + stacco, centro + misura * 0.35, { misura, peso: 'forte', colore: C.testo, entro: posto });
   F.legame(linkChiama(f), sinistra, centro - misura, l, misura * 2);
 }
 
 // ---------- il mese ----------
 
 /** Un blocco per settimana, una riga per giorno. */
-function disegnaMese(F, giorni, di) {
-  const settimane = [];
-  for (const iso of giorni) { if (!settimane.length || settimanaDi(iso) === 1) settimane.push([]); settimane.at(-1).push(iso); }
-  const sopra = 107, stacco = 7, alta = Math.min(22, (725 - sopra - stacco * (settimane.length - 1)) / giorni.length);
+function disegnaMese(F, mese, di) {
+  const settimane = settimaneDelMese(mese), quanti = settimane.flat().length;
+  const sopra = 107, stacco = 7, alta = Math.min(22, (725 - sopra - stacco * (settimane.length - 1)) / quanti);
   let y = sopra;
   for (const settimana of settimane) {
     settimana.forEach((iso, i) => {
@@ -138,7 +129,7 @@ function disegnaMese(F, giorni, di) {
         if (l.length === 1) { // con due farmacie lo stesso giorno restano i nomi: la via e il numero non ci starebbero
           F.testo(dove(l[0]), MARGINE + 288, base, { misura: 9.4, peso: 'medio', colore: C.grigio, entro: 140 });
           F.legame(linkMappa(l[0]), MARGINE + 138, y, 290, alta);
-          telefono(F, l[0], DESTRA - 8, centro, { misura: 10.8 });
+          telefono(F, l[0], DESTRA - 8, centro, 10.8);
         }
       }
       y += alta;
@@ -148,36 +139,11 @@ function disegnaMese(F, giorni, di) {
   }
 }
 
-// ---------- la settimana ----------
-
-function disegnaSettimana(F, giorni, di) {
-  const sopra = 108, stacco = 8, alta = (724 - sopra - stacco * 6) / 7;
-  giorni.forEach((iso, i) => {
-    const y = sopra + i * (alta + stacco), centro = y + alta / 2, festa = eFestivo(daIso(iso)), tinta = festa ? C.arancio : C.verde, l = di(iso), x = MARGINE + 104, nome = nomeFesta(iso);
-    F.riquadro(MARGINE, y, LARGO, alta, { colore: festa ? C.pesca : C.bianco, bordo: festa ? '#F3CFAE' : C.linea, raggi: 12 });
-    F.riquadro(MARGINE, y, 86, alta, { colore: tinta, raggi: [12, 0, 0, 12] });
-    F.testo(maiuscola(nomeGiorno(iso)), MARGINE + 43, y + 20, { misura: 11, peso: 'forte', colore: C.bianco, da: 'centro' });
-    F.testo(String(daIso(iso).d), MARGINE + 43, y + 50, { misura: 30, peso: 'forte', colore: C.bianco, da: 'centro', stretto: -0.6 });
-    F.testo(MESI[daIso(iso).m - 1], MARGINE + 43, y + 66, { misura: 10, peso: 'medio', colore: C.bianco, da: 'centro' });
-    if (!l.length) { if (nome) F.testo(nome, x, centro - 21, { misura: 10, peso: 'forte', colore: C.arancio }); F.testo(SENZA, x, centro - 1, { misura: 14, peso: 'forte', colore: C.grigio }); F.testo('Controlla su aprilialive.it/farmacie', x, centro + 16, { misura: 10.5, peso: 'medio', colore: C.grigio }); return; }
-    const passo = alta / l.length;
-    l.forEach((f, k) => {
-      const c = y + passo * (k + 0.5), piccolo = l.length > 1, conFesta = nome && !piccolo;
-      if (conFesta) F.testo(nome, x, c - 20, { misura: 10, peso: 'forte', colore: C.arancio });
-      F.testo(senzaNote(f), x, c + (conFesta ? 2 : -2), { misura: piccolo ? 13 : 18, peso: 'forte', colore: C.testo, stretto: -0.2, entro: 262 });
-      F.testo(dove(f), x, c + (piccolo ? 12 : conFesta ? 19 : 16), { misura: piccolo ? 10 : 12, peso: 'medio', colore: C.grigio, entro: 262 });
-      F.legame(linkMappa(f), x, c - passo / 2, 262, passo);
-      telefono(F, f, DESTRA - 14, c, { misura: piccolo ? 11 : 15, pieno: true });
-    });
-  });
-}
-
-/** Il file del mese o della settimana (da quel giorno in poi). caratteri: { medio, forte } letti con leggiCarattere. */
-export function pdfTurni(tipo, giorno, { calendario, turno, elenco, caratteri }) {
-  const mese = tipo === 'mese', titolo = mese ? maiuscola(nomeMese(giorno)) : nomeSettimana(giorno), di = (iso) => turniDelGiorno(calendario, turno, iso, elenco);
-  const F = foglio(caratteri, { titolo: `Farmacie di turno ad Aprilia, ${mese ? nomeMese(giorno) : nomeSettimana(giorno).toLowerCase()}` });
-  testata(F, titolo);
-  if (mese) disegnaMese(F, giorniDelMese(giorno), di); else disegnaSettimana(F, giorniDellaSettimana(giorno), di);
+/** Il file del mese in cui cade quel giorno. caratteri: { medio, forte } letti con leggiCarattere. */
+export function pdfTurni(giorno, { calendario, turno, elenco, caratteri }) {
+  const F = foglio(caratteri, { titolo: `Farmacie di turno ad Aprilia, ${nomeMese(giorno)}` });
+  testata(F, maiuscola(nomeMese(giorno)));
+  disegnaMese(F, giorno, (iso) => turniDelGiorno(calendario, turno, iso, elenco));
   fondo(F, { calendario });
   return F.file();
 }
@@ -192,34 +158,5 @@ const caratteri = () => (pronti ??= Promise.all(['medio', 'forte'].map(async (pe
 /** iPhone apre il menù di condivisione solo subito dopo il tocco: i caratteri si prendono prima. */
 export const preparaPdf = () => { if (eIos()) caratteri().catch(() => {}); };
 
-/**
- * Prepara il PDF e lo dà nel modo giusto per ogni dispositivo. Restituisce 'scaricato', 'condiviso', 'annullato' o 'notifica' (lo scarica l'app Android).
- * - App Android: non può salvare un file fatto dalla pagina, quindi scarica quello già pronto sul sito (sito/genera.mjs, cartella pdf).
- * - iPhone e iPad: il menù di condivisione, con Stampa, Salva su File e WhatsApp.
- * - Tutti gli altri: tra i download.
- */
-export async function daiPdf(tipo, giorno, dati) {
-  const nome = nomeFile(tipo, giorno);
-  if (nellApp()) {
-    const pronto = `${INDIRIZZO_APP}pdf/${nome}`;
-    if (!(await fetch(pronto, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(8000) })).ok) throw new Error('PDF non ancora pronto');
-    location.href = pronto;
-    return 'notifica';
-  }
-  const file = new File([await pdfTurni(tipo, giorno, { ...dati, caratteri: await caratteri() })], nome, { type: 'application/pdf' });
-  if (eIos() && navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file] }); return 'condiviso'; } catch (e) { if (e?.name === 'AbortError') return 'annullato'; } // altri errori: si scarica
-  }
-  const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(file), download: nome });
-  document.body.append(link); link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-  return 'scaricato';
-}
-
-/** Cosa dire dopo: [parola breve nel pulsante, avviso]. */
-export const ESITI_PDF = {
-  scaricato: ['Scaricato', 'PDF scaricato: lo trovi tra i download'],
-  condiviso: ['Fatto', null], annullato: [null, null],
-  notifica: ['In arrivo', 'Scarico il PDF. Quando ha finito, tocca la notifica.'],
-  errore: ['Riprova', 'Non riesco a preparare il PDF. Controlla la connessione e riprova.']
-};
+/** Prepara il PDF del mese e lo dà (consegna.js). */
+export const daiPdf = (giorno, dati) => consegna(nomeFile(giorno), async () => pdfTurni(giorno, { ...dati, caratteri: await caratteri() }));
