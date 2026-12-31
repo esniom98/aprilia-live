@@ -1,18 +1,13 @@
 // Schermata "Rifiuti": scelta della zona (la prima volta) e poi oggi, domani e i prossimi giorni. Si apre dalla scheda Rifiuti del menù.
 import { h, icona, collegamento } from './dom.js';
 import { indirizzo } from './indirizzi.js';
-import { TIPI, NOMI, ZONE, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, prossimiGiorni, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno, nomeGiornoBreve, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi } from './rifiuti.js';
+import { GLIFI, TIPI, NOMI, ZONE, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorniZona, oggiIso, tipoDelGiorno, tipoUsuale, prossimiGiorni, dateDelTipo, avvisoFeste, dataEstesa, nomeGiorno, nomeGiornoBreve, numeroGiorno, giornoEMese, ultimoGiorno, luoghiBrevi } from './rifiuti.js';
+import { nomeFesta } from './farmacie.js';
+import { nomeMese, settimaneDelMese, preparaPdf } from './pdf-turni.js';
+import { mesiPronti, daiPdfRifiuti } from './pdf-rifiuti.js';
+import { apriAnteprima } from './anteprima.js';
 import { cosaButto } from './viste-rifiuti-butto.js';
 
-// Un simbolo per rifiuto, scelto per riconoscerlo a colpo d'occhio (e il nome è sempre scritto accanto: il colore da solo non basta).
-export const GLIFI = {
-  O: 'M12 8c-1.2-1.6-4.8-1.8-6 1.2-1.4 3.6.8 9.8 3.6 9.8 1.2 0 1.7-.7 2.4-.7s1.2.7 2.4.7c2.8 0 5-6.2 3.6-9.8-1.2-3-4.8-2.8-6-1.2zM12 8c0-2 .8-3.4 2.4-4', // mela
-  C: 'M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h5M9.5 15.5h5', // foglio
-  PM: 'M9.5 3h5M10 3v3l-1.8 2.4V20a1 1 0 0 0 1 1h5.6a1 1 0 0 0 1-1V8.4L14 6V3M8.2 12h7.6M8.2 16h7.6', // bottiglia
-  V: 'M8 3.5h8v3H8zM6.5 6.5h11v14a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1zM9.5 11v6', // barattolo
-  SR: 'M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6', // bidone
-  '-': 'M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM6.5 6.5l11 11' // cerchio barrato
-};
 export const BIDONE = GLIFI.SR;
 
 /** Tessera colorata con il simbolo del rifiuto. */
@@ -54,6 +49,31 @@ function grande(tipo, etichetta, data) {
   return h('section', { class: `rif-grande rif-${niente ? 'N rif-nessuna' : tipo}`, 'aria-label': `${etichetta}, ${dataEstesa(data)}: ${NOMI[tipo]}` },
     tessera(tipo, 'tess-grande'),
     h('div', { 'aria-hidden': 'true' }, h('span', { class: 'rif-etichetta' }, `${etichetta}, ${nomeGiorno(data)} ${numeroGiorno(data)}`), h('strong', {}, niente ? `${etichetta === 'OGGI' ? 'Oggi' : 'Domani'} non c'è raccolta` : NOMI[tipo]), niente && h('span', { class: 'rif-niente-sotto' }, 'Non esporre nulla')));
+}
+
+/** L'anteprima del mese: gli stessi giorni del PDF, ma grandi da leggere sul telefono. Da qui si scarica. */
+function apriMese(dati, zona, giorno) {
+  const oggi = oggiIso();
+  const riga = (iso) => {
+    const tipo = tipoDelGiorno(dati, zona, iso), niente = tipo === '-', domenica = nomeGiorno(iso) === 'domenica';
+    const festa = niente && !domenica, cambia = !niente && tipo !== tipoUsuale(dati, zona, iso);
+    const sopra = [iso === oggi && 'Oggi', festa && nomeFesta(iso), cambia && 'Giorno cambiato'].filter(Boolean).join(' · ');
+    return h('li', { class: `rif-${niente ? 'N' : tipo}${festa ? ' festa' : ''}${cambia ? ' cambia' : ''}${iso === oggi ? ' oggi' : ''}${iso < oggi ? ' passato' : ''}` },
+      h('span', { class: 'ant-data' }, h('small', {}, nomeGiornoBreve(iso)), h('strong', {}, String(numeroGiorno(iso)))),
+      h('span', { class: 'ant-testo' }, sopra && h('em', {}, sopra), h('strong', {}, NOMI[tipo])), tessera(tipo));
+  };
+  apriAnteprima({ classe: 'ant-rif', sopra: `Raccolta differenziata · Zona ${zona}`, titolo: nomeMese(giorno).replace(/^./, (c) => c.toUpperCase()), settimane: settimaneDelMese(giorno).map((s) => s.map(riga)),
+    avviso: 'Scioperi e avvisi dell\'ultimo momento sono sul sito di Progetto Ambiente.', dai: () => daiPdfRifiuti(giorno, { dati, zona }) });
+}
+
+/** "Calendario del mese": un tasto per mese apre l'anteprima. Non c'è se di nessun mese si conoscono tutti i giorni. */
+function riquadroMese(dati, zona) {
+  const mesi = mesiPronti(dati, zona, oggiIso());
+  if (!mesi.length) return null;
+  preparaPdf();
+  return h('section', { class: 'pdf-turni rif-mese', 'aria-label': 'Calendario del mese' },
+    h('div', { class: 'pdf-testa' }, h('img', { src: 'icone/pdf.svg', alt: '', width: 25, height: 30 }), h('span', {}, h('strong', {}, 'Calendario del mese'), h('small', {}, 'Da guardare o scaricare in PDF'))),
+    h('div', { class: 'pdf-tasti' }, ...mesi.map(({ giorno, id, quando }) => h('button', { type: 'button', class: 'pdf-tasto', 'data-fuoco': `pdf-${id}`, 'aria-label': `Raccolta di ${quando}`, onclick: () => apriMese(dati, zona, giorno) }, quando))));
 }
 
 const linguette = (ctx) => h('div', { class: 'segmenti larghi rif-linguette', role: 'group', 'aria-label': 'Che cosa vedere' },
@@ -100,6 +120,7 @@ function calendarioZona(ctx) {
       h('button', { type: 'button', class: 'rif-cambia', onclick: () => { ctx.scegliZonaRifiuti = true; ctx.ridisegna(); }, 'aria-label': `Cambia zona: ora è la zona ${zona}` }, 'Cambia')),
     grande(giorni[0].tipo, 'OGGI', giorni[0].data),
     domani && grande(domani.tipo, 'DOMANI', domani.data),
+    riquadroMese(dati, zona),
     h('h2', { class: 'rif-sezione' }, filtro ? `${NOMI[filtro]}: prossime date` : 'I prossimi giorni'),
     h('div', { class: 'rif-filtri', role: 'group', 'aria-label': 'Mostra un solo rifiuto' }, chip(null), ...TIPI.map(chip)),
     h('ul', { class: 'rif-giorni scheda-oggi' }, ...(filtro ? dateDelTipo(dati, zona, oggi, filtro).map(rigaData) : giorni.map(riga))),

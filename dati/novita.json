@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, per l'admin: dalla 0.32.0 l'app non la mostra. Da qui si prendono le voci per la finestra di aggiornamento (versione.json). La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.39.0",
+      "data": "2026-12-31",
+      "titolo": "La raccolta differenziata del mese",
+      "voci": [
+        { "tipo": "novita", "sezione": "rifiuti", "titolo": "Calendario del mese", "testo": "Tocchi il mese e vedi cosa si ritira ogni giorno nella tua zona. Da lì scarichi il PDF da stampare." }
+      ]
+    },
+    {
       "versione": "0.38.0",
       "data": "2026-12-31",
       "titolo": "I turni del mese nell'app",

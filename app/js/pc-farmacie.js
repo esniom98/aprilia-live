@@ -6,12 +6,11 @@ import { turniAdesso, quandoTurno, orarioTurno, filtraFarmacie, raggruppa, testo
   turniDelGiorno, prossimoTurno, ultimoGiorno, giornoFarmacia, calendarioValido, oggiAprilia, spostaGiorni, settimanaDi, daIso, nomeGiorno, dataParole, MESI, SERVIZI, serviziDi, conServizio,
   distanzaKm, testoDistanza, messaggioTurno, messaggioSettimana, pulisciNome } from './farmacie.js';
 import { daiPdf, mesiPronti, preparaPdf, nomeMese } from './pdf-turni.js';
-import { daPulsante } from './consegna.js';
 import { dataEstesa, oggiIso } from './rifiuti.js';
 import { gruppiDi, linkChiama as chiama } from './numeri.js';
 import { mappaViva, allarga } from './mappa.js';
 import { INDIRIZZO_APP } from './config.js';
-import { fuori, segno, pillola, riquadro, numero, mappa, campo, finestra, maiuscola, nota, BORDI_MAPPA, vistePunti, tastiViste, versoIlPunto } from './pc-pezzi.js';
+import { fuori, segno, pillola, riquadro, numero, mappa, campo, finestra, maiuscola, nota, BORDI_MAPPA, vistePunti, tastiViste, versoIlPunto, tastoPdfMese } from './pc-pezzi.js';
 
 const PAGINA_TURNO = 'https://www.farmaciediturno.org/comune.asp?cod=59001';
 const CENTRO = { lat: 41.5945, lon: 12.6505 };
@@ -41,14 +40,7 @@ function scheda(ctx, f, dati) {
 
 // ---------- calendario del mese grande ----------
 
-/** Un pulsante per scaricare il PDF di un mese: il foglio con scritto PDF, cosa c'è dentro e di quando. Dice da solo com'è andata. */
-function tastoPdf(ctx, dati, { giorno, id, scritta, quando }) {
-  const sotto = h('small', {}, quando);
-  const tasto = h('button', { type: 'button', class: 'pc-pdf', title: `Scarica il PDF: ${quando}`, 'aria-label': `${scritta}, ${quando}: scarica il PDF`, 'data-fuoco': `pdf-${id}`,
-    onclick: () => daPulsante(tasto, sotto, () => daiPdf(giorno, { calendario: ctx.calendario, turno: ctx.turno, elenco: dati.farmacie })) },
-  h('img', { src: 'icone/pdf.svg', alt: '', width: 30, height: 36 }), h('span', {}, h('b', {}, scritta), sotto), segno('scarica'));
-  return tasto;
-}
+const tastoPdf = (ctx, dati, mese) => tastoPdfMese(mese, () => daiPdf(mese.giorno, { calendario: ctx.calendario, turno: ctx.turno, elenco: dati.farmacie }));
 
 function calendarioGrande(ctx, dati, giorno) {
   const oggi = oggiAprilia(), di = (iso) => turniDelGiorno(ctx.calendario, ctx.turno, iso, dati.farmacie);

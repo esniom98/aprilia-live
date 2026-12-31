@@ -1,5 +1,6 @@
 // Versione per computer: i pezzi usati da tutte le pagine (collegamenti, riquadri, simboli, campo di ricerca, finestre).
 import { h, icona } from './dom.js';
+import { daPulsante } from './consegna.js';
 import { urlSicuro } from './logica.js';
 import { indirizzo } from './indirizzi.js';
 import { copia } from './viste-numeri.js';
@@ -81,6 +82,14 @@ export function finestra(titolo, ...figli) {
   document.body.append(d);
   d.showModal();
   return d;
+}
+
+/** Un pulsante per scaricare il PDF di un mese: il foglio con scritto PDF, cosa c'è dentro e di quando. Dice da solo com'è andata. dai: consegna il file (consegna.js). */
+export function tastoPdfMese({ id, scritta, quando }, dai) {
+  const sotto = h('small', {}, quando);
+  const tasto = h('button', { type: 'button', class: 'pc-pdf', title: `Scarica il PDF: ${quando}`, 'aria-label': `${scritta}, ${quando}: scarica il PDF`, 'data-fuoco': `pdf-${id}`, onclick: () => daPulsante(tasto, sotto, dai) },
+    h('img', { src: 'icone/pdf.svg', alt: '', width: 30, height: 36 }), h('span', {}, h('b', {}, scritta), sotto), segno('scarica'));
+  return tasto;
 }
 
 export const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);

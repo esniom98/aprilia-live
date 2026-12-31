@@ -11,7 +11,8 @@ import { gruppiDi, numeriValidi, statoVoce, corrisponde, semplice, linkChiama as
 import { TIPI_CARBURANTE, CENTRO, tipoValido, nomeTipo, carburantiValidi, carburantiRecenti, quandoLetti, euro, classifica, piuVicini, testoKm, linkPortami, fascia, risparmio, LITRI_PIENO } from './carburanti.js';
 import { segniPrezzi, unita, sottoIlPrezzo, quando as aggiornato } from './viste-carburanti.js';
 import { mappaViva } from './mappa.js';
-import { fuori, segno, tempo, pillola, riquadro, numero, mappa, campo, maiuscola, nota, BORDI_MAPPA, vistePunti, tastiViste, versoIlPunto } from './pc-pezzi.js';
+import { fuori, segno, tempo, pillola, riquadro, numero, mappa, campo, maiuscola, nota, BORDI_MAPPA, vistePunti, tastiViste, versoIlPunto, tastoPdfMese } from './pc-pezzi.js';
+import { mesiPronti, daiPdfRifiuti } from './pdf-rifiuti.js';
 
 const adesso = (quando) => { const m = adessoAprilia(quando).minuti; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
 const dataEOra = (quando) => `${maiuscola(dataEstesa(oggiIso(quando)))}, ore ${adesso(quando)}`;
@@ -43,9 +44,10 @@ function calendario(ctx, zona, oggi) {
     return h('li', { class: `pc-giorno ${tipo && tipo !== '-' ? `rif-${tipo}` : 'niente'}${data < oggi ? ' passato' : ''}${data === oggi ? ' oggi' : ''}`, 'aria-label': `${dataEstesa(data)}: ${tipo ? NOMI[tipo] : 'non si sa'}${feste ? ', cambiato per le feste' : ''}`, 'aria-current': data === oggi ? 'date' : null },
       h('b', {}, String(numeroGiorno(data))), h('span', {}, tipo ? (tipo === '-' ? 'Nessuna' : NOMI[tipo]) : ''), feste && h('small', { title: 'Giorno cambiato per le feste' }, 'FESTE'));
   };
-  const pdf = ctx.rifiuti.zone[String(zona)].pdf;
-  return riquadro(`Dal ${giornoEMese(giorni[0])} al ${giornoEMese(giorni[27])}`, { class: 'pc-calendario', aLato: pdf && fuori(pdf, { class: 'pc-mappa' }, segno('foglio'), 'Calendario PDF') },
-    h('div', { class: 'pc-settimana', 'aria-hidden': 'true' }, ...['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'].map((x) => h('span', {}, x))), h('ul', { class: 'pc-giorni' }, ...giorni.map(casella)));
+  const pdf = ctx.rifiuti.zone[String(zona)].pdf, mesi = mesiPronti(ctx.rifiuti, zona, oggi);
+  return riquadro(`Dal ${giornoEMese(giorni[0])} al ${giornoEMese(giorni[27])}`, { class: 'pc-calendario', aLato: pdf && fuori(pdf, { class: 'pc-mappa' }, segno('foglio'), 'Calendario ufficiale') },
+    h('div', { class: 'pc-settimana', 'aria-hidden': 'true' }, ...['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'].map((x) => h('span', {}, x))), h('ul', { class: 'pc-giorni' }, ...giorni.map(casella)),
+    mesi.length > 0 && h('div', { class: 'pc-rif-mesi' }, ...mesi.map((m) => tastoPdfMese(m, () => daiPdfRifiuti(m.giorno, { dati: ctx.rifiuti, zona })))));
 }
 
 export function rifiuti(ctx) {

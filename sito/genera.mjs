@@ -10,7 +10,9 @@ import { tutteLePagine, sicuro } from './pagine.mjs';
 import { paginaComputer } from './computer.mjs';
 import { anteprima } from './anteprime.mjs';
 import { pdfTurni, nomeFile, mesiPronti } from '../app/js/pdf-turni.js';
+import { pdfRifiuti, nomeFileRifiuti, mesiPronti as mesiRifiuti } from '../app/js/pdf-rifiuti.js';
 import { leggiCarattere } from '../app/js/pdf.js';
+import { ZONE } from '../app/js/rifiuti.js';
 import { oggiAprilia, spostaGiorni, calendarioValido } from '../app/js/farmacie.js';
 
 export const DOMINIO = 'https://aprilialive.it';
@@ -101,14 +103,15 @@ export async function statoPubblicato(scarica = fetch) {
   return null;
 }
 
-/** I PDF dei turni già pronti, in /pdf: servono all'app Android, che scarica solo file con un indirizzo. Anche per i due giorni dopo, se la pubblicazione salta. */
+/** I PDF del mese già pronti, in /pdf (turni delle farmacie e raccolta differenziata di ogni zona): servono all'app Android, che scarica solo file con un indirizzo. Anche per i due giorni dopo, se la pubblicazione salta. */
 async function scriviPdf(uscita, dati, quando) {
-  const calendario = dati['calendario-turni'];
-  if (!calendarioValido(calendario)) return;
+  const calendario = dati['calendario-turni'], rifiuti = dati.rifiuti, giorni = [0, 1, 2].map((n) => spostaGiorni(oggiAprilia(quando), n));
   const caratteri = Object.fromEntries(await Promise.all(['medio', 'forte'].map(async (peso) => [peso, leggiCarattere(await readFile(join(RADICE, 'app', 'font', `manrope-${peso}.ttf`)))])));
+  const fogli = new Map(); // nome del file -> come si fa
+  if (calendarioValido(calendario)) for (const { giorno } of giorni.flatMap((g) => mesiPronti(calendario, g))) fogli.set(nomeFile(giorno), () => pdfTurni(giorno, { calendario, turno: dati.turno, elenco: dati.farmacie.farmacie, caratteri }));
+  for (const { n: zona } of ZONE) for (const { giorno } of giorni.flatMap((g) => mesiRifiuti(rifiuti, zona, g))) fogli.set(nomeFileRifiuti(zona, giorno), () => pdfRifiuti(giorno, { dati: rifiuti, zona, caratteri }));
   await mkdir(join(uscita, 'pdf'), { recursive: true });
-  const fogli = new Map([0, 1, 2].flatMap((n) => mesiPronti(calendario, spostaGiorni(oggiAprilia(quando), n))).map((x) => [nomeFile(x.giorno), x.giorno]));
-  for (const [nome, giorno] of fogli) await writeFile(join(uscita, 'pdf', nome), await pdfTurni(giorno, { calendario, turno: dati.turno, elenco: dati.farmacie.farmacie, caratteri }));
+  for (const [nome, crea] of fogli) await writeFile(join(uscita, 'pdf', nome), await crea());
 }
 
 export async function genera(uscita, quando = new Date(), prima = null) {
@@ -121,7 +124,7 @@ export async function genera(uscita, quando = new Date(), prima = null) {
     dati[nome] = JSON.parse(testo);
     await writeFile(join(uscita, 'dati', `${nome}.json`), testo);
   }
-  await scriviPdf(uscita, dati, quando).catch((e) => console.log(`::warning::PDF dei turni non scritti: ${e.message}`));
+  await scriviPdf(uscita, dati, quando).catch((e) => console.log(`::warning::PDF del mese non scritti: ${e.message}`));
   const modello = await readFile(join(RADICE, 'app', 'index.html'), 'utf8');
   const scritte = JSON.parse(await readFile(join(RADICE, 'dati', 'config', 'pagine-google.json'), 'utf8')).pagine;
   const pagine = tutteLePagine(dati, quando, scritte);

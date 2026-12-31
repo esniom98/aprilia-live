@@ -1,9 +1,9 @@
 // Rifiuti > Cosa butto?: si scrive un oggetto e si vede in quale contenitore va; sotto, l'Ecocentro per tutto il resto.
 import { h, icona } from './dom.js';
-import { TIPI, cercaOggetto, cosaButtoValido, doveVa } from './rifiuti.js';
+import { GLIFI, TIPI, cercaOggetto, cosaButtoValido, doveVa } from './rifiuti.js';
 import { gruppiDi, statoVoce, linkChiama, linkMappa } from './numeri.js';
 import { lente } from './viste-farmacie.js';
-import { tessera, GLIFI } from './viste-rifiuti.js';
+import { tessera } from './viste-rifiuti.js';
 
 const SPESSO = ['Pile', 'Olio', 'Farmaci', 'Lampadine', 'Scontrini', 'Polistirolo'];
 

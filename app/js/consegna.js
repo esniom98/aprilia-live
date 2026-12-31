@@ -1,4 +1,4 @@
-// Dà un PDF nel modo giusto per ogni dispositivo. Non sa cosa c'è dentro: lo usano i turni delle farmacie (pdf-turni.js) e può usarlo ogni altro foglio.
+// Dà un PDF nel modo giusto per ogni dispositivo. Non sa cosa c'è dentro: lo usano i turni delle farmacie (pdf-turni.js) e la raccolta differenziata (pdf-rifiuti.js).
 import { INDIRIZZO_APP } from './config.js';
 import { nellApp, eIos } from './installa.js';
 

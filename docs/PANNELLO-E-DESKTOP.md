@@ -127,7 +127,7 @@ Stesso codice dell'app: su schermi larghi cambia la disposizione. Ogni scheda ha
 | **Notizie** | Notizia principale, griglia con foto, "Le più raccontate", scelta delle categorie |
 | **Farmacie** | Di turno adesso in grande, turni di domani, elenco di quelle aperte con telefono e mappa |
 | **Trasporti** | Parto da e vado a, passaggi numerati, percorso sulla mappa, alternative, partenze verso Roma, linee urbane |
-| **Rifiuti** | Zona, ritiro di oggi, prossimi giorni, calendario di quattro settimane a colori, "Cosa butto?", ecocentro ed eco sportello |
+| **Rifiuti** | Zona, ritiro di oggi, prossimi giorni, calendario di quattro settimane a colori, PDF del mese (dalla 0.39.0), "Cosa butto?", ecocentro ed eco sportello |
 | **Meteo** | Adesso, le prossime ore divise in quattro momenti della giornata con l'ora per ora di quello scelto (0.28.0), sette giorni, vento, umidità, raggi UV, aria, tramonto |
 | **Necrologi** | Prossimi funerali per giorno, annunci recenti, ricerca, contatto per i familiari. Fuori da Google |
 | **Carburanti** | Il più economico in evidenza con il risparmio su 50 litri, elenco dal più economico o dal più vicino, scelta del carburante, mappa dei prezzi accanto |

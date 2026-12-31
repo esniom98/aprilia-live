@@ -81,6 +81,11 @@ Simone sceglie **C1 · Elenco a righe**. **I bus urbani si tolgono per ora** (tr
 
 > **Dalla 0.27.0 (28/12):** la pagina ha due linguette, **Calendario** (Oggi, Domani e i prossimi giorni; il "Domani in grande" della 0.27.0 è stato tolto nella 0.27.1 perché confondeva) e **Cosa butto?** (ricerca sugli oggetti di `dati/cosa-butto.json`, "Si cercano spesso", Ecocentro con aperto/chiuso). Indietro dalla seconda torna al calendario. L'orario ufficiale per esporre i sacchi non l'abbiamo trovato, quindi l'app non lo scrive. Da valutare più avanti: promemoria nel calendario del telefono.
 
+> **Dalla 0.39.0 (31/12, richiesta di Simone: "una cosa simile" alle farmacie):** riquadro **Calendario del mese** sotto Oggi e Domani, con un tasto per mese. Apre l'anteprima a tutto schermo per la zona scelta (una riga per giorno, con il colore del rifiuto, le feste e i giorni cambiati) e da lì si scarica il **PDF**: un foglio A4 a elenco, una riga per giorno con colore e simbolo del rifiuto, zona e località in alto, codice da inquadrare e numero verde. Su computer i tasti del PDF sono sotto il calendario.
+> - Codice: `app/js/pdf-rifiuti.js` (foglio, mesi da proporre, nome del file), `apriMese` in `viste-rifiuti.js`; anteprima e scaricamento sono quelli delle farmacie (`anteprima.js`, `consegna.js`). Per l'app Android `sito/genera.mjs` prepara i fogli di tutte le zone in `/pdf`.
+> - Si propongono questo mese e il prossimo, **solo se di quel mese si conoscono tutti i giorni**. Per questo il raccoglitore ora tiene tutto il mese in corso, non solo gli ultimi 14 giorni.
+> - Proposte del foglio (A calendario a colori, B elenco: **Simone sceglie B**) in `app-prove/rifiuti/pdf-mese-31-12/`.
+
 **Cosa c'è (controllato il 21/12/2026 su [progettoambientespa.it/zone](https://www.progettoambientespa.it/zone/)).** Il servizio è di Progetto Ambiente. Aprilia ha **6 zone**:
 - Zona 1: Bellavista, Campoleone, Casalazzara, Colli del Sole, Poggio, Sassi Rossi, Torre Bruna, Tre Colli, Tufello, Vallelata, via Apriliana.
 - Zona 2: Acqua Solfa, Campo del Fico, Casello 45, Fossignano, La Cogna, Pontoni, Salzare, Valle Carniera, via Riserva Nuova.

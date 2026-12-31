@@ -1,5 +1,5 @@
 // Il foglio che sale dal basso e, dentro, l'anteprima di un mese da scaricare in PDF. Non sa cosa mostra: righe, titolo e file li dà chi lo apre
-// (i turni delle farmacie in viste-farmacie-parti.js).
+// (i turni delle farmacie in viste-farmacie-parti.js, la raccolta differenziata in viste-rifiuti.js).
 import { h } from './dom.js';
 import { daPulsante } from './consegna.js';
 import { eIos } from './installa.js';
@@ -28,12 +28,13 @@ export function apriFoglio(nome, ...contenuto) {
 
 /**
  * Un mese a tutto schermo, grande da leggere, con il tasto per il PDF.
+ * classe: i colori del foglio (vuota: verde farmacie; "ant-rif": viola rifiuti, in stile.css).
  * settimane: elenchi di <li> (classi festa, oggi, passato; dentro ant-data, ant-testo, ant-chiama). dai: consegna il PDF (consegna.js) e ne dice l'esito.
  */
-export function apriAnteprima({ sopra, titolo, settimane, avviso, dai }) {
+export function apriAnteprima({ sopra, titolo, settimane, avviso, dai, classe = '' }) {
   const parola = h('span', {}, eIos() ? 'Stampa o salva il PDF' : 'Scarica il PDF');
   const scarica = h('button', { type: 'button', class: 'ant-scarica', onclick: () => daPulsante(scarica, parola, dai) }, h('img', { src: 'icone/pdf.svg', alt: '', width: 25, height: 30 }), parola);
-  apriFoglio(`${sopra}, ${titolo}`, h('div', { class: 'ant' },
+  apriFoglio(`${sopra}, ${titolo}`, h('div', { class: `ant ${classe}`.trim() },
     h('header', {}, h('div', {}, h('small', {}, sopra), h('h2', {}, titolo)), h('button', { type: 'button', class: 'ant-chiudi', 'aria-label': 'Chiudi', onclick: chiudiFoglio }, '✕')),
     h('div', { class: 'ant-giorni' }, ...settimane.map((s) => h('ul', {}, ...s)), avviso && h('p', {}, avviso)),
     h('footer', {}, scarica)));

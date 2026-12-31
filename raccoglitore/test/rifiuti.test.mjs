@@ -94,11 +94,11 @@ test('trova i 6 link nella pagina delle zone, anche con indirizzi nuovi', () => 
   assert.equal(trovaCalendari('<html>niente</html>'), null);
 });
 
-test('unisci: la zona con calendario nuovo prende i giorni nuovi, quelle senza restano, i giorni vecchi spariscono dopo 14 giorni', () => {
-  const vecchio = { aggiornato: '2026-12-01T00:00:00.000Z', zone: { 1: { pdf: 'a', giorni: { '2026-12-01': 'O', '2026-12-20': 'C', '2026-12-21': 'O' } }, 2: { pdf: 'b', giorni: { '2026-12-21': 'V' } } } };
+test('unisci: la zona con calendario nuovo prende i giorni nuovi, quelle senza restano, i giorni vecchi spariscono', () => {
+  const vecchio = { aggiornato: '2026-12-01T00:00:00.000Z', zone: { 1: { pdf: 'a', giorni: { '2026-11-30': 'O', '2026-12-20': 'C', '2026-12-21': 'O' } }, 2: { pdf: 'b', giorni: { '2026-12-21': 'V' } } } };
   const nuovi = { 1: { pdf: 'c', giorni: { '2026-12-22': 'PM', '2026-12-23': 'SR' } } };
   const f = unisci(vecchio, nuovi, { oggi: '2026-12-21', adesso: new Date('2026-12-21T08:00:00Z') });
-  assert.deepEqual(Object.keys(f.zone[1].giorni), ['2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23']); // il 1/12 ha più di 14 giorni
+  assert.deepEqual(Object.keys(f.zone[1].giorni), ['2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23']); // il 30/11 ha più di 14 giorni ed è del mese prima
   assert.equal(f.zone[1].pdf, 'c');
   assert.equal(f.zone[2].giorni['2026-12-21'], 'V');
   assert.equal(f.controllo.ok, true);
@@ -144,4 +144,11 @@ test('scaricaCalendari: legge pagina e PDF, una zona rotta non ferma le altre, r
 
 test('i nomi dei rifiuti sono quelli del calendario', () => {
   assert.deepEqual(Object.keys(CODICI), ['O', 'C', 'PM', 'V', 'SR']);
+});
+
+test('unisci: di tutto il mese in corso non si perde nessun giorno (serve al foglio del mese)', () => {
+  const giorni = Object.fromEntries(['2026-11-30', '2026-12-01', '2026-12-31', '2027-01-01'].map((d) => [d, 'O']));
+  const date = (oggi) => Object.keys(unisci(null, { 1: { pdf: 'a', giorni } }, { oggi }).zone[1].giorni);
+  assert.deepEqual(date('2026-12-31'), ['2026-12-01', '2026-12-31', '2027-01-01']);
+  assert.deepEqual(date('2027-01-02'), ['2026-12-31', '2027-01-01']);
 });
