@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "51ccbb3f40a6",
+   "titolo": "Contenziosi e tributi, la replica del Comune di Aprilia",
+   "sottotitolo": "Bilancio dell'Ente sui ricorsi: 5 vinti su 8 in primo e secondo grado, 3 in Cassazione. Recuperati oltre 4,1 milioni dal 2023.",
+   "link": "https://www.studio93.it/contenziosi-e-tributi-la-replica-del-comune-di-aprilia",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/aU5IliSI2pTuJlp64y61FjDVGeX771Ki4aiMlUBO.jpg",
+   "data": "2026-12-31T11:53:25.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "politica"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"comune di aprilia\" nel titolo, \"del comune\" nel titolo, \"bilancio\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "73adb14b356a",
    "titolo": "Aprilia, il 5 per mille al Comune vale 7.911 euro: le associazioni del territorio raccolgono molto, ma molto di più",
    "sottotitolo": "Sono 278 i contribuenti che hanno scelto di destinare il proprio 5 per mille dell’IRPEF al Comune di Aprilia per il finanziamento delle attività sociali. L’importo, relativo…",
