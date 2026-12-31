@@ -19,9 +19,9 @@ async function testi(giorno, dati) {
 
 test('il foglio del mese ha zona, tutti i giorni, le feste e i giorni cambiati', async () => {
   const righe = await testi('2027-01-10', datiDi(['2027-01'], { '2027-01-01': '-', '2027-01-06': '-', '2027-01-07': 'V' }));
-  assert.ok(['Gennaio 2027', 'Zona 4', 'Capodanno', 'Epifania', 'Cambia'].every((x) => righe.includes(x)));
+  assert.ok(['Gennaio 2027', 'Zona 4', 'Capodanno', 'Epifania', 'Giorno cambiato'].every((x) => righe.includes(x)));
   for (let d = 1; d <= 31; d++) assert.ok(righe.includes(String(d)), `giorno ${d}`);
-  assert.equal(righe.filter((x) => x === 'Nessuna').length, 7); // 5 domeniche e 2 feste
+  assert.equal(righe.filter((x) => x === 'Nessuna raccolta').length, 7); // 5 domeniche e 2 feste
   assert.equal(righe.filter((x) => x === 'Vetro').length, 4); // tre mercoledì e il giovedì cambiato
   assert.ok(!righe.join('').includes('?'), 'nessuna lettera che il carattere non conosce');
 });

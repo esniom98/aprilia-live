@@ -1,15 +1,14 @@
-// Il PDF della raccolta differenziata: un mese e una zona, un foglio A4 con una casella colorata per giorno, da stampare, appendere o mandare.
+// Il PDF della raccolta differenziata: un mese e una zona, un foglio A4 con una riga per giorno del colore del rifiuto, da stampare, appendere o mandare.
 import { foglio, A4 } from './pdf.js';
-import { giorniDelMese, nomeMese, caratteri } from './pdf-turni.js';
+import { giorniDelMese, settimaneDelMese, nomeMese, caratteri } from './pdf-turni.js';
 import { consegna } from './consegna.js';
 import { nomeFesta } from './farmacie.js';
-import { GLIFI, ZONE, giorniZona, tipoDelGiorno, tipoUsuale, numeroGiorno, piuGiorni } from './rifiuti.js';
+import { GLIFI, ZONE, giorniZona, tipoDelGiorno, tipoUsuale, numeroGiorno, nomeGiorno, piuGiorni, NOMI } from './rifiuti.js';
 import { INDIRIZZO_APP } from './config.js';
 
-const C = { viola: '#5B2FB0', chiaro: '#F2ECFB', lime: '#C6F432', testo: '#1B1330', grigio: '#5A5270', bianco: '#FFFFFF', rosso: '#B3382B', rosa: '#FBEDEB', niente: '#F6F4FA' };
-// Per ogni rifiuto: fondo e scritte, gli stessi colori della scheda (css/stile.css)
-const T = { O: ['#8B5E3C', '#FFFFFF'], C: ['#2F6FD6', '#FFFFFF'], PM: ['#EDB500', '#2B2100'], V: ['#1F9D5C', '#FFFFFF'], SR: ['#6B7893', '#FFFFFF'] };
-const RIGHE = { O: ['Organico'], C: ['Carta', 'e cartone'], PM: ['Plastica', 'e metalli'], V: ['Vetro'], SR: ['Secco', 'residuo'] };
+const C = { viola: '#5B2FB0', chiaro: '#F2ECFB', lime: '#C6F432', testo: '#1B1330', grigio: '#5A5270', bianco: '#FFFFFF', rosso: '#B3382B', linea: '#DDD5EA', niente: '#F6F4FA' };
+// Per ogni rifiuto: tessera, simbolo e fondo della riga, gli stessi colori della scheda (css/stile.css)
+const T = { O: ['#8B5E3C', '#FFFFFF', '#F5EDE6'], C: ['#2F6FD6', '#FFFFFF', '#E8F0FC'], PM: ['#EDB500', '#2B2100', '#FFF6D6'], V: ['#1F9D5C', '#FFFFFF', '#E5F6EC'], SR: ['#6B7893', '#FFFFFF', '#ECEEF3'] };
 const M = 34, L = A4.largo - M * 2, D = A4.largo - M;
 const PAGINA = `${INDIRIZZO_APP}rifiuti`;
 // Il codice da inquadrare: apre https://aprilialive.it/rifiuti. Se cambia l'indirizzo va rifatto (una prova controlla che sia questo).
@@ -85,35 +84,33 @@ function fondo(F) {
   F.testo('A cura di Aprilia Live, sito indipendente. Fonte: calendario di Progetto Ambiente.', A4.largo / 2, 826, { misura: 8.4, peso: 'medio', colore: C.grigio, da: 'centro' });
 }
 
-/** Una casella per giorno, dal lunedì alla domenica. */
-function disegnaMese(F, giorni, dati, zona) {
-  const g = 5, l = (L - g * 6) / 7, sopra = 142, primo = (new Date(`${giorni[0]}T12:00Z`).getUTCDay() + 6) % 7, righe = Math.ceil((primo + giorni.length) / 7), a = Math.min(112, (725 - sopra - g * (righe - 1)) / righe);
-  ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'].forEach((x, i) => F.testo(x, M + i * (l + g) + l / 2, 134, { misura: 12, peso: 'forte', colore: i === 6 ? C.rosso : C.testo, da: 'centro' }));
-  giorni.forEach((iso, i) => {
-    const p = primo + i, x = M + (p % 7) * (l + g), y = sopra + Math.floor(p / 7) * (a + g), t = tipoDelGiorno(dati, zona, iso), cx = x + l / 2, dom = p % 7 === 6;
-    if (t === '-') {
-      F.riquadro(x, y, l, a, { colore: dom ? C.niente : C.rosa, raggi: 10 });
-      F.testo(String(numeroGiorno(iso)), x + 9, y + 21, { misura: 17, peso: 'forte', colore: dom ? C.grigio : C.rosso });
-      const f = nomeFesta(iso);
-      if (f && !dom) F.testo(f, x + 9, y + 34, { misura: 8.4, peso: 'forte', colore: C.rosso, entro: l - 14 });
-      F.testo('Nessuna', cx, y + a - 22, { misura: 10, peso: 'medio', colore: dom ? C.grigio : C.rosso, da: 'centro' }); F.testo('raccolta', cx, y + a - 10, { misura: 10, peso: 'medio', colore: dom ? C.grigio : C.rosso, da: 'centro' });
-      return;
-    }
-    const [tinta, su] = T[t], r = RIGHE[t];
-    F.riquadro(x, y, l, a, { colore: tinta, raggi: 10 });
-    F.testo(String(numeroGiorno(iso)), x + 9, y + 21, { misura: 17, peso: 'forte', colore: su });
-    if (tipoUsuale(dati, zona, iso) !== t) { F.riquadro(x + l - 37, y + 8, 32, 13, { colore: C.bianco, raggi: 4 }); F.testo('Cambia', x + l - 21, y + 17.2, { misura: 7.4, peso: 'forte', colore: C.testo, da: 'centro' }); }
-    const lato = Math.min(38, a - 62);
-    F.tratto(GLIFI[t], cx - lato / 2, y + 27 + (a - 62 - lato) / 2, lato, su, 1.7);
-    r.forEach((q, k) => F.testo(q, cx, y + a - 10 - (r.length - 1 - k) * 12.5 - (r.length === 1 ? 5 : 0), { misura: 11.6, peso: 'forte', colore: su, da: 'centro', entro: l - 8 }));
-  });
+/** Un blocco per settimana, una riga per giorno. */
+function disegnaMese(F, giorno, dati, zona) {
+  const sett = settimaneDelMese(giorno);
+  const s = 7; let y = 121; const a = Math.min(22, (725 - y - s * (sett.length - 1)) / sett.flat().length);
+  for (const w of sett) {
+    const y0 = y;
+    w.forEach((iso, i) => {
+      const t = tipoDelGiorno(dati, zona, iso), no = t === '-', b = y + a / 2 + 3.7, R = [i ? 0 : 8, i ? 0 : 8, i === w.length - 1 ? 8 : 0, i === w.length - 1 ? 8 : 0], [tinta, su, tenue] = no ? [C.linea, C.grigio, C.niente] : T[t];
+      F.riquadro(M, y, L, a, { colore: tenue, raggi: R }); F.riquadro(M + 130, y, 30, a, { colore: tinta });
+      if (i) F.linea(M, y, D, y, { colore: C.bianco, spesso: 1 });
+      F.testo(String(numeroGiorno(iso)), M + 22, b + 0.5, { misura: 12.5, peso: 'forte', colore: C.testo, da: 'centro' });
+      F.testo(maiuscola(nomeGiorno(iso)), M + 42, b, { misura: 10.4, peso: 'medio', colore: C.testo });
+      F.tratto(GLIFI[t], M + 145 - 8, y + a / 2 - 8, 16, su, 1.9);
+      F.testo(NOMI[t], M + 172, b, { misura: 12, peso: no ? 'medio' : 'forte', colore: no ? C.grigio : C.testo });
+      const nota = nomeFesta(iso) && nomeGiorno(iso) !== 'domenica' ? nomeFesta(iso) : tipoUsuale(dati, zona, iso) !== t ? 'Giorno cambiato' : '';
+      if (nota) F.testo(nota, D - 12, b, { misura: 9.8, peso: 'forte', colore: C.rosso, da: 'destra' });
+      y += a;
+    });
+    F.riquadro(M, y0, L, y - y0, { bordo: C.linea, raggi: 8, spesso: 0.8 }); y += s;
+  }
 }
 
 /** Il file del mese in cui cade quel giorno. caratteri: { medio, forte } letti con leggiCarattere. */
 export function pdfRifiuti(giorno, { dati, zona, caratteri: lettere }) {
   const F = foglio(lettere, { titolo: `Raccolta differenziata ad Aprilia, zona ${zona}, ${nomeMese(giorno)}` });
   testata(F, zona, giorno);
-  disegnaMese(F, giorniDelMese(giorno), dati, zona);
+  disegnaMese(F, giorno, dati, zona);
   fondo(F);
   return F.file();
 }
