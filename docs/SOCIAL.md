@@ -61,9 +61,11 @@ La musica si aggiunge da Instagram o Facebook al momento di pubblicare.
 
 In `social/facebook/`, senza foto dei giornali:
 - `profilo.png` (1080 x 1080): l'icona attuale dell'app, senza angoli, perché il cerchio lo taglia Facebook. Se cambia l'icona si rifà;
-- `copertina-scura.png` (consigliata, come il video) e `copertina-chiara.png` (come il carosello), 1702 x 630. Computer e telefono la tagliano in modo diverso: le scritte stanno nella parte che resta sempre visibile e in basso a sinistra non c'è niente, perché lì va il profilo.
+- `copertina-facebook-scura.png` (consigliata, come il video) e `copertina-facebook-chiara.png`, 1640 x 924. Simone vedeva tagliata la prima versione: ora scritte e oggetti stanno tutti nel riquadro centrale, che resta visibile da computer e da telefono. `prova-tagli.png` mostra i tagli e non si carica;
+- `video-presentazione.mp4`: la presentazione da 56 secondi con le schermate dell'app senza foto e un disegno sul giornale di carta;
+- `post-presentazione.png` (1080 x 1350): l'immagine del primo post, in alternativa al video.
 
-Si rifanno con `node facebook.cjs` da `social/sorgenti/` (`icona.svg` è la copia di `app/icone/icona.svg`).
+Si rifanno da `social/sorgenti/`: `node registra.cjs senza-foto`, `python giornale-senza-foto.py`, `node video.cjs presentazione senza-foto`, `node facebook.cjs` (`icona.svg` è la copia di `app/icone/icona.svg`).
 
 ## Fonti, citate in ogni immagine
 
@@ -87,6 +89,24 @@ Si rifanno con `node facebook.cjs` da `social/sorgenti/` (`icona.svg` è la copi
 - Il codice da inquadrare serve sulla locandina, non nei post: chi guarda è già sul telefono.
 
 ## Testi dei post
+
+### Primo post della pagina Facebook (con `video-presentazione.mp4` o `post-presentazione.png`)
+
+> Ciao Aprilia! 👋 Questa è la pagina di Aprilia Live, l'app gratuita con le informazioni utili della nostra città.
+>
+> Cosa ci trovi:
+> 💊 la farmacia di turno, da chiamare o raggiungere con un tocco
+> ♻️ cosa ritirano oggi e domani nella tua zona
+> 🚌 bus, Cotral e treni, con gli orari
+> ⛽ i distributori più economici per benzina, gasolio, GPL e metano
+> 📰 i titoli dei giornali locali, da leggere sui loro siti
+> ☀️ il meteo e i numeri utili
+>
+> Niente pubblicità e niente registrazione. Si installa su Android e iPhone da qui: https://aprilialive.it/app
+>
+> È un progetto indipendente, non è l'app del Comune. L'ho fatta per chi vive ad Aprilia: provala e scrivimi nei commenti cosa manca o cosa miglioreresti. E se pensi che possa servire a qualcuno, condividi il post. 💚
+>
+> Fonti: Asl Latina, Federfarma Latina, farmaciediturno.org, Progetto Ambiente, Astral, Cotral, Trenitalia, Ministero delle Imprese e del Made in Italy, Open-Meteo, OpenStreetMap, Aprilia News e altri giornali locali.
 
 ### 1. Lancio, gruppi Facebook (con il carosello)
 
