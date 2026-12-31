@@ -24,14 +24,28 @@ Sette immagini da 1080 x 1350 (vanno bene per Facebook e Instagram): copertina, 
 
 ## Il video (31/12, richiesta di Simone: "si può anche animare?")
 
-**Primo giro, fondo chiaro** (`social/video/aprilia-live-video.mp4`, 29 secondi). Simone lo vuole più leggibile da smartphone, con il telefono al centro, le schede che si muovono quasi subito e il fondo scuro.
+**Primo giro, fondo chiaro** (`social/video/prove/aprilia-live-video.mp4`, 29 secondi). Simone lo vuole più leggibile da smartphone, con il telefono al centro, le schede che si muovono quasi subito e il fondo scuro.
 
-**Secondo giro, fondo scuro** (`social/video/aprilia-live-video-scuro.mp4`, 26 secondi, copertina `copertina-scuro.png`), in attesa del parere di Simone. Verticale 1080 x 1920, senza audio, per storie e reel di Instagram e Facebook:
+**Secondo giro, fondo scuro** (`social/video/prove/aprilia-live-video-scuro.mp4`, 26 secondi). Il fondo va bene; Simone chiede tutto più in alto, tutti i carburanti, le mappe delle farmacie, più spiegazioni su ogni scheda e un finale che inviti a scaricarla. Verticale 1080 x 1920, senza audio, per storie e reel di Instagram e Facebook:
 - il primo tocco arriva a mezzo secondo e in 3 secondi si vedono cinque sezioni;
 - telefono grande al centro, con l'app in versione chiara, che sul blu si stacca meglio;
 - per ogni servizio la risposta si ingrandisce fino a riempire la larghezza (turno, rifiuti di domani, viaggio per Latina, prezzo più basso, notizia);
 - titoli di poche parole, oggetti appoggiati sul bordo del telefono, fonti sempre scritte;
 - testi e risposte stanno nella parte centrale, lontano da nomi, tasti e descrizione che Instagram e Facebook mettono sopra il video.
+
+**Terzo giro** (`social/video/aprilia-live-video-finale.mp4`, 45 secondi, copertina `copertina-video.png`), in attesa del parere di Simone. Ogni sezione mostra le sue funzioni, con una frase per ognuna:
+
+| Sezione | Cosa si vede |
+|---|---|
+| Farmacie | Di turno adesso, turni dei prossimi giorni, mappa |
+| Rifiuti | Oggi e domani nella zona, calendario del mese, ricerca "cartone" in "Cosa butto?" |
+| Bus e treni | Scelta di Latina, treni e Cotral a confronto, cosa prendere e dove aspettarlo |
+| Carburanti | Il prezzo più basso di benzina, gasolio, GPL e metano, mappa con i prezzi |
+| Notizie | Titoli dei giornali, chi ne parla |
+| Meteo, Numeri utili | Previsioni ora per ora, 112 |
+| Finale | "Scaricala ora, è gratis", indirizzo e passi per Android e iPhone |
+
+Dove si vede una mappa si cita anche © OpenStreetMap.
 
 La musica si aggiunge da Instagram o Facebook al momento di pubblicare.
 
@@ -111,4 +125,4 @@ In `social/sorgenti/`, copiati in una cartella di lavoro: `w/` con `app/` e dent
 2. `cd w && python3 -m http.server 8123`, poi `node cattura.cjs`: fa le schermate in `shot/`. Rifiuti e trasporti usano un martedì normale (12 gennaio 2027).
 3. Scene 3D (serve `pip install bpy`): dentro `/tmp/b` si lancia `D-scritte-sugli-oggetti.cjs`, poi `testata.cjs` (rifà la prima pagina del giornale, con `foto/35e8d86eced5-0` copiata in `/tmp/b/piazza.jpg`). Poi `python studio.py <D-oggetti-3d.py> <chiaro|notte> <nome> st/<fondo>-<nome>.png 28 100` per `copertina` e ogni servizio.
 4. `node genera.cjs` (oppure `chiaro` o `notte`): scrive le immagini in `out3/`.
-5. Video: `python oggetti3d.py <D-oggetti-3d.py> ritaglio <servizio> r/r-<servizio>.png 40 100` per ogni oggetto senza sfondo (da ritagliare ai bordi; quelli fatti sono già in `r/`), `node registra.cjs` per l'app in uso, `node video.cjs` per montare (meno di un minuto; `node video.cjs 1,5,9` salva solo quei secondi, per controllare). In `registra.cjs` l'ora va messa poco dopo l'ultimo aggiornamento dei dati.
+5. Video: `python oggetti3d.py <D-oggetti-3d.py> ritaglio <servizio> r/r-<servizio>.png 40 100` per ogni oggetto senza sfondo (da ritagliare ai bordi; quelli fatti sono già in `r/`), `node registra.cjs` per l'app in uso, `node video.cjs` per montare (circa un minuto; `node video.cjs 1,5,9` salva solo quei secondi, per controllare). In `registra.cjs` l'ora va messa poco dopo l'ultimo aggiornamento dei dati.
