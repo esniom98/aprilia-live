@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "a6d7a31db4f2",
+   "titolo": "Risorse per il risanamento delle periferie, esulta Fratelli d’Italia",
+   "sottotitolo": "Aprilia – Fratelli d’Italia Aprilia accoglie con soddisfazione le risorse messe a disposizione dalla Regione Lazio...",
+   "link": "https://www.aprilianews.it/politica/risorse-per-il-risanamento-delle-periferie-esulta-fratelli-ditalia/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2021/10/IMG_7619.jpg",
+   "data": "2026-12-31T09:33:58.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"fratelli d italia\" nel titolo, \"fratelli d italia\" nel sottotitolo, \"regione lazio\" nel sottotitolo (22 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2021/10/IMG_7619.jpg"
+  },
+  {
    "id": "4e7f23753a28",
    "titolo": "Rete fognaria, la Regione investe ad Aprilia 5 milioni di euro",
    "sottotitolo": "Previsto il nuovo collettore tra via del Genio Civile e il depuratore di via del Campo. Fratelli d'Italia chiede tempi certi L'articolo Rete fognaria, la Regione investe ad…",
@@ -26,7 +44,8 @@
    "categoriaMotivo": "sezione del sito, \"fratelli d italia\" nel sottotitolo (9 punti)",
    "immagineProvata": true,
    "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/Screenshot_20261203-175124_Telegram.jpg",
-   "immagineControlli": 1
+   "immagineControlli": 1,
+   "immagineVerificata": true
   },
   {
    "id": "4a6e16fe0c80",
