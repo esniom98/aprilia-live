@@ -10,7 +10,7 @@ Sette immagini da 1080 x 1350 (vanno bene per Facebook e Instagram): copertina, 
 
 **Secondo giro (31/12, `social/ibridi/`).** Tre ibridi. Simone sceglie "telefono e oggetto in scena", ma lo vuole più professionale, meno "da intelligenza artificiale" e con frasi che spieghino meglio a cosa serve l'app.
 
-**Terzo giro (31/12, `social/professionale/`), fondo in scelta.** Un solo fondo per tutte le immagini al posto dei colori accesi, luce da studio, telefono più grande e quasi dritto, testo a sinistra, un solo oggetto per immagine. Due versioni uguali tranne il fondo: `chiaro/` (consigliata) e `notte/`. `tutte.png` le mostra insieme.
+**Terzo giro (31/12, `social/professionale/`). Simone sceglie il fondo chiaro.** Un solo fondo per tutte le immagini al posto dei colori accesi, luce da studio, telefono più grande e quasi dritto, testo a sinistra, un solo oggetto per immagine. Due versioni uguali tranne il fondo: `chiaro/` (**scelta**) e `notte/`. `tutte.png` le mostra insieme.
 
 | Immagine | Titolo | Spiegazione |
 |---|---|---|
@@ -21,6 +21,10 @@ Sette immagini da 1080 x 1350 (vanno bene per Facebook e Instagram): copertina, 
 | Carburanti | I prezzi dei carburanti, dal più basso | Benzina, gasolio, GPL e metano nei distributori di Aprilia, con la strada per arrivarci. |
 | Notizie | Le notizie di Aprilia dai giornali locali | Leggi i titoli in un solo posto. Con un tocco apri l'articolo originale. |
 | Finale | Installala gratis | I passi per Android e iPhone, le fonti, "non è l'app del Comune" |
+
+## Il video (31/12, richiesta di Simone: "si può anche animare?")
+
+`social/video/aprilia-live-video.mp4`: verticale 1080 x 1920, 29 secondi, senza audio, per storie e reel di Instagram e Facebook. Stesso fondo chiaro e stesse frasi: il telefono resta fermo, dentro si vede l'app vera che si usa (tocchi, scorrimento, un viaggio per Latina) e gli oggetti entrano ed escono di lato. `copertina.png` è l'immagine da usare come copertina. La musica si aggiunge da Instagram o Facebook al momento di pubblicare.
 
 ## Fonti, citate in ogni immagine
 
@@ -98,3 +102,4 @@ In `social/sorgenti/`, copiati in una cartella di lavoro: `w/` con `app/` e dent
 2. `cd w && python3 -m http.server 8123`, poi `node cattura.cjs`: fa le schermate in `shot/`. Rifiuti e trasporti usano un martedì normale (12 gennaio 2027).
 3. Scene 3D (serve `pip install bpy`): dentro `/tmp/b` si lancia `D-scritte-sugli-oggetti.cjs`, poi `testata.cjs` (rifà la prima pagina del giornale, con `foto/35e8d86eced5-0` copiata in `/tmp/b/piazza.jpg`). Poi `python studio.py <D-oggetti-3d.py> <chiaro|notte> <nome> st/<fondo>-<nome>.png 28 100` per `copertina` e ogni servizio.
 4. `node genera.cjs` (oppure `chiaro` o `notte`): scrive le immagini in `out3/`.
+5. Video: `python pezzi-video.py <D-oggetti-3d.py> chiaro <telefono o servizio> vid/<nome>.png 28 100` per il telefono spento e per ogni oggetto (poi si toglie l'ombra leggerissima ai bordi, se si vede una riga mentre l'oggetto si muove), `node registra.cjs` per l'app in uso, `node video.cjs` per montare (circa 2 minuti; `node video.cjs 1,5,9` salva solo quei secondi, per controllare). In `registra.cjs` l'ora va messa poco dopo l'ultimo aggiornamento dei dati.
