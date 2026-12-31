@@ -33,17 +33,21 @@ Sette immagini da 1080 x 1350 (vanno bene per Facebook e Instagram): copertina, 
 - titoli di poche parole, oggetti appoggiati sul bordo del telefono, fonti sempre scritte;
 - testi e risposte stanno nella parte centrale, lontano da nomi, tasti e descrizione che Instagram e Facebook mettono sopra il video.
 
-**Terzo giro** (`social/video/aprilia-live-video-finale.mp4`, 45 secondi, copertina `copertina-video.png`), in attesa del parere di Simone. Ogni sezione mostra le sue funzioni, con una frase per ognuna:
+**Terzo giro** (`social/video/prove/aprilia-live-video-terzo-giro.mp4`, 45 secondi). Bene le animazioni; Simone chiede le fonti in fondo, funzioni ancora più chiare (carburanti più economici, zone dei rifiuti, chiamare la farmacia o andarci) e un finale migliore.
+
+**Quarto giro** (`social/video/aprilia-live-video-funzioni.mp4`, 56 secondi, copertina `copertina-video.png`), in attesa del parere di Simone. Quando si tocca un tasto, un'etichetta gialla dice cosa succede. Ogni sezione mostra le sue funzioni, con una frase per ognuna:
 
 | Sezione | Cosa si vede |
 |---|---|
-| Farmacie | Di turno adesso, turni dei prossimi giorni, mappa |
-| Rifiuti | Oggi e domani nella zona, calendario del mese, ricerca "cartone" in "Cosa butto?" |
+| Farmacie | Di turno adesso, turni dei prossimi giorni, mappa delle più vicine, "Chiama" e "Portami lì" |
+| Rifiuti | Scelta della zona, oggi e domani in quella zona, calendario del mese, ricerca "cartone" in "Cosa butto?" |
 | Bus e treni | Scelta di Latina, treni e Cotral a confronto, cosa prendere e dove aspettarlo |
-| Carburanti | Il prezzo più basso di benzina, gasolio, GPL e metano, mappa con i prezzi |
-| Notizie | Titoli dei giornali, chi ne parla |
-| Meteo, Numeri utili | Previsioni ora per ora, 112 |
-| Finale | "Scaricala ora, è gratis", indirizzo e passi per Android e iPhone |
+| Carburanti | Il distributore più economico per benzina, gasolio, GPL e metano, mappa a colori, risparmio su 50 litri e "Portami lì" |
+| Notizie | Titoli dei giornali, chi ne parla, articolo originale |
+| Meteo, Numeri utili | Previsioni ora per ora, chiamata alla guardia medica |
+| Finale | "Scaricala gratis": la pagina vera con "Installa l'app", poi indirizzo grande e passi per Android e iPhone |
+
+Le fonti stanno sul bordo basso: nei reel Instagram può coprirle con la descrizione, quindi si scrivono anche nel testo del post. Nel finale si vede l'icona attuale dentro la pagina da cui si scarica: se cambia, si rifanno `registra.cjs` e `video.cjs`.
 
 Dove si vede una mappa si cita anche © OpenStreetMap.
 
@@ -66,7 +70,7 @@ La musica si aggiunge da Instagram o Facebook al momento di pubblicare.
 - Le foto delle notizie si vedono (richiesta di Simone), con il nome del giornale scritto nell'immagine. Sono del giornale: prima di pubblicare si chiede il suo permesso. Oggi sono tutte di Aprilia News, anche quella sul giornale di carta.
 - Nell'ultima immagine o nel testo: gratis, senza pubblicità, non è l'app del Comune, le notizie restano dei giornali.
 - Si scrive "di turno", non "aperta stanotte": di notte la farmacia di turno può rispondere solo a chiamata.
-- Niente icona nelle immagini, solo la scritta "Aprilia LIVE": così la scelta dell'icona non le cambia.
+- Niente icona nelle immagini (nel video solo dentro la pagina da cui si scarica), solo la scritta "Aprilia LIVE": così la scelta dell'icona non le cambia.
 - Le schermate portano la data: si rifanno il giorno prima di pubblicare.
 - Il codice da inquadrare serve sulla locandina, non nei post: chi guarda è già sul telefono.
 
@@ -125,4 +129,4 @@ In `social/sorgenti/`, copiati in una cartella di lavoro: `w/` con `app/` e dent
 2. `cd w && python3 -m http.server 8123`, poi `node cattura.cjs`: fa le schermate in `shot/`. Rifiuti e trasporti usano un martedì normale (12 gennaio 2027).
 3. Scene 3D (serve `pip install bpy`): dentro `/tmp/b` si lancia `D-scritte-sugli-oggetti.cjs`, poi `testata.cjs` (rifà la prima pagina del giornale, con `foto/35e8d86eced5-0` copiata in `/tmp/b/piazza.jpg`). Poi `python studio.py <D-oggetti-3d.py> <chiaro|notte> <nome> st/<fondo>-<nome>.png 28 100` per `copertina` e ogni servizio.
 4. `node genera.cjs` (oppure `chiaro` o `notte`): scrive le immagini in `out3/`.
-5. Video: `python oggetti3d.py <D-oggetti-3d.py> ritaglio <servizio> r/r-<servizio>.png 40 100` per ogni oggetto senza sfondo (da ritagliare ai bordi; quelli fatti sono già in `r/`), `node registra.cjs` per l'app in uso, `node video.cjs` per montare (circa un minuto; `node video.cjs 1,5,9` salva solo quei secondi, per controllare). In `registra.cjs` l'ora va messa poco dopo l'ultimo aggiornamento dei dati.
+5. Video: `python oggetti3d.py <D-oggetti-3d.py> ritaglio <servizio> r/r-<servizio>.png 40 100` per ogni oggetto senza sfondo (da ritagliare ai bordi; quelli fatti sono già in `r/`), `node registra.cjs` per l'app in uso, `node video.cjs` per montare (circa un minuto e mezzo; `node video.cjs 1,5,9` salva solo quei secondi, per controllare). In `registra.cjs` l'ora va messa poco dopo l'ultimo aggiornamento dei dati.
