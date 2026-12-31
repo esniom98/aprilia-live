@@ -54,8 +54,8 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 | Notifiche | non ci sono ancora | Serviranno un file nuovo |
 | Icona | presa da `app/icone/` | Sta dentro il file: non può cambiare da sola, serve il file nuovo (sezione 4) |
 
-- **PDF dei turni delle farmacie:** l'app non può salvare un file fatto dalla pagina, quindi scarica quello pronto su `aprilialive.it/pdf/`. Fino all'APK 4 il telefono scrive per un attimo "Scarico l'app nuova" anche per i PDF: tolto nel codice il 31/12 (per un PDF non compare niente), vale dal prossimo APK.
-- **Come il sito riconosce l'app:** aggiunge `ApriliaLive/4` al nome del browser (il numero è `versioneCodice`). Codice in `app/js/installa.js`.
+- **PDF dei turni delle farmacie:** l'app non può salvare un file fatto dalla pagina, quindi scarica quello pronto su `aprilialive.it/pdf/`. Dalla 1.2.1 (APK 5, 31/12, richiesta di Simone) per un PDF il telefono non scrive più "Scarico l'app nuova". L'invito a prenderla va a tutti quelli che hanno un APK più vecchio.
+- **Come il sito riconosce l'app:** aggiunge `ApriliaLive/5` al nome del browser (il numero è `versioneCodice`). Codice in `app/js/installa.js`.
 - **Preferenze:** sono separate da quelle di Chrome. Chi passa dalla 1.0.1 riparte dalle impostazioni iniziali.
 - **Con "un tocco" da Chrome** (senza APK) l'app resta legata a Chrome, ma la scritta non compare.
 - **Legame con il sito:** `app/.well-known/assetlinks.json` contiene l'impronta della nostra chiave. Fa aprire nell'app i collegamenti ad aprilialive.it.
