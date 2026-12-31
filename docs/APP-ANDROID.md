@@ -47,7 +47,7 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 | Tecnica | Una finestra nostra (WebView) che mostra aprilialive.it. Una sola libreria, `androidx.webkit` di Google, per l'impronta | Un solo codice per Android, iPhone e sito. La prima versione (1.0.1) passava da Chrome, che scriveva in basso "In esecuzione in Chrome": Simone non lo vuole (28/12) e non si può spegnere |
 | Nome tecnico | `it.aprilialive.app` | Se cambia, per i telefoni è un'altra app |
 | Android | da 8 in su, costruita per Android 16 | |
-| Articoli dei giornali | `Articolo.java`: barra nostra con X, nome del sito e "Apri nel browser" | Come chiesto all'inizio del progetto |
+| Articoli dei giornali | `Articolo.java`: barra nostra con X, nome del sito, Condividi (dalla 1.3.0) e "Apri nel browser" | Come chiesto all'inizio del progetto |
 | Pannello dell'admin | si apre nella stessa finestra degli articoli; solo lì il telefono concede l'impronta (dalla 1.2.0) | `docs/PANNELLO-E-DESKTOP.md` 3.2 |
 | Mappe, telefonate, email, WhatsApp | si aprono nella loro app | |
 | Condividi | il sito chiede all'app di aprire il menù del telefono (`aprilialive:condividi`) | Nella WebView `navigator.share` non c'è |
@@ -56,8 +56,9 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 | Notifiche | non ci sono ancora | Serviranno un file nuovo |
 | Icona | presa da `app/icone/` | Sta dentro il file: non può cambiare da sola, serve il file nuovo (sezione 4) |
 
+- **Condividi dall'articolo aperto (1.3.0, APK 6, 31/12, richiesta di Simone: "quando una notizia è aperta in app la so può condividere da lì"):** il sito apre la notizia con `aprilialive:articolo?...` (`comandoArticolo` in `app/js/condividi.js`) e passa già le parole. L'app controlla che la nostra pagina `/n/<id>` ci sia e manda quella; altrimenti il link del giornale. Chi dall'articolo è passato a un'altra pagina manda quella. Con le app più vecchie l'articolo si apre come prima. Su iPhone e con l'app installata da Chrome la barra è del telefono, e lì il Condividi è il suo.
 - **PDF dei turni delle farmacie:** l'app non può salvare un file fatto dalla pagina, quindi scarica quello pronto su `aprilialive.it/pdf/`. Dalla 1.2.1 (APK 5, 31/12, richiesta di Simone) per un PDF il telefono non scrive più "Scarico l'app nuova". L'invito a prenderla va a tutti quelli che hanno un APK più vecchio.
-- **Come il sito riconosce l'app:** aggiunge `ApriliaLive/5` al nome del browser (il numero è `versioneCodice`). Codice in `app/js/installa.js`.
+- **Come il sito riconosce l'app:** aggiunge `ApriliaLive/6` al nome del browser (il numero è `versioneCodice`). Codice in `app/js/installa.js`.
 - **Preferenze:** sono separate da quelle di Chrome. Chi passa dalla 1.0.1 riparte dalle impostazioni iniziali.
 - **Con "un tocco" da Chrome** (senza APK) l'app resta legata a Chrome, ma la scritta non compare.
 - **Legame con il sito:** `app/.well-known/assetlinks.json` contiene l'impronta della nostra chiave. Fa aprire nell'app i collegamenti ad aprilialive.it.

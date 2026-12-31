@@ -107,7 +107,7 @@ public class Avvio extends Activity {
         public boolean shouldOverrideUrlLoading(WebView vista, WebResourceRequest richiesta) {
             Uri dove = richiesta.getUrl();
             if (!richiesta.isForMainFrame() || Finestre.eNostro(dove)) return false;
-            if ("aprilialive".equals(dove.getScheme())) condividi(dove);
+            if ("aprilialive".equals(dove.getScheme())) comando(dove);
             else if (Finestre.eWeb(dove) && !Finestre.eDiUnaltraApp(dove)) startActivity(new Intent(Avvio.this, Articolo.class).setData(dove));
             else Finestre.apriFuori(Avvio.this, dove);
             return true;
@@ -138,15 +138,22 @@ public class Avvio extends Activity {
         }
     }
 
-    /** "aprilialive:condividi?titolo=...&testo=...": il menù di condivisione del telefono (condividi.js). */
-    private void condividi(Uri dati) {
+    /**
+     * Quello che il sito chiede all'app (condividi.js):
+     * "aprilialive:condividi?titolo=...&testo=..." apre il menù di condivisione del telefono;
+     * "aprilialive:articolo?indirizzo=...&titolo=...&testo=...&pagina=...&riserva=..." apre una notizia, con le parole per condividerla dalla barra.
+     */
+    private void comando(Uri dati) {
         Uri domanda = Uri.parse("https://aprilialive.it/?" + dati.toString().replaceFirst("^[^?]*\\?", "")); // così Android sa leggerne i pezzi
-        String testo = domanda.getQueryParameter("testo");
-        if (testo == null) return;
-        Intent invio = new Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_TEXT, testo)
-                .putExtra(Intent.EXTRA_SUBJECT, domanda.getQueryParameter("titolo"));
-        startActivity(Intent.createChooser(invio, null));
+        if (dati.toString().startsWith("aprilialive:articolo?")) {
+            String indirizzo = domanda.getQueryParameter("indirizzo");
+            if (indirizzo == null || !Finestre.eWeb(Uri.parse(indirizzo))) return;
+            Intent articolo = new Intent(this, Articolo.class).setData(Uri.parse(indirizzo));
+            for (String nome : Articolo.PAROLE) articolo.putExtra(nome, domanda.getQueryParameter(nome));
+            startActivity(articolo);
+        } else {
+            Finestre.condividi(this, domanda.getQueryParameter("titolo"), domanda.getQueryParameter("testo"));
+        }
     }
 
     private class Permessi extends WebChromeClient {

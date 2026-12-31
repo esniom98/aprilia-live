@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { comandoArticolo } from '../js/condividi.js';
+import { storiaDelLink } from '../js/logica.js';
 import { INVITO, messaggioPagina, PAGINE_DA_CONDIVIDERE } from '../js/viste-condividi.js';
 import { APK_FILE } from '../js/config.js';
 import { dataDiOggi } from '../js/viste-menu.js';
@@ -41,4 +43,17 @@ test('la data nel menù ha anche l\'anno, quello italiano', () => {
 test('ogni pagina si condivide con il suo link, che ha la sua immagine in chat', () => {
   assert.equal(messaggioPagina('oggi').text, 'https://aprilialive.it/meteo\n📲 App gratis: aprilialive.it/app');
   for (const vista of PAGINE_DA_CONDIVIDERE) assert.ok(existsSync(new URL(`.${anteprima({ vista }).immagine}`, app)), vista);
+});
+
+test('l\'articolo si apre nell\'app Android con le parole per condividerlo', () => {
+  const s = { id: 'ab1', titolo: 'Strada & piazza', link: 'https://giornale.test/a?x=1&y=2', altreFonti: [{ titolo: 'Altro', link: 'https://altro.test/b' }] };
+  const parole = (link, storia) => Object.fromEntries(new URLSearchParams(comandoArticolo(link, storia).replace('aprilialive:articolo?', '')));
+  const p = parole(s.link, storiaDelLink(s.link, { storie: [s] }));
+  assert.equal(p.indirizzo, s.link);
+  assert.equal(p.pagina, 'https://aprilialive.it/n/ab1');
+  assert.match(p.testo, /^https:\/\/aprilialive\.it\/n\/ab1\n/);
+  assert.match(p.riserva, /^Strada & piazza\nhttps:\/\/giornale\.test\/a\?x=1&y=2\n/);
+  const q = parole('https://altro.test/b', storiaDelLink('https://altro.test/b', { storie: [s] })); // un altro giornale: il suo link
+  assert.ok(!q.pagina && q.riserva.includes('https://altro.test/b'));
+  assert.deepEqual(parole('https://fonte.test/', null), { indirizzo: 'https://fonte.test/' });
 });

@@ -16,6 +16,10 @@ import android.widget.Toast;
 import androidx.webkit.WebSettingsCompat;
 import androidx.webkit.WebViewFeature;
 
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
 /** Quello che hanno in comune l'app e l'articolo. */
 final class Finestre {
     private Finestre() { }
@@ -46,6 +50,29 @@ final class Finestre {
             da.startActivity(new Intent(Intent.ACTION_VIEW, dove).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (ActivityNotFoundException | SecurityException e) {
             Toast.makeText(da, R.string.nessuna_app, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Il menù di condivisione del telefono: WhatsApp, Telegram e gli altri. */
+    static void condividi(Activity da, String titolo, String testo) {
+        if (testo == null) return;
+        Intent invio = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, testo).putExtra(Intent.EXTRA_SUBJECT, titolo);
+        da.startActivity(Intent.createChooser(invio, null));
+    }
+
+    /** La pagina c'è? Da non chiamare dal filo principale. */
+    static boolean esiste(String indirizzo, int attesa) {
+        HttpURLConnection filo = null;
+        try {
+            filo = (HttpURLConnection) new URL(indirizzo).openConnection();
+            filo.setRequestMethod("HEAD");
+            filo.setConnectTimeout(attesa);
+            filo.setReadTimeout(attesa);
+            return filo.getResponseCode() == HttpURLConnection.HTTP_OK;
+        } catch (IOException e) {
+            return false;
+        } finally {
+            if (filo != null) filo.disconnect();
         }
     }
 
