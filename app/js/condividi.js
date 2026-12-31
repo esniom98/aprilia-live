@@ -7,7 +7,7 @@ import { nellApp, numeroApk } from './installa.js';
 // Restituisce cosa è successo: 'condivisa', 'annullata', 'copiata' o 'errore'.
 export const condividi = async (storia) => condividiTesto(testoCondivisione(storia, INDIRIZZO_APP, await paginaNotizia(storia?.id)));
 
-// La pagina della notizia su aprilialive.it (sito/condivise.mjs), con foto e fascia "Condivisa con Aprilia LIVE". Se non c'è ancora,
+// La pagina della notizia su aprilialive.it (sito/condivise.mjs), con foto e nome del giornale (l'anteprima in chat). Se non c'è ancora,
 // o non risponde subito, si condivide il link del giornale: il telefono apre il menu solo poco dopo il tocco, non si può aspettare.
 const indirizzoNotizia = (id) => (/^[a-z0-9]+$/.test(id ?? '') ? `${INDIRIZZO_APP}n/${id}` : null);
 async function paginaNotizia(id) {

@@ -5,7 +5,7 @@ import { mkdtemp, readFile, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { notizieCondivise, paginaNotizia, generaCondivise } from '../condivise.mjs';
+import { notizieCondivise, paginaNotizia, generaCondivise, indirizziIcona, preparaIcona } from '../condivise.mjs';
 
 const nota = (id, altro = {}) => ({ id, titolo: `Notizia ${id}`, link: `https://giornale.test/${id}`, fonte: 'Giornale', data: '2026-12-28T10:00:00Z', ...altro });
 
@@ -21,7 +21,7 @@ test('la pagina: titolo, giornale, collegamento all\'articolo, fuori da Google e
   assert.ok(!html.includes('<script>chiusa'));
   assert.match(html, /location\.replace\(/); // apre subito l'articolo
   assert.ok(!/installa|http-equiv/i.test(html));
-  assert.match(html, /og:description" content="Da Giornale · Condivisa con Aprilia Live"/);
+  assert.match(html, /og:description" content="Articolo di Giornale, condiviso con l&#39;app Aprilia Live"/);
   assert.match(html, /og:image" content="https:\/\/aprilialive\.it\/n\/a1\.jpg"/);
   assert.match(html, /href="https:\/\/giornale\.test\/a1">Leggi l'articolo su Giornale/);
   assert.match(html, /noindex/);
@@ -43,4 +43,23 @@ test('immagini 1200x630 con e senza foto, rifatte solo se servono; senza sharp l
   const vuota = await mkdtemp(join(tmpdir(), 'cache-'));
   await generaCondivise(uscita, dati, { sharp: null, cartella: vuota, scarica });
   assert.match(await readFile(join(uscita, 'n', 'a1.html'), 'utf8'), /icone\/link\/notizie\.jpg/);
+});
+
+test('icone dei giornali: si cercano sul loro sito, si tengono da parte e se arrivano dopo l\'immagine si rifà', async () => {
+  const html = '<link rel="stylesheet" href="/a.css"><link rel="icon" href="/p.png" sizes="32x32"><link rel="icon" href="https://cdn.test/g.png?a=1&amp;b=2" sizes="192x192"><link rel="apple-touch-icon" href="t.png"><link rel="icon" href="javascript:alert(1)">';
+  assert.deepEqual(indirizziIcona(html, 'https://giornale.test'), ['https://cdn.test/g.png?a=1&b=2', 'https://giornale.test/t.png', 'https://giornale.test/p.png', 'https://giornale.test/apple-touch-icon.png', 'https://giornale.test/favicon.ico']);
+  const quadro = (lato, background) => sharp({ create: { width: lato, height: lato, channels: 4, background } }).png().toBuffer();
+  await assert.rejects(preparaIcona(sharp, await quadro(32, '#ff0000')), /piccola/);
+  const m = await sharp(await preparaIcona(sharp, await quadro(64, '#ffffff'))).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  assert.deepEqual([m.info.width, m.info.height], [88, 88]);
+  assert.ok(m.data[(44 * 88 + 4) * 4] < 40, 'un\'icona bianca sta su un quadratino blu');
+  const uscita = await mkdtemp(join(tmpdir(), 'sito-')), cartella = await mkdtemp(join(tmpdir(), 'cache-'));
+  const dati = { archivio: { articoli: [nota('a1', { fonteId: 'giornale' })] } };
+  let pronta = false;
+  const scarica = async (url) => { if (!pronta || !url.endsWith('/favicon.ico')) throw new Error('404'); return quadro(64, '#ff0000'); };
+  assert.equal((await generaCondivise(uscita, dati, { sharp, cartella, scarica })).nuove, 1);
+  pronta = true;
+  assert.equal((await generaCondivise(uscita, dati, { sharp, cartella, scarica })).nuove, 1);
+  assert.ok((await readdir(cartella)).includes('icona-giornale.png'));
+  assert.equal((await generaCondivise(uscita, dati, { sharp, cartella, scarica: async () => { throw new Error('non serve'); } })).nuove, 0);
 });

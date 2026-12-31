@@ -169,7 +169,7 @@ export function storiaDelLink(link, { storie = [], ultimora } = {}) {
 // perché titolo e giornale si leggono nell'anteprima, e una riga corta per scaricare l'app (/app, sito/genera.mjs).
 // Tutto nel testo (non nel campo "url"): così WhatsApp e Telegram lo mostrano sempre nello stesso ordine.
 export function testoCondivisione(storia, indirizzoApp, linkNostro) {
-  if (urlSicuro(linkNostro)) return { title: String(storia?.titolo ?? '').trim(), text: `${linkNostro}\n📲 App gratis: ${new URL('app', linkNostro.replace(/\/n\/.*$/, '/')).href.replace('https://', '')}` };
+  if (urlSicuro(linkNostro)) return { title: String(storia?.titolo ?? '').trim(), text: `${storia?.fonte ? `Da ${storia.fonte}:\n` : ''}${linkNostro}\n\n📲 Tutta Aprilia in un'app, gratis:\n${new URL('app', linkNostro.replace(/\/n\/.*$/, '/')).href.replace('https://', '')}` };
   const link = urlSicuro(storia?.link);
   const titolo = String(storia?.titolo ?? '').trim();
   const app = urlSicuro(indirizzoApp);

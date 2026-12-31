@@ -6,7 +6,8 @@
       "data": "2026-12-31",
       "titolo": "Condividi la notizia che stai leggendo",
       "voci": [
-        { "tipo": "novita", "sezione": "notizie", "titolo": "Condividi dentro l'articolo", "testo": "Nell'app Android, quando una notizia è aperta, il tasto Condividi è nella barra in alto. Serve l'app nuova: te la propone lei." }
+        { "tipo": "novita", "sezione": "notizie", "titolo": "Condividi dentro l'articolo", "testo": "Nell'app Android, quando una notizia è aperta, il tasto Condividi è nella barra in alto. Serve l'app nuova: te la propone lei." },
+        { "tipo": "migliorato", "sezione": "notizie", "titolo": "Si vede subito il giornale", "testo": "Chi riceve una notizia vede in grande il nome e l'icona del giornale che l'ha scritta." }
       ]
     },
     {
