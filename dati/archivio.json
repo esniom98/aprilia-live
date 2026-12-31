@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "4a6e16fe0c80",
+   "titolo": "Cinema lux Aprilia, i film in programma dall’1 al 5 gennaio",
+   "sottotitolo": "La programmazione fornita dai gestori ANGRY BIRDS 3 TERREMOTO IN FAMIGLIA 16:00 18:00 WERWULF VM14 20:30 22:45 ROCKY SONO IO 20:00 JUMANJI 16:00 18:15 20:40 23:00 BENTORNATI AL…",
+   "link": "https://inliberauscita.it/attualita/210639/cinema-lux-aprilia-i-fim-in-programma-dal-01-al-5-gennaio/",
+   "immagine": null,
+   "data": "2026-12-31T08:23:19.000Z",
+   "sezioniSito": [
+    "attualità"
+   ],
+   "fonte": "In Libera Uscita",
+   "fonteId": "inliberauscita",
+   "categoria": "eventi",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"programma\" nel titolo, \"cinema\" nel titolo, \"film\" nel titolo (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "95653eafd4ea",
    "titolo": "Aprilia, FdI: «Tributi non rottamati, ma contenziosi che costano»",
    "sottotitolo": "Il partito denuncia le sconfitte giudiziarie dell'ente, dal caso Esselunga agli accertamenti basati sulle immagini di Google Street View L'articolo Aprilia, FdI: «Tributi non…",
