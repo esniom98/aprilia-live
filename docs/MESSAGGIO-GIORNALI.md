@@ -5,7 +5,7 @@ Tre testi pronti, **da spedire a cura di Simone** da info@aprilialive.it (rifatt
 | Testo | A chi | Come |
 |---|---|---|
 | 1 | Tutti i giornali della pagina [Fonti](https://aprilialive.it/fonti), tranne Aprilia News | Un solo invio: info@aprilialive.it in "A", i giornali tutti in **Ccn**, così nessuno vede gli indirizzi degli altri |
-| 2 | Aprilia News, info@aprilianews.it | Da solo |
+| 2 | Aprilia News, info@aprilianews.it | Da solo. Senza il sì al punto 5, le immagini per i social non usano le sue foto |
 | 3 | Carosi Funeral Service, carosifuneralservice@libero.it | Da solo |
 
 ## 1. A tutti i giornali
@@ -49,6 +49,7 @@ Aprilia News è una delle fonti più importanti dell'app. In vista della sua pre
 2. Notizie condivise: quando un lettore condivide una notizia, l'anteprima nella chat riporta la foto, il nome e l'icona di Aprilia News. Per generarla, il nostro sito conserva una copia della foto per circa 30 giorni.
 3. Necrologi: nome, età, data e luogo del decesso, giorno, ora e luogo del funerale, con il collegamento alla vostra pagina. Non riportiamo fotografie e gli annunci restano visibili per 30 giorni. Se una famiglia chiede la rimozione, provvediamo subito.
 4. Farmacie di turno: i turni del foglio mensile che pubblicate, usati per il calendario dell'app.
+5. Presentazione dell'app sui social: alcune immagini mostrano schermate di Aprilia Live in cui si vedono titoli e foto di vostre notizie, con il nome di Aprilia News. Le pubblicheremo solo con il vostro consenso.
 
 È sufficiente rispondere a questa email indicando i punti che autorizzate. Se preferite escluderne qualcuno, o indicarci condizioni diverse, ne terremo conto da subito.
 
