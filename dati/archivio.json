@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "5f5a6076ffee",
+   "titolo": "Meteo Aprilia, 1 gennaio 2027: Capodanno tra schiarite e possibili piogge serali",
+   "sottotitolo": "Aprilia, 1 gennaio 2027: una giornata in gran parte serena, con un possibile cambiamento in serata. Ecco le previsioni ora per ora.",
+   "link": "https://www.studio93.it/meteo-aprilia-1-gennaio-2027-capodanno-tra-schiarite-e-possibili-piogge-serali",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/TN5AZu7Pqd4uBLEykqw1EnE9qfYc7oMPRvv9Ypbt.jpg",
+   "data": "2026-12-31T14:00:11.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo, \"previsioni\" nel sottotitolo (15 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "0e261059299d",
    "titolo": "Aprilia – Contenziosi e tributi, il Comune fa chiarezza",
    "sottotitolo": "Aprilia – Il Comune di Aprilia intende effettuare i seguenti chiarimenti. Da un primo rapido bilancio...",
