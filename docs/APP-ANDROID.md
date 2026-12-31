@@ -87,7 +87,11 @@ Serve solo per icona, barra degli articoli, notifiche, permessi o versioni nuove
 - È nella cartella privata del progetto, `play-store/chiave/`, con la password. **Mai su GitHub**, che è pubblico. Simone ne tiene una copia in un altro posto sicuro.
 - **Se si perde**, chi ha l'APK deve disinstallarlo e installare quello nuovo.
 
-## 6. Regole di Google (lette il 28/12/2026)
+## 6. Regole di Google (lette il 28/12/2026, rilette il 31/12)
 
-- **Fuori dallo store, dal 2027:** Google comincia a [controllare chi pubblica le app](https://developer.android.com/blog/posts/android-developer-verification-2027) anche per gli APK, un po' alla volta in tutti i Paesi. Per l'Italia non c'è una data. Quando arriva, o Simone si fa verificare da Google con un documento, o chi installa l'APK deve fare passi in più. **Per questo il tasto usa il file solo se il browser non sa installare da solo.**
+- **Fuori dallo store, dal 2027 (riletto il 31/12):** da gennaio 2027 Google estende a tutti i Paesi, [nel giro di alcuni mesi](https://developer.android.com/blog/posts/android-developer-verification-2027), il controllo di chi pubblica le app, anche per gli APK. Per l'Italia non c'è una data.
+  - **Senza registrazione:** chi installa o aggiorna l'APK deve attivare la modalità sviluppatore, riavviare e [aspettare un giorno](https://developer.android.com/developer-verification/guides/faq?hl=en).
+  - **Cosa deve fare Simone:** un account "Full distribution" sulla [Android Developer Console](https://developer.android.com/developer-verification/guides/android-developer-console): 25 dollari una volta sola e verifica dell'identità. Quello gratuito arriva a 50 telefoni. Poi si registra `it.aprilialive.app` con l'impronta della nostra chiave e un APK di prova firmato, che prepara Claude.
+  - **Il nome:** a differenza del Play Store, il nome dello sviluppatore [non si mostra a chi usa Android](https://support.google.com/android-developer-console/answer/16640818?hl=en).
+  - **Il tasto usa il file solo se il browser non sa installare da solo.** Le pagine di Google non dicono se il controllo riguarda anche l'installazione con un tocco dal browser.
 - **Play Store, se un giorno si cambia idea:** con un account personale servono [12 tester per 14 giorni](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en), 25 dollari e il [nome legale visibile](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en). Con un'associazione comparirebbe il nome dell'associazione, che deve avere un [codice D-U-N-S](https://support.google.com/googleplay/android-developer/answer/13634885). L'app è già costruita secondo le regole tecniche dello store.
