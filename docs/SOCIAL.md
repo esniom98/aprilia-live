@@ -92,27 +92,32 @@ Si rifanno da `social/sorgenti/`: `node registra.cjs senza-foto`, `python giorna
 
 ### Primo post della pagina Facebook (con `video-presentazione.mp4` o `immagine-post.png`)
 
-> Che farmacia è di turno adesso?
-> Domani cosa ritirano nella tua zona?
-> Dove costa meno fare rifornimento?
+Simone vuole un tono professionale: niente faccine, domande o frasi da pubblicità. In attesa del suo parere.
+
+> È online Aprilia Live, l'app gratuita che riunisce le informazioni utili della città di Aprilia.
 >
-> Da oggi trovi le risposte in una sola app: Aprilia Live. 📱
+> Con Aprilia Live puoi:
 >
-> ✅ Farmacie di turno: le chiami o ti fai portare lì con un tocco
-> ✅ Rifiuti: il calendario della tua zona, giorno per giorno
-> ✅ Bus, Cotral e treni: gli orari in un unico posto
-> ✅ Carburanti: i distributori più economici di Aprilia
-> ✅ Notizie dei giornali locali, meteo e numeri utili
+> • trovare la farmacia di turno, chiamarla e avere le indicazioni per raggiungerla
+> • consultare il calendario della raccolta differenziata della tua zona
+> • confrontare gli orari di autobus urbani, Cotral e treni
+> • individuare i distributori di carburante più economici
+> • leggere i titoli dei giornali locali e aprire gli articoli sui loro siti
+> • consultare il meteo e i numeri utili
 >
-> È gratis, senza pubblicità e senza registrazione.
+> L'app è disponibile per Android e iPhone, senza pubblicità e senza registrazione.
 >
-> 👉 Scaricala per Android e iPhone: https://aprilialive.it/app
+> Per installarla: https://aprilialive.it/app
 >
-> Aprilia Live è un progetto indipendente, nato per chi vive la città ogni giorno. Non è l'app del Comune.
+> Aprilia Live è un progetto indipendente e non è collegato al Comune di Aprilia. Segnalazioni e suggerimenti sono benvenuti nei commenti.
+
+Versione breve, per gruppi e WhatsApp:
+
+> Farmacie di turno, raccolta differenziata, trasporti, carburanti, notizie locali, meteo e numeri utili: le informazioni su Aprilia, in una sola app.
 >
-> Provala e scrivici nei commenti cosa vorresti trovarci. Conosci qualcuno a cui può servire? Condividi il post. 💚
+> Aprilia Live è gratuita, senza pubblicità e senza registrazione. È disponibile per Android e iPhone: https://aprilialive.it/app
 >
-> #Aprilia #ApriliaLive
+> Progetto indipendente, non collegato al Comune di Aprilia.
 
 Primo commento, con le fonti:
 
