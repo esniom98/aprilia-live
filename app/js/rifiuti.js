@@ -8,6 +8,16 @@ export const PAGINA_UFFICIALE = 'https://www.progettoambientespa.it/zone/';
 export const TIPI = ['O', 'C', 'PM', 'V', 'SR'];
 export const NOMI = { O: 'Organico', C: 'Carta e cartone', PM: 'Plastica e metalli', V: 'Vetro', SR: 'Secco residuo', '-': 'Nessuna raccolta' };
 
+// Un simbolo per rifiuto, scelto per riconoscerlo a colpo d'occhio (e il nome è sempre scritto accanto: il colore da solo non basta).
+export const GLIFI = {
+  O: 'M12 8c-1.2-1.6-4.8-1.8-6 1.2-1.4 3.6.8 9.8 3.6 9.8 1.2 0 1.7-.7 2.4-.7s1.2.7 2.4.7c2.8 0 5-6.2 3.6-9.8-1.2-3-4.8-2.8-6-1.2zM12 8c0-2 .8-3.4 2.4-4', // mela
+  C: 'M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h5M9.5 15.5h5', // foglio
+  PM: 'M9.5 3h5M10 3v3l-1.8 2.4V20a1 1 0 0 0 1 1h5.6a1 1 0 0 0 1-1V8.4L14 6V3M8.2 12h7.6M8.2 16h7.6', // bottiglia
+  V: 'M8 3.5h8v3H8zM6.5 6.5h11v14a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1zM9.5 11v6', // barattolo
+  SR: 'M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6', // bidone
+  '-': 'M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM6.5 6.5l11 11' // cerchio barrato
+};
+
 // Le 6 zone e le loro località (dalla pagina delle zone di Progetto Ambiente). Il centro urbano è diviso tra le zone 5 e 6.
 export const ZONE = [
   { n: 1, luoghi: 'Bellavista, Campoleone, Casalazzara, Colli del Sole, Poggio, Sassi Rossi, Torre Bruna, Tre Colli, Tufello, Vallelata, via Apriliana' },

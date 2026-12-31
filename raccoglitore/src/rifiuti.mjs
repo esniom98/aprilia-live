@@ -21,7 +21,7 @@ export const CODICI = { O: 'Organico', C: 'Carta e cartone', PM: 'Plastica e met
 export const ZONE = [1, 2, 3, 4, 5, 6];
 const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 const MIN_GIORNI = 120; // un semestre ne ha circa 180
-const GIORNI_DI_RISERVA_PASSATI = 14; // si tengono i giorni degli ultimi 14 giorni (per "ieri" e per i cambi di semestre)
+const GIORNI_DI_RISERVA_PASSATI = 14; // si tengono gli ultimi 14 giorni (per "ieri" e per i cambi di semestre) e comunque tutto il mese in corso (per il foglio del mese)
 
 /** Dalla pagina delle zone ricava i link ai 6 PDF: { 1: url, ..., 6: url }. Se ne manca uno: null (pagina cambiata). */
 export function trovaCalendari(html) {
@@ -78,11 +78,11 @@ export function leggiCalendario(testo, zonaAttesa) {
 
 /**
  * Unisce i calendari nuovi (letti bene) con quello che c'era. Una zona con un calendario nuovo prende i giorni nuovi
- * (e tiene i vecchi non più vecchi di 14 giorni); una zona senza calendario nuovo resta com'era.
+ * (e tiene i vecchi: gli ultimi 14 giorni e tutto il mese in corso); una zona senza calendario nuovo resta com'era.
  * nuovi: { 1: { pdf, giorni }, ... } (solo le zone lette bene). Restituisce il contenuto di dati/rifiuti.json.
  */
 export function unisci(vecchio, nuovi, { oggi, adesso = new Date(), errore = null } = {}) {
-  const limite = aggiungiGiorni(oggi, -GIORNI_DI_RISERVA_PASSATI);
+  const limite = [aggiungiGiorni(oggi, -GIORNI_DI_RISERVA_PASSATI), `${oggi.slice(0, 8)}01`].sort()[0];
   const zone = {};
   let cambiato = false;
   for (const z of ZONE) {

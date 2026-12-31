@@ -39,6 +39,35 @@ async function stringi(dati) {
   return new Uint8Array(await new Response(new Blob([dati]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
 }
 
+/** Da un disegno SVG ai comandi del PDF. Gli archi (solo di cerchio, senza rotazione) diventano curve. */
+export function viaSvg(d) {
+  const p = d.match(/[a-z]|-?(?:\d+\.?\d*|\.\d+)/gi), out = [];
+  let i = 0, com = '', x = 0, y = 0, x0 = 0, y0 = 0, leva = null;
+  const num = () => Number(p[i++]), f = (...v) => v.map((k) => Math.round(k * 1000) / 1000).join(' ');
+  while (i < p.length) {
+    if (/[a-z]/i.test(p[i])) com = p[i++];
+    const C = com.toUpperCase(), r = com !== C, dx = () => (r ? x : 0), dy = () => (r ? y : 0);
+    if (C === 'Z') { out.push('h'); x = x0; y = y0; continue; }
+    if (C === 'M') { [x, y] = [dx() + num(), dy() + num()]; [x0, y0] = [x, y]; out.push(`${f(x, y)} m`); com = r ? 'l' : 'L'; }
+    else if (C === 'L') { [x, y] = [dx() + num(), dy() + num()]; out.push(`${f(x, y)} l`); }
+    else if (C === 'H') { x = dx() + num(); out.push(`${f(x, y)} l`); }
+    else if (C === 'V') { y = dy() + num(); out.push(`${f(x, y)} l`); }
+    else if (C === 'C' || C === 'S') { const v = Array.from({ length: C === 'C' ? 6 : 4 }, (_, k) => num() + (k % 2 ? dy() : dx())); if (C === 'S') v.unshift(2 * x - (leva?.[0] ?? x), 2 * y - (leva?.[1] ?? y)); out.push(`${f(...v)} c`); leva = v.slice(2, 4); [x, y] = v.slice(4); continue; }
+    else if (C === 'A') {
+      const R = num(); num(); num(); const grande = num(), verso = num(), X = dx() + num(), Y = dy() + num();
+      const mx = (x - X) / 2, my = (y - Y) / 2, q = mx * mx + my * my, raggio = Math.max(R, Math.sqrt(q)), k = (grande === verso ? -1 : 1) * Math.sqrt(Math.max(0, raggio * raggio / q - 1));
+      const cx = k * my + (x + X) / 2, cy = -k * mx + (y + Y) / 2, a = Math.atan2(y - cy, x - cx);
+      let giro = Math.atan2(Y - cy, X - cx) - a;
+      if (verso && giro < 0) giro += 2 * Math.PI; if (!verso && giro > 0) giro -= 2 * Math.PI;
+      const pezzi = Math.ceil(Math.abs(giro) / (Math.PI / 2) - 1e-6), t = giro / pezzi, h = 4 / 3 * Math.tan(t / 4) * raggio;
+      for (let j = 0; j < pezzi; j++) { const u = a + j * t, w = u + t, [cu, su, cw, sw] = [Math.cos(u), Math.sin(u), Math.cos(w), Math.sin(w)]; out.push(`${f(cx + raggio * cu - h * su, cy + raggio * su + h * cu, cx + raggio * cw + h * sw, cy + raggio * sw - h * cw, cx + raggio * cw, cy + raggio * sw)} c`); }
+      [x, y] = [X, Y];
+    } else throw new Error(`Comando sconosciuto nel disegno: ${com}`);
+    leva = null;
+  }
+  return out.join(' ');
+}
+
 /** Un foglio A4 verticale. caratteri: { nome: leggiCarattere(...) }. */
 export function foglio(caratteri, { titolo }) {
   const segni = [], legami = [], nomi = Object.keys(caratteri), y = (v) => A4.alto - v;
@@ -66,6 +95,8 @@ export function foglio(caratteri, { titolo }) {
     linea(x1, y1, x2, y2, { colore: c, spesso = 1 }) { segni.push(`${colore(c)} RG ${n(spesso)} w ${n(x1)} ${n(y(y1))} m ${n(x2)} ${n(y(y2))} l S`); },
     /** Una forma piena già scritta con i comandi m, l, c del PDF, con la y verso il basso. */
     forma(comandi, x, py, scala, c) { segni.push(`q ${n(scala)} 0 0 ${n(-scala)} ${n(x)} ${n(y(py))} cm ${colore(c)} rg ${comandi} f Q`); },
+    /** Un simbolo a linee, scritto come nelle icone SVG (comandi M L H V C A Z, anche minuscoli), nel riquadro 24 x 24. */
+    tratto(d, x, py, lato, c, spesso = 1.8) { const s = lato / 24; segni.push(`q ${n(s)} 0 0 ${n(-s)} ${n(x)} ${n(y(py))} cm 1 J 1 j ${colore(c)} RG ${n(spesso)} w ${viaSvg(d)} S Q`); },
     /** Un quadratino per ogni 1 delle righe (il codice da inquadrare). */
     quadretti(righe, x, py, lato, c) {
       const q = lato / righe.length;
