@@ -16,7 +16,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"denunc\" nel titolo, \"sequestr\" nel titolo, \"carabinieri\" nel sottotitolo (13 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261231_173917.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261231_173917.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "4134ff4c26c9",
@@ -37,7 +38,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"discarica\" nel titolo, \"rifiuti\" nel sottotitolo, \"ambiental\" nel sottotitolo (10 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2026/12/aprilia-discarica.jpg"
+   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2026/12/aprilia-discarica.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "c00e47c6c121",
@@ -57,7 +59,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"rifiuti\" nel titolo, \"discarica\" nel titolo, \"forestali\" nel sottotitolo, \"ambiental\" nel sottotitolo (16 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Sigilli-discarica-Aprilia-Cogna-Via-Mavignano-1140x815.webp"
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Sigilli-discarica-Aprilia-Cogna-Via-Mavignano-1140x815.webp",
+   "immagineVerificata": true
   },
   {
    "id": "f453fc42a503",
