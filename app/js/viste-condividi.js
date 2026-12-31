@@ -9,13 +9,10 @@ const LINK = `${INDIRIZZO_APP}app`; // immagine e titolo che si vedono in chat s
 export const INVITO = { title: 'Aprilia Live', text: `Prova Aprilia Live, l'app gratis per chi vive ad Aprilia 👇\n${LINK}` };
 
 /** Le pagine con il loro indirizzo e la loro immagine in chat (sito/anteprime.mjs). */
-export const PAGINE_DA_CONDIVIDERE = ['home', 'oggi', 'farmacie', 'rifiuti', 'bus', 'carburanti', 'numeri', 'necrologi'];
-/** Il link della pagina aperta (nelle Notizie, della categoria) e la stessa riga corta per l'app delle notizie condivise. */
-export function messaggioPagina(vista, categoria) {
-  const via = indirizzo(vista, true).slice(1) + (vista === 'home' && categoria && categoria !== 'top' ? `/${categoria}` : '');
-  return { title: 'Aprilia Live', text: `${INDIRIZZO_APP}${via}\n📲 App gratis: ${LINK.replace('https://', '')}` };
-}
-export const condividiPagina = (ctx) => manda(ctx, messaggioPagina(ctx.vista, ctx.categoria));
+export const PAGINE_DA_CONDIVIDERE = ['oggi', 'farmacie', 'rifiuti', 'bus', 'carburanti', 'numeri', 'necrologi'];
+/** Il link della pagina aperta e la stessa riga corta per l'app delle notizie condivise. */
+export const messaggioPagina = (vista) => ({ title: 'Aprilia Live', text: `${INDIRIZZO_APP}${indirizzo(vista, true).slice(1)}\n📲 App gratis: ${LINK.replace('https://', '')}` });
+export const condividiPagina = (ctx) => manda(ctx, messaggioPagina(ctx.vista));
 
 async function manda(ctx, messaggio) {
   const esito = await condividiTesto(messaggio);

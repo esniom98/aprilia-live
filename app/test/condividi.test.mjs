@@ -40,7 +40,5 @@ test('la data nel menù ha anche l\'anno, quello italiano', () => {
 
 test('ogni pagina si condivide con il suo link, che ha la sua immagine in chat', () => {
   assert.equal(messaggioPagina('oggi').text, 'https://aprilialive.it/meteo\n📲 App gratis: aprilialive.it/app');
-  assert.match(messaggioPagina('home', 'top').text, /^https:\/\/aprilialive\.it\/notizie\n/);
-  assert.match(messaggioPagina('home', 'sport').text, /^https:\/\/aprilialive\.it\/notizie\/sport\n/);
   for (const vista of PAGINE_DA_CONDIVIDERE) assert.ok(existsSync(new URL(`.${anteprima({ vista }).immagine}`, app)), vista);
 });

@@ -85,9 +85,8 @@ export function tastiTesta(ctx) {
   const tasto = (id, etichetta, vista) => h('button', { type: 'button', class: 'testa-tasto', 'aria-label': etichetta, onclick: () => ctx.vai(vista) }, icona(PERCORSI[id]));
   const invia = (etichetta, onclick) => h('button', { type: 'button', class: 'testa-tasto', 'aria-label': etichetta, onclick }, icona(ICONE.condividi));
   if (ctx.vista === 'menu') return [invia('Condividi l\'app', () => apriCondividiApp(ctx))];
-  const pagina = PAGINE_DA_CONDIVIDERE.includes(ctx.vista) && invia('Condividi questa pagina', () => condividiPagina(ctx));
-  if (ctx.vista === 'home') return [tasto('cerca', 'Cerca nelle notizie', 'cerca'), tasto('salvate', 'Notizie salvate', 'salvate'), pagina];
-  return pagina ? [pagina] : [];
+  if (ctx.vista === 'home') return [tasto('cerca', 'Cerca nelle notizie', 'cerca'), tasto('salvate', 'Notizie salvate', 'salvate')]; // qui ogni notizia ha già il suo Condividi
+  return PAGINE_DA_CONDIVIDERE.includes(ctx.vista) ? [invia('Condividi questa pagina', () => condividiPagina(ctx))] : [];
 }
 
 /** Impostazioni > Barra in basso: le sezioni da tenere nella barra (tre). */

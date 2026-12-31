@@ -1064,14 +1064,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* ---------- Condividi questa pagina: il tasto in alto a destra in ogni sezione (viste-barra.js) ---------- */
 #app:not([data-vista="menu"]) .farmacie-titolo { font-size: min(calc(18px * var(--scala-testo)), 4.7vw); }
 #app:not([data-vista="menu"]) .farmacie-titolo > :first-child { transform: scale(.9); margin-right: -2px; }
-/* nelle Notizie i tasti sono tre: sui telefoni resta il pallino con l'ora, senza la parola "Aggiornato" (la legge il lettore di schermo) */
-#app[data-vista="home"] .testa-tasti { gap: 3px; margin-left: 6px; }
-@media (max-width: 459px) {
-  #app[data-vista="home"] .stato-agg { flex-direction: row; align-items: center; gap: 5px; padding-left: 4px; }
-  #app[data-vista="home"] .etichetta-agg > :last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
 @media (max-width: 379px) {
-  #app[data-vista="home"] .testa-tasti .testa-tasto { width: 38px; }
   :root:is([data-testo="grande"], [data-testo="molto-grande"], [data-tasti-grandi]) #app:not([data-vista="menu"]) .farmacie-titolo > :first-child { display: none; } /* poco spazio: resta il nome */
 }
-@media (max-width: 340px) { #app[data-vista="home"] .stato-agg { display: none; } }
