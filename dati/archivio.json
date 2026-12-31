@@ -1,6 +1,50 @@
 {
  "articoli": [
   {
+   "id": "793fc8fe00bc",
+   "titolo": "Aprilia, scoperta una discarica abusiva a La Cogna: sequestrata un’area di 500 metri quadrati",
+   "sottotitolo": "Una discarica abusiva realizzata su un terreno privato di circa mille metri quadrati. È quanto scoperto dai Carabinieri Forestali di Cisterna di Latina durante un controllo…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/252340/aprilia-discarica-abusiva-la-cogna-sequestro-rifiuti/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/09/CASTEL-GANDOLFO-I-Carabinieri-della-Tenenza-di-Ciampino-2-scaled-e1795800884269-1024x579.jpg",
+   "data": "2026-12-31T15:24:29.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "primo piano",
+    "ultime notizie",
+    "carabinieri",
+    "discarica abusiva",
+    "la cogna",
+    "sequestro"
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"discarica\" nel titolo, \"discarica\" nel sottotitolo, \"forestali\" nel sottotitolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/09/CASTEL-GANDOLFO-I-Carabinieri-della-Tenenza-di-Ciampino-2-scaled-e1795800884269-1024x579.jpg"
+  },
+  {
+   "id": "ec2b3d1ec5c2",
+   "titolo": "Aprilia, discarica abusiva a La Cogna: scatta il sequestro",
+   "sottotitolo": "Carabinieri Forestali scoprono 500 mq di rifiuti speciali pericolosi su un terreno privato: denunciato il presunto responsabile",
+   "link": "https://www.studio93.it/aprilia-discarica-abusiva-a-la-cogna-scatta-il-sequestro",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/B0W8Lr6yoZWEE7fhjCLaEw00ha73jgiFsNYXnMjN.jpg",
+   "data": "2026-12-31T15:14:40.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"discarica\" nel titolo, \"rifiuti\" nel sottotitolo, \"forestali\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "5d28c3a646b6",
    "titolo": "UNA DISCARICA ABUSIVA DA 500 METRI QUADRATI NEL TERRENO PRIVATO A LA COGNA: DENUNCIATO PER GESTIONE ILLECITA DI RIFIUTI",
    "sottotitolo": "Nei giorni scorsi, i militari del Nucleo Carabinieri Forestale di Cisterna di Latina, a seguito di controlli in materia ambientale, hanno svolto un accertamento ad Aprilia, in…",
@@ -18,7 +62,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"rifiuti\" nel titolo, \"discarica\" nel titolo, \"ambiental\" nel sottotitolo (13 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/cccccc-4-1024x727.jpg"
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/cccccc-4-1024x727.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "5f5a6076ffee",
