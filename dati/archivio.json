@@ -1,6 +1,65 @@
 {
  "articoli": [
   {
+   "id": "e360556d3abb",
+   "titolo": "Aprilia: Discarica abusiva a La Gogna, scatta il sequestro e la denuncia",
+   "sottotitolo": "APRILIA – Nei giorni scorsi, i militari del Nucleo Carabinieri Forestale di Cisterna di Latina a...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-discarica-abusiva-a-la-gogna-scatta-il-sequestro-e-la-denuncia/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261231_173917.jpg",
+   "data": "2026-12-31T16:44:51.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"denunc\" nel titolo, \"sequestr\" nel titolo, \"carabinieri\" nel sottotitolo (13 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261231_173917.jpg"
+  },
+  {
+   "id": "4134ff4c26c9",
+   "titolo": "Aprilia, discarica abusiva in località La Cogna: sequestrata un’area di 500 metri quadrati",
+   "sottotitolo": "Mobili dismessi, materiali plastici, residui di demolizione e rifiuti speciali pericolosi accatastati senza rispettare le normative ambientali. È quanto scoperto nei giorni scorsi…",
+   "link": "https://www.radioluna.it/news/2026/12/aprilia-discarica-abusiva-in-localita-la-cogna-sequestrata-unarea-di-500-metri-quadrati/",
+   "immagine": "https://www.radioluna.it/news/wp-content/uploads/2026/12/aprilia-discarica.jpg",
+   "data": "2026-12-31T16:42:20.000Z",
+   "sezioniSito": [
+    "in evidenza",
+    "oggi in prima pagina",
+    "primo piano",
+    "in primo piano"
+   ],
+   "fonte": "Luna Notizie",
+   "fonteId": "lunanotizie",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"discarica\" nel titolo, \"rifiuti\" nel sottotitolo, \"ambiental\" nel sottotitolo (10 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2026/12/aprilia-discarica.jpg"
+  },
+  {
+   "id": "c00e47c6c121",
+   "titolo": "Aprilia, scoperta una discarica abusiva con rifiuti pericolosi: sequestrata l’area e denunciato il responsabile",
+   "sottotitolo": "Nel corso di una serie di controlli finalizzati alla tutela ambientale, i Carabinieri Forestali di Cisterna di Latina hanno individuato, in un terreno privato situato in località…",
+   "link": "https://ilcaffe.tv/articolo/269942/aprilia-scoperta-una-discarica-abusiva-con-rifiuti-pericolosi-sequestrata-larea-e-denunciato-il-responsabile",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Sigilli-discarica-Aprilia-Cogna-Via-Mavignano-1140x815.webp",
+   "data": "2026-12-31T16:18:07.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cronaca"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"rifiuti\" nel titolo, \"discarica\" nel titolo, \"forestali\" nel sottotitolo, \"ambiental\" nel sottotitolo (16 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Sigilli-discarica-Aprilia-Cogna-Via-Mavignano-1140x815.webp"
+  },
+  {
    "id": "f453fc42a503",
    "titolo": "Aprilia, rifiuti a La Cogna: area sequestrata e una denuncia",
    "sottotitolo": "Sequestrata a La Cogna, ad Aprilia, un’area di circa 500 metri quadrati con rifiuti speciali pericolosi e non. Denunciato il presunto responsabile. [Leggi Tutto] L'articolo…",
