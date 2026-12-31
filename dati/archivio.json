@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "70186d0d5ada",
+   "titolo": "Il 5 e 6 gennaio ad Aprilia apre la Casa della Befana: un viaggio tra magia, tradizioni e saper fare",
+   "sottotitolo": "Ad Aprilia apre la Casa della Befana: un viaggio tra magia, tradizioni e saper fare Il 5 e 6 gennaio 2027 l’Accademia del Fare – Radici e Ali apre gratuitamente le sue porte a…",
+   "link": "https://inliberauscita.it/attualita/210671/il-5-e-6-gennaio-ad-aprilia-apre-la-casa-della-befana-un-viaggio-tra-magia-tradizioni-e-saper-fare/",
+   "immagine": null,
+   "data": "2026-12-31T17:07:28.000Z",
+   "sezioniSito": [
+    "attualità",
+    "eventi"
+   ],
+   "fonte": "In Libera Uscita",
+   "fonteId": "inliberauscita",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineProvata": true
+  },
+  {
    "id": "e360556d3abb",
    "titolo": "Aprilia: Discarica abusiva a La Gogna, scatta il sequestro e la denuncia",
    "sottotitolo": "APRILIA – Nei giorni scorsi, i militari del Nucleo Carabinieri Forestale di Cisterna di Latina a...",
