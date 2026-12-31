@@ -663,7 +663,7 @@ La presenza e l'indirizzo dei feed RSS di ogni sito si verifica nel primo giro d
 - **App Android e installazione** (28 dicembre): `docs/APP-ANDROID.md`; chiave di firma in `play-store/chiave/` nella cartella del progetto.
 
 - **Richiesta del calendario turni 2027**: `docs/RICHIESTA-ASL.md`.
-- **Messaggio ai giornali** (31/12, da spedire a cura di Simone): `docs/MESSAGGIO-GIORNALI.md`. Controllo prima del lancio: `docs/NORME-E-PRIVACY.md` 1 e `docs/APP-ANDROID.md` 6.
+- **Messaggi ai giornali, ad Aprilia News e a Carosi** (31/12, da spedire a cura di Simone): `docs/MESSAGGIO-GIORNALI.md`. Controllo prima del lancio: `docs/NORME-E-PRIVACY.md` 1 e `docs/APP-ANDROID.md` 6.
 - **Schermate della 0.25.0**: `app-prove/farmacie/versione-0.25.0/` nella cartella del progetto.
 
 - **Pannello admin, versione desktop, hosting, dominio e APK** (24 dicembre): `docs/PANNELLO-E-DESKTOP.md`; schermate di esempio in `app-prove/desktop-e-admin/` nella cartella del progetto (`desktop/confronto.png` e `desktop/confronto-4-8.png`: otto proposte del primo giro; `desktop/confronto-9-10.png`: le due finali; `schede/tutte-chiaro.png` e `tutte-scuro.png`: la versione scelta, tutte le schede; `aggiornamenti/finestra-novita-chiaro.png`: la finestra con le novità; `pannello/confronto-completo.png`: quattordici pagine del pannello; `aggiornamenti/come-funzionano.png`: come arriva un aggiornamento).
