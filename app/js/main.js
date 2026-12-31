@@ -4,7 +4,7 @@ import { URL_NOTIZIE, URL_METEO, URL_FARMACIE, URL_TURNO, URL_CALENDARIO, URL_CO
 import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheCalendario, cacheNecrologi, cacheNumeri, cacheCarburanti, cacheReti, cacheElezioni, cacheElNotizie, pannello } from './memoria.js';
 import { meteoValido } from './meteo.js';
-import { ordineSchede, urlSicuro, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
+import { ordineSchede, urlSicuro, storiaDelLink, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
 import { indirizzo, leggiIndirizzo } from './indirizzi.js';
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
@@ -32,7 +32,7 @@ import { farmacieValide } from './farmacie.js';
 import { controllaAggiornamento } from './aggiornamento.js';
 import { applicaTema } from './stili.js';
 import { VISTE_INFO } from './pagine-info.js';
-import { condividi } from './condividi.js';
+import { condividi, comandoArticolo, condivideDallArticolo } from './condividi.js';
 import { vistaPrivacy, vistaContatti, vistaFonti } from './viste-info.js';
 import { attivaConteggio, seguiScelta, contaScheda, contaArticolo } from './conta.js';
 
@@ -107,7 +107,8 @@ function apriArticolo(link) {
   if (!url) return;
   contaArticolo(link, ctx.dati.storie);
   const browser = window.Capacitor?.Plugins?.Browser;
-  if (browser) browser.open({ url, presentationStyle: 'fullscreen' });
+  if (condivideDallArticolo()) location.href = comandoArticolo(url, storiaDelLink(link, ctx.dati));
+  else if (browser) browser.open({ url, presentationStyle: 'fullscreen' });
   else window.open(url, '_blank', 'noopener');
 }
 

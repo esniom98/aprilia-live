@@ -49,7 +49,7 @@ jobs:
       - name: Prepara le pagine
         if: steps.pronto.outputs.si
         run: node sito/genera.mjs
-      # Le pagine /n/... delle notizie condivise, con la foto e la fascia (sito/condivise.mjs). Le immagini già fatte restano nella cache di GitHub.
+      # Le pagine /n/... delle notizie condivise, con la foto e il nome del giornale (sito/condivise.mjs). Le immagini già fatte e le icone dei giornali restano nella cache di GitHub.
       # Se le librerie non si installano le pagine ci sono lo stesso, con l'immagine generale; se non riesce il resto, il sito esce comunque.
       - uses: actions/cache/restore@v4
         if: steps.pronto.outputs.si
@@ -61,7 +61,7 @@ jobs:
         id: condivise
         if: steps.pronto.outputs.si
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 12 # quando cambia il disegno si rifanno tutte le immagini
         run: |
           npm ci --prefix sito --no-audit --no-fund || echo "::warning::sharp non installato"
           npm test --prefix sito

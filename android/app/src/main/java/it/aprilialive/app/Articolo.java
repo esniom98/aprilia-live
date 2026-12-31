@@ -13,8 +13,12 @@ import android.webkit.WebViewClient;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-/** L'articolo del giornale (o un altro sito, o il pannello), con la nostra barra: X per chiudere, nome del sito, "Apri nel browser". */
+/** L'articolo del giornale (o un altro sito, o il pannello), con la nostra barra: X per chiudere, nome del sito, Condividi, "Apri nel browser". */
 public class Articolo extends Activity {
+    /** Le parole per condividere, preparate dal sito: titolo, testo con la nostra pagina, indirizzo della nostra pagina, testo di riserva con il link del giornale. */
+    static final String[] PAROLE = {"titolo", "testo", "pagina", "riserva"};
+    private static final int ATTESA = 1500; // millesimi di secondo
+
     private WebView pagina;
     private TextView sito;
 
@@ -35,6 +39,10 @@ public class Articolo extends Activity {
             String ora = pagina.getUrl();
             Finestre.apriFuori(this, ora == null ? dove : Uri.parse(ora));
         });
+
+        View condividi = findViewById(R.id.condividi);
+        if (Finestre.ePannello(dove)) condividi.setVisibility(View.GONE);
+        condividi.setOnClickListener(v -> condividi(v));
 
         Finestre.prepara(pagina);
         if (Finestre.ePannello(dove)) Finestre.permettiImpronta(pagina);
@@ -72,6 +80,29 @@ public class Articolo extends Activity {
             }
         });
         if (stato == null || pagina.restoreState(stato) == null) pagina.loadUrl(dove.toString());
+    }
+
+    /**
+     * Si manda la nostra pagina della notizia, che in chat ha foto e fascia. Se non è ancora pronta, il link del giornale.
+     * Chi dall'articolo è passato a un'altra pagina manda quella che sta guardando.
+     */
+    private void condividi(View tasto) {
+        String titolo = getIntent().getStringExtra("titolo"), testo = getIntent().getStringExtra("testo"), nostra = getIntent().getStringExtra("pagina");
+        String riserva = getIntent().getStringExtra("riserva");
+        if (riserva == null || pagina.canGoBack()) {
+            String ora = pagina.getUrl() == null ? String.valueOf(getIntent().getData()) : pagina.getUrl();
+            Finestre.condividi(this, pagina.getTitle(), ora);
+            return;
+        }
+        if (testo == null || nostra == null || !Finestre.eNostro(Uri.parse(nostra))) { Finestre.condividi(this, titolo, riserva); return; }
+        tasto.setEnabled(false); // un tocco solo, mentre si controlla
+        new Thread(() -> {
+            boolean pronta = Finestre.esiste(nostra, ATTESA);
+            runOnUiThread(() -> {
+                tasto.setEnabled(true);
+                if (!isFinishing() && !isDestroyed()) Finestre.condividi(this, titolo, pronta ? testo : riserva);
+            });
+        }).start();
     }
 
     private void mostraSito(Uri dove) {

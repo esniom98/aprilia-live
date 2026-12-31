@@ -54,6 +54,7 @@ for y in 1280 1500 1050 800; do # il titolo di una notizia
   if schermo | grep -q 'it.aprilialive.app:id/chiudi'; then break; fi
 done
 foto 6-articolo; controlla 'Articolo con la nostra barra' 'it.aprilialive.app:id/chiudi'; controlla 'Tasto per il browser' 'Apri nel browser'
+if tocca 'id/condividi'; then sleep 5; foto 6-condividi; controlla 'Menù per condividere la notizia' 'aprilialive.it/n/|https?://'; adb shell input keyevent 4; sleep 2; else esito=1; fi
 if tocca 'id/chiudi'; then sleep 4; foto 7-chiuso; controlla 'La X torna alle notizie' 'Cerca nelle notizie'; schermo | grep -q 'id/chiudi' && { echo '::error::la X non chiude'; esito=1; }; fi
 
 # Il pannello, dalla riga nelle Impostazioni: si apre nella nostra finestra e il telefono concede l'impronta. Con i componenti vecchi l'app va avanti con la password
