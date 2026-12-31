@@ -35,7 +35,7 @@ Sette immagini da 1080 x 1350 (vanno bene per Facebook e Instagram): copertina, 
 
 **Terzo giro** (`social/video/prove/aprilia-live-video-terzo-giro.mp4`, 45 secondi). Bene le animazioni; Simone chiede le fonti in fondo, funzioni ancora più chiare (carburanti più economici, zone dei rifiuti, chiamare la farmacia o andarci) e un finale migliore.
 
-**Quarto giro** (`social/video/aprilia-live-video-funzioni.mp4`, 56 secondi, copertina `copertina-video.png`), in attesa del parere di Simone. Quando si tocca un tasto, un'etichetta gialla dice cosa succede. Ogni sezione mostra le sue funzioni, con una frase per ognuna:
+**Quarto giro** (`social/video/prove/aprilia-live-video-quarto-giro.mp4`, 56 secondi). Troppo veloce: troppe cose in un minuto. Quando si tocca un tasto, un'etichetta gialla dice cosa succede. Ogni sezione mostra le sue funzioni, con una frase per ognuna:
 
 | Sezione | Cosa si vede |
 |---|---|
@@ -50,6 +50,10 @@ Sette immagini da 1080 x 1350 (vanno bene per Facebook e Instagram): copertina, 
 Le fonti stanno sul bordo basso: nei reel Instagram può coprirle con la descrizione, quindi si scrivono anche nel testo del post. Nel finale si vede l'icona attuale dentro la pagina da cui si scarica: se cambia, si rifanno `registra.cjs` e `video.cjs`.
 
 Dove si vede una mappa si cita anche © OpenStreetMap.
+
+**Quinto giro, più lento**, in attesa del parere di Simone. Al massimo un minuto (richiesta di Simone), quindi il contenuto si divide:
+- **presentazione** (`social/video/aprilia-live-presentazione.mp4`, 56 secondi, copertina `copertina-video.png`): solo le funzioni principali. Farmacia di turno con chiamata e strada, mappa delle farmacie, zona dei rifiuti con oggi e domani, treni e Cotral a confronto, il distributore più economico per i quattro carburanti, notizie, invito a scaricarla. Meteo e numeri utili restano fuori;
+- **un video breve per scheda**: per ora l'esempio `social/video/aprilia-live-farmacie.mp4` (23 secondi). Se piace, si fanno anche rifiuti, bus e treni, carburanti e notizie.
 
 La musica si aggiunge da Instagram o Facebook al momento di pubblicare.
 
@@ -129,4 +133,4 @@ In `social/sorgenti/`, copiati in una cartella di lavoro: `w/` con `app/` e dent
 2. `cd w && python3 -m http.server 8123`, poi `node cattura.cjs`: fa le schermate in `shot/`. Rifiuti e trasporti usano un martedì normale (12 gennaio 2027).
 3. Scene 3D (serve `pip install bpy`): dentro `/tmp/b` si lancia `D-scritte-sugli-oggetti.cjs`, poi `testata.cjs` (rifà la prima pagina del giornale, con `foto/35e8d86eced5-0` copiata in `/tmp/b/piazza.jpg`). Poi `python studio.py <D-oggetti-3d.py> <chiaro|notte> <nome> st/<fondo>-<nome>.png 28 100` per `copertina` e ogni servizio.
 4. `node genera.cjs` (oppure `chiaro` o `notte`): scrive le immagini in `out3/`.
-5. Video: `python oggetti3d.py <D-oggetti-3d.py> ritaglio <servizio> r/r-<servizio>.png 40 100` per ogni oggetto senza sfondo (da ritagliare ai bordi; quelli fatti sono già in `r/`), `node registra.cjs` per l'app in uso, `node video.cjs` per montare (circa un minuto e mezzo; `node video.cjs 1,5,9` salva solo quei secondi, per controllare). In `registra.cjs` l'ora va messa poco dopo l'ultimo aggiornamento dei dati.
+5. Video: `python oggetti3d.py <D-oggetti-3d.py> ritaglio <servizio> r/r-<servizio>.png 40 100` per ogni oggetto senza sfondo (da ritagliare ai bordi; quelli fatti sono già in `r/`), `node registra.cjs` per l'app in uso, `node video.cjs presentazione` per montare (o `farmacie`, `rifiuti`, `trasporti`, `carburanti`, `notizie` per i video brevi; circa un minuto; con `1,5,9` in fondo salva solo quei secondi, per controllare). `LENTO` in cima al file regola la velocità. In `registra.cjs` l'ora va messa poco dopo l'ultimo aggiornamento dei dati.
