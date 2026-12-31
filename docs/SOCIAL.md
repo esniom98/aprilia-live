@@ -57,6 +57,14 @@ Dove si vede una mappa si cita anche © OpenStreetMap.
 
 La musica si aggiunge da Instagram o Facebook al momento di pubblicare.
 
+## Pagina Facebook
+
+In `social/facebook/`, senza foto dei giornali:
+- `profilo.png` (1080 x 1080): l'icona attuale dell'app, senza angoli, perché il cerchio lo taglia Facebook. Se cambia l'icona si rifà;
+- `copertina-scura.png` (consigliata, come il video) e `copertina-chiara.png` (come il carosello), 1702 x 630. Computer e telefono la tagliano in modo diverso: le scritte stanno nella parte che resta sempre visibile e in basso a sinistra non c'è niente, perché lì va il profilo.
+
+Si rifanno con `node facebook.cjs` da `social/sorgenti/` (`icona.svg` è la copia di `app/icone/icona.svg`).
+
 ## Fonti, citate in ogni immagine
 
 | Immagine | Scritta |
