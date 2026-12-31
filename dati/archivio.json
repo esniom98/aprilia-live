@@ -1,6 +1,26 @@
 {
  "articoli": [
   {
+   "id": "5d28c3a646b6",
+   "titolo": "UNA DISCARICA ABUSIVA DA 500 METRI QUADRATI NEL TERRENO PRIVATO A LA COGNA: DENUNCIATO PER GESTIONE ILLECITA DI RIFIUTI",
+   "sottotitolo": "Nei giorni scorsi, i militari del Nucleo Carabinieri Forestale di Cisterna di Latina, a seguito di controlli in materia ambientale, hanno svolto un accertamento ad Aprilia, in…",
+   "link": "https://latinatu.it/una-discarica-abusiva-da-500-metri-quadrati-nel-terreno-privato-a-la-cogna-denunciato-per-gestione-illecita-di-rifiuti/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/cccccc-4-1024x727.jpg",
+   "data": "2026-12-31T15:08:17.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#discaricaabusiva"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"rifiuti\" nel titolo, \"discarica\" nel titolo, \"ambiental\" nel sottotitolo (13 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/cccccc-4-1024x727.jpg"
+  },
+  {
    "id": "5f5a6076ffee",
    "titolo": "Meteo Aprilia, 1 gennaio 2027: Capodanno tra schiarite e possibili piogge serali",
    "sottotitolo": "Aprilia, 1 gennaio 2027: una giornata in gran parte serena, con un possibile cambiamento in serata. Ecco le previsioni ora per ora.",
