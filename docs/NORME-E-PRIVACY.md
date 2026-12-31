@@ -24,6 +24,12 @@
 
 **Prova sui siti veri (24/12, "Controlla foto" su GitHub):** `robots.txt` va bene per tutti i siti accesi; La Voce di Aprilia non risponde, ma il suo indirizzo non esisteva già prima. Le foto provate si caricano tutte. In Libera Uscita al posto della foto manda un'immagine segnaposto: vale come un no, quindi è `senzaFoto`.
 
+**Controllo prima del lancio (31/12, aspetta la scelta di Simone):**
+- **Foto copiate nelle anteprime condivise.** Dalla 0.31.0 (29/12) `sito/condivise.mjs` scarica la foto del giornale, la ritaglia, ci mette sopra le etichette e la pubblica su `aprilialive.it/n/`. È una copia: la riga "Foto mai copiate" qui sopra e "Foto non copiate" nella pagina Fonti oggi valgono solo dentro l'app. Per la Corte UE ([C-161/17, Renckhoff](https://curia.europa.eu/jcms/upload/docs/application/pdf/2018-08/cp180123it.pdf)) ripubblicare su un altro sito una foto già online richiede un nuovo permesso. Proposta: titolo in grande al posto della foto finché il giornale non dice sì.
+- **Icone dei giornali:** salvate anche quelle, servono solo a dire di chi è l'articolo. Rischio basso; il permesso è chiesto nel messaggio.
+- **Google Notizie:** nell'archivio non c'è nessuna notizia presa da lì. Resta la ricerca automatica del 1° del mese (`scopri-siti.yml`), che le [sue regole](https://www.google.com/intl/en_ie/terms_google_news.html) non permettono ai programmi. Proposta: spegnerla.
+- **Condizioni di Aprilia News** ([lette il 31/12](https://www.aprilianews.it/disclaimer-note-legali)): contenuti e immagini si usano "previa autorizzazione, solo per uso personale e non commerciale". Il suo sì è il più importante, anche per i necrologi.
+
 ## 2. Registro dei trattamenti
 
 Titolare: Simone Tedeschi, info@aprilialive.it.
@@ -48,26 +54,16 @@ Titolare: Simone Tedeschi, info@aprilialive.it.
 4. **Dati persi o rubati:** se c'è un rischio per le persone, avvisare il Garante entro 72 ore (art. 33).
 5. Una volta al mese cancellare i messaggi più vecchi di 12 mesi.
 
-## 4. Email per chiedere il permesso ai giornali
+## 4. Messaggio per chiedere il permesso ai giornali
 
-È la protezione più forte: un sì scritto supera ogni dubbio. Conservare le risposte.
-
-> **Oggetto:** Aprilia Live: possiamo mostrare i vostri titoli?
->
-> Buongiorno, sono Simone Tedeschi e gestisco Aprilia Live (aprilialive.it), un'app gratuita e senza pubblicità per chi vive ad Aprilia.
->
-> Nella sezione Notizie mostriamo il titolo dei vostri articoli su Aprilia, al massimo 140 caratteri di presentazione, la foto caricata dal vostro sito e il nome del giornale. Chi tocca la notizia legge l'articolo da voi. Non copiamo articoli né foto.
->
-> Vi chiedo conferma che per voi va bene. Se preferite comparire senza foto, o non comparire, basta rispondere a questa email e provvedo subito.
->
-> Grazie, Simone Tedeschi, info@aprilialive.it
+È la protezione più forte: un sì scritto supera ogni dubbio. Il testo pronto è in [MESSAGGIO-GIORNALI.md](MESSAGGIO-GIORNALI.md). Conservare le risposte.
 
 ## 5. Punti aperti, da chiedere a un avvocato
 
 Una consulenza unica è consigliata **prima di promuovere l'app**.
 
 - **Foto:** nessun giornale ha ancora dato il permesso scritto. È il punto più debole.
-- **Condizioni d'uso degli altri giornali:** è stata letta solo quella di ANSA.
+- **Condizioni d'uso degli altri giornali:** lette solo quelle di ANSA e Aprilia News. Per Il Messaggero e Repubblica (3 notizie su 454 in archivio il 31/12) conviene spegnerli.
 - **Cronaca giudiziaria** (art. 10 GDPR) e minori: conferma che un titolo con collegamento basta.
 - **Indirizzo del titolare:** l'art. 7 del d.lgs. 70/2003 chiede nome, indirizzo ed email a chi offre un servizio online. Va capito se vale per un progetto gratuito di un privato.
 - **Se arrivano pubblicità o pagamenti** cambiano molte risposte: rivedere tutto prima.
