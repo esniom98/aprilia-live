@@ -92,21 +92,31 @@ Si rifanno da `social/sorgenti/`: `node registra.cjs senza-foto`, `python giorna
 
 ### Primo post della pagina Facebook (con `video-presentazione.mp4` o `immagine-post.png`)
 
-> Ciao Aprilia! 👋 Questa è la pagina di Aprilia Live, l'app gratuita con le informazioni utili della nostra città.
+> Che farmacia è di turno adesso?
+> Domani cosa ritirano nella tua zona?
+> Dove costa meno fare rifornimento?
 >
-> Cosa ci trovi:
-> 💊 la farmacia di turno, da chiamare o raggiungere con un tocco
-> ♻️ cosa ritirano oggi e domani nella tua zona
-> 🚌 bus, Cotral e treni, con gli orari
-> ⛽ i distributori più economici per benzina, gasolio, GPL e metano
-> 📰 i titoli dei giornali locali, da leggere sui loro siti
-> ☀️ il meteo e i numeri utili
+> Da oggi trovi le risposte in una sola app: Aprilia Live. 📱
 >
-> Niente pubblicità e niente registrazione. Si installa su Android e iPhone da qui: https://aprilialive.it/app
+> ✅ Farmacie di turno: le chiami o ti fai portare lì con un tocco
+> ✅ Rifiuti: il calendario della tua zona, giorno per giorno
+> ✅ Bus, Cotral e treni: gli orari in un unico posto
+> ✅ Carburanti: i distributori più economici di Aprilia
+> ✅ Notizie dei giornali locali, meteo e numeri utili
 >
-> È un progetto indipendente, non è l'app del Comune. L'ho fatta per chi vive ad Aprilia: provala e scrivimi nei commenti cosa manca o cosa miglioreresti. E se pensi che possa servire a qualcuno, condividi il post. 💚
+> È gratis, senza pubblicità e senza registrazione.
 >
-> Fonti: Asl Latina, Federfarma Latina, farmaciediturno.org, Progetto Ambiente, Astral, Cotral, Trenitalia, Ministero delle Imprese e del Made in Italy, Open-Meteo, OpenStreetMap, Aprilia News e altri giornali locali.
+> 👉 Scaricala per Android e iPhone: https://aprilialive.it/app
+>
+> Aprilia Live è un progetto indipendente, nato per chi vive la città ogni giorno. Non è l'app del Comune.
+>
+> Provala e scrivici nei commenti cosa vorresti trovarci. Conosci qualcuno a cui può servire? Condividi il post. 💚
+>
+> #Aprilia #ApriliaLive
+
+Primo commento, con le fonti:
+
+> Da dove arrivano i dati: Asl Latina, Federfarma Latina, farmaciediturno.org, Progetto Ambiente, Astral, Cotral, Trenitalia, Ministero delle Imprese e del Made in Italy, Open-Meteo e OpenStreetMap. Le notizie restano dei giornali che le pubblicano: si leggono sui loro siti.
 
 ### 1. Lancio, gruppi Facebook (con il carosello)
 
