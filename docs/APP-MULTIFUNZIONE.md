@@ -507,3 +507,10 @@ Simone: la home piace, ma per aprire le Notizie bisogna toccare la parola "Notiz
 - **Foto più bassa** (poi Simone: "Forse le notizie occupano troppo spazio, soprattutto la foto"): circa un quinto dello schermo, lo spazio che resta va alle altre schede.
 
 **Titoli delle card (versione 0.16.2, approvata e pubblicata).** Simone: "I titoli delle cards devono essere un po' più grandi o comunque più visibili." Titoli da 13 a 17 punti, in grassetto pieno (15 sugli schermi bassi). Con testo grande o schermi stretti, in Necrologi e Numeri utili il simbolo va sotto la scritta (come in Farmacia e Bus): il titolo non si spezza e il simbolo resta grande.
+
+**Notizie più alte nella Home (versione 0.39.1, 31/12, richiesta di Simone).** "Voglio che le notizie occupino un po' più di spazio in altezza [...] un 20% in più se possibile", "sposta la data nello spazio vuoto in alto", "un po' alle cards si può togliere, un pochino". Prima e dopo in `app-prove/menu-iniziale/versione-0.39.1/`.
+
+- **Data** su due righe (giorno, poi data) tra il nome e il tasto Condividi: la riga sotto il nome non c'è più.
+- **Notizie** (foto e barra) da 229 a 276 punti su un telefono come quello di Simone (433×865): +20%. Le altre card perdono circa un decimo (Farmacia e Trasporti da 175 a 155, Rifiuti da 110 a 100, le tre in basso da 127 a 117); scritte uguali, simboli di Farmacia e Trasporti un po' più piccoli.
+- **Come funziona** (`.menu-foto` in `app/css/stile.css`): le notizie prendono per prime lo spazio libero fino a `--alta-notizie` (276 punti; 206 sotto gli 800 di altezza), il resto va alle altre card. Dove non c'è posto restano come prima, quindi non fanno mai scorrere il menù.
+- **Schermi provati:** 360×740 +14%, 412×822 +16%, 390×844 e 412×915 +20%, tutti senza scorrere. Su 360×640, 320×568 e con testo grande o molto grande l'altezza delle notizie non cambia e si scorre un po' meno di prima. Nessuna scritta sotto un simbolo; la data più lunga ("Mercoledì 30 settembre 2026") entra anche a 320 punti con testo molto grande.

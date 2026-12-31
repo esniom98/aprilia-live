@@ -224,7 +224,8 @@ export function cardElezioni(ctx) {
 const segno = (id) => h('span', { class: 'menu-segno', 'aria-hidden': 'true' }, id === 'farmacie' ? croceFarmacia() : icona(ICONE_MENU[id]));
 
 export function vistaMenu(ctx) {
-  ctx.testaFarmacie([h('span', { class: 'menu-data' }, dataDiOggi(new Date()))]);
+  const [giorno, ...data] = dataDiOggi(new Date()).split(' ');
+  ctx.testaFarmacie([h('span', { class: 'menu-data' }, h('span', {}, `${giorno} `), h('span', {}, data.join(' ')))]);
   const s = schedeMenu(ctx);
   const tasto = (vista, classe, voce, ...figli) => collegamento(indirizzo(vista), { class: classe, 'data-vista': vista, 'aria-label': voce }, () => ctx.vai(vista), ...figli);
   const card = (id, forma, voce, ...testi) => tasto(id, `menu-card ${forma}`, voce,
