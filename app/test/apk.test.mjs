@@ -23,6 +23,7 @@ test('l\'invito va solo a chi ha un APK vecchio, una volta al giorno', () => {
   assert.equal(serveApkNuovo(0, 2, null, '2026-12-28'), false); // non è l'APK
   assert.equal(serveApkNuovo(2, 2, null, '2026-12-28'), false);
   assert.equal(serveApkNuovo(1, 2, null, '2026-12-28'), true);
-  assert.equal(serveApkNuovo(1, 2, '2026-12-28', '2026-12-28'), false);
-  assert.equal(serveApkNuovo(1, 2, '2026-12-27', '2026-12-28'), true);
+  assert.equal(serveApkNuovo(1, 2, '2026-12-28 2', '2026-12-28'), false);
+  assert.equal(serveApkNuovo(1, 3, '2026-12-28 2', '2026-12-28'), true); // un altro APK nello stesso giorno
+  assert.equal(serveApkNuovo(1, 2, '2026-12-27 2', '2026-12-28'), true);
 });
