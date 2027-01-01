@@ -3,14 +3,15 @@
   "attivo": {
     "id": "myd93yz2",
     "titolo": "Aggiornamenti nella sezione Trasporti!",
-    "testo": "Nei prossimi giorni verrà ottimizzata graficamente la sezione relativa al trasporto (linee autobus, treni) in ingresso e uscita per Aprilia.\n\nRestate sintonizzati!",
+    "testo": "Nei prossimi giorni verrà ottimizzata graficamente la sezione relativa al trasporto (linee Cotral e treni della linea Roma-Nettuno) in ingresso e uscita per Aprilia.\n\nRestate sintonizzati!",
     "link": null,
     "immagine": "trasporti.jpg",
     "sondaggio": null,
     "chiudi": null,
     "volte": "una",
     "dal": "2027-01-01T17:12:51.662Z",
-    "fino": "2027-01-01T22:59:00.000Z"
+    "fino": "2027-01-01T22:59:00.000Z",
+    "edizione": 1
   },
   "passati": [
     {
