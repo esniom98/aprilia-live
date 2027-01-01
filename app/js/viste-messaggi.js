@@ -12,22 +12,24 @@ let avvio = true, controllo = false, chiudi = null;
 /** Indietro del telefono ed Esc: come "Ho capito". Falso se non c'è nessun messaggio aperto. */
 export function chiudiMessaggio() { if (!chiudi) return false; chiudi(); return true; }
 
-/** Il voto parte solo quando si tocca Vota: numero del messaggio e della risposta, nient'altro. I risultati non tornano indietro: li vede solo l'admin nel pannello. */
+/** Falso se da questa connessione si era già votato (lo dice il server). Il voto parte solo quando si tocca Vota: numero del messaggio e della risposta, nient'altro. I risultati non tornano indietro: li vede solo l'admin nel pannello. */
 async function vota(id, risposta) {
   const r = await fetch(INDIRIZZO_CONTEGGIO, { method: 'POST', body: JSON.stringify({ voto: id, risposta }), signal: AbortSignal.timeout(8000) });
+  if (r.status === 403) return false;
   if (!r.ok) throw new Error(`risposta ${r.status}`);
+  return true;
 }
 
-/** Le risposte da scegliere e il tasto Vota; dopo il voto, un grazie. fatto: si chiama appena il voto è arrivato. */
+/** Le risposte da scegliere e il tasto Vota; dopo il voto, un grazie. fatto: si chiama appena il server ha risposto. */
 function sondaggio(risposte, id, fatto) {
   const nota = h('p', { class: 'mes-nota', role: 'status' }, 'Voto anonimo, uno per dispositivo');
   let scelta = null;
   const tasto = h('button', { type: 'button', class: 'pulsante', disabled: true, onclick: async () => {
     tasto.disabled = true;
     try {
-      await vota(id, scelta);
+      const contato = await vota(id, scelta);
       fatto();
-      nota.textContent = 'Grazie, il tuo voto è arrivato.';
+      nota.textContent = contato ? 'Grazie, il tuo voto è arrivato.' : 'Da questa connessione è già arrivato un voto: questo non si aggiunge.';
       scelte.remove();
       tasto.remove();
     } catch { nota.textContent = 'Il voto non è partito. Riprova tra poco.'; tasto.disabled = false; }

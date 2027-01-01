@@ -6,6 +6,7 @@ import { rispondi } from '../server/pannello.mjs';
 import { ORIGINE_APP, dispositivo } from '../server/impronta.mjs';
 import { chiEntra } from '../server/accesso.mjs';
 import { conta } from '../server/conta.mjs';
+import { leggiVoti, pulisciVotanti } from '../server/voti.mjs';
 import { righeDa, somma, presenza, leggiTotali, leggiAdesso, chiudiGiornata } from '../server/totali.mjs';
 import { apertura, momento } from '../../app/js/presenze.js';
 import { githubFinto, databaseFinto } from './finti.mjs';
@@ -460,4 +461,21 @@ test('messaggio modificato: torna a chi l\'ha già letto solo se si chiede, e la
   const edizioni = [];
   for (const rimostra of [false, true, false, true]) { await salva(gh, { ...base, id: ora().id, rimostra }); edizioni.push(ora().edizione); }
   assert.deepEqual(edizioni, [undefined, 1, 1, 2]);
+});
+test('sondaggi: i voti ripetuti dalla stessa connessione si fermano, e le impronte si cancellano alla chiusura', async () => {
+  const db = databaseFinto(), PC = 'Mozilla/5.0 (Windows NT 10.0) Chrome/140', TEL = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0) Mobile/15E148';
+  let attivo = { id: 'm1', titolo: 'Utile?', testo: '', volte: 'una', fino: '2026-12-30T07:00:00Z', sondaggio: { risposte: ['Sì', 'No'] } };
+  const finto = async () => Response.json({ attivo });
+  const voto = async (ip, browser, risposta = 0) => (await conta(new Request('https://conta.aprilialive.it/', { method: 'POST', headers: { origin: 'https://aprilialive.it', 'cf-connecting-ip': ip, 'user-agent': browser }, body: JSON.stringify({ voto: attivo.id, risposta }) }), { CONTEGGI: db }, ADESSO, finto)).status;
+  const righe = (t) => db.prepare(`SELECT * FROM ${t}`).all().then((r) => r.results);
+  assert.deepEqual([await voto('1.2.3.4', PC), await voto('1.2.3.4', `${PC} Edg/140`, 1), await voto('1.2.3.5', PC)], [200, 403, 200], 'in incognito o con un altro browser non si rivota');
+  const tel = []; for (let i = 0; i < 4; i++) tel.push(await voto('1.2.3.4', TEL)); assert.deepEqual(tel, [200, 200, 200, 403]);
+  assert.deepEqual([await voto('2001:db8:1:2::1', PC), await voto('2001:0db8:1:2:aaaa:bbbb:cccc:dddd', PC), await voto('2001:db8:1:3::1', PC)], [200, 403, 200], 'IPv6: conta la rete di casa');
+  assert.deepEqual((await leggiVoti(db)).m1, { '-1': 3, 0: 7 });
+  assert.ok(!JSON.stringify(await righe('votanti')).includes('1.2.3') && (await righe('votanti')).every((r) => /^[0-9a-f]{64}$/.test(r.impronta)));
+  await pulisciVotanti(db, ADESSO, finto); assert.equal((await righe('votanti')).length, 5, 'ancora aperto: restano');
+  attivo = { ...attivo, id: 'm2' }; assert.equal(await voto('1.2.3.4', PC), 200, 'un altro sondaggio riparte da zero');
+  await pulisciVotanti(db, ADESSO, finto); assert.deepEqual([(await righe('votanti')).map((r) => r.messaggio), (await righe('votanti_sale')).map((r) => r.messaggio)], [['m2'], ['m2']]);
+  await assert.rejects(pulisciVotanti(db, ADESSO, async () => new Response(null, { status: 500 }))); assert.equal((await righe('votanti')).length, 1, 'senza risposta non si cancella niente');
+  attivo = null; await pulisciVotanti(db, ADESSO, finto); assert.deepEqual([await righe('votanti'), await righe('votanti_sale')], [[], []]);
 });

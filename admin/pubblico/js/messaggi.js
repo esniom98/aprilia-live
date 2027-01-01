@@ -33,9 +33,10 @@ function risultati(m, voti) {
   const risposte = risposteDi(m);
   if (!risposte) return null;
   if (!voti) return h('p', { class: 'mes-voti sotto' }, 'Non riesco a leggere i voti. Ricarica la pagina tra poco.');
-  const n = risposte.map((_, i) => voti[m.id]?.[i] ?? 0), quote = percentuali(n), tutti = n.reduce((a, b) => a + b, 0);
+  const n = risposte.map((_, i) => voti[m.id]?.[i] ?? 0), quote = percentuali(n), tutti = n.reduce((a, b) => a + b, 0), fermati = voti[m.id]?.[-1] ?? 0;
   return h('div', { class: 'mes-voti' }, h('b', {}, tutti === 1 ? '1 voto' : `${cifre(tutti)} voti`),
-    risposte.map((x, i) => h('div', {}, h('span', {}, x), h('b', {}, `${quote[i]}%`), h('small', {}, cifre(n[i])), h('progress', { max: 100, value: quote[i], 'aria-label': x }))));
+    risposte.map((x, i) => h('div', {}, h('span', {}, x), h('b', {}, `${quote[i]}%`), h('small', {}, cifre(n[i])), h('progress', { max: 100, value: quote[i], 'aria-label': x }))),
+    fermati > 0 && h('small', { class: 'mes-fermati' }, fermati === 1 ? '1 voto ripetuto, fermato e non contato' : `${cifre(fermati)} voti ripetuti, fermati e non contati`));
 }
 
 function elenco(ctx) {
