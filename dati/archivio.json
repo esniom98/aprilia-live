@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "b587fa1753f8",
+   "titolo": "Aprilia, per la Befana torna \"Scambialo\" in Piazza Roma",
+   "sottotitolo": "Fino a 8 capi puliti e in ottimo stato da scambiare con ticket per dare nuova vita ad abiti e accessori. Previsto anche un assaggio di dolci",
+   "link": "https://www.studio93.it/aprilia-per-la-befana-torna-scambialo-in-piazza-roma",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/gFMRutpTNdGAiGGh15p3uAEKGappvWIkxajugn77.jpg",
+   "data": "2027-01-01T13:16:32.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "733b708b89ff",
    "titolo": "Auguri di buon anno e appuntamento in Piazza Roma il 6 gennaio per la festa della Befana",
    "sottotitolo": "Aprilia – Tanti auguri per uno splendido anno nuovo dall’Associazione “Il Mercatino”. “Il primo appuntamento del...",
@@ -752,7 +771,7 @@
    "fonteId": "sferamagazine",
    "categoria": "eventi",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"Auguri di buon anno e appuntamento in Piazza Roma il 6 genna\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, per la Befana torna \"Scambialo\" in Piazza Roma\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
    "immagineVerificata": true,
    "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-30-at-10.20.19-240x300.jpeg"
   },
