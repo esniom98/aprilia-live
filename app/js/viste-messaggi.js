@@ -3,7 +3,7 @@ import { h } from './dom.js';
 import { scaricaJson } from './dati.js';
 import { urlSicuro } from './logica.js';
 import { messaggioLetto } from './memoria.js';
-import { URL_MESSAGGI, daMostrare, urlImmagine, risposteDi, percentuali } from './messaggi.js';
+import { URL_MESSAGGI, daMostrare, urlImmagine, risposteDi } from './messaggi.js';
 import { INDIRIZZO_CONTEGGIO } from './config.js';
 
 let avvio = true, controllo = false, chiudi = null;
@@ -11,24 +11,23 @@ let avvio = true, controllo = false, chiudi = null;
 /** Indietro del telefono ed Esc: come "Ho capito". Falso se non c'è nessun messaggio aperto. */
 export function chiudiMessaggio() { if (!chiudi) return false; chiudi(); return true; }
 
-/** Il voto parte solo quando si tocca Vota: numero del messaggio e della risposta, nient'altro. Torna i totali. */
+/** Il voto parte solo quando si tocca Vota: numero del messaggio e della risposta, nient'altro. I risultati non tornano indietro: li vede solo l'admin nel pannello. */
 async function vota(id, risposta) {
   const r = await fetch(INDIRIZZO_CONTEGGIO, { method: 'POST', body: JSON.stringify({ voto: id, risposta }), signal: AbortSignal.timeout(8000) });
   if (!r.ok) throw new Error(`risposta ${r.status}`);
-  return (await r.json()).voti;
 }
 
-/** Le risposte da scegliere e il tasto Vota; dopo il voto, i risultati. fatto: si chiama appena il voto è arrivato. */
+/** Le risposte da scegliere e il tasto Vota; dopo il voto, un grazie. fatto: si chiama appena il voto è arrivato. */
 function sondaggio(risposte, id, fatto) {
   const nota = h('p', { class: 'mes-nota', role: 'status' }, 'Voto anonimo, uno per dispositivo');
   let scelta = null;
   const tasto = h('button', { type: 'button', class: 'pulsante', disabled: true, onclick: async () => {
     tasto.disabled = true;
     try {
-      const voti = await vota(id, scelta), quote = percentuali(voti), tutti = voti.reduce((a, b) => a + b, 0);
+      await vota(id, scelta);
       fatto();
-      nota.textContent = `Grazie! ${tutti === 1 ? 'Un voto' : `${tutti.toLocaleString('it-IT')} voti`} finora. Non è un sondaggio scientifico.`;
-      scelte.replaceWith(h('ul', { class: 'mes-risultati' }, risposte.map((x, i) => h('li', { class: i === scelta ? 'mia' : null }, h('i', { style: `width:${quote[i]}%` }), h('span', {}, x), h('b', {}, `${quote[i]}%`)))));
+      nota.textContent = 'Grazie, il tuo voto è arrivato.';
+      scelte.remove();
       tasto.remove();
     } catch { nota.textContent = 'Il voto non è partito. Riprova tra poco.'; tasto.disabled = false; }
   } }, 'Vota');

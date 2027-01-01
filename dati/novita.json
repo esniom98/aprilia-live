@@ -6,7 +6,7 @@
       "data": "2027-01-01",
       "titolo": "Dì la tua",
       "voci": [
-        { "tipo": "novita", "titolo": "Sondaggi", "testo": "Ogni tanto ti chiediamo cosa ne pensi: scegli, voti e vedi subito i risultati. Il voto è anonimo." }
+        { "tipo": "novita", "titolo": "Sondaggi", "testo": "Ogni tanto ti chiediamo cosa ne pensi: scegli una risposta e tocca Vota. Il voto è anonimo." }
       ]
     },
     {

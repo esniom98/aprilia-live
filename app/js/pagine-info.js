@@ -71,7 +71,7 @@ function privacy({ conta }) {
         { nome: 'Per quanto', testo: 'Le notizie si vedono per 7 giorni e restano 30 giorni in archivio; i necrologi si vedono per 30 giorni. Qualche copia tecnica può durare di più' }] },
       ...(conta ? [{ nome: 'Sondaggi', righe: [
         { nome: 'Quali', testo: 'La risposta che scegli, solo se tocchi "Vota". Non le uniamo niente che riconosca te o il tuo dispositivo' },
-        { nome: 'A cosa servono', testo: 'A sapere cosa pensa chi usa l\'app. I risultati si vedono dopo il voto' },
+        { nome: 'A cosa servono', testo: 'A sapere cosa pensa chi usa l\'app. I risultati li vediamo solo noi' },
         { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
         { nome: 'Per quanto', testo: 'Restano solo i totali di ogni risposta, che non riguardano nessuna persona' }] }, { nome: 'Statistiche', righe: [
         { nome: 'A cosa servono', testo: 'A sapere quanto si usa l\'app e cosa migliorare' },

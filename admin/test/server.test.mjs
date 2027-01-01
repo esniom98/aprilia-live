@@ -351,7 +351,7 @@ test('sondaggi: si vota solo quello aperto, si salvano solo i totali, e il panne
   const voto = (corpo, origin = 'https://aprilialive.it', quando = ADESSO) => conta(new Request('https://conta.aprilialive.it/', { method: 'POST', headers: { origin }, body: JSON.stringify(corpo) }), { CONTEGGI: db }, quando, finto);
   await voto({ voto: 'm1', risposta: 1 }); await voto({ voto: 'm1', risposta: 0 });
   const r = await voto({ voto: 'm1', risposta: 1 });
-  assert.deepEqual([r.status, r.headers.get('access-control-allow-origin'), await r.json()], [200, 'https://aprilialive.it', { voti: [1, 2] }]);
+  assert.deepEqual([r.status, r.headers.get('access-control-allow-origin'), await r.json()], [200, 'https://aprilialive.it', { contato: true }], 'chi vota non riceve i risultati');
   for (const male of [{ voto: 'altro', risposta: 0 }, { voto: 'm1', risposta: 2 }, { voto: 'm1', risposta: -1 }, { voto: 'm1', risposta: '0' }, { voto: 'm1' }, { voto: null, risposta: 0 }]) assert.equal((await voto(male)).status, 409, JSON.stringify(male));
   assert.equal((await voto({ voto: 'm1', risposta: 0 }, 'https://altro.it')).status, 404);
   assert.equal((await voto({ voto: 'm1', risposta: 0 }, undefined, Date.parse('2026-12-31'))).status, 409, 'scaduto');

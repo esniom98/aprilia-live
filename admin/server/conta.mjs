@@ -12,8 +12,8 @@ export async function conta(richiesta, env, adesso = Date.now(), fetchFn = fetch
   if (corpo.length > 2000) return new Response(null, { status: 413 });
   let segnale; try { segnale = JSON.parse(corpo); } catch { return new Response(null, { status: 400 }); }
   if (segnale?.voto !== undefined) {
-    const voti = await vota(env.CONTEGGI, segnale, adesso, fetchFn);
-    return Response.json(voti ? { voti } : { errore: 'Sondaggio chiuso' }, { status: voti ? 200 : 409, headers: { 'access-control-allow-origin': richiesta.headers.get('origin') } });
+    const contato = await vota(env.CONTEGGI, segnale, adesso, fetchFn);
+    return Response.json(contato ? { contato } : { errore: 'Sondaggio chiuso' }, { status: contato ? 200 : 409, headers: { 'access-control-allow-origin': richiesta.headers.get('origin') } });
   }
   if (segnale?.adesso !== undefined) { await presente(env.CONTEGGI, segnale, adesso); return new Response(null, { status: 204 }); }
   if (segnale?.presenza !== undefined) { await presenza(env.CONTEGGI, segnale, adesso); return new Response(null, { status: 204 }); }
