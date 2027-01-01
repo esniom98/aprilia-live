@@ -13,23 +13,5 @@
     "fino": "2027-01-01T22:59:00.000Z"
   },
   "passati": [],
-  "programma": [
-    {
-      "id": "myd3o2u0",
-      "titolo": "Implementare sezione di annunci per gli affitti di casa 🏠",
-      "testo": "Alcuni di voi hanno chiesto di implementare l'app con una bacheca degli annunci relativi agli affitti di casa. \nCi aiuti a scegliere? Basta un tocco.",
-      "link": null,
-      "immagine": "sondaggio.jpg",
-      "sondaggio": {
-        "risposte": [
-          "SI, può essere utile",
-          "NO, non serve"
-        ]
-      },
-      "chiudi": null,
-      "volte": "una",
-      "dal": "2027-01-02T06:00:00.000Z",
-      "fino": "2027-01-03T22:59:00.000Z"
-    }
-  ]
+  "programma": []
 }
