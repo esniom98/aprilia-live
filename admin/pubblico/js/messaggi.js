@@ -11,7 +11,7 @@ const fra = (giorni) => { const d = new Date(Date.now() + giorni * 864e5); d.set
 const domattina = () => { const d = new Date(Date.now() + 864e5); d.setHours(9, 0, 0, 0); return d; };
 /** Data e ora come le vuole il campo del browser. */
 const perCampo = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16);
-const LETTURE_DAL = Date.parse('2027-01-01T16:00:00Z'); // da qui si contano le letture: prima il numero sarebbe a metà
+const LETTURE_DAL = Date.parse('2027-01-01T14:30:00Z'); // da qui si contano le letture: prima il numero sarebbe a metà
 /** Da un messaggio al modulo. id: si corregge quello, altrimenti se ne scrive uno nuovo uguale. aspetta: è in programma, non ancora uscito. */
 const daMessaggio = (m, id, aspetta = false) => ({ id, aspetta, inizio: aspetta ? perCampo(new Date(m.dal)) : null, porta: !m.link ? '' : Object.hasOwn(PAGINE, m.link.url) ? m.link.url : 'altro', titolo: m.titolo, testo: m.testo, url: m.link?.url ?? '', nome: m.link?.nome ?? '', chiudi: m.chiudi ?? '', immagine: m.immagine, volte: m.volte, risposte: risposteDi(m) && [...risposteDi(m)], fino: perCampo(id ? new Date(m.fino) : fra(7)) });
 const VUOTO = () => ({ id: null, aspetta: false, inizio: null, porta: '', titolo: '', testo: '', url: '', nome: '', chiudi: '', immagine: null, volte: 'una', risposte: null, fino: perCampo(fra(7)) });

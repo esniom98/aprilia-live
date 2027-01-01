@@ -128,7 +128,7 @@ Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app
 - **Raccolta di immagini pronte (1/1, richiesta di Simone: "Implementa questa cosa nei messaggi"):** "Scegli dalla raccolta" mostra 14 immagini, con un tocco sono scelte. Generiche: Novità, Avviso, Evento, Sondaggio, Auguri, Lavori in corso. Sezioni: le otto dell'app, con gli oggetti realistici. Resta "Carica una foto", dal telefono o dal computer.
   - Elenco in `admin/pubblico/js/raccolta.js`, file in `dati/messaggi/` (1000x563). L'app non cambia: le legge come le altre immagini. **Non si tolgono mai i file usati da un messaggio**, anche passato.
   - Versioni grandi da scaricare e sorgenti in `app-prove/messaggi/immagini-sezioni/`.
-- **Cornice e quattro migliorie (0.46.0, 1/1, richiesta di Simone: "Falle tutte visto che ci sei e nel messaggio in app serve un sottile bordo in cornice", in attesa dell'ok):**
+- **Cornice e quattro migliorie (0.46.0, 1/1, richiesta di Simone: "Falle tutte visto che ci sei e nel messaggio in app serve un sottile bordo in cornice", approvata l'1/1, PR 194):**
   - **Filo azzurro** attorno alla finestra, scelto da Simone tra tre (`app-prove/messaggi/cornice/`).
   - **Modelli:** sei, in `raccolta.js`. Le parti tra parentesi quadre vanno completate, altrimenti non si pubblica. Un modello non cancella mai quello che è già scritto.
   - **Tasto che porta a una pagina:** si sceglie la sezione da un elenco; scritta, immagine e nome nel testo si riempiono da soli. Le nostre pagine si aprono dentro l'app (`paginaNostra` in `app/js/indirizzi.js`), gli altri indirizzi come gli articoli.
