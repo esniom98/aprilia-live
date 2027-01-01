@@ -1,5 +1,16 @@
 {
   "_aiuto": "Il messaggio che si vede aprendo l'app. Lo scrive il pannello, pagina Messaggi. 'attivo': quello di adesso, o null. 'passati': gli ultimi venti, da riusare. Le immagini stanno in dati/messaggi/.",
-  "attivo": null,
+  "attivo": {
+    "id": "myd05wm4",
+    "titolo": "Buon anno nuovo! 🥳🎆",
+    "testo": "Auguri di buon 2027 a tutti!\n \nPresto verranno rilasciate nuove funzionalità nell'app! 🎉",
+    "link": null,
+    "immagine": "myd05wm4.jpg",
+    "sondaggio": null,
+    "chiudi": "Grazie!",
+    "volte": "una",
+    "dal": "2027-01-01T13:02:25.372Z",
+    "fino": "2027-01-01T22:59:00.000Z"
+  },
   "passati": []
 }
