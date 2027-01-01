@@ -208,7 +208,7 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 
 ### 3.3 Necrologi
 
-**Terza fonte: Fantini Zanettini (0.42.1, 01/01/2027, richiesta di Simone; da approvare).** Sito: fantinizanettini.it/perdite-recenti. Codice: `raccoglitore/src/necrologi-fantini.mjs`; l'unione di tutte le fonti è in `necrologi-unione.mjs` (per aggiungerne una basta un file suo e una riga in `ALTRE_FONTI`).
+**Terza fonte: Fantini Zanettini (0.42.1, 01/01/2027, richiesta di Simone; da approvare).** Sito: fantinizanettini.it/perdite-recenti. Codice: `raccoglitore/src/necrologi-fantini.mjs`; l'unione di tutte le fonti è in `necrologi-unione.mjs` (per aggiungerne una basta un file suo e una riga in `ALTRE_FONTI`). Schermate in `app-prove/necrologi/versione-0.42.1/`.
 - **A cosa serve**: l'agenzia pubblica quasi tutti i suoi annunci anche su Aprilia News. Da qui arrivano quelli che là mancano o non ci sono ancora, e i dati mancanti (per esempio la chiesa).
 - **Doppioni**: una persona si vede una volta sola. Vale l'annuncio della prima fonte che ce l'ha, in quest'ordine: Aprilia News, Fantini Zanettini, Carosi. Dalle altre si prendono solo i dati che gli mancano (funerale, età, chiesa se giorno e ora sono gli stessi). Se gli orari sono diversi resta quello della prima fonte.
 - **Come si legge**: l'elenco (di solito una pagina per giro) e la pagina dell'annuncio solo per chi manca altrove o non ha ancora funerale o chiesa. robots.txt lo permette. Si prendono nome, età, data e luogo del decesso, funerale e link; niente foto e niente testi.
