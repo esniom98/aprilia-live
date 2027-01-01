@@ -30,7 +30,7 @@ adb install -r prova.apk
 # Gli avvisi di altre app lente del telefono finto ("Pixel Launcher non risponde") coprirebbero la nostra
 adb shell settings put global hide_error_dialogs 1
 # Appena acceso, il telefono finto può non avere ancora internet
-for _ in $(seq 30); do adb shell ping -c 1 -W 2 aprilialive.it 2>&1 | grep -q '^PING' && break; sleep 2; done # basta che trovi il nome
+for _ in $(seq 30); do adb shell 'echo | nc -w 3 aprilialive.it 443' > /dev/null 2>&1 && break; sleep 2; done # il nome non basta: il sito deve rispondere
 adb logcat -c
 
 adb shell am start -W -n it.aprilialive.app/.Avvio
@@ -68,7 +68,7 @@ if adb logcat -d -s ApriliaLive | grep "$attesa"; then echo "bene: $attesa"; els
 # L'immagine di un messaggio: dal pannello si apre la galleria e la foto scelta arriva alla pagina
 adb push schermate/2-menu.png /sdcard/Pictures/prova.png > /dev/null
 adb shell content call --uri content://media --method scan_volume --arg external_primary > /dev/null || true
-porta=$(adb shell cat /proc/net/unix | grep -o 'webview_devtools_remote_[0-9]*' | head -1 || true)
+porta=$(adb shell cat /proc/net/unix | grep -ow "webview_devtools_remote_$(adb shell pidof it.aprilialive.app | tr -d '\r')" | head -1 || true) # solo la nostra: quelle di altre app addormentate non rispondono
 if [ -n "$porta" ]; then
   adb forward tcp:9333 "localabstract:$porta" > /dev/null
   pagina() { node --experimental-websocket android/prova/scegli-immagine.mjs "$1" 2>&1 || true; }
