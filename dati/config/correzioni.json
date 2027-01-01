@@ -32,5 +32,26 @@
       "unitaA": "d9a927d8c831",
       "quando": "2026-12-29T18:19:47.531Z"
     }
-  }
+  },
+  "diverse": [
+    {
+      "codice": "myd23l16-0",
+      "ids": [
+        "899129e5fd00",
+        "5d28c3a646b6"
+      ],
+      "quando": "2027-01-01T13:56:36.282Z"
+    }
+  ],
+  "storico": [
+    {
+      "codice": "myd23l16",
+      "quando": "2027-01-01T13:56:36.282Z",
+      "cosa": "diverse",
+      "titolo": "Sequestrati ad Aprilia quattro quintali di fuochi d’artificio venduti abusivamente: denunciato il titolare",
+      "diverse": [
+        "myd23l16-0"
+      ]
+    }
+  ]
 }
