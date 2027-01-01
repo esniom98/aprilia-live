@@ -1,9 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-<<<<<<< HEAD
-export const VERSIONE_APP = '0.42.1';
-=======
-export const VERSIONE_APP = '0.43.0';
->>>>>>> origin/main
+export const VERSIONE_APP = '0.43.1';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
