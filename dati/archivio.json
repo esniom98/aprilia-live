@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "733b708b89ff",
+   "titolo": "Auguri di buon anno e appuntamento in Piazza Roma il 6 gennaio per la festa della Befana",
+   "sottotitolo": "Aprilia – Tanti auguri per uno splendido anno nuovo dall’Associazione “Il Mercatino”. “Il primo appuntamento del...",
+   "link": "https://www.aprilianews.it/eventi/auguri-di-buon-anno-e-appuntamento-in-piazza-roma-il-6-gennaio-per-la-festa-della-befana/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2027/01/187047.jpg",
+   "data": "2027-01-01T11:12:24.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"festa\" nel titolo, \"appuntamento\" nel titolo, \"mercatino\" nel sottotitolo, \"appuntamento\" nel sottotitolo (20 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/187047.jpg"
+  },
+  {
    "id": "73eaac0f4461",
    "titolo": "Ad Aprilia apre la Casa della Befana: un viaggio tra magia, tradizioni e saper fare",
    "sottotitolo": "Aprilia – Il 5 e 6 gennaio 2027 l’Accademia del Fare – Radici e Ali apre...",
@@ -16,7 +34,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/BF-750x1060.jpeg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/BF-750x1060.jpeg",
+   "immagineVerificata": true
   },
   {
    "id": "478aae212e57",
@@ -710,7 +729,7 @@
    "fonteId": "sferamagazine",
    "categoria": "eventi",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"SCAMBIALO, l’evento dedicato al riciclo di vestiti il 6 genn\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Auguri di buon anno e appuntamento in Piazza Roma il 6 genna\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
    "immagineVerificata": true,
    "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-30-at-10.20.19-240x300.jpeg"
   },
@@ -732,7 +751,7 @@
    "fonteId": "sferamagazine",
    "categoria": "eventi",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"SCAMBIALO, l’evento dedicato al riciclo di vestiti il 6 genn\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Auguri di buon anno e appuntamento in Piazza Roma il 6 genna\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
    "immagineVerificata": true,
    "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-30-at-10.20.19-240x300.jpeg"
   },
