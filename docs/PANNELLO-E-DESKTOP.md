@@ -118,10 +118,11 @@ Richiesta di Simone: più professionale, raggiungibile anche dall'app, installaz
 ### 3.4 Messaggi all'apertura dell'app (proposta dell'1/1, in attesa della scelta di Simone; niente è ancora costruito)
 Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app", scritto nel pannello. Schermate in `app-prove/messaggi/` (`confronto.png`, `pannello/`); i testi sono di esempio.
 
-- **Forma scelta da Simone (1/1): A, la finestra con "Ho capito", ma più sobria.** Tre versioni in `app-prove/messaggi/A-sobria/` (semplice, filo blu, tasto leggero), da scegliere. Scartate: riquadro nel menù e riga dopo la finestra.
+- **Forma scelta da Simone (1/1): finestra con titolo, testo e "Ho capito"** ("Semplice", `app-prove/messaggi/A-sobria/`), con un colore più sobrio al posto del verde lime: blu tenue, bianco e nero o grigio, da scegliere (`app-prove/messaggi/colori-e-contenuti/`). Scartate: riquadro nel menù, riga dopo la finestra, filo blu e tasto solo scritto.
+- **Cosa può contenere** (chiesto da Simone): immagine in alto, link (secondo tasto) e sondaggio. Immagine: il pannello la rimpicciolisce prima di salvarla; serve una via nuova per i file, oggi il pannello salva solo testi. Sondaggio: solo totali per risposta, nel database dei conteggi anonimi; un voto per telefono, ricordato dal telefono (chi cancella i dati può rivotare). Prima di accenderlo si aggiorna l'informativa privacy. Niente domande sul voto: i sondaggi elettorali hanno regole di legge.
 - **Quante volte, si sceglie per ogni messaggio:** "una volta sola" (di norma: dopo "Ho capito" non torna più), "una volta al giorno" o "a ogni apertura", sempre fino alla scadenza. Il telefono ricorda da solo cosa ha già mostrato: nessun dato inviato.
 - **Interruttore "Non mostrare più"** (chiesto da Simone): compare solo nei messaggi che si ripetono; con "una volta sola" non serve.
-- **Pannello:** pagina "Messaggi" in Contenuti, con titolo, testo, link facoltativo, date, anteprima, bozza e messaggi passati.
+- **Pannello:** pagina "Messaggi" in Contenuti, in quattro passi (`app-prove/messaggi/pannello/passi/`): Nuovo messaggio, si scrive, anteprima e Pubblica, poi "Modifica" o "Togli subito". I messaggi passati si riusano.
 - **Con la finestra di aggiornamento:** mai due finestre insieme. Prima l'aggiornamento, poi il messaggio.
 - **Nessun APK nuovo:** la funzione arriva dal sito, come le altre modifiche. Poi ogni messaggio è solo un file di dati, come le notizie.
 
