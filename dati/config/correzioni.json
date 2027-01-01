@@ -31,6 +31,14 @@
     "4d6230156273": {
       "unitaA": "d9a927d8c831",
       "quando": "2026-12-29T18:19:47.531Z"
+    },
+    "a9282acde00c": {
+      "principale": true,
+      "quando": "2027-01-01T13:56:46.037Z"
+    },
+    "00e207409376": {
+      "unitaA": "a9282acde00c",
+      "quando": "2027-01-01T13:56:46.037Z"
     }
   },
   "diverse": [
@@ -44,6 +52,26 @@
     }
   ],
   "storico": [
+    {
+      "codice": "myd23sk5",
+      "quando": "2027-01-01T13:56:46.037Z",
+      "cosa": "unite 2",
+      "titolo": "L'anno inizia con un incidente sulla Pontina: chiuso un tratto di strada verso Latina",
+      "cambi": {
+        "a9282acde00c": {
+          "principale": [
+            null,
+            true
+          ]
+        },
+        "00e207409376": {
+          "unitaA": [
+            null,
+            "a9282acde00c"
+          ]
+        }
+      }
+    },
     {
       "codice": "myd23l16",
       "quando": "2027-01-01T13:56:36.282Z",
