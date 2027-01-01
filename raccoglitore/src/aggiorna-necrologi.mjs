@@ -1,9 +1,9 @@
-// Aggiorna dati/necrologi.json (annunci degli ultimi 30 giorni, da Aprilia News e Carosi). Se qualcosa va storto NON tocca il file
+// Aggiorna dati/necrologi.json (annunci degli ultimi 30 giorni, da Aprilia News, Fantini Zanettini e Carosi). Se qualcosa va storto NON tocca il file
 // (l'app tiene i dati già salvati e nasconde da sola quelli oltre i 30 giorni). Non blocca il giro delle notizie.
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { serveAggiornare, dataItalia } from './necrologi.mjs';
-import { costruisciTutti } from './necrologi-carosi.mjs';
+import { costruisciTutti } from './necrologi-unione.mjs';
 
 const FILE = fileURLToPath(new URL('../../dati/necrologi.json', import.meta.url));
 

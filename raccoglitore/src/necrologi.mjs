@@ -1,4 +1,4 @@
-// Necrologi di Aprilia, letti dall'elenco pubblico di Aprilia News (aprilianews.it/servizi/necrologi/). La seconda fonte (Carosi) e l'unione sono in necrologi-carosi.mjs.
+// Necrologi di Aprilia, letti dall'elenco pubblico di Aprilia News (aprilianews.it/servizi/necrologi/). Le altre fonti sono in necrologi-fantini.mjs e necrologi-carosi.mjs, l'unione in necrologi-unione.mjs.
 // Regole (argomento delicato): si tengono SOLO i dati essenziali (nome, età, data e luogo del decesso, esequie se si leggono con certezza)
 // e il link all'annuncio originale. Niente foto, niente testo dell'annuncio, niente commenti. Si conservano 30 giorni.
 // Poche pagine per giro, pausa tra una richiesta e l'altra, robots.txt rispettato. Se qualcosa non torna, quel dato resta vuoto
@@ -14,8 +14,8 @@ export const GIORNI = 30; // dopo 30 giorni dal decesso l'annuncio sparisce
 export const MAX_ANNUNCI = 150; // e comunque non se ne tengono più di 150 (i più recenti)
 const MAX_SCARTATI = 80; // id già letti e troppo vecchi: serve solo a non rileggerli a ogni giro
 
-const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
-const GIORNI_SETT = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+export const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+export const GIORNI_SETT = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 
 export const pulisci = (t) => String(t ?? '').replace(/&nbsp;/g, ' ').replace(/&#0?39;|&apos;|&rsquo;|&#8217;/g, "'").replace(/&amp;/g, '&').replace(/&quot;|&#8220;|&#8221;/g, '"').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 export const iso = (g, m, a) => `${a}-${String(m).padStart(2, '0')}-${String(g).padStart(2, '0')}`;

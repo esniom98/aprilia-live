@@ -10,6 +10,14 @@
       ]
     },
     {
+      "versione": "0.43.1",
+      "data": "2027-01-01",
+      "titolo": "Una fonte in più per i necrologi",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "necrologi", "titolo": "Annunci di Fantini Zanettini", "testo": "I necrologi si leggono anche dal sito dell'agenzia. Chi è già su un'altra fonte compare una volta sola." }
+      ]
+    },
+    {
       "versione": "0.43.0",
       "data": "2027-01-01",
       "titolo": "Dì la tua",

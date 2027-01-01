@@ -1,4 +1,4 @@
-// Necrologi: logica pura. Dati da dati/necrologi.json (li scrive il raccoglitore leggendo Aprilia News e Carosi).
+// Necrologi: logica pura. Dati da dati/necrologi.json (li scrive il raccoglitore leggendo Aprilia News, Fantini Zanettini e Carosi).
 // Argomento delicato: solo nome, età, decesso, esequie e il link all'annuncio originale. Niente foto, niente testi copiati.
 import { oggiIso, piuGiorni, dataEstesa, giornoEMese } from './rifiuti.js';
 import { adessoAprilia } from './farmacie.js';
@@ -8,9 +8,10 @@ export const GIORNI_RECENTI = 3; // "Ci hanno lasciato di recente": decessi di o
 export const MINUTI_ESEQUIE = 120; // le esequie restano "prossime" fino a 2 ore dopo l'ora scritta, poi passano tra quelle già svolte
 export const PAGINA_ANNUNCI = 'https://www.aprilianews.it/servizi/necrologi/';
 export const PAGINA_FUNER24 = 'https://www.funer24.com/necrologi/aprilia/';
+export const PAGINA_FANTINI = 'https://fantinizanettini.it/perdite-recenti';
 export const PAGINA_CAROSI = 'https://carosifuneralservices.it/blogs/necrologi';
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
-const LINK = /^https:\/\/(?:www\.aprilianews\.it\/servizi\/necrologi\/[a-z0-9-]+\/|carosifuneralservices\.it\/blogs\/necrologi\/[a-z0-9-]+)$/;
+const LINK = /^https:\/\/(?:www\.aprilianews\.it\/servizi\/necrologi\/[a-z0-9-]+\/|fantinizanettini\.it\/perdite-recenti\/leggi\/[a-z0-9-]+|carosifuneralservices\.it\/blogs\/necrologi\/[a-z0-9-]+)$/;
 
 /** Il giorno di un annuncio: il decesso oppure, se la fonte non lo scrive (Carosi), il giorno di pubblicazione. */
 const dataAnnuncio = (a) => a.decesso?.data ?? a.pubblicato ?? '';
