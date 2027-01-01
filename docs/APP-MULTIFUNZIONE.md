@@ -68,6 +68,8 @@ Richiesta di Simone: via il 112, "Cerca nelle notizie" e "Notizie salvate"; "Con
 - con le Elezioni accese le schede sono nove: l'ultima prende tutta la riga, con il simbolo dell'urna;
 - "Condividi l'app" apre il pannello di sempre, con il codice e "Manda a qualcuno".
 
+**Ritocchi (1/1, da scegliere).** Simone: "il colore del pulsante condividi no. Impostazioni deve essere ben visibile". Tre versioni in `app-prove/pannello-sezioni/condividi-e-impostazioni/`: 1 affiancati in fondo, Condividi nel colore dell'app e Impostazioni bianco (consigliata); 2 Condividi bianco in fondo, Impostazioni azzurro in alto; 3 due fasce larghe una sotto l'altra.
+
 ## 2. Tre bozze grafiche (cartella `app-prove/menu-iniziale/`)
 
 `confronto.png` le mette affiancate, scure sopra e chiare sotto. Dati di esempio.
