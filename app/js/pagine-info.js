@@ -155,7 +155,7 @@ function fonti({ giornali }) {
       { nome: 'Rifiuti', testo: [sito('Progetto Ambiente', 'https://www.progettoambientespa.it/zone/')] },
       { nome: 'Autobus e treni', testo: [sito('Astral', 'https://udr10.astralspa.it/'), ' (linee urbane), ', sito('Cotral', 'https://www.cotralspa.it/'), ', ', sito('Trenitalia', 'https://www.trenitalia.com/')] },
       { nome: 'Mappe', testo: ['© ', sito('OpenStreetMap', 'https://www.openstreetmap.org/copyright'), ' e chi ci collabora'] },
-      { nome: 'Necrologi', testo: [sito('Aprilia News', 'https://www.aprilianews.it/servizi/necrologi/'), ' e ', sito('Carosi Funeral Service', 'https://carosifuneralservices.it/blogs/necrologi')] },
+      { nome: 'Necrologi', testo: [sito('Aprilia News', 'https://www.aprilianews.it/servizi/necrologi/'), ', ', sito('Fantini Zanettini', 'https://fantinizanettini.it/perdite-recenti'), ' e ', sito('Carosi Funeral Service', 'https://carosifuneralservices.it/blogs/necrologi')] },
       { nome: 'Numeri utili', testo: 'Controllati a mano sui siti di Comune, Regione Lazio, ospedale e gestori dei servizi' }] },
     { testo: ['Se un dato non coincide, vale quello della fonte. Hai trovato un errore? ', { nome: 'Segnalalo', link: posta('Errore nell\'app').link }, '.'] }
   ];
