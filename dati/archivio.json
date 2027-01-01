@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "00e207409376",
+   "titolo": "Incidente sulla Pontina, deviazione su via Apriliana",
+   "sottotitolo": "Strada chiusa al km 40+000 altezza all'altezza di via Apriliana, direzione Latina. Uscita obbligatoria su Via Apriliana",
+   "link": "https://www.studio93.it/incidente-sulla-pontina-deviazione-su-via-apriliana",
+   "immagine": "https://cdn12.webmaster360.it/2027/01/covers/01KJFC5NABM7Y5H73YGXBSJD13.jpg",
+   "data": "2027-01-01T09:17:58.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "viabilita",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"deviazione\" nel titolo, \"pontina\" nel titolo, \"strada chiusa\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "47a38e45e494",
    "titolo": "Aprilia, milioni per le opere: «I finanziamenti non sono casuali»",
    "sottotitolo": "Il Coordinamento dei Consorzi sul lavoro svolto con Regione, Ato 4 e Acqualatina. Gabriele: «Il Comune incapace di programmare interventi». L'articolo Aprilia, milioni per le…",
@@ -24,7 +43,8 @@
    "categoriaCertezza": "parole",
    "categoriaMotivo": "\"finanziament\" nel titolo, \"il comune\" nel sottotitolo (3 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/06/coordinamento-consorzio-borgate_aprilia.jpeg"
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/06/coordinamento-consorzio-borgate_aprilia.jpeg",
+   "immagineVerificata": true
   },
   {
    "id": "2e2223919189",
