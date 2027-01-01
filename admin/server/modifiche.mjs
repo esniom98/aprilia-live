@@ -1,6 +1,6 @@
 // Le modifiche che il pannello può fare, una per una. Ognuna controlla quello che riceve prima di scriverlo:
 // un valore sbagliato si ferma qui e non arriva all'app.
-import { VOLTE, MASSIMI, nomeImmagine, aggiorna } from '../../app/js/messaggi.js';
+import { VOLTE, MASSIMI, nomeImmagine, aggiorna, edizioneDi } from '../../app/js/messaggi.js';
 
 export class Errore extends Error {}
 const serve = (condizione, frase) => { if (!condizione) throw new Errore(frase); };
@@ -185,8 +185,8 @@ export const OPERAZIONI = {
       return { ...f, distributori: { ...altri, ...(Object.keys(voce).length && { [id]: voce }) } };
     } };
   },
-  // Il messaggio all'apertura dell'app. Con id si corregge quello di adesso: chi l'ha già letto non lo rivede, e il sondaggio non cambia per non mescolare i voti. Senza, ne esce uno nuovo. Con dal esce da solo più avanti, e fino ad allora si cambia tutto.
-  messaggio({ id, titolo, testo: scritto, link, volte, fino, immagine, risposte, chiudi, dal }, { adesso }) {
+  // Il messaggio all'apertura dell'app. Con id si corregge quello di adesso: chi l'ha già letto non lo rivede, a meno che si chieda con rimostra, e il sondaggio non cambia per non mescolare i voti. Senza, ne esce uno nuovo. Con dal esce da solo più avanti, e fino ad allora si cambia tutto.
+  messaggio({ id, titolo, testo: scritto, link, volte, fino, immagine, risposte, chiudi, dal, rimostra }, { adesso }) {
     serve(!risposte || (Array.isArray(risposte) && risposte.length >= 2 && risposte.length <= MASSIMI.risposte), `Il sondaggio: da 2 a ${MASSIMI.risposte} risposte`);
     const sondaggio = risposte ? { risposte: risposte.map((x, i) => testo(x, MASSIMI.risposta, `la risposta ${i + 1}`)) } : null;
     serve(!sondaggio || new Set(sondaggio.risposte.map((x) => x.toLowerCase())).size === risposte.length, 'Due risposte sono uguali');
@@ -219,7 +219,8 @@ export const OPERAZIONI = {
       }
       serve(f.attivo?.id === id, 'Questo messaggio non è più nell\'app: pubblicane uno nuovo');
       serve(!inizio, 'Questo messaggio è già uscito');
-      return { ...f, attivo: { ...voce, id, dal: f.attivo.dal, sondaggio: f.attivo.sondaggio ?? null } };
+      const edizione = edizioneDi(f.attivo) + (rimostra === true ? 1 : 0); // cresce: l'app lo fa rivedere a chi aveva letto quella di prima
+      return { ...f, attivo: { ...voce, id, dal: f.attivo.dal, sondaggio: f.attivo.sondaggio ?? null, ...(edizione && { edizione }) } };
     } };
   },
   messaggioTogli({ id }, { adesso }) {

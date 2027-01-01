@@ -453,3 +453,11 @@ test('letture: si contano solo quelle del messaggio che è nell\'app', async () 
   const p = await rispondi(new Request(`${CASA}/api/voti`), { ...env, CONTEGGI: db }, { entra: async () => 'x' });
   assert.deepEqual((await p.json()).letture, { a: 2, b: 1 });
 });
+test('messaggio modificato: torna a chi l\'ha già letto solo se si chiede, e la richiesta di prima resta', async () => {
+  const via = 'dati/messaggi.json', gh = githubFinto({ [via]: JSON.stringify({ attivo: null, passati: [] }) }), ora = () => JSON.parse(gh.file[via]).attivo;
+  const base = { operazione: 'messaggio', id: null, titolo: 'Uno', testo: 'Testo', volte: 'una', fino: '2026-12-30T07:00:00Z' };
+  await salva(gh, { ...base, rimostra: true }); assert.equal(ora().edizione, undefined, 'nuovo: lo vedono già tutti');
+  const edizioni = [];
+  for (const rimostra of [false, true, false, true]) { await salva(gh, { ...base, id: ora().id, rimostra }); edizioni.push(ora().edizione); }
+  assert.deepEqual(edizioni, [undefined, 1, 1, 2]);
+});

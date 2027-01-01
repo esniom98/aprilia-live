@@ -59,3 +59,13 @@ test('in programma: a partire dalla sua ora prende il posto di quello di prima',
 test('il tasto di un messaggio apre nell\'app solo le nostre pagine', () => {
   assert.deepEqual(['https://aprilialive.it/rifiuti', 'https://aprilialive.it/numeri-utili', 'https://aprilialive.it/', 'https://aprilialive.it/n/abc', 'https://aprilialive.it/app', 'https://altro.it/rifiuti', 'x'].map(paginaNostra), ['rifiuti', 'numeri', 'menu', null, null, null, null]);
 });
+test('messaggio modificato da rivedere: torna una volta, non a chi ha detto basta o ha votato', () => {
+  for (const volte of Object.keys(VOLTE)) {
+    const n = m({ volte, edizione: 1 });
+    assert.equal(daMostrare(n, letto(6e4), ORA, false), true, volte);
+    assert.equal(daMostrare(n, letto(6e4, { basta: true }), ORA, true), false, volte);
+    assert.equal(daMostrare(n, letto(6e4, { edizione: 1 }), ORA, false), false, volte);
+  }
+  assert.equal(daMostrare(m({ edizione: 2 }), letto(H, { edizione: 1 }), ORA, false), true);
+  assert.equal(daMostrare(m({ edizione: 1, fino: '2027-01-05T11:00:00Z' }), letto(H), ORA, true), false, 'scaduto');
+});
