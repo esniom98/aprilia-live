@@ -13,5 +13,23 @@
     "fino": "2027-01-01T22:59:00.000Z"
   },
   "passati": [],
-  "programma": []
+  "programma": [
+    {
+      "id": "myd70h79",
+      "titolo": "SONDAGGIO: Inserire sezione degli eventi?",
+      "testo": "Alcuni di voi hanno chiesto di implementare una sezione relativa agli eventi ad Aprilia (concerti, mostre...).\nPotrebbe essere utile?\nBasta un tocco per scegliere, grazie!",
+      "link": null,
+      "immagine": "evento.jpg",
+      "sondaggio": {
+        "risposte": [
+          "SI, è utile",
+          "NO, non serve"
+        ]
+      },
+      "chiudi": "Non voglio votare",
+      "volte": "una",
+      "dal": "2027-01-02T08:00:00.000Z",
+      "fino": "2027-01-03T22:59:00.000Z"
+    }
+  ]
 }
