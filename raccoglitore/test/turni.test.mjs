@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { leggiTurni, leggiFasce, leggiGiorniDiTurno, unisciCalendario, costruisciTurno, serveAggiornare } from '../src/turni.mjs';
+import { leggiTurni, leggiFasce, leggiGiorniDiTurno, unisciCalendario, completaConCalendario, costruisciTurno, serveAggiornare } from '../src/turni.mjs';
 
 const html = new TextDecoder('iso-8859-1').decode(readFileSync(new URL('./fixture/farmaciediturno.html', import.meta.url)));
 // la pagina vera ha 19 farmacie: la prova ne usa 3, quindi duplichiamo i blocchi per arrivare a 5
@@ -75,4 +75,35 @@ test('controllo del calendario nuovo: trova il PDF di Aprilia', async () => {
   assert.equal(linkCalendario(`<a href="${GIA_LETTO}">Aprilia</a>`), GIA_LETTO);
   assert.equal(linkCalendario('<a href="/media/attachments/2027/01/20/aprilia-2027.pdf">'), '/media/attachments/2027/01/20/aprilia-2027.pdf');
   assert.equal(linkCalendario('<a href="/media/latina.pdf">'), null);
+});
+
+test('se il sito non dice il turno si usa il calendario (Capodanno 2027)', () => {
+  const cal = { fonte: { nome: 'Calendario', link: 'https://x' }, giorni: { '2026-12-31': ['aprilia-nord'], '2027-01-01': ['farma-aprilia'], '2027-01-02': ['dr-max-ponchielli'] } };
+  const sito = { data: '2027-01-01', controllato: 'x', turni: [], orari: { quarta: [['8:30', '13:00']] }, domani: null, fonte: { nome: 'farmaciediturno.org' } };
+  const ids = (l) => l.map((t) => `${t.id} ${t.turno}`);
+  const mattina = new Date('2027-01-01T10:33:00Z'), notte = new Date('2027-01-01T02:00:00Z');
+  const t = completaConCalendario(sito, cal, mattina);
+  assert.deepEqual(ids(t.turni), ['farma-aprilia 8:30 fino a domani']);
+  assert.deepEqual(ids(t.domani.turni), ['dr-max-ponchielli 8:30 fino a domani']);
+  assert.equal(t.fonte.nome, 'Calendario');
+  assert.deepEqual(t.orari, sito.orari);
+  assert.deepEqual(completaConCalendario(t, cal, mattina), t, 'rifatto non cambia niente');
+
+  // di notte resta la farmacia cominciata ieri, e alle 8:30 sparisce
+  const n = completaConCalendario(sito, cal, notte);
+  assert.deepEqual(ids(n.turni), ['aprilia-nord 0:00-8:30', 'farma-aprilia 8:30 fino a domani']);
+  assert.deepEqual(completaConCalendario(n, cal, mattina).turni, t.turni);
+  const coda = { ...sito, turni: [{ nome: 'COMUNALE APRILIA NORD', id: 'aprilia-nord', turno: '0:00-8:30' }] };
+  assert.deepEqual(completaConCalendario(coda, cal, notte).turni, n.turni, 'la notte data dal sito non si ripete');
+
+  // il sito, quando parla, vince
+  const detto = { ...sito, turni: [{ nome: 'SAVO', id: 'savo', turno: '8:30 fino a domani' }] };
+  assert.deepEqual(completaConCalendario(detto, cal, mattina).turni, detto.turni);
+  assert.equal(completaConCalendario(detto, cal, mattina).fonte.nome, 'farmaciediturno.org');
+
+  // sito fermo: file di oggi, da ricontrollare al giro dopo; calendario vuoto: niente di inventato
+  const fermo = completaConCalendario({ ...sito, data: '2026-12-31' }, cal, mattina);
+  assert.equal(fermo.data, '2027-01-01');
+  assert.equal(serveAggiornare(fermo, '2027-01-01', mattina.getTime()), true);
+  assert.equal(completaConCalendario(sito, { giorni: {} }, mattina), sito);
 });

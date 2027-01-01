@@ -2,6 +2,62 @@
   "_aiuto": "Storia delle versioni, per l'admin: dalla 0.32.0 l'app non la mostra. Da qui si prendono le voci per la finestra di aggiornamento (versione.json). La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.47.0",
+      "data": "2027-01-01",
+      "titolo": "Messaggi aggiornati",
+      "voci": [
+        { "tipo": "migliorato", "titolo": "Messaggi che cambiano", "testo": "Se un messaggio importante viene modificato, può comparire di nuovo anche a chi l'aveva già letto." }
+      ]
+    },
+    {
+      "versione": "0.46.0",
+      "data": "2027-01-01",
+      "titolo": "Messaggi più comodi",
+      "voci": [
+        { "tipo": "migliorato", "titolo": "Dal messaggio alla pagina", "testo": "Quando un messaggio parla di una sezione, il suo tasto la apre subito, senza uscire dall'app." }
+      ]
+    },
+    {
+      "versione": "0.45.0",
+      "data": "2027-01-01",
+      "titolo": "Sezioni tutte nuove",
+      "voci": [
+        { "tipo": "migliorato", "titolo": "Il pannello Sezioni", "testo": "Più colorato e più compatto. \"Condividi l'app\" si trova subito, le Impostazioni sono in alto con l'ingranaggio." }
+      ]
+    },
+    {
+      "versione": "0.44.0",
+      "data": "2027-01-01",
+      "titolo": "Messaggi più chiari",
+      "voci": [
+        { "tipo": "migliorato", "titolo": "Un tasto per ogni messaggio", "testo": "Nei messaggi di Aprilia Live il tasto per chiudere può avere parole sue, adatte a quello che leggi." }
+      ]
+    },
+    {
+      "versione": "0.43.1",
+      "data": "2027-01-01",
+      "titolo": "Una fonte in più per i necrologi",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "necrologi", "titolo": "Annunci di Fantini Zanettini", "testo": "I necrologi si leggono anche dal sito dell'agenzia. Chi è già su un'altra fonte compare una volta sola." }
+      ]
+    },
+    {
+      "versione": "0.43.0",
+      "data": "2027-01-01",
+      "titolo": "Dì la tua",
+      "voci": [
+        { "tipo": "novita", "titolo": "Sondaggi", "testo": "Ogni tanto ti chiediamo cosa ne pensi: scegli una risposta e tocca Vota. Il voto è anonimo." }
+      ]
+    },
+    {
+      "versione": "0.42.0",
+      "data": "2027-01-01",
+      "titolo": "Messaggi di Aprilia Live",
+      "voci": [
+        { "tipo": "novita", "titolo": "Le cose importanti, subito", "testo": "Quando c'è qualcosa da sapere lo leggi aprendo l'app. Tocchi \"Ho capito\" e non torna più." }
+      ]
+    },
+    {
       "versione": "0.41.0",
       "data": "2026-12-31",
       "titolo": "Condividi la notizia che stai leggendo",

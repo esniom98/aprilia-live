@@ -8,7 +8,7 @@ export async function prepara() {
   await rm(qui('_admin'), { recursive: true, force: true });
   await cp(qui('admin/pubblico'), qui('_admin'), { recursive: true });
   await mkdir(qui('_admin/js/app'), { recursive: true });
-  for (const f of ['dom', 'logica', 'indirizzi']) await cp(qui(`app/js/${f}.js`), qui(`_admin/js/app/${f}.js`));
+  for (const f of ['dom', 'logica', 'indirizzi', 'messaggi']) await cp(qui(`app/js/${f}.js`), qui(`_admin/js/app/${f}.js`));
   await cp(qui('app/font/manrope.woff2'), qui('_admin/manrope.woff2'));
   await cp(qui('app/icone/icona-192.png'), qui('_admin/icona.png'));
   return qui('_admin');

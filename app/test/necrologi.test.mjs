@@ -115,3 +115,9 @@ test('annuncio di Carosi: senza data del decesso vale il giorno dell\'annuncio, 
   assert.equal(rigaMorte(carosi, '2026-12-21'), 'Annuncio di ieri, 20 dicembre');
   assert.equal(rigaMorte(carosi, '2026-12-23'), 'Annuncio del 20 dicembre');
 });
+
+test('annuncio di Fantini Zanettini: accettato solo se il link è quello di un annuncio', () => {
+  const a = { id: 'fantini-x', nome: 'Lucia Prova', eta: 80, decesso: { data: '2026-12-20', luogo: null }, link: 'https://fantinizanettini.it/perdite-recenti/leggi/lucia-prova-20122026', funerale: null };
+  const r = tuttiRecenti({ ...dati, annunci: [a, { ...a, id: 'altro', link: 'https://fantinizanettini.it/contatti' }] }, '2026-12-21');
+  assert.deepEqual(r.map((x) => x.id), ['fantini-x']);
+});

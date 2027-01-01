@@ -1,7 +1,7 @@
 // I calcoli delle pagine del pannello.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { elencoNotizie, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte, piuLette } from '../pubblico/js/conti.js';
+import { elencoNotizie, daUnire, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte, piuLette } from '../pubblico/js/conti.js';
 
 const art = (id, altro) => ({ id, link: `https://x.it/${id}`, titolo: id, fonte: 'X', categoria: 'cronaca', ...altro });
 const NOTIZIE = { aggiornato: '2026-12-24T14:00:00Z', limiti: { top: 1 }, storie: [{ ...art('a'), altreFonti: [{ fonte: 'Y', link: 'https://x.it/b' }, { fonte: 'Z', link: 'https://x.it/manca' }] }, { ...art('c'), altreFonti: [] }] };
@@ -20,6 +20,20 @@ test('una notizia nascosta si ritrova anche quando l\'app l\'ha tolta', () => {
 test('una storia unita o separata a mano si riconosce', () => {
   assert.equal(elenco({ d: { unitaA: 'a' } })[0].scelta.aMano, true);
   assert.equal(elenco({})[0].scelta.aMano, false);
+});
+test('le storie unite a mano si vedono subito come una sola, con il titolo scelto', () => {
+  const [una, ...altre] = elenco({ b: { unitaA: 'c' }, c: { principale: true } });
+  assert.deepEqual([una.id, una.ids, altre.length, una.inTop, una.altreFonti.map((f) => f.fonte)], ['c', ['c', 'a', 'b'], 0, true, ['Y', 'Z']]);
+});
+test('da unire: gruppi di storie, senza quelli uniti, nascosti o segnati diversi', () => {
+  const notizie = { ...NOTIZIE, storie: ['a', 'b', 'c', 'd'].map((x) => ({ ...art(x), data: '2026-12-24T10:00:00Z', altreFonti: [] })) }, archivio = { articoli: notizie.storie };
+  const stato = { daUnire: [['a', 'b', 0.5], ['b', 'c', 0.29], ['d', 'sparita', 0.9]] };
+  const gruppi = (correzioni) => daUnire({ stato, correzioni }, elencoNotizie({ notizie, archivio, correzioni, stato })).map((g) => g.voci.map((v) => `${v.notizia.id}${v.si ? '+' : ''}`).join(' '));
+  assert.deepEqual(gruppi({}), ['a+ b+ c'], 'la meno simile senza spunta');
+  assert.deepEqual(gruppi({ diverse: [{ ids: ['a', 'b'] }] }), ['b+ c+']);
+  assert.deepEqual(gruppi({ notizie: { a: { nascondiStoria: true }, c: { nascondiStoria: true } } }), []);
+  assert.deepEqual(gruppi({ notizie: { a: { unitaA: 'b' } }, diverse: [{ ids: ['b', 'c'] }] }), []);
+  assert.deepEqual(daUnire({ stato: {}, correzioni: {} }, []), []);
 });
 test('scadenze e servizi', () => {
   const orari = (a) => ({ orari: [{ a: '2026-01-01' }, { a }], controllo: { ok: true } }), ADESSO = Date.parse('2026-12-24T15:00:00Z'), ora = '2026-12-24T14:30:00Z';

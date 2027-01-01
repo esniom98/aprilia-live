@@ -23,6 +23,9 @@ const piu = (gruppo, chiave) => { if (attivo && chiave) conto[gruppo][chiave] = 
 export const contaScheda = (vista) => piu('schede', vista);
 export const contaArticolo = (link, storie) => { if (!attivo) return; piu('giornali', nomeTestata(link, storie)); piu('articoli', storiaDi(link, storie)); };
 
+/** Un messaggio dell'admin chiuso per la prima volta su questo dispositivo: parte solo il numero del messaggio. */
+export const contaLetto = (id) => { if (attivo) navigator.sendBeacon(INDIRIZZO_CONTEGGIO, JSON.stringify({ letto: id })); };
+
 const tipo = () => (numeroApk() ? 'apk' : installata() ? (eIos() ? 'iphone' : eAndroid() ? 'android' : 'computer') : eIos() || eAndroid() ? 'sito-telefono' : 'sito-computer');
 function manda() {
   if (!conto.aperture && !Object.keys(conto.schede).length && !Object.keys(conto.giornali).length) return;

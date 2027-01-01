@@ -1,5 +1,5 @@
 // Barra in basso: quali tasti ci sono e quale è acceso. Solo logica (nessuna pagina), provata in test/barra.test.mjs.
-// Uguale in ogni pagina: Home · tre sezioni scelte dall'utente (di base Notizie, Farmacie, Rifiuti) · Sezioni (tutte, Cerca, Salvate, Impostazioni).
+// Uguale in ogni pagina: Home · tre sezioni scelte dall'utente (di base Notizie, Farmacie, Rifiuti) · Sezioni (tutte, Impostazioni, Condividi l'app).
 
 // vista = come si chiama la pagina in main.js; breve = nome che sta sotto il simbolo
 export const SEZIONI_BARRA = [
@@ -15,7 +15,7 @@ export const SEZIONI_BARRA = [
 ];
 export const BARRA_PREDEFINITA = ['notizie', 'farmacie', 'rifiuti'];
 export const TASTI_FISSI = 3;
-const PAGINE_ALTRO = ['cerca', 'salvate', 'impostazioni', 'privacy', 'contatti', 'fonti']; // pagine che si aprono da "Altro"
+const PAGINE_ALTRO = ['cerca', 'salvate', 'impostazioni', 'privacy', 'contatti', 'fonti']; // pagine senza un tasto loro: si accende "Sezioni"
 
 const trova = (id) => SEZIONI_BARRA.find((s) => s.id === id);
 

@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.41.0';
+export const VERSIONE_APP = '0.47.0';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -87,10 +87,11 @@ export const URL_VERSIONE = [
 // Chi ha un APK con un numero più basso di APK_PER_TUTTI vede l'invito a prendere quello nuovo, con le parole di APK_NOVITA.
 // La 5 toglie la scritta "Scarico l'app nuova" quando si scarica un PDF, e ha l'impronta per il pannello arrivata con la 4: serve a tutti (Simone, 31/12).
 // La 6 mette Condividi nella barra dell'articolo aperto (Simone, 31/12): serve a tutti.
-export const APK_NUMERO = 6;
+// La 7 fa scegliere un'immagine dal telefono nel pannello (Simone, 1/1): serve solo all'admin.
+export const APK_NUMERO = 7;
 export const APK_PER_TUTTI = 6;
 export const APK_NOVITA = { titolo: 'C\'è la nuova app', testo: 'Quando leggi una notizia la puoi condividere subito, dalla barra in alto.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate restano.' };
-export const APK_NOVITA_PANNELLO = { titolo: 'C\'è la nuova app', testo: 'Nel pannello si entra con l\'impronta o il volto, senza scrivere la password.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate restano.' };
+export const APK_NOVITA_PANNELLO = { titolo: 'C\'è la nuova app', testo: 'Nel pannello puoi scegliere un\'immagine dal telefono per i tuoi messaggi.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate restano.' };
 export const APK_FILE = 'app/aprilia-live.apk';
 
 // Indirizzo pubblico dell'app: va nei messaggi del tasto "Condividi" ("Letta su Aprilia LIVE" + questo link).
@@ -104,4 +105,4 @@ export const INDIRIZZO_CONTEGGIO = 'https://conta.aprilialive.it/';
 export const MINUTI_RICONTROLLO = 5;
 
 // File dell'app: servono per l'aggiornamento (si riscaricano tutti, saltando la memoria del telefono).
-export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'css/pc.css', 'font/manrope.woff2', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/viste-impostazioni.js', 'js/dom.js', 'js/logica.js', 'js/indirizzi.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/novita.js', 'js/installa.js', 'js/viste-installa.js', 'js/viste-condividi.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/conta.js', 'js/presenze.js', 'js/pagine-info.js', 'js/viste-info.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/viste-farmacie-parti.js', 'js/viste-farmacie-mappa.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-rifiuti-butto.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/carburanti.js', 'js/viste-carburanti.js', 'js/bus.js', 'js/viaggio.js', 'js/mappa.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/ricerca.js', 'js/pc.js', 'js/pc-stato.js', 'js/sito.js', 'js/pc-pezzi.js', 'js/pc-home.js', 'js/pc-servizi.js', 'js/pc-farmacie.js', 'js/pdf.js', 'js/pdf-turni.js', 'js/pdf-rifiuti.js', 'js/consegna.js', 'js/anteprima.js', 'js/pc-bus.js', 'icone/qr.svg', 'icone/pdf.svg', 'js/config.js'];
+export const FILE_APP = ['./', 'index.html', 'css/stile.css', 'css/pc.css', 'font/manrope.woff2', 'manifest.webmanifest', 'js/main.js', 'js/viste.js', 'js/viste-impostazioni.js', 'js/dom.js', 'js/logica.js', 'js/indirizzi.js', 'js/memoria.js', 'js/dati.js', 'js/aggiornamento.js', 'js/novita.js', 'js/messaggi.js', 'js/viste-messaggi.js', 'js/installa.js', 'js/viste-installa.js', 'js/viste-condividi.js', 'js/tira.js', 'js/indietro.js', 'js/scorri.js', 'js/stili.js', 'js/condividi.js', 'js/conta.js', 'js/presenze.js', 'js/pagine-info.js', 'js/viste-info.js', 'js/meteo.js', 'js/farmacie.js', 'js/viste-farmacie.js', 'js/viste-farmacie-parti.js', 'js/viste-farmacie-mappa.js', 'js/rifiuti.js', 'js/viste-rifiuti.js', 'js/viste-rifiuti-butto.js', 'js/viste-menu.js', 'js/necrologi.js', 'js/viste-necrologi.js', 'js/numeri.js', 'js/viste-numeri.js', 'js/carburanti.js', 'js/viste-carburanti.js', 'js/bus.js', 'js/viaggio.js', 'js/mappa.js', 'js/viste-bus.js', 'js/barra.js', 'js/elezioni.js', 'js/viste-elezioni.js', 'js/viste-barra.js', 'js/ricerca.js', 'js/pc.js', 'js/pc-stato.js', 'js/sito.js', 'js/pc-pezzi.js', 'js/pc-home.js', 'js/pc-servizi.js', 'js/pc-farmacie.js', 'js/pdf.js', 'js/pdf-turni.js', 'js/pdf-rifiuti.js', 'js/consegna.js', 'js/anteprima.js', 'js/pc-bus.js', 'icone/qr.svg', 'icone/pdf.svg', 'js/config.js'];

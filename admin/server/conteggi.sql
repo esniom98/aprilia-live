@@ -16,3 +16,15 @@ CREATE TABLE IF NOT EXISTS adesso (
   numero INTEGER NOT NULL,
   PRIMARY KEY (minuto, tipo)
 ) WITHOUT ROWID;
+-- Sondaggi dei messaggi: solo quanti voti ha ogni risposta. messaggio: l'id in dati/messaggi.json.
+CREATE TABLE IF NOT EXISTS voti (
+  messaggio TEXT NOT NULL,
+  risposta INTEGER NOT NULL,
+  numero INTEGER NOT NULL,
+  PRIMARY KEY (messaggio, risposta)
+) WITHOUT ROWID;
+-- Messaggi: su quanti dispositivi sono stati letti. Solo il totale.
+CREATE TABLE IF NOT EXISTS letture (
+  messaggio TEXT PRIMARY KEY,
+  numero INTEGER NOT NULL
+) WITHOUT ROWID;

@@ -13,13 +13,15 @@ export function githubFinto(altri = {}) {
   const leggi = (via) => file[via] ?? (() => { try { return readFileSync(new URL(via, RADICE), 'utf8'); } catch { return null; } })();
   const sha = (t) => `sha${t.length}-${[...t].reduce((n, c) => (n * 31 + c.charCodeAt(0)) | 0, 7)}`;
   return { file, salvataggi, async fetchFn(url, opzioni = {}) {
+    const u = new URL(url);
+    if (u.pathname.endsWith('/commits')) return Response.json(salvataggi.filter((s) => s.via === u.searchParams.get('path')).map((s) => ({ commit: { message: s.message, author: { date: s.quando } } })).reverse());
     const via = new URL(url).pathname.split('/contents/')[1], testo = via && leggi(via);
     if (!via) return new Response('', { status: 404 });
     if (opzioni.method === 'PUT') {
       const corpo = JSON.parse(opzioni.body);
       if (testo !== null && corpo.sha !== sha(testo)) return new Response('{}', { status: 409 });
       file[via] = Buffer.from(corpo.content, 'base64').toString('utf8');
-      salvataggi.push({ via, ...corpo });
+      salvataggi.push({ via, quando: new Date().toISOString(), ...corpo });
       return new Response('{}', { status: 200 });
     }
     if (testo === null) return new Response('{}', { status: 404 });

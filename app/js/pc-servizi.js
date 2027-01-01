@@ -5,7 +5,7 @@ import { ZONE, TIPI, NOMI, ECO_SPORTELLO, PAGINA_UFFICIALE, rifiutiValidi, giorn
 import { tessera } from './viste-rifiuti.js';
 import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv, livelloAria, direzioneVento, modelliUsati, momentiDelleOre, riassuntoOre, ventoAParole, PIOGGIA_PROBABILE } from './meteo.js';
 import { apriDettaglioGiorno, LINK_ALLERTE } from './viste.js';
-import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, rigaFunerale, rigaMorte, PAGINA_ANNUNCI, PAGINA_CAROSI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
+import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, rigaFunerale, rigaMorte, PAGINA_ANNUNCI, PAGINA_FANTINI, PAGINA_CAROSI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { CANDELA, TITOLO_RECENTI } from './viste-necrologi.js';
 import { gruppiDi, numeriValidi, statoVoce, corrisponde, semplice, linkChiama as chiama, linkMappa as mappaVoce } from './numeri.js';
 import { TIPI_CARBURANTE, CENTRO, tipoValido, nomeTipo, carburantiValidi, carburantiRecenti, quandoLetti, euro, classifica, piuVicini, testoKm, linkPortami, fascia, risparmio, LITRI_PIENO } from './carburanti.js';
@@ -132,7 +132,7 @@ export function meteo(ctx) {
 
 export function necrologi(ctx) {
   const oggi = oggiIso(), minuti = adessoAprilia().minuti, tutti = tuttiRecenti(ctx.necrologi, oggi);
-  const fonti = nota('Annunci delle agenzie funebri da ', fuori(PAGINA_ANNUNCI, {}, 'Aprilia News'), ' e ', fuori(PAGINA_CAROSI, {}, 'Carosi'), '; altri su ', fuori(PAGINA_FUNER24, {}, 'Funer24'), `. Qui restano ${GIORNI_TENUTI} giorni. Cliccando un nome si apre l'annuncio originale.`);
+  const fonti = nota('Annunci delle agenzie funebri da ', fuori(PAGINA_ANNUNCI, {}, 'Aprilia News'), ', ', fuori(PAGINA_FANTINI, {}, 'Fantini Zanettini'), ' e ', fuori(PAGINA_CAROSI, {}, 'Carosi'), '; altri su ', fuori(PAGINA_FUNER24, {}, 'Funer24'), `. Qui restano ${GIORNI_TENUTI} giorni. Cliccando un nome si apre l'annuncio originale.`);
   const base = { titolo: 'Necrologi', sotto: 'Prossimi funerali e chi ci ha lasciato di recente', id: 'necrologi' };
   if (!tutti.length) return { ...base, corpo: [h('div', { class: 'pc-riquadro pc-imbottito' }, h('p', {}, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.')), fonti] };
   const nome = (a) => fuori(a.link, { class: 'pc-nome' }, a.nome, Number.isInteger(a.eta) && a.eta > 0 && a.eta < 125 && h('small', {}, ` ${a.eta} anni`));

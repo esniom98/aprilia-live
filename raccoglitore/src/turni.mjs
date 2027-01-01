@@ -105,6 +105,37 @@ export async function scaricaCalendario({ soloId, fetchFn = fetch, pausa = 1500 
   return turni;
 }
 
+// ---- riserva: quando il sito non dice chi è di turno (1/1/2027: nessuna farmacia segnata), si usa il calendario ----
+
+const copre = (turni) => (turni ?? []).some((t) => /fino\s+a\s+domani|-24:00/i.test(t.turno ?? ''));
+const nomeDi = (id) => Object.keys(NOMI).find((n) => NOMI[n] === id) ?? id;
+const CODA = '0:00-8:30'; // la notte cominciata ieri
+
+/** Completa turno.json con il calendario, solo dove il sito tace: oggi, domani e, prima delle 8:30, la farmacia della notte in corso.
+ *  Se il file non è di oggi (sito fermo) ne fa uno di oggi senza "controllato", così al giro dopo il sito si riprova.
+ *  Se il calendario non ha quel giorno non inventa niente. */
+export function completaConCalendario(turno, calendario, adesso = new Date()) {
+  const oggi = dataItalia(adesso), ora = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(adesso);
+  const del = (data) => (calendario?.giorni?.[data] ?? []).map((id) => ({ nome: nomeDi(id), id, turno: '8:30 fino a domani' }));
+  const diOggi = del(oggi);
+  let t = turno;
+  if (t?.data !== oggi) {
+    if (!diOggi.length) return turno;
+    t = { data: oggi, controllato: null, turni: [], orari: {}, domani: null, fonte: FONTE };
+  }
+  const dalCalendario = !copre(t.turni) && diOggi.length > 0;
+  if (dalCalendario) t = { ...t, turni: [...t.turni, ...diOggi], fonte: calendario.fonte ?? t.fonte, daCalendario: true };
+  if (t.daCalendario) {
+    const ieri = new Date(Date.parse(`${oggi}T12:00:00Z`) - 86400_000).toISOString().slice(0, 10);
+    const senzaCoda = t.turni.filter((x) => x.turno !== CODA);
+    const coda = t.turni.filter((x) => x.turno === CODA);
+    t = { ...t, turni: ora < '08:30' ? [...(coda.length ? coda : del(ieri).map((x) => ({ ...x, turno: CODA }))), ...senzaCoda] : senzaCoda };
+  }
+  const dopo = giornoDopo(oggi), diDomani = del(dopo);
+  if (!copre(t.domani?.turni) && diDomani.length) t = { ...t, domani: { data: dopo, turni: [...(t.domani?.turni ?? []), ...diDomani] } };
+  return t;
+}
+
 export const dataItalia = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(d);
 
 /** Per non disturbare il sito: si rilegge solo se il file non è di oggi o l'ultimo controllo ha più di 3 ore. */

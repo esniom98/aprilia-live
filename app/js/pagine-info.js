@@ -7,7 +7,7 @@ import { INDIRIZZO_CONTEGGIO } from './config.js';
 
 export const EMAIL = 'info@aprilialive.it';
 export const TITOLARE = 'Simone Tedeschi'; // chi risponde dei dati: la legge vuole il nome vero
-export const DATA_PRIVACY = '29 dicembre 2026';
+export const DATA_PRIVACY = '1 gennaio 2027';
 
 const posta = (oggetto) => ({ nome: EMAIL, link: `mailto:${EMAIL}${oggetto ? `?subject=${encodeURIComponent(oggetto)}` : ''}` });
 const sito = (nome, link) => ({ nome, link });
@@ -26,7 +26,7 @@ function conteggio(acceso) {
     { titolo: 'Statistiche anonime' },
     { testo: 'Contiamo quanti dispositivi usano l\'app, per capire se serve e cosa migliorare. Una volta al giorno il telefono ci dice che è stato usato e che giorno era la volta prima, così non lo contiamo due volte. Finché usi l\'app manda anche un segnale al minuto, con l\'ora di quello precedente, per sapere quanti ci sono in quel momento. Non mandiamo nessun codice che riconosca te o il tuo dispositivo.' },
     { testo: 'Il conteggio comprende:' },
-    { voci: ['il tipo di dispositivo (Android, iPhone o computer; app o sito);', 'quante volte la apri, in che parte della giornata e quali schede guardi;', 'quante volte viene aperto ogni articolo e di quale giornale è, senza sapere chi lo ha aperto.'] },
+    { voci: ['il tipo di dispositivo (Android, iPhone o computer; app o sito);', 'quante volte la apri, in che parte della giornata e quali schede guardi;', 'quante volte viene aperto ogni articolo e di quale giornale è, senza sapere chi lo ha aperto;', 'su quanti dispositivi è stato letto ogni nostro messaggio, una volta sola per dispositivo.'] },
     { testo: 'Non contiamo quello che scrivi o cerchi, la posizione e le notizie salvate. Sul server restano solo i totali, senza indirizzi di rete: da quei numeri non si può risalire a nessuno. Non li passiamo ad altri e non usiamo servizi di statistica esterni come Google Analytics.' },
     { testo: 'Sono statistiche nostre, anonime e riferite a un solo servizio: per le regole del Garante valgono come strumenti tecnici e non serve il banner. Puoi comunque spegnerle qui. Se il tuo browser chiede di non essere seguiti ("Do Not Track" o "Global Privacy Control"), sono già spente.' },
     { scelta: true }
@@ -69,14 +69,18 @@ function privacy({ conta }) {
         { nome: 'A cosa servono', testo: 'A informare i cittadini e a portarli all\'articolo o all\'annuncio originale' },
         { nome: 'Base giuridica', testo: `Il ${INTERESSE} a informare la città, nel rispetto della libertà di informazione (articolo 85)` },
         { nome: 'Per quanto', testo: 'Le notizie si vedono per 7 giorni e restano 30 giorni in archivio; i necrologi si vedono per 30 giorni. Qualche copia tecnica può durare di più' }] },
-      ...(conta ? [{ nome: 'Statistiche', righe: [
-        { nome: 'A cosa servono', testo: 'A sapere quanto si usa l\'app e cosa migliorare' },
+      ...(conta ? [{ nome: 'Sondaggi', righe: [
+        { nome: 'Quali', testo: 'La risposta che scegli, solo se tocchi "Vota". Non le uniamo niente che riconosca te o il tuo dispositivo' },
+        { nome: 'A cosa servono', testo: 'A sapere cosa pensa chi usa l\'app. I risultati li vediamo solo noi' },
+        { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
+        { nome: 'Per quanto', testo: 'Restano solo i totali di ogni risposta, che non riguardano nessuna persona' }] }, { nome: 'Statistiche', righe: [
+        { nome: 'A cosa servono', testo: 'A sapere quanto si usa l\'app, quanti leggono i nostri messaggi e cosa migliorare' },
         { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
         { nome: 'Per quanto', testo: 'Restano solo i totali, che non riguardano nessuna persona' }] }] : [])] },
     { testo: 'Non sei obbligato a darci nessun dato: senza posizione e senza scriverci, l\'app funziona lo stesso. Non prendiamo decisioni automatiche che ti riguardano e non creiamo profili.' },
     { titolo: 'Cosa resta sul tuo dispositivo' },
     { testo: 'Per funzionare, l\'app salva nella memoria del telefono o del computer:' },
-    { voci: ['le tue scelte: colori, dimensione del testo, categorie preferite, zona dei rifiuti, barra in basso;', 'le notizie salvate e l\'ultimo viaggio cercato nei Trasporti;', 'una copia delle ultime informazioni, per aprirsi anche senza rete.', ...(conta ? ['la data e l\'ora dell\'ultimo conteggio e il tipo di dispositivo.'] : [])] },
+    { voci: ['le tue scelte: colori, dimensione del testo, categorie preferite, zona dei rifiuti, barra in basso;', 'le notizie salvate e l\'ultimo viaggio cercato nei Trasporti;', 'quale nostro messaggio hai già letto, per non mostrartelo di nuovo;', 'una copia delle ultime informazioni, per aprirsi anche senza rete.', ...(conta ? ['la data e l\'ora dell\'ultimo conteggio e il tipo di dispositivo.'] : [])] },
     { testo: `Noi non vediamo ${conta ? 'le tue scelte, le notizie salvate e i viaggi' : 'niente di tutto questo'}. Sono memorie tecniche, necessarie al funzionamento: per questo non trovi il banner dei cookie. Per cancellarle togli l'app o cancella i dati del sito dal browser.` },
     ...conteggio(conta),
     { titolo: 'A chi arrivano i dati' },
@@ -155,7 +159,7 @@ function fonti({ giornali }) {
       { nome: 'Rifiuti', testo: [sito('Progetto Ambiente', 'https://www.progettoambientespa.it/zone/')] },
       { nome: 'Autobus e treni', testo: [sito('Astral', 'https://udr10.astralspa.it/'), ' (linee urbane), ', sito('Cotral', 'https://www.cotralspa.it/'), ', ', sito('Trenitalia', 'https://www.trenitalia.com/')] },
       { nome: 'Mappe', testo: ['© ', sito('OpenStreetMap', 'https://www.openstreetmap.org/copyright'), ' e chi ci collabora'] },
-      { nome: 'Necrologi', testo: [sito('Aprilia News', 'https://www.aprilianews.it/servizi/necrologi/'), ' e ', sito('Carosi Funeral Service', 'https://carosifuneralservices.it/blogs/necrologi')] },
+      { nome: 'Necrologi', testo: [sito('Aprilia News', 'https://www.aprilianews.it/servizi/necrologi/'), ', ', sito('Fantini Zanettini', 'https://fantinizanettini.it/perdite-recenti'), ' e ', sito('Carosi Funeral Service', 'https://carosifuneralservices.it/blogs/necrologi')] },
       { nome: 'Numeri utili', testo: 'Controllati a mano sui siti di Comune, Regione Lazio, ospedale e gestori dei servizi' }] },
     { testo: ['Se un dato non coincide, vale quello della fonte. Hai trovato un errore? ', { nome: 'Segnalalo', link: posta('Errore nell\'app').link }, '.'] }
   ];

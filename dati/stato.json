@@ -1,19 +1,19 @@
 {
-  "aggiornato": "2026-12-31T14:56:28.709Z",
+  "aggiornato": "2027-01-01T17:33:41.839Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
-      "nuove": 6
+      "nuove": 4
     },
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,7 +31,7 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
       "lette": 9,
@@ -40,19 +40,19 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
-      "nuove": 15
+      "nuove": 14
     },
     "latinatoday": {
       "nome": "LatinaToday",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.latinatoday.it/rss",
-      "lette": 1,
+      "lette": 2,
       "nuove": 0
     },
     "latinaoggi": {
@@ -67,10 +67,10 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
-      "lette": 0,
+      "lette": 1,
       "nuove": 0
     },
     "ilcorrieredilatina": {
@@ -85,16 +85,16 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
-      "lette": 1,
+      "lette": 0,
       "nuove": 0
     },
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 1,
@@ -103,7 +103,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 1,
@@ -112,7 +112,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -130,16 +130,16 @@
     "latinanews": {
       "nome": "LatinaNews",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.latinanews.eu/feed/",
-      "lette": 1,
+      "lette": 2,
       "nuove": 0
     },
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 0,
@@ -148,7 +148,7 @@
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://laprovincialatina.it/feed/",
       "lette": 1,
@@ -157,7 +157,7 @@
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 0,
@@ -166,7 +166,7 @@
     "telegolfo": {
       "nome": "Telegolfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.telegolfo.com/feed/",
       "lette": 0,
@@ -175,7 +175,7 @@
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 0,
@@ -184,7 +184,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 1,
@@ -193,16 +193,16 @@
     "lunanotizie": {
       "nome": "Luna Notizie",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.radioluna.it/news/feed/",
-      "lette": 0,
+      "lette": 1,
       "nuove": 0
     },
     "news24it": {
       "nome": "news-24.it",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.news-24.it/feed/",
       "lette": 0,
@@ -211,15 +211,33 @@
     "gazzettinodelgolfo": {
       "nome": "Gazzettino del Golfo",
       "ok": true,
-      "ultimoSuccesso": "2026-12-31T14:56:28.709Z",
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
       "errore": null,
       "feedUsato": "https://www.gazzettinodelgolfo.it/feed/",
       "lette": 3,
       "nuove": 0
+    },
+    "lacronaca": {
+      "nome": "La Cronaca Quotidiano",
+      "ok": true,
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
+      "errore": null,
+      "feedUsato": "https://www.lacronaca.it/feed",
+      "lette": 0,
+      "nuove": 0
+    },
+    "grnet": {
+      "nome": "GrNet.it",
+      "ok": true,
+      "ultimoSuccesso": "2027-01-01T17:33:41.839Z",
+      "errore": null,
+      "feedUsato": "https://www.grnet.it/feed/",
+      "lette": 0,
+      "nuove": 0
     }
   },
   "raggruppamento": {
-    "testiLetti": 138,
+    "testiLetti": 149,
     "giudice": "spento (scelta dell'admin)",
     "domandeGiudice": 0
   },
@@ -250,46 +268,45 @@
       "messaIn": "annunci",
       "scartata": "eventi",
       "motivo": "indizi troppo deboli (eventi 2)"
-    },
-    {
-      "id": "a4a8ab37dc4e",
-      "titolo": "Damacar vi augura buon Natale e serene feste",
-      "fonte": "Aprilia News",
-      "link": "https://www.aprilianews.it/attualita/damacar-vi-augura-buon-natale-e-serene-feste/",
-      "messaIn": "annunci",
-      "scartata": "eventi",
-      "motivo": "indizi troppo deboli (eventi 2)"
-    },
-    {
-      "id": "830b3879e721",
-      "titolo": "Aprilia – Successo per la raccolta dolci per la Befana",
-      "fonte": "Aprilia News",
-      "link": "https://www.aprilianews.it/diamo-voce/aprilia-successo-per-la-raccolta-dolci-per-la-befana-2/",
-      "messaIn": "annunci",
-      "scartata": "sport",
-      "motivo": "indizi troppo deboli (sport 1)"
-    },
-    {
-      "id": "95d1d0907891",
-      "titolo": "La Vigilia ad Aprilia tra aperitivi itineranti, brindisi e vecchi amici",
-      "fonte": "Aprilia News",
-      "link": "https://www.aprilianews.it/attualita/la-vigilia-ad-aprilia-tra-aperitivi-itineranti-brindisi-e-vecchi-amici/",
-      "messaIn": "annunci",
-      "scartata": "eventi",
-      "motivo": "indizi troppo deboli (eventi 1)"
-    },
-    {
-      "id": "a3a7ebaec6c1",
-      "titolo": "SIPOD APS chiude un 2026 di grande impegno",
-      "fonte": "Aprilia News",
-      "link": "https://www.aprilianews.it/diamo-voce/sipod-aps-chiude-un-2026-di-grande-impegno/",
-      "messaIn": "annunci",
-      "scartata": "sport",
-      "motivo": "indizi troppo deboli (sport 1)"
     }
+  ],
+  "daUnire": [
+    [
+      "5d28c3a646b6",
+      "899129e5fd00",
+      0.5
+    ],
+    [
+      "cbc8c7ebcb5a",
+      "d610faa3634a",
+      0.37
+    ],
+    [
+      "51ccbb3f40a6",
+      "cbc8c7ebcb5a",
+      0.29
+    ]
   ],
   "controlloCategorie": {
     "margineStretto": [
+      {
+        "titolo": "L'anno inizia con un incidente sulla Pontina: chiuso un tratto di strada verso Latina",
+        "fonte": "LatinaToday",
+        "categoria": "cronaca",
+        "punti": "cronaca 5, viabilita 5"
+      },
+      {
+        "titolo": "Aprilia, rifiuti a La Cogna: area sequestrata e una denuncia",
+        "fonte": "Telegolfo",
+        "categoria": "cronaca",
+        "punti": "cronaca 10, ambiente 9"
+      },
+      {
+        "titolo": "Aprilia, scoperta una discarica abusiva a La Cogna: sequestrata un’area di 500 metri quadrati",
+        "fonte": "Il Clandestino Giornale",
+        "categoria": "ambiente",
+        "punti": "ambiente 12, cronaca 11"
+      },
       {
         "titolo": "Aprilia, l’ex Freddindustria torna a bruciare: Europa Verde chiede conto degli interventi mai risolutivi",
         "fonte": "La Spunta",
@@ -317,8 +334,8 @@
     ],
     "sezioniSconosciute": [
       {
-        "sezione": "diamo voce",
-        "volte": 2
+        "sezione": "incidenti stradali",
+        "volte": 1
       },
       {
         "sezione": "info",

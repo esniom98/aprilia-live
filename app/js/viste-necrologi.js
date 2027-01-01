@@ -2,7 +2,7 @@
 import { h, icona } from './dom.js';
 import { lente } from './viste-farmacie.js';
 import { adessoAprilia } from './farmacie.js';
-import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, giornoBreve, rigaFunerale, rigaMorte, esequieFinite, PAGINA_ANNUNCI, PAGINA_CAROSI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
+import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, giornoBreve, rigaFunerale, rigaMorte, esequieFinite, PAGINA_ANNUNCI, PAGINA_FANTINI, PAGINA_CAROSI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { oggiIso, giornoEMese } from './rifiuti.js';
 
 // Una candela accesa: sobria, adatta all'argomento
@@ -17,6 +17,7 @@ const linkSito = (ctx, link, titolo, sotto) => h('button', { type: 'button', cla
   h('span', { class: 'rif-link-freccia', 'aria-hidden': 'true' }, '↗'));
 const linkFonti = (ctx) => [
   linkSito(ctx, PAGINA_ANNUNCI, 'Tutti gli annunci su Aprilia News', 'Apre il sito'),
+  linkSito(ctx, PAGINA_FANTINI, 'Tutti gli annunci di Fantini Zanettini', 'Apre il sito'),
   linkSito(ctx, PAGINA_CAROSI, 'Tutti gli annunci di Carosi', 'Apre il sito'),
   linkSito(ctx, PAGINA_FUNER24, 'Annunci su Funer24', 'Altri annunci di Aprilia, apre il sito')
 ];
@@ -72,7 +73,7 @@ export function vistaNecrologi(ctx) {
   testaNecrologi(ctx);
   const oggi = oggiIso();
   const minuti = adessoAprilia().minuti;
-  const nota = h('p', { class: 'nota' }, `Annunci pubblicati dalle agenzie funebri su Aprilia News e sul sito di Carosi Funeral Service. Qui restano ${GIORNI_TENUTI} giorni. Carosi non indica la data del decesso: vale il giorno dell'annuncio. L'app non copia testi né foto: toccando un nome si apre la pagina originale.`);
+  const nota = h('p', { class: 'nota' }, `Annunci pubblicati dalle agenzie funebri su Aprilia News e sui siti di Fantini Zanettini e Carosi Funeral Service. Qui restano ${GIORNI_TENUTI} giorni. Carosi non indica la data del decesso: vale il giorno dell'annuncio. L'app non copia testi né foto: toccando un nome si apre la pagina originale.`);
   const tutti = tuttiRecenti(ctx.necrologi, oggi);
   if (!tutti.length) {
     return [h('p', { class: 'vuoto' }, necrologiValidi(ctx.necrologi) ? 'Nessun annuncio recente.' : 'Gli annunci non sono disponibili in questo momento.'), ...linkFonti(ctx), nota];

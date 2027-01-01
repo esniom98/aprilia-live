@@ -1,6 +1,432 @@
 {
  "articoli": [
   {
+   "id": "c99c6bc52e90",
+   "titolo": "Epifania ad Aprilia, festa in via Grecia tra laboratori e arte",
+   "sottotitolo": "Due giornate gratuite tra magia, tradizioni e saper fare: il 5 e 6 gennaio, dalle 10 alle 19, apre la Casa della Befana",
+   "link": "https://www.studio93.it/epifania-ad-aprilia-festa-in-via-grecia-tra-laboratori-e-arte",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/34W4uibW3ua7gkS64pH0UHbWhPPQnuQvzXehSZwq.jpg",
+   "data": "2027-01-01T17:22:28.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"festa\" nel titolo, \"arte\" nel titolo (10 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "36018f1c4d8a",
+   "titolo": "Runforever Aprilia chiude il 2026 con la “We Run Rome”",
+   "sottotitolo": "Aprilia – Si chiude con la We Run Rome 2026 l’anno sportivo della Runforever Aprilia. Giovedì...",
+   "link": "https://www.aprilianews.it/sport/runforever-aprilia-chiude-il-2026-con-la-we-run-rome/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2027/01/WhatsApp-Image-2026-12-31-at-15.15.39-750x554.jpeg",
+   "data": "2027-01-01T16:01:07.000Z",
+   "sezioniSito": [
+    "sport"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"sportiv\" nel sottotitolo (13 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/WhatsApp-Image-2026-12-31-at-15.15.39-750x554.jpeg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "ea99e24a5f13",
+   "titolo": "Bilancio di fine anno – Vincenzo Giovannini Italia Viva",
+   "sottotitolo": "Vincenzo Giovannini Presidente Provinciale di Italia Viva – Casa Riformista Si è concluso il 2026,...",
+   "link": "https://www.aprilianews.it/politica/bilancio-di-fine-anno-vincenzo-giovannini-italia-viva/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2018/07/vincenzo-giovannini_etjbu2.jpg",
+   "data": "2027-01-01T15:57:22.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"bilancio\" nel titolo (14 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2018/07/vincenzo-giovannini_etjbu2.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "c7d9076f3077",
+   "titolo": "Meteo Aprilia, 2 gennaio 2027: piogge in aumento e cielo coperto",
+   "sottotitolo": "Ad Aprilia il 2 gennaio 2027 si prospetta una giornata molto nuvolosa: scopri quando sono previste le piogge più intense.",
+   "link": "https://www.studio93.it/meteo-aprilia-2-gennaio-2027-piogge-in-aumento-e-cielo-coperto",
+   "immagine": "https://cdn12.webmaster360.it/2027/01/covers/j7ahB8ZcwPsmYE4WI3b6gaFIC49LJLqgdno826GE.jpg",
+   "data": "2027-01-01T14:00:06.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "b587fa1753f8",
+   "titolo": "Aprilia, per la Befana torna \"Scambialo\" in Piazza Roma",
+   "sottotitolo": "Fino a 8 capi puliti e in ottimo stato da scambiare con ticket per dare nuova vita ad abiti e accessori. Previsto anche un assaggio di dolci",
+   "link": "https://www.studio93.it/aprilia-per-la-befana-torna-scambialo-in-piazza-roma",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/gFMRutpTNdGAiGGh15p3uAEKGappvWIkxajugn77.jpg",
+   "data": "2027-01-01T13:16:32.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "c294ea2664f6",
+   "titolo": "Un terreno privato trasformato in una discarica abusiva: scatta il sequestro",
+   "sottotitolo": "L'area, di circa 500 metri quadrati, è stata scoperta ad Aprilia, in località La Cogna, durante un controllo dei carabinieri forestali",
+   "link": "https://www.latinatoday.it/cronaca/discarica-abusiva-rifiuti-aprilia-31-dicembre-2026.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/69575395592770/discarica-abusiva-aprilia-la-cogna.jpg",
+   "data": "2027-01-01T12:21:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"sequestr\" nel titolo, \"carabinieri\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "733b708b89ff",
+   "titolo": "Auguri di buon anno e appuntamento in Piazza Roma il 6 gennaio per la festa della Befana",
+   "sottotitolo": "Aprilia – Tanti auguri per uno splendido anno nuovo dall’Associazione “Il Mercatino”. “Il primo appuntamento del...",
+   "link": "https://www.aprilianews.it/eventi/auguri-di-buon-anno-e-appuntamento-in-piazza-roma-il-6-gennaio-per-la-festa-della-befana/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2027/01/187047.jpg",
+   "data": "2027-01-01T11:12:24.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"festa\" nel titolo, \"appuntamento\" nel titolo, \"mercatino\" nel sottotitolo, \"appuntamento\" nel sottotitolo (20 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/187047.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "73eaac0f4461",
+   "titolo": "Ad Aprilia apre la Casa della Befana: un viaggio tra magia, tradizioni e saper fare",
+   "sottotitolo": "Aprilia – Il 5 e 6 gennaio 2027 l’Accademia del Fare – Radici e Ali apre...",
+   "link": "https://www.aprilianews.it/eventi/ad-aprilia-apre-la-casa-della-befana-un-viaggio-tra-magia-tradizioni-e-saper-fare/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2027/01/BF-750x1060.jpeg",
+   "data": "2027-01-01T11:09:05.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/BF-750x1060.jpeg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "478aae212e57",
+   "titolo": "Aprilia, cambiamenti per il trasporto disabili: più finanziamenti e il sistema a voucher per le famiglie",
+   "sottotitolo": "Ad Aprilia, per una visita specialistica o una terapia, chi non può spostarsi autonomamente deve affrontare viaggi anche superiori a 100 chilometri. E per molte famiglie…",
+   "link": "https://ilcaffe.tv/articolo/269926/aprilia-cambiamenti-per-il-trasporto-disabili-piu-finanziamenti-e-il-sistema-a-voucher-per-le-famiglie",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Disabile-trasporto-sedia-a-rotelle-1140x815.webp",
+   "data": "2027-01-01T09:57:46.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "politica",
+    "salute"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"voucher\" nel titolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Disabile-trasporto-sedia-a-rotelle-1140x815.webp",
+   "immagineVerificata": true
+  },
+  {
+   "id": "a9282acde00c",
+   "titolo": "L'anno inizia con un incidente sulla Pontina: chiuso un tratto di strada verso Latina",
+   "sottotitolo": "Il sinistro si è verificato questa mattina, 1° gennaio, all'altezza dell'uscita di via Apriliana. La strada riaperta dopo i rilievi e le operazioni di ripristino della viabilità",
+   "link": "https://www.latinatoday.it/cronaca/incidente-stradale/pontina-aprilia-1-gennaio-2027.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/59759876949182/incidente_polizia_stradale-3.jpg",
+   "data": "2027-01-01T09:40:00.000Z",
+   "sezioniSito": [
+    "incidenti stradali"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione nell'indirizzo), \"incidente\" nel titolo (5 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "00e207409376",
+   "titolo": "Incidente sulla Pontina, deviazione su via Apriliana",
+   "sottotitolo": "Strada chiusa al km 40+000 altezza all'altezza di via Apriliana, direzione Latina. Uscita obbligatoria su Via Apriliana",
+   "link": "https://www.studio93.it/incidente-sulla-pontina-deviazione-su-via-apriliana",
+   "immagine": "https://cdn12.webmaster360.it/2027/01/covers/01KJFC5NABM7Y5H73YGXBSJD13.jpg",
+   "data": "2027-01-01T09:17:58.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "viabilita",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"deviazione\" nel titolo, \"pontina\" nel titolo, \"strada chiusa\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "47a38e45e494",
+   "titolo": "Aprilia, milioni per le opere: «I finanziamenti non sono casuali»",
+   "sottotitolo": "Il Coordinamento dei Consorzi sul lavoro svolto con Regione, Ato 4 e Acqualatina. Gabriele: «Il Comune incapace di programmare interventi». L'articolo Aprilia, milioni per le…",
+   "link": "https://www.latinanews.eu/aprilia-milioni-per-le-opere-i-finanziamenti-non-sono-casuali/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/06/coordinamento-consorzio-borgate_aprilia.jpeg",
+   "data": "2027-01-01T09:02:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "acqualatina",
+    "aprilia",
+    "collettore",
+    "consorzi",
+    "finanziamento",
+    "gabriele",
+    "periferie",
+    "regione"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"finanziament\" nel titolo, \"il comune\" nel sottotitolo (3 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/06/coordinamento-consorzio-borgate_aprilia.jpeg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "2e2223919189",
+   "titolo": "Aprilia, discarica abusiva a La Cogna: sequestrati 500 metri quadrati di terreno",
+   "sottotitolo": "I Forestali hanno scoperto un accumulo incontrollato di rifiuti pericolosi e non pericolosi su un lotto privato di circa mille metri quadrati L'articolo Aprilia, discarica abusiva…",
+   "link": "https://www.latinanews.eu/aprilia-discarica-abusiva-a-la-cogna-sequestrati-500-metri-quadrati-di-terreno/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/12/IMG_20261231_195737.jpg",
+   "data": "2027-01-01T07:01:00.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "abusiva",
+    "aprilia",
+    "discarica",
+    "topnews"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"discarica\" nel titolo, \"rifiuti\" nel sottotitolo, \"discarica\" nel sottotitolo, \"forestali\" nel sottotitolo (15 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/12/IMG_20261231_195737.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "70186d0d5ada",
+   "titolo": "Il 5 e 6 gennaio ad Aprilia apre la Casa della Befana: un viaggio tra magia, tradizioni e saper fare",
+   "sottotitolo": "Ad Aprilia apre la Casa della Befana: un viaggio tra magia, tradizioni e saper fare Il 5 e 6 gennaio 2027 l’Accademia del Fare – Radici e Ali apre gratuitamente le sue porte a…",
+   "link": "https://inliberauscita.it/attualita/210671/il-5-e-6-gennaio-ad-aprilia-apre-la-casa-della-befana-un-viaggio-tra-magia-tradizioni-e-saper-fare/",
+   "immagine": null,
+   "data": "2026-12-31T17:07:28.000Z",
+   "sezioniSito": [
+    "attualità",
+    "eventi"
+   ],
+   "fonte": "In Libera Uscita",
+   "fonteId": "inliberauscita",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito (6 punti)",
+   "immagineProvata": true
+  },
+  {
+   "id": "e360556d3abb",
+   "titolo": "Aprilia: Discarica abusiva a La Gogna, scatta il sequestro e la denuncia",
+   "sottotitolo": "APRILIA – Nei giorni scorsi, i militari del Nucleo Carabinieri Forestale di Cisterna di Latina a...",
+   "link": "https://www.aprilianews.it/cronaca/aprilia-discarica-abusiva-a-la-gogna-scatta-il-sequestro-e-la-denuncia/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261231_173917.jpg",
+   "data": "2026-12-31T16:44:51.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"denunc\" nel titolo, \"sequestr\" nel titolo, \"carabinieri\" nel sottotitolo (13 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2026/12/IMG_20261231_173917.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "4134ff4c26c9",
+   "titolo": "Aprilia, discarica abusiva in località La Cogna: sequestrata un’area di 500 metri quadrati",
+   "sottotitolo": "Mobili dismessi, materiali plastici, residui di demolizione e rifiuti speciali pericolosi accatastati senza rispettare le normative ambientali. È quanto scoperto nei giorni scorsi…",
+   "link": "https://www.radioluna.it/news/2026/12/aprilia-discarica-abusiva-in-localita-la-cogna-sequestrata-unarea-di-500-metri-quadrati/",
+   "immagine": "https://www.radioluna.it/news/wp-content/uploads/2026/12/aprilia-discarica.jpg",
+   "data": "2026-12-31T16:42:20.000Z",
+   "sezioniSito": [
+    "in evidenza",
+    "oggi in prima pagina",
+    "primo piano",
+    "in primo piano"
+   ],
+   "fonte": "Luna Notizie",
+   "fonteId": "lunanotizie",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"discarica\" nel titolo, \"rifiuti\" nel sottotitolo, \"ambiental\" nel sottotitolo (10 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.radioluna.it/news/wp-content/uploads/2026/12/aprilia-discarica.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "c00e47c6c121",
+   "titolo": "Aprilia, scoperta una discarica abusiva con rifiuti pericolosi: sequestrata l’area e denunciato il responsabile",
+   "sottotitolo": "Nel corso di una serie di controlli finalizzati alla tutela ambientale, i Carabinieri Forestali di Cisterna di Latina hanno individuato, in un terreno privato situato in località…",
+   "link": "https://ilcaffe.tv/articolo/269942/aprilia-scoperta-una-discarica-abusiva-con-rifiuti-pericolosi-sequestrata-larea-e-denunciato-il-responsabile",
+   "immagine": "https://ilcaffe.tv/wp-content/uploads/2026/12/Sigilli-discarica-Aprilia-Cogna-Via-Mavignano-1140x815.webp",
+   "data": "2026-12-31T16:18:07.000Z",
+   "sezioniSito": [
+    "home",
+    "aprilia",
+    "cronaca"
+   ],
+   "fonte": "Il Caffè",
+   "fonteId": "ilcaffe",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"rifiuti\" nel titolo, \"discarica\" nel titolo, \"forestali\" nel sottotitolo, \"ambiental\" nel sottotitolo (16 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilcaffe.tv/wp-content/uploads/2026/12/Sigilli-discarica-Aprilia-Cogna-Via-Mavignano-1140x815.webp",
+   "immagineVerificata": true
+  },
+  {
+   "id": "f453fc42a503",
+   "titolo": "Aprilia, rifiuti a La Cogna: area sequestrata e una denuncia",
+   "sottotitolo": "Sequestrata a La Cogna, ad Aprilia, un’area di circa 500 metri quadrati con rifiuti speciali pericolosi e non. Denunciato il presunto responsabile. [Leggi Tutto] L'articolo…",
+   "link": "https://www.telegolfo.com/aprilia-la-cogna-rifiuti-sequestro-denuncia/",
+   "immagine": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-rifiuti-a-la-cogna-area-sequestrata-e-una-denuncia-001-1200x675.webp",
+   "data": "2026-12-31T15:57:49.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "carabinieri forestali",
+    "gestione illecita di rifiuti",
+    "la cogna",
+    "rifiuti speciali",
+    "sequestro"
+   ],
+   "fonte": "Telegolfo",
+   "fonteId": "telegolfo",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "parte della sezione \"carabinieri forestali\", \"denunc\" nel titolo, \"sequestr\" nel titolo, \"denunc\" nel sottotitolo, \"sequestr\" nel sottotitolo (10 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.telegolfo.com/wp-content/uploads/2026/12/aprilia-rifiuti-a-la-cogna-area-sequestrata-e-una-denuncia-001-1200x675.webp",
+   "immagineVerificata": true
+  },
+  {
+   "id": "793fc8fe00bc",
+   "titolo": "Aprilia, scoperta una discarica abusiva a La Cogna: sequestrata un’area di 500 metri quadrati",
+   "sottotitolo": "Una discarica abusiva realizzata su un terreno privato di circa mille metri quadrati. È quanto scoperto dai Carabinieri Forestali di Cisterna di Latina durante un controllo…",
+   "link": "https://ilclandestinogiornale.radioroma.it/primo-piano/252340/aprilia-discarica-abusiva-la-cogna-sequestro-rifiuti/",
+   "immagine": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/09/CASTEL-GANDOLFO-I-Carabinieri-della-Tenenza-di-Ciampino-2-scaled-e1795800884269-1024x579.jpg",
+   "data": "2026-12-31T15:24:29.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "primo piano",
+    "ultime notizie",
+    "carabinieri",
+    "discarica abusiva",
+    "la cogna",
+    "sequestro"
+   ],
+   "fonte": "Il Clandestino Giornale",
+   "fonteId": "ilclandestino",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"discarica\" nel titolo, \"discarica\" nel sottotitolo, \"forestali\" nel sottotitolo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://ilclandestinogiornale.radioroma.it/wp-content/uploads/2026/09/CASTEL-GANDOLFO-I-Carabinieri-della-Tenenza-di-Ciampino-2-scaled-e1795800884269-1024x579.jpg",
+   "immagineVerificata": true
+  },
+  {
+   "id": "ec2b3d1ec5c2",
+   "titolo": "Aprilia, discarica abusiva a La Cogna: scatta il sequestro",
+   "sottotitolo": "Carabinieri Forestali scoprono 500 mq di rifiuti speciali pericolosi su un terreno privato: denunciato il presunto responsabile",
+   "link": "https://www.studio93.it/aprilia-discarica-abusiva-a-la-cogna-scatta-il-sequestro",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/B0W8Lr6yoZWEE7fhjCLaEw00ha73jgiFsNYXnMjN.jpg",
+   "data": "2026-12-31T15:14:40.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "cronaca",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"discarica\" nel titolo, \"rifiuti\" nel sottotitolo, \"forestali\" nel sottotitolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "5d28c3a646b6",
+   "titolo": "UNA DISCARICA ABUSIVA DA 500 METRI QUADRATI NEL TERRENO PRIVATO A LA COGNA: DENUNCIATO PER GESTIONE ILLECITA DI RIFIUTI",
+   "sottotitolo": "Nei giorni scorsi, i militari del Nucleo Carabinieri Forestale di Cisterna di Latina, a seguito di controlli in materia ambientale, hanno svolto un accertamento ad Aprilia, in…",
+   "link": "https://latinatu.it/una-discarica-abusiva-da-500-metri-quadrati-nel-terreno-privato-a-la-cogna-denunciato-per-gestione-illecita-di-rifiuti/",
+   "immagine": "https://latinatu.it/wp-content/uploads/2026/12/cccccc-4-1024x727.jpg",
+   "data": "2026-12-31T15:08:17.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "#aprilia",
+    "#discaricaabusiva"
+   ],
+   "fonte": "LatinaTu",
+   "fonteId": "latinatu",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"rifiuti\" nel titolo, \"discarica\" nel titolo, \"ambiental\" nel sottotitolo (13 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://latinatu.it/wp-content/uploads/2026/12/cccccc-4-1024x727.jpg",
+   "immagineVerificata": true
+  },
+  {
    "id": "5f5a6076ffee",
    "titolo": "Meteo Aprilia, 1 gennaio 2027: Capodanno tra schiarite e possibili piogge serali",
    "sottotitolo": "Aprilia, 1 gennaio 2027: una giornata in gran parte serena, con un possibile cambiamento in serata. Ecco le previsioni ora per ora.",
@@ -414,7 +840,7 @@
    "fonteId": "sferamagazine",
    "categoria": "eventi",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"SCAMBIALO, l’evento dedicato al riciclo di vestiti il 6 genn\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Auguri di buon anno e appuntamento in Piazza Roma il 6 genna\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
    "immagineVerificata": true,
    "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-30-at-10.20.19-240x300.jpeg"
   },
@@ -436,7 +862,7 @@
    "fonteId": "sferamagazine",
    "categoria": "eventi",
    "categoriaCertezza": "contesto",
-   "categoriaMotivo": "contesto: titolo simile con \"SCAMBIALO, l’evento dedicato al riciclo di vestiti il 6 genn\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
+   "categoriaMotivo": "contesto: titolo simile con \"Aprilia, per la Befana torna \"Scambialo\" in Piazza Roma\"; indizi deboli: \"iniziativa\" nel sottotitolo (1 punti)",
    "immagineVerificata": true,
    "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-30-at-10.20.19-240x300.jpeg"
   },

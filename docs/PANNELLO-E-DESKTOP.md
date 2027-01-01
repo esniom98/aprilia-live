@@ -87,7 +87,7 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Pagine: O
   - La password resta: serve la prima volta su ogni dispositivo e se l'impronta non va.
   - Dentro l'app Android serve la 1.2.0. Il legame è in `pubblico/.well-known/assetlinks.json` (stessa chiave di firma dell'app): se cambia la chiave, va cambiato lì, in `app/.well-known/` e in `ORIGINE_APP`; una prova lo controlla.
 - **Salvataggi** (`server/modifiche.mjs`, `archivio.mjs`): il pannello manda un'operazione ("nascondi questa notizia"), il server la controlla e la scrive su GitHub. Ogni modifica resta nella storia, firmata "Pannello Aprilia Live", senza l'email di Simone.
-- **Notizie**: categoria, in evidenza, nascosta con tutte le fonti (anche quelle che arrivano dopo), separa, unisci, annulla. Le regole sono in `gruppiCorretti` (`raccoglitore/src/classifica.mjs`). Le correzioni si cancellano dopo 60 giorni.
+- **Notizie**: categoria, in evidenza, nascosta con tutte le fonti (anche quelle che arrivano dopo), separa, unisci, annulla (rinnovate, 3.5). Le regole sono in `gruppiCorretti` (`raccoglitore/src/classifica.mjs`). Le correzioni si cancellano dopo 60 giorni.
 - **Modifiche rapide**: `raccogli.yml`, mentre aspetta il giro successivo, guarda ogni 20 secondi se `dati/config` è cambiato.
 - **Fonti**: un sito nuovo entra solo se il server trova davvero le sue notizie automatiche (RSS).
 - **Google**: titoli e descrizioni in `dati/config/pagine-google.json`, usati da `sito/genera.mjs`. Lo stato delle pagine su Google si guarda in Search Console, non nel pannello.
@@ -113,7 +113,45 @@ Richiesta di Simone: più professionale, raggiungibile anche dall'app, installaz
 - **Cosa non si può sapere**: la disinstallazione nel momento in cui avviene, chi scarica il file e non apre mai l'app, chi ha spento le statistiche.
 - **Riga "Pannello" nelle Impostazioni dell'app**: si mette e si toglie dal pannello, in Altro (`?pannello=si` o `no`), e vale solo su quel telefono (`al_pannello`). Il codice è pubblico su GitHub: la riga è una scorciatoia, a proteggere è l'accesso controllato dal server.
 
-**Prossima parte, in ordine:** storico con "annulla", avvisi all'admin quando qualcosa si rompe o scade, avvisi ai cittadini.
+**Prossima parte, in ordine:** storico con "annulla" (fatto, 3.5), avvisi all'admin quando qualcosa si rompe o scade, avvisi ai cittadini.
+
+### 3.4 Messaggi all'apertura dell'app (0.42.0, approvati da Simone l'1/1, PR 185)
+Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app", scritto nel pannello. Ha scelto la finestra con titolo, testo e "Ho capito", sobria, con il tasto **blu tenue**. Proposte in `app-prove/messaggi/`, schermate vere in `app-prove/messaggi/versione-0.42.0/` (i testi sono di esempio).
+
+- **Pannello** (`admin/pubblico/js/messaggi.js`, pagina "Messaggi"): si scrive, si guarda l'anteprima, si pubblica; poi "Modifica" (chi l'ha già letto non lo rivede, salvo la scelta della 0.47.0 qui sotto) o "Togli subito". Uno alla volta: uno nuovo prende il posto di quello di adesso. Gli ultimi 20 restano in "Passati" e si riusano.
+- **Contenuto:** titolo (60 caratteri), testo (300), link facoltativo solo `https` con la sua scritta, immagine facoltativa. L'immagine si rimpicciolisce nel browser, così perde anche posizione e dati del telefono.
+- **Quante volte:** una volta sola (di norma), una volta al giorno, a ogni apertura (tornando all'app rimasta aperta, dopo un'ora). Scadenza obbligatoria, al massimo un anno. **"Non mostrare più"** c'è solo nei messaggi che si ripetono e vale per quel messaggio.
+- **Dati:** `dati/messaggi.json` e le immagini in `dati/messaggi/`, scritti dal pannello (operazioni `messaggio` e `messaggioTogli`). L'app li legge solo da GitHub, senza copia di riserva che farebbe tornare un messaggio tolto: un cambio arriva entro qualche minuto.
+- **App e sito per computer:** regole in `app/js/messaggi.js` (le usa anche il pannello), finestra in `viste-messaggi.js`. Si chiude con "Ho capito", Indietro o Esc. Il telefono ricorda da solo l'ultimo letto (`al_messaggio`), niente parte verso di noi: l'informativa privacy lo dice.
+- **Con la finestra di aggiornamento:** stesso spazio, mai due insieme. Prima l'aggiornamento, poi il messaggio.
+- **Scritta sul tasto per chiudere (0.44.0, 1/1, richiesta di Simone: "voglio personalizzare il tasto di chiusura", approvata l'1/1, PR 188):** facoltativa, 24 caratteri. Vuota resta "Ho capito", o "Chiudi" nei sondaggi (`scrittaChiudi` in `app/js/messaggi.js`).
+- **Mostra di nuovo a chi l'ha già letto (0.47.0, 1/1, Simone: "chi lo ha letto in precedenza non gli comparirà nuovamente con la modifica effettuata", approvata l'1/1, PR 195):** levetta in "Modifica", spenta ogni volta, così correggere un refuso non disturba nessuno. Accesa, il messaggio torna una volta a chi l'aveva letto (poi vale di nuovo "Quante volte"). Non torna a chi ha scelto "Non mostrare più" né a chi ha votato. I voti restano e le letture contano sempre i dispositivi: chi lo rilegge non si conta due volte. Nei dati è il numero `edizione`, che cresce di uno ogni volta.
+- **Raccolta di immagini pronte (1/1, richiesta di Simone: "Implementa questa cosa nei messaggi"):** "Scegli dalla raccolta" mostra 14 immagini, con un tocco sono scelte. Generiche: Novità, Avviso, Evento, Sondaggio, Auguri, Lavori in corso. Sezioni: le otto dell'app, con gli oggetti realistici. Resta "Carica una foto", dal telefono o dal computer.
+  - Elenco in `admin/pubblico/js/raccolta.js`, file in `dati/messaggi/` (1000x563). L'app non cambia: le legge come le altre immagini. **Non si tolgono mai i file usati da un messaggio**, anche passato.
+  - Versioni grandi da scaricare e sorgenti in `app-prove/messaggi/immagini-sezioni/`.
+- **Cornice e quattro migliorie (0.46.0, 1/1, richiesta di Simone: "Falle tutte visto che ci sei e nel messaggio in app serve un sottile bordo in cornice", approvata l'1/1, PR 194):**
+  - **Filo azzurro** attorno alla finestra, scelto da Simone tra tre (`app-prove/messaggi/cornice/`).
+  - **Modelli:** sei, in `raccolta.js`. Le parti tra parentesi quadre vanno completate, altrimenti non si pubblica. Un modello non cancella mai quello che è già scritto.
+  - **Tasto che porta a una pagina:** si sceglie la sezione da un elenco; scritta, immagine e nome nel testo si riempiono da soli. Le nostre pagine si aprono dentro l'app (`paginaNostra` in `app/js/indirizzi.js`), gli altri indirizzi come gli articoli.
+  - **Quando esce:** subito o a una data. Al massimo 5 in attesa, nel campo `programma` di `messaggi.json`. Li fa uscire l'app stessa, guardando l'ora (`aggiorna` in `app/js/messaggi.js`): niente lavori automatici. Il file è pubblico: chi sa dove guardare può leggere un messaggio in programma prima che esca.
+  - **Letto su N dispositivi:** si conta la prima chiusura su ogni dispositivo, solo il totale (tabella `letture`). Non conta chi ha spento le statistiche; chi cancella i dati può contare due volte. Scritto nell'informativa privacy.
+- **Immagine dal telefono:** nel browser funziona; dentro l'app Android serve la 1.4.0 (APK 7), perché prima il pannello non poteva aprire la galleria ([APP-ANDROID.md](APP-ANDROID.md), sezione 3). Il resto arriva dal sito.
+- **Sondaggi (0.43.0, approvati da Simone l'1/1, PR 186):** il titolo è la domanda, da 2 a 5 risposte (40 caratteri). **I risultati li vede solo l'admin** (Simone: "senza fare sapere i risultati di voto agli altri"): dopo "Vota" compare solo un grazie, e il server non manda i totali. Quel messaggio non torna più su quel dispositivo. Nel pannello si leggono i voti, anche dei messaggi passati; correggendo un messaggio le risposte non cambiano, per non mescolare i voti.
+  - Il voto va a `conta.aprilialive.it` (`admin/server/voti.mjs`), che controlla in `messaggi.json` che il sondaggio sia aperto e salva solo il totale di ogni risposta (tabella `voti`). Parte anche se le statistiche sono spente, perché è una scelta di chi vota: l'informativa lo spiega.
+  - **Limite:** "uno per dispositivo" lo ricorda il telefono. Chi cancella i dati, o sa programmare, può votare più volte: il risultato è indicativo.
+  - **Niente domande sul voto:** nei 15 giorni prima delle elezioni è vietato diffonderne i risultati, anche se informali (legge 28/2000, art. 8). Il pannello lo ricorda.
+
+### 3.5 Unire le notizie, tasti rapidi, ultim'ora e storico (scelte di Simone dell'1/1/2027, approvate l'1/1, PR 190)
+Richiesta di Simone: accorpamento "un po' troppo macchinoso" e pannello "più intuitivo e funzionale". Tra tre proposte ha scelto la **scheda "Da unire"** (scartate: avviso dentro l'elenco, una domanda alla volta). Proposte e schermate vere in `app-prove/desktop-e-admin/pannello/proposte-2027-01-01/` e `versione-2027-01-01/`. Cambiano pannello e raccoglitore, non l'app.
+
+- **Da unire** (`admin/pubblico/js/unire.js`): il raccoglitore scrive in `stato.json` → `daUnire` le coppie di storie simili rimaste divise (`coppieDaUnire` in `raggruppa.mjs`, somiglianza almeno 0,25, mai quelle con date, età o nomi in contrasto). Il pannello ne fa gruppi: spunte, titolo che resta, "Unisci" o "Sono diverse". Sotto 0,3 la spunta è spenta. **Non unisce mai da solo.** Prova sulle notizie dell'1/1: 4 gruppi, 3 utili e uno sbagliato.
+- **Scegli da unire**: si spuntano le notizie dall'elenco, anche cercando, poi si scelgono titolo e categoria.
+- **Dati** (`correzioni.json`): `unitaA` è un codice o un elenco, così una seconda unione non cancella la prima (errore corretto l'1/1); `principale` è il titolo scelto a mano; `diverse` i gruppi da non proporre più (60 giorni); `storico` le ultime 60 modifiche (30 giorni).
+- **Tasti rapidi nell'elenco**: categoria, evidenza, nascondi, senza aprire la notizia. Dopo ogni modifica compare "Annulla".
+- **Storico** (`storico.js`): le modifiche alle notizie si annullano una per una; si rimette solo quello che non è stato cambiato di nuovo. Messaggi, fonti, carburanti e Google si leggono dalla storia su GitHub (`/api/storico`) e si riaprono nella loro pagina.
+- **Ultim'ora** (`ultimora.js`): una notizia davanti alle altre per 3, 6, 12 o 24 ore, poi torna quella automatica. Le altre recenti restano nella striscia.
+- **Oggi**: prima "Da fare" e "Fai subito", poi i numeri e le più lette.
+- **Per dopo**: correggere numeri utili e farmacie dal pannello.
 
 ## 4. La versione desktop
 

@@ -2,7 +2,7 @@
   "ultimora": {
     "manuale": null
   },
-  "_aiuto": "Il pannello admin scrive qui. Per ogni notizia (id): categoria, evidenza, nascondi (solo quell'articolo), nascondiStoria (la storia con tutte le fonti), separata (l'articolo sta da solo), unitaA (id: le due storie diventano una), quando.",
+  "_aiuto": "Il pannello admin scrive qui. Per ogni notizia (id): categoria, evidenza, nascondi (solo quell'articolo), nascondiStoria (la storia con tutte le fonti), separata (l'articolo sta da solo), unitaA (un id o un elenco: le storie diventano una), principale (il titolo che resta), quando. Poi: diverse (gruppi da non proporre più in \"Da unire\"), storico (le ultime modifiche, per annullarle).",
   "notizie": {
     "37e0e9e4a989": {
       "categoria": "cronaca",
@@ -22,7 +22,7 @@
     },
     "9c34ecb44d38": {
       "unitaA": "0555105f07fd",
-      "quando": "2026-12-29T09:46:07.217Z"
+      "quando": "2027-01-01T13:57:03.253Z"
     },
     "8297d7ffe229": {
       "unitaA": "0e4ed52d7f8e",
@@ -31,6 +31,131 @@
     "4d6230156273": {
       "unitaA": "d9a927d8c831",
       "quando": "2026-12-29T18:19:47.531Z"
+    },
+    "a9282acde00c": {
+      "principale": true,
+      "quando": "2027-01-01T13:56:46.037Z"
+    },
+    "00e207409376": {
+      "unitaA": "a9282acde00c",
+      "quando": "2027-01-01T13:56:46.037Z"
+    },
+    "0555105f07fd": {
+      "principale": true,
+      "quando": "2027-01-01T13:57:03.253Z"
+    },
+    "86c4490932d2": {
+      "unitaA": "0555105f07fd",
+      "quando": "2027-01-01T13:57:03.253Z"
+    },
+    "14bf69554d06": {
+      "unitaA": "0555105f07fd",
+      "quando": "2027-01-01T13:57:03.253Z"
+    },
+    "91b3ec2fbdfc": {
+      "unitaA": "0555105f07fd",
+      "quando": "2027-01-01T13:57:03.253Z"
+    },
+    "8c63a39a738d": {
+      "unitaA": "0555105f07fd",
+      "quando": "2027-01-01T13:57:03.253Z"
     }
-  }
+  },
+  "diverse": [
+    {
+      "codice": "myd23l16-0",
+      "ids": [
+        "899129e5fd00",
+        "5d28c3a646b6"
+      ],
+      "quando": "2027-01-01T13:56:36.282Z"
+    },
+    {
+      "codice": "myd24dtj-1",
+      "ids": [
+        "cbc8c7ebcb5a",
+        "51ccbb3f40a6",
+        "d610faa3634a"
+      ],
+      "quando": "2027-01-01T13:57:13.591Z"
+    }
+  ],
+  "storico": [
+    {
+      "codice": "myd24dtj",
+      "quando": "2027-01-01T13:57:13.591Z",
+      "cosa": "diverse",
+      "titolo": "Fratelli d’Italia Aprilia: “Perdere sì, rottamare no: la strana gestione dei tributi delle commissarie”",
+      "diverse": [
+        "myd24dtj-1"
+      ]
+    },
+    {
+      "codice": "myd245ud",
+      "quando": "2027-01-01T13:57:03.253Z",
+      "cosa": "unite 5",
+      "titolo": "Aprilia, incendio ai capannoni della ex Freddindustria",
+      "cambi": {
+        "0555105f07fd": {
+          "principale": [
+            null,
+            true
+          ]
+        },
+        "86c4490932d2": {
+          "unitaA": [
+            null,
+            "0555105f07fd"
+          ]
+        },
+        "14bf69554d06": {
+          "unitaA": [
+            null,
+            "0555105f07fd"
+          ]
+        },
+        "91b3ec2fbdfc": {
+          "unitaA": [
+            null,
+            "0555105f07fd"
+          ]
+        },
+        "8c63a39a738d": {
+          "unitaA": [
+            null,
+            "0555105f07fd"
+          ]
+        }
+      }
+    },
+    {
+      "codice": "myd23sk5",
+      "quando": "2027-01-01T13:56:46.037Z",
+      "cosa": "unite 2",
+      "titolo": "L'anno inizia con un incidente sulla Pontina: chiuso un tratto di strada verso Latina",
+      "cambi": {
+        "a9282acde00c": {
+          "principale": [
+            null,
+            true
+          ]
+        },
+        "00e207409376": {
+          "unitaA": [
+            null,
+            "a9282acde00c"
+          ]
+        }
+      }
+    },
+    {
+      "codice": "myd23l16",
+      "quando": "2027-01-01T13:56:36.282Z",
+      "cosa": "diverse",
+      "titolo": "Sequestrati ad Aprilia quattro quintali di fuochi d’artificio venduti abusivamente: denunciato il titolare",
+      "diverse": [
+        "myd23l16-0"
+      ]
+    }
+  ]
 }

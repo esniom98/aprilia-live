@@ -4,6 +4,7 @@ import { chiediImpronta, entraConImpronta, leggiImpronte, cambiaImpronte } from 
 import { archivio, FILE } from './archivio.mjs';
 import { OPERAZIONI, Errore } from './modifiche.mjs';
 import { leggiTotali, leggiAdesso } from './totali.mjs';
+import { leggiVoti, leggiLetture } from './voti.mjs';
 
 const SICUREZZA = {
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
@@ -16,6 +17,9 @@ const json = (dati, status = 200) => new Response(JSON.stringify(dati), { status
 const vaiA = (dove, altre = {}) => new Response(null, { status: 303, headers: { location: dove, ...altre } });
 // Quello che serve alla pagina per entrare: l'unica cosa visibile a tutti
 const PER_ENTRARE = ['/pannello.css', '/manrope.woff2', '/icona.png', '/js/entra.js', '/js/impronta.js', '/.well-known/assetlinks.json']; // l'ultimo lega il pannello all'app Android
+
+// I file con la storia su GitHub. Le notizie non ci sono: il loro storico sta in correzioni.json, e si può annullare
+const STORICO = ['messaggi', 'siti', 'siti-ignorati', 'distributori', 'pagine-google'];
 
 // Le pagine per entrare, aperte a tutti
 const PAGINE_ACCESSO = ['/entra', '/esci', '/dimenticata', '/nuova-password', '/impronta'];
@@ -63,7 +67,9 @@ export async function rispondi(richiesta, env, { fetchFn = fetch, adesso = Date.
   const [, , cosa, nome] = url.pathname.split('/');
   if (richiesta.method === 'GET') {
     if (cosa === 'file' && Object.hasOwn(FILE, nome ?? '')) return new Response(await archivio(env, fetchFn).leggi(nome), { headers: { 'content-type': 'application/json; charset=utf-8' } });
+    if (cosa === 'storico') return json((await Promise.all(STORICO.map(async (f) => (await archivio(env, fetchFn).storia(f)).map((v) => ({ ...v, file: f }))))).flat());
     if (cosa === 'conteggi') return json(await leggiTotali(env.CONTEGGI, adesso));
+    if (cosa === 'voti') return json({ voti: await leggiVoti(env.CONTEGGI), letture: await leggiLetture(env.CONTEGGI) });
     if (cosa === 'adesso') return json(await leggiAdesso(env.CONTEGGI, adesso));
     if (cosa === 'sicurezza') return json({ progetto: env.GITHUB_REPO, righe: (await env.CONTEGGI.prepare('SELECT cosa, esito, data, controllato FROM sicurezza').all()).results });
     if (cosa === 'impronte') return json(await leggiImpronte(env, adesso));
@@ -73,12 +79,14 @@ export async function rispondi(richiesta, env, { fetchFn = fetch, adesso = Date.
   // Una modifica parte solo dalla pagina del pannello, mai da un altro sito
   if (richiesta.headers.get('origin') !== url.origin || !richiesta.headers.get('content-type')?.startsWith('application/json')) return json({ errore: 'Non permesso' }, 403);
   const corpo = await richiesta.text();
-  if (corpo.length > 20000) return json({ errore: 'Testo troppo lungo' }, 413);
+  if (corpo.length > (cosa === 'salva' ? 700e3 : 20000)) return json({ errore: 'Testo troppo lungo' }, 413); // 700.000: un messaggio con la sua immagine
   try {
     let dati; try { dati = JSON.parse(corpo); } catch { throw new Errore('Richiesta non valida'); }
     if (cosa === 'impronte') { const { stato = 200, ...esito } = await cambiaImpronte(richiesta, env, url, dati, adesso); return json(esito, stato); }
     if (!Object.hasOwn(OPERAZIONI, dati?.operazione ?? '')) throw new Errore('Operazione sconosciuta');
-    const { file, frase, modifica } = await OPERAZIONI[dati.operazione](dati, { fetchFn, adesso });
+    if (corpo.length > 20000 && dati.operazione !== 'messaggio') return json({ errore: 'Testo troppo lungo' }, 413);
+    const { file, frase, modifica, immagine } = await OPERAZIONI[dati.operazione](dati, { fetchFn, adesso });
+    if (immagine) await archivio(env, fetchFn).immagine(immagine); // prima l'immagine: se non si salva, il messaggio non esce
     return json({ file, dati: await archivio(env, fetchFn).cambia(file, modifica, frase) });
   } catch (e) {
     if (e instanceof Errore) return json({ errore: e.message }, 400);

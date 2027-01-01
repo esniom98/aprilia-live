@@ -539,8 +539,7 @@ export async function decidiDubbi(articoli, cfg, { testi = new Map(), impronte =
  * (titoli o contenuto almeno 'soglia'), usciti a meno di 'finestraOre' ore, con il blocco che le tiene separate (se c'è).
  * Non cambia niente: serve a vedere se il raggruppamento ha perso un doppione (strumenti/controlla-categorie.mjs).
  */
-export function possibiliDoppioni(articoli, cfg, { soglia = 0.25, massimo = 20 } = {}) {
-  const storie = raggruppa(articoli, cfg);
+export function possibiliDoppioni(articoli, cfg, { soglia = 0.25, massimo = 20, storie = raggruppa(articoli, cfg) } = {}) {
   const lavoro = conAlias(articoli, regole(cfg).alias);
   const { prepara, blocco, somiglianzaContenuto, R } = confrontatore(lavoro, cfg);
   const storiaDi = new Map();
@@ -559,4 +558,21 @@ export function possibiliDoppioni(articoli, cfg, { soglia = 0.25, massimo = 20 }
     out.push({ a: a._originale, b: b._originale, titoli: +titoli.toFixed(2), contenuto: +testo.toFixed(2), bloccata: Boolean(motivo), motivo });
   }
   return out.sort((x, y) => Math.max(y.titoli, y.contenuto) - Math.max(x.titoli, x.contenuto)).slice(0, massimo);
+}
+
+/**
+ * Le storie pubblicate che forse raccontano lo stesso fatto: [[id, id, quanto si somigliano], ...], dalla coppia più simile.
+ * Il pannello le propone nella scheda "Da unire" e decide l'admin: qui non si unisce niente. Restano fuori le coppie con un
+ * blocco (date, età o nomi diversi), come il meteo di due giorni.
+ */
+export function coppieDaUnire(storie, articoli, cfg) {
+  const perLink = new Map(articoli.map((a) => [a.link, a]));
+  const gruppi = storie.map((s) => ({ id: s.id, articoli: [s, ...(s.altreFonti ?? [])].map((x) => perLink.get(x.link)).filter(Boolean) })).filter((g) => g.articoli.length);
+  const storiaDi = new Map(gruppi.flatMap((g) => g.articoli.map((a) => [a.link, g.id])));
+  const coppie = new Map();
+  for (const d of possibiliDoppioni(gruppi.flatMap((g) => g.articoli), cfg, { storie: gruppi, massimo: Infinity })) {
+    const ids = [storiaDi.get(d.a.link), storiaDi.get(d.b.link)].sort(), chiave = ids.join('|');
+    if (!d.bloccata && !coppie.has(chiave)) coppie.set(chiave, [...ids, Math.max(d.titoli, d.contenuto)]);
+  }
+  return [...coppie.values()].slice(0, 60);
 }

@@ -1,4 +1,4 @@
-// Barra in basso, foglio "Altro" e tasti in alto (Cerca e Salvate nelle Notizie, Condividi l'app nel menù). La logica è in barra.js.
+// Barra in basso, pannello "Sezioni" (nel codice "altro") e tasti in alto (Cerca e Salvate nelle Notizie, Condividi l'app nel menù). La logica è in barra.js.
 import { h, icona, ICONE } from './dom.js';
 import { SEZIONI_BARRA, tastiBarra, scelteValide } from './barra.js';
 import { BIDONE } from './viste-rifiuti.js';
@@ -24,15 +24,18 @@ export const PERCORSI = {
   altro: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
   cerca: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
   salvate: 'M6 3h12v18l-6-4-6 4z',
-  impostazioni: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6'
+  impostazioni: 'M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-2.8 1.2v.1a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.9l.1-.1a1.7 1.7 0 0 0-1.2-2.8H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 7 4.2l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.9 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z' // ingranaggio
 };
+
+// le sezioni con l'oggetto realistico in icone/sezioni (le altre mostrano il simbolo)
+const OGGETTI = ['notizie', 'meteo', 'farmacie', 'rifiuti', 'bus', 'necrologi', 'numeri', 'carburanti'];
 
 let foglio = null; // il foglio "Altro" quando è aperto
 let ultimoCtx = null;
 
 export const altroAperto = () => foglio?.dataset.tipo === 'altro'; // il foglio "Sezioni/Altro" (non quello delle categorie)
 
-/** Chiude il foglio "Altro"; dice se c'era qualcosa da chiudere (serve al tasto Indietro). */
+/** Chiude il pannello "Sezioni"; dice se c'era qualcosa da chiudere (serve al tasto Indietro). */
 export function chiudiAltro() {
   if (!foglio) return false;
   foglio.remove(); foglio = null;
@@ -65,17 +68,17 @@ function apriAltro(ctx) {
   app.style.setProperty('--hbarra', `${nav.offsetHeight}px`);
   const sezioneAttuale = SEZIONI_BARRA.find((s) => s.vista === ctx.vista)?.id;
   if (!['menu', 'cerca', 'salvate', 'impostazioni', 'privacy', 'contatti', 'fonti'].includes(ctx.vista)) app.dataset.scheda = ctx.vista;
-  const tessera = (s) => h('button', { type: 'button', class: `altro-tessera${s.id === sezioneAttuale ? ' attiva' : ''}`, style: `--col:var(--c-${s.id})`, onclick: () => { chiudiAltro(); ctx.vai(s.vista); } },
-    h('span', { class: 'simbolo' }, icona(PERCORSI[s.id])), s.nome);
-  const riga = (id, testo, vista, nota) => h('button', { type: 'button', class: 'altro-riga', onclick: () => { chiudiAltro(); ctx.vai(vista); } }, icona(PERCORSI[id]), testo, nota && h('small', {}, nota));
+  const qui = (id) => (id === sezioneAttuale ? 'page' : null);
+  const tessera = (s) => h('button', { type: 'button', class: 'sez-tessera', 'data-sezione': s.id, 'aria-current': qui(s.id), onclick: () => { chiudiAltro(); ctx.vai(s.vista); } },
+    OGGETTI.includes(s.id) ? h('img', { src: `icone/sezioni/${s.id}.webp`, alt: '', width: 340, height: 200, draggable: 'false' }) : icona(PERCORSI[s.id]), h('span', {}, s.nome));
   foglio = h('div', { class: 'altro-velo', 'data-tipo': 'altro', onclick: (e) => { if (e.target === e.currentTarget) chiudiAltro(); } },
-    h('div', { class: 'altro-foglio', role: 'dialog', 'aria-label': 'Tutte le sezioni' },
+    h('div', { class: 'altro-foglio', role: 'dialog', 'aria-label': 'Sezioni' },
       h('div', { class: 'altro-maniglia', 'aria-hidden': 'true' }),
-      h('a', { class: 'altro-112', href: 'tel:112' }, h('strong', {}, '112'), h('span', {}, 'Emergenza: apre il telefono, la chiamata parte solo se la fai tu')),
-      h('h3', {}, 'Tutte le sezioni'),
-      h('div', { class: 'altro-griglia' }, ...sezioniDi(ctx).map(tessera)),
-      h('div', { class: 'altro-righe' }, riga('cerca', 'Cerca nelle notizie', 'cerca'), riga('salvate', 'Notizie salvate', 'salvate'), riga('impostazioni', 'Impostazioni', 'impostazioni', 'testo, colori, barra'),
-        h('button', { type: 'button', class: 'altro-riga', onclick: () => { chiudiAltro(); apriCondividiApp(ctx); } }, icona(ICONE.condividi), 'Condividi l\'app'))));
+      h('div', { class: 'sez-testa' }, h('h2', {}, 'Sezioni'),
+        h('button', { type: 'button', class: 'sez-impostazioni', onclick: () => { chiudiAltro(); ctx.vai('impostazioni'); } }, icona(PERCORSI.impostazioni), 'Impostazioni')),
+      h('div', { class: 'sez-griglia' }, ...sezioniDi(ctx).map(tessera)),
+      h('button', { type: 'button', class: 'sez-condividi', onclick: () => { chiudiAltro(); apriCondividiApp(ctx); } },
+        h('span', { class: 'sez-segno' }, icona(ICONE.condividi)), h('span', {}, h('strong', {}, 'Condividi l\'app'), h('small', {}, 'È gratis: mandala ad amici e parenti')))));
   app.append(foglio);
   disegnaBarra(ctx);
 }

@@ -259,5 +259,23 @@
     "escludiDomini": [
       "comune.aprilia.lt.it"
     ]
+  },
+  {
+    "id": "lacronaca",
+    "nome": "La Cronaca Quotidiano",
+    "sito": "https://www.lacronaca.it",
+    "feed": "https://www.lacronaca.it/feed",
+    "soloAprilia": "nazionale",
+    "attivo": true,
+    "ambito": "provincia"
+  },
+  {
+    "id": "grnet",
+    "nome": "GrNet.it",
+    "sito": "https://www.grnet.it",
+    "feed": "https://www.grnet.it/feed/",
+    "soloAprilia": "nazionale",
+    "attivo": true,
+    "ambito": "provincia"
   }
 ]

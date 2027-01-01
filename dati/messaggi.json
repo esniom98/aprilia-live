@@ -1,0 +1,49 @@
+{
+  "_aiuto": "Il messaggio che si vede aprendo l'app. Lo scrive il pannello, pagina Messaggi. 'attivo': quello di adesso, o null. 'passati': gli ultimi venti, da riusare. Le immagini stanno in dati/messaggi/.",
+  "attivo": {
+    "id": "myd93yz2",
+    "titolo": "Aggiornamenti nella sezione Trasporti!",
+    "testo": "Nei prossimi giorni verrà ottimizzata graficamente la sezione relativa al trasporto (linee Cotral e treni della linea Roma-Nettuno) in ingresso e uscita per Aprilia.\n\nRestate sintonizzati!",
+    "link": null,
+    "immagine": "trasporti.jpg",
+    "sondaggio": null,
+    "chiudi": null,
+    "volte": "una",
+    "dal": "2027-01-01T17:12:51.662Z",
+    "fino": "2027-01-01T22:59:00.000Z",
+    "edizione": 1
+  },
+  "passati": [
+    {
+      "id": "myd05wm4",
+      "titolo": "Buon anno nuovo! 🥳🎆",
+      "testo": "Auguri di buon 2027 a tutti!\n \nPresto verranno rilasciate nuove funzionalità nell'app! 🎉",
+      "link": null,
+      "immagine": "myd05wm4.jpg",
+      "sondaggio": null,
+      "chiudi": "Grazie!",
+      "volte": "una",
+      "dal": "2027-01-01T13:02:25.372Z",
+      "fino": "2027-01-01T22:59:00.000Z"
+    }
+  ],
+  "programma": [
+    {
+      "id": "myd70h79",
+      "titolo": "SONDAGGIO: Inserire sezione degli eventi?",
+      "testo": "Alcuni di voi hanno chiesto di implementare una sezione relativa agli eventi in programma ad Aprilia tipo concerti, feste, mostre...\nPotrebbe essere utile?\nBasta un tocco per scegliere, grazie!",
+      "link": null,
+      "immagine": "evento.jpg",
+      "sondaggio": {
+        "risposte": [
+          "SI, è utile",
+          "NO, non serve"
+        ]
+      },
+      "chiudi": "Chiudi senza votare",
+      "volte": "una",
+      "dal": "2027-01-02T08:00:00.000Z",
+      "fino": "2027-01-03T22:59:00.000Z"
+    }
+  ]
+}
