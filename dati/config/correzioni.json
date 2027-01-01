@@ -22,7 +22,7 @@
     },
     "9c34ecb44d38": {
       "unitaA": "0555105f07fd",
-      "quando": "2026-12-29T09:46:07.217Z"
+      "quando": "2027-01-01T13:57:03.253Z"
     },
     "8297d7ffe229": {
       "unitaA": "0e4ed52d7f8e",
@@ -39,6 +39,26 @@
     "00e207409376": {
       "unitaA": "a9282acde00c",
       "quando": "2027-01-01T13:56:46.037Z"
+    },
+    "0555105f07fd": {
+      "principale": true,
+      "quando": "2027-01-01T13:57:03.253Z"
+    },
+    "86c4490932d2": {
+      "unitaA": "0555105f07fd",
+      "quando": "2027-01-01T13:57:03.253Z"
+    },
+    "14bf69554d06": {
+      "unitaA": "0555105f07fd",
+      "quando": "2027-01-01T13:57:03.253Z"
+    },
+    "91b3ec2fbdfc": {
+      "unitaA": "0555105f07fd",
+      "quando": "2027-01-01T13:57:03.253Z"
+    },
+    "8c63a39a738d": {
+      "unitaA": "0555105f07fd",
+      "quando": "2027-01-01T13:57:03.253Z"
     }
   },
   "diverse": [
@@ -52,6 +72,44 @@
     }
   ],
   "storico": [
+    {
+      "codice": "myd245ud",
+      "quando": "2027-01-01T13:57:03.253Z",
+      "cosa": "unite 5",
+      "titolo": "Aprilia, incendio ai capannoni della ex Freddindustria",
+      "cambi": {
+        "0555105f07fd": {
+          "principale": [
+            null,
+            true
+          ]
+        },
+        "86c4490932d2": {
+          "unitaA": [
+            null,
+            "0555105f07fd"
+          ]
+        },
+        "14bf69554d06": {
+          "unitaA": [
+            null,
+            "0555105f07fd"
+          ]
+        },
+        "91b3ec2fbdfc": {
+          "unitaA": [
+            null,
+            "0555105f07fd"
+          ]
+        },
+        "8c63a39a738d": {
+          "unitaA": [
+            null,
+            "0555105f07fd"
+          ]
+        }
+      }
+    },
     {
       "codice": "myd23sk5",
       "quando": "2027-01-01T13:56:46.037Z",
