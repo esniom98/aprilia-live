@@ -1,18 +1,31 @@
 {
   "_aiuto": "Il messaggio che si vede aprendo l'app. Lo scrive il pannello, pagina Messaggi. 'attivo': quello di adesso, o null. 'passati': gli ultimi venti, da riusare. Le immagini stanno in dati/messaggi/.",
   "attivo": {
-    "id": "myd05wm4",
-    "titolo": "Buon anno nuovo! 🥳🎆",
-    "testo": "Auguri di buon 2027 a tutti!\n \nPresto verranno rilasciate nuove funzionalità nell'app! 🎉",
+    "id": "myd93yz2",
+    "titolo": "Aggiornamenti nella sezione Trasporti!",
+    "testo": "Nei prossimi giorni verrà ottimizzata graficamente la sezione relativa al trasporto (linee autobus, treni) in ingresso e uscita per Aprilia.\nNella speranza di rendere più fruibile il servizio.\nRestate sintonizzati!",
     "link": null,
-    "immagine": "myd05wm4.jpg",
+    "immagine": "trasporti.jpg",
     "sondaggio": null,
-    "chiudi": "Grazie!",
+    "chiudi": null,
     "volte": "una",
-    "dal": "2027-01-01T13:02:25.372Z",
+    "dal": "2027-01-01T17:12:51.662Z",
     "fino": "2027-01-01T22:59:00.000Z"
   },
-  "passati": [],
+  "passati": [
+    {
+      "id": "myd05wm4",
+      "titolo": "Buon anno nuovo! 🥳🎆",
+      "testo": "Auguri di buon 2027 a tutti!\n \nPresto verranno rilasciate nuove funzionalità nell'app! 🎉",
+      "link": null,
+      "immagine": "myd05wm4.jpg",
+      "sondaggio": null,
+      "chiudi": "Grazie!",
+      "volte": "una",
+      "dal": "2027-01-01T13:02:25.372Z",
+      "fino": "2027-01-01T22:59:00.000Z"
+    }
+  ],
   "programma": [
     {
       "id": "myd70h79",
