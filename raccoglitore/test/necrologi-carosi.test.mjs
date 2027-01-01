@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { leggiFeed, leggiFunerale, nomeLeggibile, stessaPersona, unisci, costruisciTutti } from '../src/necrologi-carosi.mjs';
+import { leggiFeed, leggiFunerale, nomeLeggibile } from '../src/necrologi-carosi.mjs';
+import { stessaPersona, unisci, costruisciTutti } from '../src/necrologi-unione.mjs';
 
 const leggi = (f) => readFileSync(new URL(`./fixture/${f}`, import.meta.url), 'utf8');
 const feed = leggi('necrologi-carosi.atom');
@@ -54,7 +55,7 @@ const base = { oggi: '2026-12-21', attesa: 0, avvisa: () => {} };
 test('unisce le due fonti; se una non risponde restano i suoi annunci già salvati', async () => {
   const r = await costruisciTutti({ ...base, fetchFn: rete() });
   assert.deepEqual(r.annunci.map((a) => a.id), ['carosi-d-esempio-lucia', 'mario-rossi-prova', 'anna-bianchi-prova'], 'Mario Rossi è su entrambe: resta quello di Aprilia News');
-  assert.deepEqual(r.fonti.map((f) => f.nome), ['Aprilia News', 'Carosi Funeral Service']);
+  assert.deepEqual(r.fonti.map((f) => f.nome), ['Aprilia News', 'Fantini Zanettini', 'Carosi Funeral Service']);
   const ids = r.annunci.map((a) => a.id);
   for (const rotto of ['carosifuneralservices', 'aprilianews']) {
     const dopo = await costruisciTutti({ ...base, attuale: r, fetchFn: rete([rotto]) });
