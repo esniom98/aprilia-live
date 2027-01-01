@@ -1,6 +1,42 @@
 {
  "articoli": [
   {
+   "id": "36018f1c4d8a",
+   "titolo": "Runforever Aprilia chiude il 2026 con la “We Run Rome”",
+   "sottotitolo": "Aprilia – Si chiude con la We Run Rome 2026 l’anno sportivo della Runforever Aprilia. Giovedì...",
+   "link": "https://www.aprilianews.it/sport/runforever-aprilia-chiude-il-2026-con-la-we-run-rome/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2027/01/WhatsApp-Image-2026-12-31-at-15.15.39-750x554.jpeg",
+   "data": "2027-01-01T16:01:07.000Z",
+   "sezioniSito": [
+    "sport"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "sport",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"sportiv\" nel sottotitolo (13 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/WhatsApp-Image-2026-12-31-at-15.15.39-750x554.jpeg"
+  },
+  {
+   "id": "ea99e24a5f13",
+   "titolo": "Bilancio di fine anno – Vincenzo Giovannini Italia Viva",
+   "sottotitolo": "Vincenzo Giovannini Presidente Provinciale di Italia Viva – Casa Riformista Si è concluso il 2026,...",
+   "link": "https://www.aprilianews.it/politica/bilancio-di-fine-anno-vincenzo-giovannini-italia-viva/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2018/07/vincenzo-giovannini_etjbu2.jpg",
+   "data": "2027-01-01T15:57:22.000Z",
+   "sezioniSito": [
+    "politica"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "politica",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"bilancio\" nel titolo (14 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2018/07/vincenzo-giovannini_etjbu2.jpg"
+  },
+  {
    "id": "c7d9076f3077",
    "titolo": "Meteo Aprilia, 2 gennaio 2027: piogge in aumento e cielo coperto",
    "sottotitolo": "Ad Aprilia il 2 gennaio 2027 si prospetta una giornata molto nuvolosa: scopri quando sono previste le piogge più intense.",
