@@ -148,7 +148,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .altro-maniglia { width: 40px; height: 5px; border-radius: 3px; background: var(--linea); margin: 2px auto 10px; }
 .sez-testa { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
 .sez-testa h2 { margin: 0; font-size: calc(19px * var(--scala-testo)); font-weight: 800; letter-spacing: -.3px; }
-.sez-impostazioni { display: flex; align-items: center; gap: 7px; min-height: var(--tocco); padding: 0 14px 0 11px; border: 0; border-radius: 28px; background: var(--scheda); color: var(--testo); font-size: calc(14px * min(var(--scala-testo), 1.2)); font-weight: 700; }
+.sez-impostazioni { display: flex; align-items: center; gap: 7px; min-height: var(--tocco); padding: 0 14px 0 11px; border: 0; border-radius: 28px; background: var(--accento); color: var(--su-accento); font-size: calc(15px * min(var(--scala-testo), 1.2)); font-weight: 800; }
 .sez-impostazioni svg, .sez-condividi svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* schede con l'oggetto a destra: lo sfondo è il colore del bordo sinistro dell'immagine, che ci sfuma dentro */
 .sez-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -172,12 +172,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 }
 :root[data-testo="molto-grande"] .sez-griglia { grid-template-columns: 1fr; gap: 6px; }
 :root[data-testo="molto-grande"] .sez-tessera { height: 52px; }
-.sez-condividi { width: 100%; margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 0; border-radius: 16px; background: linear-gradient(120deg, #FFB45E, #FF8A2B); color: #1E0F00; text-align: left; }
-.sez-condividi .sez-segno { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #1E0F00; color: #FFB45E; }
+.sez-condividi { width: 100%; margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 0; border-radius: 16px; background: linear-gradient(120deg, #FFFFFF, #DCEBFA); color: #0A1C2E; box-shadow: inset 0 0 0 1px rgba(10, 28, 46, .12); text-align: left; }
+.sez-condividi .sez-segno { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #0F72B5; color: #FFFFFF; }
 .sez-condividi strong, .sez-condividi small { display: block; line-height: 1.2; }
 .sez-condividi strong { font-size: calc(17px * var(--scala-testo)); font-weight: 800; letter-spacing: -.3px; }
 .sez-condividi small { font-size: calc(12.5px * var(--scala-testo)); font-weight: 600; }
-:root[data-contrasto-alto] :is(.sez-tessera, .sez-impostazioni):not([aria-current]) { box-shadow: inset 0 0 0 2px var(--linea); }
+:root[data-contrasto-alto] :is(.sez-tessera:not([aria-current]), .sez-condividi) { box-shadow: inset 0 0 0 2px var(--linea); }
 /* tasti in alto a destra (lente e segnalibro nelle Notizie, Condividi nel menù) */
 .testa-tasti { flex: none; display: flex; gap: 4px; margin-left: 6px; }
 .testa-tasti[hidden] { display: none; }
