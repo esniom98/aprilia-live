@@ -107,12 +107,12 @@ export function mostraFinestra(velo, info) {
 }
 
 // Icona e finestre dell'app Android stanno nel file APK e dal sito non si possono cambiare: chi ne ha uno vecchio scarica quello nuovo e lo installa sopra.
-function finestraApk(velo, novita) {
+function finestraApk(velo, novita, numero) {
   const chiudi = h('button', { type: 'button', class: 'pulsante secondario', onclick: () => { velo.hidden = true; } }, 'Più tardi');
   const passi = h('p', { class: 'nota' }, novita.nota);
   const scarica = h('a', { class: 'pulsante', href: APK_FILE, download: 'aprilia-live.apk', type: 'application/vnd.android.package-archive',
     onclick: () => { passi.textContent = 'Quando ha finito, tocca la notifica del file, poi "Aggiorna".'; chiudi.textContent = 'Chiudi'; } }, 'Scarica la nuova app');
-  try { localStorage.setItem('al_apk_invito', oggiIso()); } catch { /* al massimo l'invito torna prima */ }
+  try { localStorage.setItem('al_apk_invito', `${oggiIso()} ${numero}`); } catch { /* al massimo l'invito torna prima */ }
   velo.replaceChildren(h('div', { class: 'finestra', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'agg-titolo' },
     h('img', { src: 'icone/icona-192.png', alt: '', width: 88, height: 88 }),
     h('h2', { id: 'agg-titolo' }, novita.titolo),
@@ -122,16 +122,16 @@ function finestraApk(velo, novita) {
   scarica.focus();
 }
 
-/** L'APK in uso è vecchio? Lo si chiede al massimo una volta al giorno. */
+/** L'APK in uso è vecchio? Per ogni APK nuovo lo si chiede al massimo una volta al giorno: due nello stesso giorno sono due inviti. */
 export function serveApkNuovo(mio, attuale, ultimoInvito, oggi) {
-  return mio > 0 && mio < attuale && ultimoInvito !== oggi;
+  return mio > 0 && mio < attuale && ultimoInvito !== `${oggi} ${attuale}`;
 }
 
 export async function controllaAggiornamento(velo) {
   let invito = null;
   try { invito = localStorage.getItem('al_apk_invito'); } catch { /* niente */ }
-  if (serveApkNuovo(numeroApk(), APK_PER_TUTTI, invito, oggiIso())) { finestraApk(velo, APK_NOVITA); return; }
-  if (pannello.leggi() && serveApkNuovo(numeroApk(), APK_NUMERO, invito, oggiIso())) { finestraApk(velo, APK_NOVITA_PANNELLO); return; }
+  if (serveApkNuovo(numeroApk(), APK_PER_TUTTI, invito, oggiIso())) { finestraApk(velo, APK_NOVITA, APK_PER_TUTTI); return; }
+  if (pannello.leggi() && serveApkNuovo(numeroApk(), APK_NUMERO, invito, oggiIso())) { finestraApk(velo, APK_NOVITA_PANNELLO, APK_NUMERO); return; }
   try {
     const info = await scaricaJson(URL_VERSIONE, 6000);
     if (!serveAggiornamento(VERSIONE_APP, info)) return;

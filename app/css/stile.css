@@ -183,6 +183,10 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .testa-tasti[hidden] { display: none; }
 .testa-tasto { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--scheda); color: var(--testo); display: grid; place-items: center; padding: 0; }
 .testa-tasto svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Condividi l'app nel menù: simbolo e parola, con i colori del tasto di Sezioni. La scritta cresce poco: accanto ci sono nome e data */
+.testa-tasto.con-scritta { width: auto; height: auto; min-height: 46px; padding: 4px 9px 5px; align-content: center; gap: 2px; background: linear-gradient(120deg, #FFFFFF, #DCEBFA); color: #0A1C2E; font: inherit; font-size: min(calc(11.5px * var(--scala-testo)), 13px); font-weight: 800; line-height: 1.1; }
+.testa-tasto.con-scritta svg { color: #0F72B5; stroke-width: 2.3; }
+:root[data-contrasto-alto] .testa-tasto.con-scritta { box-shadow: inset 0 0 0 2px var(--linea); }
 
 .velo { position: fixed; inset: 0; background: rgba(4, 9, 20, .72); display: grid; place-items: center; padding: 22px; z-index: 10; }
 .velo[hidden] { display: none; }
@@ -307,6 +311,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-tasti-grandi] .stella svg, :root[data-tasti-grandi] .condividi svg { width: 27px; height: 27px; }
 :root[data-tasti-grandi] .barra button { min-height: 62px; }
 :root[data-tasti-grandi] .testa-tasto { width: 50px; height: 50px; }
+:root[data-tasti-grandi] .testa-tasto.con-scritta { width: auto; height: auto; min-height: 50px; }
 :root[data-tasti-grandi] .scheda-btn { min-height: 50px; padding: 0 18px; }
 :root[data-tasti-grandi] .segmenti button { min-height: 50px; }
 :root[data-tasti-grandi] .pillola { min-height: 50px; padding: 0 16px; }
@@ -490,7 +495,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* ===== Menù iniziale e Rifiuti (0.2.0) ===== */
 :root { --c-notizie: #6FA8FF; --c-meteo: #FFC93C; --c-farmacie: #2FD07A; --c-rifiuti: #B98CFF; --c-necrologi: #A9B4C8; --c-numeri: #FF7A66; --c-bus: #3FD0C9; --c-carburanti: #FF9F45; }
 :root[data-tema="chiaro"] { --c-notizie: #2F62C8; --c-meteo: #B87500; --c-farmacie: #12894A; --c-rifiuti: #7140C8; --c-necrologi: #55607A; --c-numeri: #C8432E; --c-bus: #0B7F78; --c-carburanti: #B5620C; }
-.menu-data { display: flex; flex-direction: column; font-size: min(calc(14.5px * var(--scala-testo)), 3.9vw); font-weight: 700; line-height: 1.25; text-align: right; color: var(--secondario); white-space: nowrap; } /* accanto al nome, su due righe: giorno e data */
+.menu-data { display: flex; flex-direction: column; font-size: min(calc(14.5px * var(--scala-testo)), 3.35vw); font-weight: 700; line-height: 1.25; text-align: right; color: var(--secondario); white-space: nowrap; } /* accanto al nome, su due righe: giorno e data */
 .rif-vai { flex: none; font-size: calc(26px * var(--scala-testo)); color: var(--secondario); line-height: 1; }
 .rif-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-rifiuti); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
 /* tessere dei rifiuti: colore pieno + simbolo, così si riconoscono anche senza leggere */
@@ -758,7 +763,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 #app[data-vista="menu"] .testata, #app[data-vista="menu"] .contenuto { position: relative; z-index: 1; }
 #app[data-vista="menu"] .contenuto { background: none; }
 #app[data-vista="menu"] .menu-data { color: var(--testo); }
-#app[data-vista="menu"] .testa-tasti { margin-left: 12px; }
+#app[data-vista="menu"] .testa-tasti { margin-left: 10px; }
 
 .menu-schede { flex: 1 0 auto; display: flex; flex-direction: column; gap: 9px; }
 .menu-schede > * { flex: none; }
