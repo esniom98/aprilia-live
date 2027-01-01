@@ -1,5 +1,5 @@
 // Messaggi: quello che si legge aprendo l'app. Tre passi: elenco, scrivi, anteprima (ctx.messaggio tiene quello che si sta scrivendo).
-import { h, testa, scheda, campo, menu, scelte, tasto, avviso, dataLunga, ora, cifre } from './pezzi.js';
+import { h, testa, scheda, campo, menu, scelte, levetta, tasto, avviso, dataLunga, ora, cifre } from './pezzi.js';
 import { salva } from './dati.js';
 import { RACCOLTA, PAGINE, MODELLI, daCompletare } from './raccolta.js';
 import { VOLTE, MASSIMI, messaggioValido, aggiorna, urlImmagine, risposteDi, scrittaChiudi, percentuali } from './app/messaggi.js';
@@ -90,6 +90,7 @@ function scrivi(ctx, v) {
     ctx.ridisegna();
   };
   const esce = (x) => { v.inizio = x === 'subito' ? null : perCampo(domattina()); if (v.inizio && v.fino <= v.inizio) v.fino = perCampo(fra(8)); ctx.ridisegna(); };
+  const eccezioni = [v.risposte && 'ha già votato', v.volte !== 'una' && 'ha scelto "Non mostrare più"'].filter(Boolean).join(' o ');
   const rifai = (r) => { v.risposte = r; ctx.ridisegna(); };
   const domanda = h('div', { class: 'campo' }, h('span', {}, 'Sondaggio, se serve'), v.id && !v.aspetta ? h('small', {}, v.risposte ? 'Le risposte non si cambiano, per non mescolare i voti. Per cambiarle pubblica un messaggio nuovo.' : 'Si aggiunge solo a un messaggio nuovo.')
     : !v.risposte ? tasto('Aggiungi un sondaggio', () => rifai(['', '']), { leggero: true })
@@ -98,7 +99,7 @@ function scrivi(ctx, v) {
           v.risposte.length > 2 && tasto('Togli', () => rifai(v.risposte.filter((_, k) => k !== i)), { leggero: true, 'aria-label': `Togli la risposta ${i + 1}` })))),
         h('div', { class: 'file' }, v.risposte.length < MASSIMI.risposte && tasto('Altra risposta', () => rifai([...v.risposte, '']), { leggero: true }), tasto('Togli il sondaggio', () => rifai(null), { leggero: true }))]);
   return [
-    testa(v.id ? 'Modifica il messaggio' : 'Nuovo messaggio', v.aspetta ? 'Non è ancora uscito: puoi cambiare tutto' : v.id ? 'Chi l\'ha già letto non lo rivede' : []),
+    testa(v.id ? 'Modifica il messaggio' : 'Nuovo messaggio', v.aspetta ? 'Non è ancora uscito: puoi cambiare tutto' : v.id ? 'È già nell\'app' : []),
     h('div', { class: 'scheda piena modulo mes-modulo' },
       !v.id && h('div', { class: 'campo' }, h('span', {}, 'Parti da un modello'), scelte(Object.entries(MODELLI).map(([k, m]) => [k, m.nome]), v.modello, usa, 'Modello'), v.modello && h('small', {}, 'Completa le parti tra parentesi quadre')),
       campo('Titolo', h('input', { value: v.titolo, maxlength: MASSIMI.titolo, oninput: scrive('titolo', quantiT, MASSIMI.titolo) }), quantiT),
@@ -117,6 +118,8 @@ function scrivi(ctx, v) {
       (!v.id || v.aspetta) && h('div', { class: 'campo' }, h('span', {}, 'Quando esce'), scelte([['subito', 'Subito'], ['dopo', 'Scegli quando']], v.inizio === null ? 'subito' : 'dopo', esce, 'Quando esce'),
         v.inizio !== null && h('input', { type: 'datetime-local', value: v.inizio, 'aria-label': 'Esce il', oninput: scrive('inizio') })),
       campo('Fino al', h('input', { type: 'datetime-local', value: v.fino, oninput: scrive('fino') })),
+      v.id && !v.aspetta && h('div', { class: 'campo' }, h('div', { class: 'con-levetta' }, h('span', {}, 'Mostra di nuovo a chi l\'ha già letto'), levetta('Mostra di nuovo a chi l\'ha già letto', !!v.rimostra, () => { v.rimostra = !v.rimostra; ctx.ridisegna(); })),
+        h('small', {}, !v.rimostra ? 'Spenta: la modifica la vede solo chi non l\'ha ancora letto' : `Accesa: lo rivedono tutti${eccezioni && `, tranne chi ${eccezioni}`}`)),
       h('div', { class: 'file' }, tasto('Guarda l\'anteprima', avanti), tasto('Annulla', () => { ctx.messaggio = null; ctx.ridisegna(); }, { leggero: true })))
   ];
 }
@@ -126,7 +129,7 @@ function anteprima(ctx, v) {
   const fino = new Date(v.fino).toISOString(), dal = v.inizio === null ? null : new Date(v.inizio).toISOString(), indietro = () => { v.passo = 'scrivi'; ctx.ridisegna(); };
   const pubblica = async (e) => {
     e.target.disabled = true;
-    const fatto = await salva('messaggio', { id: v.id, titolo: v.titolo, testo: v.testo, link: v.porta ? { url: v.url, nome: v.nome } : null, immagine: v.immagine, chiudi: v.chiudi.trim(), volte: v.volte, risposte: v.risposte, fino, dal }, dal ? `In programma: esce il ${quando(dal)}` : v.id && !v.aspetta ? 'Modificato. Nell\'app si vede entro qualche minuto' : 'Pubblicato. Nell\'app arriva entro qualche minuto');
+    const fatto = await salva('messaggio', { id: v.id, titolo: v.titolo, testo: v.testo, link: v.porta ? { url: v.url, nome: v.nome } : null, immagine: v.immagine, chiudi: v.chiudi.trim(), volte: v.volte, risposte: v.risposte, fino, dal, rimostra: !!v.rimostra }, dal ? `In programma: esce il ${quando(dal)}` : v.id && !v.aspetta ? (v.rimostra ? 'Modificato. Torna anche a chi l\'aveva letto, entro qualche minuto' : 'Modificato. Nell\'app si vede entro qualche minuto') : 'Pubblicato. Nell\'app arriva entro qualche minuto');
     if (fatto) ctx.messaggio = null;
     ctx.ridisegna();
   };
@@ -134,8 +137,8 @@ function anteprima(ctx, v) {
     testa('Anteprima', 'Così si vede nell\'app'),
     h('div', { class: 'mes-anteprima' }, foto(v.immagine) && h('img', { src: foto(v.immagine), alt: '' }), h('h2', {}, v.titolo), v.testo.trim() && h('p', {}, v.testo.trim()), v.risposte?.map((x) => h('div', { class: 'mes-finta-risposta' }, x)),
       v.volte !== 'una' && h('div', { class: 'mes-basta' }, 'Non mostrare più', h('i', {})), v.porta && h('div', { class: 'mes-finto leggero' }, v.nome || 'Leggi tutto'), v.risposte && h('div', { class: 'mes-finto' }, 'Vota'), h('div', { class: `mes-finto${v.risposte ? ' leggero' : ''}` }, chiusura(v))),
-    h('p', { class: 'mes-riassunto' }, `${VOLTE[v.volte]}, ${dal ? `dal ${quando(dal)} ` : ''}fino al ${quando(fino)}`, messaggioValido(attivo, Date.parse(dal ?? new Date())) && (!v.id || v.aspetta) && h('small', {}, `Prende il posto di "${attivo.titolo}"`)),
-    h('div', { class: 'file' }, tasto(dal ? 'Metti in programma' : v.id && !v.aspetta ? 'Salva' : 'Pubblica', pubblica), tasto('Torna a modificare', indietro, { leggero: true }))
+    h('p', { class: 'mes-riassunto' }, `${VOLTE[v.volte]}, ${dal ? `dal ${quando(dal)} ` : ''}fino al ${quando(fino)}`, messaggioValido(attivo, Date.parse(dal ?? new Date())) && (!v.id || v.aspetta) && h('small', {}, `Prende il posto di "${attivo.titolo}"`), v.id && !v.aspetta && h('small', {}, v.rimostra ? 'Lo rivede anche chi l\'ha già letto' : 'Chi l\'ha già letto non lo rivede')),
+    h('div', { class: 'file' }, tasto(dal ? 'Metti in programma' : v.id && !v.aspetta ? (v.rimostra ? 'Salva e mostra di nuovo' : 'Salva') : 'Pubblica', pubblica), tasto('Torna a modificare', indietro, { leggero: true }))
   ];
 }
 

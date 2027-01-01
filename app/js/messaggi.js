@@ -25,12 +25,17 @@ export const scrittaChiudi = (m) => (typeof m?.chiudi === 'string' && m.chiudi.t
 /** Voti in percentuale, arrotondati: [52, 31, 17]. */
 export const percentuali = (voti) => { const tutti = voti.reduce((a, b) => a + b, 0); return voti.map((n) => (tutti ? Math.round((n / tutti) * 100) : 0)); };
 
-/** Va mostrato adesso? letto: quello che ricorda il telefono ({ id, quando, basta }); avvio: l'app si è appena aperta.
+/** Quante volte l'admin ha chiesto di far rivedere un messaggio modificato: 0 se mai. */
+export const edizioneDi = (x) => (Number.isInteger(x?.edizione) && x.edizione > 0 ? x.edizione : 0);
+
+/** Va mostrato adesso? letto: quello che ricorda il telefono ({ id, quando, basta, edizione }); avvio: l'app si è appena aperta.
  *  Tornando all'app già aperta vale come una nuova apertura solo dopo un'ora: chi passa un attimo a un'altra app non lo rivede. */
 export function daMostrare(m, letto, adesso, avvio) {
   if (!messaggioValido(m, adesso)) return false;
   if (letto?.id !== m.id) return true;
-  if (letto.basta || m.volte === 'una') return false;
+  if (letto.basta) return false; // ha scelto "Non mostrare più", o ha già votato
+  if (edizioneDi(m) > edizioneDi(letto)) return true; // modificato, e l'admin vuole farlo rivedere
+  if (m.volte === 'una') return false;
   const giorno = (t) => new Date(t).toLocaleDateString('sv', { timeZone: 'Europe/Rome' });
   return m.volte === 'giorno' ? giorno(letto.quando) !== giorno(adesso) : avvio || adesso - letto.quando > ORA;
 }

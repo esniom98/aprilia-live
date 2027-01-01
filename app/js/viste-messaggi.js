@@ -3,7 +3,7 @@ import { h } from './dom.js';
 import { scaricaJson } from './dati.js';
 import { urlSicuro } from './logica.js';
 import { messaggioLetto } from './memoria.js';
-import { URL_MESSAGGI, aggiorna, daMostrare, urlImmagine, risposteDi, scrittaChiudi } from './messaggi.js';
+import { URL_MESSAGGI, aggiorna, daMostrare, urlImmagine, risposteDi, scrittaChiudi, edizioneDi } from './messaggi.js';
 import { contaLetto } from './conta.js';
 import { INDIRIZZO_CONTEGGIO } from './config.js';
 
@@ -39,7 +39,7 @@ function sondaggio(risposte, id, fatto) {
 function mostra(velo, m, apri) {
   const foto = urlImmagine(m.immagine), link = urlSicuro(m.link?.url), risposte = INDIRIZZO_CONTEGGIO ? risposteDi(m) : null, app = document.getElementById('app'), prima = document.activeElement;
   const basta = h('input', { type: 'checkbox', role: 'switch' }), interruttore = m.volte !== 'una' && h('label', { class: 'mes-basta' }, h('span', {}, 'Non mostrare più'), basta);
-  const segna = () => { const primo = messaggioLetto.leggi()?.id !== m.id; messaggioLetto.scrivi({ id: m.id, quando: Date.now(), basta: basta.checked }); if (primo) contaLetto(m.id); };
+  const segna = () => { const primo = messaggioLetto.leggi()?.id !== m.id; messaggioLetto.scrivi({ id: m.id, quando: Date.now(), basta: basta.checked, edizione: edizioneDi(m) }); if (primo) contaLetto(m.id); };
   const voto = risposte && sondaggio(risposte, m.id, () => { basta.checked = true; segna(); interruttore?.remove?.(); finestra.focus({ preventScroll: true }); }); // chi ha votato non lo rivede
   const finestra = h('div', { class: 'finestra mes', tabindex: '-1', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mes-titolo', 'aria-describedby': 'mes-testo' },
     h('div', { class: 'mes-corpo' }, foto && h('img', { src: foto, alt: '', onerror: (e) => e.target.remove() }),
