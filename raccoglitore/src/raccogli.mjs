@@ -19,7 +19,7 @@ import { trovaOriginaliGoogle } from './originali-google.mjs';
 import { pulisciPrefissoTitolo } from './testo.mjs';
 import { leggiTesti, potaTesti, pulisciTesto } from './lettura.mjs';
 import { creaGiudice } from './giudice.mjs';
-import { decidiDubbi } from './raggruppa.mjs';
+import { decidiDubbi, coppieDaUnire } from './raggruppa.mjs';
 
 const GIORNO = 24 * 3600e3;
 const MASSIMO_ESTRATTO = 140; // quante lettere dell'articolo si mostrano: un estratto molto breve (art. 43-bis legge 633/1941). Lo dice anche la pagina Fonti.
@@ -257,6 +257,8 @@ export async function esegui({ radice, fetchFn = fetch, adesso = Date.now(), giu
   // quelle con indizi troppo deboli vanno in Info utili e finiscono in stato.json → categorieDubbie
   const tutteLeStorie = costruisciStorie(recenti, correzioni, ranking, adesso, rilevanzaCfg, categorie, { testi: testoDi, giudizi, contesto: articoli });
   stato.categorieDubbie = elencoDubbie(tutteLeStorie);
+  // storie che forse sono la stessa: il pannello le propone all'admin nella scheda "Da unire"
+  stato.daUnire = coppieDaUnire(tutteLeStorie, recenti, ranking);
   // altri controlli da guardare (non cambiano niente): categorie quasi alla pari, sezioni dei siti sconosciute
   stato.controlloCategorie = controlliDaGuardare(recenti, categorie);
   const ultimora = trovaUltimaOra(tutteLeStorie, correzioni, ranking, adesso);

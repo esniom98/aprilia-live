@@ -211,14 +211,45 @@ test('le correzioni di notizie ormai vecchie si tolgono da sole', async () => {
   const gh = githubFinto({ 'dati/config/correzioni.json': JSON.stringify({ notizie: { [B]: { categoria: 'sport', quando: '2026-09-01T00:00:00Z' }, [C]: { categoria: 'sport' } } }) });
   assert.deepEqual(Object.keys((await salva(gh, { operazione: 'notizia', ids: [A], categoria: 'sport', evidenza: false, nascondi: false })).dati.notizie), [C, A]);
 });
-test('separa, unisci e annulla', async () => {
-  const gh = vuote(), scelte = async (x) => Object.fromEntries(Object.entries((await salva(gh, x)).dati.notizie).map(([k, { quando, ...c }]) => [k, c]));
-  assert.deepEqual(await scelte({ operazione: 'unisci', id: A, con: B }), { [A]: { unitaA: B } });
-  assert.deepEqual(await scelte({ operazione: 'unisci', id: B, con: A }), { [B]: { unitaA: A } }, 'mai in cerchio');
-  assert.deepEqual(await scelte({ operazione: 'separa', id: A }), { [A]: { separata: true } }, 'separare scioglie l\'unione');
-  assert.deepEqual(await scelte({ operazione: 'unisci', id: C, con: A }), { [C]: { unitaA: A } });
-  assert.deepEqual(await scelte({ operazione: 'annullaUnione', ids: [A, C] }), {});
-  assert.equal((await salva(gh, { operazione: 'unisci', id: A, con: A })).codice, 400);
+const senzaQuando = (dati) => Object.fromEntries(Object.entries(dati.notizie).map(([k, { quando, ...c }]) => [k, c]));
+test('separa, unisci e togli le unioni', async () => {
+  const gh = vuote(), scelte = async (x) => senzaQuando((await salva(gh, x)).dati), unisci = (principale, ...storie) => ({ operazione: 'unisci', storie, principale });
+  assert.deepEqual(await scelte(unisci(B, [A], [B])), { [A]: { unitaA: B }, [B]: { principale: true } });
+  assert.deepEqual(await scelte(unisci(C, [A], [C])), { [A]: { unitaA: [B, C] }, [B]: { principale: true }, [C]: { principale: true } }, 'la prima unione non si perde');
+  assert.deepEqual(await scelte({ operazione: 'separa', id: A }), { [A]: { separata: true }, [B]: { principale: true }, [C]: { unitaA: B, principale: true } }, 'chi era unito tramite A resta insieme');
+  assert.deepEqual(await scelte({ operazione: 'annullaUnione', ids: [A, B, C] }), {});
+  for (const male of [unisci(A, [A]), unisci(A, [A], [A]), unisci(C, [A], [B]), unisci(A, [A], ['x'])]) assert.equal((await salva(gh, male)).codice, 400);
+});
+test('unisci tante storie insieme: titolo e categoria scelti, quelle lasciate fuori non si propongono più', async () => {
+  const gh = vuote(), D = 'd'.repeat(12), { dati } = await salva(gh, { operazione: 'unisci', storie: [[A], [B], [C]], principale: B, categoria: 'cronaca', diverse: [D], nome: ' Il  titolo ' });
+  assert.deepEqual(senzaQuando(dati), { [A]: { unitaA: B }, [B]: { principale: true, categoria: 'cronaca' }, [C]: { unitaA: B } });
+  assert.deepEqual(dati.diverse.map((d) => d.ids), [[B, D]]);
+  assert.deepEqual([dati.storico.length, dati.storico[0].cosa, dati.storico[0].titolo], [1, 'unite 3', 'Il titolo']);
+  const dopo = (await salva(gh, { operazione: 'annulla', codice: dati.storico[0].codice })).dati;
+  assert.deepEqual([dopo.notizie, dopo.diverse, dopo.storico], [{}, undefined, []]);
+  assert.equal((await salva(gh, { operazione: 'annulla', codice: dati.storico[0].codice })).codice, 400, 'una volta sola');
+});
+test('annulla: torna indietro solo quello che non è stato cambiato di nuovo', async () => {
+  const gh = vuote(), notizia = (categoria, evidenza) => salva(gh, { operazione: 'notizia', ids: [A], categoria, evidenza, nascondi: false });
+  const primo = (await notizia('sport', true)).dati.storico[0].codice, secondo = (await notizia('politica', true)).dati.storico[0].codice;
+  assert.notEqual(primo, secondo, 'codici diversi anche nello stesso istante');
+  assert.deepEqual(senzaQuando((await salva(gh, { operazione: 'annulla', codice: primo })).dati), { [A]: { categoria: 'politica' } });
+  assert.deepEqual(senzaQuando((await salva(gh, { operazione: 'annulla', codice: secondo })).dati), { [A]: { categoria: 'sport' } });
+  const unite = async (principale, ...storie) => (await salva(gh, { operazione: 'unisci', storie, principale })).dati.storico[0].codice;
+  const uno = await unite(B, [A], [B]); await unite(C, [A], [C]);
+  assert.equal(senzaQuando((await salva(gh, { operazione: 'annulla', codice: uno })).dati)[A].unitaA, C, 'resta l\'altra unione');
+});
+test('sono diverse, ultim\'ora a mano e storico degli altri file', async () => {
+  const gh = vuote(), { dati } = await salva(gh, { operazione: 'diverse', ids: [A, B] });
+  assert.deepEqual([dati.diverse[0].ids, dati.notizie], [[A, B], {}]);
+  const giusta = { operazione: 'ultimora', titolo: 'Strada chiusa', link: 'https://x.it/a?b=1', ore: 3 }, messa = (await salva(gh, giusta)).dati;
+  assert.deepEqual(messa.ultimora.manuale, { titolo: 'Strada chiusa', link: 'https://x.it/a?b=1', scade: new Date(ADESSO + 3 * 36e5).toISOString() });
+  assert.equal(messa.diverse.length, 1, 'il resto non si tocca');
+  for (const male of [{ ore: 5 }, { link: 'javascript:alert(1)' }, { titolo: ' ' }]) assert.equal((await salva(gh, { ...giusta, ...male })).codice, 400);
+  assert.equal((await salva(gh, { operazione: 'annulla', codice: messa.storico[0].codice })).dati.ultimora.manuale, null);
+  await salva(gh, { operazione: 'sitoAttivo', id: 'studio93', attivo: false });
+  const r = await rispondi(new Request(`${CASA}/api/storico`), env, { fetchFn: gh.fetchFn, entra: async () => 'x' });
+  assert.deepEqual((await r.json()).map(({ frase, file }) => [frase, file]), [['fonte in pausa', 'siti']]);
 });
 test('fonti: pausa, scelta delle notizie, scarto', async () => {
   const gh = githubFinto();

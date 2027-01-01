@@ -37,11 +37,11 @@ function scegliPrincipale(articoli) {
 // Se la stessa testata ha scritto più articoli sullo stesso fatto (es. lo ripubblica ore dopo
 // con un titolo un po' diverso), nella storia ne resta uno solo: il migliore, a parità il primo.
 // Così l'elenco delle fonti non ripete lo stesso sito e la ripubblicazione non fa sembrare nuova la notizia.
-export function unoPerFonte(articoli) {
+export function unoPerFonte(articoli, preferito = null) {
   const scelti = new Map();
   const linkVisti = new Set();
   // a parità di testata vince l'articolo ammesso davvero su quello "soloFonte"
-  for (const a of [...articoli].sort((x, y) => (x.soloFonte ? 1 : 0) - (y.soloFonte ? 1 : 0) || migliorePrima(x, y))) {
+  for (const a of [...articoli].sort((x, y) => (y === preferito) - (x === preferito) || (x.soloFonte ? 1 : 0) - (y.soloFonte ? 1 : 0) || migliorePrima(x, y))) {
     const chiave = (a.fonte ?? '').trim().toLowerCase();
     // lo stesso articolo (stesso indirizzo) arrivato due volte, anche con un nome di testata un po' diverso: conta una volta
     if (scelti.has(chiave) || linkVisti.has(a.link)) continue;
@@ -61,13 +61,13 @@ export function vociDiverse(articoli) {
 
 /**
  * Le scelte dell'admin sui gruppi (correzioni.json): 'separata' stacca un articolo e lo lascia da solo, 'unitaA' mette insieme
- * due storie intere, 'nascondiStoria' toglie la storia con tutte le sue fonti, anche quelle che arrivano dopo.
+ * due storie intere (un codice o un elenco di codici), 'nascondiStoria' toglie la storia con tutte le sue fonti, anche quelle che arrivano dopo.
  */
 export function gruppiCorretti(gruppi, correzioni) {
   const scelte = correzioni.notizie ?? {};
   let storie = gruppi.flatMap(({ articoli }) => [articoli.filter((a) => !scelte[a.id]?.separata), ...articoli.filter((a) => scelte[a.id]?.separata).map((a) => [a])]).filter((g) => g.length);
-  for (const [id, { unitaA }] of Object.entries(scelte)) {
-    const una = unitaA && storie.find((g) => g.some((a) => a.id === id)), altra = unitaA && storie.find((g) => g.some((a) => a.id === unitaA));
+  for (const [id, c] of Object.entries(scelte)) for (const unitaA of [c.unitaA ?? []].flat()) {
+    const una = storie.find((g) => g.some((a) => a.id === id)), altra = storie.find((g) => g.some((a) => a.id === unitaA));
     if (una && altra && una !== altra) storie = [...storie.filter((g) => g !== una && g !== altra), [...altra, ...una]];
   }
   return storie.filter((g) => !g.some((a) => scelte[a.id]?.nascondiStoria)).map((articoli) => ({ articoli }));
@@ -82,8 +82,10 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
   // raggruppamento, ma una storia fatta solo di loro non si pubblica e non possono essere la notizia principale
   const gruppi = gruppiCorretti(raggruppa(visibili, ranking, lettura), correzioni).filter((g) => g.articoli.some((a) => !a.soloFonte));
   const storie = gruppi.map(({ articoli: tutti }) => {
-    const arts = unoPerFonte(tutti);
-    const principale = scegliPrincipale(arts.filter((a) => !a.soloFonte));
+    // il titolo scelto a mano dall'admin quando unisce più notizie vince sulle regole
+    const scelto = tutti.find((a) => !a.soloFonte && correzioni.notizie?.[a.id]?.principale) ?? null;
+    const arts = unoPerFonte(tutti, scelto);
+    const principale = scelto ?? scegliPrincipale(arts.filter((a) => !a.soloFonte));
     const foto = fotoDellaStoria(principale, tutti);
     const corretta = tutti.map((a) => correzioni.notizie?.[a.id]?.categoria).find(Boolean);
     // categoria unica per tutta la storia: voto delle fonti, pesato su quanto è sicura ognuna; a parità vale la principale
@@ -137,10 +139,6 @@ export function costruisciStorie(articoli, correzioni, ranking, adesso, rilevanz
 }
 
 export function trovaUltimaOra(storie, correzioni, ranking, adesso) {
-  const manuale = correzioni.ultimora?.manuale;
-  if (manuale?.titolo && (!manuale.scade || new Date(manuale.scade).getTime() > adesso)) {
-    return { titolo: manuale.titolo, link: manuale.link ?? null, motivo: 'admin', fino: manuale.scade ?? null };
-  }
   // Le 6 notizie più NUOVE su Aprilia (qualsiasi categoria), dalla più nuova. Mai solo altri comuni.
   // Conta quando la storia è uscita la prima volta, non l'ultimo articolo arrivato: se un altro giornale
   // riprende il giorno dopo una notizia già uscita, l'articolo va ad aggiungersi alla storia (le "fonti")
@@ -153,6 +151,13 @@ export function trovaUltimaOra(storie, correzioni, ranking, adesso) {
     .sort((a, b) => uscita(b) - uscita(a))
     .slice(0, massimo)
     .map((s) => ({ titolo: s.titolo, link: s.link, storiaId: s.id, motivo: 'recente', data: new Date(uscita(s)).toISOString(), categoria: s.categoria }));
+  // quella scelta a mano dall'admin sta davanti alle altre finché non scade
+  const manuale = correzioni.ultimora?.manuale;
+  if (manuale?.titolo && (!manuale.scade || new Date(manuale.scade).getTime() > adesso)) {
+    const link = manuale.link ?? null, storia = link && storie.find((s) => s.link === link || s.altreFonti?.some((f) => f.link === link));
+    const prima = { titolo: manuale.titolo, link, motivo: 'admin', ...(storia && { storiaId: storia.id, data: new Date(uscita(storia)).toISOString(), categoria: storia.categoria }) };
+    return { ...prima, fino: manuale.scade ?? null, elenco: [prima, ...elenco.filter((x) => x.link !== link && (!storia || x.storiaId !== storia.id))].slice(0, massimo) };
+  }
   if (!elenco.length) return null;
   return { titolo: elenco[0].titolo, link: elenco[0].link, storiaId: elenco[0].storiaId, motivo: 'recente', fino: null, elenco };
 }

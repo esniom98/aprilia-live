@@ -23,6 +23,12 @@ export function archivio(env, fetchFn = fetch) {
       if (!r.ok) throw new Error(`GitHub non dà ${nome} (${r.status})`);
       return r.body;
     },
+    /** Le ultime modifiche fatte dal pannello a un file: [{ quando, frase }]. */
+    async storia(nome) {
+      const r = await fetchFn(`${API}/repos/${env.GITHUB_REPO}/commits?sha=main&per_page=30&path=${encodeURIComponent(FILE[nome])}`, { headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'aprilia-live-admin', 'x-github-api-version': '2022-11-28' } });
+      if (!r.ok) throw new Error(`GitHub non dà la storia di ${nome} (${r.status})`);
+      return (await r.json()).filter((c) => c.commit.message.startsWith('Pannello: ')).map((c) => ({ quando: c.commit.author.date, frase: c.commit.message.split('\n')[0].slice(10) }));
+    },
     /** Salva un'immagine nuova (base64) in dati/messaggi/. Il nome è sempre nuovo: non si sovrascrive niente. */
     async immagine({ nome, contenuto }) {
       const s = await chiedi(`dati/messaggi/${nome}`, { method: 'PUT', body: JSON.stringify({ message: 'Pannello: immagine di un messaggio', content: contenuto, branch: 'main', author: FIRMA, committer: FIRMA }) });

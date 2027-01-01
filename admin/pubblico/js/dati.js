@@ -22,6 +22,9 @@ export async function caricaImpronte() { dati.impronte = await chiedi('/api/impr
 /** I voti dei sondaggi; se non si leggono, null. */
 export async function caricaVoti() { dati.voti = await chiedi('/api/voti').catch(() => null); }
 
+/** Le modifiche fatte fuori dalle notizie (messaggi, fonti...); se non si leggono, null. */
+export const caricaStorico = () => chiedi('/api/storico').catch(() => null);
+
 export async function carica(nomi = FILE) {
   const esiti = await Promise.allSettled([...nomi.map((n) => chiedi(`/api/file/${n}`)), chiedi('/api/conteggi'), chiedi('/api/sicurezza'), caricaAdesso(), caricaImpronte(), caricaVoti()]);
   nomi.forEach((n, i) => { if (esiti[i].status === 'fulfilled') dati[n] = esiti[i].value; });
@@ -32,11 +35,14 @@ export async function carica(nomi = FILE) {
 }
 
 /** Manda una modifica; vero se è salvata. La copia del pannello si aggiorna con quello che è stato scritto davvero. */
-export async function salva(operazione, valori, fatto) {
+export async function salva(operazione, valori, fatto, dopoAnnulla = null) {
   try {
     const { file, dati: nuovi } = await chiedi('/api/salva', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ operazione, ...valori }) });
+    const prima = dati[file]?.storico?.[0]?.codice, codice = nuovi?.storico?.[0]?.codice;
     dati[file] = nuovi;
-    avviso(fatto);
+    // solo se la modifica è finita nello storico si può annullare subito
+    const annulla = dopoAnnulla && operazione !== 'annulla' && codice && codice !== prima ? async () => { if (await salva('annulla', { codice }, 'Annullato')) dopoAnnulla(); } : null;
+    avviso(fatto, false, annulla);
     return true;
   } catch (e) { avviso(e.message, true); return false; }
 }

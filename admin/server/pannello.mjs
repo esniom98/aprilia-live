@@ -18,6 +18,9 @@ const vaiA = (dove, altre = {}) => new Response(null, { status: 303, headers: { 
 // Quello che serve alla pagina per entrare: l'unica cosa visibile a tutti
 const PER_ENTRARE = ['/pannello.css', '/manrope.woff2', '/icona.png', '/js/entra.js', '/js/impronta.js', '/.well-known/assetlinks.json']; // l'ultimo lega il pannello all'app Android
 
+// I file con la storia su GitHub. Le notizie non ci sono: il loro storico sta in correzioni.json, e si può annullare
+const STORICO = ['messaggi', 'siti', 'siti-ignorati', 'distributori', 'pagine-google'];
+
 // Le pagine per entrare, aperte a tutti
 const PAGINE_ACCESSO = ['/entra', '/esci', '/dimenticata', '/nuova-password', '/impronta'];
 
@@ -64,6 +67,7 @@ export async function rispondi(richiesta, env, { fetchFn = fetch, adesso = Date.
   const [, , cosa, nome] = url.pathname.split('/');
   if (richiesta.method === 'GET') {
     if (cosa === 'file' && Object.hasOwn(FILE, nome ?? '')) return new Response(await archivio(env, fetchFn).leggi(nome), { headers: { 'content-type': 'application/json; charset=utf-8' } });
+    if (cosa === 'storico') return json((await Promise.all(STORICO.map(async (f) => (await archivio(env, fetchFn).storia(f)).map((v) => ({ ...v, file: f }))))).flat());
     if (cosa === 'conteggi') return json(await leggiTotali(env.CONTEGGI, adesso));
     if (cosa === 'voti') return json(await leggiVoti(env.CONTEGGI));
     if (cosa === 'adesso') return json(await leggiAdesso(env.CONTEGGI, adesso));

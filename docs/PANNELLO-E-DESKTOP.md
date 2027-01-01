@@ -87,7 +87,7 @@ Cartella `admin/`, senza librerie. Schermate: `pannello/prima-parte/`. Pagine: O
   - La password resta: serve la prima volta su ogni dispositivo e se l'impronta non va.
   - Dentro l'app Android serve la 1.2.0. Il legame è in `pubblico/.well-known/assetlinks.json` (stessa chiave di firma dell'app): se cambia la chiave, va cambiato lì, in `app/.well-known/` e in `ORIGINE_APP`; una prova lo controlla.
 - **Salvataggi** (`server/modifiche.mjs`, `archivio.mjs`): il pannello manda un'operazione ("nascondi questa notizia"), il server la controlla e la scrive su GitHub. Ogni modifica resta nella storia, firmata "Pannello Aprilia Live", senza l'email di Simone.
-- **Notizie**: categoria, in evidenza, nascosta con tutte le fonti (anche quelle che arrivano dopo), separa, unisci, annulla. Le regole sono in `gruppiCorretti` (`raccoglitore/src/classifica.mjs`). Le correzioni si cancellano dopo 60 giorni.
+- **Notizie**: categoria, in evidenza, nascosta con tutte le fonti (anche quelle che arrivano dopo), separa, unisci, annulla (rinnovate, 3.5). Le regole sono in `gruppiCorretti` (`raccoglitore/src/classifica.mjs`). Le correzioni si cancellano dopo 60 giorni.
 - **Modifiche rapide**: `raccogli.yml`, mentre aspetta il giro successivo, guarda ogni 20 secondi se `dati/config` è cambiato.
 - **Fonti**: un sito nuovo entra solo se il server trova davvero le sue notizie automatiche (RSS).
 - **Google**: titoli e descrizioni in `dati/config/pagine-google.json`, usati da `sito/genera.mjs`. Lo stato delle pagine su Google si guarda in Search Console, non nel pannello.
@@ -113,7 +113,7 @@ Richiesta di Simone: più professionale, raggiungibile anche dall'app, installaz
 - **Cosa non si può sapere**: la disinstallazione nel momento in cui avviene, chi scarica il file e non apre mai l'app, chi ha spento le statistiche.
 - **Riga "Pannello" nelle Impostazioni dell'app**: si mette e si toglie dal pannello, in Altro (`?pannello=si` o `no`), e vale solo su quel telefono (`al_pannello`). Il codice è pubblico su GitHub: la riga è una scorciatoia, a proteggere è l'accesso controllato dal server.
 
-**Prossima parte, in ordine:** storico con "annulla", avvisi all'admin quando qualcosa si rompe o scade, avvisi ai cittadini.
+**Prossima parte, in ordine:** storico con "annulla" (fatto, 3.5), avvisi all'admin quando qualcosa si rompe o scade, avvisi ai cittadini.
 
 ### 3.4 Messaggi all'apertura dell'app (0.42.0, approvati da Simone l'1/1, PR 185)
 Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app", scritto nel pannello. Ha scelto la finestra con titolo, testo e "Ho capito", sobria, con il tasto **blu tenue**. Proposte in `app-prove/messaggi/`, schermate vere in `app-prove/messaggi/versione-0.42.0/` (i testi sono di esempio).
@@ -130,6 +130,18 @@ Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app
   - Il voto va a `conta.aprilialive.it` (`admin/server/voti.mjs`), che controlla in `messaggi.json` che il sondaggio sia aperto e salva solo il totale di ogni risposta (tabella `voti`). Parte anche se le statistiche sono spente, perché è una scelta di chi vota: l'informativa lo spiega.
   - **Limite:** "uno per dispositivo" lo ricorda il telefono. Chi cancella i dati, o sa programmare, può votare più volte: il risultato è indicativo.
   - **Niente domande sul voto:** nei 15 giorni prima delle elezioni è vietato diffonderne i risultati, anche se informali (legge 28/2000, art. 8). Il pannello lo ricorda.
+
+### 3.5 Unire le notizie, tasti rapidi, ultim'ora e storico (scelte di Simone dell'1/1/2027, da approvare prima della pubblicazione)
+Richiesta di Simone: accorpamento "un po' troppo macchinoso" e pannello "più intuitivo e funzionale". Tra tre proposte ha scelto la **scheda "Da unire"** (scartate: avviso dentro l'elenco, una domanda alla volta). Proposte e schermate vere in `app-prove/desktop-e-admin/pannello/proposte-2027-01-01/` e `versione-2027-01-01/`. Cambiano pannello e raccoglitore, non l'app.
+
+- **Da unire** (`admin/pubblico/js/unire.js`): il raccoglitore scrive in `stato.json` → `daUnire` le coppie di storie simili rimaste divise (`coppieDaUnire` in `raggruppa.mjs`, somiglianza almeno 0,25, mai quelle con date, età o nomi in contrasto). Il pannello ne fa gruppi: spunte, titolo che resta, "Unisci" o "Sono diverse". Sotto 0,3 la spunta è spenta. **Non unisce mai da solo.** Prova sulle notizie dell'1/1: 4 gruppi, 3 utili e uno sbagliato.
+- **Scegli da unire**: si spuntano le notizie dall'elenco, anche cercando, poi si scelgono titolo e categoria.
+- **Dati** (`correzioni.json`): `unitaA` è un codice o un elenco, così una seconda unione non cancella la prima (errore corretto l'1/1); `principale` è il titolo scelto a mano; `diverse` i gruppi da non proporre più (60 giorni); `storico` le ultime 60 modifiche (30 giorni).
+- **Tasti rapidi nell'elenco**: categoria, evidenza, nascondi, senza aprire la notizia. Dopo ogni modifica compare "Annulla".
+- **Storico** (`storico.js`): le modifiche alle notizie si annullano una per una; si rimette solo quello che non è stato cambiato di nuovo. Messaggi, fonti, carburanti e Google si leggono dalla storia su GitHub (`/api/storico`) e si riaprono nella loro pagina.
+- **Ultim'ora** (`ultimora.js`): una notizia davanti alle altre per 3, 6, 12 o 24 ore, poi torna quella automatica. Le altre recenti restano nella striscia.
+- **Oggi**: prima "Da fare" e "Fai subito", poi i numeri e le più lette.
+- **Per dopo**: correggere numeri utili e farmacie dal pannello.
 
 ## 4. La versione desktop
 

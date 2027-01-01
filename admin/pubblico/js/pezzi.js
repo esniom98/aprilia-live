@@ -10,6 +10,7 @@ const SEGNI = {
   telefono: 'M7 2h10v20H7zM11 18.5h2', grafico: 'M4 20V10m6 10V4m6 16v-7m4 7H2', esci: 'M10 4H4v16h6M14 8l4 4-4 4M18 12H9',
   occhio: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', bene: 'M5 13l4 4L19 7', attenzione: 'M12 4L2.5 20h19zM12 10v4M12 17v.1',
   stella: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', calendario: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', orologio: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+  unisci: 'M6 4v4a5 5 0 0 0 5 5h7M6 20v-2a5 5 0 0 1 5-5M15 9l4 4-4 4', lampo: 'M13 3L5 14h6l-1 7 8-11h-6z', etichetta: 'M4 4h8l8 8-8 8-8-8zM8 8v.1',
   altro: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', avanti: 'M9 5l7 7-7 7', chiudi: 'M6 6l12 12M18 6L6 18'
 };
 export const icona = (nome) => disegno(SEGNI[nome]);
@@ -26,10 +27,10 @@ export const numero = (nome, valore, sotto) => h('div', { class: 'scheda numero'
 
 let timer;
 /** La frase che compare in basso dopo un salvataggio o un errore. */
-export function avviso(testo, male = false) {
+export function avviso(testo, male = false, annulla = null) {
   const el = document.getElementById('avviso');
-  el.className = male ? 'male' : ''; el.textContent = testo; el.hidden = false;
-  clearTimeout(timer); timer = setTimeout(() => { el.hidden = true; }, male ? 9000 : 5000);
+  el.className = male ? 'male' : ''; el.replaceChildren(h('span', {}, testo), ...(annulla ? [h('button', { type: 'button', onclick: () => { el.hidden = true; annulla(); } }, 'Annulla')] : [])); el.hidden = false;
+  clearTimeout(timer); timer = setTimeout(() => { el.hidden = true; }, male || annulla ? 9000 : 5000);
 }
 
 const giorno = (opzioni) => (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('it-IT', { timeZone: 'Europe/Rome', ...opzioni });
