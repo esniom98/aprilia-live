@@ -23,6 +23,23 @@
    "immagineVerificata": true
   },
   {
+   "id": "a9282acde00c",
+   "titolo": "L'anno inizia con un incidente sulla Pontina: chiuso un tratto di strada verso Latina",
+   "sottotitolo": "Il sinistro si è verificato questa mattina, 1° gennaio, all'altezza dell'uscita di via Apriliana. La strada riaperta dopo i rilievi e le operazioni di ripristino della viabilità",
+   "link": "https://www.latinatoday.it/cronaca/incidente-stradale/pontina-aprilia-1-gennaio-2027.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/59759876949182/incidente_polizia_stradale-3.jpg",
+   "data": "2027-01-01T09:40:00.000Z",
+   "sezioniSito": [
+    "incidenti stradali"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione nell'indirizzo), \"incidente\" nel titolo (5 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "00e207409376",
    "titolo": "Incidente sulla Pontina, deviazione su via Apriliana",
    "sottotitolo": "Strada chiusa al km 40+000 altezza all'altezza di via Apriliana, direzione Latina. Uscita obbligatoria su Via Apriliana",
