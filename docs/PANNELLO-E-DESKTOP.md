@@ -118,8 +118,9 @@ Richiesta di Simone: più professionale, raggiungibile anche dall'app, installaz
 ### 3.4 Messaggi all'apertura dell'app (proposta dell'1/1, in attesa della scelta di Simone; niente è ancora costruito)
 Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app", scritto nel pannello. Schermate in `app-prove/messaggi/` (`confronto.png`, `pannello/`); i testi sono di esempio.
 
-- **Tre forme:** A finestra con "Ho capito"; B riquadro nel menù, si chiude con la X; C (consigliata) finestra la prima volta, poi una riga nel menù fino alla scadenza, che riapre il messaggio.
-- **Quante volte:** di norma una volta sola per telefono; nel pannello si può scegliere "una volta al giorno" o "a ogni apertura". Scadenza sempre obbligatoria. Il telefono ricorda da solo quali messaggi ha già mostrato: nessun dato inviato.
+- **Forma scelta da Simone (1/1): A, la finestra con "Ho capito", ma più sobria.** Tre versioni in `app-prove/messaggi/A-sobria/` (semplice, filo blu, tasto leggero), da scegliere. Scartate: riquadro nel menù e riga dopo la finestra.
+- **Quante volte, si sceglie per ogni messaggio:** "una volta sola" (di norma: dopo "Ho capito" non torna più), "una volta al giorno" o "a ogni apertura", sempre fino alla scadenza. Il telefono ricorda da solo cosa ha già mostrato: nessun dato inviato.
+- **Interruttore "Non mostrare più"** (chiesto da Simone): compare solo nei messaggi che si ripetono; con "una volta sola" non serve.
 - **Pannello:** pagina "Messaggi" in Contenuti, con titolo, testo, link facoltativo, date, anteprima, bozza e messaggi passati.
 - **Con la finestra di aggiornamento:** mai due finestre insieme. Prima l'aggiornamento, poi il messaggio.
 - **Nessun APK nuovo:** la funzione arriva dal sito, come le altre modifiche. Poi ogni messaggio è solo un file di dati, come le notizie.
