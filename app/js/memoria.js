@@ -1,5 +1,5 @@
 // Salvataggio sul telefono (preferenze, notizie salvate, ultime notizie per l'uso senza rete).
-const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', calendario: 'al_calendario', necrologi: 'al_necrologi', numeri: 'al_numeri', carburanti: 'al_carburanti', bus: 'al_bus', cotral: 'al_cotral', treni: 'al_treni', elezioni: 'al_elezioni', elNotizie: 'al_elezioni_notizie', pannello: 'al_pannello' };
+const CHIAVI = { impostazioni: 'al_impostazioni', salvate: 'al_salvate', cache: 'al_cache', meteo: 'al_meteo', farmacie: 'al_farmacie', rifiuti: 'al_rifiuti', turno: 'al_turno', calendario: 'al_calendario', necrologi: 'al_necrologi', numeri: 'al_numeri', carburanti: 'al_carburanti', bus: 'al_bus', cotral: 'al_cotral', treni: 'al_treni', elezioni: 'al_elezioni', elNotizie: 'al_elezioni_notizie', pannello: 'al_pannello', messaggio: 'al_messaggio' };
 // apriSu: 'menu' | 'notizie'; zonaRifiuti: numero 1-6 scelto dall'utente; barra: le tre sezioni nella barra in basso (Impostazioni > Barra in basso)
 // ultimoViaggioBus: { da, a } (id dei posti, mai la posizione)
 // conteggio: false = niente statistiche anonime (js/conta.js)
@@ -107,4 +107,9 @@ export const cacheCalendario = {
 export const pannello = {
   leggi: () => leggi(CHIAVI.pannello, false) === true,
   scrivi: (v) => scrivi(CHIAVI.pannello, v)
+};
+/** L'ultimo messaggio dell'admin già letto: { id, quando, basta } (js/messaggi.js). Resta sul telefono. */
+export const messaggioLetto = {
+  leggi: () => leggi(CHIAVI.messaggio, null),
+  scrivi: (v) => scrivi(CHIAVI.messaggio, v)
 };

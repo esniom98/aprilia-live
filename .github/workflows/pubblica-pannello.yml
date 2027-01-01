@@ -6,7 +6,7 @@ name: Pubblica il pannello
 on:
   push:
     branches: [main]
-    paths: ['admin/**', 'dati/config/siti.json', 'app/js/dom.js', 'app/js/logica.js', 'app/js/indirizzi.js', '.github/workflows/pubblica-pannello.yml']
+    paths: ['admin/**', 'dati/config/siti.json', 'app/js/dom.js', 'app/js/logica.js', 'app/js/indirizzi.js', 'app/js/messaggi.js', '.github/workflows/pubblica-pannello.yml']
   workflow_dispatch: {}
 
 permissions:

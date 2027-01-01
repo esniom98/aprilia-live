@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, per l'admin: dalla 0.32.0 l'app non la mostra. Da qui si prendono le voci per la finestra di aggiornamento (versione.json). La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.42.0",
+      "data": "2027-01-01",
+      "titolo": "Messaggi di Aprilia Live",
+      "voci": [
+        { "tipo": "novita", "titolo": "Le cose importanti, subito", "testo": "Quando c'è qualcosa da sapere lo leggi aprendo l'app. Tocchi \"Ho capito\" e non torna più." }
+      ]
+    },
+    {
       "versione": "0.41.0",
       "data": "2026-12-31",
       "titolo": "Condividi la notizia che stai leggendo",

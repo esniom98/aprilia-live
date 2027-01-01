@@ -3,7 +3,7 @@ import { h, icona } from './pezzi.js';
 import { titoloLeggibile } from './app/logica.js';
 
 const semplice = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const ALTRE_PAROLE = { numeri: 'app telefoni android iphone dispositivi adesso installazioni utilizzo persone statistiche visite schede', sicurezza: 'chiave password dominio scadenza copia', google: 'titolo descrizione ricerca', carburanti: 'benzina distributori prezzi', fonti: 'siti giornali', notizie: 'categoria evidenza nascondi' };
+const ALTRE_PAROLE = { numeri: 'app telefoni android iphone dispositivi adesso installazioni utilizzo persone statistiche visite schede', sicurezza: 'chiave password dominio scadenza copia', google: 'titolo descrizione ricerca', carburanti: 'benzina distributori prezzi', fonti: 'siti giornali', messaggi: 'avviso comunicazione finestra apertura immagine link', notizie: 'categoria evidenza nascondi' };
 
 /** Al massimo otto risultati: { segno, titolo, sotto, vai }. */
 export function trova(testo, ctx, pagine) {

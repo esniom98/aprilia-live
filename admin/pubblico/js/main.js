@@ -9,13 +9,14 @@ import { google } from './google.js';
 import { carburanti, carburantiFermi } from './carburanti.js';
 import { sicurezza } from './sicurezza.js';
 import { numeri, adesso } from './numeri.js';
+import { messaggi } from './messaggi.js';
 import { altro, APRI_SITO } from './altro.js';
 import { ricerca } from './ricerca.js';
 
-const PAGINE = { oggi: ['Oggi', 'casa', oggi], notizie: ['Notizie', 'notizie', notizie], fonti: ['Fonti', 'fonti', fonti], carburanti: ['Carburanti', 'pompa', carburanti], numeri: ['Numeri', 'grafico', numeri], google: ['Google', 'cerca', google], sicurezza: ['Sicurezza', 'scudo', sicurezza], altro: ['Altro', 'altro', altro] };
-const GRUPPI = [[null, ['oggi', 'numeri']], ['Contenuti', ['notizie', 'fonti', 'carburanti']], ['Sito', ['google', 'sicurezza']]];
+const PAGINE = { oggi: ['Oggi', 'casa', oggi], notizie: ['Notizie', 'notizie', notizie], fonti: ['Fonti', 'fonti', fonti], carburanti: ['Carburanti', 'pompa', carburanti], messaggi: ['Messaggi', 'messaggio', messaggi], numeri: ['Numeri', 'grafico', numeri], google: ['Google', 'cerca', google], sicurezza: ['Sicurezza', 'scudo', sicurezza], altro: ['Altro', 'altro', altro] };
+const GRUPPI = [[null, ['oggi', 'numeri']], ['Contenuti', ['notizie', 'fonti', 'carburanti', 'messaggi']], ['Sito', ['google', 'sicurezza']]];
 // La barra del telefono: [pagina, nome, segno, pagine che la tengono accesa]
-const BARRA = [['oggi', 'Oggi', 'casa', ['oggi']], ['notizie', 'Notizie', 'notizie', ['notizie']], ['numeri', 'Numeri', 'grafico', ['numeri']], ['altro', 'Altro', 'altro', ['altro', 'fonti', 'carburanti', 'google', 'sicurezza']]];
+const BARRA = [['oggi', 'Oggi', 'casa', ['oggi']], ['notizie', 'Notizie', 'notizie', ['notizie']], ['numeri', 'Numeri', 'grafico', ['numeri']], ['altro', 'Altro', 'altro', ['altro', 'fonti', 'carburanti', 'messaggi', 'google', 'sicurezza']]];
 const MINUTI = 5; // ogni quanto si rileggono i dati, se non si sta scrivendo
 const SECONDI_ADESSO = 30;
 

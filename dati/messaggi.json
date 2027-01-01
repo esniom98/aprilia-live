@@ -1,0 +1,5 @@
+{
+  "_aiuto": "Il messaggio che si vede aprendo l'app. Lo scrive il pannello, pagina Messaggi. 'attivo': quello di adesso, o null. 'passati': gli ultimi venti, da riusare. Le immagini stanno in dati/messaggi/.",
+  "attivo": null,
+  "passati": []
+}

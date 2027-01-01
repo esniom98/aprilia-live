@@ -21,6 +21,7 @@ import { busValidi, unisciReti } from './bus.js';
 import { statoBus } from './viste-bus.js';
 import { elezioniValide } from './elezioni.js';
 import { chiudiMappa } from './mappa.js';
+import { controllaMessaggio } from './viste-messaggi.js';
 import { chiudiFoglio, vistaSalvate } from './viste.js';
 import { vistaImpostazioni } from './viste-impostazioni.js';
 import { vistaPrivacy, vistaContatti, vistaFonti } from './viste-info.js';
@@ -210,5 +211,8 @@ if (!contenuto.querySelector('.pc-corpo')) { document.title = titolo(); prendiVi
 const riguarda = () => { if (!document.hidden && pronto) carica(...Object.keys(FILE)); };
 setInterval(riguarda, MINUTI_RICONTROLLO * 60e3);
 document.addEventListener('visibilitychange', riguarda);
+const messaggio = () => { if (!document.hidden) controllaMessaggio($('aggiornamento'), (url) => window.open(url, '_blank', 'noopener')); };
+messaggio();
+document.addEventListener('visibilitychange', messaggio);
 // "tra 7 min", "22 min fa", farmacie aperte: restano veri anche se la pagina è aperta da un po'
 setInterval(() => { if (!document.hidden && pronto && !stoScrivendo() && !document.querySelector('dialog, .velo-foglio')) disegna(); }, 60e3);
