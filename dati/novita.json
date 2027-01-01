@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, per l'admin: dalla 0.32.0 l'app non la mostra. Da qui si prendono le voci per la finestra di aggiornamento (versione.json). La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.44.0",
+      "data": "2027-01-01",
+      "titolo": "Messaggi più chiari",
+      "voci": [
+        { "tipo": "migliorato", "titolo": "Un tasto per ogni messaggio", "testo": "Nei messaggi di Aprilia Live il tasto per chiudere può avere parole sue, adatte a quello che leggi." }
+      ]
+    },
+    {
       "versione": "0.43.1",
       "data": "2027-01-01",
       "titolo": "Una fonte in più per i necrologi",

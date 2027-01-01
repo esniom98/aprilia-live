@@ -3,7 +3,7 @@ import { h } from './dom.js';
 import { scaricaJson } from './dati.js';
 import { urlSicuro } from './logica.js';
 import { messaggioLetto } from './memoria.js';
-import { URL_MESSAGGI, daMostrare, urlImmagine, risposteDi } from './messaggi.js';
+import { URL_MESSAGGI, daMostrare, urlImmagine, risposteDi, scrittaChiudi } from './messaggi.js';
 import { INDIRIZZO_CONTEGGIO } from './config.js';
 
 let avvio = true, controllo = false, chiudi = null;
@@ -45,7 +45,7 @@ function mostra(velo, m, apri) {
       h('h2', { id: 'mes-titolo' }, m.titolo), m.testo && h('p', { id: 'mes-testo' }, m.testo), voto?.scelte, voto?.nota),
     interruttore,
     link && h('button', { type: 'button', class: 'pulsante mes-link', onclick: () => { chiudi?.(); apri(link); } }, m.link.nome || 'Leggi tutto'),
-    voto?.tasto, h('button', { type: 'button', class: `pulsante${voto ? ' mes-link' : ''}`, onclick: () => chiudi?.() }, voto ? 'Chiudi' : 'Ho capito'));
+    voto?.tasto, h('button', { type: 'button', class: `pulsante${voto ? ' mes-link' : ''}`, onclick: () => chiudi?.() }, scrittaChiudi(m)));
   const tasti = (e) => { if (e.key === 'Escape') chiudiMessaggio(); };
   // l'aggiornamento può prendere il posto del messaggio: allora il messaggio non conta come letto
   const via = () => { guarda.disconnect(); removeEventListener('keydown', tasti); app.inert = false; chiudi = null; };

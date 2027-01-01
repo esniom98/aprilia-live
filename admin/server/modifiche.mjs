@@ -105,7 +105,7 @@ export const OPERAZIONI = {
     } };
   },
   // Il messaggio all'apertura dell'app. Con id si corregge quello di adesso: chi l'ha già letto non lo rivede, e il sondaggio non cambia per non mescolare i voti. Senza, ne esce uno nuovo.
-  messaggio({ id, titolo, testo: scritto, link, volte, fino, immagine, risposte }, { adesso }) {
+  messaggio({ id, titolo, testo: scritto, link, volte, fino, immagine, risposte, chiudi }, { adesso }) {
     serve(!risposte || (Array.isArray(risposte) && risposte.length >= 2 && risposte.length <= MASSIMI.risposte), `Il sondaggio: da 2 a ${MASSIMI.risposte} risposte`);
     const sondaggio = risposte ? { risposte: risposte.map((x, i) => testo(x, MASSIMI.risposta, `la risposta ${i + 1}`)) } : null;
     serve(!sondaggio || new Set(sondaggio.risposte.map((x) => x.toLowerCase())).size === risposte.length, 'Due risposte sono uguali');
@@ -124,7 +124,7 @@ export const OPERAZIONI = {
     const nuova = typeof immagine === 'string' && /^data:image\/jpeg;base64,(\/9j\/[A-Za-z0-9+/]+={0,2})$/.exec(immagine)?.[1];
     serve(!immagine || nuova || nomeImmagine(immagine), 'Immagine non valida');
     const codice = adesso.toString(36);
-    const voce = { id: codice, titolo: testo(titolo, MASSIMI.titolo, 'il titolo'), testo: righe, link: porta, immagine: nuova ? `${codice}.jpg` : immagine || null, sondaggio, volte, dal: new Date(adesso).toISOString(), fino: new Date(fine).toISOString() };
+    const voce = { id: codice, titolo: testo(titolo, MASSIMI.titolo, 'il titolo'), testo: righe, link: porta, immagine: nuova ? `${codice}.jpg` : immagine || null, sondaggio, chiudi: chiudi ? testo(chiudi, MASSIMI.tasto, 'la scritta del tasto per chiudere') : null, volte, dal: new Date(adesso).toISOString(), fino: new Date(fine).toISOString() };
     return { file: 'messaggi', frase: id ? 'messaggio corretto' : 'messaggio pubblicato', ...(nuova && { immagine: { nome: voce.immagine, contenuto: nuova } }), modifica: (f) => {
       if (!id) return { ...f, attivo: voce, passati: archivia(f) };
       serve(f?.attivo?.id === id, 'Questo messaggio non è più nell\'app: pubblicane uno nuovo');

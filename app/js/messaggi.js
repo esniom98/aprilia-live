@@ -13,6 +13,8 @@ export const messaggioValido = (m, adesso) => !!m && typeof m.id === 'string' &&
 
 /** Le risposte del sondaggio (da 2 a 5), o null se il messaggio non ne ha uno. */
 export const risposteDi = (m) => { const r = m?.sondaggio?.risposte; return Array.isArray(r) && r.length >= 2 && r.length <= MASSIMI.risposte && r.every((x) => typeof x === 'string' && x.trim()) ? r : null; };
+/** La scritta sul tasto che chiude: quella scelta nel pannello, altrimenti quella di sempre. */
+export const scrittaChiudi = (m) => (typeof m?.chiudi === 'string' && m.chiudi.trim()) || (risposteDi(m) ? 'Chiudi' : 'Ho capito');
 /** Voti in percentuale, arrotondati: [52, 31, 17]. */
 export const percentuali = (voti) => { const tutti = voti.reduce((a, b) => a + b, 0); return voti.map((n) => (tutti ? Math.round((n / tutti) * 100) : 0)); };
 

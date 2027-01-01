@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { daMostrare, messaggioValido, urlImmagine, VOLTE, risposteDi, percentuali } from '../js/messaggi.js';
+import { daMostrare, messaggioValido, urlImmagine, VOLTE, risposteDi, percentuali, scrittaChiudi } from '../js/messaggi.js';
 
 const ORA = Date.parse('2027-01-05T12:00:00Z'), H = 3600e3;
 const m = (altro) => ({ id: 'a', titolo: 'Titolo', testo: 'Testo', volte: 'una', fino: '2027-01-10T07:00:00.000Z', ...altro });
@@ -42,4 +42,8 @@ test('sondaggio: da due a cinque risposte, percentuali senza dividere per zero',
   for (const male of [null, {}, { sondaggio: null }, { sondaggio: { risposte: ['a'] } }, { sondaggio: { risposte: ['a', ' '] } }, { sondaggio: { risposte: Array(6).fill('a') } }, { sondaggio: { risposte: 'ab' } }]) assert.equal(risposteDi(male), null);
   assert.deepEqual(percentuali([0, 0]), [0, 0]);
   assert.deepEqual(percentuali([2, 1, 1]), [50, 25, 25]);
+});
+test('il tasto per chiudere: le parole del pannello, altrimenti quelle di sempre', () => {
+  const sondaggio = { risposte: ['a', 'b'] };
+  assert.deepEqual([m(), m({ chiudi: ' ' }), m({ chiudi: 3 }), m({ sondaggio }), m({ sondaggio, chiudi: 'Ok' }), m({ chiudi: 'Grazie' })].map(scrittaChiudi), ['Ho capito', 'Ho capito', 'Ho capito', 'Chiudi', 'Ok', 'Grazie']);
 });
