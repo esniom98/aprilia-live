@@ -110,6 +110,7 @@ export async function scaricaCalendario({ soloId, fetchFn = fetch, pausa = 1500 
 const copre = (turni) => (turni ?? []).some((t) => /fino\s+a\s+domani|-24:00/i.test(t.turno ?? ''));
 const nomeDi = (id) => Object.keys(NOMI).find((n) => NOMI[n] === id) ?? id;
 const CODA = '0:00-8:30'; // la notte cominciata ieri
+const eCoda = (t) => /^0:00-/.test(t.turno ?? '') && !copre([t]);
 
 /** Completa turno.json con il calendario, solo dove il sito tace: oggi, domani e, prima delle 8:30, la farmacia della notte in corso.
  *  Se il file non è di oggi (sito fermo) ne fa uno di oggi senza "controllato", così al giro dopo il sito si riprova.
@@ -125,11 +126,19 @@ export function completaConCalendario(turno, calendario, adesso = new Date()) {
   }
   const dalCalendario = !copre(t.turni) && diOggi.length > 0;
   if (dalCalendario) t = { ...t, turni: [...t.turni, ...diOggi], fonte: calendario.fonte ?? t.fonte, daCalendario: true };
+  // "0:00-..." è la fine della notte cominciata ieri. Il 2/1/2027 il sito ripeteva ancora quella del 31 dicembre:
+  // se il calendario sa chi era di turno ieri, un'altra farmacia non passa.
+  const ieri = new Date(Date.parse(`${oggi}T12:00:00Z`) - 86400_000).toISOString().slice(0, 10);
+  const senzaCodeVecchie = (turni, prima) => (prima.length ? turni.filter((x) => !eCoda(x) || prima.some((y) => y.id === x.id)) : turni);
+  const turni = senzaCodeVecchie(t.turni, del(ieri));
+  if (turni.length !== t.turni.length) t = { ...t, turni };
   if (t.daCalendario) {
-    const ieri = new Date(Date.parse(`${oggi}T12:00:00Z`) - 86400_000).toISOString().slice(0, 10);
-    const senzaCoda = t.turni.filter((x) => x.turno !== CODA);
-    const coda = t.turni.filter((x) => x.turno === CODA);
-    t = { ...t, turni: ora < '08:30' ? [...(coda.length ? coda : del(ieri).map((x) => ({ ...x, turno: CODA }))), ...senzaCoda] : senzaCoda };
+    const coda = ora < '08:30' && !t.turni.some(eCoda) ? del(ieri).map((x) => ({ ...x, turno: CODA })) : [];
+    t = { ...t, turni: [...coda, ...t.turni.filter((x) => ora < '08:30' || x.turno !== CODA)] };
+  }
+  if (t.domani) {
+    const turni = senzaCodeVecchie(t.domani.turni, diOggi);
+    if (turni.length !== t.domani.turni.length) t = { ...t, domani: turni.length ? { ...t.domani, turni } : null };
   }
   const dopo = giornoDopo(oggi), diDomani = del(dopo);
   if (!copre(t.domani?.turni) && diDomani.length) t = { ...t, domani: { data: dopo, turni: [...(t.domani?.turni ?? []), ...diDomani] } };

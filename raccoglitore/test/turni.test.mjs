@@ -107,3 +107,22 @@ test('se il sito non dice il turno si usa il calendario (Capodanno 2027)', () =>
   assert.equal(serveAggiornare(fermo, '2027-01-01', mattina.getTime()), true);
   assert.equal(completaConCalendario(sito, { giorni: {} }, mattina), sito);
 });
+
+test('la notte vecchia ripetuta dal sito non passa (2 gennaio 2027: ancora Aprilia Nord del 31 dicembre)', () => {
+  const cal = { giorni: { '2026-12-31': ['aprilia-nord'], '2027-01-01': ['farma-aprilia'], '2027-01-02': ['dr-max-ponchielli'] } };
+  const nord = { nome: 'COMUNALE APRILIA NORD', id: 'aprilia-nord', turno: '0:00-8:30' };
+  const sito = { data: '2027-01-02', controllato: 'x', turni: [nord], orari: {}, domani: null, fonte: {} };
+  const ids = (l) => l.map((t) => `${t.id} ${t.turno}`), notte = new Date('2027-01-01T23:09:00Z');
+  const giusto = ['farma-aprilia 0:00-8:30', 'dr-max-ponchielli 8:30 fino a domani'];
+  assert.deepEqual(ids(completaConCalendario(sito, cal, notte).turni), giusto);
+  // anche il file già scritto sbagliato si corregge, e anche la forma con gli orari del giorno
+  assert.deepEqual(ids(completaConCalendario({ ...sito, daCalendario: true, turni: [nord, { id: 'dr-max-ponchielli', turno: '8:30 fino a domani' }] }, cal, notte).turni), giusto);
+  assert.deepEqual(ids(completaConCalendario({ ...sito, turni: [{ ...nord, turno: '0:00-13:00 15:00-19:30' }] }, cal, notte).turni), giusto);
+  assert.deepEqual(ids(completaConCalendario(sito, cal, new Date('2027-01-02T09:00:00Z')).turni), [giusto[1]]);
+  // il sito dice la notte giusta: resta com'è
+  const bene = { ...sito, turni: [{ ...nord, id: 'farma-aprilia' }, { id: 'savo', turno: '8:30 fino a domani' }] };
+  assert.deepEqual(completaConCalendario(bene, cal, notte).turni, bene.turni);
+  // la sera del 1° la notte vecchia non compare come "domani"
+  const sera = completaConCalendario({ ...sito, data: '2027-01-01', turni: [], domani: { data: '2027-01-02', turni: [nord] } }, cal, new Date('2027-01-01T20:00:00Z'));
+  assert.deepEqual(ids(sera.domani.turni), ['dr-max-ponchielli 8:30 fino a domani']);
+});
