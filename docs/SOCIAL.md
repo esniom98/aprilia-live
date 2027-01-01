@@ -53,7 +53,8 @@ Dove si vede una mappa si cita anche © OpenStreetMap.
 
 **Quinto giro, più lento**, in attesa del parere di Simone. Al massimo un minuto (richiesta di Simone), quindi il contenuto si divide:
 - **presentazione** (`social/video/aprilia-live-presentazione.mp4`, 56 secondi, copertina `copertina-video.png`): solo le funzioni principali. Farmacia di turno con chiamata e strada, mappa delle farmacie, zona dei rifiuti con oggi e domani, treni e Cotral a confronto, il distributore più economico per i quattro carburanti, notizie, invito a scaricarla. Meteo e numeri utili restano fuori;
-- **un video breve per scheda**: per ora l'esempio `social/video/aprilia-live-farmacie.mp4` (23 secondi). Se piace, si fanno anche rifiuti, bus e treni, carburanti e notizie.
+- **un video breve per scheda**: per ora l'esempio `social/video/aprilia-live-farmacie.mp4` (23 secondi). Mancano bus e treni, carburanti e notizie;
+- **rifiuti** (1/1, richiesta di Simone, massimo 30 secondi; `social/facebook/video-rifiuti.mp4`, 28 secondi, copertina `copertina-video-rifiuti.png`), in attesa del suo parere. Quattro passi numerati: scegli la zona, vedi oggi e domani, apri il calendario del mese, scaricalo in PDF. Poi il foglio vero da stampare e l'invito a scaricare l'app. Senza foto dei giornali. Si rifà con `node registra.cjs senza-foto solo=zona,rifiuti,mese` e `node video.cjs rifiuti senza-foto`.
 
 La musica si aggiunge da Instagram o Facebook al momento di pubblicare.
 
@@ -122,6 +123,23 @@ Versione breve, per gruppi e WhatsApp:
 Primo commento, con le fonti:
 
 > Fonti dei dati: Asl Latina, Federfarma Latina, farmaciediturno.org, Progetto Ambiente, Astral, Cotral, Trenitalia, Ministero delle Imprese e del Made in Italy, Open-Meteo e OpenStreetMap. Le notizie restano dei giornali che le pubblicano e si leggono sui loro siti.
+
+### Post sulla raccolta differenziata (con `video-rifiuti.mp4`)
+
+> Raccolta differenziata: il calendario della tua zona, sempre a portata di mano.
+>
+> Con Aprilia Live bastano pochi tocchi:
+>
+> 📍 scegli la tua zona, una volta sola
+> ♻️ vedi cosa ritirano oggi e domani
+> 📅 apri il calendario di tutto il mese
+> 📄 scaricalo in PDF, da stampare, appendere o mandare a chi vuoi
+>
+> Ci sono tutte e 6 le zone di Aprilia. L'app è gratuita, senza pubblicità e senza registrazione.
+>
+> 📲 Per installarla: https://aprilialive.it/app
+>
+> Fonte: calendari di Progetto Ambiente. Per scioperi e avvisi dell'ultimo momento fa fede il loro sito. Aprilia Live è un progetto indipendente e non è collegato al Comune di Aprilia.
 
 ### 1. Lancio, gruppi Facebook (con il carosello)
 
