@@ -1,7 +1,7 @@
 // Messaggi: quello che si legge aprendo l'app. Tre passi: elenco, scrivi, anteprima (ctx.messaggio tiene quello che si sta scrivendo).
 import { h, testa, scheda, campo, scelte, tasto, avviso, dataLunga, ora, cifre } from './pezzi.js';
 import { salva } from './dati.js';
-import { VOLTE, MASSIMI, messaggioValido, urlImmagine, risposteDi, percentuali } from './app/messaggi.js';
+import { VOLTE, MASSIMI, messaggioValido, urlImmagine, risposteDi, scrittaChiudi, percentuali } from './app/messaggi.js';
 
 const LATO = 1000; // punti: basta per ogni telefono, e il file resta leggero
 const giorno = (iso) => new Date(iso).toLocaleDateString('sv', { timeZone: 'Europe/Rome' });
@@ -9,8 +9,10 @@ const quando = (iso) => `${dataLunga(giorno(iso))}, ${ora(iso)}`;
 const fra = (giorni) => { const d = new Date(Date.now() + giorni * 864e5); d.setHours(23, 59, 0, 0); return d; };
 /** Data e ora come le vuole il campo del browser. */
 const perCampo = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16);
-const daMessaggio = (m, id) => ({ id, titolo: m.titolo, testo: m.testo, url: m.link?.url ?? '', nome: m.link?.nome ?? '', immagine: m.immagine, volte: m.volte, risposte: risposteDi(m) && [...risposteDi(m)], fino: perCampo(id ? new Date(m.fino) : fra(7)) });
-const VUOTO = () => ({ id: null, titolo: '', testo: '', url: '', nome: '', immagine: null, volte: 'una', risposte: null, fino: perCampo(fra(7)) });
+const daMessaggio = (m, id) => ({ id, titolo: m.titolo, testo: m.testo, url: m.link?.url ?? '', nome: m.link?.nome ?? '', chiudi: m.chiudi ?? '', immagine: m.immagine, volte: m.volte, risposte: risposteDi(m) && [...risposteDi(m)], fino: perCampo(id ? new Date(m.fino) : fra(7)) });
+const VUOTO = () => ({ id: null, titolo: '', testo: '', url: '', nome: '', chiudi: '', immagine: null, volte: 'una', risposte: null, fino: perCampo(fra(7)) });
+/** La scritta del tasto per chiudere, com'è adesso nel modulo. */
+const chiusura = (v) => scrittaChiudi({ chiudi: v.chiudi, sondaggio: v.risposte && { risposte: v.risposte.map((x) => x || '?') } });
 const foto = (x) => (x?.startsWith('data:') ? x : urlImmagine(x));
 
 /** L'immagine scelta, rimpicciolita e senza le informazioni nascoste (posizione, telefono). */
@@ -77,6 +79,7 @@ function scrivi(ctx, v) {
       campo('Link, se serve', h('input', { type: 'url', inputmode: 'url', value: v.url, placeholder: 'https://', oninput: scrive('url') })),
       campo('Scritta sul tasto del link', h('input', { value: v.nome, maxlength: MASSIMI.tasto, placeholder: 'Leggi tutto', oninput: scrive('nome') })),
       domanda,
+      campo('Scritta sul tasto per chiudere', h('input', { value: v.chiudi, maxlength: MASSIMI.tasto, placeholder: chiusura({ ...v, chiudi: '' }), oninput: scrive('chiudi') }), h('small', {}, `Se la lasci vuota resta "${chiusura({ ...v, chiudi: '' })}"`)),
       h('div', { class: 'campo' }, h('span', {}, 'Quante volte'), scelte(Object.entries(VOLTE), v.volte, (x) => { v.volte = x; ctx.ridisegna(); }, 'Quante volte'),
         v.volte !== 'una' && h('small', {}, 'Chi lo legge può accendere "Non mostrare più"')),
       campo('Fino al', h('input', { type: 'datetime-local', value: v.fino, oninput: scrive('fino') })),
@@ -88,14 +91,14 @@ function anteprima(ctx, v) {
   const fino = new Date(v.fino).toISOString(), indietro = () => { v.passo = 'scrivi'; ctx.ridisegna(); };
   const pubblica = async (e) => {
     e.target.disabled = true;
-    const fatto = await salva('messaggio', { id: v.id, titolo: v.titolo, testo: v.testo, link: v.url.trim() ? { url: v.url, nome: v.nome } : null, immagine: v.immagine, volte: v.volte, risposte: v.risposte, fino }, v.id ? 'Modificato. Nell\'app si vede entro qualche minuto' : 'Pubblicato. Nell\'app arriva entro qualche minuto');
+    const fatto = await salva('messaggio', { id: v.id, titolo: v.titolo, testo: v.testo, link: v.url.trim() ? { url: v.url, nome: v.nome } : null, immagine: v.immagine, chiudi: v.chiudi.trim(), volte: v.volte, risposte: v.risposte, fino }, v.id ? 'Modificato. Nell\'app si vede entro qualche minuto' : 'Pubblicato. Nell\'app arriva entro qualche minuto');
     if (fatto) ctx.messaggio = null;
     ctx.ridisegna();
   };
   return [
     testa('Anteprima', 'Così si vede nell\'app'),
     h('div', { class: 'mes-anteprima' }, foto(v.immagine) && h('img', { src: foto(v.immagine), alt: '' }), h('h2', {}, v.titolo), v.testo.trim() && h('p', {}, v.testo.trim()), v.risposte?.map((x) => h('div', { class: 'mes-finta-risposta' }, x)),
-      v.volte !== 'una' && h('div', { class: 'mes-basta' }, 'Non mostrare più', h('i', {})), v.url.trim() && h('div', { class: 'mes-finto leggero' }, v.nome || 'Leggi tutto'), v.risposte && h('div', { class: 'mes-finto' }, 'Vota'), h('div', { class: `mes-finto${v.risposte ? ' leggero' : ''}` }, v.risposte ? 'Chiudi' : 'Ho capito')),
+      v.volte !== 'una' && h('div', { class: 'mes-basta' }, 'Non mostrare più', h('i', {})), v.url.trim() && h('div', { class: 'mes-finto leggero' }, v.nome || 'Leggi tutto'), v.risposte && h('div', { class: 'mes-finto' }, 'Vota'), h('div', { class: `mes-finto${v.risposte ? ' leggero' : ''}` }, chiusura(v))),
     h('p', { class: 'mes-riassunto' }, `${VOLTE[v.volte]}, fino al ${quando(fino)}`, messaggioValido(ctx.dati.messaggi.attivo, Date.now()) && !v.id && h('small', {}, `Prende il posto di "${ctx.dati.messaggi.attivo.titolo}"`)),
     h('div', { class: 'file' }, tasto(v.id ? 'Salva' : 'Pubblica', pubblica), tasto('Torna a modificare', indietro, { leggero: true }))
   ];

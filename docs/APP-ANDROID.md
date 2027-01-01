@@ -57,8 +57,9 @@ Il resto è testo fisso: **va cambiato a mano se si aggiunge o si toglie una sez
 | Icona | presa da `app/icone/` | Sta dentro il file: non può cambiare da sola, serve il file nuovo (sezione 4) |
 
 - **Condividi dall'articolo aperto (1.3.0, APK 6, 31/12, richiesta di Simone: "quando una notizia è aperta in app la so può condividere da lì"):** il sito apre la notizia con `aprilialive:articolo?...` (`comandoArticolo` in `app/js/condividi.js`) e passa già le parole. L'app controlla che la nostra pagina `/n/<id>` ci sia e manda quella; altrimenti il link del giornale. Chi dall'articolo è passato a un'altra pagina manda quella. Con le app più vecchie l'articolo si apre come prima. Su iPhone e con l'app installata da Chrome la barra è del telefono, e lì il Condividi è il suo. Provata con il sito vero su Android 14 e 16; dal 31/12 è proposta a tutti.
+- **Immagini nel pannello (1.4.0, APK 7, 1/1, Simone: "Non riesco ad aggiungere immagine al messaggio"):** dentro l'app il tasto "Scegli un'immagine" non apriva niente, perché la finestra non sapeva aprire la galleria. Ora lo fa (`onShowFileChooser` in `Articolo.java`), solo per il pannello e mai per i giornali, senza chiedere permessi. Serve solo all'admin: l'invito arriva solo ai telefoni con la riga "Pannello".
 - **PDF dei turni delle farmacie:** l'app non può salvare un file fatto dalla pagina, quindi scarica quello pronto su `aprilialive.it/pdf/`. Dalla 1.2.1 (APK 5, 31/12, richiesta di Simone) per un PDF il telefono non scrive più "Scarico l'app nuova". L'invito a prenderla va a tutti quelli che hanno un APK più vecchio.
-- **Come il sito riconosce l'app:** aggiunge `ApriliaLive/6` al nome del browser (il numero è `versioneCodice`). Codice in `app/js/installa.js`.
+- **Come il sito riconosce l'app:** aggiunge `ApriliaLive/7` al nome del browser (il numero è `versioneCodice`). Codice in `app/js/installa.js`.
 - **Preferenze:** sono separate da quelle di Chrome. Chi passa dalla 1.0.1 riparte dalle impostazioni iniziali.
 - **Con "un tocco" da Chrome** (senza APK) l'app resta legata a Chrome, ma la scritta non compare.
 - **Legame con il sito:** `app/.well-known/assetlinks.json` contiene l'impronta della nostra chiave. Fa aprire nell'app i collegamenti ad aprilialive.it.
@@ -79,7 +80,7 @@ Se il numero dell'app è più basso di `APK_PER_TUTTI`, compare l'invito (`aggio
 Serve solo per icona, barra degli articoli, notifiche, permessi o versioni nuove di Android.
 
 1. In `android/gradle.properties` alzare `versioneCodice` e `versioneNome`, e aggiornare `improntaIcona`. Mettere lo stesso numero in `APK_NUMERO` (`app/js/config.js`). Se serve a tutti alzare anche `APK_PER_TUTTI`. Scrivere in `APK_NOVITA`, lì sotto, il testo dell'invito.
-2. `android.yml` lo costruisce da solo, senza firma, e lo prova su un telefono finto: menù, posizione, articoli, pannello, uso senza internet, e che Chrome non si veda mai.
+2. `android.yml` lo costruisce da solo, senza firma, e lo prova su un telefono finto: menù, posizione, articoli, pannello, scelta di un'immagine, uso senza internet, e che Chrome non si veda mai.
 3. Claude scarica il file, lo firma con `zipalign` e `apksigner` (`apt-get install apksigner zipalign`) e lo mette in `app/app/aprilia-live.apk`. File e numero vanno online insieme.
 
 ## 5. La chiave di firma

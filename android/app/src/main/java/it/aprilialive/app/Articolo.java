@@ -1,26 +1,32 @@
 package it.aprilialive.app;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.GeolocationPermissions;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 /** L'articolo del giornale (o un altro sito, o il pannello), con la nostra barra: X per chiudere, nome del sito, Condividi, "Apri nel browser". */
 public class Articolo extends Activity {
     /** Le parole per condividere, preparate dal sito: titolo, testo con la nostra pagina, indirizzo della nostra pagina, testo di riserva con il link del giornale. */
     static final String[] PAROLE = {"titolo", "testo", "pagina", "riserva"};
     private static final int ATTESA = 1500; // millesimi di secondo
+    private static final int SCELTA_IMMAGINE = 1;
 
     private WebView pagina;
     private TextView sito;
+    private ValueCallback<Uri[]> immagineInAttesa;
 
     @Override
     protected void onCreate(Bundle stato) {
@@ -78,6 +84,22 @@ public class Articolo extends Activity {
             public void onGeolocationPermissionsShowPrompt(String origine, GeolocationPermissions.Callback risposta) {
                 risposta.invoke(origine, false, false); // la posizione è solo per la nostra app, mai per i giornali
             }
+
+            /** L'immagine di un messaggio (admin/pubblico/js/messaggi.js). Solo per il pannello: ai giornali i file del telefono non servono. */
+            @Override
+            public boolean onShowFileChooser(WebView vista, ValueCallback<Uri[]> risposta, FileChooserParams richiesta) {
+                if (vista.getUrl() == null || !Finestre.ePannello(Uri.parse(vista.getUrl()))) return false;
+                if (immagineInAttesa != null) immagineInAttesa.onReceiveValue(null);
+                immagineInAttesa = risposta;
+                try {
+                    startActivityForResult(richiesta.createIntent(), SCELTA_IMMAGINE);
+                } catch (ActivityNotFoundException e) {
+                    immagineInAttesa = null;
+                    Toast.makeText(Articolo.this, R.string.nessuna_app, Toast.LENGTH_LONG).show();
+                    return false;
+                }
+                return true;
+            }
         });
         if (stato == null || pagina.restoreState(stato) == null) pagina.loadUrl(dove.toString());
     }
@@ -103,6 +125,15 @@ public class Articolo extends Activity {
                 if (!isFinishing() && !isDestroyed()) Finestre.condividi(this, titolo, pronta ? testo : riserva);
             });
         }).start();
+    }
+
+    /** Anche chi torna indietro senza scegliere va detto alla pagina, altrimenti il tasto non risponde più. */
+    @Override
+    protected void onActivityResult(int richiesta, int esito, Intent dati) {
+        super.onActivityResult(richiesta, esito, dati);
+        if (richiesta != SCELTA_IMMAGINE || immagineInAttesa == null) return;
+        immagineInAttesa.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(esito, dati));
+        immagineInAttesa = null;
     }
 
     private void mostraSito(Uri dove) {

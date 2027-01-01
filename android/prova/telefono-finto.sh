@@ -65,6 +65,20 @@ sleep 12; foto 9-pannello; controlla 'Pannello nella nostra finestra' 'it.aprili
 if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 36 ]; then attesa='impronta permessa'; else attesa='impronta non disponibile'; fi
 if adb logcat -d -s ApriliaLive | grep "$attesa"; then echo "bene: $attesa"; else echo "::error::mi aspettavo: $attesa"; adb logcat -d -s ApriliaLive; adb shell dumpsys webviewupdate | head -5; esito=1; fi
 
+# L'immagine di un messaggio: dal pannello si apre la galleria e la foto scelta arriva alla pagina
+adb push schermate/2-menu.png /sdcard/Pictures/prova.png > /dev/null
+adb shell content call --uri content://media --method scan_volume --arg external_primary > /dev/null || true
+porta=$(adb shell cat /proc/net/unix | grep -o 'webview_devtools_remote_[0-9]*' | head -1 || true)
+if [ -n "$porta" ]; then
+  adb forward tcp:9333 "localabstract:$porta" > /dev/null
+  pagina() { node --experimental-websocket android/prova/scegli-immagine.mjs "$1" 2>&1 || true; }
+  pagina tocca; sleep 6; foto 9-scegli-immagine; controlla 'Si apre la galleria' 'package="com.(google.)?android.(documentsui|providers.media[a-z.]*|photopicker)'
+  tocca 'Photo taken|Media item|prova.png' || true; sleep 6; foto 9-immagine-scelta
+  arrivata=$(pagina leggi)
+  if grep -q '^immagine [0-9]' <<< "$arrivata"; then echo "bene: $arrivata"; else echo "::error::la foto scelta non arriva: $arrivata"; esito=1; schermo | grep -oE '(text|content-desc|resource-id|package)="[^"]+"' | sort -u | head -60 || true; fi
+elif [ "$attesa" = 'impronta permessa' ]; then echo '::error::non riesco a parlare con la pagina del pannello'; esito=1
+else echo 'scelta di un'"'"'immagine non provata: con i componenti vecchi non si parla con la pagina'; fi
+
 # Senza internet: l'app si apre lo stesso, con le ultime notizie scaricate
 adb shell svc wifi disable; adb shell svc data disable; sleep 3
 adb shell am force-stop it.aprilialive.app

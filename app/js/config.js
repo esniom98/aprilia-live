@@ -1,5 +1,5 @@
 // Impostazioni dell'app. Da cambiare solo qui.
-export const VERSIONE_APP = '0.43.0';
+export const VERSIONE_APP = '0.44.0';
 
 // Da dove si leggono le notizie (prima il primo indirizzo, se non risponde il secondo).
 export const URL_NOTIZIE = [
@@ -87,10 +87,11 @@ export const URL_VERSIONE = [
 // Chi ha un APK con un numero più basso di APK_PER_TUTTI vede l'invito a prendere quello nuovo, con le parole di APK_NOVITA.
 // La 5 toglie la scritta "Scarico l'app nuova" quando si scarica un PDF, e ha l'impronta per il pannello arrivata con la 4: serve a tutti (Simone, 31/12).
 // La 6 mette Condividi nella barra dell'articolo aperto (Simone, 31/12): serve a tutti.
-export const APK_NUMERO = 6;
+// La 7 fa scegliere un'immagine dal telefono nel pannello (Simone, 1/1): serve solo all'admin.
+export const APK_NUMERO = 7;
 export const APK_PER_TUTTI = 6;
 export const APK_NOVITA = { titolo: 'C\'è la nuova app', testo: 'Quando leggi una notizia la puoi condividere subito, dalla barra in alto.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate restano.' };
-export const APK_NOVITA_PANNELLO = { titolo: 'C\'è la nuova app', testo: 'Nel pannello si entra con l\'impronta o il volto, senza scrivere la password.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate restano.' };
+export const APK_NOVITA_PANNELLO = { titolo: 'C\'è la nuova app', testo: 'Nel pannello puoi scegliere un\'immagine dal telefono per i tuoi messaggi.', nota: 'Si installa sopra quella che hai. Preferenze e notizie salvate restano.' };
 export const APK_FILE = 'app/aprilia-live.apk';
 
 // Indirizzo pubblico dell'app: va nei messaggi del tasto "Condividi" ("Letta su Aprilia LIVE" + questo link).
