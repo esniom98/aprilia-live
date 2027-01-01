@@ -1,6 +1,7 @@
 // Messaggi: quello che si legge aprendo l'app. Tre passi: elenco, scrivi, anteprima (ctx.messaggio tiene quello che si sta scrivendo).
 import { h, testa, scheda, campo, scelte, tasto, avviso, dataLunga, ora, cifre } from './pezzi.js';
 import { salva } from './dati.js';
+import { RACCOLTA } from './raccolta.js';
 import { VOLTE, MASSIMI, messaggioValido, urlImmagine, risposteDi, scrittaChiudi, percentuali } from './app/messaggi.js';
 
 const LATO = 1000; // punti: basta per ogni telefono, e il file resta leggero
@@ -49,19 +50,24 @@ function elenco(ctx) {
   ];
 }
 
+/** Le immagini pronte, a gruppi: un tocco e l'immagine è scelta. */
+const raccolta = (v, scegli) => h('div', { class: 'mes-raccolta' }, Object.entries(RACCOLTA).map(([gruppo, voci]) => h('div', { role: 'group', 'aria-label': gruppo }, h('b', {}, gruppo),
+  h('div', {}, voci.map(([file, nome]) => h('button', { type: 'button', 'aria-pressed': String(v.immagine === `${file}.jpg`), onclick: () => scegli(`${file}.jpg`) }, h('img', { src: urlImmagine(`${file}.jpg`), alt: '', loading: 'lazy' }), nome))))));
+
 function scrivi(ctx, v) {
   const conta = (massimo, chiave) => h('small', {}, `${v[chiave].length} caratteri su ${massimo}`);
   const quantiT = conta(MASSIMI.titolo, 'titolo'), quantiM = conta(MASSIMI.testo, 'testo');
   const scrive = (chiave, sotto, massimo) => (e) => { v[chiave] = e.target.value; if (sotto) sotto.textContent = `${v[chiave].length} caratteri su ${massimo}`; };
   const scegli = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => {
     if (!e.target.files[0]) return;
-    try { v.immagine = await rimpicciolisci(e.target.files[0]); ctx.ridisegna(); } catch { avviso('Non riesco a usare questa immagine, provane un\'altra', true); }
+    try { v.immagine = await rimpicciolisci(e.target.files[0]); v.raccolta = false; ctx.ridisegna(); } catch { avviso('Non riesco a usare questa immagine, provane un\'altra', true); }
   } });
   const avanti = () => {
     const manca = !v.titolo.trim() ? 'Scrivi il titolo' : !v.testo.trim() && !v.risposte ? 'Scrivi il messaggio' : v.risposte?.some((x) => !x.trim()) ? 'Scrivi tutte le risposte, o togli quelle vuote' : !(new Date(v.fino) > new Date()) ? 'Scegli una scadenza che non sia già passata' : null;
     if (manca) { avviso(manca, true); return; }
     v.passo = 'anteprima'; ctx.ridisegna(); scrollTo(0, 0);
   };
+  const prendi = (x) => { v.immagine = x; v.raccolta = false; ctx.ridisegna(); };
   const rifai = (r) => { v.risposte = r; ctx.ridisegna(); };
   const domanda = h('div', { class: 'campo' }, h('span', {}, 'Sondaggio, se serve'), v.id ? h('small', {}, v.risposte ? 'Le risposte non si cambiano, per non mescolare i voti. Per cambiarle pubblica un messaggio nuovo.' : 'Si aggiunge solo a un messaggio nuovo.')
     : !v.risposte ? tasto('Aggiungi un sondaggio', () => rifai(['', '']), { leggero: true })
@@ -75,7 +81,9 @@ function scrivi(ctx, v) {
       campo('Titolo', h('input', { value: v.titolo, maxlength: MASSIMI.titolo, oninput: scrive('titolo', quantiT, MASSIMI.titolo) }), quantiT),
       campo('Messaggio', h('textarea', { maxlength: MASSIMI.testo, oninput: scrive('testo', quantiM, MASSIMI.testo) }, v.testo), quantiM),
       h('div', { class: 'campo' }, h('span', {}, 'Immagine, se serve'), foto(v.immagine) && h('img', { class: 'mes-foto', src: foto(v.immagine), alt: 'Immagine scelta' }), scegli,
-        h('div', { class: 'file' }, tasto(v.immagine ? 'Cambia' : 'Scegli un\'immagine', () => scegli.click(), { leggero: true }), v.immagine && tasto('Togli', () => { v.immagine = null; ctx.ridisegna(); }, { leggero: true }))),
+        h('div', { class: 'file' }, tasto(v.raccolta ? 'Chiudi la raccolta' : 'Scegli dalla raccolta', () => { v.raccolta = !v.raccolta; ctx.ridisegna(); }, { leggero: true, 'aria-expanded': String(!!v.raccolta) }),
+          tasto('Carica una foto', () => scegli.click(), { leggero: true }), v.immagine && tasto('Togli', () => prendi(null), { leggero: true })),
+        v.raccolta && raccolta(v, prendi)),
       campo('Link, se serve', h('input', { type: 'url', inputmode: 'url', value: v.url, placeholder: 'https://', oninput: scrive('url') })),
       campo('Scritta sul tasto del link', h('input', { value: v.nome, maxlength: MASSIMI.tasto, placeholder: 'Leggi tutto', oninput: scrive('nome') })),
       domanda,

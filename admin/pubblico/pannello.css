@@ -231,6 +231,9 @@ details ol { padding-left: 22px; display: grid; gap: 10px; margin-top: 6px; }
 .mes-modulo .scelte { margin: 0 0 6px; }
 .mes-modulo .scelte button[aria-pressed="false"] { background: var(--sfondo); }
 .mes-foto { display: block; width: 220px; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+.mes-raccolta { display: grid; gap: 14px; margin-top: 14px; } .mes-raccolta > div > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 6px; }
+.mes-raccolta button { padding: 0 0 6px; border: 0; border-radius: 12px; overflow: hidden; background: var(--sfondo); font-size: 13px; font-weight: 700; line-height: 1.25; } .mes-raccolta button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--acceso); }
+.mes-raccolta img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 6px; background: var(--linea); }
 .mes-anteprima { width: 100%; max-width: 346px; overflow: hidden; padding: 24px 22px 20px; border-radius: 22px; background: var(--scheda); box-shadow: 0 10px 40px #0003; display: grid; gap: 12px; }
 .mes-anteprima img { width: calc(100% + 44px); margin: -24px -22px 4px; aspect-ratio: 16 / 9; object-fit: cover; }
 .mes-anteprima h2 { font-size: 21px; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }

@@ -9,6 +9,8 @@ import { conta } from '../server/conta.mjs';
 import { righeDa, somma, presenza, leggiTotali, leggiAdesso, chiudiGiornata } from '../server/totali.mjs';
 import { apertura, momento } from '../../app/js/presenze.js';
 import { githubFinto, databaseFinto } from './finti.mjs';
+import { RACCOLTA } from '../pubblico/js/raccolta.js';
+import { nomeImmagine } from '../../app/js/messaggi.js';
 
 const ADESSO = Date.parse('2026-12-24T15:00:00Z');
 const CASA = 'https://admin.aprilialive.it';
@@ -400,4 +402,14 @@ test('sondaggi: le risposte si controllano, e correggendo il messaggio non cambi
   await salva(gh, { ...base, id: ora().attivo.id, titolo: 'Corretto', risposte: ['Altro', 'Altro ancora'] });
   assert.deepEqual([ora().attivo.titolo, ora().attivo.sondaggio.risposte], ['Corretto', ['Eventi', 'Uffici']]);
   for (const [risposte, frase] of [[['una'], /da 2 a 5/], [Array(6).fill('a'), /da 2 a 5/], [['a', ' '], /risposta 2/], [['a', 'A'], /uguali/], [['a', 'b'.repeat(41)], /40/], ['ab', /da 2 a 5/]]) assert.match((await salva(gh, { ...base, risposte })).errore, frase);
+});
+test('raccolta dei messaggi: ogni immagine c\'è, è leggera e si può pubblicare', async () => {
+  const via = 'dati/messaggi.json', gh = githubFinto({ [via]: JSON.stringify({ attivo: null, passati: [] }) }), voci = Object.values(RACCOLTA).flat();
+  assert.equal(new Set(voci.map(([file]) => file)).size, voci.length);
+  for (const [file] of voci) {
+    const jpg = readFileSync(new URL(`../../dati/messaggi/${file}.jpg`, import.meta.url));
+    assert.ok(nomeImmagine(`${file}.jpg`) && jpg[0] === 0xff && jpg[1] === 0xd8 && jpg.length < 150e3, file);
+  }
+  await salva(gh, { operazione: 'messaggio', id: null, titolo: 'Avviso', testo: 'Testo', volte: 'una', fino: '2026-12-30T07:00:00Z', immagine: 'avviso.jpg' });
+  assert.deepEqual([JSON.parse(gh.file[via]).attivo.immagine, gh.salvataggi.length], ['avviso.jpg', 1], 'l\'immagine non si ricarica');
 });
