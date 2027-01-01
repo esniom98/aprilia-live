@@ -68,7 +68,8 @@ if adb logcat -d -s ApriliaLive | grep "$attesa"; then echo "bene: $attesa"; els
 # L'immagine di un messaggio: dal pannello si apre la galleria e la foto scelta arriva alla pagina
 adb push schermate/2-menu.png /sdcard/Pictures/prova.png > /dev/null
 adb shell content call --uri content://media --method scan_volume --arg external_primary > /dev/null || true
-porta=$(adb shell cat /proc/net/unix | grep -ow "webview_devtools_remote_$(adb shell pidof it.aprilialive.app | tr -d '\r')" | head -1 || true) # solo la nostra: quelle di altre app addormentate non rispondono
+nostro=$(adb shell pidof it.aprilialive.app | tr -d '\r') # a parte: dentro la riga sotto mangerebbe quello che legge grep
+porta=$(adb shell cat /proc/net/unix | grep -ow "webview_devtools_remote_$nostro" | head -1 || true) # solo la nostra pagina: quelle di altre app addormentate non rispondono
 if [ -n "$porta" ]; then
   adb forward tcp:9333 "localabstract:$porta" > /dev/null
   pagina() { node --experimental-websocket android/prova/scegli-immagine.mjs "$1" 2>&1 || true; }
