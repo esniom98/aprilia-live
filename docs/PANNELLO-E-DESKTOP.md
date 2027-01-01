@@ -115,16 +115,17 @@ Richiesta di Simone: più professionale, raggiungibile anche dall'app, installaz
 
 **Prossima parte, in ordine:** storico con "annulla", avvisi all'admin quando qualcosa si rompe o scade, avvisi ai cittadini.
 
-### 3.4 Messaggi all'apertura dell'app (proposta dell'1/1, in attesa della scelta di Simone; niente è ancora costruito)
-Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app", scritto nel pannello. Schermate in `app-prove/messaggi/` (`confronto.png`, `pannello/`); i testi sono di esempio.
+### 3.4 Messaggi all'apertura dell'app (0.42.0, 1/1, in attesa dell'ok di Simone)
+Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app", scritto nel pannello. Ha scelto la finestra con titolo, testo e "Ho capito", sobria, con il tasto **blu tenue**. Proposte in `app-prove/messaggi/`, schermate vere in `app-prove/messaggi/versione-0.42.0/` (i testi sono di esempio).
 
-- **Forma scelta da Simone (1/1): finestra con titolo, testo e "Ho capito"** ("Semplice", `app-prove/messaggi/A-sobria/`), con un colore più sobrio al posto del verde lime: blu tenue, bianco e nero o grigio, da scegliere (`app-prove/messaggi/colori-e-contenuti/`). Scartate: riquadro nel menù, riga dopo la finestra, filo blu e tasto solo scritto.
-- **Cosa può contenere** (chiesto da Simone): immagine in alto, link (secondo tasto) e sondaggio. Immagine: il pannello la rimpicciolisce prima di salvarla; serve una via nuova per i file, oggi il pannello salva solo testi. Sondaggio: solo totali per risposta, nel database dei conteggi anonimi; un voto per telefono, ricordato dal telefono (chi cancella i dati può rivotare). Prima di accenderlo si aggiorna l'informativa privacy. Niente domande sul voto: i sondaggi elettorali hanno regole di legge.
-- **Quante volte, si sceglie per ogni messaggio:** "una volta sola" (di norma: dopo "Ho capito" non torna più), "una volta al giorno" o "a ogni apertura", sempre fino alla scadenza. Il telefono ricorda da solo cosa ha già mostrato: nessun dato inviato.
-- **Interruttore "Non mostrare più"** (chiesto da Simone): compare solo nei messaggi che si ripetono; con "una volta sola" non serve.
-- **Pannello:** pagina "Messaggi" in Contenuti, in quattro passi (`app-prove/messaggi/pannello/passi/`): Nuovo messaggio, si scrive, anteprima e Pubblica, poi "Modifica" o "Togli subito". I messaggi passati si riusano.
-- **Con la finestra di aggiornamento:** mai due finestre insieme. Prima l'aggiornamento, poi il messaggio.
-- **Nessun APK nuovo:** la funzione arriva dal sito, come le altre modifiche. Poi ogni messaggio è solo un file di dati, come le notizie.
+- **Pannello** (`admin/pubblico/js/messaggi.js`, pagina "Messaggi"): si scrive, si guarda l'anteprima, si pubblica; poi "Modifica" (chi l'ha già letto non lo rivede) o "Togli subito". Uno alla volta: uno nuovo prende il posto di quello di adesso. Gli ultimi 20 restano in "Passati" e si riusano.
+- **Contenuto:** titolo (60 caratteri), testo (300), link facoltativo solo `https` con la sua scritta, immagine facoltativa. L'immagine si rimpicciolisce nel browser, così perde anche posizione e dati del telefono.
+- **Quante volte:** una volta sola (di norma), una volta al giorno, a ogni apertura (tornando all'app rimasta aperta, dopo un'ora). Scadenza obbligatoria, al massimo un anno. **"Non mostrare più"** c'è solo nei messaggi che si ripetono e vale per quel messaggio.
+- **Dati:** `dati/messaggi.json` e le immagini in `dati/messaggi/`, scritti dal pannello (operazioni `messaggio` e `messaggioTogli`). L'app li legge solo da GitHub, senza copia di riserva che farebbe tornare un messaggio tolto: un cambio arriva entro qualche minuto.
+- **App e sito per computer:** regole in `app/js/messaggi.js` (le usa anche il pannello), finestra in `viste-messaggi.js`. Si chiude con "Ho capito", Indietro o Esc. Il telefono ricorda da solo l'ultimo letto (`al_messaggio`), niente parte verso di noi: l'informativa privacy lo dice.
+- **Con la finestra di aggiornamento:** stesso spazio, mai due insieme. Prima l'aggiornamento, poi il messaggio.
+- **Nessun APK nuovo:** la novità arriva dal sito.
+- **Prossimo passo, i sondaggi** (bozza in `app-prove/messaggi/colori-e-contenuti/`): solo totali per risposta nel database dei conteggi, un voto per telefono (chi cancella i dati può rivotare), prima si aggiorna l'informativa. Niente domande sul voto: nei 15 giorni prima delle elezioni è vietato diffonderne i risultati, anche se informali (legge 28/2000, art. 8).
 
 ## 4. La versione desktop
 

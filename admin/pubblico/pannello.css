@@ -224,3 +224,20 @@ details ol { padding-left: 22px; display: grid; gap: 10px; margin-top: 6px; }
 .entra .errore { color: var(--male); } .entra .fatto { color: var(--bene); }
 .entra form > a { align-self: center; padding: 8px; font-weight: 700; color: var(--acceso); }
 .correggi { padding: 4px 18px 16px; }
+
+/* Messaggi: l'anteprima ha le misure e i colori della finestra dell'app (app/css/stile.css, .mes) */
+.mes-tasti { padding: 0 18px 18px; }
+.mes-modulo { max-width: 680px; }
+.mes-modulo .scelte { margin: 0 0 6px; }
+.mes-modulo .scelte button[aria-pressed="false"] { background: var(--sfondo); }
+.mes-foto { display: block; width: 220px; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+.mes-anteprima { width: 100%; max-width: 346px; overflow: hidden; padding: 24px 22px 20px; border-radius: 22px; background: var(--scheda); box-shadow: 0 10px 40px #0003; display: grid; gap: 12px; }
+.mes-anteprima img { width: calc(100% + 44px); margin: -24px -22px 4px; aspect-ratio: 16 / 9; object-fit: cover; }
+.mes-anteprima h2 { font-size: 21px; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+.mes-anteprima p { font-size: 16px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.mes-finto { min-height: 48px; display: grid; place-items: center; border-radius: 14px; background: #33558F; color: #fff; font-size: 16px; font-weight: 800; }
+.mes-finto.leggero { background: none; color: var(--testo); box-shadow: inset 0 0 0 1.5px var(--secondario); }
+.mes-basta { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid var(--linea); padding-top: 8px; font-weight: 600; }
+.mes-basta i { width: 48px; height: 28px; border-radius: 14px; background: #7B879F; }
+.mes-riassunto { margin: 18px 0; font-weight: 700; } .mes-riassunto small { display: block; font-weight: 400; }
+@media (prefers-color-scheme: dark) { .mes-finto { background: #2F4A80; } }

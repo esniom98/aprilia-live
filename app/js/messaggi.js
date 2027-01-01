@@ -1,0 +1,22 @@
+// Messaggi dell'admin all'apertura dell'app (dati/messaggi.json, li scrive il pannello): regole su quali mostrare e quante volte.
+// Le usa anche il pannello (admin/prepara.mjs): questo file non importa niente.
+const DATI = 'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/';
+export const URL_MESSAGGI = [`${DATI}messaggi.json`]; // niente copia di riserva: potrebbe far tornare un messaggio già tolto
+export const VOLTE = { una: 'Una volta sola', giorno: 'Una volta al giorno', sempre: 'A ogni apertura' };
+export const MASSIMI = { titolo: 60, testo: 300, tasto: 24 };
+const ORA = 3600e3;
+
+export const nomeImmagine = (x) => typeof x === 'string' && /^[a-z0-9]{1,20}\.jpg$/.test(x);
+export const urlImmagine = (nome) => (nomeImmagine(nome) ? `${DATI}messaggi/${nome}` : null);
+/** Il messaggio è scritto bene e non è scaduto? */
+export const messaggioValido = (m, adesso) => !!m && typeof m.id === 'string' && !!m.id && typeof m.titolo === 'string' && !!m.titolo.trim() && typeof m.testo === 'string' && Object.hasOwn(VOLTE, m.volte ?? '') && Date.parse(m.fino) > adesso;
+
+/** Va mostrato adesso? letto: quello che ricorda il telefono ({ id, quando, basta }); avvio: l'app si è appena aperta.
+ *  Tornando all'app già aperta vale come una nuova apertura solo dopo un'ora: chi passa un attimo a un'altra app non lo rivede. */
+export function daMostrare(m, letto, adesso, avvio) {
+  if (!messaggioValido(m, adesso)) return false;
+  if (letto?.id !== m.id) return true;
+  if (letto.basta || m.volte === 'una') return false;
+  const giorno = (t) => new Date(t).toLocaleDateString('sv', { timeZone: 'Europe/Rome' });
+  return m.volte === 'giorno' ? giorno(letto.quando) !== giorno(adesso) : avvio || adesso - letto.quando > ORA;
+}

@@ -7,7 +7,7 @@ import { INDIRIZZO_CONTEGGIO } from './config.js';
 
 export const EMAIL = 'info@aprilialive.it';
 export const TITOLARE = 'Simone Tedeschi'; // chi risponde dei dati: la legge vuole il nome vero
-export const DATA_PRIVACY = '29 dicembre 2026';
+export const DATA_PRIVACY = '1 gennaio 2027';
 
 const posta = (oggetto) => ({ nome: EMAIL, link: `mailto:${EMAIL}${oggetto ? `?subject=${encodeURIComponent(oggetto)}` : ''}` });
 const sito = (nome, link) => ({ nome, link });
@@ -76,7 +76,7 @@ function privacy({ conta }) {
     { testo: 'Non sei obbligato a darci nessun dato: senza posizione e senza scriverci, l\'app funziona lo stesso. Non prendiamo decisioni automatiche che ti riguardano e non creiamo profili.' },
     { titolo: 'Cosa resta sul tuo dispositivo' },
     { testo: 'Per funzionare, l\'app salva nella memoria del telefono o del computer:' },
-    { voci: ['le tue scelte: colori, dimensione del testo, categorie preferite, zona dei rifiuti, barra in basso;', 'le notizie salvate e l\'ultimo viaggio cercato nei Trasporti;', 'una copia delle ultime informazioni, per aprirsi anche senza rete.', ...(conta ? ['la data e l\'ora dell\'ultimo conteggio e il tipo di dispositivo.'] : [])] },
+    { voci: ['le tue scelte: colori, dimensione del testo, categorie preferite, zona dei rifiuti, barra in basso;', 'le notizie salvate e l\'ultimo viaggio cercato nei Trasporti;', 'quale nostro messaggio hai già letto, per non mostrartelo di nuovo;', 'una copia delle ultime informazioni, per aprirsi anche senza rete.', ...(conta ? ['la data e l\'ora dell\'ultimo conteggio e il tipo di dispositivo.'] : [])] },
     { testo: `Noi non vediamo ${conta ? 'le tue scelte, le notizie salvate e i viaggi' : 'niente di tutto questo'}. Sono memorie tecniche, necessarie al funzionamento: per questo non trovi il banner dei cookie. Per cancellarle togli l'app o cancella i dati del sito dal browser.` },
     ...conteggio(conta),
     { titolo: 'A chi arrivano i dati' },

@@ -30,6 +30,7 @@ import { elezioniValide } from './elezioni.js';
 import { rifiutiValidi, cosaButtoValido, oggiIso } from './rifiuti.js';
 import { farmacieValide } from './farmacie.js';
 import { controllaAggiornamento } from './aggiornamento.js';
+import { controllaMessaggio, chiudiMessaggio } from './viste-messaggi.js';
 import { applicaTema } from './stili.js';
 import { VISTE_INFO } from './pagine-info.js';
 import { condividi, comandoArticolo, condivideDallArticolo } from './condividi.js';
@@ -480,12 +481,14 @@ Promise.allSettled([caricaMeteo(), caricaRifiuti(), caricaFarmacie(), caricaNecr
 if (ctx.vista === 'rifiuti') caricaCosaButto(); // aperta da un collegamento diretto
 const copieComplete = !!(ctx.dati.storie.length && ctx.meteo && ctx.rifiuti && ctx.farmacie && ctx.necrologi);
 setTimeout(chiudiAvvio, copieComplete ? 1500 : 3000); // con le ultime copie sul telefono basta poco (si vede già un menù pieno); la prima volta fino a 3 secondi
-controllaAggiornamento($('aggiornamento'));
+// prima l'aggiornamento, poi il messaggio dell'admin: una finestra alla volta
+const controllaFinestre = async () => { await controllaAggiornamento($('aggiornamento')); controllaMessaggio($('aggiornamento'), apriArticolo); };
+controllaFinestre();
 let giornoVisto = oggiIso();
 setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaNecrologi(); caricaNumeri(); caricaCarburanti(); caricaElezioni(); if (oggiIso() !== giornoVisto) { giornoVisto = oggiIso(); if (['menu', 'rifiuti', 'necrologi', 'numeri', 'bus'].includes(ctx.vista)) disegna(); } else if (['menu', 'necrologi', 'numeri', 'bus'].includes(ctx.vista) && !stoScrivendo()) disegna(); /* le esequie passano da sole tra quelle già svolte */ } }, MINUTI_RICONTROLLO * 60000);
 // nei Bus "tra 7 min" deve restare vero: la pagina si aggiorna ogni mezzo minuto
 setInterval(() => { if (!document.hidden && ctx.vista === 'bus' && !stoScrivendo()) disegna(); }, 30_000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaRifiuti(); caricaNecrologi(); caricaNumeri(); caricaCarburanti(); caricaBus(); caricaElezioni(); controllaAggiornamento($('aggiornamento')); if (['menu', 'rifiuti', 'necrologi', 'numeri', 'bus'].includes(ctx.vista)) disegna(); } }); // riaprendo l'app il menù si ridisegna con la data e i giorni di oggi
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaRifiuti(); caricaNecrologi(); caricaNumeri(); caricaCarburanti(); caricaBus(); caricaElezioni(); controllaFinestre(); if (['menu', 'rifiuti', 'necrologi', 'numeri', 'bus'].includes(ctx.vista)) disegna(); } }); // riaprendo l'app il menù si ridisegna con la data e i giorni di oggi
 
 // Indietro del telefono nella pagina Farmacie con la ricerca attiva: la azzera e mostra di nuovo tutte le farmacie
 function azzeraFarmacie() {
@@ -508,10 +511,10 @@ function chiudiSceltaZona() {
   return true;
 }
 attivaIndietro({
-  chiudiSovrapposto: () => chiudiFoglioBasso() || chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiCosaButto() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato() || indietroImpostazioni(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
+  chiudiSovrapposto: () => chiudiMessaggio() || chiudiFoglioBasso() || chiudiMappa() || chiudiAltro() || chiudiFoglio() || azzeraFarmacie() || chiudiCosaButto() || chiudiSceltaZona() || (ctx.vista === 'bus' && indietroBus(ctx)) || chiudiCandidato() || indietroImpostazioni(), // Indietro chiude prima i pannelli, poi azzera la ricerca delle Farmacie
   siTrovaInTop: () => ctx.vista === 'menu' && contenuto.scrollTop < 40, // dal menù Indietro esce dall'app; da ogni altra schermata torna al menù
   vaiInTop: () => { ctx.ricerca = ''; if (ctx.vista === 'home' && ctx.categoria !== 'top') { ctx.categoria = 'top'; vai('home'); $('schede').scrollLeft = 0; } else vai('menu'); },
-  bloccato: () => !$('aggiornamento').hidden,
+  bloccato: () => !$('aggiornamento').hidden && !$('aggiornamento').querySelector('.mes'), // il messaggio dell'admin si chiude con Indietro, l'aggiornamento no
   avvisa: mostraAvviso
 });
 scivolaA = attivaScorrimento(contenuto, {

@@ -323,3 +323,25 @@ test('distributori: si nascondono e si correggono, i campi vuoti tornano al Mini
   assert.equal((await salva(gh, base)).dati.distributori['46297'], undefined);
   for (const male of [{ id: 'x' }, { nascosto: 'si' }, { posizione: '45.4, 9.1' }, { posizione: 'ciao' }]) assert.equal((await salva(gh, { ...base, ...male })).codice, 400);
 });
+test('messaggi: si pubblica, si corregge, si toglie, e quelli vecchi restano tra i passati', async () => {
+  const via = 'dati/messaggi.json', gh = githubFinto({ [via]: JSON.stringify({ _aiuto: 'a', attivo: null, passati: [] }) }), ora = () => JSON.parse(gh.file[via]);
+  const base = { operazione: 'messaggio', id: null, titolo: ' Lavori ', testo: 'Prima  riga\n\n\n\nSeconda', link: { url: 'aprilialive.it/meteo' }, immagine: null, volte: 'una', fino: '2026-12-30T07:00:00Z' };
+  assert.equal((await salva(gh, base)).codice, 200);
+  const primo = ora().attivo;
+  assert.deepEqual([primo.titolo, primo.testo, primo.link, ora()._aiuto], ['Lavori', 'Prima riga\n\nSeconda', { url: 'https://aprilialive.it/meteo', nome: 'Leggi tutto' }, 'a']);
+  await salva(gh, { ...base, id: primo.id, titolo: 'Corretto' }, {}, { adesso: ADESSO + 1000 });
+  assert.deepEqual([ora().attivo.id, ora().attivo.titolo, ora().attivo.dal, ora().passati.length], [primo.id, 'Corretto', primo.dal, 0]);
+  const jpg = `data:image/jpeg;base64,/9j/${'A'.repeat(300000)}`;
+  assert.equal((await salva(gh, { ...base, titolo: 'Secondo', immagine: jpg }, {}, { adesso: ADESSO + 2000 })).codice, 200);
+  const due = ora();
+  assert.deepEqual([due.passati.map((x) => x.titolo), gh.salvataggi.at(-2).via, gh.salvataggi.at(-1).via], [['Corretto'], `dati/messaggi/${due.attivo.immagine}`, via], 'prima l\'immagine, poi il messaggio');
+  assert.equal((await salva(gh, { ...base, id: primo.id })).codice, 400, 'non è più quello di adesso');
+  await salva(gh, { operazione: 'messaggioTogli', id: due.attivo.id });
+  assert.deepEqual([ora().attivo, ora().passati.map((x) => x.titolo)], [null, ['Secondo', 'Corretto']]);
+  const quante = gh.salvataggi.length;
+  for (const [male, frase] of [[{ titolo: '' }, /titolo/], [{ testo: ' ' }, /messaggio/], [{ testo: 'a'.repeat(301) }, /300/], [{ volte: 'constructor' }, /quante volte/], [{ fino: '2026-12-01' }, /passata/], [{ fino: 'x' }, /passata/], [{ fino: '2029-01-01' }, /lontana/], [{ link: { url: 'http://x.it' } }, /https/], [{ link: { url: 'javascript:alert(1)' } }, /link/], [{ immagine: 'data:image/svg+xml;base64,AAAA' }, /Immagine/], [{ immagine: '../versione.json' }, /Immagine/]]) {
+    const r = await salva(gh, { ...base, ...male }); assert.equal(r.codice, 400, JSON.stringify(male)); assert.match(r.errore, frase);
+  }
+  assert.equal((await salva(gh, { operazione: 'google', pagina: 'menu', titolo: 'a'.repeat(30000) })).codice, 413, 'solo i messaggi possono essere grandi');
+  assert.equal(gh.salvataggi.length, quante);
+});

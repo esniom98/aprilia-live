@@ -73,12 +73,14 @@ export async function rispondi(richiesta, env, { fetchFn = fetch, adesso = Date.
   // Una modifica parte solo dalla pagina del pannello, mai da un altro sito
   if (richiesta.headers.get('origin') !== url.origin || !richiesta.headers.get('content-type')?.startsWith('application/json')) return json({ errore: 'Non permesso' }, 403);
   const corpo = await richiesta.text();
-  if (corpo.length > 20000) return json({ errore: 'Testo troppo lungo' }, 413);
+  if (corpo.length > (cosa === 'salva' ? 700e3 : 20000)) return json({ errore: 'Testo troppo lungo' }, 413); // 700.000: un messaggio con la sua immagine
   try {
     let dati; try { dati = JSON.parse(corpo); } catch { throw new Errore('Richiesta non valida'); }
     if (cosa === 'impronte') { const { stato = 200, ...esito } = await cambiaImpronte(richiesta, env, url, dati, adesso); return json(esito, stato); }
     if (!Object.hasOwn(OPERAZIONI, dati?.operazione ?? '')) throw new Errore('Operazione sconosciuta');
-    const { file, frase, modifica } = await OPERAZIONI[dati.operazione](dati, { fetchFn, adesso });
+    if (corpo.length > 20000 && dati.operazione !== 'messaggio') return json({ errore: 'Testo troppo lungo' }, 413);
+    const { file, frase, modifica, immagine } = await OPERAZIONI[dati.operazione](dati, { fetchFn, adesso });
+    if (immagine) await archivio(env, fetchFn).immagine(immagine); // prima l'immagine: se non si salva, il messaggio non esce
     return json({ file, dati: await archivio(env, fetchFn).cambia(file, modifica, frase) });
   } catch (e) {
     if (e instanceof Errore) return json({ errore: e.message }, 400);

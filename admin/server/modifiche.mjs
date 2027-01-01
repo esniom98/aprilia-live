@@ -1,5 +1,7 @@
 // Le modifiche che il pannello può fare, una per una. Ognuna controlla quello che riceve prima di scriverlo:
 // un valore sbagliato si ferma qui e non arriva all'app.
+import { VOLTE, MASSIMI, nomeImmagine } from '../../app/js/messaggi.js';
+
 export class Errore extends Error {}
 const serve = (condizione, frase) => { if (!condizione) throw new Errore(frase); };
 
@@ -102,6 +104,33 @@ export const OPERAZIONI = {
       return { ...f, distributori: { ...altri, ...(Object.keys(voce).length && { [id]: voce }) } };
     } };
   },
+  // Il messaggio all'apertura dell'app. Con id si corregge quello di adesso: chi l'ha già letto non lo rivede. Senza, ne esce uno nuovo.
+  messaggio({ id, titolo, testo: scritto, link, volte, fino, immagine }, { adesso }) {
+    serve(typeof scritto === 'string' && scritto.trim(), 'Manca il messaggio');
+    const righe = scritto.replace(/\r/g, '').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(), fine = Date.parse(fino);
+    serve(righe.length <= MASSIMI.testo, `Il messaggio: al massimo ${MASSIMI.testo} caratteri`);
+    serve(typeof volte === 'string' && Object.hasOwn(VOLTE, volte), 'Scegli quante volte mostrarlo');
+    serve(fine > adesso, 'La scadenza è già passata');
+    serve(fine < adesso + 366 * 864e5, 'La scadenza è troppo lontana: al massimo un anno');
+    let porta = null;
+    if (link?.url) {
+      const u = indirizzo(link.url, 'indirizzo del link');
+      serve(u.protocol === 'https:', 'Il link deve iniziare con https://');
+      porta = { url: u.href, nome: link.nome ? testo(link.nome, MASSIMI.tasto, 'la scritta del link') : 'Leggi tutto' };
+    }
+    const nuova = typeof immagine === 'string' && /^data:image\/jpeg;base64,(\/9j\/[A-Za-z0-9+/]+={0,2})$/.exec(immagine)?.[1];
+    serve(!immagine || nuova || nomeImmagine(immagine), 'Immagine non valida');
+    const codice = adesso.toString(36);
+    const voce = { id: codice, titolo: testo(titolo, MASSIMI.titolo, 'il titolo'), testo: righe, link: porta, immagine: nuova ? `${codice}.jpg` : immagine || null, volte, dal: new Date(adesso).toISOString(), fino: new Date(fine).toISOString() };
+    return { file: 'messaggi', frase: id ? 'messaggio corretto' : 'messaggio pubblicato', ...(nuova && { immagine: { nome: voce.immagine, contenuto: nuova } }), modifica: (f) => {
+      if (!id) return { ...f, attivo: voce, passati: archivia(f) };
+      serve(f?.attivo?.id === id, 'Questo messaggio non è più nell\'app: pubblicane uno nuovo');
+      return { ...f, attivo: { ...voce, id, dal: f.attivo.dal } };
+    } };
+  },
+  messaggioTogli({ id }) {
+    return { file: 'messaggi', frase: 'messaggio tolto', modifica: (f) => { serve(f?.attivo && f.attivo.id === id, 'Questo messaggio non è più nell\'app'); return { ...f, attivo: null, passati: archivia(f) }; } };
+  },
   // Titolo e descrizione per Google; vuoti = si torna a quelli dell'app
   google({ pagina, titolo, descrizione }) {
     serve(PAGINE_GOOGLE.includes(pagina), 'Pagina sconosciuta');
@@ -112,6 +141,7 @@ export const OPERAZIONI = {
     } };
   }
 };
+const archivia = (f) => [f?.attivo, ...(f?.passati ?? [])].filter(Boolean).slice(0, 20); // i messaggi passati, dal più nuovo
 /** "41.59460, 12.65420" come si copia da Google Maps; solo punti attorno ad Aprilia. */
 function punto(x) {
   const [lat, lon, ...altro] = String(x).split(/[,; ]+/).filter(Boolean).map(Number);
