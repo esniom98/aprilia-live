@@ -54,7 +54,9 @@ Dove si vede una mappa si cita anche © OpenStreetMap.
 **Quinto giro, più lento**, in attesa del parere di Simone. Al massimo un minuto (richiesta di Simone), quindi il contenuto si divide:
 - **presentazione** (`social/video/aprilia-live-presentazione.mp4`, 56 secondi, copertina `copertina-video.png`): solo le funzioni principali. Farmacia di turno con chiamata e strada, mappa delle farmacie, zona dei rifiuti con oggi e domani, treni e Cotral a confronto, il distributore più economico per i quattro carburanti, notizie, invito a scaricarla. Meteo e numeri utili restano fuori;
 - **un video breve per scheda**: per ora l'esempio `social/video/aprilia-live-farmacie.mp4` (23 secondi). Mancano bus e treni, carburanti e notizie;
-- **rifiuti** (1/1, richiesta di Simone, massimo 30 secondi; `social/facebook/video-rifiuti.mp4`, 28 secondi, copertina `copertina-video-rifiuti.png`), in attesa del suo parere. Quattro passi numerati: scegli la zona, vedi oggi e domani, apri il calendario del mese, scaricalo in PDF. Poi il foglio vero da stampare e l'invito a scaricare l'app. Senza foto dei giornali. Si rifà con `node registra.cjs senza-foto solo=zona,rifiuti,mese` e `node video.cjs rifiuti senza-foto`.
+- **rifiuti** (1/1, richiesta di Simone, massimo 30 secondi; `social/facebook/video-rifiuti.mp4`, 28 secondi, copertina `copertina-video-rifiuti-post.png`), in attesa del suo parere. Quattro passi numerati: scegli la zona, vedi oggi e domani, apri il calendario del mese, scaricalo in PDF. Poi il foglio vero da stampare e l'invito a scaricare l'app. Senza foto dei giornali. Si rifà con `node registra.cjs senza-foto solo=zona,rifiuti,mese` e `node video.cjs rifiuti senza-foto`.
+
+**Due formati** (1/1: Simone vedeva tagliato il video nel post di Facebook). Nei post si caricano i file che finiscono in `-post.mp4` (1080 x 1350), in `social/facebook/`: `video-rifiuti-post.mp4` e `video-presentazione-post.mp4`. Gli altri (1080 x 1920) servono solo per storie e reel. Si fanno aggiungendo `post` in fondo al comando, per esempio `node video.cjs rifiuti senza-foto post`.
 
 La musica si aggiunge da Instagram o Facebook al momento di pubblicare.
 
@@ -91,7 +93,7 @@ Si rifanno da `social/sorgenti/`: `node registra.cjs senza-foto`, `python giorna
 
 ## Testi dei post
 
-### Primo post della pagina Facebook (con `video-presentazione.mp4` o `immagine-post.png`)
+### Primo post della pagina Facebook (con `video-presentazione-post.mp4` o `immagine-post.png`)
 
 Testo scelto da Simone (31/12): tono professionale, senza domande o frasi da pubblicità, con un'icona per ogni servizio.
 
@@ -124,7 +126,7 @@ Primo commento, con le fonti:
 
 > Fonti dei dati: Asl Latina, Federfarma Latina, farmaciediturno.org, Progetto Ambiente, Astral, Cotral, Trenitalia, Ministero delle Imprese e del Made in Italy, Open-Meteo e OpenStreetMap. Le notizie restano dei giornali che le pubblicano e si leggono sui loro siti.
 
-### Post sulla raccolta differenziata (con `video-rifiuti.mp4`)
+### Post sulla raccolta differenziata (con `video-rifiuti-post.mp4`)
 
 > Raccolta differenziata: il calendario della tua zona, sempre a portata di mano.
 >
