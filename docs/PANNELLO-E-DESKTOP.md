@@ -125,7 +125,10 @@ Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app
 - **App e sito per computer:** regole in `app/js/messaggi.js` (le usa anche il pannello), finestra in `viste-messaggi.js`. Si chiude con "Ho capito", Indietro o Esc. Il telefono ricorda da solo l'ultimo letto (`al_messaggio`), niente parte verso di noi: l'informativa privacy lo dice.
 - **Con la finestra di aggiornamento:** stesso spazio, mai due insieme. Prima l'aggiornamento, poi il messaggio.
 - **Nessun APK nuovo:** la novità arriva dal sito.
-- **Prossimo passo, i sondaggi** (bozza in `app-prove/messaggi/colori-e-contenuti/`): solo totali per risposta nel database dei conteggi, un voto per telefono (chi cancella i dati può rivotare), prima si aggiorna l'informativa. Niente domande sul voto: nei 15 giorni prima delle elezioni è vietato diffonderne i risultati, anche se informali (legge 28/2000, art. 8).
+- **Sondaggi (0.43.0, approvati da Simone l'1/1, PR 186):** il titolo è la domanda, da 2 a 5 risposte (40 caratteri). **I risultati li vede solo l'admin** (Simone: "senza fare sapere i risultati di voto agli altri"): dopo "Vota" compare solo un grazie, e il server non manda i totali. Quel messaggio non torna più su quel dispositivo. Nel pannello si leggono i voti, anche dei messaggi passati; correggendo un messaggio le risposte non cambiano, per non mescolare i voti.
+  - Il voto va a `conta.aprilialive.it` (`admin/server/voti.mjs`), che controlla in `messaggi.json` che il sondaggio sia aperto e salva solo il totale di ogni risposta (tabella `voti`). Parte anche se le statistiche sono spente, perché è una scelta di chi vota: l'informativa lo spiega.
+  - **Limite:** "uno per dispositivo" lo ricorda il telefono. Chi cancella i dati, o sa programmare, può votare più volte: il risultato è indicativo.
+  - **Niente domande sul voto:** nei 15 giorni prima delle elezioni è vietato diffonderne i risultati, anche se informali (legge 28/2000, art. 8). Il pannello lo ricorda.
 
 ## 4. La versione desktop
 

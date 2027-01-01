@@ -104,9 +104,12 @@ export const OPERAZIONI = {
       return { ...f, distributori: { ...altri, ...(Object.keys(voce).length && { [id]: voce }) } };
     } };
   },
-  // Il messaggio all'apertura dell'app. Con id si corregge quello di adesso: chi l'ha già letto non lo rivede. Senza, ne esce uno nuovo.
-  messaggio({ id, titolo, testo: scritto, link, volte, fino, immagine }, { adesso }) {
-    serve(typeof scritto === 'string' && scritto.trim(), 'Manca il messaggio');
+  // Il messaggio all'apertura dell'app. Con id si corregge quello di adesso: chi l'ha già letto non lo rivede, e il sondaggio non cambia per non mescolare i voti. Senza, ne esce uno nuovo.
+  messaggio({ id, titolo, testo: scritto, link, volte, fino, immagine, risposte }, { adesso }) {
+    serve(!risposte || (Array.isArray(risposte) && risposte.length >= 2 && risposte.length <= MASSIMI.risposte), `Il sondaggio: da 2 a ${MASSIMI.risposte} risposte`);
+    const sondaggio = risposte ? { risposte: risposte.map((x, i) => testo(x, MASSIMI.risposta, `la risposta ${i + 1}`)) } : null;
+    serve(!sondaggio || new Set(sondaggio.risposte.map((x) => x.toLowerCase())).size === risposte.length, 'Due risposte sono uguali');
+    serve(typeof scritto === 'string' && (scritto.trim() || sondaggio), 'Manca il messaggio');
     const righe = scritto.replace(/\r/g, '').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(), fine = Date.parse(fino);
     serve(righe.length <= MASSIMI.testo, `Il messaggio: al massimo ${MASSIMI.testo} caratteri`);
     serve(typeof volte === 'string' && Object.hasOwn(VOLTE, volte), 'Scegli quante volte mostrarlo');
@@ -121,11 +124,11 @@ export const OPERAZIONI = {
     const nuova = typeof immagine === 'string' && /^data:image\/jpeg;base64,(\/9j\/[A-Za-z0-9+/]+={0,2})$/.exec(immagine)?.[1];
     serve(!immagine || nuova || nomeImmagine(immagine), 'Immagine non valida');
     const codice = adesso.toString(36);
-    const voce = { id: codice, titolo: testo(titolo, MASSIMI.titolo, 'il titolo'), testo: righe, link: porta, immagine: nuova ? `${codice}.jpg` : immagine || null, volte, dal: new Date(adesso).toISOString(), fino: new Date(fine).toISOString() };
+    const voce = { id: codice, titolo: testo(titolo, MASSIMI.titolo, 'il titolo'), testo: righe, link: porta, immagine: nuova ? `${codice}.jpg` : immagine || null, sondaggio, volte, dal: new Date(adesso).toISOString(), fino: new Date(fine).toISOString() };
     return { file: 'messaggi', frase: id ? 'messaggio corretto' : 'messaggio pubblicato', ...(nuova && { immagine: { nome: voce.immagine, contenuto: nuova } }), modifica: (f) => {
       if (!id) return { ...f, attivo: voce, passati: archivia(f) };
       serve(f?.attivo?.id === id, 'Questo messaggio non è più nell\'app: pubblicane uno nuovo');
-      return { ...f, attivo: { ...voce, id, dal: f.attivo.dal } };
+      return { ...f, attivo: { ...voce, id, dal: f.attivo.dal, sondaggio: f.attivo.sondaggio ?? null } };
     } };
   },
   messaggioTogli({ id }) {
