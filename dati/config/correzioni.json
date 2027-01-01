@@ -69,9 +69,27 @@
         "5d28c3a646b6"
       ],
       "quando": "2027-01-01T13:56:36.282Z"
+    },
+    {
+      "codice": "myd24dtj-1",
+      "ids": [
+        "cbc8c7ebcb5a",
+        "51ccbb3f40a6",
+        "d610faa3634a"
+      ],
+      "quando": "2027-01-01T13:57:13.591Z"
     }
   ],
   "storico": [
+    {
+      "codice": "myd24dtj",
+      "quando": "2027-01-01T13:57:13.591Z",
+      "cosa": "diverse",
+      "titolo": "Fratelli d’Italia Aprilia: “Perdere sì, rottamare no: la strana gestione dei tributi delle commissarie”",
+      "diverse": [
+        "myd24dtj-1"
+      ]
+    },
     {
       "codice": "myd245ud",
       "quando": "2027-01-01T13:57:03.253Z",
