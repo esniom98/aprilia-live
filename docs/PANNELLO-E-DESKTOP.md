@@ -131,7 +131,7 @@ Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app
   - **Limite:** "uno per dispositivo" lo ricorda il telefono. Chi cancella i dati, o sa programmare, può votare più volte: il risultato è indicativo.
   - **Niente domande sul voto:** nei 15 giorni prima delle elezioni è vietato diffonderne i risultati, anche se informali (legge 28/2000, art. 8). Il pannello lo ricorda.
 
-### 3.5 Unire le notizie, tasti rapidi, ultim'ora e storico (scelte di Simone dell'1/1/2027, da approvare prima della pubblicazione)
+### 3.5 Unire le notizie, tasti rapidi, ultim'ora e storico (scelte di Simone dell'1/1/2027, PR 190, da approvare prima della pubblicazione)
 Richiesta di Simone: accorpamento "un po' troppo macchinoso" e pannello "più intuitivo e funzionale". Tra tre proposte ha scelto la **scheda "Da unire"** (scartate: avviso dentro l'elenco, una domanda alla volta). Proposte e schermate vere in `app-prove/desktop-e-admin/pannello/proposte-2027-01-01/` e `versione-2027-01-01/`. Cambiano pannello e raccoglitore, non l'app.
 
 - **Da unire** (`admin/pubblico/js/unire.js`): il raccoglitore scrive in `stato.json` → `daUnire` le coppie di storie simili rimaste divise (`coppieDaUnire` in `raggruppa.mjs`, somiglianza almeno 0,25, mai quelle con date, età o nomi in contrasto). Il pannello ne fa gruppi: spunte, titolo che resta, "Unisci" o "Sono diverse". Sotto 0,3 la spunta è spenta. **Non unisce mai da solo.** Prova sulle notizie dell'1/1: 4 gruppi, 3 utili e uno sbagliato.
