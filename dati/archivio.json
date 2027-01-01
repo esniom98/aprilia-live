@@ -20,6 +20,23 @@
    "immagineVerificata": true
   },
   {
+   "id": "c294ea2664f6",
+   "titolo": "Un terreno privato trasformato in una discarica abusiva: scatta il sequestro",
+   "sottotitolo": "L'area, di circa 500 metri quadrati, è stata scoperta ad Aprilia, in località La Cogna, durante un controllo dei carabinieri forestali",
+   "link": "https://www.latinatoday.it/cronaca/discarica-abusiva-rifiuti-aprilia-31-dicembre-2026.html",
+   "immagine": "https://citynews-latinatoday.stgy.ovh/~media/original-hi/69575395592770/discarica-abusiva-aprilia-la-cogna.jpg",
+   "data": "2027-01-01T12:21:00.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "LatinaToday",
+   "fonteId": "latinatoday",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"sequestr\" nel titolo, \"carabinieri\" nel sottotitolo (11 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "733b708b89ff",
    "titolo": "Auguri di buon anno e appuntamento in Piazza Roma il 6 gennaio per la festa della Befana",
    "sottotitolo": "Aprilia – Tanti auguri per uno splendido anno nuovo dall’Associazione “Il Mercatino”. “Il primo appuntamento del...",
