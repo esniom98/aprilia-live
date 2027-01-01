@@ -142,26 +142,43 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 :root[data-testo="grande"] .barra .scritta, :root[data-testo="molto-grande"] .barra .scritta { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; text-align: center; line-height: 1.1; font-size: calc(11px * min(var(--scala-testo), 1.2)); } /* con il testo grande le scritte vanno a capo invece di tagliarsi */
 .barra button.attiva .pastiglia { background: color-mix(in srgb, var(--col) 26%, transparent); color: var(--col); }
 :root[data-contrasto-alto] .barra button.attiva .pastiglia { background: var(--col); color: var(--sfondo); }
-/* foglio "Altro": tutte le sezioni, Cerca, Salvate, Impostazioni */
+/* pannello "Sezioni": Impostazioni, tutte le sezioni, Condividi l'app */
 .altro-velo { position: absolute; left: 0; right: 0; top: 0; bottom: var(--hbarra, 64px); background: rgba(4, 9, 20, .6); display: flex; align-items: flex-end; z-index: 7; }
 .altro-foglio { width: 100%; max-height: 100%; overflow-y: auto; background: var(--sfondo); border-radius: 22px 22px 0 0; padding: 8px 16px 14px; animation: sale .2s ease-out; box-shadow: 0 -8px 30px rgba(0, 0, 0, .35); }
 .altro-maniglia { width: 40px; height: 5px; border-radius: 3px; background: var(--linea); margin: 2px auto 10px; }
-.altro-foglio h3 { margin: 14px 2px 8px; font-size: calc(13px * var(--scala-testo)); letter-spacing: 1px; text-transform: uppercase; color: var(--secondario); }
-.altro-112 { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--rosso); background: color-mix(in srgb, var(--rosso) 14%, transparent); color: var(--testo); text-decoration: none; }
-.altro-112 strong { font-size: calc(26px * var(--scala-testo)); color: var(--rosso); font-weight: 800; }
-.altro-112 span { font-size: calc(13px * var(--scala-testo)); line-height: 1.25; color: var(--secondario); }
-.altro-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-:root[data-testo="molto-grande"] .altro-griglia { grid-template-columns: repeat(2, 1fr); }
-.altro-tessera { background: var(--scheda); border-radius: 16px; border: 2px solid transparent; padding: 12px 6px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: calc(13px * var(--scala-testo)); font-weight: 700; color: var(--testo); text-align: center; line-height: 1.15; min-height: 88px; }
-.altro-tessera.attiva { border-color: var(--col); }
-.altro-tessera .simbolo { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--col); color: var(--sfondo); }
-.altro-tessera svg, .altro-riga svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.altro-righe { margin-top: 12px; background: var(--scheda); border-radius: 16px; overflow: hidden; }
-.altro-riga { width: 100%; display: flex; align-items: center; gap: 12px; padding: 0 14px; min-height: calc(50px * min(var(--scala-testo), 1.2)); border: 0; border-top: 1px solid var(--linea); background: none; font-size: calc(15px * var(--scala-testo)); font-weight: 600; color: var(--testo); text-align: left; }
-.altro-riga:first-child { border-top: 0; }
-.altro-riga svg { color: var(--secondario); flex: none; }
-.altro-riga small { margin-left: auto; color: var(--secondario); font-size: calc(12px * var(--scala-testo)); font-weight: 500; }
-/* tasti in alto a destra (lente e segnalibro nelle Notizie, Impostazioni nel menù) */
+.sez-testa { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.sez-testa h2 { margin: 0; font-size: calc(19px * var(--scala-testo)); font-weight: 800; letter-spacing: -.3px; }
+.sez-impostazioni { display: flex; align-items: center; gap: 7px; min-height: var(--tocco); padding: 0 14px 0 11px; border: 0; border-radius: 28px; background: var(--accento); color: var(--su-accento); font-size: calc(15px * min(var(--scala-testo), 1.2)); font-weight: 800; }
+.sez-impostazioni svg, .sez-condividi svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* schede con l'oggetto a destra: lo sfondo è il colore del bordo sinistro dell'immagine, che ci sfuma dentro */
+.sez-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sez-tessera { position: relative; display: flex; align-items: center; height: 58px; min-height: var(--tocco); padding: 0 12px; border: 0; border-radius: 16px; overflow: hidden; background: var(--fondo, #2F4E9E); color: #FFFFFF; text-align: left; }
+.sez-tessera[data-sezione="notizie"] { --fondo: #0743BC; } .sez-tessera[data-sezione="meteo"] { --fondo: #046AC6; } .sez-tessera[data-sezione="farmacie"] { --fondo: #005230; }
+.sez-tessera[data-sezione="rifiuti"] { --fondo: #511BAD; } .sez-tessera[data-sezione="bus"] { --fondo: #006C75; } .sez-tessera[data-sezione="necrologi"] { --fondo: #2D3341; }
+.sez-tessera[data-sezione="numeri"] { --fondo: #9F1E03; } .sez-tessera[data-sezione="carburanti"] { --fondo: #A04C00; }
+.sez-tessera:last-child:nth-child(odd) { grid-column: 1 / -1; } /* numero dispari: l'ultima è larga, niente posti vuoti */
+.sez-tessera img { position: absolute; right: 0; top: 0; height: 100%; width: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); }
+.sez-tessera svg { position: absolute; right: 14px; top: 50%; width: 34px; height: 34px; margin-top: -17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sez-tessera span { position: relative; font-size: calc(14.5px * var(--scala-testo)); font-weight: 800; letter-spacing: -.2px; line-height: 1.1; white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+.sez-tessera[aria-current] { box-shadow: 0 0 0 2px var(--sfondo), 0 0 0 4px var(--attivo); }
+/* l'autobus è l'oggetto più largo: dove il nome ha bisogno di posto esce un po' dal bordo */
+:root[data-testo="grande"] .sez-tessera { height: 62px; }
+:root[data-testo="grande"] .sez-tessera[data-sezione="bus"] img { right: -18px; }
+@media (max-width: 345px) {
+  .sez-tessera { padding: 0 9px; } .sez-tessera span { font-size: calc(13.5px * var(--scala-testo)); }
+  .sez-tessera[data-sezione="bus"] img { right: -14px; }
+  :root[data-testo="grande"] .sez-griglia { grid-template-columns: 1fr; gap: 6px; }
+  :root[data-testo="grande"] .sez-tessera[data-sezione="bus"] img { right: 0; }
+}
+:root[data-testo="molto-grande"] .sez-griglia { grid-template-columns: 1fr; gap: 6px; }
+:root[data-testo="molto-grande"] .sez-tessera { height: 52px; }
+.sez-condividi { width: 100%; margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 0; border-radius: 16px; background: linear-gradient(120deg, #FFFFFF, #DCEBFA); color: #0A1C2E; box-shadow: inset 0 0 0 1px rgba(10, 28, 46, .12); text-align: left; }
+.sez-condividi .sez-segno { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #0F72B5; color: #FFFFFF; }
+.sez-condividi strong, .sez-condividi small { display: block; line-height: 1.2; }
+.sez-condividi strong { font-size: calc(17px * var(--scala-testo)); font-weight: 800; letter-spacing: -.3px; }
+.sez-condividi small { font-size: calc(12.5px * var(--scala-testo)); font-weight: 600; }
+:root[data-contrasto-alto] :is(.sez-tessera:not([aria-current]), .sez-condividi) { box-shadow: inset 0 0 0 2px var(--linea); }
+/* tasti in alto a destra (lente e segnalibro nelle Notizie, Condividi nel menù) */
 .testa-tasti { flex: none; display: flex; gap: 4px; margin-left: 6px; }
 .testa-tasti[hidden] { display: none; }
 .testa-tasto { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--scheda); color: var(--testo); display: grid; place-items: center; padding: 0; }

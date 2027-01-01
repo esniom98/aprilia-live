@@ -52,6 +52,24 @@ Richiesta di Simone: "migliorare il menù in basso (quello della navigazione) me
 
 **Consiglio: A.** Risolve tutti e sei i punti, è il modo più usato dalle app di servizi (tasti fissi con le sezioni principali + "Altro") e tiene insieme menù e barra con gli stessi colori. Dalla B si può aggiungere più avanti la **ricerca in tutta l'app**, come prima riga del foglio Altro. Cosa cambia quando Simone sceglie: `index.html` (tasti della barra), `main.js` (tasto acceso per sezione, foglio Altro che si chiude anche con Indietro), `viste.js` (lente e segnalibro nella testata delle Notizie, scelta dei tasti nelle Impostazioni), `stile.css` (pastiglia colorata con `--c-<sezione>`), `memoria.js` (tasti scelti). Le bozze sono disegnate sopra l'app vera (stessi dati e stili), quindi sono fedeli.
 
+### Pannello "Sezioni" più bello (1 gennaio 2027, versione 0.45.0, approvata l'1/1, PR 191)
+
+Richiesta di Simone: via il 112, "Cerca nelle notizie" e "Notizie salvate"; "Condividi l'app" più visibile; pannello più accattivante. Schermate in `app-prove/pannello-sezioni/` (`confronto.png`, scuro e chiaro; `com-e-ora.png`).
+
+- **Cosa resta raggiungibile:** Cerca e Salvate sono in alto a destra nella pagina Notizie; il 112 è in cima a Numeri utili (un tocco in più di prima). Le Impostazioni si aprono **solo** da questo pannello: restano, come tasto in alto a destra.
+- **1 · Oggetti realistici** (**scelta**): due colonne con gli oggetti 3D delle anteprime dei link, fascia arancione "Condividi l'app" in fondo. Le immagini vanno ritagliate e alleggerite; manca l'oggetto per le Elezioni. Con il testo molto grande alcuni nomi toccano l'oggetto: da sistemare nello sviluppo.
+- **2 · Con i dati di oggi**: ogni scheda ha una riga viva (farmacia di turno, raccolta, prezzo); il codice da inquadrare è già nel pannello. Ripete in parte il menù; con il testo molto grande bisogna scorrere.
+- **3 · Tutto a colori**: tre colonne, "Condividi l'app" riempie il nono posto. La più bassa e leggera; quando si accendono le Elezioni il nono posto si perde.
+
+**Scelta di Simone: la 1, "ma più compatta e le impostazioni con il simbolo dell'ingranaggio".** Costruita nella 0.45.0 (`viste-barra.js` `apriAltro`, stili `.sez-*`), schermate in `app-prove/pannello-sezioni/versione-0.45.0/`:
+- schede alte 58 punti (nella proposta 92): nome a sinistra, oggetto a destra; il pannello scende da 570 a 415 punti e non si scorre;
+- oggetti in `app/icone/sezioni/` (8 immagini, circa 37 KB in tutto, in copia anche senza rete), ritagliati con `app-prove/pannello-sezioni/sorgenti/ritaglia.py`; il colore di ogni scheda è quello del bordo dell'immagine;
+- testo grande: schede un po' più alte; testo molto grande: una colonna sola. Sezione aperta: contorno del colore dell'app;
+- con le Elezioni accese le schede sono nove: l'ultima prende tutta la riga, con il simbolo dell'urna;
+- "Condividi l'app" apre il pannello di sempre, con il codice e "Manda a qualcuno".
+
+**Ritocchi (1/1): scelta la 2, "Condividi bianco, Impostazioni azzurro".** Simone: "il colore del pulsante condividi no. Impostazioni deve essere ben visibile". Tre versioni in `app-prove/pannello-sezioni/condividi-e-impostazioni/`: 1 affiancati in fondo, Condividi nel colore dell'app e Impostazioni bianco; 2 Condividi bianco in fondo, Impostazioni in alto nel colore principale dello stile (azzurro in Cielo, lime in Aprilia Live scuro); 3 due fasce larghe una sotto l'altra.
+
 ## 2. Tre bozze grafiche (cartella `app-prove/menu-iniziale/`)
 
 `confronto.png` le mette affiancate, scure sopra e chiare sotto. Dati di esempio.
