@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "73eaac0f4461",
+   "titolo": "Ad Aprilia apre la Casa della Befana: un viaggio tra magia, tradizioni e saper fare",
+   "sottotitolo": "Aprilia – Il 5 e 6 gennaio 2027 l’Accademia del Fare – Radici e Ali apre...",
+   "link": "https://www.aprilianews.it/eventi/ad-aprilia-apre-la-casa-della-befana-un-viaggio-tra-magia-tradizioni-e-saper-fare/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2027/01/BF-750x1060.jpeg",
+   "data": "2027-01-01T11:09:05.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/BF-750x1060.jpeg"
+  },
+  {
    "id": "478aae212e57",
    "titolo": "Aprilia, cambiamenti per il trasporto disabili: più finanziamenti e il sistema a voucher per le famiglie",
    "sottotitolo": "Ad Aprilia, per una visita specialistica o una terapia, chi non può spostarsi autonomamente deve affrontare viaggi anche superiori a 100 chilometri. E per molte famiglie…",
