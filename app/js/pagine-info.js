@@ -70,10 +70,10 @@ function privacy({ conta }) {
         { nome: 'Base giuridica', testo: `Il ${INTERESSE} a informare la città, nel rispetto della libertà di informazione (articolo 85)` },
         { nome: 'Per quanto', testo: 'Le notizie si vedono per 7 giorni e restano 30 giorni in archivio; i necrologi si vedono per 30 giorni. Qualche copia tecnica può durare di più' }] },
       ...(conta ? [{ nome: 'Sondaggi', righe: [
-        { nome: 'Quali', testo: 'La risposta che scegli, solo se tocchi "Vota". Non le uniamo niente che riconosca te o il tuo dispositivo' },
-        { nome: 'A cosa servono', testo: 'A sapere cosa pensa chi usa l\'app. I risultati li vediamo solo noi' },
+        { nome: 'Quali', testo: 'La risposta che scegli, solo se tocchi "Vota". In quel momento il server legge anche l\'indirizzo di rete e il tipo di browser, e li trasforma in un codice che non contiene l\'indirizzo. Il codice non è collegato alla tua risposta' },
+        { nome: 'A cosa servono', testo: 'A sapere cosa pensa chi usa l\'app. I risultati li vediamo solo noi. Il codice serve solo a fermare i voti ripetuti' },
         { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
-        { nome: 'Per quanto', testo: 'Restano solo i totali di ogni risposta, che non riguardano nessuna persona' }] }, { nome: 'Statistiche', righe: [
+        { nome: 'Per quanto', testo: 'Il codice si cancella entro un giorno dalla chiusura del sondaggio. Restano solo i totali di ogni risposta, che non riguardano nessuna persona' }] }, { nome: 'Statistiche', righe: [
         { nome: 'A cosa servono', testo: 'A sapere quanto si usa l\'app, quanti leggono i nostri messaggi e cosa migliorare' },
         { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
         { nome: 'Per quanto', testo: 'Restano solo i totali, che non riguardano nessuna persona' }] }] : [])] },
