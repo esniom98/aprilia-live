@@ -1,6 +1,32 @@
 {
  "articoli": [
   {
+   "id": "47a38e45e494",
+   "titolo": "Aprilia, milioni per le opere: «I finanziamenti non sono casuali»",
+   "sottotitolo": "Il Coordinamento dei Consorzi sul lavoro svolto con Regione, Ato 4 e Acqualatina. Gabriele: «Il Comune incapace di programmare interventi». L'articolo Aprilia, milioni per le…",
+   "link": "https://www.latinanews.eu/aprilia-milioni-per-le-opere-i-finanziamenti-non-sono-casuali/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2026/06/coordinamento-consorzio-borgate_aprilia.jpeg",
+   "data": "2027-01-01T09:02:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "acqualatina",
+    "aprilia",
+    "collettore",
+    "consorzi",
+    "finanziamento",
+    "gabriele",
+    "periferie",
+    "regione"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "politica",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"finanziament\" nel titolo, \"il comune\" nel sottotitolo (3 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2026/06/coordinamento-consorzio-borgate_aprilia.jpeg"
+  },
+  {
    "id": "2e2223919189",
    "titolo": "Aprilia, discarica abusiva a La Cogna: sequestrati 500 metri quadrati di terreno",
    "sottotitolo": "I Forestali hanno scoperto un accumulo incontrollato di rifiuti pericolosi e non pericolosi su un lotto privato di circa mille metri quadrati L'articolo Aprilia, discarica abusiva…",
