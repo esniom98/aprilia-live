@@ -115,6 +115,15 @@ Richiesta di Simone: più professionale, raggiungibile anche dall'app, installaz
 
 **Prossima parte, in ordine:** storico con "annulla", avvisi all'admin quando qualcosa si rompe o scade, avvisi ai cittadini.
 
+### 3.4 Messaggi all'apertura dell'app (proposta dell'1/1, in attesa della scelta di Simone; niente è ancora costruito)
+Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app", scritto nel pannello. Schermate in `app-prove/messaggi/` (`confronto.png`, `pannello/`); i testi sono di esempio.
+
+- **Tre forme:** A finestra con "Ho capito"; B riquadro nel menù, si chiude con la X; C (consigliata) finestra la prima volta, poi una riga nel menù fino alla scadenza, che riapre il messaggio.
+- **Quante volte:** di norma una volta sola per telefono; nel pannello si può scegliere "una volta al giorno" o "a ogni apertura". Scadenza sempre obbligatoria. Il telefono ricorda da solo quali messaggi ha già mostrato: nessun dato inviato.
+- **Pannello:** pagina "Messaggi" in Contenuti, con titolo, testo, link facoltativo, date, anteprima, bozza e messaggi passati.
+- **Con la finestra di aggiornamento:** mai due finestre insieme. Prima l'aggiornamento, poi il messaggio.
+- **Nessun APK nuovo:** la funzione arriva dal sito, come le altre modifiche. Poi ogni messaggio è solo un file di dati, come le notizie.
+
 ## 4. La versione desktop
 
 **Scelta il 24/12: la proposta 9, "la 4 migliorata"**, con il meteo ben visibile. Schermate: `schede/tutte-chiaro.png` e `schede/tutte-scuro.png`, più una per scheda.
