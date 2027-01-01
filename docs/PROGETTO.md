@@ -661,6 +661,8 @@ La presenza e l'indirizzo dei feed RSS di ogni sito si verifica nel primo giro d
 
 ## 12. Documenti collegati
 
+- **Presentazione per i social** (31 dicembre): `docs/SOCIAL.md` (stili del carosello, video, pagina Facebook, regole e testi dei post); immagini e video in `social/` nella cartella del progetto. Scelto il fondo chiaro.
+
 - **App Android e installazione** (28 dicembre): `docs/APP-ANDROID.md`; chiave di firma in `play-store/chiave/` nella cartella del progetto.
 
 - **Richiesta del calendario turni 2027**: `docs/RICHIESTA-ASL.md`.
