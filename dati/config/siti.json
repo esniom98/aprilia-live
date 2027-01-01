@@ -268,5 +268,14 @@
     "soloAprilia": "nazionale",
     "attivo": true,
     "ambito": "provincia"
+  },
+  {
+    "id": "grnet",
+    "nome": "GrNet.it",
+    "sito": "https://www.grnet.it",
+    "feed": "https://www.grnet.it/feed/",
+    "soloAprilia": "nazionale",
+    "attivo": true,
+    "ambito": "provincia"
   }
 ]
