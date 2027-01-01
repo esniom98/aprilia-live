@@ -52,6 +52,15 @@ Richiesta di Simone: "migliorare il menù in basso (quello della navigazione) me
 
 **Consiglio: A.** Risolve tutti e sei i punti, è il modo più usato dalle app di servizi (tasti fissi con le sezioni principali + "Altro") e tiene insieme menù e barra con gli stessi colori. Dalla B si può aggiungere più avanti la **ricerca in tutta l'app**, come prima riga del foglio Altro. Cosa cambia quando Simone sceglie: `index.html` (tasti della barra), `main.js` (tasto acceso per sezione, foglio Altro che si chiude anche con Indietro), `viste.js` (lente e segnalibro nella testata delle Notizie, scelta dei tasti nelle Impostazioni), `stile.css` (pastiglia colorata con `--c-<sezione>`), `memoria.js` (tasti scelti). Le bozze sono disegnate sopra l'app vera (stessi dati e stili), quindi sono fedeli.
 
+### Pannello "Sezioni" più bello: tre proposte (1 gennaio 2027, da scegliere)
+
+Richiesta di Simone: via il 112, "Cerca nelle notizie" e "Notizie salvate"; "Condividi l'app" più visibile; pannello più accattivante. Schermate in `app-prove/pannello-sezioni/` (`confronto.png`, scuro e chiaro; `com-e-ora.png`).
+
+- **Cosa resta raggiungibile:** Cerca e Salvate sono in alto a destra nella pagina Notizie; il 112 è in cima a Numeri utili (un tocco in più di prima). Le Impostazioni si aprono **solo** da questo pannello: restano, come tasto in alto a destra.
+- **1 · Oggetti realistici** (consigliata): due colonne con gli oggetti 3D delle anteprime dei link, fascia arancione "Condividi l'app" in fondo. Le immagini vanno ritagliate e alleggerite; manca l'oggetto per le Elezioni. Con il testo molto grande alcuni nomi toccano l'oggetto: da sistemare nello sviluppo.
+- **2 · Con i dati di oggi**: ogni scheda ha una riga viva (farmacia di turno, raccolta, prezzo); il codice da inquadrare è già nel pannello. Ripete in parte il menù; con il testo molto grande bisogna scorrere.
+- **3 · Tutto a colori**: tre colonne, "Condividi l'app" riempie il nono posto. La più bassa e leggera; quando si accendono le Elezioni il nono posto si perde.
+
 ## 2. Tre bozze grafiche (cartella `app-prove/menu-iniziale/`)
 
 `confronto.png` le mette affiancate, scure sopra e chiare sotto. Dati di esempio.
