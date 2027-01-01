@@ -19,11 +19,14 @@ export async function caricaAdesso() { dati.adesso = await chiedi('/api/adesso')
 /** I dispositivi che entrano con l'impronta; se non si leggono, null. */
 export async function caricaImpronte() { dati.impronte = await chiedi('/api/impronte').catch(() => null); }
 
+/** I voti dei sondaggi; se non si leggono, null. */
+export async function caricaVoti() { dati.voti = await chiedi('/api/voti').catch(() => null); }
+
 export async function carica(nomi = FILE) {
-  const esiti = await Promise.allSettled([...nomi.map((n) => chiedi(`/api/file/${n}`)), chiedi('/api/conteggi'), chiedi('/api/sicurezza'), caricaAdesso(), caricaImpronte()]);
+  const esiti = await Promise.allSettled([...nomi.map((n) => chiedi(`/api/file/${n}`)), chiedi('/api/conteggi'), chiedi('/api/sicurezza'), caricaAdesso(), caricaImpronte(), caricaVoti()]);
   nomi.forEach((n, i) => { if (esiti[i].status === 'fulfilled') dati[n] = esiti[i].value; });
-  dati.conteggi = esiti.at(-4).value ?? dati.conteggi ?? null;
-  dati.sicurezza = esiti.at(-3).value ?? dati.sicurezza ?? null;
+  dati.conteggi = esiti.at(-5).value ?? dati.conteggi ?? null;
+  dati.sicurezza = esiti.at(-4).value ?? dati.sicurezza ?? null;
   const manca = NECESSARI.findIndex((n) => !dati[n]);
   if (manca >= 0) throw esiti[nomi.indexOf(NECESSARI[manca])].reason;
 }
