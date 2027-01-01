@@ -1,6 +1,23 @@
 {
  "articoli": [
   {
+   "id": "c7d9076f3077",
+   "titolo": "Meteo Aprilia, 2 gennaio 2027: piogge in aumento e cielo coperto",
+   "sottotitolo": "Ad Aprilia il 2 gennaio 2027 si prospetta una giornata molto nuvolosa: scopri quando sono previste le piogge più intense.",
+   "link": "https://www.studio93.it/meteo-aprilia-2-gennaio-2027-piogge-in-aumento-e-cielo-coperto",
+   "immagine": "https://cdn12.webmaster360.it/2027/01/covers/j7ahB8ZcwPsmYE4WI3b6gaFIC49LJLqgdno826GE.jpg",
+   "data": "2027-01-01T14:00:06.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "b587fa1753f8",
    "titolo": "Aprilia, per la Befana torna \"Scambialo\" in Piazza Roma",
    "sottotitolo": "Fino a 8 capi puliti e in ottimo stato da scambiare con ticket per dare nuova vita ad abiti e accessori. Previsto anche un assaggio di dolci",
