@@ -11,6 +11,13 @@ export const urlImmagine = (nome) => (nomeImmagine(nome) ? `${DATI}messaggi/${no
 /** Il messaggio è scritto bene e non è scaduto? */
 export const messaggioValido = (m, adesso) => !!m && typeof m.id === 'string' && !!m.id && typeof m.titolo === 'string' && !!m.titolo.trim() && typeof m.testo === 'string' && Object.hasOwn(VOLTE, m.volte ?? '') && Date.parse(m.fino) > adesso;
 
+/** I messaggi com'è giusto vederli adesso: quelli in programma arrivati alla loro ora prendono il posto di quello di prima. */
+export function aggiorna(f, adesso) {
+  const inizio = (m) => Date.parse(m.dal), programma = [...(f?.programma ?? [])].sort((a, b) => inizio(a) - inizio(b)), partiti = programma.filter((m) => inizio(m) <= adesso).reverse();
+  const tutti = [...partiti, f?.attivo].filter(Boolean);
+  return { ...f, attivo: tutti[0] ?? null, passati: [...tutti.slice(1), ...(f?.passati ?? [])].slice(0, 20), programma: programma.filter((m) => inizio(m) > adesso) };
+}
+
 /** Le risposte del sondaggio (da 2 a 5), o null se il messaggio non ne ha uno. */
 export const risposteDi = (m) => { const r = m?.sondaggio?.risposte; return Array.isArray(r) && r.length >= 2 && r.length <= MASSIMI.risposte && r.every((x) => typeof x === 'string' && x.trim()) ? r : null; };
 /** La scritta sul tasto che chiude: quella scelta nel pannello, altrimenti quella di sempre. */

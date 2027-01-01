@@ -6,7 +6,7 @@ import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate } from './memoria.js';
 import { statoSito } from './pc-stato.js';
 import { componi } from './pc.js';
-import { indirizzo, leggiIndirizzo, titoloPagina } from './indirizzi.js';
+import { indirizzo, leggiIndirizzo, paginaNostra, titoloPagina } from './indirizzi.js';
 import { applicaTema } from './stili.js';
 import { condividi } from './condividi.js';
 import { attivaConteggio, seguiScelta, contaScheda, contaArticolo } from './conta.js';
@@ -211,7 +211,7 @@ if (!contenuto.querySelector('.pc-corpo')) { document.title = titolo(); prendiVi
 const riguarda = () => { if (!document.hidden && pronto) carica(...Object.keys(FILE)); };
 setInterval(riguarda, MINUTI_RICONTROLLO * 60e3);
 document.addEventListener('visibilitychange', riguarda);
-const messaggio = () => { if (!document.hidden) controllaMessaggio($('aggiornamento'), (url) => window.open(url, '_blank', 'noopener')); };
+const messaggio = () => { if (!document.hidden) controllaMessaggio($('aggiornamento'), (url) => { const vista = paginaNostra(url); if (vista) apri(indirizzo(vista)); else window.open(url, '_blank', 'noopener'); }); };
 messaggio();
 document.addEventListener('visibilitychange', messaggio);
 // "tra 7 min", "22 min fa", farmacie aperte: restano veri anche se la pagina è aperta da un po'

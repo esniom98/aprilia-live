@@ -9,8 +9,9 @@ import { conta } from '../server/conta.mjs';
 import { righeDa, somma, presenza, leggiTotali, leggiAdesso, chiudiGiornata } from '../server/totali.mjs';
 import { apertura, momento } from '../../app/js/presenze.js';
 import { githubFinto, databaseFinto } from './finti.mjs';
-import { RACCOLTA } from '../pubblico/js/raccolta.js';
-import { nomeImmagine } from '../../app/js/messaggi.js';
+import { RACCOLTA, PAGINE, MODELLI, daCompletare } from '../pubblico/js/raccolta.js';
+import { paginaNostra } from '../../app/js/indirizzi.js';
+import { nomeImmagine, risposteDi, MASSIMI } from '../../app/js/messaggi.js';
 
 const ADESSO = Date.parse('2026-12-24T15:00:00Z');
 const CASA = 'https://admin.aprilialive.it';
@@ -391,7 +392,7 @@ test('sondaggi: si vota solo quello aperto, si salvano solo i totali, e il panne
   assert.equal((await voto({ voto: 'm1', risposta: 0 }, undefined, Date.parse('2026-12-31'))).status, 409, 'scaduto');
   adesso = null; assert.equal((await voto({ voto: 'm1', risposta: 0 })).status, 409, 'tolto');
   const p = await rispondi(new Request(`${CASA}/api/voti`), { ...env, CONTEGGI: db }, { entra: async () => 'x' });
-  assert.deepEqual(await p.json(), { m1: { 0: 1, 1: 2 } });
+  assert.deepEqual(await p.json(), { voti: { m1: { 0: 1, 1: 2 } }, letture: {} });
   assert.equal((await rispondi(new Request(`${CASA}/api/voti`), { ...env, CONTEGGI: db }, { entra: async () => null })).status, 403);
 });
 test('sondaggi: le risposte si controllano, e correggendo il messaggio non cambiano', async () => {
@@ -412,4 +413,43 @@ test('raccolta dei messaggi: ogni immagine c\'è, è leggera e si può pubblicar
   }
   await salva(gh, { operazione: 'messaggio', id: null, titolo: 'Avviso', testo: 'Testo', volte: 'una', fino: '2026-12-30T07:00:00Z', immagine: 'avviso.jpg' });
   assert.deepEqual([JSON.parse(gh.file[via]).attivo.immagine, gh.salvataggi.length], ['avviso.jpg', 1], 'l\'immagine non si ricarica');
+});
+test('pagine e modelli dei messaggi: le pagine ci sono nell\'app, i modelli stanno nei limiti', () => {
+  const file = Object.values(RACCOLTA).flat().map(([f]) => `${f}.jpg`);
+  for (const [url, p] of Object.entries(PAGINE)) { assert.ok(paginaNostra(url), url); assert.ok(file.includes(p.immagine)); assert.ok(`Apri ${p.nome}`.length <= MASSIMI.tasto); }
+  for (const m of Object.values(MODELLI)) {
+    assert.ok(m.titolo.length <= MASSIMI.titolo && m.testo.length <= MASSIMI.testo && (!m.immagine || file.includes(m.immagine)), m.nome);
+    assert.ok(daCompletare(`${m.titolo} ${m.testo}`), `${m.nome}: qualcosa da completare c'è sempre`);
+  }
+  assert.equal(daCompletare('Tutto scritto'), null);
+});
+test('messaggi in programma: escono da soli, e fino ad allora si cambiano o si annullano', async () => {
+  const via = 'dati/messaggi.json', gh = githubFinto({ [via]: JSON.stringify({ attivo: null, passati: [] }) }), ora = () => JSON.parse(gh.file[via]);
+  const base = { operazione: 'messaggio', id: null, titolo: 'Adesso', testo: 'Testo', volte: 'una', fino: '2026-12-30T07:00:00Z' }, dopo = { ...base, titolo: 'Dopo', dal: '2026-12-26T08:00:00Z', risposte: ['a', 'b'] };
+  await salva(gh, base); await salva(gh, dopo, {}, { adesso: ADESSO + 1 });
+  const p = ora().programma[0];
+  assert.deepEqual([ora().attivo.titolo, p.titolo, p.dal], ['Adesso', 'Dopo', '2026-12-26T08:00:00.000Z']);
+  await salva(gh, { ...dopo, id: p.id, titolo: 'Cambiato', risposte: ['c', 'd'] });
+  assert.deepEqual([ora().programma.length, ora().programma[0].id, ora().programma[0].titolo, risposteDi(ora().programma[0])], [1, p.id, 'Cambiato', ['c', 'd']]);
+  // arrivata l'ora: una modifica qualsiasi lo trova già uscito
+  const poi = { adesso: Date.parse('2026-12-26T09:00:00Z') };
+  await salva(gh, { ...base, id: p.id, titolo: 'Corretto' }, {}, poi);
+  assert.deepEqual([ora().attivo.titolo, ora().attivo.dal, ora().programma, ora().passati.map((m) => m.titolo)], ['Corretto', p.dal, [], ['Adesso']]);
+  // pubblicare subito uno in programma, e annullarne un altro
+  await salva(gh, { ...dopo, dal: '2026-12-28T08:00:00Z' }, {}, { adesso: poi.adesso + 1 }); await salva(gh, { ...dopo, titolo: 'Altro', dal: '2026-12-27T08:00:00Z' }, {}, { adesso: poi.adesso + 2 });
+  const [uno, due] = ora().programma;
+  await salva(gh, { operazione: 'messaggioTogli', id: uno.id }, {}, poi); await salva(gh, { ...base, id: due.id, titolo: 'Subito' }, {}, poi);
+  assert.deepEqual([ora().attivo.id, ora().attivo.titolo, ora().programma, ora().passati.length], [due.id, 'Subito', [], 2]);
+  for (const [male, frase] of [[{ dal: '2026-12-01' }, /già passato/], [{ dal: 'x' }, /già passato/], [{ dal: '2026-12-31T08:00:00Z' }, /prima dell/], [{ dal: '2026-12-27T08:00:00Z', id: due.id }, /già uscito/]]) assert.match((await salva(gh, { ...base, ...male }, {}, poi)).errore, frase);
+  for (let i = 0; i < 5; i++) assert.equal((await salva(gh, dopo.dal && { ...dopo, dal: '2026-12-28T08:00:00Z' }, {}, { adesso: poi.adesso + 10 + i })).codice, 200);
+  assert.match((await salva(gh, { ...dopo, dal: '2026-12-28T08:00:00Z' }, {}, { adesso: poi.adesso + 20 })).errore, /già 5/);
+});
+test('letture: si contano solo quelle del messaggio che è nell\'app', async () => {
+  const db = databaseFinto(), m = (id, dal) => ({ id, titolo: 'T', testo: '', volte: 'una', dal, fino: '2026-12-30T07:00:00Z' });
+  const finto = async () => Response.json({ attivo: m('a', '2026-12-24T07:00:00Z'), programma: [m('b', '2026-12-26T07:00:00Z')] });
+  const letto = (id, quando = ADESSO) => conta(new Request('https://conta.aprilialive.it/', { method: 'POST', headers: { origin: 'https://aprilialive.it' }, body: JSON.stringify({ letto: id }) }), { CONTEGGI: db }, quando, finto);
+  for (const x of ['a', 'a', 'b', 'altro', null, { x: 1 }]) { const r = await letto(x); assert.deepEqual([r.status, await r.text()], [204, '']); }
+  await letto('b', Date.parse('2026-12-27'));
+  const p = await rispondi(new Request(`${CASA}/api/voti`), { ...env, CONTEGGI: db }, { entra: async () => 'x' });
+  assert.deepEqual((await p.json()).letture, { a: 2, b: 1 });
 });

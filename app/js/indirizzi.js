@@ -44,3 +44,8 @@ export function leggiIndirizzo({ pathname, hash }, vere = pagineVere()) {
   const zona = vista === 'rifiuti' ? Number(/^zona-([1-6])$/.exec(resto ?? '')?.[1]) || null : null;
   return { vista, zona, categoria: vista === 'home' && /^[a-z]+$/.test(resto ?? '') ? resto : null };
 }
+
+/** La pagina dell'app a cui porta un indirizzo di aprilialive.it; null se è un altro sito o una pagina che nell'app non c'è. */
+export function paginaNostra(url) {
+  try { const u = new URL(url); return u.hostname === 'aprilialive.it' ? leggiIndirizzo({ pathname: u.pathname, hash: '' }, true).vista : null; } catch { return null; }
+}

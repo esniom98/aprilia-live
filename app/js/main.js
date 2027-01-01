@@ -5,7 +5,7 @@ import { scaricaJson } from './dati.js';
 import { impostazioni as memImp, salvate as memSalvate, cache, cacheMeteo, cacheFarmacie, cacheRifiuti, cacheTurno, cacheCalendario, cacheNecrologi, cacheNumeri, cacheCarburanti, cacheReti, cacheElezioni, cacheElNotizie, pannello } from './memoria.js';
 import { meteoValido } from './meteo.js';
 import { ordineSchede, urlSicuro, storiaDelLink, oraAggiornamento, categoriaVicina, datiFermi, datiPiuVecchi } from './logica.js';
-import { indirizzo, leggiIndirizzo } from './indirizzi.js';
+import { indirizzo, leggiIndirizzo, paginaNostra } from './indirizzi.js';
 import { attivaTira } from './tira.js';
 import { attivaIndietro } from './indietro.js';
 import { attivaScorrimento } from './scorri.js';
@@ -482,7 +482,7 @@ if (ctx.vista === 'rifiuti') caricaCosaButto(); // aperta da un collegamento dir
 const copieComplete = !!(ctx.dati.storie.length && ctx.meteo && ctx.rifiuti && ctx.farmacie && ctx.necrologi);
 setTimeout(chiudiAvvio, copieComplete ? 1500 : 3000); // con le ultime copie sul telefono basta poco (si vede già un menù pieno); la prima volta fino a 3 secondi
 // prima l'aggiornamento, poi il messaggio dell'admin: una finestra alla volta
-const controllaFinestre = async () => { await controllaAggiornamento($('aggiornamento')); controllaMessaggio($('aggiornamento'), apriArticolo); };
+const controllaFinestre = async () => { await controllaAggiornamento($('aggiornamento')); controllaMessaggio($('aggiornamento'), (url) => { const vista = paginaNostra(url); if (vista) ctx.vai(vista); else apriArticolo(url); }); };
 controllaFinestre();
 let giornoVisto = oggiIso();
 setInterval(() => { if (!document.hidden) { caricaNotizie(); caricaMeteo(); caricaNecrologi(); caricaNumeri(); caricaCarburanti(); caricaElezioni(); if (oggiIso() !== giornoVisto) { giornoVisto = oggiIso(); if (['menu', 'rifiuti', 'necrologi', 'numeri', 'bus'].includes(ctx.vista)) disegna(); } else if (['menu', 'necrologi', 'numeri', 'bus'].includes(ctx.vista) && !stoScrivendo()) disegna(); /* le esequie passano da sole tra quelle già svolte */ } }, MINUTI_RICONTROLLO * 60000);
