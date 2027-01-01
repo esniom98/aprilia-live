@@ -52,7 +52,7 @@ Richiesta di Simone: "migliorare il menù in basso (quello della navigazione) me
 
 **Consiglio: A.** Risolve tutti e sei i punti, è il modo più usato dalle app di servizi (tasti fissi con le sezioni principali + "Altro") e tiene insieme menù e barra con gli stessi colori. Dalla B si può aggiungere più avanti la **ricerca in tutta l'app**, come prima riga del foglio Altro. Cosa cambia quando Simone sceglie: `index.html` (tasti della barra), `main.js` (tasto acceso per sezione, foglio Altro che si chiude anche con Indietro), `viste.js` (lente e segnalibro nella testata delle Notizie, scelta dei tasti nelle Impostazioni), `stile.css` (pastiglia colorata con `--c-<sezione>`), `memoria.js` (tasti scelti). Le bozze sono disegnate sopra l'app vera (stessi dati e stili), quindi sono fedeli.
 
-### Pannello "Sezioni" più bello (1 gennaio 2027, versione 0.45.0, da approvare)
+### Pannello "Sezioni" più bello (1 gennaio 2027, versione 0.45.0, approvata l'1/1, PR 191)
 
 Richiesta di Simone: via il 112, "Cerca nelle notizie" e "Notizie salvate"; "Condividi l'app" più visibile; pannello più accattivante. Schermate in `app-prove/pannello-sezioni/` (`confronto.png`, scuro e chiaro; `com-e-ora.png`).
 
