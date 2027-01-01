@@ -25,12 +25,39 @@ export const dominio = (x) => { try { return new URL(x).hostname.replace(/^www\.
 /** Cambia le correzioni di alcune notizie; una correzione vuota sparisce, quelle vecchie anche. */
 function correggi(file, ids, cambia, adesso) {
   const dati = { ultimora: { manuale: null }, ...file, notizie: { ...file?.notizie } };
+  dati.diverse = (file?.diverse ?? []).filter((d) => Date.parse(d.quando) >= adesso - GIORNI_CORREZIONE * 864e5);
+  if (!dati.diverse.length) delete dati.diverse;
   for (const id of ids) dati.notizie[id] = cambia(dati.notizie[id] ?? {}, id);
   const limite = adesso - GIORNI_CORREZIONE * 864e5;
   dati.notizie = Object.fromEntries(Object.entries(dati.notizie).filter(([, c]) => Object.keys(c).some((k) => k !== 'quando') && !(Date.parse(c.quando) < limite)));
   return dati;
 }
 const pulita = (c, adesso) => ({ ...Object.fromEntries(Object.entries(c).filter(([, v]) => v !== null && v !== false && v !== undefined)), quando: new Date(adesso).toISOString() });
+const legami = (c) => [c?.unitaA ?? []].flat(); // le storie a cui una notizia è unita a mano: un codice o più di uno
+const uniti = (lista) => { const l = [...new Set(lista)]; return l.length > 1 ? l : l[0] ?? null; };
+const uguali = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+
+/** Applica una modifica alle correzioni e la segna nello storico con quello che serve per annullarla (pagina Storico). */
+const GIORNI_STORICO = 30, MASSIMO_STORICO = 60;
+function conStorico(cosa, nome, adesso, modifica) {
+  const titolo = typeof nome === 'string' ? nome.replace(/\s+/g, ' ').trim().slice(0, 160) : '';
+  return (f) => {
+    const dopo = modifica(f), cambi = {};
+    for (const id of new Set([...Object.keys(f?.notizie ?? {}), ...Object.keys(dopo.notizie)])) {
+      const a = f?.notizie?.[id] ?? {}, b = dopo.notizie[id] ?? {};
+      if (a.quando && !dopo.notizie[id] && Date.parse(a.quando) < adesso - GIORNI_CORREZIONE * 864e5) continue; // tolta perché vecchia
+      const campi = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => k !== 'quando' && !uguali(a[k], b[k]));
+      if (campi.length) cambi[id] = Object.fromEntries(campi.map((k) => [k, [a[k] ?? null, b[k] ?? null]]));
+    }
+    const vecchie = (f?.diverse ?? []).map((d) => d.codice), diverse = (dopo.diverse ?? []).map((d) => d.codice).filter((c) => !vecchie.includes(c));
+    const manuale = [f?.ultimora?.manuale ?? null, dopo.ultimora?.manuale ?? null];
+    if (!Object.keys(cambi).length && !diverse.length && uguali(...manuale)) return dopo;
+    const passato = (f?.storico ?? []).filter((v) => Date.parse(v.quando) >= adesso - GIORNI_STORICO * 864e5);
+    let codice = adesso.toString(36); while (passato.some((v) => v.codice === codice)) codice += 'x';
+    return { ...dopo, storico: [{ codice, quando: new Date(adesso).toISOString(), cosa, titolo, ...(Object.keys(cambi).length && { cambi }), ...(diverse.length && { diverse }), ...(!uguali(...manuale) && { ultimora: manuale }) }, ...passato].slice(0, MASSIMO_STORICO) };
+  };
+}
+
 const listaId = (x) => { serve(Array.isArray(x) && x.length > 0 && x.length <= 40 && x.every(idNotizia), 'Notizia non riconosciuta'); return [...new Set(x)]; };
 
 // Cerca l'indirizzo delle notizie automatiche (RSS) di un sito
@@ -48,30 +75,84 @@ async function trovaFeed(sito, dato, fetchFn) {
 /** Per ogni operazione: { file, frase (che resta nella storia), modifica(dati) }. */
 export const OPERAZIONI = {
   // Una notizia con tutte le sue fonti: la scelta vale per la storia intera e sta sul primo articolo
-  notizia({ ids, categoria, evidenza, nascondi }, { adesso }) {
+  notizia({ ids, categoria, evidenza, nascondi, nome }, { adesso }) {
     const tutti = listaId(ids);
     serve(categoria === null || CATEGORIE.includes(categoria), 'Categoria sconosciuta');
     serve(typeof evidenza === 'boolean' && typeof nascondi === 'boolean', 'Scelta non valida');
     return { file: 'correzioni', frase: nascondi ? 'notizia nascosta' : evidenza ? 'notizia in evidenza' : 'notizia corretta',
-      modifica: (f) => correggi(f, tutti, (c, id) => pulita({ ...c, categoria: id === tutti[0] ? categoria : null, evidenza: id === tutti[0] && evidenza, nascondiStoria: id === tutti[0] && nascondi, ...(!nascondi && { nascondi: null }) }, adesso), adesso) };
+      modifica: conStorico('notizia', nome, adesso, (f) => correggi(f, tutti, (c, id) => pulita({ ...c, categoria: id === tutti[0] ? categoria : null, evidenza: id === tutti[0] && evidenza, nascondiStoria: id === tutti[0] && nascondi, ...(!nascondi && { nascondi: null }) }, adesso), adesso)) };
   },
-  separa({ id }, { adesso }) {
-    const [uno] = listaId([id]);
-    return { file: 'correzioni', frase: 'articolo separato dalla storia',
-      // via anche le unioni a mano che portavano a questo articolo
-      modifica: (f) => correggi(f, [uno, ...Object.entries(f?.notizie ?? {}).filter(([, c]) => c.unitaA === uno).map(([k]) => k)], (c, k) => pulita({ ...c, unitaA: null, ...(k === uno && { separata: true }) }, adesso), adesso) };
+  // 'resto' è un altro articolo della stessa storia: chi era unito a questo articolo resta con lui
+  separa({ id, resto = null, nome }, { adesso }) {
+    const [uno, altro] = listaId([id, ...(resto ? [resto] : [])]);
+    return { file: 'correzioni', frase: 'articolo separato dalla storia', modifica: conStorico('separata', nome, adesso, (f) => {
+      const scelte = f?.notizie ?? {}, vicini = [...new Set([...legami(scelte[uno]), ...Object.keys(scelte).filter((k) => legami(scelte[k]).includes(uno))])].filter((k) => k !== uno);
+      const perno = altro ?? vicini[0], daLegare = vicini.filter((k) => k !== perno);
+      return correggi(f, [uno, ...vicini], (c, k) => pulita({ ...c, ...(k === uno && { separata: true, principale: null }), unitaA: k === uno ? null : uniti([...legami(c).filter((x) => x !== uno), ...(daLegare.includes(k) ? [perno] : [])]) }, adesso), adesso);
+    }) };
   },
-  unisci({ id, con }, { adesso }) {
-    const [uno, due] = listaId([id, con]);
-    serve(due, 'Scegli un\'altra notizia');
-    return { file: 'correzioni', frase: 'due notizie unite',
-      modifica: (f) => correggi(f, [uno, due], (c, k) => pulita({ ...c, separata: null, unitaA: k === uno ? due : c.unitaA === uno ? null : c.unitaA }, adesso), adesso) };
+  /**
+   * Più storie diventano una. 'storie': gli articoli di ognuna; 'principale': la notizia di cui resta il titolo; 'categoria' facoltativa.
+   * Le unioni fatte prima restano. 'diverse': storie proposte insieme a queste e lasciate fuori, che non si propongono più.
+   */
+  unisci({ storie, principale, categoria = null, diverse = [], nome }, { adesso }) {
+    serve(Array.isArray(storie) && storie.length >= 2 && storie.length <= 20, 'Scegli almeno due notizie');
+    const gruppi = storie.map(listaId), tutti = gruppi.flat();
+    serve(new Set(tutti).size === tutti.length, 'La stessa notizia c\'è due volte');
+    serve(tutti.includes(principale), 'Scegli il titolo che resta');
+    serve(categoria === null || CATEGORIE.includes(categoria), 'Categoria sconosciuta');
+    const fuori = diverse.length ? listaId(diverse) : [], prime = gruppi.filter((g) => !g.includes(principale)).map((g) => g[0]);
+    return { file: 'correzioni', frase: `${storie.length} notizie unite`, modifica: conStorico(`unite ${storie.length}`, nome, adesso, (f) => {
+      const dati = correggi(f, tutti, (c, k) => pulita({ ...c, principale: k === principale, ...(categoria && { categoria: k === principale ? categoria : null }), unitaA: uniti([...legami(c), ...(prime.includes(k) ? [principale] : [])]) }, adesso), adesso);
+      return fuori.length ? segnaDiverse(dati, fuori.map((x) => [principale, x]), adesso) : dati;
+    }) };
+  },
+  // "Sono diverse": le notizie di questo gruppo non si propongono più insieme
+  diverse({ ids, nome }, { adesso }) {
+    const tutti = listaId(ids);
+    serve(tutti.length >= 2, 'Scegli almeno due notizie');
+    return { file: 'correzioni', frase: 'notizie simili ma diverse', modifica: conStorico('diverse', nome, adesso, (f) => segnaDiverse(correggi(f, [], null, adesso), [tutti], adesso)) };
   },
   // Toglie 'separa' o 'unisci' da una storia: torna come la mette insieme il programma
-  annullaUnione({ ids }, { adesso }) {
+  annullaUnione({ ids, nome }, { adesso }) {
     const tutti = listaId(ids);
     return { file: 'correzioni', frase: 'unione delle notizie com\'era',
-      modifica: (f) => correggi(f, tutti, (c) => pulita({ ...c, separata: null, unitaA: null }, adesso), adesso) };
+      modifica: conStorico('unione tolta', nome, adesso, (f) => correggi(f, tutti, (c) => pulita({ ...c, separata: null, unitaA: null, principale: null }, adesso), adesso)) };
+  },
+  // L'ultim'ora scelta a mano: sta davanti alle altre per le ore scelte. Senza titolo torna a scegliere il programma
+  ultimora({ titolo = null, link = null, ore = null }, { adesso }) {
+    let manuale = null;
+    if (titolo !== null) {
+      serve([3, 6, 12, 24].includes(ore), 'Scegli per quante ore');
+      const u = indirizzo(link, 'indirizzo della notizia');
+      manuale = { titolo: testo(titolo, 250, 'il titolo'), link: String(link).trim(), scade: new Date(adesso + ore * 36e5).toISOString() };
+      serve(u.protocol === 'https:' || u.protocol === 'http:', 'Controlla l\'indirizzo della notizia');
+    }
+    return { file: 'correzioni', frase: manuale ? 'ultim\'ora scelta a mano' : 'ultim\'ora automatica',
+      modifica: conStorico(manuale ? 'ultimora' : 'ultimora automatica', titolo ?? '', adesso, (f) => ({ ...correggi(f, [], null, adesso), ultimora: { ...f?.ultimora, manuale } })) };
+  },
+  // Annulla una voce dello storico. Si rimette solo quello che da allora non è stato cambiato di nuovo
+  annulla({ codice }, { adesso }) {
+    serve(typeof codice === 'string' && /^[0-9a-z]{6,20}$/.test(codice), 'Modifica non riconosciuta');
+    return { file: 'correzioni', frase: 'modifica annullata', modifica: (f) => {
+      const voce = (f?.storico ?? []).find((v) => v.codice === codice);
+      serve(voce, 'Questa modifica è già stata annullata');
+      let fatto = false;
+      const dati = correggi(f, Object.keys(voce.cambi ?? {}), (c, id) => {
+        const nuova = { ...c };
+        for (const [campo, [prima, dopo]] of Object.entries(voce.cambi[id])) {
+          if (campo === 'unitaA') { // dei legami si tolgono solo quelli messi allora e si rimettono solo quelli tolti allora
+            const p = [prima ?? []].flat(), d = [dopo ?? []].flat(), ora = legami(c), poi = [...ora.filter((x) => p.includes(x) || !d.includes(x)), ...p.filter((x) => !d.includes(x))];
+            if (!uguali(uniti(poi), uniti(ora))) { nuova.unitaA = uniti(poi); fatto = true; }
+          } else if (uguali(c[campo], dopo)) { nuova[campo] = prima; fatto = true; }
+        }
+        return pulita(nuova, adesso);
+      }, adesso);
+      if (voce.diverse) { const resta = (dati.diverse ?? []).filter((d) => !voce.diverse.includes(d.codice)); fatto ||= resta.length !== (dati.diverse ?? []).length; if (resta.length) dati.diverse = resta; else delete dati.diverse; }
+      if (voce.ultimora && uguali(dati.ultimora?.manuale, voce.ultimora[1])) { dati.ultimora = { ...dati.ultimora, manuale: voce.ultimora[0] }; fatto = true; }
+      serve(fatto, 'Dopo l\'hai già cambiata di nuovo: annulla prima la modifica più recente');
+      return { ...dati, storico: f.storico.filter((v) => v.codice !== codice) };
+    } };
   },
   sitoAttivo({ id, attivo }) {
     serve(typeof attivo === 'boolean', 'Scelta non valida');
@@ -144,6 +225,11 @@ export const OPERAZIONI = {
     } };
   }
 };
+/** Aggiunge gruppi di notizie che l'admin dice diverse: in ogni gruppo non si propongono più insieme. */
+function segnaDiverse(dati, gruppi, adesso) {
+  const base = adesso.toString(36), gia = (dati.diverse ?? []).length;
+  return { ...dati, diverse: [...(dati.diverse ?? []), ...gruppi.map((ids, i) => ({ codice: `${base}-${gia + i}`, ids, quando: new Date(adesso).toISOString() }))] };
+}
 const archivia = (f) => [f?.attivo, ...(f?.passati ?? [])].filter(Boolean).slice(0, 20); // i messaggi passati, dal più nuovo
 /** "41.59460, 12.65420" come si copia da Google Maps; solo punti attorno ad Aprilia. */
 function punto(x) {

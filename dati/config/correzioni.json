@@ -2,7 +2,7 @@
   "ultimora": {
     "manuale": null
   },
-  "_aiuto": "Il pannello admin scrive qui. Per ogni notizia (id): categoria, evidenza, nascondi (solo quell'articolo), nascondiStoria (la storia con tutte le fonti), separata (l'articolo sta da solo), unitaA (id: le due storie diventano una), quando.",
+  "_aiuto": "Il pannello admin scrive qui. Per ogni notizia (id): categoria, evidenza, nascondi (solo quell'articolo), nascondiStoria (la storia con tutte le fonti), separata (l'articolo sta da solo), unitaA (un id o un elenco: le storie diventano una), principale (il titolo che resta), quando. Poi: diverse (gruppi da non proporre più in \"Da unire\"), storico (le ultime modifiche, per annullarle).",
   "notizie": {
     "37e0e9e4a989": {
       "categoria": "cronaca",

@@ -15,13 +15,53 @@ export function elencoNotizie({ notizie, archivio, correzioni, stato }) {
     const mie = ids.map((id) => scelte[id]).filter(Boolean);
     const categoria = mie.map((c) => c.categoria).find(Boolean) ?? null;
     return { ...storia, ids, ...altro,
-      scelta: { categoria, evidenza: mie.some((c) => c.evidenza), nascondi: mie.some((c) => c.nascondiStoria || c.nascondi), aMano: mie.some((c) => c.separata || c.unitaA) || ids.some((id) => Object.values(scelte).some((c) => c.unitaA === id)) },
+      scelta: { categoria, evidenza: mie.some((c) => c.evidenza), nascondi: mie.some((c) => c.nascondiStoria || c.nascondi), aMano: mie.some((c) => c.separata || c.unitaA) || ids.some((id) => Object.values(scelte).some((c) => legami(c).includes(id))) },
       attesa: mie.some((c) => Date.parse(c.quando) > Date.parse(notizie.aggiornato)), dubbia: categoria ? null : dubbie.get(storia.id) ?? null };
   };
-  const elenco = notizie.storie.map((s, i) => conScelta(s, [...new Set([s.id, ...s.altreFonti.map((f) => perLink.get(f.link)?.id).filter(Boolean)])], { inTop: i < notizie.limiti.top }));
+  const storie = notizie.storie.map((s, i) => ({ ...s, ids: [...new Set([s.id, ...s.altreFonti.map((f) => perLink.get(f.link)?.id).filter(Boolean)])], inTop: i < notizie.limiti.top }));
+  const elenco = unite(storie, scelte, perId).map(({ ids, inTop, ...s }) => conScelta(s, ids, { inTop }));
   const viste = new Set(elenco.flatMap((s) => s.ids));
   const nascoste = Object.entries(scelte).filter(([id, c]) => (c.nascondiStoria || c.nascondi) && !viste.has(id) && perId.has(id)).map(([id]) => conScelta({ ...perId.get(id), altreFonti: [] }, [id], { inTop: false }));
   return [...elenco, ...nascoste];
+}
+export const legami = (c) => [c?.unitaA ?? []].flat();
+
+/** Mette insieme le storie che l'admin ha già unito, anche se l'app non le ha ancora prese. */
+function unite(storie, scelte, perId) {
+  let gruppi = storie.map((s) => [s]);
+  for (const [id, c] of Object.entries(scelte)) for (const con of legami(c)) {
+    const di = (x) => gruppi.find((g) => g.some((s) => s.ids.includes(x))), una = di(id), altra = di(con);
+    if (una && altra && una !== altra) gruppi = gruppi.filter((g) => g !== una).map((g) => (g === altra ? [...altra, ...una] : g));
+  }
+  return gruppi.map((g) => {
+    if (g.length === 1) return g[0];
+    const ids = g.flatMap((s) => s.ids), titolo = ids.find((id) => scelte[id]?.principale), prima = g.find((s) => s.id === titolo) ?? g[0];
+    const capo = titolo && prima.id !== titolo && perId.get(titolo) ? { ...prima, ...perId.get(titolo), altreFonti: prima.altreFonti } : prima;
+    const fonti = new Map(g.flatMap((s) => [s, ...s.altreFonti]).filter((f) => f.fonte !== capo.fonte).map(({ fonte, titolo: t, link, data }) => [fonte, { fonte, titolo: t, link, data }]));
+    return { ...capo, ids, inTop: g.some((s) => s.inTop), altreFonti: [...fonti.values()], data: g.map((s) => s.data).sort().at(-1) };
+  });
+}
+
+const QUASI_CERTA = 0.3; // da qui in su la notizia proposta ha già la spunta
+/** I gruppi della scheda "Da unire": [{ chiave, voci: [{ notizia, si }] }], dal più somigliante. Via quelli già uniti, nascosti o segnati diversi. */
+export function daUnire({ stato, correzioni }, notizie) {
+  const viste = notizie.filter((n) => !n.scelta.nascondi), di = (id) => viste.find((n) => n.ids.includes(id));
+  const diverse = (a, b) => (correzioni?.diverse ?? []).some(({ ids }) => { const x = ids.filter((i) => a.ids.includes(i)), y = ids.filter((i) => b.ids.includes(i)); return x.length > 0 && y.length > 0; });
+  const separate = (n) => n.ids.length === 1 && correzioni?.notizie?.[n.ids[0]]?.separata;
+  let gruppi = []; const quanto = new Map();
+  for (const [x, y, punti] of stato?.daUnire ?? []) {
+    const a = di(x), b = di(y);
+    if (!a || !b || a === b || separate(a) || separate(b) || diverse(a, b)) continue;
+    for (const n of [a, b]) quanto.set(n, Math.max(quanto.get(n) ?? 0, punti));
+    const ga = gruppi.find((g) => g.includes(a)) ?? [a], gb = gruppi.find((g) => g.includes(b)) ?? [b];
+    if (ga !== gb) gruppi = [...gruppi.filter((g) => g !== ga && g !== gb), [...ga, ...gb]];
+  }
+  const forza = (g) => Math.max(...g.map((n) => quanto.get(n)));
+  return gruppi.sort((a, b) => forza(b) - forza(a)).map((g) => {
+    const voci = g.sort((a, b) => b.altreFonti.length - a.altreFonti.length || b.data.localeCompare(a.data)).map((notizia) => ({ notizia, si: quanto.get(notizia) >= QUASI_CERTA }));
+    if (voci.filter((v) => v.si).length < 2) voci.forEach((v) => { v.si = true; });
+    return { chiave: voci.map((v) => v.notizia.id).sort().join(), voci };
+  });
 }
 export const FILTRI = {
   top: ['In Top', (n) => n.inTop && !n.scelta.nascondi], tutte: ['Tutte', (n) => !n.scelta.nascondi], dubbie: ['Da controllare', (n) => n.dubbia && !n.scelta.nascondi],
