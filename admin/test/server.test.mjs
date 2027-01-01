@@ -345,3 +345,27 @@ test('messaggi: si pubblica, si corregge, si toglie, e quelli vecchi restano tra
   assert.equal((await salva(gh, { operazione: 'google', pagina: 'menu', titolo: 'a'.repeat(30000) })).codice, 413, 'solo i messaggi possono essere grandi');
   assert.equal(gh.salvataggi.length, quante);
 });
+test('sondaggi: si vota solo quello aperto, si salvano solo i totali, e il pannello li legge', async () => {
+  const db = databaseFinto(), attivo = { id: 'm1', titolo: 'Cosa aggiungiamo?', testo: '', volte: 'una', fino: '2026-12-30T07:00:00Z', sondaggio: { risposte: ['Eventi', 'Uffici'] } };
+  let adesso = attivo; const finto = async () => Response.json({ attivo: adesso });
+  const voto = (corpo, origin = 'https://aprilialive.it', quando = ADESSO) => conta(new Request('https://conta.aprilialive.it/', { method: 'POST', headers: { origin }, body: JSON.stringify(corpo) }), { CONTEGGI: db }, quando, finto);
+  await voto({ voto: 'm1', risposta: 1 }); await voto({ voto: 'm1', risposta: 0 });
+  const r = await voto({ voto: 'm1', risposta: 1 });
+  assert.deepEqual([r.status, r.headers.get('access-control-allow-origin'), await r.json()], [200, 'https://aprilialive.it', { voti: [1, 2] }]);
+  for (const male of [{ voto: 'altro', risposta: 0 }, { voto: 'm1', risposta: 2 }, { voto: 'm1', risposta: -1 }, { voto: 'm1', risposta: '0' }, { voto: 'm1' }, { voto: null, risposta: 0 }]) assert.equal((await voto(male)).status, 409, JSON.stringify(male));
+  assert.equal((await voto({ voto: 'm1', risposta: 0 }, 'https://altro.it')).status, 404);
+  assert.equal((await voto({ voto: 'm1', risposta: 0 }, undefined, Date.parse('2026-12-31'))).status, 409, 'scaduto');
+  adesso = null; assert.equal((await voto({ voto: 'm1', risposta: 0 })).status, 409, 'tolto');
+  const p = await rispondi(new Request(`${CASA}/api/voti`), { ...env, CONTEGGI: db }, { entra: async () => 'x' });
+  assert.deepEqual(await p.json(), { m1: { 0: 1, 1: 2 } });
+  assert.equal((await rispondi(new Request(`${CASA}/api/voti`), { ...env, CONTEGGI: db }, { entra: async () => null })).status, 403);
+});
+test('sondaggi: le risposte si controllano, e correggendo il messaggio non cambiano', async () => {
+  const via = 'dati/messaggi.json', gh = githubFinto({ [via]: JSON.stringify({ attivo: null, passati: [] }) }), ora = () => JSON.parse(gh.file[via]);
+  const base = { operazione: 'messaggio', id: null, titolo: 'Cosa aggiungiamo?', testo: '', volte: 'una', fino: '2026-12-30T07:00:00Z', risposte: [' Eventi ', 'Uffici'] };
+  assert.equal((await salva(gh, base)).codice, 200);
+  assert.deepEqual(ora().attivo.sondaggio, { risposte: ['Eventi', 'Uffici'] });
+  await salva(gh, { ...base, id: ora().attivo.id, titolo: 'Corretto', risposte: ['Altro', 'Altro ancora'] });
+  assert.deepEqual([ora().attivo.titolo, ora().attivo.sondaggio.risposte], ['Corretto', ['Eventi', 'Uffici']]);
+  for (const [risposte, frase] of [[['una'], /da 2 a 5/], [Array(6).fill('a'), /da 2 a 5/], [['a', ' '], /risposta 2/], [['a', 'A'], /uguali/], [['a', 'b'.repeat(41)], /40/], ['ab', /da 2 a 5/]]) assert.match((await salva(gh, { ...base, risposte })).errore, frase);
+});
