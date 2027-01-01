@@ -23,3 +23,8 @@ CREATE TABLE IF NOT EXISTS voti (
   numero INTEGER NOT NULL,
   PRIMARY KEY (messaggio, risposta)
 ) WITHOUT ROWID;
+-- Messaggi: su quanti dispositivi sono stati letti. Solo il totale.
+CREATE TABLE IF NOT EXISTS letture (
+  messaggio TEXT PRIMARY KEY,
+  numero INTEGER NOT NULL
+) WITHOUT ROWID;

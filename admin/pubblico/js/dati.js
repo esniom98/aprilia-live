@@ -19,8 +19,8 @@ export async function caricaAdesso() { dati.adesso = await chiedi('/api/adesso')
 /** I dispositivi che entrano con l'impronta; se non si leggono, null. */
 export async function caricaImpronte() { dati.impronte = await chiedi('/api/impronte').catch(() => null); }
 
-/** I voti dei sondaggi; se non si leggono, null. */
-export async function caricaVoti() { dati.voti = await chiedi('/api/voti').catch(() => null); }
+/** I voti dei sondaggi e quanti hanno letto i messaggi; se non si leggono, null. */
+export async function caricaVoti() { const r = await chiedi('/api/voti').catch(() => null); dati.voti = r?.voti ?? null; dati.letture = r?.letture ?? null; }
 
 /** Le modifiche fatte fuori dalle notizie (messaggi, fonti...); se non si leggono, null. */
 export const caricaStorico = () => chiedi('/api/storico').catch(() => null);

@@ -1,8 +1,9 @@
 // Messaggi dell'admin: quando si vedono e quante volte.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { paginaNostra } from '../js/indirizzi.js';
 import { readFileSync } from 'node:fs';
-import { daMostrare, messaggioValido, urlImmagine, VOLTE, risposteDi, percentuali, scrittaChiudi } from '../js/messaggi.js';
+import { daMostrare, messaggioValido, urlImmagine, VOLTE, risposteDi, percentuali, scrittaChiudi, aggiorna } from '../js/messaggi.js';
 
 const ORA = Date.parse('2027-01-05T12:00:00Z'), H = 3600e3;
 const m = (altro) => ({ id: 'a', titolo: 'Titolo', testo: 'Testo', volte: 'una', fino: '2027-01-10T07:00:00.000Z', ...altro });
@@ -46,4 +47,15 @@ test('sondaggio: da due a cinque risposte, percentuali senza dividere per zero',
 test('il tasto per chiudere: le parole del pannello, altrimenti quelle di sempre', () => {
   const sondaggio = { risposte: ['a', 'b'] };
   assert.deepEqual([m(), m({ chiudi: ' ' }), m({ chiudi: 3 }), m({ sondaggio }), m({ sondaggio, chiudi: 'Ok' }), m({ chiudi: 'Grazie' })].map(scrittaChiudi), ['Ho capito', 'Ho capito', 'Ho capito', 'Chiudi', 'Ok', 'Grazie']);
+});
+test('in programma: a partire dalla sua ora prende il posto di quello di prima', () => {
+  const f = { attivo: m({ id: 'a' }), passati: [m({ id: 'z' })], programma: [m({ id: 'c', dal: '2027-01-09T08:00:00Z' }), m({ id: 'b', dal: '2027-01-07T08:00:00Z' })] };
+  const a = (t) => { const x = aggiorna(f, Date.parse(t)); return [x.attivo.id, x.programma.map((y) => y.id).join(), x.passati.map((y) => y.id).join()]; };
+  assert.deepEqual(a('2027-01-07T07:59:59Z'), ['a', 'b,c', 'z']);
+  assert.deepEqual(a('2027-01-07T08:00:00Z'), ['b', 'c', 'a,z']);
+  assert.deepEqual(a('2027-01-09T08:00:00Z'), ['c', '', 'b,a,z']);
+  assert.deepEqual([aggiorna(null, 0).attivo, aggiorna({ attivo: null }, 0).programma], [null, []]);
+});
+test('il tasto di un messaggio apre nell\'app solo le nostre pagine', () => {
+  assert.deepEqual(['https://aprilialive.it/rifiuti', 'https://aprilialive.it/numeri-utili', 'https://aprilialive.it/', 'https://aprilialive.it/n/abc', 'https://aprilialive.it/app', 'https://altro.it/rifiuti', 'x'].map(paginaNostra), ['rifiuti', 'numeri', 'menu', null, null, null, null]);
 });

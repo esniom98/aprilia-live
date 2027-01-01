@@ -197,7 +197,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .barra-avanzamento > div { height: 100%; background: var(--accento); }
 
 /* messaggio dell'admin all'apertura (viste-messaggi.js): sobrio, tasto blu tenue (scelta di Simone, 1/1) */
-.mes { outline: none; gap: 12px; border-radius: 22px; padding: 24px 22px 20px; max-height: calc(100dvh - 44px); overflow: hidden; }
+.mes { outline: none; box-shadow: 0 0 0 1.5px #7FA3EA; gap: 12px; border-radius: 22px; padding: 24px 22px 20px; max-height: calc(100dvh - 44px); overflow: hidden; }
 .mes-corpo { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; margin: -24px -22px 0; padding: 24px 22px 4px; }
 .mes-corpo > * { flex: none; }
 .mes-corpo img { width: calc(100% + 44px); margin: -24px -22px 4px; max-height: 38vh; aspect-ratio: 16 / 9; object-fit: cover; }

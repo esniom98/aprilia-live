@@ -1,6 +1,6 @@
 // Le modifiche che il pannello può fare, una per una. Ognuna controlla quello che riceve prima di scriverlo:
 // un valore sbagliato si ferma qui e non arriva all'app.
-import { VOLTE, MASSIMI, nomeImmagine } from '../../app/js/messaggi.js';
+import { VOLTE, MASSIMI, nomeImmagine, aggiorna } from '../../app/js/messaggi.js';
 
 export class Errore extends Error {}
 const serve = (condizione, frase) => { if (!condizione) throw new Errore(frase); };
@@ -185,8 +185,8 @@ export const OPERAZIONI = {
       return { ...f, distributori: { ...altri, ...(Object.keys(voce).length && { [id]: voce }) } };
     } };
   },
-  // Il messaggio all'apertura dell'app. Con id si corregge quello di adesso: chi l'ha già letto non lo rivede, e il sondaggio non cambia per non mescolare i voti. Senza, ne esce uno nuovo.
-  messaggio({ id, titolo, testo: scritto, link, volte, fino, immagine, risposte, chiudi }, { adesso }) {
+  // Il messaggio all'apertura dell'app. Con id si corregge quello di adesso: chi l'ha già letto non lo rivede, e il sondaggio non cambia per non mescolare i voti. Senza, ne esce uno nuovo. Con dal esce da solo più avanti, e fino ad allora si cambia tutto.
+  messaggio({ id, titolo, testo: scritto, link, volte, fino, immagine, risposte, chiudi, dal }, { adesso }) {
     serve(!risposte || (Array.isArray(risposte) && risposte.length >= 2 && risposte.length <= MASSIMI.risposte), `Il sondaggio: da 2 a ${MASSIMI.risposte} risposte`);
     const sondaggio = risposte ? { risposte: risposte.map((x, i) => testo(x, MASSIMI.risposta, `la risposta ${i + 1}`)) } : null;
     serve(!sondaggio || new Set(sondaggio.risposte.map((x) => x.toLowerCase())).size === risposte.length, 'Due risposte sono uguali');
@@ -194,7 +194,11 @@ export const OPERAZIONI = {
     const righe = scritto.replace(/\r/g, '').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(), fine = Date.parse(fino);
     serve(righe.length <= MASSIMI.testo, `Il messaggio: al massimo ${MASSIMI.testo} caratteri`);
     serve(typeof volte === 'string' && Object.hasOwn(VOLTE, volte), 'Scegli quante volte mostrarlo');
+    const inizio = dal ? Date.parse(dal) : null;
+    serve(!dal || inizio > adesso, 'L\'inizio è già passato: scegli Subito');
+    serve(!dal || inizio < adesso + 366 * 864e5, 'L\'inizio è troppo lontano: al massimo un anno');
     serve(fine > adesso, 'La scadenza è già passata');
+    serve(!dal || fine > inizio, 'La scadenza viene prima dell\'inizio');
     serve(fine < adesso + 366 * 864e5, 'La scadenza è troppo lontana: al massimo un anno');
     let porta = null;
     if (link?.url) {
@@ -205,15 +209,26 @@ export const OPERAZIONI = {
     const nuova = typeof immagine === 'string' && /^data:image\/jpeg;base64,(\/9j\/[A-Za-z0-9+/]+={0,2})$/.exec(immagine)?.[1];
     serve(!immagine || nuova || nomeImmagine(immagine), 'Immagine non valida');
     const codice = adesso.toString(36);
-    const voce = { id: codice, titolo: testo(titolo, MASSIMI.titolo, 'il titolo'), testo: righe, link: porta, immagine: nuova ? `${codice}.jpg` : immagine || null, sondaggio, chiudi: chiudi ? testo(chiudi, MASSIMI.tasto, 'la scritta del tasto per chiudere') : null, volte, dal: new Date(adesso).toISOString(), fino: new Date(fine).toISOString() };
-    return { file: 'messaggi', frase: id ? 'messaggio corretto' : 'messaggio pubblicato', ...(nuova && { immagine: { nome: voce.immagine, contenuto: nuova } }), modifica: (f) => {
-      if (!id) return { ...f, attivo: voce, passati: archivia(f) };
-      serve(f?.attivo?.id === id, 'Questo messaggio non è più nell\'app: pubblicane uno nuovo');
+    const voce = { id: codice, titolo: testo(titolo, MASSIMI.titolo, 'il titolo'), testo: righe, link: porta, immagine: nuova ? `${codice}.jpg` : immagine || null, sondaggio, chiudi: chiudi ? testo(chiudi, MASSIMI.tasto, 'la scritta del tasto per chiudere') : null, volte, dal: new Date(inizio ?? adesso).toISOString(), fino: new Date(fine).toISOString() };
+    return { file: 'messaggi', frase: id ? 'messaggio corretto' : 'messaggio pubblicato', ...(nuova && { immagine: { nome: voce.immagine, contenuto: nuova } }), modifica: (prima) => {
+      const f = aggiorna(prima, adesso), resto = f.programma.filter((m) => m.id !== id);
+      if (!id || resto.length < f.programma.length) { // nuovo, o non ancora uscito
+        const nuovo = id ? { ...voce, id } : voce;
+        serve(!inizio || resto.length < IN_PROGRAMMA, `Ci sono già ${IN_PROGRAMMA} messaggi in programma`);
+        return inizio ? { ...f, programma: [...resto, nuovo] } : { ...f, attivo: nuovo, passati: archivia(f), programma: resto };
+      }
+      serve(f.attivo?.id === id, 'Questo messaggio non è più nell\'app: pubblicane uno nuovo');
+      serve(!inizio, 'Questo messaggio è già uscito');
       return { ...f, attivo: { ...voce, id, dal: f.attivo.dal, sondaggio: f.attivo.sondaggio ?? null } };
     } };
   },
-  messaggioTogli({ id }) {
-    return { file: 'messaggi', frase: 'messaggio tolto', modifica: (f) => { serve(f?.attivo && f.attivo.id === id, 'Questo messaggio non è più nell\'app'); return { ...f, attivo: null, passati: archivia(f) }; } };
+  messaggioTogli({ id }, { adesso }) {
+    return { file: 'messaggi', frase: 'messaggio tolto', modifica: (prima) => {
+      const f = aggiorna(prima, adesso), resto = f.programma.filter((m) => m.id !== id);
+      if (resto.length < f.programma.length) return { ...f, programma: resto };
+      serve(f.attivo && f.attivo.id === id, 'Questo messaggio non è più nell\'app');
+      return { ...f, attivo: null, passati: archivia(f) };
+    } };
   },
   // Titolo e descrizione per Google; vuoti = si torna a quelli dell'app
   google({ pagina, titolo, descrizione }) {
@@ -230,6 +245,7 @@ function segnaDiverse(dati, gruppi, adesso) {
   const base = adesso.toString(36), gia = (dati.diverse ?? []).length;
   return { ...dati, diverse: [...(dati.diverse ?? []), ...gruppi.map((ids, i) => ({ codice: `${base}-${gia + i}`, ids, quando: new Date(adesso).toISOString() }))] };
 }
+const IN_PROGRAMMA = 5; // quanti messaggi possono aspettare
 const archivia = (f) => [f?.attivo, ...(f?.passati ?? [])].filter(Boolean).slice(0, 20); // i messaggi passati, dal più nuovo
 /** "41.59460, 12.65420" come si copia da Google Maps; solo punti attorno ad Aprilia. */
 function punto(x) {

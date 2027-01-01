@@ -3,7 +3,8 @@ import { h } from './dom.js';
 import { scaricaJson } from './dati.js';
 import { urlSicuro } from './logica.js';
 import { messaggioLetto } from './memoria.js';
-import { URL_MESSAGGI, daMostrare, urlImmagine, risposteDi, scrittaChiudi } from './messaggi.js';
+import { URL_MESSAGGI, aggiorna, daMostrare, urlImmagine, risposteDi, scrittaChiudi } from './messaggi.js';
+import { contaLetto } from './conta.js';
 import { INDIRIZZO_CONTEGGIO } from './config.js';
 
 let avvio = true, controllo = false, chiudi = null;
@@ -38,7 +39,7 @@ function sondaggio(risposte, id, fatto) {
 function mostra(velo, m, apri) {
   const foto = urlImmagine(m.immagine), link = urlSicuro(m.link?.url), risposte = INDIRIZZO_CONTEGGIO ? risposteDi(m) : null, app = document.getElementById('app'), prima = document.activeElement;
   const basta = h('input', { type: 'checkbox', role: 'switch' }), interruttore = m.volte !== 'una' && h('label', { class: 'mes-basta' }, h('span', {}, 'Non mostrare più'), basta);
-  const segna = () => messaggioLetto.scrivi({ id: m.id, quando: Date.now(), basta: basta.checked });
+  const segna = () => { const primo = messaggioLetto.leggi()?.id !== m.id; messaggioLetto.scrivi({ id: m.id, quando: Date.now(), basta: basta.checked }); if (primo) contaLetto(m.id); };
   const voto = risposte && sondaggio(risposte, m.id, () => { basta.checked = true; segna(); interruttore?.remove?.(); finestra.focus({ preventScroll: true }); }); // chi ha votato non lo rivede
   const finestra = h('div', { class: 'finestra mes', tabindex: '-1', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mes-titolo', 'aria-describedby': 'mes-testo' },
     h('div', { class: 'mes-corpo' }, foto && h('img', { src: foto, alt: '', onerror: (e) => e.target.remove() }),
@@ -70,7 +71,7 @@ export async function controllaMessaggio(velo, apri) {
   controllo = true;
   try {
     await libero(velo); // prima l'aggiornamento
-    const m = (await scaricaJson(URL_MESSAGGI))?.attivo;
+    const m = aggiorna(await scaricaJson(URL_MESSAGGI), Date.now()).attivo;
     await libero(velo);
     if (daMostrare(m, messaggioLetto.leggi(), Date.now(), avvio)) mostra(velo, m, apri);
     avvio = false;

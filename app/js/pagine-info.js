@@ -26,7 +26,7 @@ function conteggio(acceso) {
     { titolo: 'Statistiche anonime' },
     { testo: 'Contiamo quanti dispositivi usano l\'app, per capire se serve e cosa migliorare. Una volta al giorno il telefono ci dice che è stato usato e che giorno era la volta prima, così non lo contiamo due volte. Finché usi l\'app manda anche un segnale al minuto, con l\'ora di quello precedente, per sapere quanti ci sono in quel momento. Non mandiamo nessun codice che riconosca te o il tuo dispositivo.' },
     { testo: 'Il conteggio comprende:' },
-    { voci: ['il tipo di dispositivo (Android, iPhone o computer; app o sito);', 'quante volte la apri, in che parte della giornata e quali schede guardi;', 'quante volte viene aperto ogni articolo e di quale giornale è, senza sapere chi lo ha aperto.'] },
+    { voci: ['il tipo di dispositivo (Android, iPhone o computer; app o sito);', 'quante volte la apri, in che parte della giornata e quali schede guardi;', 'quante volte viene aperto ogni articolo e di quale giornale è, senza sapere chi lo ha aperto;', 'su quanti dispositivi è stato letto ogni nostro messaggio, una volta sola per dispositivo.'] },
     { testo: 'Non contiamo quello che scrivi o cerchi, la posizione e le notizie salvate. Sul server restano solo i totali, senza indirizzi di rete: da quei numeri non si può risalire a nessuno. Non li passiamo ad altri e non usiamo servizi di statistica esterni come Google Analytics.' },
     { testo: 'Sono statistiche nostre, anonime e riferite a un solo servizio: per le regole del Garante valgono come strumenti tecnici e non serve il banner. Puoi comunque spegnerle qui. Se il tuo browser chiede di non essere seguiti ("Do Not Track" o "Global Privacy Control"), sono già spente.' },
     { scelta: true }
@@ -74,7 +74,7 @@ function privacy({ conta }) {
         { nome: 'A cosa servono', testo: 'A sapere cosa pensa chi usa l\'app. I risultati li vediamo solo noi' },
         { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
         { nome: 'Per quanto', testo: 'Restano solo i totali di ogni risposta, che non riguardano nessuna persona' }] }, { nome: 'Statistiche', righe: [
-        { nome: 'A cosa servono', testo: 'A sapere quanto si usa l\'app e cosa migliorare' },
+        { nome: 'A cosa servono', testo: 'A sapere quanto si usa l\'app, quanti leggono i nostri messaggi e cosa migliorare' },
         { nome: 'Base giuridica', testo: `Il nostro ${INTERESSE}` },
         { nome: 'Per quanto', testo: 'Restano solo i totali, che non riguardano nessuna persona' }] }] : [])] },
     { testo: 'Non sei obbligato a darci nessun dato: senza posizione e senza scriverci, l\'app funziona lo stesso. Non prendiamo decisioni automatiche che ti riguardano e non creiamo profili.' },
