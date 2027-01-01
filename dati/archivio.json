@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "c99c6bc52e90",
+   "titolo": "Epifania ad Aprilia, festa in via Grecia tra laboratori e arte",
+   "sottotitolo": "Due giornate gratuite tra magia, tradizioni e saper fare: il 5 e 6 gennaio, dalle 10 alle 19, apre la Casa della Befana",
+   "link": "https://www.studio93.it/epifania-ad-aprilia-festa-in-via-grecia-tra-laboratori-e-arte",
+   "immagine": "https://cdn12.webmaster360.it/2026/12/covers/34W4uibW3ua7gkS64pH0UHbWhPPQnuQvzXehSZwq.jpg",
+   "data": "2027-01-01T17:22:28.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "in primo piano",
+    "spettacolo e cultura"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"festa\" nel titolo, \"arte\" nel titolo (10 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "36018f1c4d8a",
    "titolo": "Runforever Aprilia chiude il 2026 con la “We Run Rome”",
    "sottotitolo": "Aprilia – Si chiude con la We Run Rome 2026 l’anno sportivo della Runforever Aprilia. Giovedì...",
