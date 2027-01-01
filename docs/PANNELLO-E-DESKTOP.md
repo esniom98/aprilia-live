@@ -115,7 +115,7 @@ Richiesta di Simone: più professionale, raggiungibile anche dall'app, installaz
 
 **Prossima parte, in ordine:** storico con "annulla", avvisi all'admin quando qualcosa si rompe o scade, avvisi ai cittadini.
 
-### 3.4 Messaggi all'apertura dell'app (0.42.0, 1/1, in attesa dell'ok di Simone)
+### 3.4 Messaggi all'apertura dell'app (0.42.0, approvati da Simone l'1/1, PR 185)
 Richiesta di Simone: "un sistema di messaggio da parte mia all'apertura dell'app", scritto nel pannello. Ha scelto la finestra con titolo, testo e "Ho capito", sobria, con il tasto **blu tenue**. Proposte in `app-prove/messaggi/`, schermate vere in `app-prove/messaggi/versione-0.42.0/` (i testi sono di esempio).
 
 - **Pannello** (`admin/pubblico/js/messaggi.js`, pagina "Messaggi"): si scrive, si guarda l'anteprima, si pubblica; poi "Modifica" (chi l'ha già letto non lo rivede) o "Togli subito". Uno alla volta: uno nuovo prende il posto di quello di adesso. Gli ultimi 20 restano in "Passati" e si riusano.
