@@ -59,6 +59,15 @@
     "8c63a39a738d": {
       "unitaA": "0555105f07fd",
       "quando": "2027-01-01T13:57:03.253Z"
+    },
+    "de28515ec939": {
+      "principale": true,
+      "categoria": "eventi",
+      "quando": "2027-01-02T07:58:51.003Z"
+    },
+    "a38c4c2b16dd": {
+      "unitaA": "de28515ec939",
+      "quando": "2027-01-02T07:58:51.003Z"
     }
   },
   "diverse": [
@@ -81,6 +90,30 @@
     }
   ],
   "storico": [
+    {
+      "codice": "mye4rczf",
+      "quando": "2027-01-02T07:58:51.003Z",
+      "cosa": "unite 2",
+      "titolo": "Aprilia, torna “Scambialo, giornata dedicata al riuso e all’ambiente",
+      "cambi": {
+        "de28515ec939": {
+          "principale": [
+            null,
+            true
+          ],
+          "categoria": [
+            null,
+            "eventi"
+          ]
+        },
+        "a38c4c2b16dd": {
+          "unitaA": [
+            null,
+            "de28515ec939"
+          ]
+        }
+      }
+    },
     {
       "codice": "myd24dtj",
       "quando": "2027-01-01T13:57:13.591Z",
