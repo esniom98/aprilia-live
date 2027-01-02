@@ -1,6 +1,6 @@
 // Le modifiche che il pannello può fare, una per una. Ognuna controlla quello che riceve prima di scriverlo:
 // un valore sbagliato si ferma qui e non arriva all'app.
-import { VOLTE, MASSIMI, nomeImmagine, aggiorna, edizioneDi } from '../../app/js/messaggi.js';
+import { VOLTE, MASSIMI, nomeImmagine, aggiorna, edizioneDi, leggiEmail, linkEmail } from '../../app/js/messaggi.js';
 
 export class Errore extends Error {}
 const serve = (condizione, frase) => { if (!condizione) throw new Errore(frase); };
@@ -201,7 +201,11 @@ export const OPERAZIONI = {
     serve(!dal || fine > inizio, 'La scadenza viene prima dell\'inizio');
     serve(fine < adesso + 366 * 864e5, 'La scadenza è troppo lontana: al massimo un anno');
     let porta = null;
-    if (link?.url) {
+    if (/^\s*mailto:/i.test(link?.url ?? '')) {
+      const e = leggiEmail(link.url);
+      serve(e, 'Controlla l\'indirizzo email del tasto');
+      porta = { url: linkEmail(e.email, e.oggetto && testo(e.oggetto, MASSIMI.oggetto, 'l\'oggetto dell\'email')), nome: link.nome ? testo(link.nome, MASSIMI.tasto, 'la scritta del link') : 'Scrivi un\'email' };
+    } else if (link?.url) {
       const u = indirizzo(link.url, 'indirizzo del link');
       serve(u.protocol === 'https:', 'Il link deve iniziare con https://');
       porta = { url: u.href, nome: link.nome ? testo(link.nome, MASSIMI.tasto, 'la scritta del link') : 'Leggi tutto' };

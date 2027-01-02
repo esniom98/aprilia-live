@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { paginaNostra } from '../js/indirizzi.js';
 import { readFileSync } from 'node:fs';
-import { daMostrare, messaggioValido, urlImmagine, VOLTE, risposteDi, percentuali, scrittaChiudi, aggiorna } from '../js/messaggi.js';
+import { daMostrare, messaggioValido, urlImmagine, VOLTE, risposteDi, percentuali, scrittaChiudi, aggiorna, linkEmail, leggiEmail } from '../js/messaggi.js';
 
 const ORA = Date.parse('2027-01-05T12:00:00Z'), H = 3600e3;
 const m = (altro) => ({ id: 'a', titolo: 'Titolo', testo: 'Testo', volte: 'una', fino: '2027-01-10T07:00:00.000Z', ...altro });
@@ -68,4 +68,13 @@ test('messaggio modificato da rivedere: torna una volta, non a chi ha detto bast
   }
   assert.equal(daMostrare(m({ edizione: 2 }), letto(H, { edizione: 1 }), ORA, false), true);
   assert.equal(daMostrare(m({ edizione: 1, fino: '2027-01-05T11:00:00Z' }), letto(H), ORA, true), false, 'scaduto');
+});
+
+test('tasto per scrivere un\'email: un indirizzo solo e l\'oggetto, il resto si scarta', () => {
+  const link = linkEmail(' info@aprilialive.it ', 'Orari & turni: è giusto? 1+1');
+  assert.deepEqual(leggiEmail(link), { email: 'info@aprilialive.it', oggetto: 'Orari & turni: è giusto? 1+1' });
+  assert.equal(linkEmail('info@aprilialive.it'), 'mailto:info@aprilialive.it');
+  assert.deepEqual(leggiEmail('mailto:a@b.it?bcc=c@d.it&body=x&subject=Ciao%20a%20te'), { email: 'a@b.it', oggetto: 'Ciao a te' });
+  for (const male of ['', 'info', 'a@b', 'a@b.it,c@d.it', 'a b@c.it', null]) assert.equal(linkEmail(male), null, String(male));
+  for (const male of ['https://aprilialive.it/', 'mailto:', 'mailto:%', 'mailto:a@b.it,c@d.it', 'javascript:alert(1)', null]) assert.equal(leggiEmail(male), null, String(male));
 });

@@ -3,7 +3,7 @@ import { h } from './dom.js';
 import { scaricaJson } from './dati.js';
 import { urlSicuro } from './logica.js';
 import { messaggioLetto } from './memoria.js';
-import { URL_MESSAGGI, aggiorna, daMostrare, urlImmagine, risposteDi, scrittaChiudi, edizioneDi } from './messaggi.js';
+import { URL_MESSAGGI, aggiorna, daMostrare, urlImmagine, risposteDi, scrittaChiudi, edizioneDi, leggiEmail, linkEmail } from './messaggi.js';
 import { contaLetto } from './conta.js';
 import { INDIRIZZO_CONTEGGIO } from './config.js';
 
@@ -39,6 +39,7 @@ function sondaggio(risposte, id, fatto) {
 }
 
 function mostra(velo, m, apri) {
+  const email = leggiEmail(m.link?.url); // il tasto può anche scrivere un'email: la apre il programma di posta
   const foto = urlImmagine(m.immagine), link = urlSicuro(m.link?.url), risposte = INDIRIZZO_CONTEGGIO ? risposteDi(m) : null, app = document.getElementById('app'), prima = document.activeElement;
   const basta = h('input', { type: 'checkbox', role: 'switch' }), interruttore = m.volte !== 'una' && h('label', { class: 'mes-basta' }, h('span', {}, 'Non mostrare più'), basta);
   const segna = () => { const primo = messaggioLetto.leggi()?.id !== m.id; messaggioLetto.scrivi({ id: m.id, quando: Date.now(), basta: basta.checked, edizione: edizioneDi(m) }); if (primo) contaLetto(m.id); };
@@ -47,6 +48,7 @@ function mostra(velo, m, apri) {
     h('div', { class: 'mes-corpo' }, foto && h('img', { src: foto, alt: '', onerror: (e) => e.target.remove() }),
       h('h2', { id: 'mes-titolo' }, m.titolo), m.testo && h('p', { id: 'mes-testo' }, m.testo), voto?.scelte, voto?.nota),
     interruttore,
+    email && h('a', { class: 'pulsante mes-link', href: linkEmail(email.email, email.oggetto), onclick: () => setTimeout(() => chiudi?.()) }, m.link.nome || 'Scrivi un\'email'),
     link && h('button', { type: 'button', class: 'pulsante mes-link', onclick: () => { chiudi?.(); apri(link); } }, m.link.nome || 'Leggi tutto'),
     voto?.tasto, h('button', { type: 'button', class: `pulsante${voto ? ' mes-link' : ''}`, onclick: () => chiudi?.() }, scrittaChiudi(m)));
   const tasti = (e) => { if (e.key === 'Escape') chiudiMessaggio(); };

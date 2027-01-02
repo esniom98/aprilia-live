@@ -2,7 +2,7 @@
 import { h, testa, scheda, campo, menu, scelte, levetta, tasto, avviso, dataLunga, ora, cifre } from './pezzi.js';
 import { salva } from './dati.js';
 import { RACCOLTA, PAGINE, MODELLI, daCompletare } from './raccolta.js';
-import { VOLTE, MASSIMI, messaggioValido, aggiorna, urlImmagine, risposteDi, scrittaChiudi, percentuali } from './app/messaggi.js';
+import { VOLTE, MASSIMI, messaggioValido, aggiorna, urlImmagine, risposteDi, scrittaChiudi, percentuali, linkEmail, leggiEmail } from './app/messaggi.js';
 
 const LATO = 1000; // punti: basta per ogni telefono, e il file resta leggero
 const giorno = (iso) => new Date(iso).toLocaleDateString('sv', { timeZone: 'Europe/Rome' });
@@ -13,8 +13,11 @@ const domattina = () => { const d = new Date(Date.now() + 864e5); d.setHours(9, 
 const perCampo = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16);
 const LETTURE_DAL = Date.parse('2027-01-01T14:30:00Z'); // da qui si contano le letture: prima il numero sarebbe a metà
 /** Da un messaggio al modulo. id: si corregge quello, altrimenti se ne scrive uno nuovo uguale. aspetta: è in programma, non ancora uscito. */
-const daMessaggio = (m, id, aspetta = false) => ({ id, aspetta, inizio: aspetta ? perCampo(new Date(m.dal)) : null, porta: !m.link ? '' : Object.hasOwn(PAGINE, m.link.url) ? m.link.url : 'altro', titolo: m.titolo, testo: m.testo, url: m.link?.url ?? '', nome: m.link?.nome ?? '', chiudi: m.chiudi ?? '', immagine: m.immagine, volte: m.volte, risposte: risposteDi(m) && [...risposteDi(m)], fino: perCampo(id ? new Date(m.fino) : fra(7)) });
-const VUOTO = () => ({ id: null, aspetta: false, inizio: null, porta: '', titolo: '', testo: '', url: '', nome: '', chiudi: '', immagine: null, volte: 'una', risposte: null, fino: perCampo(fra(7)) });
+const daMessaggio = (m, id, aspetta = false) => ({ id, aspetta, inizio: aspetta ? perCampo(new Date(m.dal)) : null, email: '', oggetto: '', ...leggiEmail(m.link?.url), porta: !m.link ? '' : leggiEmail(m.link.url) ? 'email' : Object.hasOwn(PAGINE, m.link.url) ? m.link.url : 'altro', titolo: m.titolo, testo: m.testo, url: m.link?.url ?? '', nome: m.link?.nome ?? '', chiudi: m.chiudi ?? '', immagine: m.immagine, volte: m.volte, risposte: risposteDi(m) && [...risposteDi(m)], fino: perCampo(id ? new Date(m.fino) : fra(7)) });
+const VUOTO = () => ({ id: null, aspetta: false, inizio: null, porta: '', titolo: '', testo: '', url: '', email: '', oggetto: '', nome: '', chiudi: '', immagine: null, volte: 'una', risposte: null, fino: perCampo(fra(7)) });
+/** Dove porta il tasto e che cosa c'è scritto, com'è adesso nel modulo. */
+const link = (v) => (!v.porta ? null : { url: v.porta === 'email' ? linkEmail(v.email, v.oggetto) : v.url, nome: v.nome });
+const scrittaLink = (v) => (v.porta === 'email' ? 'Scrivi un\'email' : 'Leggi tutto');
 /** La scritta del tasto per chiudere, com'è adesso nel modulo. */
 const chiusura = (v) => scrittaChiudi({ chiudi: v.chiudi, sondaggio: v.risposte && { risposte: v.risposte.map((x) => x || '?') } });
 const foto = (x) => (x?.startsWith('data:') ? x : urlImmagine(x));
@@ -70,8 +73,9 @@ function scrivi(ctx, v) {
     try { v.immagine = await rimpicciolisci(e.target.files[0]); v.raccolta = false; ctx.ridisegna(); } catch { avviso('Non riesco a usare questa immagine, provane un\'altra', true); }
   } });
   const avanti = () => {
+    if (v.porta === 'altro' && (leggiEmail(v.url) || linkEmail(v.url))) Object.assign(v, { porta: 'email', url: '' }, leggiEmail(v.url) ?? { email: v.url.trim() }); // un'email scritta al posto dell'indirizzo del sito
     const buco = v.modello && daCompletare(`${v.titolo} ${v.testo}`);
-    const manca = buco === '[sezione]' ? 'Scegli la pagina: il nome della sezione si scrive da solo' : buco ? `Completa o togli la parte ${buco}` : v.inizio !== null && !(new Date(v.inizio) > new Date()) ? 'L\'inizio è già passato: scegli Subito' : v.inizio !== null && !(new Date(v.fino) > new Date(v.inizio)) ? 'La scadenza viene prima dell\'inizio' : v.porta === 'altro' && !v.url.trim() ? 'Scrivi l\'indirizzo del tasto, o scegli Nessuno' : !v.titolo.trim() ? 'Scrivi il titolo' : !v.testo.trim() && !v.risposte ? 'Scrivi il messaggio' : v.risposte?.some((x) => !x.trim()) ? 'Scrivi tutte le risposte, o togli quelle vuote' : !(new Date(v.fino) > new Date()) ? 'Scegli una scadenza che non sia già passata' : null;
+    const manca = buco === '[sezione]' ? 'Scegli la pagina: il nome della sezione si scrive da solo' : buco ? `Completa o togli la parte ${buco}` : v.inizio !== null && !(new Date(v.inizio) > new Date()) ? 'L\'inizio è già passato: scegli Subito' : v.inizio !== null && !(new Date(v.fino) > new Date(v.inizio)) ? 'La scadenza viene prima dell\'inizio' : v.porta === 'altro' && !v.url.trim() ? 'Scrivi l\'indirizzo del tasto, o scegli Nessuno' : v.porta === 'email' && !linkEmail(v.email) ? 'Controlla l\'indirizzo email del tasto' : !v.titolo.trim() ? 'Scrivi il titolo' : !v.testo.trim() && !v.risposte ? 'Scrivi il messaggio' : v.risposte?.some((x) => !x.trim()) ? 'Scrivi tutte le risposte, o togli quelle vuote' : !(new Date(v.fino) > new Date()) ? 'Scegli una scadenza che non sia già passata' : null;
     if (manca) { avviso(manca, true); return; }
     v.passo = 'anteprima'; ctx.ridisegna(); scrollTo(0, 0);
   };
@@ -80,7 +84,7 @@ function scrivi(ctx, v) {
   const usa = (chiave) => {
     const di = MODELLI[v.modello], x = MODELLI[chiave];
     if ((v.titolo || v.testo) && !(di && v.titolo === di.titolo && v.testo === di.testo)) { avviso('Hai già scritto qualcosa: svuota titolo e messaggio per usare un modello', true); return; }
-    Object.assign(v, { porta: '', url: '', nome: '', chiudi: '', risposte: null }, x, { nome: '', modello: chiave, raccolta: false, risposte: x.risposte ? [...x.risposte] : null }); ctx.ridisegna();
+    Object.assign(v, { porta: '', url: '', email: '', oggetto: '', nome: '', chiudi: '', risposte: null }, x, { nome: '', modello: chiave, raccolta: false, risposte: x.risposte ? [...x.risposte] : null }); ctx.ridisegna();
   };
   const pagine = Object.values(PAGINE), dallaPagina = (nome) => !nome || pagine.some((p) => nome === `Apri ${p.nome}`);
   const verso = (scelta) => {
@@ -109,9 +113,11 @@ function scrivi(ctx, v) {
         h('div', { class: 'file' }, tasto(v.raccolta ? 'Chiudi la raccolta' : 'Scegli dalla raccolta', () => { v.raccolta = !v.raccolta; ctx.ridisegna(); }, { leggero: true, 'aria-expanded': String(!!v.raccolta) }),
           tasto('Carica una foto', () => scegli.click(), { leggero: true }), v.immagine && tasto('Togli', () => prendi(null), { leggero: true })),
         v.raccolta && raccolta(v, prendi)),
-      campo('Tasto che porta a una pagina, se serve', menu([['', 'Nessuno'], ...Object.entries(PAGINE).map(([url, p]) => [url, p.nome]), ['altro', 'Un altro indirizzo']], v.porta, { onchange: (e) => verso(e.target.value) })),
+      campo('Tasto in più, se serve', menu([['', 'Nessuno'], ['email', 'Scrivere un\'email'], ...Object.entries(PAGINE).map(([url, p]) => [url, p.nome]), ['altro', 'Un altro indirizzo']], v.porta, { onchange: (e) => verso(e.target.value) })),
       v.porta === 'altro' && campo('Indirizzo', h('input', { type: 'url', inputmode: 'url', value: v.url, placeholder: 'https://', oninput: scrive('url') })),
-      v.porta && campo('Scritta su questo tasto', h('input', { value: v.nome, maxlength: MASSIMI.tasto, placeholder: 'Leggi tutto', oninput: scrive('nome') })),
+      v.porta === 'email' && [campo('Indirizzo email', h('input', { type: 'email', inputmode: 'email', autocapitalize: 'none', value: v.email, placeholder: 'info@aprilialive.it', oninput: scrive('email') }), h('small', {}, 'Scrivilo anche nel messaggio: chi non ha la posta sul dispositivo può copiarlo')),
+        campo('Oggetto dell\'email, se serve', h('input', { value: v.oggetto, maxlength: MASSIMI.oggetto, placeholder: 'Orari della farmacia', oninput: scrive('oggetto') }), h('small', {}, 'Chi tocca il tasto lo trova già scritto'))],
+      v.porta && campo('Scritta su questo tasto', h('input', { value: v.nome, maxlength: MASSIMI.tasto, placeholder: scrittaLink(v), oninput: scrive('nome') })),
       domanda,
       campo('Scritta sul tasto per chiudere', h('input', { value: v.chiudi, maxlength: MASSIMI.tasto, placeholder: chiusura({ ...v, chiudi: '' }), oninput: scrive('chiudi') }), h('small', {}, `Se la lasci vuota resta "${chiusura({ ...v, chiudi: '' })}"`)),
       h('div', { class: 'campo' }, h('span', {}, 'Quante volte'), scelte(Object.entries(VOLTE), v.volte, (x) => { v.volte = x; ctx.ridisegna(); }, 'Quante volte'),
@@ -130,15 +136,15 @@ function anteprima(ctx, v) {
   const fino = new Date(v.fino).toISOString(), dal = v.inizio === null ? null : new Date(v.inizio).toISOString(), indietro = () => { v.passo = 'scrivi'; ctx.ridisegna(); };
   const pubblica = async (e) => {
     e.target.disabled = true;
-    const fatto = await salva('messaggio', { id: v.id, titolo: v.titolo, testo: v.testo, link: v.porta ? { url: v.url, nome: v.nome } : null, immagine: v.immagine, chiudi: v.chiudi.trim(), volte: v.volte, risposte: v.risposte, fino, dal, rimostra: !!v.rimostra }, dal ? `In programma: esce il ${quando(dal)}` : v.id && !v.aspetta ? (v.rimostra ? 'Modificato. Torna anche a chi l\'aveva letto, entro qualche minuto' : 'Modificato. Nell\'app si vede entro qualche minuto') : 'Pubblicato. Nell\'app arriva entro qualche minuto');
+    const fatto = await salva('messaggio', { id: v.id, titolo: v.titolo, testo: v.testo, link: link(v), immagine: v.immagine, chiudi: v.chiudi.trim(), volte: v.volte, risposte: v.risposte, fino, dal, rimostra: !!v.rimostra }, dal ? `In programma: esce il ${quando(dal)}` : v.id && !v.aspetta ? (v.rimostra ? 'Modificato. Torna anche a chi l\'aveva letto, entro qualche minuto' : 'Modificato. Nell\'app si vede entro qualche minuto') : 'Pubblicato. Nell\'app arriva entro qualche minuto');
     if (fatto) ctx.messaggio = null;
     ctx.ridisegna();
   };
   return [
     testa('Anteprima', 'Così si vede nell\'app'),
     h('div', { class: 'mes-anteprima' }, foto(v.immagine) && h('img', { src: foto(v.immagine), alt: '' }), h('h2', {}, v.titolo), v.testo.trim() && h('p', {}, v.testo.trim()), v.risposte?.map((x) => h('div', { class: 'mes-finta-risposta' }, x)),
-      v.volte !== 'una' && h('div', { class: 'mes-basta' }, 'Non mostrare più', h('i', {})), v.porta && h('div', { class: 'mes-finto leggero' }, v.nome || 'Leggi tutto'), v.risposte && h('div', { class: 'mes-finto' }, 'Vota'), h('div', { class: `mes-finto${v.risposte ? ' leggero' : ''}` }, chiusura(v))),
-    h('p', { class: 'mes-riassunto' }, `${VOLTE[v.volte]}, ${dal ? `dal ${quando(dal)} ` : ''}fino al ${quando(fino)}`, messaggioValido(attivo, Date.parse(dal ?? new Date())) && (!v.id || v.aspetta) && h('small', {}, `Prende il posto di "${attivo.titolo}"`), v.id && !v.aspetta && h('small', {}, v.rimostra ? 'Lo rivede anche chi l\'ha già letto' : 'Chi l\'ha già letto non lo rivede')),
+      v.volte !== 'una' && h('div', { class: 'mes-basta' }, 'Non mostrare più', h('i', {})), v.porta && h('div', { class: 'mes-finto leggero' }, v.nome || scrittaLink(v)), v.risposte && h('div', { class: 'mes-finto' }, 'Vota'), h('div', { class: `mes-finto${v.risposte ? ' leggero' : ''}` }, chiusura(v))),
+    h('p', { class: 'mes-riassunto' }, `${VOLTE[v.volte]}, ${dal ? `dal ${quando(dal)} ` : ''}fino al ${quando(fino)}`, v.porta === 'email' && h('small', {}, `Il tasto scrive a ${v.email.trim()}${v.oggetto.trim() && `, oggetto "${v.oggetto.trim()}"`}`), messaggioValido(attivo, Date.parse(dal ?? new Date())) && (!v.id || v.aspetta) && h('small', {}, `Prende il posto di "${attivo.titolo}"`), v.id && !v.aspetta && h('small', {}, v.rimostra ? 'Lo rivede anche chi l\'ha già letto' : 'Chi l\'ha già letto non lo rivede')),
     h('div', { class: 'file' }, tasto(dal ? 'Metti in programma' : v.id && !v.aspetta ? (v.rimostra ? 'Salva e mostra di nuovo' : 'Salva') : 'Pubblica', pubblica), tasto('Torna a modificare', indietro, { leggero: true }))
   ];
 }
