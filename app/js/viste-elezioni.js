@@ -19,7 +19,7 @@ const volto = (c) => (c.foto ? h('img', { class: 'el-volto', src: c.foto, alt: '
 const titolo = (testo, extra) => h('h3', { class: 'el-tit' }, testo, extra);
 
 function riga(ctx, x) {
-  return h('button', { type: 'button', class: 'el-news', onclick: () => ctx.apri({ link: x.link }) },
+  return h('button', { type: 'button', class: 'el-news', onclick: () => ctx.apri(x) },
     h('span', {}, h('strong', {}, x.titolo), h('small', {}, [x.fonte, giorno(x.data)].filter(Boolean).join(' · '))), h('span', { class: 'rif-vai', 'aria-hidden': 'true' }, '›'));
 }
 

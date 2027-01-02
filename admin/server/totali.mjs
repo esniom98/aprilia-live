@@ -1,6 +1,6 @@
 // I totali anonimi: cosa si accetta dall'app, come si somma e come si rilegge.
 export const TIPI = { apk: 'app', iphone: 'app', android: 'app', computer: 'app', 'sito-telefono': 'sito', 'sito-computer': 'sito' };
-export const SCHEDE = ['menu', 'home', 'farmacie', 'rifiuti', 'bus', 'oggi', 'necrologi', 'numeri', 'carburanti', 'elezioni', 'cerca', 'salvate'];
+export const SCHEDE = ['menu', 'home', 'farmacie', 'rifiuti', 'bus', 'oggi', 'necrologi', 'numeri', 'carburanti', 'elezioni', 'cerca', 'salvate', 'impostazioni', 'privacy', 'contatti', 'fonti'];
 const MASSIMO_PER_VOLTA = 50, MASSIMO_ARTICOLI = 10;
 const ADESSO = 5; // minuti: chi c'è adesso
 const GIORNO = /^20\d\d-\d\d-\d\d$/, ARTICOLO = /^[0-9a-f]{12}$/;
@@ -12,6 +12,7 @@ const quanti = (n) => (Number.isInteger(n) && n > 0 ? Math.min(n, MASSIMO_PER_VO
 
 /** Da un segnale dell'app alle righe da sommare. Quello che non si riconosce si ignora. Mai testo scritto dalle persone. */
 export function righeDa(segnale, adesso, testate = []) {
+  if (ARTICOLO.test(segnale?.condivisa ?? '')) return [[oggi(adesso), 'condivisa', segnale.condivisa, 'sito', 1]]; // aperto il link di una notizia condivisa (sito/condivise.mjs)
   const dove = Object.hasOwn(TIPI, segnale?.tipo ?? '') ? TIPI[segnale.tipo] : null;
   if (!dove) return [];
   const giorno = oggi(adesso), righe = [];
@@ -72,7 +73,7 @@ async function diversi(db, giorno, giorni) {
 /** I totali per il pannello: { oggi, dal, dispositivi: { oggi, sette, trenta }, sere, righe }. dal: il primo giorno contato con questo metodo; sere: gli ultimi 7 giorni visti ogni sera. */
 export async function leggiTotali(db, adesso) {
   const giorno = oggi(adesso), dal = await db.prepare("SELECT MIN(giorno) AS g FROM totali WHERE voce = 'dispositivi'").first();
-  const righe = await db.prepare("SELECT giorno, voce, chiave, dove, numero FROM totali WHERE giorno >= ? AND voce IN ('dispositivi', 'aperture', 'fascia', 'scheda', 'giornale', 'articolo') ORDER BY giorno").bind(sposta(giorno, -62)).all();
+  const righe = await db.prepare("SELECT giorno, voce, chiave, dove, numero FROM totali WHERE giorno >= ? AND voce IN ('dispositivi', 'aperture', 'fascia', 'scheda', 'giornale', 'articolo', 'condivisa') ORDER BY giorno").bind(sposta(giorno, -62)).all();
   const sere = await db.prepare("SELECT giorno, dove, numero FROM totali WHERE voce = 'sette' AND giorno >= ? ORDER BY giorno").bind(sposta(giorno, -365)).all();
   const [uno, sette, trenta] = await Promise.all([1, 7, 30].map((n) => diversi(db, giorno, n)));
   return { oggi: giorno, dal: dal?.g ?? null, dispositivi: { oggi: uno, sette, trenta }, sere: sere.results, righe: righe.results };
@@ -85,6 +86,6 @@ export async function chiudiGiornata(db, adesso) {
   await db.batch([
     segna('app', app), segna('sito', sito),
     db.prepare('DELETE FROM adesso WHERE minuto < ?').bind(minutoDi(adesso) - 1440),
-    db.prepare("DELETE FROM totali WHERE voce = 'articolo' AND giorno < ?").bind(sposta(giorno, -60))
+    db.prepare("DELETE FROM totali WHERE voce IN ('articolo', 'condivisa') AND giorno < ?").bind(sposta(giorno, -60))
   ]);
 }

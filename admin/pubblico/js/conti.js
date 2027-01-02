@@ -123,8 +123,18 @@ export function conteggi({ oggi, dal, righe, dispositivi, sere = [] }) {
   };
 }
 
+/**
+ * Gli articoli aperti in un periodo, dall'app, dal sito e dai link condivisi.
+ * { totale, daLink, elenco: [[articolo | null, volte, di cui da link]] }, dal più aperto. null: non è più in archivio.
+ */
+export function articoliAperti(conti, articoli, da) {
+  const perId = new Map(articoli.map((a) => [a.id, a])), link = new Map(conti.classifica('condivisa', { da })), tutti = new Map(conti.classifica('articolo', { da }));
+  for (const [id, n] of link) tutti.set(id, (tutti.get(id) ?? 0) + n);
+  const somma = (m) => [...m.values()].reduce((t, n) => t + n, 0);
+  return { totale: somma(tutti), daLink: somma(link), elenco: [...tutti].sort((a, b) => b[1] - a[1]).map(([id, n]) => [perId.get(id) ?? null, n, link.get(id) ?? 0]) };
+}
+
 /** Gli articoli più aperti oggi: [[articolo, aperture]], solo quelli ancora in archivio. */
 export function piuLette(conti, articoli, quante) {
-  const perId = new Map(articoli.map((a) => [a.id, a]));
-  return conti.classifica('articolo', { da: conti.oggi }).filter(([id]) => perId.has(id)).slice(0, quante).map(([id, n]) => [perId.get(id), n]);
+  return articoliAperti(conti, articoli, conti.oggi).elenco.filter(([a]) => a).slice(0, quante).map(([a, n]) => [a, n]);
 }

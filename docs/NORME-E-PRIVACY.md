@@ -35,7 +35,7 @@ Titolare: Simone Tedeschi, info@aprilialive.it.
 | Email ricevute | Rispondere | Legittimo interesse | Al massimo 12 mesi | Aruba |
 | Persone nelle notizie e nei necrologi | Informare la città | Legittimo interesse, art. 85 | Notizie 7 giorni in vista e 30 in archivio, necrologi 30 | Pubblico |
 | Sondaggi: impronta della connessione (indirizzo di rete e tipo di browser), senza la risposta | Fermare i voti ripetuti | Legittimo interesse | Fino a un giorno dopo la chiusura del sondaggio | Cloudflare |
-| Statistiche, comprese le letture dei nostri messaggi | Capire quanto si usa l'app | Legittimo interesse | Solo totali anonimi | Cloudflare |
+| Statistiche, comprese le letture dei nostri messaggi e le aperture dei link condivisi | Capire quanto si usa l'app | Legittimo interesse | Solo totali anonimi | Cloudflare |
 
 **Perché basta il legittimo interesse per notizie e necrologi:** sono dati già pubblici, usati per lo stesso scopo (informare), in forma più breve, per poco tempo, e chi è coinvolto può farli togliere con un'email.
 

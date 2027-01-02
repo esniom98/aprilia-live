@@ -2,6 +2,14 @@
   "_aiuto": "Storia delle versioni, per l'admin: dalla 0.32.0 l'app non la mostra. Da qui si prendono le voci per la finestra di aggiornamento (versione.json). La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.50.0",
+      "data": "2027-01-02",
+      "titolo": "Statistiche più precise",
+      "voci": [
+        { "tipo": "corretto", "titolo": "Conteggio delle letture", "testo": "Gli articoli aperti si contano subito, sempre in modo anonimo, anche quando si arriva da un link condiviso." }
+      ]
+    },
+    {
       "versione": "0.49.0",
       "data": "2027-01-01",
       "titolo": "Sondaggi più affidabili",

@@ -9,7 +9,7 @@ import { componi } from './pc.js';
 import { indirizzo, leggiIndirizzo, paginaNostra, titoloPagina } from './indirizzi.js';
 import { applicaTema } from './stili.js';
 import { condividi } from './condividi.js';
-import { attivaConteggio, seguiScelta, contaScheda, contaArticolo } from './conta.js';
+import { attivaConteggio, seguiScelta, contaScheda, contaArticolo, contaPrimaDeiDati } from './conta.js';
 import { urlSicuro, datiPiuVecchi } from './logica.js';
 import { meteoValido } from './meteo.js';
 import { rifiutiValidi, cosaButtoValido } from './rifiuti.js';
@@ -34,7 +34,7 @@ const inCima = () => scrollTo(0, 0);
 const rifai = (parziale) => { Object.assign(ctx, parziale); disegna(); inCima(); };
 
 const ctx = statoSito({
-  apri(storia) { const url = urlSicuro(storia.link); if (!url) return; contaArticolo(storia.link, ctx.dati.storie); window.open(url, '_blank', 'noopener'); },
+  apri(storia) { const url = urlSicuro(storia.link); if (!url) return; contaArticolo(storia.link, ctx.dati.storie, storia); window.open(url, '_blank', 'noopener'); },
   async condividi(storia) { const esito = await condividi(storia); if (esito === 'copiata') avviso('Link copiato: incollalo dove vuoi'); else if (esito === 'errore') avviso('Non riesco a condividere'); },
   alternaSalvata(storia) { const ora = memSalvate.alterna(storia); ctx.salvate = memSalvate.leggi(); return ora; },
   cambiaImpostazioni(parziale) {
@@ -61,7 +61,7 @@ const recente = (nuovo, vecchio) => !vecchio || !(Date.parse(nuovo.aggiornato) <
 const uno = (nome, indirizzi, valido) => async () => { const d = await scaricaJson(indirizzi); if (valido(d) && recente(d, ctx[nome])) ctx[nome] = d; };
 const reti = {};
 const FILE = {
-  notizie: async () => { const d = await scaricaJson(URL_NOTIZIE); if (d?.storie && !datiPiuVecchi(ctx.dati, d)) ctx.dati = d; },
+  notizie: async () => { const d = await scaricaJson(URL_NOTIZIE); if (d?.storie && !datiPiuVecchi(ctx.dati, d)) ctx.dati = d; contaPrimaDeiDati(ctx.dati.storie); },
   meteo: uno('meteo', URL_METEO, meteoValido),
   rifiuti: uno('rifiuti', URL_RIFIUTI, rifiutiValidi),
   necrologi: uno('necrologi', URL_NECROLOGI, necrologiValidi),

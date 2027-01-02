@@ -12,8 +12,10 @@ const giornoDi = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'E
 const eSito = (tipo) => tipo.startsWith('sito');
 const leggi = (chiave) => { try { return JSON.parse(localStorage.getItem(chiave)); } catch { return null; } };
 
+/** I telefoni finti e i programmi che leggono i siti. Serve anche alle pagine delle notizie condivise (sito/condivise.mjs). */
+export const FINTI = /sdk_gphone|emulator|headless|lighthouse|(^u?|[^u]|[^c]u)bot[/;) ]|crawl|spider/i;
 /** Falso per le prove automatiche, i telefoni finti e i programmi che leggono i siti: non sono persone. */
-export const ePersona = ({ webdriver, userAgent } = navigator) => !webdriver && !/sdk_gphone|emulator|headless|lighthouse|(^u?|[^u]|[^c]u)bot[/;) ]|crawl|spider/i.test(userAgent ?? '');
+export const ePersona = ({ webdriver, userAgent } = navigator) => !webdriver && !FINTI.test(userAgent ?? '');
 /** Falso anche sui dispositivi dell'admin, quelli con la riga "Pannello" nelle Impostazioni. */
 export const daContare = () => ePersona() && !pannello.leggi();
 

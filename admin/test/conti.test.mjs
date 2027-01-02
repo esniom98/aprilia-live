@@ -1,7 +1,7 @@
 // I calcoli delle pagine del pannello.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { elencoNotizie, daUnire, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte, piuLette } from '../pubblico/js/conti.js';
+import { elencoNotizie, daUnire, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte, piuLette, articoliAperti } from '../pubblico/js/conti.js';
 
 const art = (id, altro) => ({ id, link: `https://x.it/${id}`, titolo: id, fonte: 'X', categoria: 'cronaca', ...altro });
 const NOTIZIE = { aggiornato: '2026-12-24T14:00:00Z', limiti: { top: 1 }, storie: [{ ...art('a'), altreFonti: [{ fonte: 'Y', link: 'https://x.it/b' }, { fonte: 'Z', link: 'https://x.it/manca' }] }, { ...art('c'), altreFonti: [] }] };
@@ -54,6 +54,12 @@ test('notizie più lette', () => {
   const lette = (chiave, numero) => ({ giorno: '2026-12-24', voce: 'articolo', chiave, dove: 'app', numero });
   const c = conteggi({ oggi: '2026-12-24', dal: '2026-12-21', righe: [lette('a', 2), lette('b', 5), lette('tolta', 9)] });
   assert.deepEqual(piuLette(c, [art('a'), art('b')], 4).map(([a, n]) => [a.id, n]), [['b', 5], ['a', 2]]);
+});
+test('articoli aperti: app, sito e link condivisi insieme, anche quelli non più in archivio', () => {
+  const r = (voce, chiave, numero, giorno = '2026-12-24') => ({ giorno, voce, chiave, dove: 'sito', numero });
+  const c = conteggi({ oggi: '2026-12-24', dal: '2026-12-21', righe: [r('articolo', 'a', 2), r('condivisa', 'a', 3), r('condivisa', 'b', 1), r('articolo', 'tolta', 4), r('articolo', 'b', 9, '2026-12-22')] });
+  const { totale, daLink, elenco } = articoliAperti(c, [art('a'), art('b')], '2026-12-24');
+  assert.deepEqual([totale, daLink, elenco.map(([a, n, l]) => [a?.id ?? null, n, l])], [10, 4, [['a', 5, 3], [null, 4, 0], ['b', 1, 1]]]);
 });
 test('errori delle fonti in parole semplici', () => {
   assert.equal(erroreFonte('fetch failed (ENOTFOUND)'), 'Sito irraggiungibile');

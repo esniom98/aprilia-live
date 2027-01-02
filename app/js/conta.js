@@ -17,18 +17,26 @@ export const nomeTestata = (link, storie) => {
 export const storiaDi = (link, storie) => storie.find((s) => s.link === link || s.altreFonti?.some((f) => f.link === link))?.id ?? null;
 
 const vuoto = () => ({ aperture: 0, schede: {}, giornali: {}, articoli: {} });
-let attivo = false, conto = vuoto(), nascostaDa = 0;
+let attivo = false, conto = vuoto(), nascostaDa = 0, primaDeiDati = [];
 const piu = (gruppo, chiave) => { if (attivo && chiave) conto[gruppo][chiave] = (conto[gruppo][chiave] ?? 0) + 1; };
 
 export const contaScheda = (vista) => piu('schede', vista);
-export const contaArticolo = (link, storie) => { if (!attivo) return; piu('giornali', nomeTestata(link, storie)); piu('articoli', storiaDi(link, storie)); };
+/** Parte subito, senza aspettare che si esca: aprendo il giornale il telefono può chiudere l'app senza avvisare. storia: serve per le notizie che non sono più nell'elenco (Salvate, Elezioni). */
+export function contaArticolo(link, storie, storia = null) {
+  if (!attivo) return;
+  if (!storie.length && !storia) { primaDeiDati.push(link); return; } // sul computer si può toccare una notizia prima che l'elenco sia arrivato
+  piu('giornali', nomeTestata(link, storie) ?? storia?.fonte); piu('articoli', storiaDi(link, storie) ?? storia?.id);
+  manda();
+}
+/** L'elenco delle notizie è arrivato: si contano quelle aperte prima. */
+export function contaPrimaDeiDati(storie) { if (storie.length) for (const link of primaDeiDati.splice(0)) contaArticolo(link, storie); }
 
 /** Un messaggio dell'admin chiuso per la prima volta su questo dispositivo: parte solo il numero del messaggio. */
 export const contaLetto = (id) => { if (attivo) navigator.sendBeacon(INDIRIZZO_CONTEGGIO, JSON.stringify({ letto: id })); };
 
 const tipo = () => (numeroApk() ? 'apk' : installata() ? (eIos() ? 'iphone' : eAndroid() ? 'android' : 'computer') : eIos() || eAndroid() ? 'sito-telefono' : 'sito-computer');
 function manda() {
-  if (!conto.aperture && !Object.keys(conto.schede).length && !Object.keys(conto.giornali).length) return;
+  if (!conto.aperture && !Object.keys(conto.schede).length && !Object.keys(conto.giornali).length && !Object.keys(conto.articoli).length) return;
   if (!navigator.sendBeacon(INDIRIZZO_CONTEGGIO, JSON.stringify({ tipo: tipo(), ...conto }))) return;
   conto = vuoto();
 }
@@ -39,7 +47,7 @@ export const contaPossibile = () => !!INDIRIZZO_CONTEGGIO && !!navigator.sendBea
 /** Segue la scelta "Statistiche anonime" (Impostazioni e pagina Privacy). Chi dice di no non manda più niente e la data salvata si cancella. */
 export function seguiScelta(vuole, vista) {
   if (vuole === false) {
-    attivo = false; conto = vuoto();
+    attivo = false; conto = vuoto(); primaDeiDati = [];
     try { for (const c of CHIAVI_PRESENZE) localStorage.removeItem(c); } catch { /* memoria bloccata */ }
   } else if (contaPossibile() && daContare() && !attivo) {
     attivo = true; conto.aperture = 1;
@@ -56,7 +64,7 @@ export function attivaConteggio(vista, vuole) {
   const tocco = () => { const fermo = Date.now() - toccata > FERMO; toccata = Date.now(); if (fermo) presente(); };
   for (const e of ['pointerdown', 'keydown', 'scroll']) document.addEventListener(e, tocco, { passive: true, capture: true });
   presente();
-  setInterval(presente, MINUTO);
+  setInterval(() => { presente(); manda(); }, MINUTO); // le schede guardate partono ogni minuto, non solo uscendo
   document.addEventListener('visibilitychange', () => {
     if (!attivo) return;
     if (document.visibilityState === 'visible') { toccata = Date.now(); presente(); }

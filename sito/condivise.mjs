@@ -11,6 +11,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { urlSicuro, titoloLeggibile } from '../app/js/logica.js';
 import { sicuro } from './pagine.mjs';
+import { INDIRIZZO_CONTEGGIO } from '../app/js/config.js';
+import { FINTI } from '../app/js/presenze.js';
 
 const DOMINIO = 'https://aprilialive.it';
 const RADICE = fileURLToPath(new URL('..', import.meta.url));
@@ -26,6 +28,13 @@ export function notizieCondivise({ archivio, notizie, correzioni }) {
     .map((x) => ({ id: x.id, titolo: titoloLeggibile(x), fonte: x.fonte, fonteId: /^[a-z0-9]+$/.test(x.fonteId) ? x.fonteId : '', link: urlSicuro(x.link),
       foto: x.immagineRotta ? [] : [x.immagine, ...(x.altreFoto ?? [])].map((f) => f && urlSicuro(f)).filter(Boolean).slice(0, 3) }));
 }
+
+/** Chi tocca il link non passa dall'app: l'apertura si conta qui, con le stesse regole di app/js/conta.js (statistiche spente, "non seguirmi", pannello, programmi). */
+const CONTA = INDIRIZZO_CONTEGGIO && `try {
+  var n = navigator, scelte = JSON.parse(localStorage.getItem('al_impostazioni')) || {};
+  if (scelte.conteggio !== false && localStorage.getItem('al_pannello') !== 'true' && n.sendBeacon && !n.globalPrivacyControl && n.doNotTrack !== '1' && !n.webdriver && !${FINTI}.test(n.userAgent))
+    n.sendBeacon('${INDIRIZZO_CONTEGGIO}', JSON.stringify({ condivisa: location.pathname.split('/')[2].replace('.html', '') }));
+} catch (e) { /* senza memoria non si sa la scelta: non si conta */ }`;
 
 /** La pagina del link condiviso: rimanda all'articolo, e senza JavaScript ha il collegamento. Fuori da Google: la pagina giusta è quella del giornale. */
 export function paginaNotizia(x, immagine) {
@@ -49,6 +58,7 @@ ${Object.entries(meta).map(([k, v]) => `<meta property="${k}" content="${sicuro(
 <p>${sicuro(x.titolo)}</p>
 <p><a href="${sicuro(x.link)}">Leggi l'articolo su ${sicuro(x.fonte)}</a></p>
 <script>
+${CONTA}
 location.replace(document.querySelector('a').href);
 if (/ApriliaLive\\//.test(navigator.userAgent)) setTimeout(() => location.replace('/notizie'), 800);
 </script>

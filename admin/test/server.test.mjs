@@ -342,6 +342,10 @@ test('chi c\'è adesso: dispositivi diversi negli ultimi cinque minuti', async (
   await chiudiGiornata(db, ADESSO + 2 * 864e5);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM adesso').first()).n, 0);
 });
+test('link condivisi: si conta l\'apertura della notizia, solo con un codice vero', () => {
+  assert.deepEqual(righeDa({ condivisa: A }, ADESSO), [['2026-12-24', 'condivisa', A, 'sito', 1]]);
+  assert.deepEqual(righeDa({ condivisa: '<b>' }, ADESSO), []);
+});
 test('articoli più aperti: solo il codice della notizia, pochi per volta', () => {
   const articoli = Object.fromEntries([['<b>', 1], [A, 2], ...Array.from({ length: 20 }, (_, i) => [String(i).padStart(12, '0'), 1])]);
   const righe = righeDa({ tipo: 'apk', articoli }, ADESSO);

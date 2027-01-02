@@ -67,7 +67,7 @@ const ctx = {
   ricerca: '',
   impostazioni: memImp.leggi(),
   salvate: memSalvate.leggi(),
-  apri(storia) { apriArticolo(storia.link); },
+  apri(storia) { apriArticolo(storia.link, storia); },
   async condividi(storia) {
     const esito = await condividi(storia);
     if (esito === 'copiata') mostraAvviso('Link copiato: incollalo dove vuoi');
@@ -103,10 +103,10 @@ const ctx = {
 };
 
 // Articolo originale: nell'app Android si apre nel browser integrato, su iPhone nella finestra di Safari dentro l'app.
-function apriArticolo(link) {
+function apriArticolo(link, storia = null) {
   const url = urlSicuro(link);
   if (!url) return;
-  contaArticolo(link, ctx.dati.storie);
+  contaArticolo(link, ctx.dati.storie, storia);
   const browser = window.Capacitor?.Plugins?.Browser;
   if (condivideDallArticolo()) location.href = comandoArticolo(url, storiaDelLink(link, ctx.dati));
   else if (browser) browser.open({ url, presentationStyle: 'fullscreen' });

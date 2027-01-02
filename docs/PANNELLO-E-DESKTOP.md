@@ -68,7 +68,11 @@ Senza Play Store nessuno conta l'uso dell'app per noi: lo fa l'app. **Rifatto ne
 - Su Android app e browser hanno la stessa memoria: chi ha l'app resta "app" anche quando apre il sito, per 30 giorni.
 - **Non si contano** i dispositivi con la riga "Pannello", i telefoni finti, le prove automatiche e i motori di ricerca (`ePersona`, `daContare`).
 - Ogni sera si segna quanti dispositivi ci sono stati in 7 giorni (voce `sette`), per il confronto con la settimana prima.
+- **Articoli e pagine (rivisti nella 0.50.0, 2/1):** un articolo aperto si manda subito, le pagine guardate ogni minuto e uscendo. Prima partiva tutto solo uscendo dall'app, e se il telefono la chiudeva senza avvisare si perdeva. Sul computer si contano anche le notizie toccate prima che l'elenco sia arrivato, e ovunque quelle di Salvate ed Elezioni che non sono più nell'elenco.
+- **Link condivisi** (`/n/...`, `sito/condivise.mjs`, voce `condivisa`): chi li tocca va dritto al giornale, quindi li conta quella pagina, con le stesse esclusioni. Prima del 2/1 non si contavano.
 - Schede, articoli e orari sono totali di quante volte si apre qualcosa. **Mai quello che si scrive o si cerca**: in una ricerca può esserci il nome di una persona.
+
+**Visualizzazioni (0.50.0, richiesta di Simone, 2/1: "C'è la possibilità di vedere quante visualizzazioni ha ogni pagina?"; approvata il 2/1, PR 199):** in Numeri, per oggi, 7 e 30 giorni, le aperture di ogni pagina e di ogni articolo, la media di articoli per dispositivo e quanti arrivano da un link condiviso (`articoliAperti` in `conti.js`). La media lascia fuori i link condivisi, perché chi li tocca non è tra i dispositivi. Schermate con numeri di esempio in `app-prove/desktop-e-admin/visualizzazioni-02-01/`.
 
 **Cosa non andava prima (24-29/12):** le prove automatiche dell'app Android contavano come installazioni (fino a 26), chi reinstallava contava di nuovo, "in uso" partiva da zero il 29/12 accanto a numeri del 24/12, e le visite dell'admin erano mescolate a quelle dei cittadini. Il conteggio nuovo riparte da zero; i dati vecchi restano nell'archivio ma il pannello non li legge.
 
