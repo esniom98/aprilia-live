@@ -1,6 +1,41 @@
 {
  "articoli": [
   {
+   "id": "aa7d820fe94f",
+   "titolo": "Meteo Aprilia, 3 gennaio 2027: qualche pioggia e temperature in calo",
+   "sottotitolo": "Ad Aprilia il 3 gennaio 2027 il cielo cambierà volto nel corso della giornata: ecco quando attendersi pioggia e schiarite.",
+   "link": "https://www.studio93.it/meteo-aprilia-3-gennaio-2027-qualche-pioggia-e-temperature-in-calo",
+   "immagine": "https://cdn12.webmaster360.it/2027/01/covers/EjQfvOWzXXprQZ4vAaq7QcIADNRME7PJomP213go.jpg",
+   "data": "2027-01-02T14:00:12.000Z",
+   "sezioniSito": [
+    "meteo"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "annunci",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, \"meteo\" nel titolo (12 punti)",
+   "immagineVerificata": true
+  },
+  {
+   "id": "20085d9498a1",
+   "titolo": "Le Calze della Befana 2027 al Bar Fabiani tra Tradizione, Dolcezza e Riscoperta",
+   "sottotitolo": "APRILIA, Befana Day – L’Epifania si avvicina e con essa torna la magia delle Calze della...",
+   "link": "https://www.aprilianews.it/eventi/le-calze-della-befana-2027-al-bar-fabiani-tra-tradizione-dolcezza-e-riscoperta/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2027/01/Articolo_Befana_Caffe_Fabiani_2027_ApriliaNews-749x465.jpg",
+   "data": "2027-01-02T13:57:29.000Z",
+   "sezioniSito": [
+    "eventi"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/Articolo_Befana_Caffe_Fabiani_2027_ApriliaNews-749x465.jpg"
+  },
+  {
    "id": "30a54ab22d6c",
    "titolo": "Botti di Capodanno, un ferito ad Aprilia",
    "sottotitolo": "APRILIA – L’unico ferito causato dai botti di Capodanno in provincia di Latina si è registrato...",
