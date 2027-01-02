@@ -87,11 +87,12 @@ export function settimanaDi(voce) {
 /** Senza maiuscole e accenti, per la ricerca. */
 export const semplice = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-/** Una voce corrisponde alla ricerca? Ogni parola scritta deve trovarsi nel nome, nella descrizione, nel numero, nell'indirizzo o nelle parole chiave. */
+/** Una voce corrisponde alla ricerca? Ogni parola scritta deve essere l'inizio di una parola di nome, descrizione, numero, indirizzo o parole chiave (così "tari" non trova "sanitari"). */
 export function corrisponde(voce, ricerca) {
-  const parole = semplice(ricerca).split(/\s+/).filter(Boolean);
+  const parole = semplice(ricerca).split(/[^a-z0-9]+/).filter(Boolean);
   if (!parole.length) return true;
   const testo = semplice([voce.nome, voce.descrizione, voce.numero, voce.indirizzo, voce.parole, voce.alternativo?.numero].filter(Boolean).join(' '));
   const cifre = testo.replace(/\s+/g, '');
-  return parole.every((p) => testo.includes(p) || (/^\d+$/.test(p) && cifre.includes(p)));
+  const inizi = testo.split(/[^a-z0-9]+/);
+  return parole.every((p) => inizi.some((i) => i.startsWith(p)) || (/^\d+$/.test(p) && cifre.includes(p)));
 }

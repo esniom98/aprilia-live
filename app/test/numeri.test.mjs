@@ -98,7 +98,9 @@ test('orari della settimana: giorni uguali insieme, domenica solo se aperto', ()
 
 test('numeri nuovi: si trovano con le parole di tutti i giorni; email e prenotazione scritte bene', () => {
   const trova = (q) => gruppiDi(dati).flatMap((g) => g.voci).filter((v) => corrisponde(v, q)).map((v) => v.id);
-  for (const [q, id] of [['lampione', 'lampioni'], ['acqua', 'acqua'], ['carta identita', 'carta-identita'], ['mensa', 'scuola'], ['libri', 'biblioteca'], ['violenza', 'antiviolenza'], ['analisi', 'visite'], ['matrimonio', 'stato-civile']]) assert.ok(trova(q).includes(id), q);
+  for (const [q, id] of [['lampione', 'lampioni'], ['acqua', 'acqua'], ['carta identita', 'carta-identita'], ['mensa', 'scuola'], ['libri', 'biblioteca'], ['violenza', 'antiviolenza'], ['analisi', 'visite'], ['matrimonio', 'stato-civile'], ['tassa rifiuti', 'tari'], ['imu', 'tributi'], ['lavoro', 'centro-impiego'], ['assistente sociale', 'segretariato-sociale'], ['asl', 'casa-comunita'], ['ambulanza', 'croce-rossa'], ['sangue', 'avis'], ['pullman', 'cotral'], ['anziani', 'anziani-campoverde']]) assert.ok(trova(q).includes(id), q);
+  assert.deepEqual(trova('tari'), ['tari']); // non "sanitari" o "volontari"
+  assert.ok(trova("carta d'identità").includes('carta-identita'));
   for (const v of gruppiDi(dati).flatMap((g) => g.voci)) {
     if (v.email) assert.match(v.email, /^[a-z.]+@comune\.aprilia\.lt\.it$/);
     if (v.prenota) assert.match(v.prenota, /^https:\/\/www\.comune\.aprilia\.lt\.it\//);
