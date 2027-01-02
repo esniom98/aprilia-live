@@ -282,7 +282,7 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 
 ### 6.3 Come è fatto il sito per il dominio (24/12)
 
-- **`sito/genera.mjs`** (senza librerie) prende l'app e i dati e scrive in `_sito/` una pagina per ogni indirizzo della tabella qui sopra, più `sitemap.xml`, `robots.txt` e `404.html`. I testi sono in `sito/pagine.mjs` e usano le stesse regole dell'app, quindi non possono dire cose diverse.
+- **`sito/genera.mjs`** (senza librerie; per le TV vedi 6.4) prende l'app e i dati e scrive in `_sito/` una pagina per ogni indirizzo della tabella qui sopra, più `sitemap.xml`, `robots.txt` e `404.html`. I testi sono in `sito/pagine.mjs` e usano le stesse regole dell'app, quindi non possono dire cose diverse.
 - Nella pagina il testo c'è subito (farmacia di turno, ritiri, meteo, numeri, titoli delle notizie); sul telefono poi l'app prende il suo posto, sul computer c'è la pagina già disegnata (4.1). Necrologi, Cerca, Salvate e Impostazioni hanno `noindex` e sono fuori dalla mappa del sito; nella pagina dei necrologi non è scritto nessun nome.
 - **`.github/workflows/pubblica-dominio.yml`** la pubblica su Cloudflare (`sito/wrangler.jsonc`) a ogni modifica e **ogni ora**. Finché mancano `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` nei segreti di GitHub, o finché il dominio non usa i nameserver di Cloudflare, non fa niente; poi parte da sola.
 - **Anteprima dei link condivisi (28/12, richiesta di Simone: "qualcosa di più personalizzato per ogni scheda"; scelto "un ibrido tra A e C", con oggetti realistici).** Ogni sezione ha immagine, titolo e didascalia suoi in `sito/anteprime.mjs`; le immagini (1200x630) sono in `app/icone/link/`, i sorgenti e le altre proposte in `app-prove/anteprime-link/` nella cartella del progetto. I testi per Google non cambiano. Le zone dei rifiuti e le categorie usano l'immagine della sezione e il loro titolo. La pagina per scaricare l'app ha la sua immagine (`app.jpg`, [APP-ANDROID.md](APP-ANDROID.md) 2). Pagina iniziale e pagine informative tengono `app/icone/condividi.png`. Prove: `app/test/sito.test.mjs`.
@@ -316,6 +316,16 @@ Fonti dei prezzi: [Hetzner](https://costgoat.com/pricing/hetzner) (5,99 € al m
 2. ✅ `INDIRIZZO_APP` in `app/js/config.js` e codice da inquadrare `app/icone/qr.svg` con il nuovo indirizzo.
 3. Il vecchio indirizzo su GitHub avvisa e porta al nuovo. **Attenzione:** preferenze, zona e notizie salvate stanno nel browser e non passano da sole da un indirizzo all'altro; chi ha l'app installata va accompagnato, non spostato di colpo.
 4. ✅ Google Search Console (25/12): dominio verificato con Cloudflare da Simone, mappa inviata e leggibile da Google. Resta Bing Webmaster Tools, facoltativo.
+
+### 6.4 Smart TV e browser vecchi (2/1, segnalazione di Simone)
+
+Sulla Smart TV Samsung di Simone si vedeva solo il testo. Le TV non aggiornano il browser: quello di una Samsung del 2021 è un Chrome 76, del 2019. Si fermava alla prima istruzione moderna e restava in vista il testo scritto per Google.
+
+- **`sito/vecchi.mjs`**, dopo `genera.mjs`, traduce gli stessi file dell'app (`app/js`, `app/css`) e li mette in `_sito/vecchi/`. Non c'è una seconda versione da tenere aggiornata: ogni modifica all'app arriva anche lì.
+- **Sceglie la pagina**: una riga in cima (`VECCHIO`) guarda cosa sa fare il browser. I browser nuovi usano i file di sempre e non scaricano niente in più.
+- **`sito/rimedi.js`** aggiunge quello che manca: gli spazi tra gli elementi (`gap`, prima di Chrome 84), i colori mescolati (`color-mix`), i tasti a griglia. Lì il carattere usa i due file a spessore fisso dei PDF, perché quello a spessore variabile può uscire con le lettere distanziate.
+- **Pubblicazione**: se la traduzione non riesce il sito esce lo stesso, con un avviso in GitHub, e sulle TV torna il solo testo. Nel foglio di stile, una misura o un `@container` scritti in un modo che il traduttore non conosce fermano la traduzione: lo dicono le prove (`sito/test/vecchi.test.mjs`).
+- **Provato** con i Chromium 63, 69, 76, 85 e 94, a 1280 e 1920 punti, e 76 anche a misura di telefono. Samsung usa Chrome [63 nelle TV del 2019, 69 nel 2020, 76 nel 2021, 85 nel 2022, 94 nel 2023](https://developer.samsung.com/smarttv/develop/specifications/web-engine-specifications.html). Le TV del 2018 e precedenti (Chrome 56 o meno) non sono provate: lì la pagina può restare incompleta.
 
 ## 7. APK Android e aggiornamenti
 

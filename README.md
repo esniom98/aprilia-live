@@ -15,7 +15,7 @@ Documento principale con tutto il progetto: [docs/PROGETTO.md](docs/PROGETTO.md)
 | `.github/workflows/` | Operazioni automatiche di GitHub |
 | `app/` | L'app (web, installabile su iPhone; è la stessa che si vede nell'app Android) |
 | `android/` | L'app Android: mostra aprilialive.it in una finestra sua, senza Chrome. La costruisce `android.yml`; `prova/` la apre su un telefono finto. Il file firmato sta in `app/app/` |
-| `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio, già disegnata per il computer (`computer.mjs`) e leggibile da Google; `anteprime.mjs` decide immagine e testi dei link condivisi, `condivise.mjs` fa le pagine `/n/...` delle notizie condivise |
+| `sito/` | Prepara il sito per aprilialive.it: `node sito/genera.mjs` scrive in `_sito/` una pagina vera per ogni servizio, già disegnata per il computer (`computer.mjs`) e leggibile da Google; `anteprime.mjs` decide immagine e testi dei link condivisi, `condivise.mjs` fa le pagine `/n/...` delle notizie condivise, `vecchi.mjs` e `rimedi.js` traducono l'app per i browser vecchi delle TV |
 | `admin/` | Il pannello admin (`pubblico/`: pagine, `server/`: accesso, salvataggi e conteggi anonimi). Online su `admin.aprilialive.it` con `pubblica-pannello.yml` |
 | `sicurezza/` | Copia di sicurezza del progetto fuori da GitHub e lettura delle scadenze di chiavi e dominio, una volta al giorno (`proteggi.yml`). Come si riprende una copia: [docs/SICUREZZA.md](docs/SICUREZZA.md) |
 

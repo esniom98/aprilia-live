@@ -2,7 +2,19 @@
   "name": "aprilia-live-sito",
   "private": true,
   "type": "module",
-  "description": "Serve solo alle immagini delle notizie condivise (condivise.mjs): genera.mjs non usa librerie.",
-  "scripts": { "test": "node --test" },
-  "dependencies": { "sharp": "^0.35.6" }
+  "description": "Librerie per le immagini delle notizie condivise (condivise.mjs: sharp) e per i browser vecchi delle TV (vecchi.mjs: tutte le altre). genera.mjs non ne usa.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "@csstools/postcss-is-pseudo-class": "^6.0.3",
+    "babel-plugin-polyfill-corejs3": "^1.0.0",
+    "core-js": "^3.52.0",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.35",
+    "postcss-selector-parser": "^7.2.1",
+    "sharp": "^0.35.6"
+  }
 }

@@ -204,7 +204,7 @@ export const METE = [
 export const palo = (o, i) => { const p = o.pali?.[i]; return p ? { lat: p[0], lon: p[1] } : null; };
 
 // "Via Toscanini 37" e "Via Toscanini via Cagliari" sono la stessa strada: "Via Toscanini"
-const nomeStrada = (nome) => nome.replace(/(?<=\S)\s+(via|viale)\s.*$/, '').replace(/\s+\d+.*$/, '').trim();
+const nomeStrada = (nome) => nome.replace(/(\S)\s+(via|viale)\s.*$/, '$1').replace(/\s+\d+.*$/, '').trim();
 // "Via De Gasperi" e "Via Alcide De Gasperi (scuola media Pascoli)" pure: conta l'ultima parola
 const parolaStrada = (nome) => senzaAccenti(nomeStrada(nome)).replace(/\(.*$/, '').split(/[^a-z0-9]+/).filter((w) => w && w !== 'fs').at(-1);
 

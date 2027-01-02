@@ -49,6 +49,19 @@ jobs:
       - name: Prepara le pagine
         if: steps.pronto.outputs.si
         run: node sito/genera.mjs
+      # Se le librerie non si installano il sito esce lo stesso: i due passi qui sotto sono in più.
+      - name: Librerie
+        if: steps.pronto.outputs.si
+        continue-on-error: true
+        run: npm ci --prefix sito --no-audit --no-fund
+      # Le TV e gli altri browser vecchi: gli stessi file dell'app, tradotti (sito/vecchi.mjs). Se non riesce le pagine restano com'erano, e lì si vede solo il testo.
+      - name: Prepara il sito per i browser vecchi
+        id: vecchi
+        if: steps.pronto.outputs.si
+        continue-on-error: true
+        run: |
+          node --test sito/test/vecchi.test.mjs || { echo "::warning::Prove dei browser vecchi non passate: su TV e browser vecchi il sito mostra solo il testo"; exit 1; }
+          node sito/vecchi.mjs || { echo "::warning::File per i browser vecchi non preparati: su TV e browser vecchi il sito mostra solo il testo"; exit 1; }
       # Le pagine /n/... delle notizie condivise, con la foto e il nome del giornale (sito/condivise.mjs). Le immagini già fatte e le icone dei giornali restano nella cache di GitHub.
       # Se le librerie non si installano le pagine ci sono lo stesso, con l'immagine generale; se non riesce il resto, il sito esce comunque.
       - uses: actions/cache/restore@v4
@@ -63,8 +76,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 12 # quando cambia il disegno si rifanno tutte le immagini
         run: |
-          npm ci --prefix sito --no-audit --no-fund || echo "::warning::sharp non installato"
-          npm test --prefix sito
+          node --test sito/test/condivise.test.mjs
           node sito/condivise.mjs
       - uses: actions/cache/save@v4
         if: steps.pronto.outputs.si && steps.condivise.outputs.nuove > 0
@@ -88,6 +100,7 @@ jobs:
           controlla / 'id="pagina-sito"'
           controlla /farmacie '<title>Farmacia di turno oggi ad Aprilia'
           controlla /js/main.js 'import'
+          if [ "${{ steps.vecchi.outcome }}" = success ]; then controlla /vecchi/rimedi.js 'MESCOLE'; fi
           controlla /app 'Installa l'
           controlla /scarica 'Installa l' # l'indirizzo di prima deve continuare a funzionare
           controlla /sitemap.xml '/rifiuti/zona-1'
