@@ -27,6 +27,16 @@ test('la pagina: titolo, giornale, collegamento all\'articolo, fuori da Google e
   assert.match(html, /noindex/);
 });
 
+test('il link condiviso si conta prima di aprire il giornale, ma non per chi ha spento le statistiche, l\'admin e i programmi', () => {
+  const script = paginaNotizia(notizieCondivise({ archivio: { articoli: [nota('a1')] } })[0], '/n/a1.jpg').match(/<script>([^]*)<\/script>/)[1];
+  const apre = (memoria = {}, n = {}) => {
+    const fatti = [], navigator = { userAgent: 'Mozilla/5.0 (iPhone)', sendBeacon: (dove, corpo) => fatti.push(corpo), ...n };
+    new Function('navigator', 'localStorage', 'location', 'document', script)(navigator, { getItem: (k) => memoria[k] ?? null }, { pathname: '/n/a1', replace: (x) => fatti.push(x) }, { querySelector: () => ({ href: 'giornale' }) });
+    return fatti;
+  };
+  assert.deepEqual(apre(), ['{"condivisa":"a1"}', 'giornale']);
+  for (const no of [apre({ al_impostazioni: '{"conteggio":false}' }), apre({ al_pannello: 'true' }), apre({}, { userAgent: 'Googlebot/2.1' }), apre({}, { doNotTrack: '1' }), apre({}, { sendBeacon: undefined })]) assert.deepEqual(no, ['giornale']);
+});
 test('immagini 1200x630 con e senza foto, rifatte solo se servono; senza sharp la pagina c\'è lo stesso', async () => {
   const uscita = await mkdtemp(join(tmpdir(), 'sito-')), cartella = await mkdtemp(join(tmpdir(), 'cache-'));
   const foto = await sharp({ create: { width: 800, height: 600, channels: 3, background: '#ff0000' } }).jpeg().toBuffer();

@@ -7,7 +7,7 @@ import { INDIRIZZO_CONTEGGIO } from './config.js';
 
 export const EMAIL = 'info@aprilialive.it';
 export const TITOLARE = 'Simone Tedeschi'; // chi risponde dei dati: la legge vuole il nome vero
-export const DATA_PRIVACY = '1 gennaio 2027';
+export const DATA_PRIVACY = '2 gennaio 2027';
 
 const posta = (oggetto) => ({ nome: EMAIL, link: `mailto:${EMAIL}${oggetto ? `?subject=${encodeURIComponent(oggetto)}` : ''}` });
 const sito = (nome, link) => ({ nome, link });
@@ -26,7 +26,7 @@ function conteggio(acceso) {
     { titolo: 'Statistiche anonime' },
     { testo: 'Contiamo quanti dispositivi usano l\'app, per capire se serve e cosa migliorare. Una volta al giorno il telefono ci dice che è stato usato e che giorno era la volta prima, così non lo contiamo due volte. Finché usi l\'app manda anche un segnale al minuto, con l\'ora di quello precedente, per sapere quanti ci sono in quel momento. Non mandiamo nessun codice che riconosca te o il tuo dispositivo.' },
     { testo: 'Il conteggio comprende:' },
-    { voci: ['il tipo di dispositivo (Android, iPhone o computer; app o sito);', 'quante volte la apri, in che parte della giornata e quali schede guardi;', 'quante volte viene aperto ogni articolo e di quale giornale è, senza sapere chi lo ha aperto;', 'su quanti dispositivi è stato letto ogni nostro messaggio, una volta sola per dispositivo.'] },
+    { voci: ['il tipo di dispositivo (Android, iPhone o computer; app o sito);', 'quante volte la apri, in che parte della giornata e quali schede guardi;', 'quante volte viene aperto ogni articolo, anche da un link condiviso, e di quale giornale è, senza sapere chi lo ha aperto;', 'su quanti dispositivi è stato letto ogni nostro messaggio, una volta sola per dispositivo.'] },
     { testo: 'Non contiamo quello che scrivi o cerchi, la posizione e le notizie salvate. Sul server restano solo i totali, senza indirizzi di rete: da quei numeri non si può risalire a nessuno. Non li passiamo ad altri e non usiamo servizi di statistica esterni come Google Analytics.' },
     { testo: 'Sono statistiche nostre, anonime e riferite a un solo servizio: per le regole del Garante valgono come strumenti tecnici e non serve il banner. Puoi comunque spegnerle qui. Se il tuo browser chiede di non essere seguiti ("Do Not Track" o "Global Privacy Control"), sono già spente.' },
     { scelta: true }

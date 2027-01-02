@@ -95,6 +95,9 @@ small, .sotto { color: var(--secondario); font-size: 14px; }
 .giorni li { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; font-size: 14px; }
 .giorni i { width: 100%; border-radius: 6px; background: var(--barra); }
 .giorni li:last-child i { background: var(--acceso); }
+.visualizzazioni > h2 { margin-top: 8px; }
+.visualizzazioni > .sotto { margin: 4px 0 14px; }
+.letto > strong { font-size: 20px; }
 .avviso-numeri { margin: 0 0 18px; }
 .altri-numeri { margin-bottom: 14px; }
 .altri-numeri summary { cursor: pointer; font-weight: 800; }

@@ -39,6 +39,19 @@ test('di un articolo aperto si contano il giornale e la notizia', () => {
   assert.deepEqual(['a', 'b', 'c'].map((l) => nomeTestata(l, storie)), ['Uno', 'Due', null]);
   assert.deepEqual(['a', 'b', 'c'].map((l) => storiaDi(l, storie)), ['s1', 's1', null]);
 });
+test('un articolo aperto parte subito, una volta sola, anche se non è più nell\'elenco o se l\'elenco deve ancora arrivare', async () => {
+  const inviati = [], prima = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { userAgent: 'iPhone', sendBeacon: (_, corpo) => inviati.push(JSON.parse(corpo)) } });
+  globalThis.matchMedia ??= () => ({ matches: false });
+  const { seguiScelta, contaArticolo, contaPrimaDeiDati } = await import('../js/conta.js'), storie = [{ id: 's1', link: 'a', fonte: 'Uno' }];
+  try {
+    seguiScelta(true, 'home');
+    contaArticolo('a', storie); contaArticolo('vecchia', storie, { id: 's9', fonte: 'Due' });
+    contaArticolo('a', []); assert.equal(inviati.length, 2); contaPrimaDeiDati(storie); contaPrimaDeiDati(storie);
+    assert.deepEqual(inviati.map((x) => [x.aperture, x.giornali, x.articoli]), [[1, { Uno: 1 }, { s1: 1 }], [0, { Due: 1 }, { s9: 1 }], [0, { Uno: 1 }, { s1: 1 }]]);
+    seguiScelta(false); contaArticolo('a', storie); assert.equal(inviati.length, 3, 'chi le ha spente non manda niente');
+  } finally { Object.defineProperty(globalThis, 'navigator', prima); }
+});
 test('il conteggio va solo al nostro server, e se è acceso l\'informativa lo descrive', () => {
   assert.ok(['', 'https://conta.aprilialive.it/'].includes(INDIRIZZO_CONTEGGIO));
   assert.equal(/Il conteggio comprende/.test(JSON.stringify(pezziDi('privacy'))), !!INDIRIZZO_CONTEGGIO);
