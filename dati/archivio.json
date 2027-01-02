@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "266371f67632",
+   "titolo": "Aprilia, vandali al parco di Campoverde: 3mila euro di danni. Scatta la denuncia",
+   "sottotitolo": "Nella notte tra il 31 dicembre e il 1° gennaio ignoti hanno piegato un palo della luce, distrutto un vaso e dato fuoco al ponte tibetano. Il presidente del comitato di quartiere…",
+   "link": "https://www.studio93.it/aprilia-vandali-al-parco-di-campoverde-3mila-euro-di-danni-scatta-la-denuncia",
+   "immagine": "https://cdn12.webmaster360.it/2027/01/covers/BmjpVAA20DoQErG5Cv1em67uzpPHpdP04zIHJeLm.jpg",
+   "data": "2027-01-02T11:30:38.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "cronaca",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"denunc\" nel titolo, \"vandali\" nel titolo (4 punti, nessuna parola forte)",
+   "immagineVerificata": true
+  },
+  {
    "id": "b2bfff1950ba",
    "titolo": "Aprilia - Associazionismo calpestato, i carristi chiamano a raccolta la città: \"Facciamoci sentire\"",
    "sottotitolo": "Appello rivolto alle realtà del volontariato, della cultura, dello sport e dei comitati di quartiere. «Facciamo sentire la nostra voce, difendiamoci insieme».",
