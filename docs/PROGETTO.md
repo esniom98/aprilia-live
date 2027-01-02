@@ -4,7 +4,7 @@
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
 > **Il sito sulle Smart TV (2/1, segnalazione di Simone: "sulla mia Smart TV ... si vedono solo le scritte"; l'app non cambia versione; approvata il 2/1, PR 198):** il browser delle TV è vecchio di anni e si fermava alla prima riga moderna, lasciando in vista il testo per Google. Ora riceve gli stessi file tradotti (`sito/vecchi.mjs`); per tutti gli altri non cambia niente (`docs/PANNELLO-E-DESKTOP.md` 6.4).
 >
-> **Versione 0.50.0 (2/1, richiesta di Simone: "Fai un controllo sulle statistiche di utilizzo"; da approvare):** gli articoli aperti si contano subito e non solo uscendo dall'app, si contano anche i link condivisi, e nel pannello, in Numeri, ci sono le visualizzazioni di ogni pagina e di ogni articolo (`docs/PANNELLO-E-DESKTOP.md` 3.1). Informativa privacy aggiornata.
+> **Versione 0.50.0 (2/1, richiesta di Simone: "Fai un controllo sulle statistiche di utilizzo"; approvata il 2/1, PR 199):** gli articoli aperti si contano subito e non solo uscendo dall'app, si contano anche i link condivisi, e nel pannello, in Numeri, ci sono le visualizzazioni di ogni pagina e di ogni articolo (`docs/PANNELLO-E-DESKTOP.md` 3.1). Informativa privacy aggiornata.
 >
 > **Versione 0.45.0 (1/1, richiesta di Simone: "rendiamo più accattivante questo pannello"; scelta "La A ma più compatta e le impostazioni con l'ingranaggio"; approvata l'1/1, PR 191):** pannello "Sezioni" con gli oggetti realistici, "Condividi l'app" in una fascia bianca, Impostazioni in alto, colorate, con l'ingranaggio; via 112, Cerca e Salvate, che restano in Numeri utili e in alto nelle Notizie (`docs/APP-MULTIFUNZIONE.md` 1 bis).
 >
