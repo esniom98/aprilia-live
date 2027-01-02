@@ -1,10 +1,10 @@
 {
-  "aggiornato": "2027-01-02T11:35:53.430Z",
+  "aggiornato": "2027-01-02T11:40:43.651Z",
   "siti": {
     "aprilianews": {
       "nome": "Aprilia News",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.aprilianews.it/feed/",
       "lette": 10,
@@ -13,7 +13,7 @@
     "ilcaffe": {
       "nome": "Il Caffè",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://ilcaffe.tv/feed/",
       "lette": 10,
@@ -31,7 +31,7 @@
     "sferamagazine": {
       "nome": "Sfera Magazine",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.sferamagazine.it/feed/",
       "lette": 10,
@@ -40,19 +40,19 @@
     "studio93": {
       "nome": "Studio 93",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.studio93.it/feed/",
       "lette": 20,
-      "nuove": 16
+      "nuove": 15
     },
     "latinatoday": {
       "nome": "LatinaToday",
-      "ok": false,
-      "ultimoSuccesso": "2027-01-02T11:20:15.198Z",
-      "errore": "https://www.latinatoday.it/rss/: risposta 403 | https://www.latinatoday.it/rss: risposta 403 | https://www.latinatoday.it/feed/: risposta 404 | https://www.latinatoday.it/rss.xml: risposta 403 | https://www.latinatoday.it/index.xml: risposta 404 | https://latinatoday.it/rss/: risposta 403",
-      "feedUsato": null,
-      "lette": 0,
+      "ok": true,
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
+      "errore": null,
+      "feedUsato": "https://www.latinatoday.it/rss",
+      "lette": 2,
       "nuove": 0
     },
     "latinaoggi": {
@@ -67,7 +67,7 @@
     "latinatu": {
       "nome": "LatinaTu",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://latinatu.it/feed/",
       "lette": 0,
@@ -85,7 +85,7 @@
     "h24notizie": {
       "nome": "h24 notizie",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.h24notizie.com/feed/",
       "lette": 0,
@@ -94,7 +94,7 @@
     "laspunta": {
       "nome": "La Spunta",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.laspunta.it/feed/",
       "lette": 1,
@@ -103,7 +103,7 @@
     "ilmessaggero": {
       "nome": "Il Messaggero",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.ilmessaggero.it/rss/latina.xml",
       "lette": 1,
@@ -112,7 +112,7 @@
     "repubblicaroma": {
       "nome": "Repubblica Roma",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://roma.repubblica.it/rss/cronaca/rss2.0.xml",
       "lette": 0,
@@ -121,7 +121,7 @@
     "mondoreale": {
       "nome": "Mondoreale",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.mondoreale.it/feed/",
       "lette": 0,
@@ -130,7 +130,7 @@
     "latinanews": {
       "nome": "LatinaNews",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.latinanews.eu/feed/",
       "lette": 1,
@@ -139,7 +139,7 @@
     "latinacorriere": {
       "nome": "Latina Corriere",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.latinacorriere.it/feed/",
       "lette": 0,
@@ -148,7 +148,7 @@
     "laprovincialatina": {
       "nome": "La Provincia di Latina",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://laprovincialatina.it/feed/",
       "lette": 2,
@@ -157,7 +157,7 @@
     "ilclandestino": {
       "nome": "Il Clandestino Giornale",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://ilclandestinogiornale.radioroma.it/feed/",
       "lette": 1,
@@ -166,7 +166,7 @@
     "telegolfo": {
       "nome": "Telegolfo",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.telegolfo.com/feed/",
       "lette": 0,
@@ -175,7 +175,7 @@
     "acqualatina": {
       "nome": "Acqualatina",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.acqualatina.it/feed/",
       "lette": 0,
@@ -184,7 +184,7 @@
     "inliberauscita": {
       "nome": "In Libera Uscita",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://inliberauscita.it/feed/",
       "lette": 0,
@@ -193,7 +193,7 @@
     "lunanotizie": {
       "nome": "Luna Notizie",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.radioluna.it/news/feed/",
       "lette": 0,
@@ -202,7 +202,7 @@
     "news24it": {
       "nome": "news-24.it",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.news-24.it/feed/",
       "lette": 0,
@@ -211,7 +211,7 @@
     "gazzettinodelgolfo": {
       "nome": "Gazzettino del Golfo",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.gazzettinodelgolfo.it/feed/",
       "lette": 3,
@@ -220,7 +220,7 @@
     "lacronaca": {
       "nome": "La Cronaca Quotidiano",
       "ok": true,
-      "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
+      "ultimoSuccesso": "2027-01-02T11:40:43.651Z",
       "errore": null,
       "feedUsato": "https://www.lacronaca.it/feed",
       "lette": 0,
@@ -228,29 +228,20 @@
     },
     "grnet": {
       "nome": "GrNet.it",
-      "ok": true,
+      "ok": false,
       "ultimoSuccesso": "2027-01-02T11:35:53.430Z",
-      "errore": null,
-      "feedUsato": "https://www.grnet.it/feed/",
+      "errore": "https://www.grnet.it/feed/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.grnet.it/rss/: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.grnet.it/rss.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://www.grnet.it/index.xml: fetch failed (UND_ERR_CONNECT_TIMEOUT) | https://grnet.it/feed/: robots.txt non risponde, si riprova al prossimo giro",
+      "feedUsato": null,
       "lette": 0,
       "nuove": 0
     }
   },
   "raggruppamento": {
-    "testiLetti": 149,
+    "testiLetti": 148,
     "giudice": "spento (scelta dell'admin)",
     "domandeGiudice": 0
   },
   "categorieDubbie": [
-    {
-      "id": "266371f67632",
-      "titolo": "Aprilia, vandali al parco di Campoverde: 3mila euro di danni. Scatta la denuncia",
-      "fonte": "Studio 93",
-      "link": "https://www.studio93.it/aprilia-vandali-al-parco-di-campoverde-3mila-euro-di-danni-scatta-la-denuncia",
-      "messaIn": "annunci",
-      "scartata": "cronaca",
-      "motivo": "indizi troppo deboli (cronaca 4, ambiente 2; cronaca senza parole forti)"
-    },
     {
       "id": "b2bfff1950ba",
       "titolo": "Aprilia - Associazionismo calpestato, i carristi chiamano a raccolta la città: \"Facciamoci sentire\"",
@@ -339,12 +330,6 @@
         "fonte": "Studio 93",
         "categoria": "ambiente",
         "punti": "eventi 6, ambiente 6, annunci 1"
-      },
-      {
-        "titolo": "Addio a Giacomo Stradaioli, l’uomo che ha fatto la storia di Aprilia e (cosa che molti non sanno) anche dell’Italia",
-        "fonte": "Il Caffè",
-        "categoria": "cronaca",
-        "punti": "cronaca 6, politica 6, eventi 2"
       }
     ],
     "sezioniSconosciute": [
