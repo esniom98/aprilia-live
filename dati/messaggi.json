@@ -45,5 +45,21 @@
       "fino": "2027-01-01T22:59:00.000Z"
     }
   ],
-  "programma": []
+  "programma": [
+    {
+      "id": "myecfaua",
+      "titolo": "ATTENZIONE! Errori online degli orari delle farmacie 💊",
+      "testo": "Purtroppo online sono presenti orari discordanti di molte farmacie.\nAbbiamo bisogno di orari affidabili di apertura/chiusura settimanale. \nSe nell'app c'è qualche farmacista, disposto a fornire gli orari precisi della propria attività può comunicarli all'indirizzo info@aprilialive.it\nGrazie 😃",
+      "link": {
+        "url": "https://aprilialive.it/",
+        "nome": "Invia Email"
+      },
+      "immagine": "farmacie.jpg",
+      "sondaggio": null,
+      "chiudi": "Chiudi",
+      "volte": "una",
+      "dal": "2027-01-04T11:00:00.000Z",
+      "fino": "2027-01-05T22:59:00.000Z"
+    }
+  ]
 }
