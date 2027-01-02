@@ -62,18 +62,18 @@ function apriMese(dati, zona, giorno) {
       h('span', { class: 'ant-data' }, h('small', {}, nomeGiornoBreve(iso)), h('strong', {}, String(numeroGiorno(iso)))),
       h('span', { class: 'ant-testo' }, sopra && h('em', {}, sopra), h('strong', {}, NOMI[tipo])), tessera(tipo));
   };
-  apriAnteprima({ classe: 'ant-rif', sopra: `Raccolta differenziata · Zona ${zona}`, titolo: nomeMese(giorno).replace(/^./, (c) => c.toUpperCase()), settimane: settimaneDelMese(giorno).map((s) => s.map(riga)),
+  apriAnteprima({ classe: 'ant-rif', sopra: 'Raccolta differenziata', titolo: `Zona ${zona} · ${nomeMese(giorno)}`, settimane: settimaneDelMese(giorno).map((s) => s.map(riga)),
     avviso: 'Scioperi e avvisi dell\'ultimo momento sono sul sito di Progetto Ambiente.', dai: () => daiPdfRifiuti(giorno, { dati, zona }) });
 }
 
-/** "Calendario del mese": un tasto per mese apre l'anteprima. Non c'è se di nessun mese si conoscono tutti i giorni. */
+/** "Calendario Zona 4": un tasto per mese apre l'anteprima. Non c'è se di nessun mese si conoscono tutti i giorni. */
 function riquadroMese(dati, zona) {
   const mesi = mesiPronti(dati, zona, oggiIso());
   if (!mesi.length) return null;
   preparaPdf();
-  return h('section', { class: 'pdf-turni rif-mese', 'aria-label': 'Calendario del mese' },
-    h('div', { class: 'pdf-testa' }, h('img', { src: 'icone/pdf.svg', alt: '', width: 25, height: 30 }), h('span', {}, h('strong', {}, 'Calendario del mese'), h('small', {}, 'Da guardare o scaricare in PDF'))),
-    h('div', { class: 'pdf-tasti' }, ...mesi.map(({ giorno, id, quando }) => h('button', { type: 'button', class: 'pdf-tasto', 'data-fuoco': `pdf-${id}`, 'aria-label': `Raccolta di ${quando}`, onclick: () => apriMese(dati, zona, giorno) }, quando))));
+  return h('section', { class: 'pdf-turni rif-mese', 'aria-label': `Calendario della zona ${zona}` },
+    h('div', { class: 'pdf-testa' }, h('img', { src: 'icone/pdf.svg', alt: '', width: 25, height: 30 }), h('span', {}, h('strong', {}, `Calendario Zona ${zona}`), h('small', {}, 'Tutto il mese, da guardare o scaricare in PDF'))),
+    h('div', { class: 'pdf-tasti' }, ...mesi.map(({ giorno, id, quando }) => h('button', { type: 'button', class: 'pdf-tasto', 'data-fuoco': `pdf-${id}`, 'aria-label': `Zona ${zona}, raccolta di ${quando}`, onclick: () => apriMese(dati, zona, giorno) }, quando))));
 }
 
 const linguette = (ctx) => h('div', { class: 'segmenti larghi rif-linguette', role: 'group', 'aria-label': 'Che cosa vedere' },
@@ -115,11 +115,11 @@ function calendarioZona(ctx) {
     h('span', { class: 'rif-nome', 'aria-hidden': 'true' }, NOMI[g.tipo]),
     g.feste && h('span', { class: 'rif-feste', 'aria-hidden': 'true' }, 'FESTE'));
   return [
-    h('div', { class: 'rif-zonabar' },
-      h('span', { class: 'rif-chip' }, `Zona ${zona}`, h('small', {}, luoghiBrevi(zona))),
+    h('section', { class: 'rif-zona', 'aria-label': `Zona ${zona}: oggi e domani` }, h('div', { class: 'rif-zonabar' },
+      h('h2', { class: 'rif-zona-nome' }, `Zona ${zona}`, h('small', {}, luoghiBrevi(zona))),
       h('button', { type: 'button', class: 'rif-cambia', onclick: () => { ctx.scegliZonaRifiuti = true; ctx.ridisegna(); }, 'aria-label': `Cambia zona: ora è la zona ${zona}` }, 'Cambia')),
     grande(giorni[0].tipo, 'OGGI', giorni[0].data),
-    domani && grande(domani.tipo, 'DOMANI', domani.data),
+    domani && grande(domani.tipo, 'DOMANI', domani.data)),
     riquadroMese(dati, zona),
     h('h2', { class: 'rif-sezione' }, filtro ? `${NOMI[filtro]}: prossime date` : 'I prossimi giorni'),
     h('div', { class: 'rif-filtri', role: 'group', 'aria-label': 'Mostra un solo rifiuto' }, chip(null), ...TIPI.map(chip)),

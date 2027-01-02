@@ -2,6 +2,15 @@
   "_aiuto": "Storia delle versioni, per l'admin: dalla 0.32.0 l'app non la mostra. Da qui si prendono le voci per la finestra di aggiornamento (versione.json). La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.55.0",
+      "data": "2027-01-02",
+      "titolo": "La tua zona si vede subito",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "rifiuti", "titolo": "Zona più chiara", "testo": "La zona è scritta in grande sopra Oggi e Domani." },
+        { "tipo": "migliorato", "sezione": "rifiuti", "titolo": "Calendario con la zona", "testo": "Il calendario da guardare o scaricare in PDF dice di quale zona è." }
+      ]
+    },
+    {
       "versione": "0.54.0",
       "data": "2027-01-02",
       "titolo": "Altri numeri utili",
