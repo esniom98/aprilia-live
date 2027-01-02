@@ -3,7 +3,7 @@
 const DATI = 'https://raw.githubusercontent.com/esniom98/aprilia-live/main/dati/';
 export const URL_MESSAGGI = [`${DATI}messaggi.json`]; // niente copia di riserva: potrebbe far tornare un messaggio già tolto
 export const VOLTE = { una: 'Una volta sola', giorno: 'Una volta al giorno', sempre: 'A ogni apertura' };
-export const MASSIMI = { titolo: 60, testo: 300, tasto: 24, risposta: 40, risposte: 5 };
+export const MASSIMI = { titolo: 60, testo: 300, tasto: 24, oggetto: 80, risposta: 40, risposte: 5 };
 const ORA = 3600e3;
 
 export const nomeImmagine = (x) => typeof x === 'string' && /^[a-z0-9]{1,20}\.jpg$/.test(x);
@@ -20,6 +20,17 @@ export function aggiorna(f, adesso) {
 
 /** Le risposte del sondaggio (da 2 a 5), o null se il messaggio non ne ha uno. */
 export const risposteDi = (m) => { const r = m?.sondaggio?.risposte; return Array.isArray(r) && r.length >= 2 && r.length <= MASSIMI.risposte && r.every((x) => typeof x === 'string' && x.trim()) ? r : null; };
+const EMAIL = /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
+/** Il link che scrive un'email: un solo indirizzo e, se c'è, l'oggetto. null se l'indirizzo non va bene. */
+export const linkEmail = (email, oggetto = '') => { const a = String(email ?? '').trim(), o = String(oggetto ?? '').trim(); return EMAIL.test(a) ? `mailto:${a}${o ? `?subject=${encodeURIComponent(o)}` : ''}` : null; };
+/** Da un link mailto: a { email, oggetto }; null se non lo è. Tutto il resto (copie nascoste, testo già scritto) si scarta. */
+export function leggiEmail(url) {
+  const [, email, resto] = /^mailto:([^?]*)\??(.*)$/i.exec(String(url ?? '').trim()) ?? [];
+  if (!email) return null;
+  let a; try { a = decodeURIComponent(email); } catch { return null; }
+  return linkEmail(a) ? { email: a, oggetto: new URLSearchParams(resto.replaceAll('+', '%2B')).get('subject') ?? '' } : null;
+}
+
 /** La scritta sul tasto che chiude: quella scelta nel pannello, altrimenti quella di sempre. */
 export const scrittaChiudi = (m) => (typeof m?.chiudi === 'string' && m.chiudi.trim()) || (risposteDi(m) ? 'Chiudi' : 'Ho capito');
 /** Voti in percentuale, arrotondati: [52, 31, 17]. */
