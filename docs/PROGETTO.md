@@ -2,6 +2,8 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
+> **Il sito sulle Smart TV (2/1, segnalazione di Simone: "sulla mia Smart TV ... si vedono solo le scritte"; l'app non cambia versione; da approvare):** il browser delle TV è vecchio di anni e si fermava alla prima riga moderna, lasciando in vista il testo per Google. Ora riceve gli stessi file tradotti (`sito/vecchi.mjs`); per tutti gli altri non cambia niente (`docs/PANNELLO-E-DESKTOP.md` 6.4).
+>
 > **Versione 0.45.0 (1/1, richiesta di Simone: "rendiamo più accattivante questo pannello"; scelta "La A ma più compatta e le impostazioni con l'ingranaggio"; approvata l'1/1, PR 191):** pannello "Sezioni" con gli oggetti realistici, "Condividi l'app" in una fascia bianca, Impostazioni in alto, colorate, con l'ingranaggio; via 112, Cerca e Salvate, che restano in Numeri utili e in alto nelle Notizie (`docs/APP-MULTIFUNZIONE.md` 1 bis).
 >
 > **Versione 0.36.0 (30/12, richiesta di Simone: "voglio che l'app sia facilmente condivisibile anche dagli utenti che la usano", "Ok A con /app"; approvata il 30/12, PR 168):** "Condividi l'app" in alto a destra nel menù al posto delle Impostazioni ("mettilo in alto a destra al posto di quel quadrato che apre le impostazioni"), in Sezioni e nelle Impostazioni, con il codice da inquadrare; nel menù la data ha anche l'anno e sta su una riga sola, sotto il nome ("non deve andare a capo e deve avere anche l'anno"); anteprima in chat con il telefono; la pagina per scaricare passa da `/scarica` a `/app` (`docs/APP-ANDROID.md` 2). Schermate in `app-prove/condividi-app/`.

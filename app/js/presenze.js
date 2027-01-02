@@ -13,7 +13,7 @@ const eSito = (tipo) => tipo.startsWith('sito');
 const leggi = (chiave) => { try { return JSON.parse(localStorage.getItem(chiave)); } catch { return null; } };
 
 /** Falso per le prove automatiche, i telefoni finti e i programmi che leggono i siti: non sono persone. */
-export const ePersona = ({ webdriver, userAgent } = navigator) => !webdriver && !/sdk_gphone|emulator|headless|lighthouse|(?<!cu)bot[/;) ]|crawl|spider/i.test(userAgent ?? '');
+export const ePersona = ({ webdriver, userAgent } = navigator) => !webdriver && !/sdk_gphone|emulator|headless|lighthouse|(^u?|[^u]|[^c]u)bot[/;) ]|crawl|spider/i.test(userAgent ?? '');
 /** Falso anche sui dispositivi dell'admin, quelli con la riga "Pannello" nelle Impostazioni. */
 export const daContare = () => ePersona() && !pannello.leggi();
 
