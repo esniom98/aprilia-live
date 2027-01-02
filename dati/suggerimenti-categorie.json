@@ -167,5 +167,37 @@
       ]
     }
   ],
-  "casiDaImparare": []
+  "casiDaImparare": [
+    {
+      "caso": {
+        "id": "de28515ec939",
+        "titolo": "Aprilia, torna “Scambialo, giornata dedicata al riuso e all’ambiente",
+        "sottotitolo": "Il 6 gennaio l'associazione Terralia APS organizza in Piazza Roma a partire dalle 10.30 lo scambio di vestiti, scarpe e accessori L'articolo Aprilia, torna “Scambialo, giornata…",
+        "link": "https://www.latinanews.eu/aprilia-torna-scambialo-giornata-dedicata-al-riuso-e-allambiente/",
+        "fonte": "LatinaNews",
+        "data": "2027-01-02T07:06:00.000Z",
+        "sezioniSito": [
+          "attualità",
+          "accessori",
+          "aprilia",
+          "piazza",
+          "roma",
+          "scambialo",
+          "sostenibilità",
+          "terralia",
+          "vestiti"
+        ],
+        "attesa": "eventi"
+      },
+      "calcolata": "ambiente",
+      "motivo": "\"ambiente\" nel titolo (2 punti)",
+      "paroleProposte": [
+        "gennaio",
+        "piazza",
+        "torna",
+        "scambialo",
+        "vestiti"
+      ]
+    }
+  ]
 }
