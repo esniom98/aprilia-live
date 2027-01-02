@@ -74,7 +74,7 @@ Senza Play Store nessuno conta l'uso dell'app per noi: lo fa l'app. **Rifatto ne
 
 **Visualizzazioni (0.50.0, richiesta di Simone, 2/1: "C'è la possibilità di vedere quante visualizzazioni ha ogni pagina?"; approvata il 2/1, PR 199):** in Numeri, per oggi, 7 e 30 giorni, le aperture di ogni pagina e di ogni articolo, la media di articoli per dispositivo e quanti arrivano da un link condiviso (`articoliAperti` in `conti.js`). La media lascia fuori i link condivisi, perché chi li tocca non è tra i dispositivi. Schermate con numeri di esempio in `app-prove/desktop-e-admin/visualizzazioni-02-01/`.
 
-**Chi legge, chi torna e controllo ogni giorno (0.51.0, Simone, 2/1: "Cosa si può fare per renderle più complete e soprattutto ben funzionanti?", poi "Ok unisci e continua"; da approvare):**
+**Chi legge, chi torna e controllo ogni giorno (0.51.0, Simone, 2/1: "Cosa si può fare per renderle più complete e soprattutto ben funzionanti?", poi "Ok unisci e continua"; approvata il 2/1, PR 200):**
 - **App e sito separati** in Visualizzazioni: "App e sito", "Solo app", "Solo sito". I link condivisi valgono come sito.
 - **Dispositivi che hanno letto** almeno un articolo, in 1, 7 e 30 giorni: stesso metodo dei dispositivi, con un'altra data ricordata sul telefono (`segnaLettura`, voci `ultima_lettura` e `lettori`). La percentuale compare quando il periodo è tutto dopo l'inizio del conteggio.
 - **Tornano dopo il primo giorno:** il dispositivo ricorda se è al primo giorno e, la prima volta che torna in un altro, lo dice. Voci `nuovi` e `tornati`, tutte e due nel primo giorno del dispositivo. Chi c'era già prima della 0.51.0 non è compreso.
