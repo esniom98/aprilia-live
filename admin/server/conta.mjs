@@ -1,6 +1,6 @@
 // Riceve dall'app i conteggi anonimi e li somma. Non salva indirizzi di rete, cookie o codici del dispositivo; l'indirizzo si legge solo quando si vota, per fermare i voti ripetuti (voti.mjs).
 import siti from '../../dati/config/siti.json' with { type: 'json' };
-import { righeDa, somma, presenza, presente, chiudiGiornata } from './totali.mjs';
+import { righeDa, somma, presenza, lettura, presente, chiudiGiornata } from './totali.mjs';
 import { vota, letto, pulisciVotanti } from './voti.mjs';
 
 const TESTATE = siti.map((s) => s.nome);
@@ -19,6 +19,7 @@ export async function conta(richiesta, env, adesso = Date.now(), fetchFn = fetch
   if (segnale?.letto !== undefined) { await letto(env.CONTEGGI, segnale, adesso, fetchFn); return new Response(null, { status: 204 }); }
   if (segnale?.adesso !== undefined) { await presente(env.CONTEGGI, segnale, adesso); return new Response(null, { status: 204 }); }
   if (segnale?.presenza !== undefined) { await presenza(env.CONTEGGI, segnale, adesso); return new Response(null, { status: 204 }); }
+  if (segnale?.lettura !== undefined) { await lettura(env.CONTEGGI, segnale, adesso); return new Response(null, { status: 204 }); }
   const righe = righeDa(segnale, adesso, TESTATE);
   if (righe.length) await somma(env.CONTEGGI, righe);
   return new Response(null, { status: 204 });

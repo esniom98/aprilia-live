@@ -94,6 +94,16 @@ export function scadenzeAccessi(sicurezza, adesso) {
   });
 }
 
+const SILENZIO = 12, ABBASTANZA = 10; // ore senza segnali; con meno dispositivi di così un giorno a zero può essere vero
+/** Cosa non va nei conteggi, o null. totali: quelli di leggiTotali (admin/server/totali.mjs). Lo usa anche il controllo di ogni giorno (sicurezza/conteggi.mjs). */
+export function guastoConteggi(totali, adesso) {
+  if (!totali?.dal) return null; // non si è ancora cominciato
+  if (!totali.ultimo || adesso - totali.ultimo > SILENZIO * 36e5) return 'non arrivano segnali da più di dodici ore';
+  const ieri = sposta(totali.oggi, -1), di = (voce) => totali.righe.filter((r) => r.giorno === ieri && r.voce === voce).reduce((n, r) => n + r.numero, 0);
+  if (di('dispositivi') < ABBASTANZA) return null;
+  return di('scheda') === 0 ? 'ieri non si è contata nessuna pagina' : di('articolo') === 0 ? 'ieri non si è contato nessun articolo' : null;
+}
+
 /** I servizi e se vanno: [nome, va, spiegazione]. */
 export function servizi(d, adesso) {
   const oggi = oggiRoma(adesso), s = scadenze(d);
@@ -105,15 +115,16 @@ export function servizi(d, adesso) {
     ['Farmacia di turno', d.turno?.data === oggi && d.turno.turni.length > 0, 'manca il turno di oggi'],
     ['Rifiuti', s.rifiuti >= oggi && d.rifiuti?.controllo?.ok !== false, 'il calendario non si legge o è finito'],
     ['Necrologi', fresco(d.necrologi?.aggiornato, 12), 'non si aggiornano da più di dodici ore'],
-    ['Bus urbani', orari('bus'), 'gli orari non si leggono o sono finiti'], ['Cotral', orari('cotral'), 'gli orari non si leggono o sono finiti'], ['Treni', orari('treni'), 'gli orari non si leggono o sono finiti']
+    ['Bus urbani', orari('bus'), 'gli orari non si leggono o sono finiti'], ['Cotral', orari('cotral'), 'gli orari non si leggono o sono finiti'], ['Treni', orari('treni'), 'gli orari non si leggono o sono finiti'],
+    ['Statistiche', !guastoConteggi(d.conteggi, adesso), guastoConteggi(d.conteggi, adesso)]
   ];
 }
 
 /** Interroga i totali anonimi. dove: 'app' | 'sito' | null (tutti e due). */
-export function conteggi({ oggi, dal, righe, dispositivi, sere = [] }) {
+export function conteggi({ oggi, dal, righe, dispositivi, lettori = null, lettoriDal = null, sere = [] }) {
   const scegli = (voce, { dove = null, da = '', a = '9', chiave } = {}) => righe.filter((r) => r.voce === voce && (!dove || r.dove === dove) && r.giorno >= da && r.giorno <= a && (!chiave || r.chiave === chiave));
   const totale = (voce, filtro) => scegli(voce, filtro).reduce((n, r) => n + r.numero, 0);
-  return { oggi, dal, dispositivi, ieri: sposta(oggi, -1), totale,
+  return { oggi, dal, dispositivi, lettori, lettoriDal, ieri: sposta(oggi, -1), totale,
     /** I dispositivi con l'app nei 7 giorni prima di questi; null se allora non si contava ancora da una settimana. */
     settimanaPrima: sposta(oggi, -13) >= dal ? sere.find((s) => s.dove === 'app' && s.giorno === sposta(oggi, -7))?.numero ?? null : null,
     /** I nomi più frequenti: [[nome, numero]], dal più alto. */
@@ -124,11 +135,11 @@ export function conteggi({ oggi, dal, righe, dispositivi, sere = [] }) {
 }
 
 /**
- * Gli articoli aperti in un periodo, dall'app, dal sito e dai link condivisi.
+ * Gli articoli aperti in un periodo, dall'app, dal sito (o da uno solo, con dove) e dai link condivisi, che valgono come sito.
  * { totale, daLink, elenco: [[articolo | null, volte, di cui da link]] }, dal più aperto. null: non è più in archivio.
  */
-export function articoliAperti(conti, articoli, da) {
-  const perId = new Map(articoli.map((a) => [a.id, a])), link = new Map(conti.classifica('condivisa', { da })), tutti = new Map(conti.classifica('articolo', { da }));
+export function articoliAperti(conti, articoli, da, dove = null) {
+  const perId = new Map(articoli.map((a) => [a.id, a])), link = new Map(conti.classifica('condivisa', { da, dove })), tutti = new Map(conti.classifica('articolo', { da, dove }));
   for (const [id, n] of link) tutti.set(id, (tutti.get(id) ?? 0) + n);
   const somma = (m) => [...m.values()].reduce((t, n) => t + n, 0);
   return { totale: somma(tutti), daLink: somma(link), elenco: [...tutti].sort((a, b) => b[1] - a[1]).map(([id, n]) => [perId.get(id) ?? null, n, link.get(id) ?? 0]) };

@@ -8,7 +8,7 @@ import { chiEntra } from '../server/accesso.mjs';
 import { conta } from '../server/conta.mjs';
 import { leggiVoti, pulisciVotanti } from '../server/voti.mjs';
 import { righeDa, somma, presenza, leggiTotali, leggiAdesso, chiudiGiornata } from '../server/totali.mjs';
-import { apertura, momento } from '../../app/js/presenze.js';
+import { apertura, momento, lettura } from '../../app/js/presenze.js';
 import { githubFinto, databaseFinto } from './finti.mjs';
 import { RACCOLTA, PAGINE, MODELLI, daCompletare } from '../pubblico/js/raccolta.js';
 import { paginaNostra } from '../../app/js/indirizzi.js';
@@ -330,6 +330,28 @@ test('dispositivi: chi passa dal sito all\'app lo stesso giorno conta una volta,
   await presenza(db, { presenza: '2026-12-24', tipo: 'apk', prima: { giorno: 'x', tipo: 'apk' } }, ADESSO); assert.deepEqual(await oggi(), [2, 0, 2]);
   await chiudiGiornata(db, ADESSO); await chiudiGiornata(db, ADESSO);
   assert.deepEqual((await leggiTotali(db, ADESSO)).sere.map((r) => ({ ...r })), [{ giorno: '2026-12-24', dove: 'app', numero: 2 }, { giorno: '2026-12-24', dove: 'sito', numero: 0 }]);
+});
+test('chi legge e chi torna: dispositivi diversi, confrontati con un conto fatto a mano', async () => {
+  const db = databaseFinto(); let seme = 11; const caso = () => (seme = (seme * 16807) % 2147483647) / 2147483647, G = 864e5;
+  const spedisci = (s, ms) => s && conta(new Request('https://conta.aprilialive.it/', { method: 'POST', headers: { origin: 'https://aprilialive.it' }, body: JSON.stringify(s.segnale) }), { CONTEGGI: db }, ms);
+  const tutti = Array.from({ length: 40 }, (_, i) => ({ sito: i % 2 === 0, spesso: caso() * 0.3, giorni: [], letti: [], memoria: null, letto: null }));
+  for (let g = 0; g < 20; g++) for (const t of tutti) {
+    if (caso() > t.spesso) continue;
+    const ms = ADESSO + g * G, legge = caso() < 0.5; t.giorni.push(g); if (legge) t.letti.push(g);
+    // alcuni, lo stesso giorno, passano dal sito all'app: restano un dispositivo solo
+    const passa = t.sito && caso() < 0.2, tipi = passa ? ['sito-telefono', 'android'] : [t.sito ? 'sito-telefono' : 'android']; if (passa) t.sito = false;
+    for (const tipo of [...tipi, tipi.at(-1)]) {
+      const a = apertura(t.memoria, tipo, ms); if (a) { t.memoria = a.ricorda; await spedisci(a, ms); }
+      const l = legge && lettura(t.letto, t.memoria.tipo, ms); if (l) { t.letto = l.ricorda; await spedisci(l, ms); }
+    }
+  }
+  const x = await leggiTotali(db, ADESSO + 19 * G), somma_ = (voce) => x.righe.filter((r) => r.voce === voce).reduce((n, r) => n + r.numero, 0), due = (v) => v.app + v.sito;
+  assert.deepEqual([due(x.lettori.oggi), due(x.lettori.sette), due(x.lettori.trenta)], [1, 7, 30].map((n) => tutti.filter((t) => t.letti.some((g) => g > 19 - n)).length));
+  assert.equal(somma_('nuovi'), tutti.filter((t) => t.giorni.length).length);
+  assert.equal(somma_('tornati'), tutti.filter((t) => t.giorni.length > 1).length);
+  for (const r of x.righe.filter((y) => y.voce === 'tornati')) assert.ok(r.numero <= x.righe.find((y) => y.voce === 'nuovi' && y.giorno === r.giorno && y.chiave === r.chiave).numero, 'mai più tornati che arrivati');
+  const prima = somma_('nuovi'); await presenza(db, { presenza: '2026-12-24', tipo: 'apk', prima: null }, ADESSO); // una versione vecchia dell'app non dice se è nuova
+  assert.equal((await leggiTotali(db, ADESSO + 19 * G)).righe.filter((r) => r.voce === 'nuovi').reduce((n, r) => n + r.numero, 0), prima);
 });
 test('chi c\'è adesso: dispositivi diversi negli ultimi cinque minuti', async () => {
   const db = databaseFinto(), a = dispositivoFinto(db, 'apk'), b = dispositivoFinto(db, 'iphone'), c = dispositivoFinto(db, 'sito-computer'), min = (n) => ADESSO + n * 60e3;

@@ -2,8 +2,8 @@
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { FILE } from '../server/archivio.mjs';
-import { righeDa, somma, presenza, presente, chiudiGiornata, SCHEDE } from '../server/totali.mjs';
-import { apertura, momento } from '../../app/js/presenze.js';
+import { righeDa, somma, presenza, presente, lettura as leggeArticolo, chiudiGiornata, SCHEDE } from '../server/totali.mjs';
+import { apertura, momento, lettura } from '../../app/js/presenze.js';
 
 const RADICE = new URL('../../', import.meta.url);
 
@@ -59,6 +59,7 @@ export async function numeriDiEsempio(db, adesso) {
       if (40 - g < p.da || caso() > p.spesso) continue;
       const a = apertura(p.giorno, p.tipo, ora); if (!a) continue;
       p.giorno = a.ricorda; await presenza(db, a.segnale, ora);
+      const l = caso() < 0.4 && lettura(p.letto, p.tipo, ora); if (l) { p.letto = l.ricorda; await leggeArticolo(db, l.segnale, ora); }
       if (!g && caso() < 0.12) await presente(db, momento(null, p.tipo, ora).segnale, ora);
       const peso = [6, 5, 4, 3, 2.2, 2, 1.6, 1, 1.4, 0.3, 0.8, 0.3], schede = Object.fromEntries(SCHEDE.filter((_, i) => caso() * 6 < peso[i]).map((s) => [s, 1]));
       await somma(db, righeDa({ tipo: p.tipo, articoli: { [articoli[Math.floor(caso() ** 2 * 6)]]: 1 }, aperture: 1 + Math.floor(caso() * 3), schede, giornali: { [testate[Math.floor(caso() ** 2 * 5)]]: 1 + Math.floor(caso() * 3) } }, ora - Math.floor(caso() * 14) * 36e5 * (g ? 1 : 0), testate));

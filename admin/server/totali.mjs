@@ -38,13 +38,27 @@ export async function somma(db, righe) {
 const minutoDi = (ms) => Math.floor(ms / 60e3);
 const noto = (tipo) => Object.hasOwn(TIPI, tipo ?? '');
 
-/** { presenza: giorno, tipo, prima: { giorno, tipo } | null }. Un orologio sbagliato di un giorno falserebbe i conti: non si conta. */
-export async function presenza(db, { presenza: giorno, tipo, prima }, adesso) {
-  if (!noto(tipo) || ![oggi(adesso), oggi(adesso - 10 * 60e3), oggi(adesso + 10 * 60e3)].includes(giorno)) return;
-  const piu = (voce) => db.prepare('INSERT INTO totali (giorno, voce, chiave, dove, numero) VALUES (?, ?, ?, ?, 1) ON CONFLICT (giorno, voce, chiave, dove) DO UPDATE SET numero = numero + 1').bind(giorno, voce, tipo, TIPI[tipo]);
+/** Le caselle da cambiare, null se il segnale non vale. Un orologio sbagliato di un giorno falserebbe i conti: non si conta. */
+function caselle(db, giorno, tipo, prima, adesso) {
+  if (!noto(tipo) || ![oggi(adesso), oggi(adesso - 10 * 60e3), oggi(adesso + 10 * 60e3)].includes(giorno)) return null;
+  const piu = (voce, quando = giorno, come = tipo) => db.prepare('INSERT INTO totali (giorno, voce, chiave, dove, numero) VALUES (?, ?, ?, ?, 1) ON CONFLICT (giorno, voce, chiave, dove) DO UPDATE SET numero = numero + 1').bind(quando, voce, come, TIPI[come]);
   const meno = (voce) => db.prepare('UPDATE totali SET numero = MAX(0, numero - 1) WHERE giorno = ? AND voce = ? AND chiave = ? AND dove = ?').bind(prima.giorno, voce, prima.tipo, TIPI[prima.tipo]);
   const cera = noto(prima?.tipo) && GIORNO.test(prima.giorno ?? '') && prima.giorno <= giorno;
-  await db.batch([piu('ultima_volta'), piu('dispositivi'), ...(cera ? [meno('ultima_volta')] : []), ...(cera && prima.giorno === giorno ? [meno('dispositivi')] : [])]);
+  return { piu, meno, cera, spostato: cera && prima.giorno === giorno };
+}
+/**
+ * { presenza: giorno, tipo, prima: { giorno, tipo } | null, nuovo, tornato }.
+ * 'nuovi' e 'tornati' stanno tutti e due nel primo giorno del dispositivo: così si sa quanti di quelli arrivati un giorno sono poi tornati.
+ */
+export async function presenza(db, { presenza: giorno, tipo, prima, nuovo, tornato }, adesso) {
+  const c = caselle(db, giorno, tipo, prima, adesso); if (!c) return;
+  await db.batch([c.piu('ultima_volta'), c.piu('dispositivi'), ...(c.cera ? [c.meno('ultima_volta')] : []), ...(c.spostato ? [c.meno('dispositivi')] : []),
+    ...(nuovo === true ? [c.piu('nuovi'), ...(c.spostato ? [c.meno('nuovi')] : [])] : tornato === true && c.cera && !c.spostato ? [c.piu('tornati', prima.giorno, prima.tipo)] : [])]);
+}
+/** { lettura: giorno, tipo, prima }: il primo articolo aperto oggi da un dispositivo. */
+export async function lettura(db, { lettura: giorno, tipo, prima }, adesso) {
+  const c = caselle(db, giorno, tipo, prima, adesso); if (!c) return;
+  await db.batch([c.piu('ultima_lettura'), c.piu('lettori'), ...(c.cera ? [c.meno('ultima_lettura')] : []), ...(c.spostato ? [c.meno('lettori')] : [])]);
 }
 
 /** { adesso: minuto, tipo, prima: { minuto, tipo } | null }: finché è sullo schermo, uno al minuto. */
@@ -63,20 +77,21 @@ export async function leggiAdesso(db, adesso) {
 }
 
 /** Dispositivi diversi negli ultimi giorni, oggi compreso: { app, sito, tipi: { iphone: n } }. */
-async function diversi(db, giorno, giorni) {
-  const { results } = await db.prepare("SELECT chiave, dove, SUM(numero) AS numero FROM totali WHERE voce = 'ultima_volta' AND giorno > ? GROUP BY chiave, dove").bind(sposta(giorno, -giorni)).all();
+async function diversi(db, giorno, giorni, voce = 'ultima_volta') {
+  const { results } = await db.prepare("SELECT chiave, dove, SUM(numero) AS numero FROM totali WHERE voce = ? AND giorno > ? GROUP BY chiave, dove").bind(voce, sposta(giorno, -giorni)).all();
   const n = { app: 0, sito: 0, tipi: {} };
   for (const { chiave, dove, numero } of results) { n[dove] += numero; if (numero) n.tipi[chiave] = numero; }
   return n;
 }
 
-/** I totali per il pannello: { oggi, dal, dispositivi: { oggi, sette, trenta }, sere, righe }. dal: il primo giorno contato con questo metodo; sere: gli ultimi 7 giorni visti ogni sera. */
+/** I totali per il pannello: { oggi, dal, dispositivi: { oggi, sette, trenta }, lettori (uguale), lettoriDal, ultimo, sere, righe }. dal: il primo giorno contato con questo metodo; sere: gli ultimi 7 giorni visti ogni sera; ultimo: quando è arrivato l'ultimo segnale (null se è passato più di un giorno). */
 export async function leggiTotali(db, adesso) {
   const giorno = oggi(adesso), dal = await db.prepare("SELECT MIN(giorno) AS g FROM totali WHERE voce = 'dispositivi'").first();
-  const righe = await db.prepare("SELECT giorno, voce, chiave, dove, numero FROM totali WHERE giorno >= ? AND voce IN ('dispositivi', 'aperture', 'fascia', 'scheda', 'giornale', 'articolo', 'condivisa') ORDER BY giorno").bind(sposta(giorno, -62)).all();
+  const righe = await db.prepare("SELECT giorno, voce, chiave, dove, numero FROM totali WHERE giorno >= ? AND voce IN ('dispositivi', 'aperture', 'fascia', 'scheda', 'giornale', 'articolo', 'condivisa', 'nuovi', 'tornati') ORDER BY giorno").bind(sposta(giorno, -62)).all();
   const sere = await db.prepare("SELECT giorno, dove, numero FROM totali WHERE voce = 'sette' AND giorno >= ? ORDER BY giorno").bind(sposta(giorno, -365)).all();
-  const [uno, sette, trenta] = await Promise.all([1, 7, 30].map((n) => diversi(db, giorno, n)));
-  return { oggi: giorno, dal: dal?.g ?? null, dispositivi: { oggi: uno, sette, trenta }, sere: sere.results, righe: righe.results };
+  const periodi = async (voce) => { const [uno, sette, trenta] = await Promise.all([1, 7, 30].map((n) => diversi(db, giorno, n, voce))); return { oggi: uno, sette, trenta }; };
+  const lettoriDal = await db.prepare("SELECT MIN(giorno) AS g FROM totali WHERE voce = 'lettori'").first(), segnale = await db.prepare('SELECT MAX(minuto) AS m FROM adesso').first();
+  return { oggi: giorno, dal: dal?.g ?? null, dispositivi: await periodi('ultima_volta'), lettori: await periodi('ultima_lettura'), lettoriDal: lettoriDal?.g ?? null, ultimo: segnale?.m ? segnale.m * 60e3 : null, sere: sere.results, righe: righe.results };
 }
 
 /** Ogni sera segna quanti dispositivi diversi ci sono stati in 7 giorni, per dire se l'app cresce, e cancella quello che non serve più. */

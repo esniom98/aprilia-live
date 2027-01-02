@@ -4,6 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { apriArchivio } from '../cloudflare.mjs';
 import { salva, riprendi, daTenere } from '../copia.mjs';
+import { controlla } from '../conteggi.mjs';
 import { aggiorna, chiaveGithub, tokenCloudflare, dominio, daAvvisare } from '../scadenze.mjs';
 
 const GIORNO = 864e5, ADESSO = Date.parse('2026-12-25T03:23:00Z');
@@ -72,4 +73,18 @@ test('se una lettura fallisce resta la data di prima, e si avvisa solo nei giorn
   const esiti = await aggiorna(chiedi, [['github', async () => { throw new Error('guasto'); }], ['dominio', data('2027-01-24')], ['cloudflare', data('2027-01-23')], ['copia', data('2026-12-25')]], ADESSO);
   assert.equal((await chiedi('SELECT data FROM sicurezza WHERE cosa = ?', ['github']))[0].data, '2027-12-25');
   assert.deepEqual(daAvvisare(esiti, ADESSO).map((e) => e.cosa), ['dominio']);
+});
+
+test('statistiche: si controlla il programma e si leggono i totali, senza scrivere niente', async () => {
+  const db = new DatabaseSync(':memory:'); db.exec((await import('node:fs')).readFileSync(new URL('../../admin/server/conteggi.sql', import.meta.url), 'utf8'));
+  const chiedi = async (sql, valori = []) => { assert.match(sql, /^SELECT/); return db.prepare(sql).all(...valori); }, va = (stato) => async () => new Response(null, { status: stato });
+  assert.match(await controlla(chiedi, ADESSO, va(500)), /500/);
+  assert.match(await controlla(chiedi, ADESSO, async () => { throw new Error('rete'); }), /irraggiungibile/);
+  assert.equal(await controlla(chiedi, ADESSO, va(204)), null, 'non si è ancora cominciato');
+  db.exec("INSERT INTO totali VALUES ('2026-12-24', 'dispositivi', 'apk', 'app', 20), ('2026-12-24', 'scheda', 'menu', 'app', 5)");
+  assert.match(await controlla(chiedi, ADESSO, va(204)), /segnali/);
+  db.exec(`INSERT INTO adesso VALUES (${Math.floor(ADESSO / 60e3) - 300}, 'apk', 1)`);
+  assert.match(await controlla(chiedi, ADESSO, va(204)), /nessun articolo/);
+  db.exec("INSERT INTO totali VALUES ('2026-12-24', 'articolo', 'aaaaaaaaaaaa', 'app', 1)");
+  assert.equal(await controlla(chiedi, ADESSO, va(204)), null);
 });
