@@ -1,6 +1,32 @@
 {
  "articoli": [
   {
+   "id": "de28515ec939",
+   "titolo": "Aprilia, torna “Scambialo, giornata dedicata al riuso e all’ambiente",
+   "sottotitolo": "Il 6 gennaio l'associazione Terralia APS organizza in Piazza Roma a partire dalle 10.30 lo scambio di vestiti, scarpe e accessori L'articolo Aprilia, torna “Scambialo, giornata…",
+   "link": "https://www.latinanews.eu/aprilia-torna-scambialo-giornata-dedicata-al-riuso-e-allambiente/",
+   "immagine": "https://www.latinanews.eu/wp-content/uploads/2022/11/IMG_7396_xoixjq-750x561-1-e1667634860541.jpg",
+   "data": "2027-01-02T07:06:00.000Z",
+   "sezioniSito": [
+    "attualità",
+    "accessori",
+    "aprilia",
+    "piazza",
+    "roma",
+    "scambialo",
+    "sostenibilità",
+    "terralia",
+    "vestiti"
+   ],
+   "fonte": "LatinaNews",
+   "fonteId": "latinanews",
+   "categoria": "ambiente",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"ambiente\" nel titolo (2 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.latinanews.eu/wp-content/uploads/2022/11/IMG_7396_xoixjq-750x561-1-e1667634860541.jpg"
+  },
+  {
    "id": "c99c6bc52e90",
    "titolo": "Epifania ad Aprilia, festa in via Grecia tra laboratori e arte",
    "sottotitolo": "Due giornate gratuite tra magia, tradizioni e saper fare: il 5 e 6 gennaio, dalle 10 alle 19, apre la Casa della Befana",
