@@ -1,6 +1,30 @@
 {
  "articoli": [
   {
+   "id": "263f8e0036ac",
+   "titolo": "Aprilia, il 6 gennaio torna un piazza la befana del Mercatino ETS",
+   "sottotitolo": "Aprilia, tutto pronto per il ritorno della Befana del Mercatino della terza domenica: appuntamento il 6 gennaio in Piazza Roma per la dodicesima edizione “È tutto pronto per il…",
+   "link": "https://www.sferamagazine.it/aprilia/eventi/aprilia-il-6-gennaio-torna-un-piazza-la-befana-del-mercatino-ets/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2027/01/Screenshot-2027-01-02-alle-10.39.05-300x168.png",
+   "data": "2027-01-02T10:30:57.000Z",
+   "sezioniSito": [
+    "eventi",
+    "befana",
+    "calze",
+    "caramelle",
+    "epifania",
+    "mercatino",
+    "natale"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "eventi",
+   "categoriaCertezza": "sezione",
+   "categoriaMotivo": "sezione del sito, sezione nell'indirizzo, \"mercatino\" nel titolo, \"mercatino\" nel sottotitolo, \"appuntamento\" nel sottotitolo (22 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2027/01/Screenshot-2027-01-02-alle-10.39.05-300x168.png"
+  },
+  {
    "id": "a19abdf70c93",
    "titolo": "Aprilia, denunciato per gestione illecita di rifiuti e discarica abusiva",
    "sottotitolo": "Aprilia, scoperta discarica abusiva a La Cogna: i Carabinieri sequestrano un’area di 500 mq di rifiuti speciali e pericolosi, denunciato il presunto responsabile Nei giorni…",
