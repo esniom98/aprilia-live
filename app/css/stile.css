@@ -509,10 +509,13 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .rif-grande > div { display: flex; flex-direction: column; gap: 0; min-width: 0; }
 .rif-grande strong { font-size: calc(21px * var(--scala-testo)); line-height: 1.15; }
 .rif-etichetta { font-size: calc(13px * var(--scala-testo)); font-weight: 800; letter-spacing: .5px; color: var(--secondario); }
-.rif-zonabar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.rif-chip { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; padding: 0 2px; font-weight: 800; font-size: calc(16px * var(--scala-testo)); white-space: nowrap; }
-.rif-chip small { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }
-.rif-cambia { flex: none; min-height: var(--tocco); padding: 0 14px; border: 0; background: none; color: var(--testo); font: inherit; font-weight: 800; text-decoration: underline; font-size: calc(15px * var(--scala-testo)); }
+/* la zona fa da titolo al riquadro con Oggi e Domani: si vede subito di quale zona sono i giorni */
+.rif-zona { flex: none; border-radius: var(--raggio); overflow: hidden; background: var(--scheda); }
+.rif-zonabar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; background: color-mix(in srgb, var(--c-rifiuti) 22%, var(--scheda)); }
+.rif-zona-nome { flex: 1; min-width: 0; margin: 0; font-size: calc(24px * var(--scala-testo)); font-weight: 800; line-height: 1.15; }
+.rif-zona-nome small { display: block; margin-top: 2px; font-size: calc(13px * var(--scala-testo)); font-weight: 600; }
+.rif-cambia { flex: none; min-height: max(44px, var(--tocco)); padding: 0 12px; border: 0; background: none; color: var(--testo); font: inherit; font-weight: 800; text-decoration: underline; font-size: calc(15px * var(--scala-testo)); }
+.rif-zona .rif-grande, .rif-zona .rif-grande.rif-nessuna { border-radius: 0; padding: 10px 12px; box-shadow: none; border-top: 1px solid var(--linea); }
 .rif-sezione { margin: 8px 2px 0; font-size: calc(13px * var(--scala-testo)); letter-spacing: 1px; text-transform: uppercase; color: var(--secondario); }
 .rif-giorni { padding: 4px 12px; gap: 0; }
 .rif-riga { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; border-top: 1px solid var(--linea); }
@@ -539,7 +542,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .rif-zona-testi span { font-size: calc(13px * var(--scala-testo)); color: var(--secondario); }
 :root[data-tasti-grandi] .rif-zona-btn { min-height: 76px; }
 :root[data-testo="molto-grande"] .rif-legenda { grid-template-columns: 1fr; }
-:root[data-contrasto-alto] .rif-chip, :root[data-contrasto-alto] .avviso-rif { box-shadow: inset 0 0 0 2px var(--linea); }
+:root[data-contrasto-alto] .rif-zona, :root[data-contrasto-alto] .avviso-rif { box-shadow: inset 0 0 0 2px var(--linea); }
 
 .rif-filtri { flex: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
 .rif-filtro { flex: 1 1 0; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; border: 2px solid transparent; border-radius: 14px; background: var(--scheda); color: var(--testo); font: inherit; font-size: calc(14px * var(--scala-testo)); font-weight: 800; }
