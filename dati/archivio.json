@@ -1,6 +1,24 @@
 {
  "articoli": [
   {
+   "id": "30a54ab22d6c",
+   "titolo": "Botti di Capodanno, un ferito ad Aprilia",
+   "sottotitolo": "APRILIA – L’unico ferito causato dai botti di Capodanno in provincia di Latina si è registrato...",
+   "link": "https://www.aprilianews.it/cronaca/botti-di-capodanno-un-ferito-ad-aprilia/",
+   "immagine": "https://www.aprilianews.it/wp-content/uploads/2019/12/fuochi-d-artificio-generiche-555161.610x431-650x366.jpg",
+   "data": "2027-01-02T12:23:39.000Z",
+   "sezioniSito": [
+    "cronaca"
+   ],
+   "fonte": "Aprilia News",
+   "fonteId": "aprilianews",
+   "categoria": "cronaca",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "sezione larga \"cronaca\" (sezione del sito), sezione larga \"cronaca\" (sezione nell'indirizzo), \"ferito\" nel titolo, \"ferito\" nel sottotitolo (9 punti)",
+   "immagineProvata": true,
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2019/12/fuochi-d-artificio-generiche-555161.610x431-650x366.jpg"
+  },
+  {
    "id": "266371f67632",
    "titolo": "Aprilia, vandali al parco di Campoverde: 3mila euro di danni. Scatta la denuncia",
    "sottotitolo": "Nella notte tra il 31 dicembre e il 1° gennaio ignoti hanno piegato un palo della luce, distrutto un vaso e dato fuoco al ponte tibetano. Il presidente del comitato di quartiere…",
