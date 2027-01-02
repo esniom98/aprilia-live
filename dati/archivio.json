@@ -1,6 +1,25 @@
 {
  "articoli": [
   {
+   "id": "b2bfff1950ba",
+   "titolo": "Aprilia - Associazionismo calpestato, i carristi chiamano a raccolta la città: \"Facciamoci sentire\"",
+   "sottotitolo": "Appello rivolto alle realtà del volontariato, della cultura, dello sport e dei comitati di quartiere. «Facciamo sentire la nostra voce, difendiamoci insieme».",
+   "link": "https://www.studio93.it/aprilia-associazionismo-calpestato-i-carristi-chiamano-a-raccolta-la-citta-facciamoci-sentire",
+   "immagine": "https://cdn12.webmaster360.it/2027/01/covers/01KHDP22CCP6FHA3GMVR34YXY5.jpg",
+   "data": "2027-01-02T10:47:55.000Z",
+   "sezioniSito": [
+    "aprilia",
+    "altre notizie",
+    "in primo piano"
+   ],
+   "fonte": "Studio 93",
+   "fonteId": "studio93",
+   "categoria": "sport",
+   "categoriaCertezza": "debole",
+   "categoriaMotivo": "\"sport\" nel sottotitolo (1 punti)",
+   "immagineVerificata": true
+  },
+  {
    "id": "263f8e0036ac",
    "titolo": "Aprilia, il 6 gennaio torna un piazza la befana del Mercatino ETS",
    "sottotitolo": "Aprilia, tutto pronto per il ritorno della Befana del Mercatino della terza domenica: appuntamento il 6 gennaio in Piazza Roma per la dodicesima edizione “È tutto pronto per il…",
