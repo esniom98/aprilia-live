@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.52.0 (2/1, richiesta di Simone: Numeri utili "più fruibile ed arricchita"; scelta "Tasti Cosa ti serve?"; da approvare):** nei Numeri utili 8 tasti che portano al numero giusto, righe più basse, un foglio con orari, mappa, email e fonte, e 9 numeri nuovi (`docs/APP-MULTIFUNZIONE.md` 3.4).
+> **Versione 0.52.0 (2/1, richiesta di Simone: Numeri utili "più fruibile ed arricchita"; scelta "Tasti Cosa ti serve?"; approvata il 2/1, PR 201):** nei Numeri utili 8 tasti che portano al numero giusto, righe più basse, un foglio con orari, mappa, email e fonte, e 9 numeri nuovi (`docs/APP-MULTIFUNZIONE.md` 3.4).
 >
 > **Il sito sulle Smart TV (2/1, segnalazione di Simone: "sulla mia Smart TV ... si vedono solo le scritte"; l'app non cambia versione; approvata il 2/1, PR 198):** il browser delle TV è vecchio di anni e si fermava alla prima riga moderna, lasciando in vista il testo per Google. Ora riceve gli stessi file tradotti (`sito/vecchi.mjs`); per tutti gli altri non cambia niente (`docs/PANNELLO-E-DESKTOP.md` 6.4).
 >
