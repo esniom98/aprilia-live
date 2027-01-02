@@ -51,7 +51,7 @@ export const nomeFileRifiuti = (zona, iso) => `raccolta-differenziata-aprilia-zo
 export function mesiPronti(dati, zona, oggi) {
   if (!giorniZona(dati, zona)) return [];
   const dopo = piuGiorni(giorniDelMese(oggi).at(-1), 1);
-  return [{ giorno: oggi, id: 'mese', scritta: 'Calendario del mese' }, { giorno: dopo, id: 'mese-dopo', scritta: 'Mese prossimo' }]
+  return [{ giorno: oggi, id: 'mese', scritta: `Calendario Zona ${zona}` }, { giorno: dopo, id: 'mese-dopo', scritta: `Calendario Zona ${zona}` }]
     .filter(({ giorno }) => giorniDelMese(giorno).every((iso) => tipoDelGiorno(dati, zona, iso) != null))
     .map((x) => ({ ...x, quando: maiuscola(nomeMese(x.giorno)) }));
 }
