@@ -1,6 +1,29 @@
 {
  "articoli": [
   {
+   "id": "a19abdf70c93",
+   "titolo": "Aprilia, denunciato per gestione illecita di rifiuti e discarica abusiva",
+   "sottotitolo": "Aprilia, scoperta discarica abusiva a La Cogna: i Carabinieri sequestrano un’area di 500 mq di rifiuti speciali e pericolosi, denunciato il presunto responsabile Nei giorni…",
+   "link": "https://www.sferamagazine.it/aprilia/cronaca/aprilia-denunciato-per-gestione-illecita-di-rifiuti-e-discarica-abusiva/",
+   "immagine": "https://www.sferamagazine.it/blog/wp-content/uploads/2027/01/Screenshot-2027-01-02-alle-10.40.09-300x224.png",
+   "data": "2027-01-02T09:46:08.000Z",
+   "sezioniSito": [
+    "cronaca",
+    "abusiva",
+    "aprilia",
+    "carabinieri",
+    "discarica",
+    "la cogna"
+   ],
+   "fonte": "Sfera Magazine",
+   "fonteId": "sferamagazine",
+   "categoria": "ambiente",
+   "categoriaCertezza": "parole",
+   "categoriaMotivo": "\"rifiuti\" nel titolo, \"discarica\" nel titolo, \"rifiuti\" nel sottotitolo, \"discarica\" nel sottotitolo (18 punti)",
+   "immagineVerificata": true,
+   "immaginePesata": "https://www.sferamagazine.it/blog/wp-content/uploads/2027/01/Screenshot-2027-01-02-alle-10.40.09-300x224.png"
+  },
+  {
    "id": "c0c276f1bd01",
    "titolo": "Ad Aprilia fondi per 1,3 milioni di euro per la discarica (che ancora non è operativa). A Pomezia niente soldi",
    "sottotitolo": "La discarica di Aprilia non è ancora entrata in funzione, ma porta già nelle casse comunali, almeno sulla carta, quasi 1,3 milioni di euro. È una delle particolarità che emergono…",

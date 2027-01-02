@@ -101,6 +101,28 @@
       ]
     },
     {
+      "sezione": "abusiva",
+      "categoria": "ambiente",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Aprilia, denunciato per gestione illecita di rifiuti e discarica abusiva",
+        "Aprilia, discarica abusiva alla Cogna: sequestrata un’area di 500 metri quadrati, una persona denunciata",
+        "Aprilia, discarica abusiva a La Cogna: sequestrati 500 metri quadrati di terreno"
+      ]
+    },
+    {
+      "sezione": "discarica",
+      "categoria": "ambiente",
+      "notizie": 3,
+      "concordi": 3,
+      "esempi": [
+        "Aprilia, denunciato per gestione illecita di rifiuti e discarica abusiva",
+        "Aprilia, discarica abusiva alla Cogna: sequestrata un’area di 500 metri quadrati, una persona denunciata",
+        "Aprilia, discarica abusiva a La Cogna: sequestrati 500 metri quadrati di terreno"
+      ]
+    },
+    {
       "sezione": "#sequestro",
       "categoria": "cronaca",
       "notizie": 3,
