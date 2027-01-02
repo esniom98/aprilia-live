@@ -1,6 +1,6 @@
 {
   "_aiuto": "Numeri utili di Aprilia, scritti a mano. Ogni voce ha la data del controllo e la fonte. Solo numeri che riguardano Aprilia (il 112 è l'unico numero di emergenza). 'telefono' sono le sole cifre (tasto Chiama: si apre il telefono con il numero già scritto, la chiamata parte solo quando la fa l'utente); senza 'telefono' non c'è il tasto Chiama. 'indirizzo' dà il tasto Mappa; Google Maps cerca 'cercaMaps' (o il nome) insieme all'indirizzo, così apre la scheda del posto e non solo la via. 'h24' = sempre aperto. 'orari' = fasce ufficiali per giorno della settimana (0 domenica ... 6 sabato): l'app dice Aperto/Chiuso solo con gli orari scritti qui e mai nei giorni festivi. 'email' e 'prenota' (indirizzo della pagina del Comune) danno i tasti Scrivi e Prenota online. 'parole' sono parole in più per la ricerca. Si ricontrolla ogni 3 mesi.",
-  "aggiornato": "2027-01-02T12:00:00Z",
+  "aggiornato": "2027-01-02T13:00:00Z",
   "controllato": "2026-12-21",
   "emergenza": {
     "nome": "NUE · Numero unico di emergenza",
@@ -47,6 +47,44 @@
           "parole": "ospedale clinica urgenza",
           "fonte": "https://www.ospedalediaprilia.it/",
           "controllato": "2026-12-21"
+        },
+        {
+          "id": "casa-comunita",
+          "nome": "Casa della Comunità",
+          "numero": "06 928634092",
+          "telefono": "06928634092",
+          "descrizione": "Sportello Asl (PUA): informazioni su cure e assistenza",
+          "alternativo": { "testo": "Se non risponde", "numero": "06 928634008", "telefono": "06928634008" },
+          "indirizzo": "Via Giustiniano",
+          "cercaMaps": "Casa della Comunità Aprilia",
+          "parole": "asl pua punto unico di accesso assistenza domiciliare cure poliambulatorio",
+          "fonte": "https://salutelazio.it/it/servizi/case-della-comunita",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "croce-rossa",
+          "nome": "Croce Rossa di Aprilia",
+          "numero": "06 92062142",
+          "telefono": "0692062142",
+          "descrizione": "Trasporto di malati, non urgente. Per le urgenze chiama il 112",
+          "indirizzo": "Via Ferdinando Palasciano 2",
+          "cercaMaps": "Croce Rossa Italiana Comitato di Aprilia",
+          "parole": "ambulanza trasporto infermi malati dimissioni volontari cri",
+          "fonte": "https://criaprilia.it/contatti/",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "avis",
+          "nome": "Donare il sangue · AVIS",
+          "numero": "06 92011002",
+          "telefono": "0692011002",
+          "descrizione": "Si dona mercoledì, venerdì, sabato e domenica, 7:30-10:00, su prenotazione",
+          "alternativo": { "testo": "Cellulare, anche WhatsApp", "numero": "334 7626808", "telefono": "3347626808" },
+          "indirizzo": "Via Enrico Fermi 1",
+          "cercaMaps": "AVIS Aprilia",
+          "parole": "sangue donazione donatore donatori plasma",
+          "fonte": "https://www.avisprovincialelatina.it/avis-aprilia/",
+          "controllato": "2027-01-02"
         }
       ]
     },
@@ -125,6 +163,38 @@
           },
           "parole": "nascita figlio matrimonio sposarsi divorzio morte decesso",
           "fonte": "https://www.comune.aprilia.lt.it/unita-organizzativa/ufficio-dello-stato-civile",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "tari",
+          "nome": "TARI, tassa sui rifiuti",
+          "numero": "800 828 782",
+          "telefono": "800828782",
+          "descrizione": "Numero verde del Comune. Gli orari sono quelli del telefono",
+          "alternativo": { "testo": "Se non risponde", "numero": "06 92018812", "telefono": "0692018812" },
+          "prenota": "https://www.comune.aprilia.lt.it/prenotazione-appuntamento",
+          "orari": {
+            "2": [["09:30", "13:30"]],
+            "3": [["09:30", "13:30"]],
+            "4": [["09:30", "13:30"]]
+          },
+          "parole": "tassa rifiuti immondizia bolletta tasse tributi pagare dichiarazione",
+          "fonte": "https://www.comune.aprilia.lt.it/servizi/sportello-dichiarazioni-tari-tassa-rifiuti",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "tributi",
+          "nome": "IMU e altri tributi",
+          "numero": "06 92018812",
+          "telefono": "0692018812",
+          "descrizione": "Ufficio Tributi",
+          "alternativo": { "testo": "Se non risponde", "numero": "06 92018811", "telefono": "0692018811" },
+          "indirizzo": "Piazza dei Bersaglieri 35",
+          "cercaMaps": "Ufficio Tributi Comune di Aprilia",
+          "email": "servizio.tributi@comune.aprilia.lt.it",
+          "prenota": "https://www.comune.aprilia.lt.it/prenotazione-appuntamento",
+          "parole": "tasse tassa casa imposta entrate pagare",
+          "fonte": "https://www.comune.aprilia.lt.it/unita-organizzativa/servizio-tributi-ed-entrate-comunali",
           "controllato": "2027-01-02"
         },
         {
@@ -279,7 +349,7 @@
     },
     {
       "id": "aiuto",
-      "nome": "Aiuto",
+      "nome": "Aiuto e lavoro",
       "voci": [
         {
           "id": "antiviolenza",
@@ -289,6 +359,138 @@
           "descrizione": "Ascolto e aiuto per le donne. Si va solo su appuntamento",
           "parole": "violenza donne donna maltrattamenti stalking aiuto",
           "fonte": "https://www.comune.aprilia.lt.it/servizi/centro-anti-violenza-di-aprilia",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "segretariato-sociale",
+          "nome": "Segretariato sociale",
+          "numero": "376 2992516",
+          "telefono": "3762992516",
+          "descrizione": "Aiuto e informazioni per famiglie, anziani e persone in difficoltà. Solo su appuntamento; uffici spostati per un periodo",
+          "email": "puac@comune.aprilia.lt.it",
+          "orari": {
+            "1": [["09:00", "12:00"]],
+            "2": [["15:30", "17:30"]],
+            "4": [["15:30", "17:30"]],
+            "5": [["09:00", "12:00"]]
+          },
+          "parole": "servizi sociali assistente sociale assistenza bonus disabili disabilità pua",
+          "fonte": "https://www.comune.aprilia.lt.it/unita-organizzativa/segretariato-sociale-e-punto-unico-di-accesso",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "centro-impiego",
+          "nome": "Centro per l'impiego",
+          "numero": "06 51682510",
+          "telefono": "0651682510",
+          "descrizione": "Solo su appuntamento",
+          "indirizzo": "Via Ugo La Malfa",
+          "cercaMaps": "Centro per l'impiego Aprilia",
+          "orari": {
+            "1": [["09:00", "12:30"]],
+            "2": [["09:00", "12:30"], ["15:00", "16:30"]],
+            "3": [["09:00", "12:30"]],
+            "4": [["09:00", "12:30"], ["15:00", "16:30"]],
+            "5": [["09:00", "12:30"]]
+          },
+          "parole": "lavoro disoccupazione disoccupato collocamento tirocinio curriculum did",
+          "fonte": "https://regione.lazio.it/sites/default/files/2026-11/Centri-impiego-lazio-sud-11-11-2026.pdf",
+          "controllato": "2027-01-02"
+        }
+      ]
+    },
+    {
+      "id": "anziani",
+      "nome": "Centri anziani",
+      "voci": [
+        {
+          "id": "anziani-via-fermi",
+          "nome": "Centro anziani Via Fermi",
+          "numero": "06 92727095",
+          "telefono": "0692727095",
+          "indirizzo": "Via Enrico Fermi 1",
+          "cercaMaps": "Centro anziani Via Fermi",
+          "parole": "anziano pensionati terza età ritrovo",
+          "fonte": "https://www.comune.aprilia.lt.it/servizi/centri-anziani",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "anziani-montarelli",
+          "nome": "Centro anziani Montarelli",
+          "numero": "06 9200154",
+          "telefono": "069200154",
+          "indirizzo": "Via Salvatore di Giacomo 77",
+          "cercaMaps": "Centro anziani Montarelli",
+          "parole": "anziano pensionati terza età ritrovo",
+          "fonte": "https://www.comune.aprilia.lt.it/servizi/centri-anziani",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "anziani-toscanini",
+          "nome": "Centro anziani Toscanini",
+          "numero": "06 92855688",
+          "telefono": "0692855688",
+          "indirizzo": "Via Parigi 4",
+          "cercaMaps": "Centro anziani Toscanini",
+          "parole": "anziano pensionati terza età ritrovo",
+          "fonte": "https://www.comune.aprilia.lt.it/servizi/centri-anziani",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "anziani-campo-di-carne",
+          "nome": "Centro anziani Campo di Carne",
+          "numero": "06 9268728",
+          "telefono": "069268728",
+          "indirizzo": "Via Genio Civile 332",
+          "cercaMaps": "Centro anziani Campo di Carne",
+          "parole": "anziano pensionati terza età ritrovo",
+          "fonte": "https://www.comune.aprilia.lt.it/servizi/centri-anziani",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "anziani-campoleone",
+          "nome": "Centro anziani Campoleone",
+          "numero": "06 92970025",
+          "telefono": "0692970025",
+          "indirizzo": "Via Tufello 150",
+          "cercaMaps": "Centro anziani Campoleone",
+          "parole": "anziano pensionati terza età ritrovo",
+          "fonte": "https://www.comune.aprilia.lt.it/servizi/centri-anziani",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "anziani-campoverde",
+          "nome": "Centro anziani Campoverde",
+          "numero": "06 92900022",
+          "telefono": "0692900022",
+          "indirizzo": "Via Cicerone 2",
+          "cercaMaps": "Centro anziani Campoverde",
+          "parole": "anziano pensionati terza età ritrovo",
+          "fonte": "https://www.comune.aprilia.lt.it/servizi/centri-anziani",
+          "controllato": "2027-01-02"
+        }
+      ]
+    },
+    {
+      "id": "trasporti",
+      "nome": "Trasporti",
+      "voci": [
+        {
+          "id": "cotral",
+          "nome": "Autobus Cotral",
+          "numero": "800 174 471",
+          "telefono": "800174471",
+          "descrizione": "Autobus tra i comuni del Lazio. Numero verde, informazioni e reclami",
+          "orari": {
+            "1": [["07:00", "20:00"]],
+            "2": [["07:00", "20:00"]],
+            "3": [["07:00", "20:00"]],
+            "4": [["07:00", "20:00"]],
+            "5": [["07:00", "20:00"]],
+            "6": [["07:00", "20:00"]]
+          },
+          "parole": "pullman corriera bus trasporto pubblico biglietto abbonamento",
+          "fonte": "https://cotralspa.it/wp-content/uploads/2026/03/COTRAL_CARTA-DEI-SERVIZI_26.pdf",
           "controllato": "2027-01-02"
         }
       ]

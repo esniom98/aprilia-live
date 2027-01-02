@@ -7,7 +7,7 @@ import { descrizioneMeteo, meteoValido, nomeGiorno, oraDi, dataLocale, livelloUv
 import { apriDettaglioGiorno, LINK_ALLERTE } from './viste.js';
 import { necrologiValidi, elencoPerGiorno, tuttiRecenti, titoloGiorno, giornoDecesso, luogoDiviso, funeraleIniziato, rigaFunerale, rigaMorte, PAGINA_ANNUNCI, PAGINA_FANTINI, PAGINA_CAROSI, PAGINA_FUNER24, GIORNI_TENUTI } from './necrologi.js';
 import { CANDELA, TITOLO_RECENTI } from './viste-necrologi.js';
-import { gruppiDi, numeriValidi, statoVoce, corrisponde, semplice, linkChiama as chiama, linkMappa as mappaVoce } from './numeri.js';
+import { gruppiDi, statoVoce, corrisponde, semplice, linkChiama as chiama, linkMappa as mappaVoce } from './numeri.js';
 import { TIPI_CARBURANTE, CENTRO, tipoValido, nomeTipo, carburantiValidi, carburantiRecenti, quandoLetti, euro, classifica, piuVicini, testoKm, linkPortami, fascia, risparmio, LITRI_PIENO } from './carburanti.js';
 import { segniPrezzi, unita, sottoIlPrezzo, quando as aggiornato } from './viste-carburanti.js';
 import { mappaViva } from './mappa.js';
@@ -156,7 +156,7 @@ export function necrologi(ctx) {
 // ---------- Numeri utili ----------
 
 export function numeri(ctx) {
-  const quando = new Date(), valido = numeriValidi(ctx.numeri), corpo = h('div', { class: 'pc-gruppi' });
+  const quando = new Date(), corpo = h('div', { class: 'pc-gruppi' });
   const turno = turniAdesso(ctx.turno, ctx.farmacie?.farmacie ?? [], quando), f = turno.ora[0]?.f;
   const farmacia = f && { nome: 'Farmacia di turno', descrizione: f.nome, indirizzo: f.indirizzo, numero: linkChiama(f) && numeroLeggibile(f.telefono), telefono: linkChiama(f) && f.telefono, parole: 'farmacia notte turno', mappa: linkMappa(f), h24: quandoTurno(turno, turno.ora[0]) };
   const riga = (v) => {
@@ -171,7 +171,7 @@ export function numeri(ctx) {
   return { titolo: 'Numeri utili', sotto: 'Controllati a mano, uno per uno. Clicca un numero per copiarlo.', id: 'numeri',
     destra: campo({ id: 'pc-cerca-numeri', invito: 'Cerca: medico, rifiuti, gas…', valore: ctx.numCerca, cambia: (t) => { ctx.numCerca = t; mostra(); } }),
     corpo: [h('section', { class: 'pc-112', 'aria-label': 'Emergenze' }, h('span', { class: 'pc-bollo numeri' }, segno('telefono')), h('strong', {}, '112'), h('div', { class: 'pc-testi' }, h('b', {}, 'Emergenze'), h('span', {}, 'Ambulanza, Vigili del fuoco, Carabinieri, Polizia')), h('span', { class: 'pc-sotto' }, 'Chiama dal telefono, è gratis')),
-      corpo, valido && nota(`Ultimo controllo: ${giornoEMese(ctx.numeri.controllato)} ${ctx.numeri.controllato.slice(0, 4)}, sui siti ufficiali.`)] };
+      corpo] };
 }
 
 // ---------- Carburanti ----------
