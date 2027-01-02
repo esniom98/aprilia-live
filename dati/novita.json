@@ -2,6 +2,15 @@
   "_aiuto": "Storia delle versioni, per l'admin: dalla 0.32.0 l'app non la mostra. Da qui si prendono le voci per la finestra di aggiornamento (versione.json). La più recente per prima. 'tipo': novita, migliorato o corretto. 'sezione': notizie, meteo, farmacie, trasporti, rifiuti, necrologi, numeri, carburanti o computer. Al massimo cinque voci per versione.",
   "versioni": [
     {
+      "versione": "0.52.0",
+      "data": "2027-01-02",
+      "titolo": "Numeri utili più facili",
+      "voci": [
+        { "tipo": "migliorato", "sezione": "numeri", "titolo": "Cosa ti serve?", "testo": "Tocca il problema, come un lampione spento o la carta d'identità, e hai subito il numero giusto." },
+        { "tipo": "novita", "sezione": "numeri", "titolo": "Nove numeri in più", "testo": "Acqua, lampioni, visite ed esami, carta d'identità, residenza, stato civile, scuola, biblioteca e centro antiviolenza." }
+      ]
+    },
+    {
       "versione": "0.51.0",
       "data": "2027-01-02",
       "titolo": "Statistiche più complete",

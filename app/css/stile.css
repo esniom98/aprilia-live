@@ -612,24 +612,49 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* ---- Numeri utili ---- */
 .num-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-numeri); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
 .nu-lista { display: flex; flex-direction: column; gap: 8px; }
-.nu-sos { flex: none; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 10px; border-radius: 18px; text-decoration: none; color: var(--testo); background: color-mix(in srgb, var(--c-numeri) 20%, var(--scheda)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c-numeri) 55%, transparent); }
-.nu-sos-n { display: flex; align-items: center; gap: 8px; font-size: calc(32px * var(--scala-testo)); font-weight: 800; color: var(--c-numeri); line-height: 1.05; }
-.nu-sos-n svg { width: .7em; height: .7em; fill: var(--c-numeri); stroke: none; }
-.nu-sos-t { font-size: calc(14px * var(--scala-testo)); font-weight: 800; line-height: 1.25; }
-.nu-sos-d { font-size: calc(13px * var(--scala-testo)); color: var(--secondario); line-height: 1.3; }
-.nu-riga { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--scheda); }
-.nu-riga .tondo { flex: none; width: max(40px, var(--tocco)); height: max(40px, var(--tocco)); }
-.nu-testo { flex: 1; min-width: 0; }
-.nu-testo h3 { margin: 0; font-size: calc(16px * var(--scala-testo)); font-weight: 800; }
-.nu-numero { margin: 2px 0 0; font-size: calc(20px * var(--scala-testo)); font-weight: 800; color: var(--c-numeri); letter-spacing: .3px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } /* tenendolo premuto si copia */
-.nu-farm { margin: 2px 0 0; font-size: calc(18px * var(--scala-testo)); font-weight: 800; color: var(--c-farmacie); }
-.nu-desc { margin: 2px 0 0; font-size: calc(13px * var(--scala-testo)); color: var(--secondario); line-height: 1.3; }
-.nu-alt { color: var(--testo); font-weight: 800; }
-.nu-stato { margin: 2px 0 0; display: flex; align-items: center; gap: 6px; font-size: calc(13px * var(--scala-testo)); font-weight: 800; }
-.nu-stato i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.nu-sos { flex: none; display: flex; align-items: center; gap: 12px; min-height: var(--tocco); padding: 9px 14px; border-radius: 16px; background: #C7432E; color: #fff; text-decoration: none; }
+.nu-sos b { font-size: calc(28px * var(--scala-testo)); line-height: 1; font-weight: 800; }
+.nu-sos span { flex: 1; min-width: 0; font-size: calc(13px * var(--scala-testo)); line-height: 1.3; }
+.nu-sos strong { display: block; font-size: calc(15px * var(--scala-testo)); }
+.nu-sos svg { flex: none; fill: #fff; stroke: none; }
+.nu-titolo { margin: 6px 2px 0; font-size: calc(18px * var(--scala-testo)); font-weight: 800; }
+.nu-bisogni { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } /* "Cosa ti serve?" */
+:root[data-testo="molto-grande"] .nu-bisogni { grid-template-columns: 1fr; }
+.nu-bisogni button { --k: #17874A; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: max(58px, var(--tocco)); padding: 8px 10px; border: 0; border-radius: 16px; background: var(--scheda); color: var(--testo); text-align: left; font-size: calc(15px * var(--scala-testo)); font-weight: 800; line-height: 1.2; }
+.nu-bisogni i { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--k); color: #fff; }
+.nu-bisogni :is([data-bisogno="guasti"], [data-bisogno="lampione"]) { --k: #B5620C; }
+.nu-bisogni [data-bisogno="carta"] { --k: #2457C5; }
+.nu-bisogni [data-bisogno="rifiuti"] { --k: #7140C8; }
+.nu-bisogni [data-bisogno="scuola"] { --k: #0B7F78; }
+.nu-gruppo { flex: none; border-radius: 16px; background: var(--scheda); }
+.nu-riga { display: flex; align-items: center; gap: 8px; padding-right: 10px; }
+.nu-riga + .nu-riga { border-top: 1px solid var(--linea, rgba(127,127,127,.2)); }
+.nu-riga .tondo { flex: none; border-radius: 50%; width: max(42px, var(--tocco)); height: max(42px, var(--tocco)); }
+.nu-testo { flex: 1; min-width: 0; min-height: max(58px, var(--tocco)); display: flex; align-items: center; gap: 8px; padding: 8px 0 8px 12px; border: 0; background: none; color: var(--testo); text-align: left; }
+.nu-testo > span { flex: 1; min-width: 0; }
+.nu-testo > svg { flex: none; width: 18px; height: 18px; color: var(--secondario); }
+.nu-testo b { display: block; font-size: calc(15.5px * var(--scala-testo)); font-weight: 800; line-height: 1.25; }
+.nu-sotto { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: calc(13.5px * var(--scala-testo)); line-height: 1.35; }
+.nu-sotto em { font-style: normal; font-weight: 800; color: var(--c-numeri); }
+.nu-stato { font-size: calc(13px * var(--scala-testo)); font-weight: 700; color: var(--secondario); }
 .nu-stato.aperto { color: var(--c-farmacie); }
-.nu-stato.chiuso { color: var(--c-numeri); }
-:root[data-contrasto-alto] .nu-riga { box-shadow: inset 0 0 0 2px var(--linea); }
+.nu-scheda { padding: 2px 2px 6px; font-size: calc(14.5px * var(--scala-testo)); line-height: 1.4; } /* il foglio con tutto su un numero */
+.nu-scheda + .nu-scheda { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--linea, rgba(127,127,127,.2)); }
+.nu-scheda h2 { margin: 0; font-size: calc(20px * var(--scala-testo)); line-height: 1.25; }
+.nu-scheda p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.nu-posto { font-weight: 800; }
+.nu-chiama { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: max(52px, var(--tocco)); margin: 10px 0; padding: 6px 12px; border-radius: 14px; background: #17874A; color: #fff; text-decoration: none; font-size: calc(17px * var(--scala-testo)); font-weight: 800; }
+.nu-chiama svg { flex: none; fill: #fff; stroke: none; }
+.nu-alt { display: inline-block; padding: 10px 4px; font-weight: 800; }
+.nu-orari { margin: 6px 0 0; }
+.nu-orari div { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.nu-orari dt { font-weight: 800; } .nu-orari dt::first-letter { text-transform: uppercase; } .nu-orari dt::after { content: ':'; }
+.nu-orari dd { margin: 0; }
+.nu-azioni { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.nu-azioni > * { display: inline-flex; align-items: center; min-height: var(--tocco); padding: 0 14px; border: 0; border-radius: 14px; background: var(--scheda); color: var(--testo); text-decoration: none; font-size: calc(14px * var(--scala-testo)); font-weight: 800; }
+.nu-scheda .nu-fonte { margin-top: 8px; font-size: calc(12.5px * var(--scala-testo)); color: var(--secondario); }
+.nu-fonte a { display: inline-block; padding: 8px 0; }
+:root[data-contrasto-alto] .nu-gruppo, :root[data-contrasto-alto] .nu-bisogni button, :root[data-contrasto-alto] .nu-azioni > * { box-shadow: inset 0 0 0 2px var(--linea); }
 
 /* ---------- Trasporti (0.17.0): Viaggio (posto, partenza e arrivo, passi con mini mappa) e Fermate. Colore turchese --c-bus; ogni linea ha il suo colore (--lc) ---------- */
 .bus-titolo-icona svg { width: 1em; height: 1em; fill: none; stroke: var(--c-bus); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }

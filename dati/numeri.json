@@ -1,6 +1,6 @@
 {
-  "_aiuto": "Numeri utili di Aprilia, scritti a mano. Ogni voce ha la data del controllo e la fonte. Solo numeri che riguardano Aprilia (il 112 è l'unico numero di emergenza). 'telefono' sono le sole cifre (tasto Chiama: si apre il telefono con il numero già scritto, la chiamata parte solo quando la fa l'utente); senza 'telefono' non c'è il tasto Chiama. 'indirizzo' dà il tasto Mappa; Google Maps cerca 'cercaMaps' (o il nome) insieme all'indirizzo, così apre la scheda del posto e non solo la via. 'h24' = sempre aperto. 'orari' = fasce ufficiali per giorno della settimana (0 domenica ... 6 sabato): l'app dice Aperto/Chiuso solo con gli orari scritti qui e mai nei giorni festivi. 'parole' sono parole in più per la ricerca. Si ricontrolla ogni 3 mesi.",
-  "aggiornato": "2026-12-21T16:00:00Z",
+  "_aiuto": "Numeri utili di Aprilia, scritti a mano. Ogni voce ha la data del controllo e la fonte. Solo numeri che riguardano Aprilia (il 112 è l'unico numero di emergenza). 'telefono' sono le sole cifre (tasto Chiama: si apre il telefono con il numero già scritto, la chiamata parte solo quando la fa l'utente); senza 'telefono' non c'è il tasto Chiama. 'indirizzo' dà il tasto Mappa; Google Maps cerca 'cercaMaps' (o il nome) insieme all'indirizzo, così apre la scheda del posto e non solo la via. 'h24' = sempre aperto. 'orari' = fasce ufficiali per giorno della settimana (0 domenica ... 6 sabato): l'app dice Aperto/Chiuso solo con gli orari scritti qui e mai nei giorni festivi. 'email' e 'prenota' (indirizzo della pagina del Comune) danno i tasti Scrivi e Prenota online. 'parole' sono parole in più per la ricerca. Si ricontrolla ogni 3 mesi.",
+  "aggiornato": "2027-01-02T12:00:00Z",
   "controllato": "2026-12-21",
   "emergenza": {
     "nome": "NUE · Numero unico di emergenza",
@@ -26,6 +26,16 @@
           "parole": "medico continuità assistenziale notte festivi consigli sanitari",
           "fonte": "https://regione.lazio.it/notizie/salute-attivo-in-tutta-la-regione-il-numero-116117",
           "controllato": "2026-12-21"
+        },
+        {
+          "id": "visite",
+          "nome": "Prenotare visite ed esami",
+          "numero": "06 9939",
+          "telefono": "069939",
+          "descrizione": "Numero unico della Regione. Tieni pronti ricetta e codice fiscale",
+          "parole": "cup recup prenotazione prenotare visita visite esame esami analisi ecografia specialista asl",
+          "fonte": "https://regione.lazio.it/cittadini/salute/recup",
+          "controllato": "2027-01-02"
         },
         {
           "id": "pronto-soccorso",
@@ -55,6 +65,67 @@
           "parole": "municipio uffici anagrafe tributi",
           "fonte": "https://www.comune.aprilia.lt.it/homepage",
           "controllato": "2026-12-21"
+        },
+        {
+          "id": "carta-identita",
+          "nome": "Carta d'identità",
+          "numero": "06 92018257",
+          "telefono": "0692018257",
+          "descrizione": "Ufficio Anagrafe",
+          "indirizzo": "Via dei Bersaglieri 32",
+          "cercaMaps": "Ufficio Anagrafe Comune di Aprilia",
+          "email": "servizidemografici@comune.aprilia.lt.it",
+          "prenota": "https://www.comune.aprilia.lt.it/prenotazione-appuntamento",
+          "orari": {
+            "1": [["08:30", "13:00"]],
+            "2": [["08:30", "13:00"], ["15:30", "17:00"]],
+            "3": [["08:30", "13:00"]],
+            "4": [["08:30", "13:00"], ["15:30", "17:00"]],
+            "5": [["08:30", "13:00"]]
+          },
+          "parole": "anagrafe documento documenti cie carta identità scaduta",
+          "fonte": "https://www.comune.aprilia.lt.it/unita-organizzativa/ufficio-anagrafe-carte-di-identita",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "residenza",
+          "nome": "Cambio di residenza",
+          "numero": "06 92018217",
+          "telefono": "0692018217",
+          "descrizione": "Ufficio Anagrafe, anche per chi si trasferisce all'estero",
+          "indirizzo": "Via dei Bersaglieri 32",
+          "cercaMaps": "Ufficio Anagrafe Comune di Aprilia",
+          "email": "cambioresidenza@comune.aprilia.lt.it",
+          "orari": {
+            "1": [["08:30", "12:30"]],
+            "2": [["08:30", "11:00"], ["15:30", "17:00"]],
+            "3": [["08:30", "12:30"]],
+            "4": [["08:30", "11:00"], ["15:30", "17:00"]],
+            "5": [["08:30", "12:30"]]
+          },
+          "parole": "anagrafe residenza trasferimento casa nuova indirizzo aire estero",
+          "fonte": "https://www.comune.aprilia.lt.it/unita-organizzativa/ufficio-anagrafe-residenze-e-aire",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "stato-civile",
+          "nome": "Stato civile",
+          "numero": "06 92018203",
+          "telefono": "0692018203",
+          "descrizione": "Nascite, matrimoni, separazioni e decessi",
+          "indirizzo": "Via dei Bersaglieri 22/24",
+          "cercaMaps": "Ufficio Stato civile Comune di Aprilia",
+          "email": "ufficiostatocivile@comune.aprilia.lt.it",
+          "orari": {
+            "1": [["08:30", "12:30"]],
+            "2": [["08:30", "11:00"]],
+            "3": [["08:30", "12:30"]],
+            "4": [["08:30", "11:00"]],
+            "5": [["08:30", "12:30"]]
+          },
+          "parole": "nascita figlio matrimonio sposarsi divorzio morte decesso",
+          "fonte": "https://www.comune.aprilia.lt.it/unita-organizzativa/ufficio-dello-stato-civile",
+          "controllato": "2027-01-02"
         },
         {
           "id": "polizia-locale",
@@ -120,6 +191,17 @@
       "nome": "Guasti",
       "voci": [
         {
+          "id": "acqua",
+          "nome": "Acqua · Acqualatina",
+          "numero": "800 626 083",
+          "telefono": "800626083",
+          "descrizione": "Guasti, perdite e acqua che manca",
+          "h24": "24 ore su 24",
+          "parole": "acqua acquedotto perdita tubo rubinetto rotto manca fogna",
+          "fonte": "https://www.acqualatina.it/category/lavori/",
+          "controllato": "2027-01-02"
+        },
+        {
           "id": "luce",
           "nome": "Luce · e-distribuzione",
           "numero": "803 500",
@@ -140,6 +222,74 @@
           "parole": "metano fuga perdita",
           "fonte": "https://www.italgas.it/en/services/emergency-service",
           "controllato": "2026-12-21"
+        },
+        {
+          "id": "lampioni",
+          "nome": "Lampioni spenti",
+          "numero": "800 894 520",
+          "telefono": "800894520",
+          "descrizione": "Illuminazione delle strade, numero verde di Engie",
+          "parole": "lampione luce strada buio illuminazione pubblica palo lampadina",
+          "fonte": "https://www.comune.aprilia.lt.it/unita-organizzativa/servizio-gestione-pubblica-illuminazione",
+          "controllato": "2027-01-02"
+        }
+      ]
+    },
+    {
+      "id": "scuola",
+      "nome": "Scuola e biblioteca",
+      "voci": [
+        {
+          "id": "scuola",
+          "nome": "Scuola, mensa e scuolabus",
+          "numero": "06 92018600",
+          "telefono": "0692018600",
+          "descrizione": "Uffici spostati per un periodo: chiama prima di andare",
+          "email": "pubblicaistruzione@comune.aprilia.lt.it",
+          "orari": {
+            "1": [["10:00", "13:00"]],
+            "2": [["16:00", "17:30"]],
+            "4": [["16:00", "17:30"]],
+            "5": [["10:00", "13:00"]]
+          },
+          "parole": "pubblica istruzione refezione pranzo bambini trasporto scolastico pulmino asilo",
+          "fonte": "https://www.comune.aprilia.lt.it/unita-organizzativa/pubblica-istruzione",
+          "controllato": "2027-01-02"
+        },
+        {
+          "id": "biblioteca",
+          "nome": "Biblioteca comunale",
+          "numero": "06 92018501",
+          "telefono": "0692018501",
+          "indirizzo": "Via Marconi",
+          "cercaMaps": "Biblioteca comunale Aprilia",
+          "email": "biblioteca@comune.aprilia.lt.it",
+          "orari": {
+            "1": [["09:00", "13:00"], ["15:00", "18:50"]],
+            "2": [["09:00", "13:00"], ["15:00", "18:50"]],
+            "3": [["09:00", "13:00"], ["15:00", "18:50"]],
+            "4": [["09:00", "13:00"], ["15:00", "18:50"]],
+            "5": [["09:00", "13:00"], ["15:00", "18:50"]]
+          },
+          "parole": "libri libro studiare prestito leggere",
+          "fonte": "https://www.comune.aprilia.lt.it/unita-organizzativa/biblioteca-comunale",
+          "controllato": "2027-01-02"
+        }
+      ]
+    },
+    {
+      "id": "aiuto",
+      "nome": "Aiuto",
+      "voci": [
+        {
+          "id": "antiviolenza",
+          "nome": "Centro antiviolenza",
+          "numero": "328 7774577",
+          "telefono": "3287774577",
+          "descrizione": "Ascolto e aiuto per le donne. Si va solo su appuntamento",
+          "parole": "violenza donne donna maltrattamenti stalking aiuto",
+          "fonte": "https://www.comune.aprilia.lt.it/servizi/centro-anti-violenza-di-aprilia",
+          "controllato": "2027-01-02"
         }
       ]
     }

@@ -56,6 +56,34 @@ export function statoVoce(voce, quando = new Date()) {
   return { tipo: 'chiuso', testo: 'Chiuso' };
 }
 
+/** I tasti "Cosa ti serve?": ogni tasto apre una o più voci (id in dati/numeri.json; 'farmacia' è quella di turno, da turno.json). */
+export const BISOGNI = [
+  { id: 'medico', nome: 'Medico', voci: ['guardia-medica', 'pronto-soccorso'] },
+  { id: 'farmacia', nome: 'Farmacia di turno', voci: ['farmacia'] },
+  { id: 'visite', nome: 'Visite ed esami', voci: ['visite'] },
+  { id: 'guasti', nome: 'Acqua, luce, gas', voci: ['acqua', 'luce', 'gas'] },
+  { id: 'lampione', nome: 'Lampione spento', voci: ['lampioni'] },
+  { id: 'carta', nome: 'Carta d\'identità', voci: ['carta-identita'] },
+  { id: 'rifiuti', nome: 'Rifiuti', voci: ['progetto-ambiente-verde', 'ecocentro'] },
+  { id: 'scuola', nome: 'Scuola e mensa', voci: ['scuola'] }
+];
+/** I tasti con le loro voci; un tasto senza voci (per esempio la farmacia, quando il turno non si sa) non c'è. */
+export const bisogniDi = (voci) => BISOGNI.map((b) => ({ ...b, voci: b.voci.map((id) => voci.find((v) => v.id === id)).filter(Boolean) })).filter((b) => b.voci.length > 0);
+
+/** Gli orari della settimana, i giorni uguali insieme: [['lunedì, mercoledì', '8:30-13:00'], ...]. La domenica solo se è aperto. */
+export function settimanaDi(voce) {
+  if (!voce?.orari) return [];
+  const righe = [];
+  for (const g of [1, 2, 3, 4, 5, 6, 0]) {
+    const fasce = voce.orari[String(g)] ?? [];
+    if (!fasce.length && g === 0) continue;
+    const testo = fasce.map(([da, a]) => `${aOra(da)}-${aOra(a)}`).join(' e ') || 'chiuso';
+    const uguale = righe.find((r) => r[1] === testo);
+    if (uguale) uguale[0] += `, ${GIORNI[g]}`; else righe.push([GIORNI[g], testo]);
+  }
+  return righe;
+}
+
 /** Senza maiuscole e accenti, per la ricerca. */
 export const semplice = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
