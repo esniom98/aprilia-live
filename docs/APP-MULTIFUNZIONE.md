@@ -315,6 +315,8 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 
 **Numeri nuovi del 2/1/2027 (nella 0.52.0):** acqua 800 626 083, lampioni 800 894 520, carta d'identità 06 92018257, cambio di residenza 06 92018217, stato civile 06 92018203, scuola 06 92018600, biblioteca 06 92018501, centro antiviolenza 328 7774577, prenotazione visite 06 9939 (orari da ricontrollare). **Ancora da confermare:** Casa della Comunità, servizi sociali (uffici spostati), cani randagi, Carabinieri, tributi. Fonti in `app-prove/numeri-utili/numeri-controllati.md`. Per dopo: stella per i propri numeri e "Numero sbagliato? Segnalalo".
 
+**Data del controllo non più mostrata (0.53.1, 2/1, richiesta di Simone):** né nella scheda del numero sul telefono né in fondo alla pagina per computer. Nella scheda resta il link "Da dove viene questo numero". Il campo `controllato` resta obbligatorio in `dati/numeri.json`, ma serve solo a chi aggiorna i numeri.
+
 **Scelta di Simone (2/1/2027): A, tasti "Cosa ti serve?". Costruita nella 0.52.0 (approvata il 2/1, PR 201).** I tasti sono `BISOGNI` in `app/js/numeri.js` (nome e voci da aprire), la pagina è in `app/js/viste-numeri.js`. Un tasto o una riga apre il foglio dal basso (`apriFoglio`) con Chiama, orari della settimana (giorni uguali insieme), Mappa, Prenota online, Scrivi, Copia numero, data del controllo e fonte. In `dati/numeri.json` ci sono due campi nuovi, `email` e `prenota`. "Copia numero" prende il posto del tenere premuto. Sul computer ci sono i 9 numeri nuovi, la pagina resta com'era. La scuola non ha l'indirizzo, perché gli uffici sono spostati per un periodo. Schermate in `app-prove/numeri-utili/versione-0.52.0/`.
 
 ### 3.5 Elezioni comunali 2027 (0.15.0, pubblicata il 23/12 e poi spenta)

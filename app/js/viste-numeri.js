@@ -4,7 +4,6 @@ import { h, icona } from './dom.js';
 import { lente, telefono as iconaTelefono, posizione as iconaPosizione } from './viste-farmacie.js';
 import { turniAdesso, numeroLeggibile, linkChiama as chiamaFarmacia, linkMappa as mappaFarmacia } from './farmacie.js';
 import { gruppiDi, numeriValidi, statoVoce, linkChiama, linkMappa, corrisponde, bisogniDi, settimanaDi } from './numeri.js';
-import { giornoEMese } from './rifiuti.js';
 import { apriFoglio } from './anteprima.js';
 
 // Cornetta del telefono (a linee): simbolo della sezione nel menù e nel titolo della pagina
@@ -68,7 +67,7 @@ function dettagli(ctx, v, quando) {
       v.prenota && fuori(v.prenota, 'Prenota online'),
       v.email && h('a', { href: `mailto:${v.email}` }, 'Scrivi'),
       tel && h('button', { type: 'button', onclick: async () => ctx.avviso(await copia(v.numero) ? `Numero copiato: ${v.numero}` : 'Non riesco a copiare il numero') }, 'Copia numero')),
-    v.controllato && h('p', { class: 'nu-fonte' }, `Controllato il ${giornoEMese(v.controllato)}. `, /^https:/.test(v.fonte ?? '') && fuori(v.fonte, 'Da dove viene')));
+    /^https:/.test(v.fonte ?? '') && h('p', { class: 'nu-fonte' }, fuori(v.fonte, 'Da dove viene questo numero')));
 }
 const apri = (ctx, nome, voci) => apriFoglio(nome, ...voci.map((v) => dettagli(ctx, v, new Date())));
 
