@@ -33,7 +33,8 @@
    "categoriaCertezza": "sezione",
    "categoriaMotivo": "sezione del sito, sezione nell'indirizzo (12 punti)",
    "immagineProvata": true,
-   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/Articolo_Befana_Caffe_Fabiani_2027_ApriliaNews-749x465.jpg"
+   "immaginePesata": "https://www.aprilianews.it/wp-content/uploads/2027/01/Articolo_Befana_Caffe_Fabiani_2027_ApriliaNews-749x465.jpg",
+   "immagineVerificata": true
   },
   {
    "id": "30a54ab22d6c",
