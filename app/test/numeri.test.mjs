@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { numeriValidi, gruppiDi, statoVoce, corrisponde, linkChiama, linkMappa } from '../js/numeri.js';
+import { numeriValidi, gruppiDi, statoVoce, corrisponde, linkChiama, linkMappa, BISOGNI, bisogniDi, settimanaDi } from '../js/numeri.js';
 
 const dati = JSON.parse(readFileSync(new URL('../../dati/numeri.json', import.meta.url), 'utf8'));
 const voce = (id) => dati.gruppi.flatMap((g) => g.voci).find((v) => v.id === id);
@@ -81,4 +81,26 @@ test('ricerca: parole di tutti i giorni, senza maiuscole e accenti', () => {
   assert.equal(corrisponde(voce('luce'), 'medico'), false);
   assert.equal(corrisponde(dati.emergenza, '118'), true); // chi cerca 118 trova il 112
   assert.equal(corrisponde(voce('luce'), '   '), true);
+});
+
+test('"Cosa ti serve?": ogni tasto porta a voci che esistono; senza voci il tasto sparisce', () => {
+  const voci = [...gruppiDi(dati).flatMap((g) => g.voci), { id: 'farmacia', nome: 'Farmacia di turno' }];
+  assert.deepEqual(bisogniDi(voci).map((b) => b.voci.length), BISOGNI.map((b) => b.voci.length));
+  assert.ok(!bisogniDi(voci.filter((v) => v.id !== 'farmacia')).some((b) => b.id === 'farmacia'));
+  assert.deepEqual(bisogniDi([]), []);
+  assert.equal(new Set(voci.map((v) => v.id)).size, voci.length, 'due voci con lo stesso id');
+});
+
+test('orari della settimana: giorni uguali insieme, domenica solo se aperto', () => {
+  assert.deepEqual(settimanaDi(voce('carta-identita')), [['lunedì, mercoledì, venerdì', '8:30-13:00'], ['martedì, giovedì', '8:30-13:00 e 15:30-17:00'], ['sabato', 'chiuso']]);
+  assert.deepEqual(settimanaDi(voce('luce')), []);
+});
+
+test('numeri nuovi: si trovano con le parole di tutti i giorni; email e prenotazione scritte bene', () => {
+  const trova = (q) => gruppiDi(dati).flatMap((g) => g.voci).filter((v) => corrisponde(v, q)).map((v) => v.id);
+  for (const [q, id] of [['lampione', 'lampioni'], ['acqua', 'acqua'], ['carta identita', 'carta-identita'], ['mensa', 'scuola'], ['libri', 'biblioteca'], ['violenza', 'antiviolenza'], ['analisi', 'visite'], ['matrimonio', 'stato-civile']]) assert.ok(trova(q).includes(id), q);
+  for (const v of gruppiDi(dati).flatMap((g) => g.voci)) {
+    if (v.email) assert.match(v.email, /^[a-z.]+@comune\.aprilia\.lt\.it$/);
+    if (v.prenota) assert.match(v.prenota, /^https:\/\/www\.comune\.aprilia\.lt\.it\//);
+  }
 });
