@@ -308,6 +308,13 @@ Richiesta di Simone (21/12, sera): "Proseguiamo con la card e la scheda del tras
 
 **Consiglio:** A, con la card del menù. Le emergenze si vedono subito senza toccare niente, il resto è ordinato e leggibile anche col testo molto grande, e non servono ricerca o preferiti per una lista di 15 numeri. Dati in un file scritto a mano (`dati/numeri.json`, con data del controllo e fonte per ogni numero), controllato ogni 3 mesi.
 
+**Più comoda e più ricca: 3 proposte (2/1/2027, richiesta di Simone; design da scegliere, nulla è cambiato nell'app).** Schermate sulla pagina vera in `app-prove/numeri-utili/piu-comoda/` (chiaro, scuro, testo molto grande; `confronto.png` in ogni cartella; per rifarle: `sorgenti/`). In tutte: 112 in una fascia bassa, righe compatte, dettagli (orari della settimana, indirizzo, email, fonte) toccando la riga, ricerca con parole di tutti i giorni (`tutte/`).
+- **A · Tasti "Cosa ti serve?" (consigliata):** 8 tasti grandi con simbolo, ognuno apre il numero giusto con Chiama; sotto, tutti i numeri per gruppo.
+- **B · Elenco con filtri:** la pagina di oggi, più compatta, con i filtri Salute, Comune, Rifiuti, Guasti...; la riga si apre sul posto.
+- **C · Frasi di tutti i giorni:** "Non esce l'acqua", "C'è un lampione spento", divise per situazione.
+
+**Numeri nuovi trovati il 2/1/2027 (da inserire con la versione scelta):** acqua 800 626 083, lampioni 800 894 520, carta d'identità 06 92018257, stato civile 06 92018203, scuola 06 92018600, biblioteca 06 92018501, centro antiviolenza 328 7774577, prenotazione visite 06 9939 (orari da ricontrollare). **Ancora da confermare:** Casa della Comunità, servizi sociali (uffici spostati), cani randagi, Carabinieri, tributi. Fonti in `app-prove/numeri-utili/numeri-controllati.md`. Per dopo: stella per i propri numeri e "Numero sbagliato? Segnalalo".
+
 ### 3.5 Elezioni comunali 2027 (0.15.0, pubblicata il 23/12 e poi spenta)
 
 **Sezione spenta il 23/12** (Simone: "leviamo le elezioni, troppo presto. Togliamo proprio la scheda"). `attiva: false` in `dati/elezioni.json`: card, sezione e voce in "Altro" non si vedono; codice, dati e raccolta delle notizie restano. Controllo giornaliero dei nuovi candidati in pausa. **Per riaccenderla:** `attiva: true` e data nuova in `aggiornato`, ricontrollare candidati e frasi, riattivare il controllo.
