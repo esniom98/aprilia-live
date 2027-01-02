@@ -2,7 +2,7 @@
 
 > Richiesta di Simone del 25 dicembre 2026. Collegato a `docs/PROGETTO.md` (sezione 8) e `docs/PANNELLO-E-DESKTOP.md` (sezione 3).
 
-Tutto parte da `.github/workflows/proteggi.yml`, una volta al giorno verso le 4:30 (5:30 con l'ora legale), più ogni volta che si tocca "Run workflow".
+Tutto parte da `.github/workflows/proteggi.yml`, una volta al giorno verso le 4:30 (5:30 con l'ora legale), più ogni volta che si tocca "Run workflow". Controlla anche che le statistiche arrivino (`sicurezza/conteggi.mjs`, `docs/PANNELLO-E-DESKTOP.md` 3.1).
 
 ## 1. Copia di sicurezza
 

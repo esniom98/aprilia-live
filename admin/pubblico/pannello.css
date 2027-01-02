@@ -97,6 +97,8 @@ small, .sotto { color: var(--secondario); font-size: 14px; }
 .giorni li:last-child i { background: var(--acceso); }
 .visualizzazioni > h2 { margin-top: 8px; }
 .visualizzazioni > .sotto { margin: 4px 0 14px; }
+.visualizzazioni .scelte + .scelte { margin-top: -8px; }
+.griglia.colonna { margin: 0; }
 .letto > strong { font-size: 20px; }
 .avviso-numeri { margin: 0 0 18px; }
 .altri-numeri { margin-bottom: 14px; }

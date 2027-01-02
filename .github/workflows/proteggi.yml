@@ -1,8 +1,8 @@
 name: Copia di sicurezza e scadenze
 
 # Una volta al giorno: copia tutto il progetto, con la cronologia, in un archivio privato su Cloudflare (sicurezza/copia.mjs) e legge
-# quando scadono chiavi e dominio (sicurezza/scadenze.mjs), che si vedono nel pannello alla pagina Sicurezza.
-# Se diventa rosso: la copia non è riuscita, oppure una scadenza è vicina (il messaggio dice quale).
+# quando scadono chiavi e dominio (sicurezza/scadenze.mjs), che si vedono nel pannello alla pagina Sicurezza. Controlla anche che le statistiche arrivino (sicurezza/conteggi.mjs).
+# Se diventa rosso: la copia non è riuscita, oppure una scadenza è vicina, oppure le statistiche si sono fermate (il messaggio dice quale).
 on:
   push:
     branches: [main]
@@ -48,3 +48,6 @@ jobs:
           PANNELLO_GITHUB_TOKEN: ${{ secrets.PANNELLO_GITHUB_TOKEN }}
           COPIA_FATTA: ${{ steps.copia.outputs.fatta }}
         run: node sicurezza/scadenze.mjs
+      - name: Le statistiche arrivano?
+        if: always()
+        run: node sicurezza/conteggi.mjs

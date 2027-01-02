@@ -1,7 +1,7 @@
 // I calcoli delle pagine del pannello.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { elencoNotizie, daUnire, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte, piuLette, articoliAperti } from '../pubblico/js/conti.js';
+import { elencoNotizie, daUnire, FILTRI, scadenze, scadenzeAccessi, servizi, conteggi, erroreFonte, piuLette, articoliAperti, guastoConteggi } from '../pubblico/js/conti.js';
 
 const art = (id, altro) => ({ id, link: `https://x.it/${id}`, titolo: id, fonte: 'X', categoria: 'cronaca', ...altro });
 const NOTIZIE = { aggiornato: '2026-12-24T14:00:00Z', limiti: { top: 1 }, storie: [{ ...art('a'), altreFonti: [{ fonte: 'Y', link: 'https://x.it/b' }, { fonte: 'Z', link: 'https://x.it/manca' }] }, { ...art('c'), altreFonti: [] }] };
@@ -60,6 +60,17 @@ test('articoli aperti: app, sito e link condivisi insieme, anche quelli non più
   const c = conteggi({ oggi: '2026-12-24', dal: '2026-12-21', righe: [r('articolo', 'a', 2), r('condivisa', 'a', 3), r('condivisa', 'b', 1), r('articolo', 'tolta', 4), r('articolo', 'b', 9, '2026-12-22')] });
   const { totale, daLink, elenco } = articoliAperti(c, [art('a'), art('b')], '2026-12-24');
   assert.deepEqual([totale, daLink, elenco.map(([a, n, l]) => [a?.id ?? null, n, l])], [10, 4, [['a', 5, 3], [null, 4, 0], ['b', 1, 1]]]);
+});
+test('statistiche ferme: si avvisa se non arriva niente o se mancano pagine o articoli', () => {
+  const ADESSO = Date.parse('2026-12-24T14:00:00Z');
+  const r = (voce, numero) => ({ giorno: '2026-12-23', voce, chiave: 'x', dove: 'app', numero }), t = (righe, altro) => ({ dal: '2026-12-20', oggi: '2026-12-24', ultimo: ADESSO - 36e5, righe, ...altro });
+  const tutto = [r('dispositivi', 20), r('scheda', 9), r('articolo', 1)];
+  assert.equal(guastoConteggi(t(tutto), ADESSO), null);
+  assert.equal(guastoConteggi(null, ADESSO), null);
+  assert.match(guastoConteggi(t(tutto, { ultimo: null }), ADESSO), /segnali/);
+  assert.match(guastoConteggi(t([tutto[0], tutto[2]]), ADESSO), /pagina/);
+  assert.match(guastoConteggi(t(tutto.slice(0, 2)), ADESSO), /articolo/);
+  assert.equal(guastoConteggi(t([r('dispositivi', 3)]), ADESSO), null, 'con pochi dispositivi può essere vero');
 });
 test('errori delle fonti in parole semplici', () => {
   assert.equal(erroreFonte('fetch failed (ENOTFOUND)'), 'Sito irraggiungibile');

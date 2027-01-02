@@ -3,7 +3,7 @@
 // Mai testo scritto dalle persone (ricerche): potrebbe contenere nomi.
 import { INDIRIZZO_CONTEGGIO } from './config.js';
 import { installata, eIos, eAndroid, numeroApk } from './installa.js';
-import { daContare, segnaPresenza, CHIAVI_PRESENZE } from './presenze.js';
+import { daContare, segnaPresenza, segnaLettura, CHIAVI_PRESENZE } from './presenze.js';
 
 const CHIAVI_VECCHIE = ['al_conta', 'al_conta_prima']; // il conteggio fino al 29/12/2026
 const MINUTO = 60e3, FERMO = 5 * MINUTO; // dopo cinque minuti senza toccare niente non si conta più tra chi c'è adesso
@@ -26,6 +26,7 @@ export function contaArticolo(link, storie, storia = null) {
   if (!attivo) return;
   if (!storie.length && !storia) { primaDeiDati.push(link); return; } // sul computer si può toccare una notizia prima che l'elenco sia arrivato
   piu('giornali', nomeTestata(link, storie) ?? storia?.fonte); piu('articoli', storiaDi(link, storie) ?? storia?.id);
+  if (Object.keys(conto.giornali).length || Object.keys(conto.articoli).length) segnaLettura(tipo()); // i collegamenti che non sono notizie non contano
   manda();
 }
 /** L'elenco delle notizie è arrivato: si contano quelle aperte prima. */
