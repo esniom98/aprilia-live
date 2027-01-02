@@ -2,7 +2,7 @@
 
 > Documento principale del progetto: linee guida, architettura e passi di implementazione.
 > Va aggiornato **ogni volta** che cambia un file del progetto (regola 1).
-> **Versione 0.53.0 (2/1, richiesta di Simone: un tasto "mailto" nei messaggi; da approvare):** nei messaggi all'apertura il tasto può scrivere un'email, con indirizzo e oggetto scelti nel pannello (`docs/PANNELLO-E-DESKTOP.md` 3.4).
+> **Versione 0.53.0 (2/1, richiesta di Simone: un tasto "mailto" nei messaggi; approvata il 2/1, PR 202):** nei messaggi all'apertura il tasto può scrivere un'email, con indirizzo e oggetto scelti nel pannello (`docs/PANNELLO-E-DESKTOP.md` 3.4).
 >
 > **Versione 0.52.0 (2/1, richiesta di Simone: Numeri utili "più fruibile ed arricchita"; scelta "Tasti Cosa ti serve?"; approvata il 2/1, PR 201):** nei Numeri utili 8 tasti che portano al numero giusto, righe più basse, un foglio con orari, mappa, email e fonte, e 9 numeri nuovi (`docs/APP-MULTIFUNZIONE.md` 3.4).
 >

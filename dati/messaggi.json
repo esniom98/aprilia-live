@@ -52,7 +52,7 @@
       "titolo": "ATTENZIONE! Errori online degli orari delle farmacie 💊",
       "testo": "Purtroppo online sono presenti orari discordanti di molte farmacie.\nAbbiamo bisogno di orari affidabili di apertura/chiusura settimanale. \nSe nell'app c'è qualche farmacista, disposto a fornire gli orari precisi della propria attività può comunicarli all'indirizzo info@aprilialive.it\nGrazie 😃",
       "link": {
-        "url": "https://aprilialive.it/",
+        "url": "mailto:info@aprilialive.it?subject=Orari%20della%20farmacia",
         "nome": "Invia Email"
       },
       "immagine": "farmacie.jpg",
