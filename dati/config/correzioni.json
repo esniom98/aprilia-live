@@ -68,6 +68,10 @@
     "a38c4c2b16dd": {
       "unitaA": "de28515ec939",
       "quando": "2027-01-02T07:58:51.003Z"
+    },
+    "266371f67632": {
+      "categoria": "cronaca",
+      "quando": "2027-01-02T11:39:52.227Z"
     }
   },
   "diverse": [
@@ -90,6 +94,20 @@
     }
   ],
   "storico": [
+    {
+      "codice": "myecnler",
+      "quando": "2027-01-02T11:39:52.227Z",
+      "cosa": "notizia",
+      "titolo": "Aprilia, vandali al parco di Campoverde: 3mila euro di danni. Scatta la denuncia",
+      "cambi": {
+        "266371f67632": {
+          "categoria": [
+            null,
+            "cronaca"
+          ]
+        }
+      }
+    },
     {
       "codice": "mye4rczf",
       "quando": "2027-01-02T07:58:51.003Z",
