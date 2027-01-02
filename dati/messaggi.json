@@ -61,6 +61,21 @@
       "volte": "una",
       "dal": "2027-01-04T11:00:00.000Z",
       "fino": "2027-01-05T22:59:00.000Z"
+    },
+    {
+      "id": "myedggwc",
+      "titolo": "Nuovi Numeri utili: cosa ti serve? 📞",
+      "testo": "Lampione spento? Manca l'acqua? Devi rifare la carta d'identità?\nNei Numeri Utili ora tocchi quello che ti serve e trovi subito chi chiamare, con gli orari degli uffici. \nCi sono anche 9 numeri nuovi!\nCorri subito a vedere! 👇",
+      "link": {
+        "url": "https://aprilialive.it/numeri-utili",
+        "nome": "Apri Numeri utili"
+      },
+      "immagine": "numeriutili.jpg",
+      "sondaggio": null,
+      "chiudi": "Chiudi",
+      "volte": "una",
+      "dal": "2027-01-02T13:00:00.000Z",
+      "fino": "2027-01-03T22:59:00.000Z"
     }
   ]
 }
